@@ -1,0 +1,604 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/earlyaccess/notokufiarabic.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-kufi: 'Noto Kufi Arabic', sans-serif;
+  --font-sora: 'Noto Kufi Arabic', sans-serif;
+  --font-code: 'Noto Kufi Arabic', sans-serif;
+  --font-grotesk: 'Noto Kufi Arabic', sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-n-8 text-n-1 text-base;
+  }
+}
+
+.rotate-45 {
+  @apply rotate-[45deg];
+}
+
+.rotate-90 {
+  @apply rotate-[90deg];
+}
+
+.rotate-135 {
+  @apply rotate-[135deg];
+}
+
+.rotate-180 {
+  @apply rotate-[180deg];
+}
+
+.rotate-225 {
+  @apply rotate-[225deg];
+}
+
+.rotate-270 {
+  @apply rotate-[270deg];
+}
+
+.rotate-315 {
+  @apply rotate-[315deg];
+}
+
+.rotate-360 {
+  @apply rotate-[360deg];
+}
+
+.-rotate-45 {
+  @apply rotate-[-45deg];
+}
+
+.-rotate-90 {
+  @apply rotate-[-90deg];
+}
+
+.-rotate-135 {
+  @apply rotate-[-135deg];
+}
+
+.-rotate-180 {
+  @apply rotate-[-180deg];
+}
+
+.-rotate-225 {
+  @apply rotate-[-225deg];
+}
+
+.-rotate-270 {
+  @apply rotate-[-270deg];
+}
+
+.-rotate-315 {
+  @apply rotate-[-315deg];
+}
+
+.-rotate-360 {
+  @apply rotate-[-360deg];
+}
+
+/* Floating animation for images */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+    -webkit-transform: translateY(0px);
+    -moz-transform: translateY(0px);
+    -ms-transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+    -webkit-transform: translateY(-10px);
+    -moz-transform: translateY(-10px);
+    -ms-transform: translateY(-10px);
+  }
+}
+
+@-webkit-keyframes float {
+  0%, 100% {
+    -webkit-transform: translateY(0px);
+    transform: translateY(0px);
+  }
+  50% {
+    -webkit-transform: translateY(-10px);
+    transform: translateY(-10px);
+  }
+}
+
+@-moz-keyframes float {
+  0%, 100% {
+    -moz-transform: translateY(0px);
+    transform: translateY(0px);
+  }
+  50% {
+    -moz-transform: translateY(-10px);
+    transform: translateY(-10px);
+  }
+}
+
+.float-animate {
+  animation: float 3s ease-in-out infinite;
+  -webkit-animation: float 3s ease-in-out infinite;
+  -moz-animation: float 3s ease-in-out infinite;
+  -ms-animation: float 3s ease-in-out infinite;
+}
+
+/* Pulsing glow effect for image-2 */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    -webkit-transform: scale(1);
+    -moz-transform: scale(1);
+    -ms-transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 5px rgba(79, 172, 254, 0.3));
+    -webkit-filter: brightness(1) drop-shadow(0 0 5px rgba(79, 172, 254, 0.3));
+  }
+  50% {
+    transform: scale(1.05);
+    -webkit-transform: scale(1.05);
+    -moz-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    filter: brightness(1.1) drop-shadow(0 0 20px rgba(79, 172, 254, 0.6));
+    -webkit-filter: brightness(1.1) drop-shadow(0 0 20px rgba(79, 172, 254, 0.6));
+  }
+}
+
+@-webkit-keyframes pulseGlow {
+  0%, 100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    -webkit-filter: brightness(1) drop-shadow(0 0 5px rgba(79, 172, 254, 0.3));
+    filter: brightness(1) drop-shadow(0 0 5px rgba(79, 172, 254, 0.3));
+  }
+  50% {
+    -webkit-transform: scale(1.05);
+    transform: scale(1.05);
+    -webkit-filter: brightness(1.1) drop-shadow(0 0 20px rgba(79, 172, 254, 0.6));
+    filter: brightness(1.1) drop-shadow(0 0 20px rgba(79, 172, 254, 0.6));
+  }
+}
+
+@-moz-keyframes pulseGlow {
+  0%, 100% {
+    -moz-transform: scale(1);
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 5px rgba(79, 172, 254, 0.3));
+  }
+  50% {
+    -moz-transform: scale(1.05);
+    transform: scale(1.05);
+    filter: brightness(1.1) drop-shadow(0 0 20px rgba(79, 172, 254, 0.6));
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+  -webkit-animation: pulseGlow 2.5s ease-in-out infinite;
+  -moz-animation: pulseGlow 2.5s ease-in-out infinite;
+  -ms-animation: pulseGlow 2.5s ease-in-out infinite;
+  transition: all 0.3s ease;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+}
+
+/* Slow floating sphere animation - right to left with vertical float */
+@keyframes floatingSphere {
+  0% {
+    transform: translateX(20px) translateY(0px);
+  }
+  25% {
+    transform: translateX(10px) translateY(-15px);
+  }
+  50% {
+    transform: translateX(-10px) translateY(-10px);
+  }
+  75% {
+    transform: translateX(-20px) translateY(-20px);
+  }
+  100% {
+    transform: translateX(20px) translateY(0px);
+  }
+}
+
+.floating-sphere {
+  animation: floatingSphere 6s ease-in-out infinite;
+}
+
+/* Typewriter effect for chat title */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: calc(var(--type-chars, 24) * 1ch);
+  }
+}
+
+@keyframes blinkCaret {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid rgba(255, 255, 255, 0.6);
+  animation: typing 2s steps(var(--type-chars, 24), end), blinkCaret 0.8s step-end infinite;
+}
+
+/* Subtle AI glow for photo message */
+@keyframes aiShimmer {
+  0% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 4px rgba(79, 172, 254, 0.35));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 4px rgba(79, 172, 254, 0.35));
+  }
+}
+
+.ai-glow {
+  display: inline-block;
+  background: linear-gradient(120deg, #6ddcff, #7f60f9, #ffffff, #6ddcff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aiShimmer 3s ease-in-out infinite;
+}
+
+/* Heroic glow for projects title */
+@keyframes projectGlow {
+  0% {
+    background-position: 0% 50%;
+    text-shadow: 0 0 14px rgba(109, 220, 255, 0.4);
+  }
+  50% {
+    background-position: 100% 50%;
+    text-shadow: 0 0 20px rgba(127, 96, 249, 0.5);
+  }
+  100% {
+    background-position: 0% 50%;
+    text-shadow: 0 0 14px rgba(109, 220, 255, 0.4);
+  }
+}
+
+@keyframes projectUnderline {
+  0% {
+    width: 50%;
+    opacity: 0.6;
+  }
+  50% {
+    width: 90%;
+    opacity: 1;
+  }
+  100% {
+    width: 50%;
+    opacity: 0.6;
+  }
+}
+
+.project-title-glow {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #6ddcff, #7f60f9, #ffffff, #6ddcff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: projectGlow 4s ease-in-out infinite;
+}
+
+.project-title-glow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(127, 96, 249, 0.9), rgba(109, 220, 255, 0.7));
+  border-radius: 999px;
+  animation: projectUnderline 2.6s ease-in-out infinite;
+}
+
+/* Futuristic glow for benefits heading */
+@keyframes benefitsGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 10px rgba(109, 220, 255, 0.45),
+      0 0 24px rgba(127, 96, 249, 0.35),
+      0 0 40px rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    text-shadow:
+      0 0 12px rgba(127, 96, 249, 0.55),
+      0 0 32px rgba(109, 220, 255, 0.45),
+      0 0 50px rgba(255, 255, 255, 0.25);
+  }
+}
+
+.benefits-heading-glow {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.35rem;
+  background: linear-gradient(120deg, #6ddcff, #ffffff, #7f60f9);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: benefitsGlow 3.2s ease-in-out infinite, aiShimmer 5s ease-in-out infinite;
+}
+
+.benefits-heading-glow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.05rem;
+  height: 6px;
+  background: radial-gradient(circle, rgba(127, 96, 249, 0.4) 0%, rgba(109, 220, 255, 0.0) 70%);
+  filter: blur(6px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Neon beam effect for collaboration title */
+@keyframes collabBeam {
+  0% {
+    background-position: 0% 50%;
+    text-shadow: 0 0 12px rgba(109, 220, 255, 0.5);
+  }
+  50% {
+    background-position: 100% 50%;
+    text-shadow: 0 0 18px rgba(127, 96, 249, 0.6);
+  }
+  100% {
+    background-position: 0% 50%;
+    text-shadow: 0 0 12px rgba(109, 220, 255, 0.5);
+  }
+}
+
+.collab-title-beam {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(120deg, #6ddcff, #7f60f9, #6ddcff);
+  background-size: 180% 180%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: collabBeam 3.4s ease-in-out infinite;
+  padding-bottom: 0.2rem;
+}
+
+.collab-title-beam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.4rem;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(109, 220, 255, 0.8), rgba(127, 96, 249, 0.8));
+  box-shadow: 0 0 14px rgba(109, 220, 255, 0.4);
+  opacity: 0.9;
+}
+
+/* Subtle sheen for services heading */
+@keyframes servicesSheen {
+  0% {
+    background-position: -100% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.services-title-sheen {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.15)
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: servicesSheen 6s ease-in-out infinite;
+}
+
+.services-title-sheen::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.3rem;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.15));
+  opacity: 0.7;
+}
+
+/* Trace effect for roadmap title */
+@keyframes roadmapTrace {
+  0% {
+    background-position: -80% 0;
+    text-shadow: 0 0 10px rgba(109, 220, 255, 0.25);
+  }
+  50% {
+    background-position: 120% 0;
+    text-shadow: 0 0 16px rgba(127, 96, 249, 0.35);
+  }
+  100% {
+    background-position: -80% 0;
+    text-shadow: 0 0 10px rgba(109, 220, 255, 0.25);
+  }
+}
+
+.roadmap-title-trace {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.12));
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: roadmapTrace 5s ease-in-out infinite;
+}
+
+.roadmap-title-trace::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.25rem;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(127, 96, 249, 0.45), rgba(109, 220, 255, 0.45));
+  opacity: 0.7;
+}
+
+/* Soft pulse for hero title */
+@keyframes heroTitlePulse {
+  0% {
+    text-shadow:
+      0 0 12px rgba(0, 0, 0, 0.45),
+      0 0 18px rgba(109, 220, 255, 0.25);
+  }
+  50% {
+    text-shadow:
+      0 0 10px rgba(0, 0, 0, 0.55),
+      0 0 26px rgba(127, 96, 249, 0.35);
+  }
+  100% {
+    text-shadow:
+      0 0 12px rgba(0, 0, 0, 0.45),
+      0 0 18px rgba(109, 220, 255, 0.25);
+  }
+}
+
+.hero-title-glow {
+  display: inline-block;
+  color: #fdfdfd;
+  letter-spacing: 0.01em;
+  animation: heroTitlePulse 8s ease-in-out infinite;
+  text-shadow:
+    0 0 12px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(109, 220, 255, 0.25);
+}
+
+/* Video skeleton shimmer effect */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Floating particles animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.6;
+  }
+}
+
+@keyframes float-medium {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-15px) translateX(-8px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes float-fast {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-10px) translateX(5px);
+    opacity: 0.55;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 4s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 3s ease-in-out infinite;
+}
+
+/* Gradient text animation */
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 4s ease infinite;
+}
+
+/* Delay utilities */
+.delay-1000 {
+  animation-delay: 1000ms;
+}
