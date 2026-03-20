@@ -37,6 +37,7 @@ const CompanyLogo: React.FC<CompanyLogoProps> = ({ className }) => {
               height={28}
               alt={`Logo ${index + 1}`}
               className={link ? "hover:scale-110 transition-transform duration-300" : ""}
+              style={{ width: "auto", height: "auto" }}
             />
           );
 

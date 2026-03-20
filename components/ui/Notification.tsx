@@ -30,6 +30,7 @@ const Notification: React.FC<NotificationProps> = ({ className, title }) => {
         height={62}
         alt="image"
         className="rounded-xl"
+        style={{ width: "auto", height: "auto" }}
       />
       <div className="flex-1">
         <h6 className="mb-1 font-semibold text-base">{title}</h6>
@@ -47,6 +48,7 @@ const Notification: React.FC<NotificationProps> = ({ className, title }) => {
                   width={20}
                   height={20}
                   alt="item"
+                  style={{ width: "auto", height: "auto" }}
                 />
               </li>
             ))}

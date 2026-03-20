@@ -106,7 +106,7 @@ export default async function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <link rel="apple-touch-icon" href="/assets/brainwave-symbol.svg" />
       </head>
-      <body className="font-sans bg-n-8 text-n-1 text-base min-h-screen">
+      <body className="font-sans bg-n-8 text-n-1 text-base min-h-screen" suppressHydrationWarning>
         <LanguageProvider initialLanguage={initialLanguage}>
           {children}
         </LanguageProvider>

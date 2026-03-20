@@ -113,6 +113,7 @@ export default function Header() {
             width={190}
             height={40}
             priority
+            style={{ width: "100%", height: "auto" }}
           />
         </Link>
 

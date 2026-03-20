@@ -55,7 +55,7 @@ export default function Hero() {
       {/* Background Video */}
       <div className="absolute inset-0 w-full h-full -z-10">
         <video
-          src="https://pub-e996a69c756e4a53b179008287248f05.r2.dev/hero-25.mp4"
+          src="https://pub-e996a69c756e4a53b179008287248f05.r2.dev/hero-9.mp4"
           className="w-full h-full object-cover"
           autoPlay
           loop
@@ -80,6 +80,7 @@ export default function Hero() {
                 width={624}
                 height={28}
                 alt="Curve"
+                style={{ width: "100%", height: "auto" }}
               />
             </span>
           </h1>
@@ -118,7 +119,7 @@ export default function Hero() {
                   <ul className="hidden absolute -left-[5.5rem] bottom-[7.5rem] px-1 py-1 bg-n-9/40 backdrop-blur border-n-1/10 rounded-2xl xl:flex">
                     {heroIcons.map((icon, index) => (
                       <li className="p-5" key={index}>
-                        <Image src={icon} width={24} height={25} alt="icon" />
+                        <Image src={icon} width={24} height={25} alt="icon" style={{ width: "auto", height: "auto" }} />
                       </li>
                     ))}
                   </ul>
