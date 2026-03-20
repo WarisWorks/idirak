@@ -72,6 +72,12 @@ const collectionPageJsonLd = {
 export default function HomePage() {
   return (
     <>
+      {/* Hidden form for Netlify Forms detection */}
+      <form name="newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="email" name="email" />
+        <input name="bot-field" />
+      </form>
+
       <ButtonGradient />
       <MouseLight />
       <BackToTop />
