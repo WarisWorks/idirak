@@ -125,11 +125,11 @@ export const roadmap2 = "/assets/roadmap/image-2.png";
 export const roadmap3 = "/assets/roadmap/image-3.png";
 export const roadmap4 = "/assets/roadmap/image-4.png";
 
-export const yourlogo = "/assets/yourlogo.svg";
-export const mylogo1 = "/assets/mylogo1.svg";
-export const mylogo2 = "/assets/mylogo2.svg";
-export const mylogo3 = "/assets/mylogo3.svg";
-export const mylogo4 = "/assets/mylogo4.svg";
+export const yourlogo = "/assets/yourlogo.png";
+export const mylogo1 = "/assets/mylogo1.png";
+export const mylogo2 = "/assets/mylogo2.png";
+export const mylogo3 = "/assets/mylogo3.png";
+export const mylogo4 = "/assets/mylogo4.png";
 
 export const twitter = "/assets/socials/twitter.svg";
 export const instagram = "/assets/socials/instagram.svg";
