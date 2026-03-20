@@ -35,21 +35,34 @@ export default function Newsletter() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email) return;
 
     setIsLoading(true);
 
-    // Simulate API call - replace with actual newsletter service
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      // Send to Netlify Forms
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          "form-name": "newsletter",
+          email: email,
+        }).toString(),
+      });
 
-    // For demo, always succeed
-    setStatus("success");
-    setEmail("");
+      if (response.ok) {
+        setStatus("success");
+        setEmail("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+
     setIsLoading(false);
-
-    // Reset after 3 seconds
     setTimeout(() => setStatus("idle"), 3000);
   };
 
@@ -68,9 +81,21 @@ export default function Newsletter() {
             <span>{copy.success}</span>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex gap-3 max-w-md mx-auto">
+          <form
+            name="newsletter"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            onSubmit={handleSubmit}
+            className="flex gap-3 max-w-md mx-auto"
+          >
+            {/* Hidden fields for Netlify */}
+            <input type="hidden" name="form-name" value="newsletter" />
+            <input type="hidden" name="bot-field" />
+
             <input
               type="email"
+              name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={copy.placeholder}
@@ -93,6 +118,10 @@ export default function Newsletter() {
               )}
             </button>
           </form>
+        )}
+
+        {status === "error" && (
+          <p className="mt-4 text-red-400 text-sm">{copy.error}</p>
         )}
       </div>
     </section>

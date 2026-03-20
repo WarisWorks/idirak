@@ -5,17 +5,17 @@ import { usePathname } from "next/navigation";
 import { disablePageScroll, enablePageScroll } from "scroll-lock";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import { navigation } from "@/lib/constants";
 
 export default function Header() {
   const [openNavigation, setOpenNavigation] = useState(false);
   const [activeHash, setActiveHash] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const { language, toggleLanguage } = useLanguage();
   const pathname = usePathname();
 
-  // Check if we're on the homepage
   const isHomePage = pathname === "/";
 
   const navItems = useMemo(
@@ -23,7 +23,16 @@ export default function Header() {
     [language]
   );
 
-  // IntersectionObserver for active section (only on homepage)
+  // Scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Active section observer
   useEffect(() => {
     if (!isHomePage) return;
 
@@ -68,32 +77,36 @@ export default function Header() {
     setOpenNavigation(false);
   };
 
-  // Get the href for nav items - prepend "/" if on sub-page
   const getNavHref = (url: string) => {
     if (isHomePage) return url;
-    // On sub-pages, anchor links should go to homepage
     if (url.startsWith("#")) return `/${url}`;
     return url;
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 border-b border-n-6 lg:bg-n-8/90 lg:backdrop-blur-sm">
-      <div className="flex items-center px-5 lg:px-7.5 xl:px-10 max-lg:py-4">
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        scrolled || openNavigation
+          ? "bg-n-8/95 backdrop-blur-xl border-b border-n-6"
+          : "bg-n-8/80 backdrop-blur-sm border-b border-transparent"
+      }`}
+    >
+      <div className="container flex items-center h-[4.75rem] lg:h-[5.25rem]">
         {/* Back button for sub-pages */}
         {!isHomePage && (
           <Link
             href="/"
-            className="flex items-center gap-2 me-4 px-3 py-2 rounded-lg bg-n-7 hover:bg-n-6 transition-colors lg:me-6"
-            title={language === "uy" ? "باش بەتكە قايتىش" : "Back to Home"}
+            className="group flex items-center gap-2 me-4 px-3 py-2 rounded-lg bg-n-7 hover:bg-n-6 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 rtl:group-hover:translate-x-1 rtl:rotate-180" />
             <span className="hidden sm:inline text-sm">
               {language === "uy" ? "باش بەت" : "Home"}
             </span>
           </Link>
         )}
 
-        <Link href="/" className="block w-[12rem] xl:me-8">
+        {/* Logo */}
+        <Link href="/" className="block w-[10rem] xl:w-[12rem]">
           <Image
             src="/assets/brainwave.svg"
             alt="Idirak"
@@ -103,69 +116,90 @@ export default function Header() {
           />
         </Link>
 
+        {/* Navigation */}
         <nav
           className={`${
             openNavigation ? "flex" : "hidden"
-          } fixed top-[5rem] left-0 right-0 bottom-0 bg-n-8 lg:static lg:flex lg:mx-auto lg:bg-transparent`}
+          } fixed top-[4.75rem] left-0 right-0 bottom-0 bg-n-8 lg:static lg:flex lg:ms-auto lg:me-auto lg:bg-transparent`}
         >
           <div className="relative z-2 flex flex-col items-center justify-center m-auto lg:flex-row">
-            {navItems.map((item) => (
-              <Link
-                key={item.id}
-                href={getNavHref(item.url)}
-                onClick={handleClick}
-                className={`block relative font-code text-2xl uppercase text-n-1 transition-colors hover:text-color-1 ${
-                  isHomePage && item.url === activeHash ? "text-color-1" : ""
-                } px-6 py-6 md:py-8 lg:-me-0.25 lg:text-xs lg:font-semibold lg:leading-5 lg:hover:text-n-1 xl:px-12`}
-              >
-                {item.title}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const isActive = isHomePage && item.url === activeHash;
+              return (
+                <Link
+                  key={item.id}
+                  href={getNavHref(item.url)}
+                  onClick={handleClick}
+                  className={`block relative font-code text-2xl uppercase transition-colors px-6 py-6 md:py-8 lg:text-xs lg:font-semibold lg:py-4 lg:px-4 xl:px-6 ${
+                    isActive
+                      ? "text-color-1"
+                      : "text-n-1/80 hover:text-n-1"
+                  }`}
+                >
+                  {item.title}
+                  {/* Active indicator */}
+                  {isActive && (
+                    <span className="absolute bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-color-1 hidden lg:block" />
+                  )}
+                </Link>
+              );
+            })}
           </div>
         </nav>
 
+        {/* Language toggle */}
         <button
           onClick={toggleLanguage}
-          className="button hidden me-8 text-n-1/50 transition-colors hover:text-n-1 lg:block"
+          className="hidden lg:block px-4 py-2 rounded-lg text-n-1/60 hover:text-n-1 hover:bg-n-7 transition-colors text-sm font-medium"
         >
           {language === "uy" ? "English" : "ئۇيغۇرچە"}
         </button>
 
+        {/* Zaman AI Button */}
+        <Link
+          href="https://zaman.idirak.com"
+          target="_blank"
+          className="hidden lg:flex items-center gap-2 ms-4 px-4 py-2 rounded-lg bg-color-1 hover:bg-color-1/80 transition-colors"
+        >
+          <Sparkles className="w-4 h-4 text-n-8" />
+          <span className="text-sm font-semibold text-n-8">
+            {language === "uy" ? "زامان" : "Zaman"}
+          </span>
+        </Link>
+
+        {/* Mobile menu button */}
         <button
-          className="ms-auto lg:hidden"
+          className="ms-auto lg:hidden p-2"
           onClick={toggleNavigation}
           aria-label="Toggle navigation"
         >
-          <svg
-            className="overflow-visible"
-            width="20"
-            height="12"
-            viewBox="0 0 20 12"
-          >
+          <svg className="w-6 h-5" viewBox="0 0 24 20">
             <rect
-              className={`origin-center transition-all ${
-                openNavigation ? "rotate-45 translate-y-[5px]" : ""
+              className={`transition-all duration-300 origin-center ${
+                openNavigation ? "rotate-45 translate-y-[9px]" : ""
               }`}
               y="0"
-              width="20"
+              width="24"
               height="2"
               rx="1"
               fill="white"
             />
             <rect
-              className={`transition-all ${openNavigation ? "opacity-0" : ""}`}
-              y="5"
-              width="20"
-              height="2"
-              rx="1"
-              fill="white"
-            />
-            <rect
-              className={`origin-center transition-all ${
-                openNavigation ? "-rotate-45 -translate-y-[5px]" : ""
+              className={`transition-all duration-300 ${
+                openNavigation ? "opacity-0" : ""
               }`}
-              y="10"
-              width="20"
+              y="9"
+              width="24"
+              height="2"
+              rx="1"
+              fill="white"
+            />
+            <rect
+              className={`transition-all duration-300 origin-center ${
+                openNavigation ? "-rotate-45 -translate-y-[9px]" : ""
+              }`}
+              y="18"
+              width="24"
               height="2"
               rx="1"
               fill="white"
