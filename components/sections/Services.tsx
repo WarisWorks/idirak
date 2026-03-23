@@ -32,6 +32,20 @@ const Services: React.FC = () => {
         // Autoplay was prevented, will show paused state
       });
     }
+
+    // Reset video when switching between mobile/desktop
+    let wasMobile = window.innerWidth < 768;
+    const handleResize = () => {
+      const isMobile = window.innerWidth < 768;
+      if (isMobile !== wasMobile && video) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+        wasMobile = isMobile;
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
   const copy = useMemo(
     () =>
@@ -180,7 +194,7 @@ const Services: React.FC = () => {
                 <video
                   ref={videoRef}
                   className="w-full h-full object-cover"
-                  src={service3}
+                  src={`${service3}?v=3`}
                   width={520}
                   height={400}
                   autoPlay
