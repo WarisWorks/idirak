@@ -20,7 +20,7 @@ const testimonialsCopy = {
       },
       {
         id: 2,
-        name: "مەرياما",
+        name: "ئەخمەت",
         role: "ئوقۇتقۇچى",
         avatar: "/assets/notification/image-2.png",
         content:
@@ -29,7 +29,7 @@ const testimonialsCopy = {
       },
       {
         id: 3,
-        name: "ئىبراھىم",
+        name: "لالە",
         role: "تەتقىقاتچى",
         avatar: "/assets/notification/image-3.png",
         content:
