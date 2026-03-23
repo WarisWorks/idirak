@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ScrollParallax } from "react-just-parallax";
 import Section from "@/components/ui/Section";
@@ -33,6 +33,7 @@ const heroCopy = {
 
 export default function Hero() {
   const parallaxRef = useRef<HTMLDivElement>(null);
+  const [videoLoaded, setVideoLoaded] = useState(false);
   const { language } = useLanguage();
   const copy = useMemo(() => heroCopy[language] || heroCopy.uy, [language]);
   const textDirection = language === "uy" ? "rtl" : "ltr";
@@ -54,13 +55,19 @@ export default function Hero() {
     >
       {/* Background Video */}
       <div className="absolute inset-0 w-full h-full -z-10">
+        {/* Loading placeholder */}
+        {!videoLoaded && (
+          <div className="absolute inset-0 bg-n-8 animate-pulse" />
+        )}
         <video
           src="https://pub-e996a69c756e4a53b179008287248f05.r2.dev/hero-9.mp4"
-          className="w-full h-full object-cover"
+          className={`w-full h-full object-cover transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
           autoPlay
           loop
           muted
           playsInline
+          preload="auto"
+          onLoadedData={() => setVideoLoaded(true)}
         />
       </div>
 
