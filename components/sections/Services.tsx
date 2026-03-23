@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
@@ -23,6 +23,16 @@ import {
 
 const Services: React.FC = () => {
   const { language } = useLanguage();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      video.play().catch(() => {
+        // Autoplay was prevented, will show paused state
+      });
+    }
+  }, []);
   const copy = useMemo(
     () =>
       ({
@@ -168,6 +178,7 @@ const Services: React.FC = () => {
 
               <div className="relative h-[20rem] bg-n-8 rounded-xl overflow-hidden md:h-[25rem]">
                 <video
+                  ref={videoRef}
                   className="w-full h-full object-cover"
                   src={service3}
                   width={520}
@@ -176,6 +187,9 @@ const Services: React.FC = () => {
                   loop
                   muted
                   playsInline
+                  preload="auto"
+                  disablePictureInPicture
+                  disableRemotePlayback
                   aria-label="Cool Robot"
                 />
                 <VideoChatMessage />
