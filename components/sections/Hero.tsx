@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ScrollParallax } from "react-just-parallax";
 import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
@@ -100,6 +101,21 @@ export default function Hero() {
           <Button onClick={scrollToFeatures} white>
             {copy.cta}
           </Button>
+          <div className="flex flex-wrap justify-center gap-4 mt-6 text-sm">
+            <Link
+              href="/what-is-idirak"
+              className="text-n-3 hover:text-color-1 transition-colors underline-offset-4 hover:underline"
+            >
+              {language === "uy" ? "ئىدراك ھەققىدە →" : "About Idirak →"}
+            </Link>
+            <span className="text-n-5">|</span>
+            <Link
+              href="/uyghur-ai"
+              className="text-n-3 hover:text-color-1 transition-colors underline-offset-4 hover:underline"
+            >
+              {language === "uy" ? "ئۇيغۇر AI قوراللىرى →" : "Uyghur AI Tools →"}
+            </Link>
+          </div>
         </div>
 
         <div

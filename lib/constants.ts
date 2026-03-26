@@ -165,6 +165,7 @@ export const navigation: Record<Language, NavItem[]> = {
     { id: "6", title: "ئۇلىنىش", url: "#projects" },
     { id: "2", title: "قوللانما", url: "#how-to-use" },
     { id: "3", title: "ئىشلىتىش", url: "#roadmap" },
+    { id: "7", title: "ئىدراك ھەققىدە", url: "/what-is-idirak" },
   ],
   en: [
     { id: "0", title: "Features", url: "#features" },
@@ -172,6 +173,7 @@ export const navigation: Record<Language, NavItem[]> = {
     { id: "6", title: "Projects", url: "#projects" },
     { id: "2", title: "How It Works", url: "#how-to-use" },
     { id: "3", title: "Roadmap", url: "#roadmap" },
+    { id: "7", title: "About", url: "/what-is-idirak" },
   ],
 };
 
@@ -642,7 +644,7 @@ export const tools: Tool[] = [
     id: 12,
     name: { uy: "ئىدراك ئىزدەش بېتى", en: "Idirak" },
     description: { uy: "ئىدراك ئىزدەش بېتى", en: "Uyghur AI portal." },
-    url: "http://search.idirak.com/",
+    url: "https://search.idirak.com/",
     icon: Brain,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
   },
@@ -867,7 +869,7 @@ export const tools: Tool[] = [
     id: 41,
     name: { uy: "لايىھە", en: "Design" },
     description: { uy: "گرافىك لايىھە قوراللىرى", en: "Graphic design tools." },
-    url: "http://design.idirak.com/",
+    url: "https://design.idirak.com/",
     icon: Layout,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
     isNew: true,
@@ -921,7 +923,7 @@ export const tools: Tool[] = [
     id: 48,
     name: { uy: "زەررە", en: "Zerre +" },
     description: { uy: "زەررە شەكىللەر سۇپىسى", en: "Zerre platform." },
-    url: "http://zerre.idirak.com/",
+    url: "https://zerre.idirak.com/",
     icon: Sparkles,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
     isNew: true,

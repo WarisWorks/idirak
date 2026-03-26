@@ -33,13 +33,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // All tools/projects (external links for SEO reference)
-  const toolPages: MetadataRoute.Sitemap = tools.map((tool) => ({
-    url: tool.url,
-    lastModified: currentDate,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
+  // Filter only idirak.com subdomains and force HTTPS
+  const idirakSubdomainTools: MetadataRoute.Sitemap = tools
+    .filter((tool) => {
+      try {
+        const url = new URL(tool.url);
+        return url.hostname.endsWith("idirak.com");
+      } catch {
+        return false;
+      }
+    })
+    .map((tool) => {
+      const url = new URL(tool.url);
+      url.protocol = "https:";
 
-  return [...mainPages, ...toolPages];
+      return {
+        url: url.toString(),
+        lastModified: currentDate,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      };
+    });
+
+  return [...mainPages, ...idirakSubdomainTools];
 }
