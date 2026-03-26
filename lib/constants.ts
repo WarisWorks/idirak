@@ -529,8 +529,7 @@ export const integrations: Record<Language, Integration[]> = {
 export const socials: Social[] = [
   { id: "0", title: "Twitter", iconUrl: twitter, url: "https://twitter.com/uyghurai" },
   { id: "1", title: "Instagram", iconUrl: instagram, url: "https://www.instagram.com/uyghurai" },
-  { id: "2", title: "Telegram", iconUrl: telegram, url: "https://apps.apple.com/ai/developer/waris-ruzi/id643725257" },
-  { id: "3", title: "Buy Me a Coffee", icon: Coffee, url: "https://buymeacoffee.com/uyghurai" },
+  { id: "2", title: "Buy Me a Coffee", icon: Coffee, url: "https://buymeacoffee.com/uyghurai" },
 ];
 
 // Tools - Full list (51 tools)
