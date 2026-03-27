@@ -23,6 +23,7 @@ import {
   ScanHeart,
   Scissors,
   Sparkles,
+  Volume2,
   LucideIcon,
 } from "lucide-react";
 
@@ -951,6 +952,15 @@ export const tools: Tool[] = [
     description: { uy: "سۈنئىي ئىدراك ئارقىلىق ئاۋاز تونۇش سىستېمىسى", en: "AI-powered automatic speech recognition system." },
     url: "https://asr.idirak.com/",
     icon: Bot,
+    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    isNew: true,
+  },
+  {
+    id: 52,
+    name: { uy: "تېكىستنى ئاۋازغا", en: "Text to Speech" },
+    description: { uy: "ئۇيغۇرچە تېكىستنى سۈنئىي ئىدراك ئارقىلىق تەبىئىي ئاۋازغا ئايلاندۇرۇش", en: "Convert Uyghur text to natural speech with AI." },
+    url: "https://tts.idirak.com/",
+    icon: Volume2,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
     isNew: true,
   },
