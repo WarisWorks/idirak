@@ -45,6 +45,16 @@ export default function Footer() {
                 Uyghur AI
               </Link>
             </li>
+            <li>
+              <a
+                href="https://zaman.idirak.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-n-4 hover:text-n-1 transition-colors"
+              >
+                AI قوراللىرى
+              </a>
+            </li>
           </ul>
         </nav>
 
