@@ -22,7 +22,7 @@ const Collaboration: React.FC = () => {
       ({
         uy: {
           title: "AI پاراڭ دىتالى بىلەن باشقا دىتالنى ئۇلاش",
-          button: "سىناپ بېقىڭ",
+          button: "ئاۋازنى تېكىستقا",
           content: collabContent.uy,
           text: collabText.uy,
         },
@@ -34,7 +34,7 @@ const Collaboration: React.FC = () => {
         },
       })[language] || {
         title: "AI پاراڭ دىتالى بىلەن باشقا دىتالنى ئۇلاش",
-        button: "سىناپ بېقىڭ",
+        button: "2ئاۋازنى تېكىستقا",
         content: collabContent.uy,
         text: collabText.uy,
       },

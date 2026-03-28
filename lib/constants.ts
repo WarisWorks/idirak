@@ -327,8 +327,8 @@ export const roadmap: Record<Language, RoadmapItem[]> = {
       videoUrl: roadmapVideo1,
       colorful: true,
       links: [
-        { title: "سىناپ بېقىڭ", url: "https://voice.idirak.com/" },
-        { title: "سىناپ بېقىڭ", url: "https://asr.idirak.com/" },
+        { title: "ئاۋازنى تېكىستقا", url: "https://voice.idirak.com/" },
+        { title: "2ئاۋازنى تېكىستقا", url: "https://asr.idirak.com/" },
         { title: "تېكىستنى ئاۋازغا", url: "https://tts.idirak.com/" },
       ],
     },
