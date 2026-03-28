@@ -329,6 +329,7 @@ export const roadmap: Record<Language, RoadmapItem[]> = {
       links: [
         { title: "سىناپ بېقىڭ", url: "https://voice.idirak.com/" },
         { title: "سىناپ بېقىڭ", url: "https://asr.idirak.com/" },
+        { title: "تېكىستنى ئاۋازغا", url: "https://tts.idirak.com/" },
       ],
     },
     {
@@ -373,6 +374,7 @@ export const roadmap: Record<Language, RoadmapItem[]> = {
       links: [
         { title: "Try it", url: "https://voice.idirak.com/" },
         { title: "Try it", url: "https://asr.idirak.com/" },
+        { title: "Text to Speech", url: "https://tts.idirak.com/" },
       ],
     },
     {
