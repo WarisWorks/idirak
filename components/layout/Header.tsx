@@ -121,9 +121,9 @@ export default function Header() {
         <nav
           className={`${
             openNavigation ? "flex" : "hidden"
-          } fixed top-[4.75rem] left-0 right-0 bottom-0 bg-n-8 lg:static lg:flex lg:ms-auto lg:me-auto lg:bg-transparent`}
+          } fixed top-[4.75rem] left-0 right-0 bottom-0 bg-n-8 lg:static lg:flex lg:ms-auto lg:me-auto lg:bg-transparent overflow-auto`}
         >
-          <div className="relative z-2 flex flex-col items-center justify-center m-auto lg:flex-row">
+          <div className="relative z-2 flex flex-col items-center w-full px-6 py-8 lg:flex-row lg:p-0 lg:w-auto lg:justify-center lg:m-auto">
             {navItems.map((item) => {
               const isActive = isHomePage && item.url === activeHash;
               return (
@@ -131,10 +131,10 @@ export default function Header() {
                   key={item.id}
                   href={getNavHref(item.url)}
                   onClick={handleClick}
-                  className={`block relative font-code text-2xl uppercase transition-colors px-6 py-6 md:py-8 lg:text-xs lg:font-semibold lg:py-4 lg:px-4 xl:px-6 ${
+                  className={`block relative w-full text-center font-code text-lg uppercase transition-colors px-6 py-4 rounded-xl lg:w-auto lg:text-xs lg:font-semibold lg:py-4 lg:px-4 xl:px-6 lg:rounded-none ${
                     isActive
-                      ? "text-color-1"
-                      : "text-n-1/80 hover:text-n-1"
+                      ? "text-color-1 bg-n-7 lg:bg-transparent"
+                      : "text-n-1 hover:text-n-1 hover:bg-n-7 lg:hover:bg-transparent lg:text-n-1/80"
                   }`}
                 >
                   {item.title}
@@ -145,6 +145,30 @@ export default function Header() {
                 </Link>
               );
             })}
+
+            {/* Mobile-only: Language toggle & Zaman button */}
+            <div className="flex flex-col gap-4 w-full mt-8 pt-8 border-t border-n-6 lg:hidden">
+              <button
+                onClick={() => {
+                  toggleLanguage();
+                  handleClick();
+                }}
+                className="w-full px-6 py-4 rounded-xl text-n-1 hover:bg-n-7 transition-colors text-lg font-medium text-center"
+              >
+                {language === "uy" ? "English" : "ئۇيغۇرچە"}
+              </button>
+              <Link
+                href="https://zaman.idirak.com"
+                target="_blank"
+                onClick={handleClick}
+                className="flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl bg-color-1 hover:bg-color-1/80 transition-colors"
+              >
+                <Sparkles className="w-5 h-5 text-n-8" />
+                <span className="text-lg font-semibold text-n-8">
+                  {language === "uy" ? "زامان AI قوراللىرى" : "Zaman AI Tools"}
+                </span>
+              </Link>
+            </div>
           </div>
         </nav>
 
