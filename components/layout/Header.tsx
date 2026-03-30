@@ -121,7 +121,7 @@ export default function Header() {
         <nav
           className={`${
             openNavigation ? "flex" : "hidden"
-          } fixed top-[4.75rem] left-0 right-0 bottom-0 bg-n-8 lg:static lg:flex lg:ms-auto lg:me-auto lg:bg-transparent overflow-auto`}
+          } fixed top-[4.75rem] left-0 right-0 bottom-0 z-[100] bg-n-8 lg:static lg:flex lg:ms-auto lg:me-auto lg:bg-transparent lg:z-auto overflow-auto`}
         >
           <div className="relative z-2 flex flex-col items-center w-full px-6 py-8 lg:flex-row lg:p-0 lg:w-auto lg:justify-center lg:m-auto">
             {navItems.map((item) => {
