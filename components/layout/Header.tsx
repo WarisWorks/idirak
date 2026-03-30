@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { disablePageScroll, enablePageScroll } from "scroll-lock";
 import Link from "next/link";
@@ -13,6 +13,7 @@ export default function Header() {
   const [openNavigation, setOpenNavigation] = useState(false);
   const [activeHash, setActiveHash] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const navigationRef = useRef<HTMLElement | null>(null);
   const { language, toggleLanguage } = useLanguage();
   const pathname = usePathname();
 
@@ -61,20 +62,44 @@ export default function Header() {
     return () => observer.disconnect();
   }, [navItems, isHomePage]);
 
+  useEffect(() => {
+    const navigationElement = navigationRef.current;
+    return () => {
+      enablePageScroll(navigationElement ?? undefined);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!openNavigation) return;
+
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const handleDesktopBreakpoint = (event: MediaQueryListEvent) => {
+      if (!event.matches) return;
+      setOpenNavigation(false);
+      enablePageScroll(navigationRef.current ?? undefined);
+    };
+
+    mediaQuery.addEventListener("change", handleDesktopBreakpoint);
+    return () => mediaQuery.removeEventListener("change", handleDesktopBreakpoint);
+  }, [openNavigation]);
+
+  const closeNavigation = () => {
+    setOpenNavigation(false);
+    enablePageScroll(navigationRef.current ?? undefined);
+  };
+
   const toggleNavigation = () => {
     if (openNavigation) {
-      setOpenNavigation(false);
-      enablePageScroll();
+      closeNavigation();
     } else {
       setOpenNavigation(true);
-      disablePageScroll();
+      disablePageScroll(navigationRef.current ?? undefined);
     }
   };
 
   const handleClick = () => {
     if (!openNavigation) return;
-    enablePageScroll();
-    setOpenNavigation(false);
+    closeNavigation();
   };
 
   const getNavHref = (url: string) => {
@@ -119,11 +144,14 @@ export default function Header() {
 
         {/* Navigation */}
         <nav
+          ref={navigationRef}
+          id="site-navigation"
+          data-scroll-lock-scrollable
           className={`${
             openNavigation ? "flex" : "hidden"
-          } fixed top-[4.75rem] left-0 right-0 bottom-0 z-[100] bg-n-8 lg:static lg:flex lg:ms-auto lg:me-auto lg:bg-transparent lg:z-auto overflow-auto`}
+          } absolute top-full left-0 right-0 z-40 h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-n-6 bg-n-8 lg:static lg:flex lg:h-auto lg:ms-auto lg:me-auto lg:overflow-visible lg:border-t-0 lg:bg-transparent lg:z-auto`}
         >
-          <div className="relative z-2 flex flex-col items-center w-full px-6 py-8 lg:flex-row lg:p-0 lg:w-auto lg:justify-center lg:m-auto">
+          <div className="relative z-50 flex min-h-full flex-col items-center w-full px-6 py-8 lg:min-h-0 lg:flex-row lg:p-0 lg:w-auto lg:justify-center lg:m-auto">
             {navItems.map((item) => {
               const isActive = isHomePage && item.url === activeHash;
               return (
@@ -197,6 +225,8 @@ export default function Header() {
           className="ms-auto lg:hidden p-2"
           onClick={toggleNavigation}
           aria-label="Toggle navigation"
+          aria-controls="site-navigation"
+          aria-expanded={openNavigation}
         >
           <svg className="w-6 h-5" viewBox="0 0 24 20">
             <rect
