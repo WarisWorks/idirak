@@ -39,6 +39,58 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  /* ===== SITE HEADER ===== */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #0E0C15;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .site-header-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 8px;
+  }
+
+  .site-header-logo img {
+    height: 32px;
+    width: auto;
+  }
+
+  .site-header-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(172, 127, 244, 0.1);
+    border: 1px solid rgba(172, 127, 244, 0.3);
+    border-radius: 8px;
+    color: #AC7FF4;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .site-header-back:hover {
+    background: rgba(172, 127, 244, 0.2);
+    border-color: rgba(172, 127, 244, 0.5);
+  }
+
+  .site-header-back svg {
+    width: 16px;
+    height: 16px;
+    transform: rotate(180deg);
+  }
+
   body {
     font-family: 'Alkatip Basma', 'Cairo', 'Amiri', serif;
     background: var(--paper);
@@ -532,6 +584,19 @@
 </style>
 </head>
 <body>
+
+<!-- SITE HEADER -->
+<header class="site-header">
+  <a href="https://idirak.com" class="site-header-logo">
+    <img src="https://idirak.com/assets/brainwave.svg" alt="Idirak">
+  </a>
+  <a href="https://idirak.com/articles" class="site-header-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+    ماقالىلەر
+  </a>
+</header>
 
 <!-- HERO -->
 <div class="hero">
