@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS — ئامازون ئۇلۇغ سان ھىسابلاش مۇلازىمىتى</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --paper: #faf7f2;
+    --amber: #f59e0b;
+    --ember: #dc4f2a;
+    --lapis: #1e3a5f;
+    --lapis-light: #2563eb;
+    --gold: #d4a017;
+    --sage: #4a7c59;
+    --muted: #6b7280;
+    --border: #e5ddd0;
+    --card: #ffffff;
+    --aws-orange: #FF9900;
+    --aws-dark: #232F3E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Amiri', serif;
+    background: var(--paper);
+    color: var(--ink);
+    direction: rtl;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--aws-dark);
+    color: white;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(255,153,0,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(30,58,95,0.3) 0%, transparent 60%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--aws-orange);
+    color: var(--aws-dark);
+    font-weight: 900;
+    font-size: 11px;
+    padding: 4px 16px;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 span {
+    color: var(--aws-orange);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    display: block;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--aws-orange);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+  }
+
+  /* ===== ORNAMENTAL DIVIDER ===== */
+  .divider {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 12px;
+    opacity: 0.6;
+  }
+
+  /* ===== LAYOUT ===== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== INTRO SECTION ===== */
+  .intro-section {
+    padding: 60px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--lapis);
+    margin-bottom: 8px;
+    border-right: 4px solid var(--aws-orange);
+    padding-right: 16px;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 32px;
+    padding-right: 20px;
+  }
+
+  /* ===== INFO CARDS ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--aws-orange);
+  }
+
+  .info-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .info-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--lapis);
+    margin-bottom: 8px;
+  }
+
+  .info-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ===== CATEGORY SECTIONS ===== */
+  .category-section {
+    padding: 48px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .category-emoji {
+    font-size: 36px;
+  }
+
+  .category-title-wrap h2 {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--aws-dark);
+  }
+
+  .category-title-wrap p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .service-count-badge {
+    margin-right: auto;
+    background: var(--aws-orange);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ===== SERVICE TABLE ===== */
+  .service-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .service-table thead {
+    background: var(--aws-dark);
+    color: white;
+  }
+
+  .service-table thead th {
+    padding: 14px 20px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .service-table thead th:first-child {
+    text-align: left;
+  }
+
+  .service-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .service-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .service-table tbody tr:hover {
+    background: #fff8f0;
+  }
+
+  .service-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+
+  .service-name {
+    font-weight: 700;
+    color: var(--aws-dark);
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .service-uyghur {
+    color: var(--lapis);
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .service-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-free { background: #d1fae5; color: #065f46; }
+  .tag-popular { background: #fef3c7; color: #92400e; }
+  .tag-enterprise { background: #ede9fe; color: #5b21b6; }
+
+  /* ===== SEPARATOR ===== */
+  .cat-separator {
+    height: 8px;
+    background: linear-gradient(90deg, var(--aws-orange), var(--aws-dark));
+    margin: 0;
+    opacity: 0.15;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    padding: 48px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .timeline-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .timeline-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .timeline-year {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--aws-orange);
+  }
+
+  .timeline-event {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--aws-dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 13px;
+    margin-top: 60px;
+  }
+
+  .footer strong {
+    color: var(--aws-orange);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero-stats { gap: 24px; }
+    .stat-num { font-size: 28px; }
+    .service-table td:nth-child(3) { display: none; }
+    .category-header { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">ئامازون تور مۇلازىمىتى</div>
+  <h1>AWS — <span>Amazon Web Services</span></h1>
+  <p class="hero-sub">دۇنيادىكى ئەڭ چوڭ بولۇت ھىسابلاش سۇپىسى — تولۇق ئۇيغۇرچە يېتەكلىمە</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">200+</span><span class="stat-label">مۇلازىمەت</span></div>
+    <div class="stat"><span class="stat-num">32</span><span class="stat-label">مىنتاقە</span></div>
+    <div class="stat"><span class="stat-num">102</span><span class="stat-label">ئاۋۇل زونا</span></div>
+    <div class="stat"><span class="stat-num">2006</span><span class="stat-label">قۇرۇلغان يىل</span></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="intro-section">
+  <h2 class="section-title">AWS دېگەن نېمە؟</h2>
+  <p class="section-desc">ئامازون تور مۇلازىمىتى (Amazon Web Services) توغرىسىدا تەپسىلىي چۈشەنچە</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="info-icon">☁️</span>
+      <h3>بولۇت ھىسابلاش سۇپىسى</h3>
+      <p>AWS — ئامازون شىركىتى تەرىپىدىن تەمىنلىنىدىغان دۇنيادىكى ئەڭ كەڭ تارقالغان بولۇت ھىسابلاش سۇپىسى. 2006-يىلى خىزمەتكە كىرگەن بولۇپ، ھازىر 200 دىن ئارتۇق مۇلازىمەتنى تەمىنلەيدۇ.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">🌍</span>
+      <h3>دۇنيا كۆلىمىدىكى تارماق</h3>
+      <p>AWS نىڭ 32 جۇغراپىيىلىك مىنتاقىسى بولۇپ، 102 ئاۋۇل زونىسى بار. بۇ دۇنيانىڭ ھەر قايسى جايىدىكى مىليوندىن ئارتۇق كاسىپخانا، سىتارتاپ ۋە ھۆكۈمەت تەشكىلاتلىرىنى خىزمەت كۆرسىتىدۇ.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">💡</span>
+      <h3>نېمىشقا AWS ئىشلىتىلىدۇ؟</h3>
+      <p>AWS ئارقىلىق ئۆز سېرۋىرىڭىزنى سېتىۋالماي تۇرۇپ، ئىنتېرنېت ئارقىلىق ھىسابلاش كۈچى، ساقلاش بوشلۇقى ۋە يەنە كۆپلىگەن مۇلازىمەتلەردىن پايدىلانغىلى بولىدۇ. ياللاش ئۈچۈن تۆلەيسىز — ئىشلىتىلگىنى ئۈچۈن تۆلەيسىز.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">🏆</span>
+      <h3>بازار ئورنى</h3>
+      <p>AWS دۇنيا بولۇت ھىسابلاش بازىرىنىڭ 32% نى ئىگىلەيدۇ. Netflix, Airbnb, NASA, Samsung قاتارلىق مىڭلىغان چوڭ شىركەتلەر AWS نى ئاساس قىلىدۇ.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">💰</span>
+      <h3>باھا مودېلى</h3>
+      <p>«ئىشلىتىشكە قاراپ تۆلە» (Pay-as-you-go) مودېلى ئاساسىدا ئىشلەيدۇ. بوش سىننامىلىق قەۋەت (Free Tier) مەۋجۇت — يېڭى ئوقۇغۇچىلار ئايلىق چەكتە ھەقسىز سىناپ كۆرەلەيدۇ.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">🔐</span>
+      <h3>بىخەتەرلىك</h3>
+      <p>AWS دۇنيانىڭ ئەڭ يۇقىرى دەرىجىدىكى بىخەتەرلىك تەلەپلىرىگە ماسلاشقان. ISO 27001, SOC 2, PCI-DSS قاتارلىق 90 دىن ئارتۇق مۇپەتتىشلىكنى ئۆتكەن.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 1. COMPUTE ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">🖥️</div>
+    <div class="category-title-wrap">
+      <h2>ھىسابلاش مۇلازىمەتلىرى — Compute</h2>
+      <p>Compute Services — ھىسابلاش كۈچى ۋە سېرۋىر مۇلازىمەتلىرى</p>
+    </div>
+    <span class="service-count-badge">13 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">Amazon EC2</td><td class="service-uyghur">ئېلاستىك ھىسابلاش بۇلۇتى</td><td class="service-desc">بولۇت ئىچىدىكى مەيدانلاشقان ۋىرتۇئال سېرۋىر. ھەر خىل OS ۋە دونالار قوللىنىلىدۇ.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Lambda</td><td class="service-uyghur">سېرۋىرسىز ئىجرا</td><td class="service-desc">كودنى سېرۋىر باشقۇرماي ئىجرا قىلالايسىز. پەقەت ئىجرا بولغان ۋاقىت ئۈچۈن تۆلەيسىز.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon ECS</td><td class="service-uyghur">كونتاينىر بەلگىلەش مۇلازىمىتى</td><td class="service-desc">Docker كونتاينىرلىرىنى بۇلۇتتا باشقۇرۇش ۋە ئىجرا قىلىش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon EKS</td><td class="service-uyghur">Kubernetes باشقۇرۇش</td><td class="service-desc">Kubernetes كونتاينىرلىرىنى AWS تا باشقۇرۇش. مىقياسلاشقا قولايلىق.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Fargate</td><td class="service-uyghur">سېرۋىرسىز كونتاينىر</td><td class="service-desc">سېرۋىرنى باشقۇرماي كونتاينىر ئىجرا قىلىش. ECS/EKS بىلەن ئىشلەيدۇ.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Lightsail</td><td class="service-uyghur">ئاددىي VPS مۇلازىمىتى</td><td class="service-desc">يېڭى باشلاپقىلار ئۈچۈن ئاددىي ۋىرتۇئال سېرۋىر. مۇقىم ئايلىق باھا.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+      <tr><td class="service-name">AWS Batch</td><td class="service-uyghur">تۈركۈمدىكى ئىجرا</td><td class="service-desc">كۆپ مىقداردىكى توپلام ۋەزىپىلىرىنى ئاپتوماتىك باشقۇرۇش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon EC2 Auto Scaling</td><td class="service-uyghur">ئاپتوماتىك كۆپەيتىش</td><td class="service-desc">تەلەپكە قاراپ EC2 مىسالىنى ئاپتوماتىك كۆپەيتىش ياكى ئازايتىش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Elastic Beanstalk</td><td class="service-uyghur">ئاددىي يايدۇرۇش</td><td class="service-desc">كودنى يۈكلەش بىلەنلا ئاپپلىكاتسىيەنى ئاپتوماتىك يايدۇرۇش.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+      <tr><td class="service-name">Amazon AppRunner</td><td class="service-uyghur">ئاپپ ئىجرا مۇلازىمىتى</td><td class="service-desc">كونتاينىر ياكى كود ئامبىرىدىن بىۋاسىتە تور ئاپپلىكاتسىيە يايدۇرۇش.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+      <tr><td class="service-name">AWS Outposts</td><td class="service-uyghur">يەرلىك AWS</td><td class="service-desc">AWS ئۇسكۇنىسىنى ئۆز سانلىق مەلۇمات مەركىزىڭىزگە ئورنىتىش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Wavelength</td><td class="service-uyghur">5G تور ھىسابلاش</td><td class="service-desc">5G تار مىنتاقىسىدا تۆۋەن كېچىكىشلىك ئاپپلىكاتسىيەلەرنى ئىجرا.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Local Zones</td><td class="service-uyghur">يەرلىك زونا</td><td class="service-desc">AWS نى ئاخىرقى ئىشلەتكۈچىگە يېقىنلاشتۇرۇش ئۈچۈن يەرلىك ھىسابلاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 2. STORAGE ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">💾</div>
+    <div class="category-title-wrap">
+      <h2>ساقلاش مۇلازىمەتلىرى — Storage</h2>
+      <p>Storage Services — سانلىق مەلۇماتلارنى ساقلاش ۋە باشقۇرۇش</p>
+    </div>
+    <span class="service-count-badge">9 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">Amazon S3</td><td class="service-uyghur">ئوبيېكت ساقلاش</td><td class="service-desc">ئىنتېرنېتتىن ھەر قانداق ۋاقىتتا ئىلىش مۇمكىن بولغان ئۇزۇنچاق ئوبيېكت ساقلاش. ۋېبسايت، رەسىم، ۋىدىيو قاتارلىقلار.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon EBS</td><td class="service-uyghur">بلوك ساقلاش</td><td class="service-desc">EC2 غا باغلىنىدىغان يۇقىرى ئىقتىدارلىق دىسك. مالىيە ۋە سانلىق مەلۇمات بازىسى ئۈچۈن.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon EFS</td><td class="service-uyghur">ئورتاق ھۆججەت سىستېمىسى</td><td class="service-desc">كۆپ EC2 مىسالى ئورتاق ئىشلىتەلەيدىغان ئورتاق NFS ھۆججەت سىستېمىسى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon S3 Glacier</td><td class="service-uyghur">مۇزلانغان ئارخىپ</td><td class="service-desc">ئارزانغا ئۇزۇن مۇددەت ساقلاش. نادىر ئىلىنىدىغان مالىيە ئارخىپى ئۈچۈن.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Storage Gateway</td><td class="service-uyghur">يەرلىك-بولۇت كۆۋرۈكى</td><td class="service-desc">يەرلىك سانلىق مەلۇمات مەركىزى بىلەن AWS ساقلاش ئوتتۇرىسىدىكى كۆۋرۈك.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Backup</td><td class="service-uyghur">مەركەزلەشكەن زاپاس</td><td class="service-desc">AWS مۇلازىمەتلىرى ئارقىلىق سانلىق مەلۇماتلارنى مەركەزلەشكەن شەكىلدە زاپاس ئالىش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon FSx</td><td class="service-uyghur">ئالاھىدە ھۆججەت سىستېمىسى</td><td class="service-desc">Windows File Server, Lustre, NetApp ONTAP قاتارلىق ئالاھىدە ھۆججەت سىستېمىلىرى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Snow Family</td><td class="service-uyghur">قار ئائىلىسى ئۇسكۇنىلىرى</td><td class="service-desc">Snowball, Snowcone, Snowmobile — چوڭ سانلىق مەلۇماتنى جىسمانىي كۆچۈرۈش ئۈچۈن.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS DataSync</td><td class="service-uyghur">سانلىق مەلۇمات ماسقەدەملىشى</td><td class="service-desc">يەرلىك ساقلاش مەنبەلىرىدىن AWS غا تېز ۋە بىخەتەر ئۆتكۈزۈش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 3. DATABASE ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">🗄️</div>
+    <div class="category-title-wrap">
+      <h2>سانلىق مەلۇمات بازىسى — Database</h2>
+      <p>Database Services — ئوچۇق ۋە نىشانلانغان سانلىق مەلۇمات ساقلاش ھەل قىلىشلار</p>
+    </div>
+    <span class="service-count-badge">12 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">Amazon RDS</td><td class="service-uyghur">ئالاقىلىق سانلىق مەلۇمات مۇلازىمىتى</td><td class="service-desc">MySQL, PostgreSQL, Oracle, SQL Server قاتارلىق ئالاقىلىق سانلىق مەلۇمات بازىسىنى باشقۇرۇش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Aurora</td><td class="service-uyghur">يۇقىرى ئىقتىدارلىق DB</td><td class="service-desc">MySQL ۋە PostgreSQL بىلەن ماسلاشقان، MySQL دىن 5 ھەسسە، PostgreSQL دىن 3 ھەسسە تېز.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon DynamoDB</td><td class="service-uyghur">NoSQL كىلتى-قىممەت بازىسى</td><td class="service-desc">تولۇق باشقۇرۇلىدىغان NoSQL، مىللىسېكوندلۇق كېچىكىشلىك، مىليارد قاتار ساقلايالايدۇ.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon ElastiCache</td><td class="service-uyghur">ئىچكى خاتىرە تۇرۇق يادرو</td><td class="service-desc">Redis ۋە Memcached ئارقىلىق يۇقىرى ئىقتىدارلىق ئىچكى خاتىرە تۇرۇق يادرو.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Redshift</td><td class="service-uyghur">سانلىق مەلۇمات ئامبىرى</td><td class="service-desc">پېتابايتلارچە سانلىقنى ئانالىز قىلىدىغان بولۇت سانلىق مەلۇمات ئامبىرى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Neptune</td><td class="service-uyghur">گراف سانلىق مەلۇمات بازىسى</td><td class="service-desc">ئىلمى ئالاقە ۋە توردىكى سانلىقلار ئۈچۈن گراف سانلىق مەلۇمات بازىسى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon DocumentDB</td><td class="service-uyghur">ھۆججەت DB</td><td class="service-desc">MongoDB بىلەن ماسلاشقان باشقۇرۇلىدىغان ھۆججەت سانلىق مەلۇمات بازىسى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Keyspaces</td><td class="service-uyghur">Apache Cassandra مۇلازىمىتى</td><td class="service-desc">Apache Cassandra بىلەن ماسلاشقان باشقۇرۇلىدىغان NoSQL مۇلازىمىتى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Timestream</td><td class="service-uyghur">ۋاقىت يۈرىكى DB</td><td class="service-desc">IoT ۋە IoT سانلىقلىرى ئۈچۈن ۋاقىت بويىچە سانلىق مەلۇمات بازىسى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon QLDB</td><td class="service-uyghur">ئومۇم دەپتەر DB</td><td class="service-desc">ئۆزگەرتكىلى بولمايدىغان تارىخ يازمىسى بار بايقاشقا ئاسان دەپتەر.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Database Migration</td><td class="service-uyghur">DB كۆچۈرۈش مۇلازىمىتى</td><td class="service-desc">سانلىق مەلۇمات بازىسىنى يەرلىكتىن AWS غا كۆچۈرۈش. توختىماي ئىشلەشنى ساقلايدۇ.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon MemoryDB</td><td class="service-uyghur">ئىچكى خاتىرە DB</td><td class="service-desc">Redis بىلەن ماسلاشقان، بىخەتەر ساقلاش بار يۇقىرى ئىقتىدارلىق سانلىق مەلۇمات بازىسى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 4. NETWORKING ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">🌐</div>
+    <div class="category-title-wrap">
+      <h2>تور ۋە مەزمۇن يەتكۈزۈش — Networking & CDN</h2>
+      <p>Networking & Content Delivery — بىخەتەر تور ئارقىلىق باغلىنىش</p>
+    </div>
+    <span class="service-count-badge">11 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">Amazon VPC</td><td class="service-uyghur">ئەيرىم ئەمەلىي بولۇت تورى</td><td class="service-desc">AWS ئىچىدە خۇسۇسىي بولۇت تورى قۇرۇش. ئۆزىڭىز بەلگىلىگەن IP ئادرىس، يول دەسۋۈرى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon CloudFront</td><td class="service-uyghur">مەزمۇن يەتكۈزۈش تورى</td><td class="service-desc">دۇنيا كۆلىمىدىكى CDN. ۋېبسايت ۋە API نى ئاخىرقى ئىشلەتكۈچىگە تېز يەتكۈزىدۇ.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Route 53</td><td class="service-uyghur">دومىن ئات سىستېمىسى</td><td class="service-desc">يۇقىرى ئىشلىنىشلىك DNS مۇلازىمىتى. دومىن نامنى باشقۇرۇش ۋە يول ئۆتكۈزۈش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Elastic Load Balancing</td><td class="service-uyghur">يۈك تارقىتىش</td><td class="service-desc">كىرىم تور ئېقىمىنى كۆپ EC2 مىسالىغا ئاپتوماتىك تارقىتىش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Direct Connect</td><td class="service-uyghur">بىۋاسىتە باغلىنىش</td><td class="service-desc">يەرلىك سانلىق مەلۇمات مەركىزىدىن AWS غا بىۋاسىتە خۇسۇسىي تور لىنىيىسى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS VPN</td><td class="service-uyghur">ئەمەلىي خۇسۇسىي تور</td><td class="service-desc">يەرلىك تار بىلەن AWS VPC نى بىخەتەر VPN ئۈستىدىن باغلاش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Transit Gateway</td><td class="service-uyghur">تور ئۆتكۈزۈش دەرۋازىسى</td><td class="service-desc">كۆپ VPC ۋە يەرلىك تارلارنى مەركەزلەشكەن قايرا ئۆتكۈزۈش نۇقتىسى ئارقىلىق باغلاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Global Accelerator</td><td class="service-uyghur">گلوبال تېزلەتكۈچ</td><td class="service-desc">AWS گلوبال تورى ئارقىلىق ئاپپلىكاتسىيەگە يولنى يۇقىرى ئىقتىدارغا ئۆتكۈزۈش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS PrivateLink</td><td class="service-uyghur">خۇسۇسىي باغلىنىش</td><td class="service-desc">ئىنتېرنېتنى ئاشماي تۇرۇپ VPC بىلەن مۇلازىمەتلەرنى بىخەتەر باغلاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS App Mesh</td><td class="service-uyghur">ئاپپ تور توقۇمى</td><td class="service-desc">مىكروخىزمەتلەرنىڭ ئوتتۇرىسىدىكى ئالاقىنى كۆزىتىش ۋە كونترول قىلىش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon API Gateway</td><td class="service-uyghur">API دەرۋازىسى</td><td class="service-desc">REST ۋە WebSocket API نى قۇرۇش، يايدۇرۇش ۋە باشقۇرۇش مۇلازىمىتى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 5. AI / ML ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">🤖</div>
+    <div class="category-title-wrap">
+      <h2>سۈنئىي ئىدراك ۋە ماشىنا ئۆگىنىشى — AI & ML</h2>
+      <p>Artificial Intelligence & Machine Learning — ئەقلىي ئىدراك مۇلازىمەتلىرى</p>
+    </div>
+    <span class="service-count-badge">18 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">Amazon SageMaker</td><td class="service-uyghur">ML مودېل قۇرۇش سۇپىسى</td><td class="service-desc">ماشىنا ئۆگىنىش مودېللىرىنى قۇرۇش، تەربىيىلەش ۋە يايدۇرۇشنىڭ تولۇق سۇپىسى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Rekognition</td><td class="service-uyghur">رەسىم ۋە ۋىدىيو تەھلىلى</td><td class="service-desc">رەسىم ۋە ۋىدىيودىن ئوبيېكت، شەخس، تىلغا ئالغان نەرسىلەرنى بايقاش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Comprehend</td><td class="service-uyghur">تېكىست تەھلىلى</td><td class="service-desc">تىل بايقاش، سىز تەھلىلى، كاتېگورىيەلەش قاتارلىق NLP مۇلازىمەتلىرى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Polly</td><td class="service-uyghur">تېكىستتىن ئاۋازغا</td><td class="service-desc">تېكىستنى ئادەمگە ئوخشاش ئاۋازغا ئايلاندۇرۇش. كۆپ تىل قوللانغان.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Transcribe</td><td class="service-uyghur">ئاۋازنى تېكىستكە</td><td class="service-desc">ئاۋازنى ئاپتوماتىك تەرجىمە قىلىپ تېكىستكە ئايلاندۇرۇش (ASR).</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Translate</td><td class="service-uyghur">تىل تەرجىمىسى</td><td class="service-desc">75+ تىل ئوتتۇرىسىدا يۇقىرى ئىقتىدارلىق ماشىنا تەرجىمىسى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Lex</td><td class="service-uyghur">سۆھبەت ئىنتېرپىرىتاتورى</td><td class="service-desc">ئاۋاز ۋە تېكىست بىلەن ئىشلەيدىغان چاتبوت قۇرۇش مۇلازىمىتى (Alexa تېخنىكىسى).</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Kendra</td><td class="service-uyghur">ئەقلىي ئىزدەش</td><td class="service-desc">ML ئارقىلىق كارخانا ئىچىدىكى سانلىقلارنى ئەقلىي ئىزدەش مۇلازىمىتى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Personalize</td><td class="service-uyghur">شەخسلەشتۈرۈش تاۋسىيىسى</td><td class="service-desc">Netflix، Amazon قاتارلىق تاۋسىيە سىستېمىسى قۇرۇشنى ئاسانلاشتۇرىدۇ.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Forecast</td><td class="service-uyghur">ۋاقىت يۈرىكى مۆلچەرى</td><td class="service-desc">تارىخ سانلىقلارغا ئاساسەن كەلگۈسى تەلەپنى مۆلچەرلەش ML مۇلازىمىتى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Fraud Detector</td><td class="service-uyghur">ئالدامچىلىق بايقاش</td><td class="service-desc">ML ئارقىلىق ئىنتېرنېتتىكى توسۇقلۇق ۋە ئالدامچىلىق ھەرىكەتلەرنى بايقاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Textract</td><td class="service-uyghur">ھۆججەتتىن سانلىق چىقىرىش</td><td class="service-desc">PDF، رەسىم ۋە ئىزلىنىش ھۆججىتىدىن تېكىست ۋە جەدۋەلنى ئاپتوماتىك چىقىرىش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Lookout</td><td class="service-uyghur">ML بىلەن ئالامەت بايقاش</td><td class="service-desc">ML ئارقىلىق سانائەت ئۈسكۈنىلىرىدىكى نورمىدىن چىققان ئالامەتلەرنى بايقاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS DeepLens</td><td class="service-uyghur">ML كامېرا ئۈسكۈنىسى</td><td class="service-desc">ML نى قوللايدىغان ۋىدىيو كامېرا ئۈسكۈنىسى — ئوقۇتۇش ئۈچۈن.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+      <tr><td class="service-name">AWS DeepRacer</td><td class="service-uyghur">ML ئاپتوماشىنا سىنامىسى</td><td class="service-desc">تولۇق ئاپتوماتىك يۈرۈشلۈك ئاپتوماشىنا ئارقىلىق ئەتراپىنى تونۇش ML ئۆگىنىش.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+      <tr><td class="service-name">Amazon Bedrock</td><td class="service-uyghur">ئاساسلىق AI مودېل سۇپىسى</td><td class="service-desc">Claude، Llama، Titan قاتارلىق چوڭ تىل مودېللىرىنى API ئارقىلىق ئىشلىتىش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Q</td><td class="service-uyghur">AI ياردەمچى</td><td class="service-desc">AWS نىڭ ئامالغا ئاشقان AI ياردەمچىسى — كود يېزىش، ئاختۇرۇش، تەھلىل.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Panorama</td><td class="service-uyghur">يەرلىك CV مۇلازىمىتى</td><td class="service-desc">ئۈسكۈنىگە كومپيۇتېر كۆرۈش ML مودېللىرىنى ئورنىتىش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 6. SECURITY ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">🔐</div>
+    <div class="category-title-wrap">
+      <h2>بىخەتەرلىك ۋە ماس كىلىش — Security & Compliance</h2>
+      <p>Security, Identity & Compliance — كىملىك ئىسپاتلاش ۋە بىخەتەرلىك ئاساسى</p>
+    </div>
+    <span class="service-count-badge">14 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">AWS IAM</td><td class="service-uyghur">كىملىك ۋە مۇناسىۋەت باشقۇرۇش</td><td class="service-desc">AWS مۇلازىمەتلىرىگە كىرىش ھوقۇقى ۋە كىملىكنى باشقۇرۇش. ئەڭ ئاساسلىق مۇلازىمەت.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS KMS</td><td class="service-uyghur">كىلىت باشقۇرۇش مۇلازىمىتى</td><td class="service-desc">سانلىق مەلۇماتلارنى شىفىرلاش ئۈچۈن ئىشلىتىلىدىغان مەخپى كىلىتلەرنى قۇرۇش ۋە باشقۇرۇش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS WAF</td><td class="service-uyghur">تور ئاپپ بوسۇغىسى</td><td class="service-desc">ھۇجۇم ۋە نورمىدىن چىققان تور ئېقىمىدىن قوغداش ئۈچۈن تور قۇرالى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Shield</td><td class="service-uyghur">DDoS قوغداش</td><td class="service-desc">تارماق ھۇجۇمدىن قوغداش — Standard (ھەقسىز) ۋە Advanced دەرىجىسى بار.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon GuardDuty</td><td class="service-uyghur">تەھدىت بايقاش</td><td class="service-desc">ML ئارقىلىق AWS ھېساباتىنى كۈزىتىش، نورمىدىن چىققان ھەرىكەتلەرنى بايقاش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Security Hub</td><td class="service-uyghur">بىخەتەرلىك مەركىزى</td><td class="service-desc">AWS بىخەتەرلىك تاپقۇچلىرىدىن كەلگەن ئاگاھلاندۇرۇشلارنى مەركەزلەشتۈرۈش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Inspector</td><td class="service-uyghur">يوچۇق تەكشۈرگۈچى</td><td class="service-desc">EC2 ۋە كونتاينىرلاردىكى بىخەتەرلىك يوچۇقلىرىنى ئاپتوماتىك بايقاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Macie</td><td class="service-uyghur">سەزگۈر سانلىق بايقاشى</td><td class="service-desc">S3 دىكى شەخسىي ۋە سەزگۈر سانلىقلارنى ML ئارقىلىق بايقاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Secrets Manager</td><td class="service-uyghur">مەخپىيات باشقۇرۇش</td><td class="service-desc">API كىلىتى، پارول قاتارلىق مەخپىيات سانلىقلارنى بىخەتەر ساقلاش ۋە ئايلاندۇرۇش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Certificate Manager</td><td class="service-uyghur">SSL سەنەد باشقۇرۇش</td><td class="service-desc">HTTPS ئۈچۈن SSL/TLS سەنەدلەرنى ھەقسىز تەمىنلەش ۋە ئاپتوماتىك يېڭىلاش.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+      <tr><td class="service-name">AWS CloudTrail</td><td class="service-uyghur">ئىز تىزىمى</td><td class="service-desc">AWS ھېسابىتىدىكى بارلىق ھەرىكەتلەرنىڭ تارىخىنى يازىش ۋە كۆزىتىش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Config</td><td class="service-uyghur">مۇلازىمەت كونفىگۇراتسىيە</td><td class="service-desc">AWS مۇلازىمىتىنىڭ كونفىگۇراتسىيە ئۆزگىرىشىنى كۆزىتىش ۋە باھالاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon Cognito</td><td class="service-uyghur">ئىشلەتكۈچى كىملىك سۇپىسى</td><td class="service-desc">ئاپپلىكاتسىيەگە ئىشلەتكۈچى تىزىملىتىش، كىرىش ۋە OAuth باشقۇرۇشى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Organizations</td><td class="service-uyghur">ھېسابات تەشكىلاتى</td><td class="service-desc">كۆپ AWS ھېساباتىنى مەركەزلەشتۈرۈپ باشقۇرۇش ۋە سىياسەت بەلگىلەش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 7. DEVELOPER TOOLS ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">🛠️</div>
+    <div class="category-title-wrap">
+      <h2>تەرەققىياتچى قۇراللىرى — Developer Tools</h2>
+      <p>Developer Tools — كود يازىش، سىناق ۋە يايدۇرۇش</p>
+    </div>
+    <span class="service-count-badge">10 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">AWS CodeCommit</td><td class="service-uyghur">Git كود ئامبىرى</td><td class="service-desc">AWS تا بارلىغان بىخەتەر كود ئامبىرى. Git بىلەن پۈتۈنلەي ماسلاشقان.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+      <tr><td class="service-name">AWS CodeBuild</td><td class="service-uyghur">كود ئامالغا ئاشۇرۇش</td><td class="service-desc">كودنى ئاپتوماتىك قۇرۇش، سىناق ۋە پاكېت تاياقلاش CI/CD ئۈسكۈنىسى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS CodeDeploy</td><td class="service-uyghur">كود يايدۇرۇش</td><td class="service-desc">EC2, Lambda ۋە يەرلىك سېرۋىرلارغا كودنى ئاپتوماتىك يايدۇرۇش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS CodePipeline</td><td class="service-uyghur">CI/CD تىزىمى</td><td class="service-desc">CI/CD تىزىمىنى ئاپتوماتىك باشقۇرۇش — CommitBuild → Test → Deploy.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Cloud9</td><td class="service-uyghur">بولۇت تور IDE</td><td class="service-desc">توغرىدان توغرى توراقتىن كود يازالايدىغان IDE. Lambda نى بىۋاسىتە سىنىقلىيالايدۇ.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+      <tr><td class="service-name">AWS CloudShell</td><td class="service-uyghur">بولۇت قوماندا تىزىمى</td><td class="service-desc">AWS كونسۇلىدىن بىۋاسىتە ئىشلىتىلىدىغان بولۇت تىزىم كومانداسى. AWS CLI قۇرۇلغان.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+      <tr><td class="service-name">AWS X-Ray</td><td class="service-uyghur">ئاپپ ئىز ئىزدىگۈچى</td><td class="service-desc">ئاپپلىكاتسىيەنىڭ ئىقتىدارىنى ئەزمە ئىزدىگۈچى بىلەن تەھلىل قىلىش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS CDK</td><td class="service-uyghur">بولۇت تەرەققىيات كومپلىكى</td><td class="service-desc">TypeScript, Python ئارقىلىق AWS مۇلازىمەتلىرىنى كود شەكلىدە ئانىقلاش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS SAM</td><td class="service-uyghur">سېرۋىرسىز ئاپپلىكاتسىيە مودېلى</td><td class="service-desc">Lambda، API Gateway قاتارلىق سېرۋىرسىز مۇلازىمەتلەرنى يەرلىك سىناقلاش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon CodeCatalyst</td><td class="service-uyghur">تەرەققىيات سۇپىسى</td><td class="service-desc">بارلىق CI/CD، كود باشقۇرۇش ۋە تىمنى بىر جايدا باشقۇرۇش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 8. ANALYTICS ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">📊</div>
+    <div class="category-title-wrap">
+      <h2>ئانالىز ۋە چوڭ سانلىق مەلۇمات — Analytics & Big Data</h2>
+      <p>Analytics — سانلىق مەلۇماتلارنى چۈشىنىش ۋە قىممەت چىقىرىش</p>
+    </div>
+    <span class="service-count-badge">12 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">Amazon Athena</td><td class="service-uyghur">SQL ئارقىلىق S3 سوئالى</td><td class="service-desc">S3 دىكى سانلىقلارنى سېرۋىرسىز SQL بىلەن تەلىقسىز سوئال قىلالايسىز.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Kinesis</td><td class="service-uyghur">يىلتىز ئاقىم تەھلىلى</td><td class="service-desc">مىليونلارچە ئىزدەش، تىكلىق ئاقىم سانلىقلىرىنى يىغىش ۋە تەھلىل.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon EMR</td><td class="service-uyghur">چوڭ سانلىق مەلۇمات پلاتفورمى</td><td class="service-desc">Spark, Hadoop, Hive قاتارلىق چوڭ سانلىق مەلۇمات قوراللىرىنى بۇلۇتتا ئىجرا.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Glue</td><td class="service-uyghur">ETL مۇلازىمىتى</td><td class="service-desc">سانلىقلارنى تارتىپ، يانلاپ، يۈكلەش (ETL) سېرۋىرسىز خىزمەتلىرى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon QuickSight</td><td class="service-uyghur">BI ۋە بىلدۈرگۈچ</td><td class="service-desc">AI ئىشلىتىلگەن بولۇت ئاساسلىق ئىشلەتمە ئىدراك ۋە ۋىزۇئالىزاتسىيە.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Data Exchange</td><td class="service-uyghur">سانلىق مەلۇمات ئالماشتۇرۇش</td><td class="service-desc">AWS تا تاشقى تەرەپ سانلىق مەلۇمات ئامبارلىرىنى ئابونى ۋە ئىشلىتىش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon OpenSearch</td><td class="service-uyghur">OpenSearch مۇلازىمىتى</td><td class="service-desc">ئىزدەش، كۆزىتىش ۋە تىزىم تەھلىلى ئۈچۈن OpenSearch بولۇت مۇلازىمىتى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Lake Formation</td><td class="service-uyghur">سانلىق مەلۇمات كۆلى</td><td class="service-desc">سانلىق مەلۇمات كۆلىنى قۇرۇش، بىخەتەرلىك ۋە كىرىش ھوقۇقى باشقۇرۇش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon MSK</td><td class="service-uyghur">باشقۇرۇلىدىغان Kafka</td><td class="service-desc">Apache Kafka نى بۇلۇتتا باشقۇرۇش. ئاقىم سانلىقلار تىزمىسى ئۈچۈن.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Clean Rooms</td><td class="service-uyghur">بىخەتەر ئورتاق تەھلىل</td><td class="service-desc">ئوچۇق سانلىق مەلۇمات ئالماشتۇرماي تۇرۇپ ھەمكارلاشتا تەھلىل قىلىش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon DataZone</td><td class="service-uyghur">سانلىق مەلۇمات كاتالوگى</td><td class="service-desc">تەشكىلات ئىچىدىكى سانلىقلارنى بايقاش، باشقۇرۇش ۋە ئورتاقلىشىش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Entity Resolution</td><td class="service-uyghur">سانلىق مەلۇمات ئوخشاشلىق</td><td class="service-desc">ئوخشاش ئوبيېكتلارنى كۆپ سانلىق مەلۇمات مەنبەسىدىن بايقاش ۋە باغلاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 9. MESSAGING ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">📨</div>
+    <div class="category-title-wrap">
+      <h2>ئۇچۇر ۋە ئىنتىگراتسىيە — Messaging & Integration</h2>
+      <p>Application Integration — مۇلازىمەتلەرنى باغلاش ۋە ئۇچۇر يوللاش</p>
+    </div>
+    <span class="service-count-badge">8 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">Amazon SQS</td><td class="service-uyghur">ئۇچۇر نۆۋەت مۇلازىمىتى</td><td class="service-desc">مۇلازىمەتلەر ئوتتۇرىسىدىكى ئۇچۇر نۆۋىتى. مۇلازىمەتلەر ئايرىم ئىشلىيەلەيدۇ.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon SNS</td><td class="service-uyghur">ئاگاھلاندۇرۇش ئەۋەتىش</td><td class="service-desc">ئابونى-نەشر مودېلى ئارقىلىق SMS، Email، Push ئاگاھلاندۇرۇش ئەۋەتىش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon EventBridge</td><td class="service-uyghur">ئىش-ھەرىكەت شىنى</td><td class="service-desc">AWS، SaaS ئاپپ ۋە ئۆزگەرتكۈچى مۇلازىمەتلەر ئارىسىدىكى ۋەقە يۈرۈتكۈچى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Step Functions</td><td class="service-uyghur">خىزمەت ئاقىمى ئورتاقلاشتۇرۇش</td><td class="service-desc">Lambda ۋە AWS مۇلازىمەتلىرىنى بىر تىزىملىك ئاپتومات ئىشلەتكۈچى ئارقىلىق باغلاش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon MQ</td><td class="service-uyghur">باشقۇرۇلىدىغان ئۇچۇر تىزمىسى</td><td class="service-desc">ActiveMQ ۋە RabbitMQ نى بۇلۇتتا باشقۇرۇش مۇلازىمىتى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">Amazon SES</td><td class="service-uyghur">ئىلخام ئالاقىسى مۇلازىمىتى</td><td class="service-desc">كۆپ مىقداردىكى ئىلخام يوللاش ئۈچۈن بولۇت ئاساسلىق Email خىزمىتى.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">Amazon Pinpoint</td><td class="service-uyghur">كۆپ قانال ئالاقىسى</td><td class="service-desc">Email، SMS، Push، In-App ئارقىلىق ئىشلەتكۈچىلەرگە نىشانلىق ئۇچۇر يوللاش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS AppFlow</td><td class="service-uyghur">SaaS سانلىق مەلۇمات ئاقىمى</td><td class="service-desc">Salesforce, Slack, Google Analytics قاتارلىق SaaS دىن AWS غا سانلىق مەلۇمات ئاقىمى.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cat-separator"></div>
+
+<!-- ===== 10. MANAGEMENT ===== -->
+<div class="category-section">
+  <div class="category-header">
+    <div class="category-emoji">⚙️</div>
+    <div class="category-title-wrap">
+      <h2>باشقۇرۇش ۋە كۆزىتىش — Management & Monitoring</h2>
+      <p>Management & Governance — AWS مۇلازىمەتلىرىنى كۆزىتىش ۋە باشقۇرۇش</p>
+    </div>
+    <span class="service-count-badge">10 مۇلازىمەت</span>
+  </div>
+  <table class="service-table">
+    <thead>
+      <tr>
+        <th>مۇلازىمەت ئىسمى</th>
+        <th>ئۇيغۇرچە ئىسمى</th>
+        <th>تەپسىلاتى</th>
+        <th>تۈرى</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="service-name">Amazon CloudWatch</td><td class="service-uyghur">بولۇت كۆزىتىش</td><td class="service-desc">AWS مۇلازىمەتلىرىنىڭ كۆرسەتكۈچ، تىزىم ۋە ئاگاھلاندۇرۇشلىرىنى مەركەزلەشتۈرۈپ كۆزىتىش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS CloudFormation</td><td class="service-uyghur">ئاساسلىق قۇرۇلما كودى</td><td class="service-desc">YAML/JSON ئارقىلىق AWS مۇلازىمەتلىرىنى كود شەكلىدە ئانىقلاش ۋە يايدۇرۇش (IaC).</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Systems Manager</td><td class="service-uyghur">سىستېم باشقۇرۇش</td><td class="service-desc">EC2 ۋە يەرلىك سېرۋىرلارنى باشقۇرۇش، پاچ يۈكلەش ۋە كونفىگۇراتسىيە يولغا قويۇش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Control Tower</td><td class="service-uyghur">كۆپ ھېسابات باشقۇرۇش</td><td class="service-desc">كۆپ AWS ھېساباتىنى بىخەتەر ۋە ماس كىلىدىغان شەكىلدە قۇرۇش ۋە باشقۇرۇش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Trusted Advisor</td><td class="service-uyghur">ئىشەنچلىك مەسلىھەتچى</td><td class="service-desc">AWS ئىشلىتىشىڭىزنى تەھلىل قىلىپ ئىقتىدار، باھا، بىخەتەرلىك تەۋسىيەلىرى بېرىدۇ.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Cost Explorer</td><td class="service-uyghur">چىقىم تەھلىلى</td><td class="service-desc">AWS خارجىيىتىنى كۆرسەتكۈچ ۋىزۇئالىزاتسىيە ئارقىلىق تەھلىل قىلىش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Budgets</td><td class="service-uyghur">بودجىت باشقۇرۇش</td><td class="service-desc">AWS خارجىيىتى ئۈچۈن بودجىت بەلگىلەش ۋە چەك ئاشقاندا ئاگاھلاندۇرۇش.</td><td><span class="tag tag-popular">مەشھۇر</span></td></tr>
+      <tr><td class="service-name">AWS Service Catalog</td><td class="service-uyghur">مۇلازىمەت كاتالوگى</td><td class="service-desc">IT تەرىپىدىن تەستىقلانغان مۇلازىمەتلەر كاتالوگىنى تەشكىلات ئۈچۈن قۇرۇش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS License Manager</td><td class="service-uyghur">لىسېنزىيە باشقۇرۇش</td><td class="service-desc">يۇمشاق دېتال لىسېنزىيەلىرىنى AWS ۋە يەرلىك سېرۋىر ئارىسىدا باشقۇرۇش.</td><td><span class="tag tag-enterprise">كارخانا</span></td></tr>
+      <tr><td class="service-name">AWS Health Dashboard</td><td class="service-uyghur">AWS ساغلاملىق تاختىسى</td><td class="service-desc">AWS مۇلازىمەتلىرىنىڭ ئىشلىنىش ئەھۋالى ۋە تىكلىق ئاگاھلاندۇرۇشلار.</td><td><span class="tag tag-free">ئاددىي</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline container">
+  <h2 class="section-title">AWS تارىخى يىلنامىسى</h2>
+  <p class="section-desc">ئامازون تور مۇلازىمىتىنىڭ ئاساسلىق مۇۋەپپەقىيەتلىرى</p>
+  <div class="timeline-items">
+    <div class="timeline-item"><div class="timeline-year">2002</div><div class="timeline-event">AWS تەشكىلاتى قۇرۇلدى، تەجرىبە بولۇپ باشلاندى</div></div>
+    <div class="timeline-item"><div class="timeline-year">2006</div><div class="timeline-event">S3 ۋە EC2 رەسمىي ئوچۇق بولدى — AWS تارىخى باشلاندى</div></div>
+    <div class="timeline-item"><div class="timeline-year">2009</div><div class="timeline-event">RDS ۋە VPC بىلەن بازار كېڭەيدى</div></div>
+    <div class="timeline-item"><div class="timeline-year">2014</div><div class="timeline-event">Lambda يايدۇرۇلدى — سېرۋىرسىز دەۋرى باشلاندى</div></div>
+    <div class="timeline-item"><div class="timeline-year">2017</div><div class="timeline-event">SageMaker بىلەن ML مۇلازىمەتلىرى ئاممىلاشتى</div></div>
+    <div class="timeline-item"><div class="timeline-year">2023</div><div class="timeline-event">Bedrock ۋە Amazon Q بىلەن Generative AI دەۋرى</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>تۈزگۈچى: <strong>Waris Ruzi</strong> — <strong>idirak.com</strong> سۇپىسى ئۈچۈن ئۇيغۇرچە تور مۇلازىمەت يىلنامىسى</p>
+  <p style="margin-top:8px;">AWS مۇلازىمەتلىرى ئۇچۇرى ئامازون رەسمىي ئاچكۆللۈك ئۇچۇرلىرىغا ئاساسلانغان. ۋاقتى: 2025-2026</p>
+</div>
+
+</body>
+</html>

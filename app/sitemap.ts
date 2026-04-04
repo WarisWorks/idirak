@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { tools } from "@/lib/constants";
+import { tools, articles } from "@/lib/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://idirak.com";
@@ -31,7 +31,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/articles`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
   ];
+
+  // Article pages
+  const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
+    url: `${baseUrl}${article.url}`,
+    lastModified: currentDate,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
 
   // Filter only idirak.com subdomains and force HTTPS
   const idirakSubdomainTools: MetadataRoute.Sitemap = tools
@@ -55,5 +69,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
     });
 
-  return [...mainPages, ...idirakSubdomainTools];
+  return [...mainPages, ...articlePages, ...idirakSubdomainTools];
 }

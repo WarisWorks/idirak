@@ -6,6 +6,7 @@ import {
   Bot,
   Brain,
   Braces,
+  Cloud,
   Coffee,
   CheckSquare,
   ChefHat,
@@ -96,6 +97,16 @@ export interface Social {
   url: string;
 }
 
+export interface Article {
+  id: string;
+  title: { uy: string; en: string };
+  description: { uy: string; en: string };
+  url: string;
+  icon: LucideIcon;
+  category: { uy: string; en: string };
+  date: string;
+}
+
 // Assets paths
 export const benefitIcon1 = "/assets/benefits/icon-1.svg";
 export const benefitIcon2 = "/assets/benefits/icon-2.svg";
@@ -170,6 +181,7 @@ export const navigation: Record<Language, NavItem[]> = {
     { id: "6", title: "ئۇلىنىش", url: "#projects" },
     { id: "2", title: "قوللانما", url: "#how-to-use" },
     { id: "3", title: "ئىشلىتىش", url: "#roadmap" },
+    { id: "8", title: "ماقالىلەر", url: "/articles" },
     { id: "7", title: "ئىدراك ھەققىدە", url: "/what-is-idirak" },
   ],
   en: [
@@ -178,6 +190,7 @@ export const navigation: Record<Language, NavItem[]> = {
     { id: "6", title: "Projects", url: "#projects" },
     { id: "2", title: "How It Works", url: "#how-to-use" },
     { id: "3", title: "Roadmap", url: "#roadmap" },
+    { id: "8", title: "Articles", url: "/articles" },
     { id: "7", title: "About", url: "/what-is-idirak" },
   ],
 };
@@ -1005,5 +1018,39 @@ export const tools: Tool[] = [
     icon: Sword,
     category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
     isNew: true,
+  },
+];
+
+// Articles
+export const articles: Article[] = [
+  {
+    id: "aws",
+    title: {
+      uy: "AWS — ئامازون ئۇلۇغ سان ھىسابلاش مۇلازىمىتى",
+      en: "AWS — Amazon Web Services",
+    },
+    description: {
+      uy: "ئامازون شىركىتىنىڭ بۇلۇت ھىسابلاش مۇلازىمىتى ھەققىدە تەپسىلىي مەلۇمات",
+      en: "Comprehensive guide to Amazon's cloud computing platform",
+    },
+    url: "/article/aws.html",
+    icon: Cloud,
+    category: { uy: "تېخنىكا", en: "Technology" },
+    date: "2026-04",
+  },
+  {
+    id: "azure",
+    title: {
+      uy: "Microsoft Azure — ئۇيغۇرچە تولۇق يىلنامە",
+      en: "Microsoft Azure — Complete Guide",
+    },
+    description: {
+      uy: "مايكروسوفت ئازۇر بۇلۇت سۇپىسى ھەققىدە تولۇق قوللانما",
+      en: "Complete guide to Microsoft's Azure cloud platform",
+    },
+    url: "/article/azure.html",
+    icon: Cloud,
+    category: { uy: "تېخنىكا", en: "Technology" },
+    date: "2026-04",
   },
 ];
