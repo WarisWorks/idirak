@@ -36,15 +36,20 @@
   ].join(",");
 
   function init() {
+    console.log("[article-enhance] init() called");
+
     if (document.body.dataset.articleEnhanced === "true") {
+      console.log("[article-enhance] Already enhanced, skipping");
       return;
     }
 
     const hero = document.querySelector(".hero");
     if (!hero) {
+      console.log("[article-enhance] No .hero element found, skipping");
       return;
     }
 
+    console.log("[article-enhance] Found .hero, starting enhancement");
     document.body.dataset.articleEnhanced = "true";
     document.body.classList.add("article-enhanced");
 
@@ -60,7 +65,7 @@
 
     const controlsCard = buildControlsCard();
     shell.aside.append(controlsCard);
-    document.body.append(buildFloatingTools());
+    console.log("[article-enhance] Controls card added to sidebar");
 
     const tables = wrapTables(shell.main);
     const headings = collectHeadings(shell.main);
@@ -83,6 +88,8 @@
     markRevealTargets(shell.main);
     observeRevealTargets();
     enablePointerGlow(shell.main);
+
+    console.log("[article-enhance] Initialization complete! Dark/Light toggle and Share buttons should now be visible.");
   }
 
   function insertProgressBar() {
@@ -141,12 +148,7 @@
     grid.appendChild(aside);
     shell.appendChild(grid);
 
-    if (footer && footer.parentNode) {
-      footer.parentNode.insertBefore(shell, footer);
-    } else {
-      document.body.appendChild(shell);
-    }
-
+    // IMPORTANT: Collect nodes BEFORE inserting shell to avoid circular reference
     const nodes = [];
     let current = hero.nextSibling;
 
@@ -163,6 +165,14 @@
       current = next;
     }
 
+    // Now insert the shell after collecting nodes
+    if (footer && footer.parentNode) {
+      footer.parentNode.insertBefore(shell, footer);
+    } else {
+      document.body.appendChild(shell);
+    }
+
+    // Move collected nodes into main
     nodes.forEach((node) => {
       main.appendChild(node);
     });
@@ -323,27 +333,6 @@
     `;
 
     return card;
-  }
-
-  function buildFloatingTools() {
-    const tray = document.createElement("section");
-    tray.className = "article-floating-tools";
-
-    tray.innerHTML = `
-      <div class="article-floating-tools__header">
-        <span class="article-floating-tools__title">Theme & Text</span>
-        <span class="article-floating-tools__size" data-reader-size-value>110%</span>
-      </div>
-      <div class="article-floating-tools__grid">
-        <button type="button" class="article-reader-button" data-reader-theme-btn="light">Light</button>
-        <button type="button" class="article-reader-button" data-reader-theme-btn="dark">Dark</button>
-        <button type="button" class="article-reader-button" data-font-action="decrease">A-</button>
-        <button type="button" class="article-reader-button" data-font-action="increase">A+</button>
-        <button type="button" class="article-reader-button article-reader-button--wide" data-share-mode="quick">Share</button>
-      </div>
-    `;
-
-    return tray;
   }
 
   function buildBackCard() {
