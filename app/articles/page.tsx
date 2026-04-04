@@ -109,6 +109,20 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-emerald-300/20 bg-emerald-300/10 text-emerald-100",
     glow: "linear-gradient(135deg, rgba(29, 200, 160, 0.18), transparent 50%)",
   },
+  "rag-ai-algorithms": {
+    badgeClass: "border-rose-400/25 bg-rose-400/10 text-rose-200",
+    iconClass: "from-rose-300 to-purple-400",
+    lineClass: "from-rose-300 via-purple-400 to-blue-300",
+    chipClass: "border-rose-400/20 bg-rose-400/10 text-rose-200",
+    glow: "linear-gradient(135deg, rgba(255, 59, 92, 0.18), transparent 50%)",
+  },
+  langchain: {
+    badgeClass: "border-yellow-400/25 bg-yellow-400/10 text-yellow-200",
+    iconClass: "from-yellow-300 to-blue-400",
+    lineClass: "from-yellow-300 via-blue-400 to-cyan-300",
+    chipClass: "border-yellow-400/20 bg-yellow-400/10 text-yellow-200",
+    glow: "linear-gradient(135deg, rgba(245, 200, 66, 0.2), transparent 50%)",
+  },
 };
 
 export default function ArticlesPage() {

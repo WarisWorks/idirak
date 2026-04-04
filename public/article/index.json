@@ -106,5 +106,41 @@
     },
     "icon": "brain",
     "date": "2026-04"
+  },
+  {
+    "id": "rag-ai-algorithms",
+    "file": "rag-ai-algorithms.html",
+    "title": {
+      "uy": "RAG & AI ئالگورىزملىرى — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "RAG & AI Algorithms — Complete Guide"
+    },
+    "description": {
+      "uy": "RAG (Retrieval-Augmented Generation) ۋە سۈنئىي ئىدراك ئالگورىزملىرى ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to RAG and AI algorithms"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-04"
+  },
+  {
+    "id": "langchain",
+    "file": "langchain.html",
+    "title": {
+      "uy": "LangChain — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "LangChain — Complete Guide"
+    },
+    "description": {
+      "uy": "LangChain سۈنئىي ئىدراك قۇرۇلمىسى ۋە LLM ئىلتىماسلىرى ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to LangChain framework and LLM applications"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "code",
+    "date": "2026-04"
   }
 ]
