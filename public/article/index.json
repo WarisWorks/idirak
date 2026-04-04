@@ -1,5 +1,23 @@
 [
   {
+    "id": "ai-encyclopedia",
+    "file": "ai-encyclopedia.html",
+    "title": {
+      "uy": "AI دۇنياسى — تولۇق ئۇيغۇرچە قامۇس",
+      "en": "AI World — Complete Uyghur Encyclopedia"
+    },
+    "description": {
+      "uy": "سۈنئىي ئىدراك دۇنياسى ھەققىدە تولۇق ئۇيغۇرچە قامۇس ۋە قوللانما",
+      "en": "Complete Uyghur encyclopedia and guide to the world of artificial intelligence"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-04"
+  },
+  {
     "id": "aws",
     "file": "aws.html",
     "title": {
