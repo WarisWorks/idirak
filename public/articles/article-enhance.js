@@ -8,11 +8,18 @@
   const headingSelector = [
     ".section-title",
     ".chapter-title",
+    ".chap-title",
     ".category-title-wrap > h2",
     ".cat-info > h2",
   ].join(",");
 
   const revealSelector = [
+    ".section-title",
+    ".chapter-title",
+    ".chap-title",
+    ".chap-hdr",
+    ".category-title-wrap > h2",
+    ".cat-info > h2",
     ".info-card",
     ".model-card",
     ".safety-card",
@@ -53,6 +60,8 @@
     document.body.dataset.articleEnhanced = "true";
     document.body.classList.add("article-enhanced");
 
+    markHeaderMotionTargets();
+    markHeroMotionTargets(hero);
     insertProgressBar();
     insertAmbientLayers();
     insertHeroOrbs(hero);
@@ -90,6 +99,63 @@
     enablePointerGlow(shell.main);
 
     console.log("[article-enhance] Initialization complete! Dark/Light toggle and Share buttons should now be visible.");
+  }
+
+  function markHeaderMotionTargets() {
+    const header = document.querySelector(".site-header");
+    if (!header) {
+      return;
+    }
+
+    header.setAttribute("data-header-motion", "");
+
+    const items = [
+      header.querySelector(".site-header-logo"),
+      header.querySelector(".site-header-back"),
+    ].filter(Boolean);
+
+    items.forEach((item, index) => {
+      item.setAttribute("data-header-motion-item", "");
+      item.style.setProperty(
+        "--article-header-delay",
+        `${120 + index * 100}ms`
+      );
+    });
+  }
+
+  function markHeroMotionTargets(hero) {
+    const sequence = [
+      ".terminal-top",
+      ".hero-icon, .oai-logo, .anthropic-logo, .ms-logo",
+      ".hero-badge",
+      "h1",
+      "h2",
+      ".hero-desc, .hero-sub",
+      ".pills",
+    ];
+
+    let step = 0;
+    sequence.forEach((selector) => {
+      const target = hero.querySelector(selector);
+      if (!target) {
+        return;
+      }
+
+      target.setAttribute("data-hero-motion", "");
+      target.style.setProperty(
+        "--article-hero-delay",
+        `${120 + step * 95}ms`
+      );
+      step += 1;
+    });
+
+    hero.querySelectorAll(".pill").forEach((pill, index) => {
+      pill.setAttribute("data-hero-pill", "");
+      pill.style.setProperty(
+        "--article-hero-delay",
+        `${520 + Math.min(index * 60, 540)}ms`
+      );
+    });
   }
 
   function insertProgressBar() {

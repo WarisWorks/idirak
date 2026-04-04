@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RAG & AI ئالگورىزملىرى — ئۇيغۇرچە تولۇق يىلنامە">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/articles/article-enhance.css">
+<link rel="stylesheet" href="/articles/article-enhance.css?v=20260404-motion">
 <style>
 @font-face {
   font-family: 'Alkatip Basma';
@@ -955,8 +955,8 @@ Action:   finish("idirak.com نىڭ ئالاقە خەتى: info@idirak.com")</sp
 
 <span class="cm"># مىسال: idirak.com ھەققىدە بىلىم گراپى</span>
 <span class="var">triples</span> = [
-    (<span class="st">"Waris"</span>,      <span class="st">"قۇردى"</span>,        <span class="st">"idirak.com"</span>),
-    (<span class="st">"Waris"</span>,      <span class="st">"تۇرىدۇ"</span>,       <span class="st">"Oyama, Japan"</span>),
+    (<span class="st">"Idirak"</span>,      <span class="st">"قۇردى"</span>,        <span class="st">"idirak.com"</span>),
+    (<span class="st">"Idirak"</span>,      <span class="st">"تۇرىدۇ"</span>,       <span class="st">"Oyama, Japan"</span>),
     (<span class="st">"idirak.com"</span>, <span class="st">"ئاساسلانغان"</span>, <span class="st">"Next.js"</span>),
     (<span class="st">"idirak.com"</span>, <span class="st">"ئىشلىتىدۇ"</span>,   <span class="st">"Claude API"</span>),
     (<span class="st">"Next.js"</span>,    <span class="st">"تىلى"</span>,         <span class="st">"TypeScript"</span>),
@@ -970,7 +970,7 @@ Action:   finish("idirak.com نىڭ ئالاقە خەتى: info@idirak.com")</sp
 
 <span class="kw">with</span> <span class="var">driver</span>.<span class="fn">session</span>() <span class="kw">as</span> <span class="var">session</span>:
     <span class="var">session</span>.<span class="fn">run</span>(<span class="st">"""
-        MERGE (w:Person {name: 'Waris'})
+        MERGE (w:Person {name: 'Idirak'})
         MERGE (i:Website {name: 'idirak.com'})
         MERGE (w)-[:قۇردى]->(i)
     """</span>)
@@ -978,7 +978,7 @@ Action:   finish("idirak.com نىڭ ئالاقە خەتى: info@idirak.com")</sp
 <span class="cm"># Cypher بىلەن سوئال سوراش</span>
 <span class="var">result</span> = <span class="var">session</span>.<span class="fn">run</span>(<span class="st">"""
     MATCH (p:Person)-[r]->(x)
-    WHERE p.name = 'Waris'
+    WHERE p.name = 'Idirak'
     RETURN type(r) as relation, x.name as target
 """</span>)</pre>
   </div>
@@ -1227,12 +1227,12 @@ Action:   finish("idirak.com نىڭ ئالاقە خەتى: info@idirak.com")</sp
         <span class="kw">return</span> <span class="var">vectordb</span>.<span class="fn">similarity_search</span>(<span class="var">query</span>, k=<span class="nm">3</span>)
 
 <span class="cm"># مىسال</span>
-<span class="var">mem</span> = <span class="fn">UserMemory</span>(<span class="st">"waris"</span>)
-<span class="var">mem</span>.<span class="fn">save_fact</span>(<span class="st">"Waris Next.js ۋە TypeScript ئىشلىتىدۇ"</span>)
-<span class="var">mem</span>.<span class="fn">save_fact</span>(<span class="st">"Waris Oyama, Japan دا تۇرىدۇ"</span>)
+<span class="var">mem</span> = <span class="fn">UserMemory</span>(<span class="st">"Idirak"</span>)
+<span class="var">mem</span>.<span class="fn">save_fact</span>(<span class="st">"Idirak Next.js ۋە TypeScript ئىشلىتىدۇ"</span>)
+<span class="var">mem</span>.<span class="fn">save_fact</span>(<span class="st">"Idirak Oyama, Japan دا تۇرىدۇ"</span>)
 
 <span class="cm"># كېيىنكى سۆھبەتتە</span>
-<span class="var">context</span> = <span class="var">mem</span>.<span class="fn">recall</span>(<span class="st">"Waris قانداق تېخنىكا ئىشلىتىدۇ?"</span>)
+<span class="var">context</span> = <span class="var">mem</span>.<span class="fn">recall</span>(<span class="st">"Idirak قانداق تېخنىكا ئىشلىتىدۇ?"</span>)
 <span class="cm"># → ["Next.js ۋە TypeScript ئىشلىتىدۇ"]</span></pre>
   </div>
 
@@ -1259,6 +1259,6 @@ Action:   finish("idirak.com نىڭ ئالاقە خەتى: info@idirak.com")</sp
   <p style="margin-top:8px;color:#1A1530;">RAG · Vector Search · Fine-tuning · Agents · Knowledge Graphs · Prompt Eng · Evaluation · Memory</p>
 </div>
 
-<script defer src="/articles/article-enhance.js"></script>
+<script defer src="/articles/article-enhance.js?v=20260404-motion"></script>
 </body>
 </html>

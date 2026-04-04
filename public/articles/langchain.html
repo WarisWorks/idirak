@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LangChain — ئۇيغۇرچە تولۇق يىلنامە">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/articles/article-enhance.css">
+<link rel="stylesheet" href="/articles/article-enhance.css?v=20260404-motion">
 <style>
 @font-face {
   font-family: 'Alkatip Basma';
@@ -643,7 +643,7 @@ LANGCHAIN_TRACING_V2=true</pre>
     input_variables = [<span class="st">"ئىشلەتكۈچى"</span>, <span class="st">"سوئال"</span>],
     template = <span class="st">"{ئىشلەتكۈچى} نىڭ سوئالى: {سوئال}\nجاۋاپ:"</span>
 )
-<span class="fn">print</span>(<span class="vr">pt</span>.<span class="fn">format</span>(ئىشلەتكۈچى=<span class="st">"Waris"</span>, سوئال=<span class="st">"RAG نىمە؟"</span>))
+<span class="fn">print</span>(<span class="vr">pt</span>.<span class="fn">format</span>(ئىشلەتكۈچى=<span class="st">"Idirak"</span>, سوئال=<span class="st">"RAG نىمە؟"</span>))
 
 <span class="cm"># ── 2. ChatPromptTemplate (كۆپ رول) ──────────────────────</span>
 <span class="vr">chat_pt</span> = <span class="cl">ChatPromptTemplate</span>.<span class="fn">from_messages</span>([
@@ -858,15 +858,15 @@ LANGCHAIN_TRACING_V2=true</pre>
 )
 
 <span class="cm"># ئىشلىتىش</span>
-<span class="vr">config</span> = {<span class="st">"configurable"</span>: {<span class="st">"session_id"</span>: <span class="st">"waris_001"</span>}}
+<span class="vr">config</span> = {<span class="st">"configurable"</span>: {<span class="st">"session_id"</span>: <span class="st">"Idirak_001"</span>}}
 
-<span class="vr">r1</span> = <span class="vr">chain_with_history</span>.<span class="fn">invoke</span>({<span class="st">"input"</span>: <span class="st">"مېنىڭ ئىسمىم Waris"</span>}, config=<span class="vr">config</span>)
+<span class="vr">r1</span> = <span class="vr">chain_with_history</span>.<span class="fn">invoke</span>({<span class="st">"input"</span>: <span class="st">"مېنىڭ ئىسمىم Idirak"</span>}, config=<span class="vr">config</span>)
 <span class="vr">r2</span> = <span class="vr">chain_with_history</span>.<span class="fn">invoke</span>({<span class="st">"input"</span>: <span class="st">"مېنىڭ ئىسمىم نېمە؟"</span>}, config=<span class="vr">config</span>)
-<span class="fn">print</span>(<span class="vr">r2</span>)  <span class="cm"># → "سىزنىڭ ئىسمىڭىز Waris."</span>
+<span class="fn">print</span>(<span class="vr">r2</span>)  <span class="cm"># → "سىزنىڭ ئىسمىڭىز Idirak."</span>
 
 <span class="cm"># ── 2. Redis دا ساقلاش (Production) ────────────────────</span>
 <span class="vr">redis_history</span> = <span class="cl">RedisChatMessageHistory</span>(
-    session_id = <span class="st">"waris_001"</span>,
+    session_id = <span class="st">"Idirak_001"</span>,
     url        = <span class="st">"redis://localhost:6379"</span>
 )
 
@@ -1309,6 +1309,6 @@ LANGCHAIN_TRACING_V2=true</pre>
   <p style="margin-top:8px;color:#0A1828;">Models · Prompts · LCEL · Memory · RAG · Agents · Streaming · LangGraph · Production</p>
 </div>
 
-<script defer src="/articles/article-enhance.js"></script>
+<script defer src="/articles/article-enhance.js?v=20260404-motion"></script>
 </body>
 </html>
