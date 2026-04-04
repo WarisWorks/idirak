@@ -3,7 +3,7 @@
     "id": "aws",
     "file": "aws.html",
     "title": {
-      "uy": "AWS — ئامازون ئۇلۇغ سان ھىسابلاش مۇلازىمىتى",
+      "uy": "AWS — ئامازون بۈيۈك سان ھىسابلاش مۇلازىمىتى",
       "en": "AWS — Amazon Web Services"
     },
     "description": {
@@ -63,6 +63,24 @@
     "description": {
       "uy": "Anthropic شىركىتى ۋە Claude سۈنئىي ئىدراك مودېلى ھەققىدە تولۇق قوللانما",
       "en": "Complete guide to Anthropic and Claude AI assistant"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-04"
+  },
+  {
+    "id": "openai-chatgpt",
+    "file": "openai-chatgpt.html",
+    "title": {
+      "uy": "OpenAI & ChatGPT — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "OpenAI & ChatGPT — Complete Guide"
+    },
+    "description": {
+      "uy": "OpenAI شىركىتى ۋە ChatGPT سۈنئىي ئىدراك مودېلى ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to OpenAI and ChatGPT AI assistant"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",

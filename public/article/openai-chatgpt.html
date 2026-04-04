@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI & ChatGPT — ئۇيغۇرچە تولۇق يىلنامە</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oai-black:  #0D0D0D;
+    --oai-dark:   #111111;
+    --oai-gray:   #1A1A1A;
+    --oai-mid:    #2A2A2A;
+    --oai-border: #2E2E2E;
+    --oai-green:  #10A37F;
+    --oai-green2: #1DC8A0;
+    --oai-glow:   #00FFB3;
+    --oai-white:  #EFEFEF;
+    --oai-muted:  #888888;
+    --oai-gold:   #F0B429;
+    --oai-red:    #FF4D4F;
+    --oai-purple: #9B59B6;
+    --paper:      #F7F7F5;
+    --card:       #FFFFFF;
+    --ink:        #111111;
+    --muted:      #6B7280;
+    --border:     #E5E7EB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Amiri', serif;
+    background: var(--paper);
+    color: var(--ink);
+    direction: rtl;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--oai-black);
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 40px 110px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  /* scanning line animation */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--oai-green), transparent);
+    animation: scan 4s ease-in-out infinite;
+  }
+
+  @keyframes scan {
+    0%   { top: 0; opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  /* grid bg */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(16,163,127,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16,163,127,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,163,127,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: var(--paper);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .oai-logo {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 20px;
+  }
+
+  .logo-hex {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--oai-green), var(--oai-green2));
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 40px;
+    box-shadow: 0 0 40px rgba(16,163,127,0.4), 0 0 80px rgba(16,163,127,0.15);
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 0 40px rgba(16,163,127,0.4), 0 0 80px rgba(16,163,127,0.15); }
+    50%       { box-shadow: 0 0 60px rgba(16,163,127,0.6), 0 0 120px rgba(16,163,127,0.25); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(16,163,127,0.4);
+    background: rgba(16,163,127,0.08);
+    color: var(--oai-green2);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 20px;
+    border-radius: 4px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 5.5vw, 60px);
+    font-weight: 900;
+    color: var(--oai-white);
+    line-height: 1.1;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 .green  { color: var(--oai-green2); }
+  .hero h1 .glow   {
+    color: white;
+    text-shadow: 0 0 20px rgba(16,163,127,0.6);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--oai-muted);
+    max-width: 600px;
+    margin: 0 auto 36px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    border: 1px solid var(--oai-border);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .stat {
+    padding: 20px 28px;
+    border-left: 1px solid var(--oai-border);
+    text-align: center;
+  }
+  .stat:last-child { border-left: none; }
+
+  .stat-num {
+    display: block;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--oai-green2);
+    line-height: 1;
+    font-family: 'Courier New', monospace;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--oai-muted);
+    margin-top: 4px;
+    display: block;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== LAYOUT ===== */
+  .section {
+    padding: 52px 28px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--oai-black);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .title-line {
+    flex: 0 0 4px;
+    height: 28px;
+    background: linear-gradient(180deg, var(--oai-green), var(--oai-green2));
+    border-radius: 2px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+    padding-right: 16px;
+  }
+
+  /* ===== INFO CARDS ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .info-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(16,163,127,0.1);
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--oai-green), var(--oai-green2));
+  }
+
+  .info-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+  .info-card h3 { font-size: 16px; font-weight: 700; color: var(--oai-black); margin-bottom: 8px; }
+  .info-card p  { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+  /* ===== SEP ===== */
+  .sep {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--oai-green), transparent);
+    opacity: 0.2;
+    margin: 0 28px;
+  }
+
+  /* ===== CAT ===== */
+  .cat-section {
+    padding: 48px 28px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat-emoji { font-size: 36px; }
+  .cat-info h2 { font-size: 21px; font-weight: 900; color: var(--oai-black); }
+  .cat-info p  { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .count-pill {
+    margin-right: auto;
+    background: var(--oai-black);
+    color: var(--oai-green2);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--oai-green);
+    font-family: 'Courier New', monospace;
+  }
+
+  /* ===== TABLE ===== */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+
+  .tbl thead {
+    background: var(--oai-dark);
+    color: var(--oai-white);
+  }
+
+  .tbl thead th {
+    padding: 14px 20px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--oai-green);
+  }
+  .tbl thead th:first-child { text-align: left; }
+
+  .tbl tbody tr {
+    border-bottom: 1px solid #F3F4F6;
+    transition: background 0.15s;
+  }
+  .tbl tbody tr:last-child { border-bottom: none; }
+  .tbl tbody tr:hover { background: #F0FDF9; }
+
+  .tbl td {
+    padding: 13px 20px;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+
+  .t-name {
+    font-weight: 700;
+    color: var(--oai-green);
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .t-ug   { color: var(--oai-black); font-weight: 600; }
+  .t-desc { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+  }
+  .tag-hot  { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+  .tag-new  { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+  .tag-pro  { background: #FDF4FF; color: #7E22CE; border: 1px solid #E9D5FF; }
+  .tag-free { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+  .tag-dep  { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+  /* ===== MODEL CARDS ===== */
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .model-card {
+    background: var(--oai-dark);
+    border: 1px solid var(--oai-border);
+    border-radius: 16px;
+    padding: 26px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    color: var(--oai-white);
+  }
+
+  .model-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--oai-green);
+  }
+
+  .model-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--oai-green), var(--oai-green2));
+  }
+
+  .model-tier {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tier-flagship { background: rgba(16,163,127,0.15); color: var(--oai-green2); border: 1px solid rgba(16,163,127,0.3); }
+  .tier-reasoning { background: rgba(240,180,41,0.15); color: var(--oai-gold); border: 1px solid rgba(240,180,41,0.3); }
+  .tier-mini { background: rgba(255,255,255,0.06); color: var(--oai-muted); border: 1px solid var(--oai-border); }
+  .tier-image { background: rgba(155,89,182,0.15); color: #C084FC; border: 1px solid rgba(155,89,182,0.3); }
+  .tier-audio { background: rgba(59,130,246,0.15); color: #60A5FA; border: 1px solid rgba(59,130,246,0.3); }
+
+  .model-name {
+    font-size: 22px;
+    font-weight: 900;
+    color: white;
+    direction: ltr;
+    margin-bottom: 4px;
+    font-family: 'Courier New', monospace;
+  }
+
+  .model-ug {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--oai-green2);
+    margin-bottom: 12px;
+  }
+
+  .model-desc {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .model-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .spec-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--oai-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+
+  .spec-label { font-size: 10px; color: #666; font-weight: 600; letter-spacing: 0.5px; }
+  .spec-val   { font-size: 13px; font-weight: 700; color: var(--oai-white); direction: ltr; font-family: 'Courier New', monospace; }
+
+  /* ===== TIMELINE ===== */
+  .tl-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .tl-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--oai-green);
+    transition: transform 0.2s;
+  }
+  .tl-card:hover { transform: translateY(-3px); }
+
+  .tl-year  { font-size: 26px; font-weight: 900; color: var(--oai-green); font-family: 'Courier New', monospace; }
+  .tl-event { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  /* ===== COMPARE ===== */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .cmp-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .cmp-name { font-weight: 700; color: var(--oai-black); font-size: 15px; margin-bottom: 6px; direction: ltr; }
+  .cmp-ug   { font-size: 13px; color: var(--oai-green); font-weight: 600; margin-bottom: 10px; }
+  .cmp-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--oai-dark);
+    color: #555;
+    text-align: center;
+    padding: 44px 28px;
+    font-size: 13px;
+    margin-top: 60px;
+    border-top: 1px solid var(--oai-border);
+  }
+
+  .footer strong { color: var(--oai-green2); }
+
+  @media (max-width: 768px) {
+    .hero-stats { flex-direction: column; }
+    .stat { border-left: none; border-bottom: 1px solid var(--oai-border); }
+    .model-grid { grid-template-columns: 1fr; }
+    .tbl td:nth-child(3) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="oai-logo">
+    <div class="logo-hex">✦</div>
+  </div>
+
+  <div class="hero-badge">دۇنيانىڭ بىرىنچى AI شىركىتى</div>
+
+  <h1><span class="green">OpenAI</span> ۋە <span class="glow">ChatGPT</span></h1>
+  <p class="hero-sub">GPT، DALL-E، Whisper، Sora قاتارلىق دۇنيانى ئۆزگەرتكەن AI مۇلازىمەتلىرىنىڭ قۇرغۇچىسى — تولۇق ئۇيغۇرچە يىلنامە</p>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">300M+</span><span class="stat-label">ChatGPT ئىشلەتكۈچى</span></div>
+    <div class="stat"><span class="stat-num">$157B</span><span class="stat-label">باھالاش (2024)</span></div>
+    <div class="stat"><span class="stat-num">GPT-4o</span><span class="stat-label">ئالدىنقى مودېل</span></div>
+    <div class="stat"><span class="stat-num">2015</span><span class="stat-label">قۇرۇلغان يىل</span></div>
+  </div>
+
+  <div class="hero-wave"></div>
+</div>
+
+<!-- INTRO -->
+<div class="section">
+  <h2 class="section-title"><span class="title-line"></span>OpenAI دېگەن نېمە؟</h2>
+  <p class="section-sub">بارلىق ئىنسانىيەتكە پايدىلىق AI قۇرۇش ماقسىتىدا قۇرۇلغان تەتقىقات ۋە مەھسۇلات شىركىتى</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="info-icon">🏛️</span>
+      <h3>شىركەت تارىخى</h3>
+      <p>OpenAI 2015-يىلى Sam Altman، Elon Musk، Greg Brockman قاتارلىقلار تەرىپىدىن San Francisco دا قۇرۇلغان. ئاساسلىق مەقسەت: «بارلىق ئىنسانىيەتكە پايدىلىق AGI قۇرۇش.»</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">💥</span>
+      <h3>ChatGPT ئىنقىلابى</h3>
+      <p>2022-يىل نويابىر ئېيىدا ChatGPT يايدۇرۇلغاندىن كېيىن 5 كۈندە 1 مىليون ئىشلەتكۈچىگە يەتتى. 2 ئايدا 100 مىليون ئىشلەتكۈچى — تارىختىكى ئەڭ تېز ئۆسكەن ئاپپ.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">💰</span>
+      <h3>Microsoft بىلەن شەرتنامە</h3>
+      <p>Microsoft 2019-يىلى $1 مىلياردلىق سالمىدا ئالغان. 2023-يىلى $10 مىلياردلىق شەرتنامە تۈزۈلگەن. Azure OpenAI Service ئارقىلىق كارخانا بازىرىغا كىردى.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">🏗️</span>
+      <h3>تەشكىلات قۇرۇلمىسى</h3>
+      <p>OpenAI «Capped Profit» مودېلىدا — پايدا بۆلۈشكە چەك بار. OpenAI Inc (غەيرى تىجارەت) ئاساسى تەشكىلات. OpenAI Global LLC تىجارەت قوللىشى. CEO: Sam Altman.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">🔬</span>
+      <h3>AGI ئارزۇسى</h3>
+      <p>OpenAI نىڭ ئاخىرقى مەقسىتى AGI (Artificial General Intelligence) قۇرۇش. 2023-يىلى «بىز AGI يىلتىزىغا يېقىنلاشتۇق» دەپ ئاشكارىلانغان. Superalignment تىمى AGI بىخەتەرلىكىگە مەركەزلىشىدۇ.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">📊</span>
+      <h3>بازار ئورنى</h3>
+      <p>دۇنيادىكى ئەڭ مەشھۇر AI مۇلازىمىتى. 2024-يىلى $3.7 مىلياردلىق كىرىم مۆلچەرلىنىدۇ. API ئارقىلىق مىليوندىن ئارتۇق تەرەققىياتچى ئىشلىتىدۇ.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- GPT MODELS -->
+<div class="cat-section">
+  <div class="cat-header">
+    <div class="cat-emoji">🧠</div>
+    <div class="cat-info">
+      <h2>GPT مودېللىرى — Model Family</h2>
+      <p>OpenAI نىڭ بارلىق مودېل ئائىلىلىرى — Text, Reasoning, Image, Audio, Video</p>
+    </div>
+    <span class="count-pill">// 12 مودېل</span>
+  </div>
+
+  <div class="model-grid">
+
+    <div class="model-card">
+      <div class="model-tier tier-flagship">★ FLAGSHIP</div>
+      <div class="model-name">GPT-4o</div>
+      <div class="model-ug">ئاساسلىق دەرىجە مودېل</div>
+      <div class="model-desc">OpenAI نىڭ ئامما تاللىغان مودېلى. تېكىست، رەسىم، ئاۋاز ئۈچلىكىنى بىرلىكتە چۈشىنىدۇ. «o» = Omni (ھەممىنى قامرايدۇ). Real-time ئاۋاز سۆھبىتى قوللايدۇ.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">مەزمۇن دەرىچىسى</div><div class="spec-val">128K tokens</div></div>
+        <div class="spec-item"><div class="spec-label">كىرگۈزمە</div><div class="spec-val">$2.50/1M</div></div>
+        <div class="spec-item"><div class="spec-label">مودالىتى</div><div class="spec-val">Text+Vision+Audio</div></div>
+        <div class="spec-item"><div class="spec-label">تېزلىك</div><div class="spec-val">يۇقىرى</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-flagship">★ FLAGSHIP</div>
+      <div class="model-name">GPT-4o mini</div>
+      <div class="model-ug">ئارزان ۋە تېز مودېل</div>
+      <div class="model-desc">GPT-4o نىڭ كىچىك، تېز ۋە ئارزان نۇسخىسى. يۇقىرى كۆلەملىك ئاپپلىكاتسىيىلەر ئۈچۈن ئىدىئال. ئىقتىدار-باھا نىسبىتى ئەڭ يۇقىرى.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">مەزمۇن دەرىچىسى</div><div class="spec-val">128K tokens</div></div>
+        <div class="spec-item"><div class="spec-label">كىرگۈزمە</div><div class="spec-val">$0.15/1M</div></div>
+        <div class="spec-item"><div class="spec-label">مودالىتى</div><div class="spec-val">Text+Vision</div></div>
+        <div class="spec-item"><div class="spec-label">تېزلىك</div><div class="spec-val">ئەڭ تېز</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-reasoning">◈ REASONING</div>
+      <div class="model-name">o1</div>
+      <div class="model-ug">چوڭقۇر تەپەككۇر مودېلى</div>
+      <div class="model-desc">جاۋاپ بەرمەستىن بۇرۇن كۆپ ئۆيلىنىدۇ (Chain of Thought). ئىلمىي ماتېماتىكا، رىقابەتچان پروگرامملاش، مۇرەككەپ تەتقىقات ئۈچۈن.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">مەزمۇن دەرىچىسى</div><div class="spec-val">200K tokens</div></div>
+        <div class="spec-item"><div class="spec-label">كىرگۈزمە</div><div class="spec-val">$15/1M</div></div>
+        <div class="spec-item"><div class="spec-label">ئالاھىدىلىك</div><div class="spec-val">Extended Thinking</div></div>
+        <div class="spec-item"><div class="spec-label">تېزلىك</div><div class="spec-val">ئاستا</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-reasoning">◈ REASONING</div>
+      <div class="model-name">o3 / o3-mini</div>
+      <div class="model-ug">كۈچلۈك ئەقىل مودېلى</div>
+      <div class="model-desc">o1 دىن يۇقىرى ئىقتىدارلىق كېيىنكى نەسىل ئەقىل مودېلى. ARC-AGI بىنجىمارىدا ئىنسان سەۋىيىسىنى ئاشتى. o3-mini ئارزان نۇسخىسى.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">مەزمۇن دەرىچىسى</div><div class="spec-val">200K tokens</div></div>
+        <div class="spec-item"><div class="spec-label">ئالاھىدىلىك</div><div class="spec-val">AGI-level Math</div></div>
+        <div class="spec-item"><div class="spec-label">ئىقتىدار</div><div class="spec-val">⭐⭐⭐⭐⭐</div></div>
+        <div class="spec-item"><div class="spec-label">تۈرى</div><div class="spec-val">Reasoning</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-flagship">★ LATEST</div>
+      <div class="model-name">GPT-4.1</div>
+      <div class="model-ug">يېڭى نەسىل GPT</div>
+      <div class="model-desc">GPT-4o دىن ئىلگىرىلىمىچى، 1M token مەزمۇن دەرىچىسى. كود يازىش ۋە تەھلىل ئىقتىدارىدا يۇقىرى. API ئارقىلىق ئىشلىتىلىدۇ.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">مەزمۇن دەرىچىسى</div><div class="spec-val">1M tokens</div></div>
+        <div class="spec-item"><div class="spec-label">كىرگۈزمە</div><div class="spec-val">$2/1M</div></div>
+        <div class="spec-item"><div class="spec-label">ئالاھىدىلىك</div><div class="spec-val">Long Context</div></div>
+        <div class="spec-item"><div class="spec-label">تۈرى</div><div class="spec-val">Flagship</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-image">◆ IMAGE</div>
+      <div class="model-name">DALL-E 3</div>
+      <div class="model-ug">رەسىم ھاسىللاش مودېلى</div>
+      <div class="model-desc">تېكىستتىن يۇقىرى سۈپەتلىك رەسىم ھاسىللاش. ChatGPT Plus ئىچىدە بىۋاسىتە ئىشلىتىلىدۇ. Bing Image Creator ئارقىلىق ھەقسىز.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">چىقىش ئۆلچىمى</div><div class="spec-val">1024×1024</div></div>
+        <div class="spec-item"><div class="spec-label">باھا</div><div class="spec-val">$0.04/رەسىم</div></div>
+        <div class="spec-item"><div class="spec-label">ئالاھىدىلىك</div><div class="spec-val">High Quality</div></div>
+        <div class="spec-item"><div class="spec-label">تۈرى</div><div class="spec-val">Image Gen</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-audio">◉ AUDIO</div>
+      <div class="model-name">Whisper v3</div>
+      <div class="model-ug">ئاۋاز تونۇش مودېلى</div>
+      <div class="model-desc">ئوچۇق كودلۇق ASR مودېلى. 99 تىل قوللانغان. يۇقىرى توغرىلىق ۋە تارماق مۇۋاپىقلىقى. Hugging Face تا ھەقسىز چۈشۈرۈش مۇمكىن.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">تىل</div><div class="spec-val">99+ تىل</div></div>
+        <div class="spec-item"><div class="spec-label">باھا</div><div class="spec-val">$0.006/دەقىقە</div></div>
+        <div class="spec-item"><div class="spec-label">ئالاھىدىلىك</div><div class="spec-val">Open Source</div></div>
+        <div class="spec-item"><div class="spec-label">تۈرى</div><div class="spec-val">ASR</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-audio">◉ TTS</div>
+      <div class="model-name">TTS-1 / TTS-1-HD</div>
+      <div class="model-ug">تېكىستتىن ئاۋازغا</div>
+      <div class="model-desc">6 خىل ئاۋاز (Alloy, Echo, Fable, Onyx, Nova, Shimmer). TTS-1-HD يۇقىرى سۈپەتلىك. Real-time ئاۋاز ياسىيالايدۇ.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">ئاۋاز</div><div class="spec-val">6 خىل</div></div>
+        <div class="spec-item"><div class="spec-label">باھا</div><div class="spec-val">$15/1M char</div></div>
+        <div class="spec-item"><div class="spec-label">چىقىش</div><div class="spec-val">MP3/Opus/AAC</div></div>
+        <div class="spec-item"><div class="spec-label">تۈرى</div><div class="spec-val">TTS</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-flagship">★ EMBEDDING</div>
+      <div class="model-name">text-embedding-3</div>
+      <div class="model-ug">تېكىست Embedding مودېلى</div>
+      <div class="model-desc">تېكىستنى تولۇق سانلىق ۋېكتورغا ئايلاندۇرۇش. RAG سىستېمىسى، ئىزدەش، ئوخشاشلىق ئانالىزى ئۈچۈن. small ۋە large نۇسخىسى بار.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">ئۆلچەم</div><div class="spec-val">1536 / 3072</div></div>
+        <div class="spec-item"><div class="spec-label">باھا</div><div class="spec-val">$0.02/1M</div></div>
+        <div class="spec-item"><div class="spec-label">ئالاھىدىلىك</div><div class="spec-val">Matryoshka</div></div>
+        <div class="spec-item"><div class="spec-label">تۈرى</div><div class="spec-val">Embedding</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-image">◆ VIDEO</div>
+      <div class="model-name">Sora</div>
+      <div class="model-ug">ۋىدىيو ھاسىللاش مودېلى</div>
+      <div class="model-desc">تېكىستتىن يۇقىرى سۈپەتلىك ۋىدىيو ھاسىللاش. 1080p، 20 سېكۇنتقىچە. ChatGPT Plus ئابونتلىرى ئۈچۈن مۇقىم چىقتى.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">ئۇزۇنلۇق</div><div class="spec-val">max 20s</div></div>
+        <div class="spec-item"><div class="spec-label">ئۆلچەم</div><div class="spec-val">1080p</div></div>
+        <div class="spec-item"><div class="spec-label">ئالاھىدىلىك</div><div class="spec-val">World Model</div></div>
+        <div class="spec-item"><div class="spec-label">تۈرى</div><div class="spec-val">Video Gen</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-reasoning">◈ MODERATION</div>
+      <div class="model-name">omni-moderation</div>
+      <div class="model-ug">مەزمۇن تەكشۈرگۈچى</div>
+      <div class="model-desc">تېكىست ۋە رەسىمدىكى زىيانلىق مەزمۇننى ئاپتوماتىك بايقاش. 13 خىل تۈر. ھەقسىز ئىشلىتىلىدۇ.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">تۈر</div><div class="spec-val">13 خىل</div></div>
+        <div class="spec-item"><div class="spec-label">باھا</div><div class="spec-val">ھەقسىز</div></div>
+        <div class="spec-item"><div class="spec-label">مودالىتى</div><div class="spec-val">Text+Image</div></div>
+        <div class="spec-item"><div class="spec-label">تۈرى</div><div class="spec-val">Safety</div></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="model-tier tier-mini">▸ LEGACY</div>
+      <div class="model-name">GPT-3.5 Turbo</div>
+      <div class="model-ug">كونا نەسىل مودېل</div>
+      <div class="model-desc">ChatGPT نى مەشھۇر قىلغان مودېل. ھازىر كونا نەسىل بولۇپ قالدى، ئەمما ئارزان ۋە تېز. Fine-tuning قوللايدۇ.</div>
+      <div class="model-specs">
+        <div class="spec-item"><div class="spec-label">مەزمۇن دەرىچىسى</div><div class="spec-val">16K tokens</div></div>
+        <div class="spec-item"><div class="spec-label">كىرگۈزمە</div><div class="spec-val">$0.50/1M</div></div>
+        <div class="spec-item"><div class="spec-label">ئالاھىدىلىك</div><div class="spec-val">Fine-tuning</div></div>
+        <div class="spec-item"><div class="spec-label">ھالىتى</div><div class="spec-val">Legacy</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- PRODUCTS & SERVICES -->
+<div class="cat-section">
+  <div class="cat-header">
+    <div class="cat-emoji">🛍️</div>
+    <div class="cat-info">
+      <h2>مەھسۇلاتلار ۋە مۇلازىمەتلەر — Products</h2>
+      <p>OpenAI نىڭ بارلىق رەسمىي مەھسۇلاتلىرى ۋە API مۇلازىمەتلىرى</p>
+    </div>
+    <span class="count-pill">// 15 مۇلازىمەت</span>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>مۇلازىمەت ئىسمى</th><th>ئۇيغۇرچە ئىسمى</th><th>تەپسىلاتى</th><th>تۈرى</th></tr></thead>
+    <tbody>
+      <tr><td class="t-name">ChatGPT Free</td><td class="t-ug">ھەقسىز ChatGPT</td><td class="t-desc">GPT-4o mini ئارقىلىق چەكلىك ھەقسىز ئىشلىتىش. تىزىملىتىشسىز سىناق مۇمكىن.</td><td><span class="tag tag-free">ھەقسىز</span></td></tr>
+      <tr><td class="t-name">ChatGPT Plus</td><td class="t-ug">Plus ئابونىتى</td><td class="t-desc">$20/ئاي. GPT-4o، o1، DALL-E 3، Sora، Advanced Analysis تولۇق ئىشلىتىش. Plugin قوللانغان.</td><td><span class="tag tag-pro">$20/ئاي</span></td></tr>
+      <tr><td class="t-name">ChatGPT Team</td><td class="t-ug">تىم ئابونىتى</td><td class="t-desc">$25/ئىشلەتكۈچى/ئاي. تىم ئىچى ئورتاقلىشىش، يۇقىرى API تېزلىكى، ئادمىن باشقۇرۇش.</td><td><span class="tag tag-pro">تىم</span></td></tr>
+      <tr><td class="t-name">ChatGPT Enterprise</td><td class="t-ug">كارخانا ChatGPT</td><td class="t-desc">چەكسىز GPT-4، 128K مەزمۇن دەرىچىسى، SSO، خۇسۇسىي سانلىق مەلۇمات. بىخەتەر.</td><td><span class="tag tag-pro">كارخانا</span></td></tr>
+      <tr><td class="t-name">OpenAI API</td><td class="t-ug">تەرەققىياتچى API</td><td class="t-desc">GPT، Embeddings، DALL-E، Whisper، TTS مودېللىرىنى REST API ئارقىلىق ئىشلىتىش.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">Assistants API</td><td class="t-ug">ياردەمچى API</td><td class="t-desc">ئىچكى خاتىرە، ھۆججەت ئىزدەش، Code Interpreter بار AI ياردەمچى قۇرۇش.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">Responses API</td><td class="t-ug">جاۋاپ API</td><td class="t-desc">يېڭى نەسىل API. Web Search، File Search، Computer Use قاتارلىق قوراللار بىلەن.</td><td><span class="tag tag-new">يېڭى</span></td></tr>
+      <tr><td class="t-name">Realtime API</td><td class="t-ug">يىلتىز ئاۋاز API</td><td class="t-desc">WebSocket ئارقىلىق تېكىست ۋە ئاۋاز جاۋابىنى يىلتىز ئالىش. ئاۋاز ئاپپ ئۈچۈن.</td><td><span class="tag tag-new">يېڭى</span></td></tr>
+      <tr><td class="t-name">Fine-tuning API</td><td class="t-ug">مودېل خاسلاشتۇرۇش</td><td class="t-desc">GPT-4o، GPT-3.5 نى ئۆز سانلىقلىرىڭىز بىلەن تەربىيىلەپ خاسلاشتۇرۇش.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">Batch API</td><td class="t-ug">تۈركۈمدىكى ئىجرا</td><td class="t-desc">كۆپ سورىيالارنى توپلاپ ئىجرا قىلىش. 50% ئارزانلىق، 24 سائەت ئىچىدە جاۋاپ.</td><td><span class="tag tag-new">يېڭى</span></td></tr>
+      <tr><td class="t-name">GPT Builder (GPTs)</td><td class="t-ug">خاس GPT قۇرغۇچ</td><td class="t-desc">كوددىن باشقا ChatGPT ئارقىلىق ئۆز GPT ياردەمچىسىنى قۇرۇش ۋە ئورتاقلىشىش.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">Azure OpenAI Service</td><td class="t-ug">Azure تا OpenAI</td><td class="t-desc">OpenAI مودېللىرىنى Azure مۇھىتىدا بىخەتەر ئىشلىتىش. كارخانا بىخەتەرلىكى مەۋجۇت.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">OpenAI Playground</td><td class="t-ug">سىناق مەيدانى</td><td class="t-desc">API نى بىۋاسىتە سىناپ كۆرۈش، مودېل، ئىسسىق دەرىجە قاتارلىقلارنى تەڭشەش.</td><td><span class="tag tag-free">ھەقسىز</span></td></tr>
+      <tr><td class="t-name">OpenAI Evals</td><td class="t-ug">مودېل باھالاش</td><td class="t-desc">ئوچۇق كودلۇق مودېل باھالاش رامكىسى. OpenAI مودېللىرىنى سىستېماتىك سىناش.</td><td><span class="tag tag-free">ئوچۇق</span></td></tr>
+      <tr><td class="t-name">ChatGPT.com Web Search</td><td class="t-ug">يىلتىز تور ئىزدەش</td><td class="t-desc">ChatGPT غا بىۋاسىتە تور ئىزدەش ئىقتىدارى قوشۇش — ھازىرقى ئۇچۇرلارنى ئالىدۇ.</td><td><span class="tag tag-new">يېڭى</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<!-- API FEATURES -->
+<div class="cat-section">
+  <div class="cat-header">
+    <div class="cat-emoji">⚙️</div>
+    <div class="cat-info">
+      <h2>API ئىقتىدارلىرى — API Features</h2>
+      <p>OpenAI API نىڭ ئاساسلىق تېخنىكىلىق ئىقتىدارلىرى ۋە ئىشلىتىش ئۇسۇللىرى</p>
+    </div>
+    <span class="count-pill">// 13 ئىقتىدار</span>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>ئىقتىدار ئىسمى</th><th>ئۇيغۇرچە ئىسمى</th><th>تەپسىلاتى</th><th>تۈرى</th></tr></thead>
+    <tbody>
+      <tr><td class="t-name">Chat Completions</td><td class="t-ug">سۆھبەت تاماملاش</td><td class="t-desc">ئاساسلىق API. system/user/assistant رولى بىلەن JSON شەكلىدە كۆپ مەرتىبىلىك سۆھبەت.</td><td><span class="tag tag-hot">ئاساسلىق</span></td></tr>
+      <tr><td class="t-name">Streaming</td><td class="t-ug">ئاقىملىق جاۋاپ</td><td class="t-desc">stream=true ئارقىلىق جاۋابنى ئاقىملىق شەكىلدە ئالىش — ئىشلەتكۈچى تەجرىبىسىنى ياخشىلايدۇ.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">Function Calling</td><td class="t-ug">ئىقتىدار چاقىرىش</td><td class="t-desc">GPT غا تاشقى قوراللار بىرىش — DB سوئالى، API چاقىرىش، ھىسابلاش قاتارلىقلار.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">JSON Mode</td><td class="t-ug">JSON چىقىم</td><td class="t-desc">response_format: json_object بىلەن مودېل چوقۇم JSON قايتۇرىدۇ. تۈزۈملۈك مەزمۇن ئۈچۈن.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">Structured Outputs</td><td class="t-ug">قۇرۇلمىلىق چىقىم</td><td class="t-desc">JSON Schema بىلەن مودېل جاۋابىنىڭ قۇرۇلمىسىنى ئانىق بەلگىلەش. JSON Mode دىن كۈچلۈك.</td><td><span class="tag tag-new">يېڭى</span></td></tr>
+      <tr><td class="t-name">Vision</td><td class="t-ug">رەسىم چۈشىنىش</td><td class="t-desc">رەسىمنى URL ياكى base64 شەكلىدە يوللاپ تەھلىل قىلدۇرۇش. GPT-4o قوللايدۇ.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">Predicted Outputs</td><td class="t-ug">مۆلچەرلىك چىقىم</td><td class="t-desc">ئالدىن مۆلچەرلەنگەن مەزمۇن بىلەن API تېزلىكىنى ئاشۇرۇش — كود تۈزىتىش ئۈچۈن.</td><td><span class="tag tag-new">يېڭى</span></td></tr>
+      <tr><td class="t-name">Prompt Caching</td><td class="t-ug">تەتكۈز يادرولاش</td><td class="t-desc">ئۇزۇن تەتكۈزلەرنى يادروپلاش. خارجىيەتنى 50% ئاشۇرۇش، تېزلىكنى 80% كۆپەيتىش.</td><td><span class="tag tag-new">يېڭى</span></td></tr>
+      <tr><td class="t-name">Temperature / Top-P</td><td class="t-ug">ئىجادىيلىق كونترولى</td><td class="t-desc">0-2 ئارىسىدا temperature بىلەن مودېل جاۋابىنىڭ ئىجادىيلىق دەرىجىسىنى كونترول.</td><td><span class="tag tag-free">ئاساسلىق</span></td></tr>
+      <tr><td class="t-name">Logprobs</td><td class="t-ug">تامغا ئىقتىمالىيىتى</td><td class="t-desc">ھەر تامغانىڭ ئىقتىمالىيەت قىممىتىنى قايتۇرۇش — تەھلىل ۋە بىنجىمار ئۆلچىمى ئۈچۈن.</td><td><span class="tag tag-free">ئالغا</span></td></tr>
+      <tr><td class="t-name">Seed</td><td class="t-ug">بەلگىلىك چىقىم</td><td class="t-desc">بىر خىل seed بىلەن ئوخشاش جاۋاپ ئالىش — تەكرارلانغۇچىلىق سىنامىسى ئۈچۈن.</td><td><span class="tag tag-free">ئاساسلىق</span></td></tr>
+      <tr><td class="t-name">Python / Node SDK</td><td class="t-ug">رەسمىي SDK</td><td class="t-desc">openai Python ۋە openai Node.js كۈتۈپخانىلىرى — تولۇق type ئىپادىلىمىسى.</td><td><span class="tag tag-hot">مەشھۇر</span></td></tr>
+      <tr><td class="t-name">Usage Dashboard</td><td class="t-ug">ئىشلىتىش كۆرسەتكۈچى</td><td class="t-desc">API ئىشلىتىش تارىخى، خارجىيەت ئانالىزى ۋە تېزلىك چەك كۆزىتىش تاختىسى.</td><td><span class="tag tag-free">ھەقسىز</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<!-- TIMELINE -->
+<div class="cat-section">
+  <div class="cat-header">
+    <div class="cat-emoji">📅</div>
+    <div class="cat-info">
+      <h2>OpenAI تارىخى يىلنامىسى</h2>
+      <p>2015-يىلدىن بۈگۈنگىچە — دۇنيانى ئۆزگەرتكەن AI ئىنقىلابى</p>
+    </div>
+  </div>
+  <div class="tl-items">
+    <div class="tl-card"><div class="tl-year">2015</div><div class="tl-event">Sam Altman، Elon Musk، Greg Brockman قاتارلىقلار OpenAI نى قۇردى — $1B باشلانغۇچ</div></div>
+    <div class="tl-card"><div class="tl-year">2018</div><div class="tl-event">GPT-1 (117M) ۋە GPT-2 (1.5B) يايدۇرۇلدى. GPT-2 «خەتەرلىك» دەپ ئاشكارىلانمىدى</div></div>
+    <div class="tl-card"><div class="tl-year">2020</div><div class="tl-event">GPT-3 (175B) — AI دۇنياسىنى لەرزىگە كەلتۈردى. Microsoft API ئىشلىتىش ھوقۇقى ئالدى</div></div>
+    <div class="tl-card"><div class="tl-year">2021</div><div class="tl-event">DALL-E ۋە Codex يايدۇرۇلدى. GitHub Copilot Codex ئاساسىدا قۇرۇلدى</div></div>
+    <div class="tl-card"><div class="tl-year">2022</div><div class="tl-event">ChatGPT (نويابر) — 5 كۈندە 1M ئىشلەتكۈچى. Whisper ASR ئوچۇقلاندى</div></div>
+    <div class="tl-card"><div class="tl-year">2023</div><div class="tl-event">GPT-4، Plugins، Code Interpreter، DALL-E 3. Microsoft $10B سالمىدا ئالدى</div></div>
+    <div class="tl-card"><div class="tl-year">2024</div><div class="tl-event">GPT-4o، o1، Sora، GPTs Store، Realtime API. $157B باھالاشقا يەتتى</div></div>
+    <div class="tl-card"><div class="tl-year">2025</div><div class="tl-event">GPT-4.1، o3، Responses API، Operator Agent — AGI يىلى باشلاندى</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p style="color: #444; font-family: 'Courier New', monospace; font-size: 12px; margin-bottom: 10px;">
+    // SYSTEM: initialized | USER: Waris Ruzi | PLATFORM: idirak.com
+  </p>
+  <p>تۈزگۈچى: <strong>Waris Ruzi</strong> — <strong>idirak.com</strong> سۇپىسى ئۈچۈن ئۇيغۇرچە AI يىلنامىسى توپلىمى</p>
+  <p style="margin-top:8px; color: #444;">OpenAI & ChatGPT ئۇچۇرلىرى platform.openai.com غا ئاساسلانغان. 2025-2026</p>
+</div>
+
+</body>
+</html>
