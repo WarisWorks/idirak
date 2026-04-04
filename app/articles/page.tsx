@@ -153,6 +153,13 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-yellow-400/20 bg-yellow-400/10 text-yellow-200",
     glow: "linear-gradient(135deg, rgba(245, 200, 66, 0.2), transparent 50%)",
   },
+  "ollama-local-llm": {
+    badgeClass: "border-green-400/25 bg-green-400/10 text-green-200",
+    iconClass: "from-green-300 to-emerald-400",
+    lineClass: "from-green-300 via-emerald-400 to-cyan-300",
+    chipClass: "border-green-400/20 bg-green-400/10 text-green-200",
+    glow: "linear-gradient(135deg, rgba(0, 255, 65, 0.18), transparent 50%)",
+  },
 };
 
 export default function ArticlesPage() {

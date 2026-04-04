@@ -142,5 +142,23 @@
     },
     "icon": "code",
     "date": "2026-04"
+  },
+  {
+    "id": "ollama-local-llm",
+    "file": "ollama-local-llm.html",
+    "title": {
+      "uy": "Ollama & يەرلىك LLM — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "Ollama & Local LLM — Complete Guide"
+    },
+    "description": {
+      "uy": "Ollama قورالى ۋە يەرلىك سۈنئىي ئىدراك مودېللىرىنى ئىجرا قىلىش ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to Ollama and running local AI models"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-04"
   }
 ]
