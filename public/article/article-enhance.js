@@ -58,16 +58,17 @@
       return;
     }
 
-    const controls = buildControlsCard();
-    shell.aside.append(controls.card);
+    const controlsCard = buildControlsCard();
+    shell.aside.append(controlsCard);
+    document.body.append(buildFloatingTools());
 
     const tables = wrapTables(shell.main);
     const headings = collectHeadings(shell.main);
     const overview = buildOverview(shell.main, headings, tables);
     shell.main.prepend(overview);
 
-    setupReaderPreferences(controls);
-    setupShareActions(controls);
+    setupReaderPreferences();
+    setupShareActions();
 
     const sidebar = buildSidebar(headings);
     if (sidebar) {
@@ -321,16 +322,28 @@
       </div>
     `;
 
-    return {
-      card,
-      themeButtons: Array.from(
-        card.querySelectorAll("[data-reader-theme-btn]")
-      ),
-      sizeValue: card.querySelector("[data-reader-size-value]"),
-      fontButtons: Array.from(card.querySelectorAll("[data-font-action]")),
-      shareSelection: card.querySelector('[data-share-mode="selection"]'),
-      shareArticle: card.querySelector('[data-share-mode="article"]'),
-    };
+    return card;
+  }
+
+  function buildFloatingTools() {
+    const tray = document.createElement("section");
+    tray.className = "article-floating-tools";
+
+    tray.innerHTML = `
+      <div class="article-floating-tools__header">
+        <span class="article-floating-tools__title">Theme & Text</span>
+        <span class="article-floating-tools__size" data-reader-size-value>110%</span>
+      </div>
+      <div class="article-floating-tools__grid">
+        <button type="button" class="article-reader-button" data-reader-theme-btn="light">Light</button>
+        <button type="button" class="article-reader-button" data-reader-theme-btn="dark">Dark</button>
+        <button type="button" class="article-reader-button" data-font-action="decrease">A-</button>
+        <button type="button" class="article-reader-button" data-font-action="increase">A+</button>
+        <button type="button" class="article-reader-button article-reader-button--wide" data-share-mode="quick">Share</button>
+      </div>
+    `;
+
+    return tray;
   }
 
   function buildBackCard() {
@@ -432,35 +445,45 @@
     window.addEventListener("resize", update);
   }
 
-  function setupReaderPreferences(controls) {
+  function setupReaderPreferences() {
+    const themeButtons = Array.from(
+      document.querySelectorAll("[data-reader-theme-btn]")
+    );
+    const sizeValues = Array.from(
+      document.querySelectorAll("[data-reader-size-value]")
+    );
+    const fontButtons = Array.from(
+      document.querySelectorAll("[data-font-action]")
+    );
+
     const initialTheme = getStoredValue(STORAGE_KEYS.theme) || detectInitialTheme();
     const initialScale = clampFontScale(
       Number.parseFloat(getStoredValue(STORAGE_KEYS.fontScale) || "") || 1.1
     );
 
-    applyTheme(initialTheme, controls.themeButtons);
-    applyFontScale(initialScale, controls.sizeValue);
+    applyTheme(initialTheme, themeButtons);
+    applyFontScale(initialScale, sizeValues);
 
-    controls.themeButtons.forEach((button) => {
+    themeButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const theme = button.getAttribute("data-reader-theme-btn");
         if (!theme) {
           return;
         }
 
-        applyTheme(theme, controls.themeButtons);
+        applyTheme(theme, themeButtons);
         setStoredValue(STORAGE_KEYS.theme, theme);
         showToast(theme === "dark" ? "Dark mode ئېچىلدى" : "Light mode ئېچىلدى");
       });
     });
 
-    controls.fontButtons.forEach((button) => {
+    fontButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const direction =
           button.getAttribute("data-font-action") === "increase" ? 0.08 : -0.08;
         const nextScale = clampFontScale(getCurrentFontScale() + direction);
 
-        applyFontScale(nextScale, controls.sizeValue);
+        applyFontScale(nextScale, sizeValues);
         setStoredValue(STORAGE_KEYS.fontScale, String(nextScale));
         showToast(
           direction > 0 ? "تېكىست چوڭايتىلدى" : "تېكىست كىچىكلىتىلدى"
@@ -469,13 +492,20 @@
     });
   }
 
-  function setupShareActions(controls) {
-    controls.shareSelection?.addEventListener("click", async () => {
-      await sharePayload(buildPartialSharePayload(), "بۆلەك ھەمبەھىرلەندى");
-    });
+  function setupShareActions() {
+    const shareButtons = Array.from(document.querySelectorAll("[data-share-mode]"));
 
-    controls.shareArticle?.addEventListener("click", async () => {
-      await sharePayload(buildFullSharePayload(), "ماقالە ھەمبەھىرلەندى");
+    shareButtons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const mode = button.getAttribute("data-share-mode");
+
+        if (mode === "article") {
+          await sharePayload(buildFullSharePayload(), "ماقالە ھەمبەھىرلەندى");
+          return;
+        }
+
+        await sharePayload(buildPartialSharePayload(), "بۆلەك ھەمبەھىرلەندى");
+      });
     });
   }
 
@@ -537,12 +567,12 @@
     });
   }
 
-  function applyFontScale(scale, sizeValue) {
+  function applyFontScale(scale, sizeValues) {
     document.body.style.setProperty("--reader-font-scale", String(scale));
 
-    if (sizeValue) {
+    sizeValues.forEach((sizeValue) => {
       sizeValue.textContent = `${Math.round(scale * 100)}%`;
-    }
+    });
   }
 
   function getCurrentFontScale() {

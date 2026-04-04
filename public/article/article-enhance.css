@@ -384,6 +384,77 @@ body[data-reader-theme="dark"] {
   color: var(--reader-muted);
 }
 
+.article-floating-tools {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 1450;
+  width: min(94vw, 22rem);
+  padding: 1rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--reader-border);
+  background: color-mix(in srgb, var(--reader-surface) 90%, transparent);
+  box-shadow: 0 24px 60px var(--reader-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transform: translateX(-50%);
+}
+
+.article-floating-tools::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--article-accent, #7c3aed) 12%, transparent), transparent 56%),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--article-accent, #7c3aed) 12%, white 4%), transparent 40%);
+  pointer-events: none;
+}
+
+.article-floating-tools__header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.article-floating-tools__title {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--reader-border);
+  background: var(--reader-surface-alt);
+  color: var(--reader-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.article-floating-tools__size {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--reader-border);
+  background: var(--reader-surface-alt);
+  color: var(--reader-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.article-floating-tools__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
 .article-sidebar-card h2 {
   margin-top: 0.85rem;
   font-size: 1rem;
@@ -818,6 +889,12 @@ body[data-reader-theme="dark"] {
 
   .article-reader-buttons {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .article-floating-tools {
+    left: 50%;
+    bottom: 0.75rem;
+    width: min(94vw, 22rem);
   }
 
   .article-toc {

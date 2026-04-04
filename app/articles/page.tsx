@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
 import articleIndex from "@/public/article/index.json";
 import { useLanguage } from "@/lib/i18n/context";
@@ -44,6 +44,36 @@ interface ArticleTheme {
 }
 
 const articles = articleIndex as ArticleData[];
+const ARTICLE_THEME_STORAGE_KEY = "idirak-article-theme";
+const ARTICLE_THEME_EVENT = "idirak-article-theme-change";
+
+function getArticleThemeSnapshot(): "dark" | "light" {
+  if (typeof window === "undefined") {
+    return "dark";
+  }
+
+  const storedTheme = window.localStorage.getItem(ARTICLE_THEME_STORAGE_KEY);
+
+  return storedTheme === "light" || storedTheme === "dark"
+    ? storedTheme
+    : "dark";
+}
+
+function subscribeToArticleTheme(onStoreChange: () => void) {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+
+  const handleChange = () => onStoreChange();
+
+  window.addEventListener("storage", handleChange);
+  window.addEventListener(ARTICLE_THEME_EVENT, handleChange);
+
+  return () => {
+    window.removeEventListener("storage", handleChange);
+    window.removeEventListener(ARTICLE_THEME_EVENT, handleChange);
+  };
+}
 
 const iconMap: Record<string, LucideIcon> = {
   cloud: Cloud,
@@ -59,10 +89,10 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 const defaultTheme: ArticleTheme = {
-  badgeClass: "border-white/10 bg-white/5 text-n-2",
+  badgeClass: "border-fuchsia-400/25 bg-fuchsia-400/10 text-fuchsia-200",
   iconClass: "from-color-1 to-color-5",
   lineClass: "from-color-1 via-color-5 to-color-2",
-  chipClass: "border-white/10 bg-white/5 text-n-3",
+  chipClass: "border-fuchsia-400/20 bg-fuchsia-400/10 text-fuchsia-200",
   glow: "linear-gradient(135deg, rgba(172, 106, 255, 0.16), transparent 48%)",
 };
 
@@ -127,6 +157,11 @@ const articleThemes: Record<string, ArticleTheme> = {
 
 export default function ArticlesPage() {
   const { language } = useLanguage();
+  const pageTheme = useSyncExternalStore(
+    subscribeToArticleTheme,
+    getArticleThemeSnapshot,
+    () => "dark"
+  );
   const featured = articles[0];
   const remainingArticles = articles.slice(1);
   const spotlightArticles = articles.slice(0, 3);
@@ -134,12 +169,17 @@ export default function ArticlesPage() {
     new Set(articles.map((article) => article.category[language]))
   );
 
+  const setArticleTheme = (theme: "dark" | "light") => {
+    window.localStorage.setItem(ARTICLE_THEME_STORAGE_KEY, theme);
+    window.dispatchEvent(new Event(ARTICLE_THEME_EVENT));
+  };
+
   const content = {
     uy: {
-      kicker: "ARTICLE LIBRARY",
-      title: "6 پارچە HTML ماقالە ئۈچۈن تېخىمۇ جانلىق UI/UX",
+      kicker: "",
+      title: "ماقالىلەر",
       subtitle:
-        "تېخنىكا ۋە سۈنئىي ئىدراكقا دائىر ئالتى پارچە ماقالە بىر يەرگە يىغىلدى. ھەر بىر بەت تولۇق HTML شەكلىدە ئېچىلىدۇ، RTL ئوقۇشقا ماسلاشقان ۋە تېز كۆرۈش ئۈچۈن تەرتىپلەنگەن.",
+        "تېخنىكا ۋە سۈنئىي ئىدراكقا دائىر ماقالىلەر بۇ يەردە داۋاملىق قوشۇلۇپ بارىدۇ. ھەر بىر بەت تېخىمۇ راھەت ئوقۇش، تېز كۆرۈش ۋە RTL تەجرىبىسى ئۈچۈن تەرتىپلەنگەن.",
       stats: [
         { value: `${articles.length}`, label: "HTML ماقالە" },
         { value: `${categories.length}`, label: "تۈركۈم" },
@@ -149,20 +189,23 @@ export default function ArticlesPage() {
       panelTitle: "بۇ يەردىن تىك باشلاپ ئوقۇڭ",
       panelFooterLabel: "بارلىق ماقالىلەر",
       panelFooterText:
-        "AI قامۇسى، بۇلۇت سۇپىلىرى ۋە ئالدىنقى AI شىركەتلىرى ھەققىدىكى 6 بەت بىر خىل كۆرۈنۈش تىلى بىلەن تەييارلاندى.",
+        "AI قامۇسى، بۇلۇت سۇپىلىرى ۋە ئالدىنقى AI شىركەتلىرىگە دائىر مەزمۇنلار بىر خىل كۆرۈنۈش تىلى بىلەن داۋاملىق يېڭىلىنىدۇ.",
       featuredLabel: "ئالاھىدە ماقالە",
       featuredAction: "ماقالىنى ئېچىش",
       queueLabel: "كېيىنكى ئوقۇش",
       liveLabel: "ھازىر تەييار",
       staticLabel: "Static HTML",
+      themeLabel: "كۆرۈنۈش",
+      themeLight: "Light",
+      themeDark: "Dark",
       note:
-        "6 ماقالىنىڭ ھەممىسى بىرلا ئوقۇش تەجرىبىسىگە ماسلاشتۇرۇلدى: تېز يولباشچى، كۆرۈنۈش ھەرىكىتى ۋە تېخىمۇ پاكىز بەت قۇرۇلمىسى.",
+        "بۇ ماقالە بۆلىكى تېخىمۇ كۆپ مەزمۇن قوشۇشقا ماسلاشتۇرۇلدى: تېز يولباشچى، راھەت ئوقۇش ۋە بىر خىل كۆرۈنۈش تەجرىبىسى.",
     },
     en: {
-      kicker: "ARTICLE LIBRARY",
-      title: "A stronger UI/UX pass for all 6 HTML articles",
+      kicker: "",
+      title: "Articles",
       subtitle:
-        "The full article section now presents six technology and AI guides in a cleaner editorial layout. Each article opens as a full HTML page with improved motion, better hierarchy, and easier reading flow.",
+        "This article section will keep growing with more technology and AI guides. Each page is arranged for cleaner reading, faster scanning, and a better RTL-friendly experience.",
       stats: [
         { value: `${articles.length}`, label: "HTML articles" },
         { value: `${categories.length}`, label: "categories" },
@@ -172,14 +215,17 @@ export default function ArticlesPage() {
       panelTitle: "Jump into the core reads",
       panelFooterLabel: "All articles",
       panelFooterText:
-        "The library now groups the AI encyclopedia, cloud platforms, and major AI companies into one more consistent visual system.",
+        "The section brings AI encyclopedia content, cloud platforms, and major AI companies into one consistent visual system as more articles are added.",
       featuredLabel: "Featured article",
       featuredAction: "Open article",
       queueLabel: "Read next",
       liveLabel: "Now live",
       staticLabel: "Static HTML",
+      themeLabel: "Theme",
+      themeLight: "Light",
+      themeDark: "Dark",
       note:
-        "All six articles now share a more coherent reading experience with faster scanning, clearer hierarchy, and richer motion.",
+        "This article section is now set up to scale with more content while keeping the reading experience consistent and clean.",
     },
   }[language];
 
@@ -188,133 +234,162 @@ export default function ArticlesPage() {
       <Header />
 
       <main>
-        <Section className={`pt-10 pb-16 lg:pt-14 lg:pb-24 ${styles.page}`}>
-          <div className={styles.backdrop} aria-hidden="true">
-            <div className={styles.grid} />
-            <div className={`${styles.orb} ${styles.orbA}`} />
-            <div className={`${styles.orb} ${styles.orbB}`} />
-            <div className={`${styles.orb} ${styles.orbC}`} />
-          </div>
+        <Section className="pt-10 pb-16 lg:pt-14 lg:pb-24">
+          <div className={styles.page} data-theme={pageTheme}>
+            <div className={styles.backdrop} aria-hidden="true">
+              <div className={styles.grid} />
+              <div className={`${styles.orb} ${styles.orbA}`} />
+              <div className={`${styles.orb} ${styles.orbB}`} />
+              <div className={`${styles.orb} ${styles.orbC}`} />
+            </div>
 
-          <div className="container relative z-10">
-            <ScrollReveal>
-              <div className={styles.heroShell}>
-                <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] lg:items-start">
-                  <div>
-                    <span className={styles.kicker}>{content.kicker}</span>
-                    <h1 className={`h1 mt-6 ${styles.heroTitle}`}>
-                      {content.title}
-                    </h1>
-                    <p className="body-1 mt-5 max-w-3xl text-n-2/80">
-                      {content.subtitle}
-                    </p>
-
-                    <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                      {content.stats.map((stat) => (
-                        <div key={stat.label} className={styles.statCard}>
-                          <div className="text-2xl font-semibold text-n-1">
-                            {stat.value}
-                          </div>
-                          <div className="mt-1 text-sm text-n-3">
-                            {stat.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-7 flex flex-wrap gap-3">
-                      {categories.map((category) => (
-                        <span key={category} className={styles.chip}>
-                          {category}
-                        </span>
-                      ))}
+            <div className="container relative z-10">
+              <ScrollReveal>
+                <div className={styles.heroShell}>
+                  <div className={styles.heroTopBar}>
+                    <div />
+                    <div className={styles.themeBar}>
+                      <span className={styles.themeLabel}>
+                        {content.themeLabel}
+                      </span>
+                      <div className={styles.themeButtons}>
+                        <button
+                          type="button"
+                          className={`${styles.themeButton} ${
+                            pageTheme === "light" ? styles.themeButtonActive : ""
+                          }`}
+                          onClick={() => setArticleTheme("light")}
+                          aria-pressed={pageTheme === "light"}
+                        >
+                          {content.themeLight}
+                        </button>
+                        <button
+                          type="button"
+                          className={`${styles.themeButton} ${
+                            pageTheme === "dark" ? styles.themeButtonActive : ""
+                          }`}
+                          onClick={() => setArticleTheme("dark")}
+                          aria-pressed={pageTheme === "dark"}
+                        >
+                          {content.themeDark}
+                        </button>
+                      </div>
                     </div>
                   </div>
 
-                  <div className={styles.heroPanel}>
-                    <span className={styles.kicker}>{content.panelEyebrow}</span>
-                    <h2 className="mt-5 text-2xl font-semibold text-n-1">
-                      {content.panelTitle}
-                    </h2>
+                  <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] lg:items-start">
+                    <div>
+                      {content.kicker ? (
+                        <span className={styles.kicker}>{content.kicker}</span>
+                      ) : null}
+                      <h1 className={`h1 mt-6 ${styles.heroTitle} ${styles.titleText}`}>
+                        {content.title}
+                      </h1>
+                      <p className={`body-1 mt-5 max-w-3xl ${styles.subtitleText}`}>
+                        {content.subtitle}
+                      </p>
 
-                    <div className="mt-6 grid gap-3">
-                      {spotlightArticles.map((article) => {
-                        const Icon = iconMap[article.icon] || Cloud;
-                        const theme = articleThemes[article.id] || defaultTheme;
+                      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                        {content.stats.map((stat) => (
+                          <div key={stat.label} className={styles.statCard}>
+                            <div className={styles.statValue}>{stat.value}</div>
+                            <div className={styles.statLabel}>{stat.label}</div>
+                          </div>
+                        ))}
+                      </div>
 
-                        return (
-                          <Link
-                            key={article.id}
-                            href={`/article/${article.file}`}
-                            className={styles.panelItem}
-                          >
-                            <div className="flex items-start gap-4">
-                              <div
-                                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
-                              >
-                                <Icon className="h-5 w-5 text-n-8" />
-                              </div>
-
-                              <div className="min-w-0 flex-1">
-                                <div
-                                  className={`inline-flex rounded-full border px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.18em] ${theme.badgeClass}`}
-                                >
-                                  {article.category[language]}
-                                </div>
-                                <h3 className="mt-3 line-clamp-2 text-lg font-semibold text-n-1">
-                                  {article.title[language]}
-                                </h3>
-                              </div>
-                            </div>
-                          </Link>
-                        );
-                      })}
+                      <div className="mt-7 flex flex-wrap gap-3">
+                        {categories.map((category) => (
+                          <span key={category} className={styles.chip}>
+                            {category}
+                          </span>
+                        ))}
+                      </div>
                     </div>
 
-                    <div className="mt-6 rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
-                      <div className="flex items-center justify-between text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-n-3">
-                        <span>{content.panelFooterLabel}</span>
-                        <span>
-                          {articles.length}/{articles.length}
-                        </span>
+                    <div className={styles.heroPanel}>
+                      <span className={styles.kicker}>{content.panelEyebrow}</span>
+                      <h2 className={`mt-5 text-2xl font-semibold ${styles.titleText}`}>
+                        {content.panelTitle}
+                      </h2>
+
+                      <div className="mt-6 grid gap-3">
+                        {spotlightArticles.map((article) => {
+                          const Icon = iconMap[article.icon] || Cloud;
+                          const theme = articleThemes[article.id] || defaultTheme;
+
+                          return (
+                            <Link
+                              key={article.id}
+                              href={`/article/${article.file}`}
+                              className={styles.panelItem}
+                            >
+                              <div className="flex items-start gap-4">
+                                <div
+                                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
+                                >
+                                  <Icon className="h-5 w-5 text-n-8" />
+                                </div>
+
+                                <div className="min-w-0 flex-1">
+                                  <div
+                                    className={`inline-flex rounded-full border px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.18em] ${theme.badgeClass}`}
+                                  >
+                                    {article.category[language]}
+                                  </div>
+                                  <h3 className={`mt-3 line-clamp-2 text-lg font-semibold ${styles.cardHeadingText}`}>
+                                    {article.title[language]}
+                                  </h3>
+                                </div>
+                              </div>
+                            </Link>
+                          );
+                        })}
                       </div>
-                      <p className="mt-3 text-sm leading-6 text-n-2/75">
-                        {content.panelFooterText}
-                      </p>
+
+                      <div className={styles.panelFooter}>
+                        <div className={styles.panelFooterRow}>
+                          <span>{content.panelFooterLabel}</span>
+                          <span>
+                            {articles.length}/{articles.length}
+                          </span>
+                        </div>
+                        <p className={styles.panelText}>{content.panelFooterText}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
+              </ScrollReveal>
+
+              <ScrollReveal delay={80}>
+                <FeaturedArticleCard
+                  article={featured}
+                  queueArticles={remainingArticles.slice(0, 3)}
+                  language={language}
+                  content={content}
+                />
+              </ScrollReveal>
+
+              <div className="mt-8 grid gap-6 lg:grid-cols-2">
+                {remainingArticles.map((article, index) => (
+                  <ScrollReveal
+                    key={article.id}
+                    delay={120 + index * 70}
+                    direction={index % 2 === 0 ? "up" : "left"}
+                  >
+                    <ArticleCard
+                      article={article}
+                      language={language}
+                      liveLabel={content.liveLabel}
+                      staticLabel={content.staticLabel}
+                    />
+                  </ScrollReveal>
+                ))}
               </div>
-            </ScrollReveal>
 
-            <ScrollReveal delay={80}>
-              <FeaturedArticleCard
-                article={featured}
-                queueArticles={remainingArticles.slice(0, 3)}
-                language={language}
-                content={content}
-              />
-            </ScrollReveal>
-
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
-              {remainingArticles.map((article, index) => (
-                <ScrollReveal
-                  key={article.id}
-                  delay={120 + index * 70}
-                  direction={index % 2 === 0 ? "up" : "left"}
-                >
-                  <ArticleCard
-                    article={article}
-                    language={language}
-                    liveLabel={content.liveLabel}
-                    staticLabel={content.staticLabel}
-                  />
-                </ScrollReveal>
-              ))}
-            </div>
-
-            <div className={styles.bottomNote}>
-              <p className="text-sm leading-6 text-n-2/80">{content.note}</p>
+              <div className={styles.bottomNote}>
+                <p className={styles.noteText}>{content.note}</p>
+              </div>
             </div>
           </div>
         </Section>
@@ -370,10 +445,10 @@ function FeaturedArticleCard({
             </div>
 
             <div className="min-w-0">
-              <h2 className="text-3xl font-semibold text-n-1">
+              <h2 className={`text-3xl font-semibold ${styles.titleText}`}>
                 {article.title[language]}
               </h2>
-              <p className="mt-3 max-w-3xl text-base leading-7 text-n-2/75">
+              <p className={`mt-3 max-w-3xl text-base leading-7 ${styles.bodyText}`}>
                 {article.description[language]}
               </p>
             </div>
@@ -396,11 +471,11 @@ function FeaturedArticleCard({
           </div>
         </div>
 
-        <div className="rounded-[1.6rem] border border-white/10 bg-black/20 p-5">
+        <div className={styles.queuePanel}>
           <div
             className={`h-1 w-full rounded-full bg-gradient-to-r ${theme.lineClass}`}
           />
-          <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-n-3">
+          <div className={`mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] ${styles.metaText}`}>
             <BookOpen className="h-4 w-4" />
             {content.queueLabel}
           </div>
@@ -412,14 +487,14 @@ function FeaturedArticleCard({
               return (
                 <div
                   key={queuedArticle.id}
-                  className="rounded-2xl border border-white/8 bg-white/5 px-4 py-3"
+                  className={styles.queueItem}
                 >
                   <div
                     className={`inline-flex rounded-full border px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${queuedTheme.badgeClass}`}
                   >
                     {queuedArticle.category[language]}
                   </div>
-                  <div className="mt-3 text-sm font-medium text-n-1">
+                  <div className={`mt-3 text-sm font-medium ${styles.cardHeadingText}`}>
                     {queuedArticle.title[language]}
                   </div>
                 </div>
@@ -471,10 +546,10 @@ function ArticleCard({
         </div>
       </div>
 
-      <h2 className="mt-5 line-clamp-2 text-2xl font-semibold text-n-1">
+      <h2 className={`mt-5 line-clamp-2 text-2xl font-semibold ${styles.cardHeadingText}`}>
         {article.title[language]}
       </h2>
-      <p className="mt-3 line-clamp-3 text-sm leading-6 text-n-2/75">
+      <p className={`mt-3 line-clamp-3 text-sm leading-6 ${styles.bodyText}`}>
         {article.description[language]}
       </p>
 
