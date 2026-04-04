@@ -8,7 +8,7 @@ import Footer from "@/components/layout/Footer";
 import Section from "@/components/ui/Section";
 import {
   Calendar,
-  ExternalLink,
+  ArrowRight,
   Cloud,
   Brain,
   Code,
@@ -119,7 +119,6 @@ export default function ArticlesPage() {
                       <Link
                         key={article.id}
                         href={`/article/${article.file}`}
-                        target="_blank"
                         className="group relative block p-6 lg:p-8 rounded-2xl bg-n-7 border border-n-6 hover:border-color-1 transition-all duration-300 hover:shadow-lg hover:shadow-color-1/10"
                       >
                         {/* Category Badge */}
@@ -152,7 +151,7 @@ export default function ArticlesPage() {
                           </div>
                           <span className="flex items-center gap-2 text-color-1 font-medium group-hover:gap-3 transition-all">
                             {content.readMore}
-                            <ExternalLink className="w-4 h-4" />
+                            <ArrowRight className="w-4 h-4" />
                           </span>
                         </div>
 
