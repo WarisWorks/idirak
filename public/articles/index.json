@@ -160,5 +160,23 @@
     },
     "icon": "cpu",
     "date": "2026-04"
+  },
+  {
+    "id": "python-ai",
+    "file": "python-ai.html",
+    "title": {
+      "uy": "Python AI كودلاش — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "Python AI Coding — Complete Guide"
+    },
+    "description": {
+      "uy": "Python دىكى AI ۋە ماشىنا ئۆگىنىش كۈتۈپخانىلىرى ئۈچۈن تولۇق كود مىساللىرى ۋە قوللىنىش يوللىرى",
+      "en": "Complete guide to Python AI and machine learning libraries with practical code examples"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "code",
+    "date": "2026-04"
   }
 ]

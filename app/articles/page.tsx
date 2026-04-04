@@ -160,6 +160,13 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-green-400/20 bg-green-400/10 text-green-200",
     glow: "linear-gradient(135deg, rgba(0, 255, 65, 0.18), transparent 50%)",
   },
+  "python-ai": {
+    badgeClass: "border-indigo-400/25 bg-indigo-400/10 text-indigo-200",
+    iconClass: "from-sky-300 to-violet-400",
+    lineClass: "from-sky-300 via-indigo-400 to-violet-300",
+    chipClass: "border-indigo-400/20 bg-indigo-400/10 text-indigo-200",
+    glow: "linear-gradient(135deg, rgba(99, 102, 241, 0.18), transparent 50%)",
+  },
 };
 
 export default function ArticlesPage() {
