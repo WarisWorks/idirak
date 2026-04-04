@@ -52,5 +52,23 @@
     },
     "icon": "brain",
     "date": "2026-04"
+  },
+  {
+    "id": "anthropic-claude",
+    "file": "anthropic-claude.html",
+    "title": {
+      "uy": "Anthropic & Claude — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "Anthropic & Claude — Complete Guide"
+    },
+    "description": {
+      "uy": "Anthropic شىركىتى ۋە Claude سۈنئىي ئىدراك مودېلى ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to Anthropic and Claude AI assistant"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-04"
   }
 ]
