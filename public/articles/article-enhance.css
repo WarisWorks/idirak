@@ -240,6 +240,27 @@ body[data-reader-theme="dark"] table tr:hover td {
   box-shadow: 0 26px 80px rgba(2, 6, 23, 0.16);
 }
 
+.article-enhanced .hero h1 {
+  display: inline-block;
+  max-width: min(100%, 13ch);
+  line-height: 1.28 !important;
+  padding-top: 0.18em;
+  padding-bottom: 0.1em;
+  overflow: visible;
+  text-wrap: balance;
+}
+
+.article-enhanced .hero h2 {
+  line-height: 1.5 !important;
+  padding-top: 0.06em;
+}
+
+.article-enhanced .hero-badge {
+  line-height: 1.55;
+  padding-top: 0.48rem;
+  padding-bottom: 0.36rem;
+}
+
 [data-hero-motion] {
   opacity: 0;
   transform: translate3d(0, 1.35rem, 0) scale(0.985);
@@ -382,7 +403,11 @@ body[data-reader-theme="dark"] table tr:hover td {
 
 .article-overview__stat {
   position: relative;
-  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-height: 6.4rem;
+  padding: 1.15rem 1rem 1rem;
   border-radius: 1.2rem;
   border: 1px solid color-mix(in srgb, var(--article-accent, #7c3aed) 14%, rgba(148, 163, 184, 0.22));
   background: color-mix(in srgb, var(--article-accent, #7c3aed) 6%, transparent);
@@ -402,11 +427,17 @@ body[data-reader-theme="dark"] table tr:hover td {
   display: block;
   font-size: 1.2rem;
   font-weight: 800;
+  line-height: 1.32;
+  padding-top: 0.12rem;
+  padding-bottom: 0.08rem;
+  overflow: visible;
+  font-family: "Cairo", "JetBrains Mono", "ALKATIP Basma", "Amiri", serif;
 }
 
 .article-overview__label {
   display: block;
-  margin-top: 0.25rem;
+  margin-top: 0;
+  line-height: 1.5;
   font-size: 0.82rem;
   opacity: 0.72;
 }
@@ -769,6 +800,32 @@ body[data-reader-theme="dark"] table tr:hover td {
   color: var(--reader-muted) !important;
   font-size: calc(0.98rem * var(--reader-font-scale)) !important;
   line-height: 1.92 !important;
+}
+
+.article-enhanced :is(
+  pre,
+  pre *,
+  code,
+  code *,
+  .code-wrap,
+  .code-header,
+  .code-lang,
+  .code-file
+) {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+.article-enhanced pre {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+  writing-mode: horizontal-tb !important;
+}
+
+.article-enhanced .code-header {
+  justify-content: space-between;
 }
 
 .article-shell__main :is(
