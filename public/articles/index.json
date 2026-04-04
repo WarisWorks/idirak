@@ -178,5 +178,23 @@
     },
     "icon": "code",
     "date": "2026-04"
+  },
+  {
+    "id": "gcp",
+    "file": "gcp.html",
+    "title": {
+      "uy": "Google Cloud Platform — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "Google Cloud Platform — Complete Guide"
+    },
+    "description": {
+      "uy": "گۈگىل بۇلۇت سۇپىسى (GCP) ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to Google Cloud Platform"
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "cloud",
+    "date": "2026-04"
   }
 ]
