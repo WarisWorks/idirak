@@ -1,5 +1,27 @@
 import { MetadataRoute } from "next";
-import { tools, articles } from "@/lib/constants";
+import { tools } from "@/lib/constants";
+import fs from "fs";
+import path from "path";
+
+interface ArticleJson {
+  id: string;
+  file: string;
+  title: { uy: string; en: string };
+  description: { uy: string; en: string };
+  category: { uy: string; en: string };
+  icon: string;
+  date: string;
+}
+
+function getArticles(): ArticleJson[] {
+  try {
+    const filePath = path.join(process.cwd(), "public", "article", "index.json");
+    const fileContent = fs.readFileSync(filePath, "utf-8");
+    return JSON.parse(fileContent);
+  } catch {
+    return [];
+  }
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://idirak.com";
@@ -39,9 +61,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Article pages
+  // Article pages (read from JSON file)
+  const articles = getArticles();
   const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}${article.url}`,
+    url: `${baseUrl}/article/${article.file}`,
     lastModified: currentDate,
     changeFrequency: "monthly" as const,
     priority: 0.7,

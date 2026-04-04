@@ -6,7 +6,6 @@ import {
   Bot,
   Brain,
   Braces,
-  Cloud,
   Coffee,
   CheckSquare,
   ChefHat,
@@ -95,16 +94,6 @@ export interface Social {
   iconUrl?: string;
   icon?: LucideIcon;
   url: string;
-}
-
-export interface Article {
-  id: string;
-  title: { uy: string; en: string };
-  description: { uy: string; en: string };
-  url: string;
-  icon: LucideIcon;
-  category: { uy: string; en: string };
-  date: string;
 }
 
 // Assets paths
@@ -1021,36 +1010,3 @@ export const tools: Tool[] = [
   },
 ];
 
-// Articles
-export const articles: Article[] = [
-  {
-    id: "aws",
-    title: {
-      uy: "AWS — ئامازون ئۇلۇغ سان ھىسابلاش مۇلازىمىتى",
-      en: "AWS — Amazon Web Services",
-    },
-    description: {
-      uy: "ئامازون شىركىتىنىڭ بۇلۇت ھىسابلاش مۇلازىمىتى ھەققىدە تەپسىلىي مەلۇمات",
-      en: "Comprehensive guide to Amazon's cloud computing platform",
-    },
-    url: "/article/aws.html",
-    icon: Cloud,
-    category: { uy: "تېخنىكا", en: "Technology" },
-    date: "2026-04",
-  },
-  {
-    id: "azure",
-    title: {
-      uy: "Microsoft Azure — ئۇيغۇرچە تولۇق يىلنامە",
-      en: "Microsoft Azure — Complete Guide",
-    },
-    description: {
-      uy: "مايكروسوفت ئازۇر بۇلۇت سۇپىسى ھەققىدە تولۇق قوللانما",
-      en: "Complete guide to Microsoft's Azure cloud platform",
-    },
-    url: "/article/azure.html",
-    icon: Cloud,
-    category: { uy: "تېخنىكا", en: "Technology" },
-    date: "2026-04",
-  },
-];

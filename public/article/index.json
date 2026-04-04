@@ -1,0 +1,38 @@
+[
+  {
+    "id": "aws",
+    "file": "aws.html",
+    "title": {
+      "uy": "AWS — ئامازون ئۇلۇغ سان ھىسابلاش مۇلازىمىتى",
+      "en": "AWS — Amazon Web Services"
+    },
+    "description": {
+      "uy": "ئامازون شىركىتىنىڭ بۇلۇت ھىسابلاش مۇلازىمىتى ھەققىدە تەپسىلىي مەلۇمات",
+      "en": "Comprehensive guide to Amazon's cloud computing platform"
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "cloud",
+    "date": "2026-04"
+  },
+  {
+    "id": "azure",
+    "file": "azure.html",
+    "title": {
+      "uy": "Microsoft Azure — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "Microsoft Azure — Complete Guide"
+    },
+    "description": {
+      "uy": "مايكروسوفت ئازۇر بۇلۇت سۇپىسى ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to Microsoft's Azure cloud platform"
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "cloud",
+    "date": "2026-04"
+  }
+]
