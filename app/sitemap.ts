@@ -15,7 +15,7 @@ interface ArticleJson {
 
 function getArticles(): ArticleJson[] {
   try {
-    const filePath = path.join(process.cwd(), "public", "article", "index.json");
+    const filePath = path.join(process.cwd(), "public", "articles", "index.json");
     const fileContent = fs.readFileSync(filePath, "utf-8");
     return JSON.parse(fileContent);
   } catch {
@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Article pages (read from JSON file)
   const articles = getArticles();
   const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}/article/${article.file}`,
+    url: `${baseUrl}/articles/${article.file}`,
     lastModified: currentDate,
     changeFrequency: "monthly" as const,
     priority: 0.7,

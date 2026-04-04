@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
-import articleIndex from "@/public/article/index.json";
+import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -321,7 +321,7 @@ export default function ArticlesPage() {
                           return (
                             <Link
                               key={article.id}
-                              href={`/article/${article.file}`}
+                              href={`/articles/${article.file}`}
                               className={styles.panelItem}
                             >
                               <div className="flex items-start gap-4">
@@ -422,7 +422,7 @@ function FeaturedArticleCard({
 
   return (
     <Link
-      href={`/article/${article.file}`}
+      href={`/articles/${article.file}`}
       className={`group mt-10 block ${styles.featureCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
@@ -523,7 +523,7 @@ function ArticleCard({
 
   return (
     <Link
-      href={`/article/${article.file}`}
+      href={`/articles/${article.file}`}
       className={`group block ${styles.articleCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
