@@ -34,5 +34,23 @@
     },
     "icon": "cloud",
     "date": "2026-04"
+  },
+  {
+    "id": "huggingface",
+    "file": "huggingface.html",
+    "title": {
+      "uy": "Hugging Face — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "Hugging Face — Complete Guide"
+    },
+    "description": {
+      "uy": "سۈنئىي ئىدراك مودېللىرى ۋە NLP قوراللىرىنىڭ ئاچقۇچى سۇپىسى ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to the AI models and NLP tools platform"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-04"
   }
 ]
