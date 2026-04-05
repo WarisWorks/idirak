@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastAPI + LangChain — ئۇيغۇرچە تولۇق يىلنامە</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/articles/article-enhance.css?v=20260404-code-ltr">
+<style>
+@font-face {
+  font-family: 'ALKATIP Basma';
+  src: url('/fonts/ALKATIP Basma.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== SITE HEADER ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #0E0C15;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 8px;
+}
+
+.site-header-logo img {
+  height: 32px;
+  width: auto;
+}
+
+.site-header-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 107, 0, 0.1);
+  border: 1px solid rgba(255, 107, 0, 0.28);
+  border-radius: 8px;
+  color: #FF9500;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-family: 'ALKATIP Basma', 'Alkatip Basma', 'Cairo', 'Amiri', serif;
+}
+
+.site-header-back:hover {
+  background: rgba(255, 107, 0, 0.18);
+  border-color: rgba(255, 107, 0, 0.45);
+}
+
+.site-header-back svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(180deg);
+}
+
+:root {
+  --bg:      #0A0500;
+  --surf:    #120A00;
+  --card:    #1A1000;
+  --border:  #2E1E00;
+  --border2: #3E2E00;
+
+  --orange:  #FF6B00;
+  --orange2: #FF9500;
+  --amber:   #FFB700;
+  --yellow:  #FFD60A;
+  --green:   #06D6A0;
+  --blue:    #4361EE;
+  --red:     #EF233C;
+  --purple:  #B5179E;
+
+  --white:   #FFF3E0;
+  --muted:   #6B4A00;
+  --muted2:  #A07030;
+
+  --paper:   #FFFBF5;
+  --ink:     #1A0A00;
+  --mborder: #F0D8B0;
+  --mmuted:  #7A5020;
+  --mono:    'JetBrains Mono', monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'ALKATIP Basma','Alkatip Basma','Cairo','Amiri',serif;background:var(--bg);color:var(--white);direction:rtl;line-height:1.85;font-size:15px;}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:80px 40px 110px;position:relative;overflow:hidden;text-align:center;
+  background:
+    radial-gradient(ellipse 55% 40% at 50% 30%,rgba(255,107,0,.08) 0%,transparent 60%),
+    var(--bg);
+}
+
+/* blueprint grid */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,107,0,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,107,0,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+
+/* API route decorations */
+.routes{position:absolute;top:60px;left:40px;direction:ltr;opacity:.12;font-family:var(--mono);font-size:13px;color:var(--orange2);text-align:left;}
+.routes div{margin-bottom:8px;}
+
+.hero-wave{position:absolute;bottom:0;left:0;right:0;height:90px;background:var(--paper);clip-path:ellipse(55% 100% at 50% 100%);}
+
+.api-badge{
+  position:relative;z-index:2;
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.35);
+  color:var(--orange2);font-size:10px;font-weight:700;
+  padding:6px 20px;border-radius:4px;letter-spacing:2px;margin-bottom:20px;
+  font-family:var(--mono);
+}
+.method{padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;margin-left:4px;}
+.get{background:#06D6A0;color:#000;} .post{background:#4361EE;color:#fff;}
+.put{background:#FFB700;color:#000;} .del{background:#EF233C;color:#fff;}
+
+.hero h1{position:relative;z-index:2;font-size:clamp(30px,5.5vw,60px);font-weight:900;line-height:1.1;margin-bottom:10px;
+  background:linear-gradient(135deg,var(--white) 20%,var(--orange) 55%,var(--yellow));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero h2{position:relative;z-index:2;font-size:clamp(13px,2vw,18px);font-weight:400;color:var(--muted2);margin-bottom:26px;font-family:var(--mono);}
+.hero-desc{position:relative;z-index:2;font-size:15px;color:var(--muted2);max-width:640px;margin:0 auto 36px;line-height:1.9;}
+
+.hero-stats{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:0;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,107,0,.2);
+  border-radius:12px;overflow:hidden;margin-bottom:36px;}
+.stat{flex:1;min-width:130px;padding:16px 22px;text-align:center;border-left:1px solid rgba(255,107,0,.1);}
+.stat:last-child{border-left:none;}
+.stat-num{display:block;font-size:26px;font-weight:900;font-family:var(--mono);}
+.stat-lbl{font-size:10px;color:var(--muted2);margin-top:3px;display:block;}
+
+.pills{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:4px;
+  font-size:11px;font-weight:600;border:1px solid var(--border2);background:var(--card);
+  color:var(--muted2);font-family:var(--mono);transition:border-color .2s,color .2s;}
+.pill:hover{border-color:var(--orange);color:var(--orange2);}
+
+/* ─── PAGE ─── */
+.page{background:var(--paper);color:var(--ink);}
+
+/* ─── CHAPTER ─── */
+.chapter{max-width:1140px;margin:0 auto;padding:60px 28px;}
+.chap-hdr{display:flex;align-items:flex-start;gap:16px;margin-bottom:32px;padding-bottom:20px;border-bottom:2px solid var(--mborder);}
+.chap-num{font-size:10px;font-weight:700;color:white;background:var(--ink);padding:5px 13px;border-radius:4px;letter-spacing:2px;flex-shrink:0;margin-top:5px;font-family:var(--mono);}
+.chap-title{font-size:28px;font-weight:900;color:var(--ink);line-height:1.2;margin-bottom:3px;}
+.chap-en{font-size:12px;color:var(--mmuted);direction:ltr;font-family:var(--mono);}
+.chap-desc{font-size:13.5px;color:var(--mmuted);margin-top:7px;}
+
+/* ─── HIGHLIGHT ─── */
+.hl{background:linear-gradient(135deg,#FFF8F0,#FFFBF0);border:1px solid #FFD08A;border-radius:14px;
+  padding:18px 22px;margin-bottom:24px;font-size:14px;color:#6B2800;line-height:1.9;}
+.hl strong{color:#3D1500;}
+
+/* ─── CODE ─── */
+.code-wrap{margin-bottom:22px;}
+.code-header{display:flex;align-items:center;justify-content:space-between;
+  background:#080400;border-radius:8px 8px 0 0;padding:8px 16px;border:1px solid #2E1E00;border-bottom:none;}
+.code-lang{font-size:10px;font-weight:700;color:var(--orange2);font-family:var(--mono);letter-spacing:1.5px;}
+.code-file{font-size:10px;color:var(--muted);font-family:var(--mono);direction:ltr;}
+pre{background:#050200;border:1px solid #2E1E00;border-radius:0 0 10px 10px;
+  padding:20px 22px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.8;color:#E8C898;margin:0;}
+.kw{color:#FF9500;} .fn{color:#FFD60A;} .cl{color:#06D6A0;}
+.st{color:#A8D8B0;} .cm{color:#3E2800;font-style:italic;}
+.nm{color:#FF9500;} .vr{color:#E8C898;} .dc{color:#B5179E;}
+.tp{color:#4CC9F0;} .ok{color:#06D6A0;} .er{color:#EF233C;}
+
+/* ─── CONCEPT GRID ─── */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px;}
+.cc{background:white;border:1px solid var(--mborder);border-radius:12px;padding:20px;
+  position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.cc:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,107,0,.08);}
+.cc::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;}
+.co::before{background:linear-gradient(90deg,#FF6B00,#FF9500);}
+.cg::before{background:linear-gradient(90deg,#06D6A0,#80FFDB);}
+.cb::before{background:linear-gradient(90deg,#4361EE,#7B9BF4);}
+.cy::before{background:linear-gradient(90deg,#FFB700,#FFD60A);}
+.cr::before{background:linear-gradient(90deg,#EF233C,#FF6B6B);}
+.cp::before{background:linear-gradient(90deg,#B5179E,#E040FB);}
+.cc2::before{background:linear-gradient(90deg,#4CC9F0,#A8DAFF);}
+.ck::before{background:linear-gradient(90deg,#2DC653,#8AFF9F);}
+
+.ctag{display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:4px;margin-bottom:8px;font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;}
+.to{background:#FFF3E0;color:#BF4800;} .tg{background:#E8FFF8;color:#006B48;}
+.tb{background:#EEF2FF;color:#3730A3;} .ty{background:#FFFBEB;color:#92400E;}
+.tr{background:#FFF0F0;color:#991B1B;} .tp2{background:#FDF0FF;color:#7B1FA2;}
+.tc{background:#F0FBFF;color:#0369A1;} .tk{background:#F0FFF4;color:#166534;}
+
+.c-en{font-size:10.5px;direction:ltr;font-family:var(--mono);color:var(--mmuted);margin-bottom:3px;}
+.c-title{font-size:17px;font-weight:900;color:var(--ink);margin-bottom:8px;}
+.c-desc{font-size:13px;color:var(--mmuted);line-height:1.75;}
+.c-pts{margin-top:10px;padding-top:10px;border-top:1px solid var(--mborder);}
+.cpt{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:#374151;margin-bottom:4px;}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:8px;background:#9CA3AF;}
+
+/* ─── TABLE ─── */
+.tbl{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 14px rgba(255,107,0,.06);margin-bottom:22px;}
+.tbl thead{background:var(--ink);color:white;}
+.tbl thead th{padding:12px 16px;text-align:right;font-size:11px;font-weight:700;letter-spacing:.5px;}
+.tbl thead th:first-child{text-align:left;}
+.tbl tbody tr{border-bottom:1px solid #FEF3E8;transition:background .15s;}
+.tbl tbody tr:last-child{border-bottom:none;}
+.tbl tbody tr:hover{background:#FFF8F0;}
+.tbl td{padding:11px 16px;font-size:13px;vertical-align:middle;}
+.tn{font-weight:700;color:#BF4800;direction:ltr;text-align:left;font-family:var(--mono);font-size:12px;}
+.tu{font-weight:600;color:var(--ink);}
+.td{color:var(--mmuted);font-size:12.5px;line-height:1.6;}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;font-family:var(--mono);}
+.tg-o{background:#FFF3E0;color:#BF4800;} .tg-g{background:#E8FFF8;color:#006B48;}
+.tg-b{background:#EEF2FF;color:#3730A3;} .tg-y{background:#FFFBEB;color:#92400E;}
+.tg-r{background:#FFF0F0;color:#991B1B;} .tg-p{background:#FDF0FF;color:#7B1FA2;}
+
+/* ─── HTTP METHOD BADGES ─── */
+.m-get{background:#06D6A0;color:#000;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;font-family:var(--mono);}
+.m-post{background:#4361EE;color:#fff;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;font-family:var(--mono);}
+.m-put{background:#FFB700;color:#000;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;font-family:var(--mono);}
+.m-del{background:#EF233C;color:#fff;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;font-family:var(--mono);}
+.m-ws{background:#B5179E;color:#fff;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;font-family:var(--mono);}
+
+/* ─── SEP ─── */
+.sep{height:5px;background:linear-gradient(90deg,#FF6B00,#FFB700,#FFD60A,#06D6A0,#4361EE);opacity:.15;}
+
+/* ─── SUBHEADING ─── */
+h3.sub{font-size:18px;font-weight:900;color:var(--ink);margin:26px 0 13px;display:flex;align-items:center;gap:9px;}
+h3.sub::before{content:'//';display:inline-block;color:var(--orange);font-family:var(--mono);font-weight:700;font-size:14px;}
+
+/* ─── ARCH DIAGRAM ─── */
+.arch{background:white;border:1px solid var(--mborder);border-radius:14px;padding:24px;margin-bottom:22px;}
+.arch-flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.af-box{background:#FFF8F0;border:1px solid #FFD08A;border-radius:8px;padding:8px 14px;text-align:center;min-width:90px;flex-shrink:0;}
+.af-label{font-size:12px;font-weight:700;color:var(--ink);}
+.af-sub{font-size:10px;color:var(--mmuted);font-family:var(--mono);margin-top:2px;}
+.af-arrow{color:#FFD08A;font-size:18px;flex-shrink:0;}
+.af-box.orange{background:#FFF3E0;border-color:#FF9500;} .af-box.orange .af-label{color:#BF4800;}
+.af-box.green{background:#E8FFF8;border-color:#06D6A0;} .af-box.green .af-label{color:#006B48;}
+.af-box.blue{background:#EEF2FF;border-color:#4361EE;} .af-box.blue .af-label{color:#3730A3;}
+.af-box.purple{background:#FDF0FF;border-color:#B5179E;} .af-box.purple .af-label{color:#7B1FA2;}
+
+/* ─── FOOTER ─── */
+.footer{background:var(--bg);color:#3E2800;text-align:center;padding:40px 28px;font-size:13px;border-top:1px solid #2E1E00;}
+.footer strong{color:#6B4A00;}
+
+@media(max-width:768px){
+  .chapter{padding:36px 16px;}
+  .cgrid{grid-template-columns:1fr;}
+  .hero-stats{flex-direction:column;}
+  .stat{border-left:none;border-bottom:1px solid rgba(255,107,0,.1);}
+  .tbl td:nth-child(3){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- SITE HEADER -->
+<header class="site-header">
+  <a href="https://idirak.com" class="site-header-logo">
+    <img src="https://idirak.com/assets/brainwave.svg" alt="Idirak">
+  </a>
+  <a href="https://idirak.com/articles" class="site-header-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+    ماقالىلەر
+  </a>
+</header>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="routes">
+    <div>POST /api/v1/chat/completions</div>
+    <div>GET  /api/v1/models</div>
+    <div>POST /api/v1/embeddings</div>
+    <div>WS   /ws/stream</div>
+    <div>POST /api/v1/rag/query</div>
+  </div>
+
+  <div class="api-badge">
+    <span class="method get">GET</span>
+    <span class="method post">POST</span>
+    <span class="method put">PUT</span>
+    <span class="method del">DEL</span>
+    FastAPI + LangChain
+  </div>
+  <h1>FastAPI + LangChain</h1>
+  <h2>Production AI API — Complete Uyghur Reference</h2>
+  <p class="hero-desc">FastAPI ۋە LangChain نى بىرلەشتۈرۈپ، ئىشلەتكۈچى كۆپ بولغان Production دەرىجىدىكى AI API قۇرۇش. Streaming، Auth، RAG، Agent، WebSocket — تولۇق كود مىسالى بىلەن.</p>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num" style="color:#FF9500;">FastAPI</span><span class="stat-lbl">ASGI Framework</span></div>
+    <div class="stat"><span class="stat-num" style="color:#FFD60A;">🔗 LangChain</span><span class="stat-lbl">LLM Orchestration</span></div>
+    <div class="stat"><span class="stat-num" style="color:#06D6A0;">Uvicorn</span><span class="stat-lbl">ASGI Server</span></div>
+    <div class="stat"><span class="stat-num" style="color:#4CC9F0;">Pydantic</span><span class="stat-lbl">Data Validation</span></div>
+  </div>
+
+  <div class="pills">
+    <span class="pill">⚙️ 01 — ئورنىتىش ۋە قۇرۇلما</span>
+    <span class="pill">🚀 02 — FastAPI ئاساسى</span>
+    <span class="pill">📦 03 — Pydantic مودېل</span>
+    <span class="pill">🔐 04 — Auth & Security</span>
+    <span class="pill">🤖 05 — LangChain بىرلەشتۈرۈش</span>
+    <span class="pill">📡 06 — Streaming API</span>
+    <span class="pill">🔍 07 — RAG Endpoint</span>
+    <span class="pill">🤖 08 — Agent Endpoint</span>
+    <span class="pill">🌐 09 — WebSocket</span>
+    <span class="pill">🚢 10 — Docker & Deploy</span>
+  </div>
+  <div class="hero-wave"></div>
+</div>
+
+<div class="page">
+
+<!-- ═══ CH 01: SETUP ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">01</div>
+    <div>
+      <div class="chap-title">ئورنىتىش ۋە لايىھە قۇرۇلمىسى</div>
+      <div class="chap-en">Installation & Project Structure</div>
+      <div class="chap-desc">Production دەرىجىدىكى FastAPI + LangChain لايىھىسىنى باشتىن قۇرۇش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>FastAPI</strong> — Python نىڭ ئەڭ تېز ۋە ئازاقلى ئۇسۇلدا API قۇرىدىغان چارچۇۋىسى. OpenAPI (Swagger) ئاپتوماتىك ھاسىللايدۇ. Pydantic بىلەن سانلىق دەلىللىيىدۇ. <strong>LangChain + FastAPI = AI API ئۈچۈن ئەڭ ياخشى تاللاش.</strong>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">BASH</span><span class="code-file">setup.sh</span></div>
+<pre><span class="cm"># ── ئورنىتىش ─────────────────────────────────────────────</span>
+pip install fastapi uvicorn[standard] python-dotenv
+pip install langchain langchain-openai langchain-anthropic
+pip install langchain-chroma sentence-transformers
+pip install pydantic pydantic-settings
+pip install python-jose[cryptography] passlib[bcrypt]
+pip install redis slowapi httpx
+
+<span class="cm"># ── لايىھە قۇرۇلمىسى ─────────────────────────────────────</span>
+<span class="ok">ai_api/
+├── app/
+│   ├── __init__.py
+│   ├── main.py              ← FastAPI ئاساسلىق ھۆججىتى
+│   ├── config.py            ← تەڭشەك
+│   ├── dependencies.py      ← ئورتاق تارماق
+│   ├── api/
+│   │   ├── v1/
+│   │   │   ├── chat.py      ← سۆھبەت endpoint
+│   │   │   ├── rag.py       ← RAG endpoint
+│   │   │   ├── agent.py     ← Agent endpoint
+│   │   │   └── stream.py    ← Streaming endpoint
+│   ├── core/
+│   │   ├── auth.py          ← JWT تەستىقلاش
+│   │   ├── rate_limit.py    ← تېزلىك چەك
+│   │   └── middleware.py    ← CORS، Logging
+│   ├── models/
+│   │   ├── schemas.py       ← Pydantic مودېللار
+│   │   └── db.py            ← سانلىق مەلۇمات
+│   └── services/
+│       ├── llm_service.py   ← LLM باشقۇرۇش
+│       ├── rag_service.py   ← RAG تىزىمى
+│       └── memory_service.py
+├── tests/
+├── Dockerfile
+├── docker-compose.yml
+└── .env</span></pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/config.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">pydantic_settings</span> <span class="kw">import</span> <span class="cl">BaseSettings</span>
+<span class="kw">from</span> <span class="nm">functools</span> <span class="kw">import</span> <span class="fn">lru_cache</span>
+
+<span class="kw">class</span> <span class="cl">Settings</span>(<span class="cl">BaseSettings</span>):
+    <span class="cm"># LLM</span>
+    openai_api_key:     <span class="tp">str</span>
+    anthropic_api_key:  <span class="tp">str</span> = <span class="st">""</span>
+    default_model:      <span class="tp">str</span> = <span class="st">"gpt-4o-mini"</span>
+
+    <span class="cm"># JWT</span>
+    secret_key:         <span class="tp">str</span>
+    algorithm:          <span class="tp">str</span> = <span class="st">"HS256"</span>
+    access_token_expire_minutes: <span class="tp">int</span> = <span class="nm">30</span>
+
+    <span class="cm"># Redis</span>
+    redis_url:          <span class="tp">str</span> = <span class="st">"redis://localhost:6379"</span>
+
+    <span class="cm"># Vector DB</span>
+    chroma_path:        <span class="tp">str</span> = <span class="st">"./chroma_db"</span>
+
+    <span class="cm"># تېزلىك چەك</span>
+    rate_limit_per_minute: <span class="tp">int</span> = <span class="nm">60</span>
+
+    <span class="kw">class</span> <span class="cl">Config</span>:
+        env_file = <span class="st">".env"</span>
+
+<span class="dc">@lru_cache</span>()
+<span class="kw">def</span> <span class="fn">get_settings</span>() -> <span class="cl">Settings</span>:
+    <span class="kw">return</span> <span class="cl">Settings</span>()</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ CH 02: FASTAPI BASICS ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">02</div>
+    <div>
+      <div class="chap-title">FastAPI ئاساسى — main.py</div>
+      <div class="chap-en">FastAPI Core — App Setup, Routers, Middleware</div>
+      <div class="chap-desc">ئاساسلىق ئاپپ قۇرۇلمىسى، Middleware، Router تىزىملىشى</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/main.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">fastapi</span> <span class="kw">import</span> <span class="cl">FastAPI</span>
+<span class="kw">from</span> <span class="nm">fastapi.middleware.cors</span> <span class="kw">import</span> <span class="cl">CORSMiddleware</span>
+<span class="kw">from</span> <span class="nm">contextlib</span> <span class="kw">import</span> <span class="fn">asynccontextmanager</span>
+<span class="kw">from</span> <span class="nm">app.api.v1</span> <span class="kw">import</span> <span class="nm">chat</span>, <span class="nm">rag</span>, <span class="nm">agent</span>, <span class="nm">stream</span>
+<span class="kw">from</span> <span class="nm">app.core.middleware</span> <span class="kw">import</span> <span class="cl">LoggingMiddleware</span>
+<span class="kw">from</span> <span class="nm">app.config</span> <span class="kw">import</span> <span class="fn">get_settings</span>
+
+<span class="vr">settings</span> = <span class="fn">get_settings</span>()
+
+<span class="cm"># ── Startup / Shutdown ────────────────────────────────────</span>
+<span class="dc">@asynccontextmanager</span>
+<span class="kw">async def</span> <span class="fn">lifespan</span>(<span class="vr">app</span>: <span class="cl">FastAPI</span>):
+    <span class="cm"># باشلانغاندا</span>
+    <span class="fn">print</span>(<span class="st">"🚀 AI API باشلاندى"</span>)
+    <span class="kw">yield</span>
+    <span class="cm"># توختىغاندا</span>
+    <span class="fn">print</span>(<span class="st">"🛑 AI API توختىدى"</span>)
+
+<span class="cm"># ── FastAPI ئاپپ ─────────────────────────────────────────</span>
+<span class="vr">app</span> = <span class="cl">FastAPI</span>(
+    title       = <span class="st">"idirak.com AI API"</span>,
+    description = <span class="st">"LangChain + FastAPI ئاساسلىق AI مۇلازىمەت API"</span>,
+    version     = <span class="st">"1.0.0"</span>,
+    lifespan    = <span class="vr">lifespan</span>,
+    docs_url    = <span class="st">"/docs"</span>,    <span class="cm"># Swagger UI</span>
+    redoc_url   = <span class="st">"/redoc"</span>,   <span class="cm"># ReDoc UI</span>
+)
+
+<span class="cm"># ── CORS ─────────────────────────────────────────────────</span>
+<span class="vr">app</span>.<span class="fn">add_middleware</span>(
+    <span class="cl">CORSMiddleware</span>,
+    allow_origins     = [<span class="st">"https://idirak.com"</span>, <span class="st">"http://localhost:3000"</span>],
+    allow_credentials = <span class="nm">True</span>,
+    allow_methods     = [<span class="st">"*"</span>],
+    allow_headers     = [<span class="st">"*"</span>],
+)
+<span class="vr">app</span>.<span class="fn">add_middleware</span>(<span class="cl">LoggingMiddleware</span>)
+
+<span class="cm"># ── Router تىزىملىشى ─────────────────────────────────────</span>
+<span class="vr">app</span>.<span class="fn">include_router</span>(<span class="nm">chat</span>.<span class="vr">router</span>,   prefix=<span class="st">"/api/v1/chat"</span>,   tags=[<span class="st">"chat"</span>])
+<span class="vr">app</span>.<span class="fn">include_router</span>(<span class="nm">rag</span>.<span class="vr">router</span>,    prefix=<span class="st">"/api/v1/rag"</span>,    tags=[<span class="st">"rag"</span>])
+<span class="vr">app</span>.<span class="fn">include_router</span>(<span class="nm">agent</span>.<span class="vr">router</span>,  prefix=<span class="st">"/api/v1/agent"</span>,  tags=[<span class="st">"agent"</span>])
+<span class="vr">app</span>.<span class="fn">include_router</span>(<span class="nm">stream</span>.<span class="vr">router</span>, prefix=<span class="st">"/api/v1/stream"</span>, tags=[<span class="st">"stream"</span>])
+
+<span class="cm"># ── ئاساسلىق نۇقتا ───────────────────────────────────────</span>
+<span class="dc">@app.get</span>(<span class="st">"/"</span>)
+<span class="kw">async def</span> <span class="fn">root</span>():
+    <span class="kw">return</span> {<span class="st">"message"</span>: <span class="st">"idirak.com AI API"</span>, <span class="st">"version"</span>: <span class="st">"1.0.0"</span>, <span class="st">"status"</span>: <span class="st">"running"</span>}
+
+<span class="dc">@app.get</span>(<span class="st">"/health"</span>)
+<span class="kw">async def</span> <span class="fn">health</span>():
+    <span class="kw">return</span> {<span class="st">"status"</span>: <span class="st">"healthy"</span>}
+
+<span class="cm"># ── ئىجرا ────────────────────────────────────────────────</span>
+<span class="cm"># uvicorn app.main:app --reload --port 8000</span></pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ CH 03: PYDANTIC SCHEMAS ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">03</div>
+    <div>
+      <div class="chap-title">Pydantic مودېل ۋە Schema</div>
+      <div class="chap-en">Pydantic Models — Request & Response Schemas</div>
+      <div class="chap-desc">API كىرگۈزمە/چىقىم دەلىللىشى — ئاپتوماتىك OpenAPI ھۆججىتى</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/models/schemas.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">pydantic</span> <span class="kw">import</span> <span class="cl">BaseModel</span>, <span class="cl">Field</span>, <span class="fn">field_validator</span>
+<span class="kw">from</span> <span class="nm">typing</span>  <span class="kw">import</span> <span class="tp">Optional</span>, <span class="tp">List</span>, <span class="tp">Literal</span>
+<span class="kw">from</span> <span class="nm">enum</span>    <span class="kw">import</span> <span class="cl">Enum</span>
+
+<span class="cm"># ── مودېل تاللانمىلىرى ────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cl">ModelChoice</span>(<span class="tp">str</span>, <span class="cl">Enum</span>):
+    GPT4O       = <span class="st">"gpt-4o"</span>
+    GPT4O_MINI  = <span class="st">"gpt-4o-mini"</span>
+    CLAUDE      = <span class="st">"claude-sonnet-4-6"</span>
+    OLLAMA      = <span class="st">"llama3.1:8b"</span>
+
+<span class="cm"># ── سۆھبەت مۇناسىۋەت ─────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cl">Message</span>(<span class="cl">BaseModel</span>):
+    role:    <span class="tp">Literal</span>[<span class="st">"system"</span>, <span class="st">"user"</span>, <span class="st">"assistant"</span>]
+    content: <span class="tp">str</span> = <span class="cl">Field</span>(..., min_length=<span class="nm">1</span>, max_length=<span class="nm">32000</span>)
+
+<span class="cm"># ── Chat سوئال ───────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cl">ChatRequest</span>(<span class="cl">BaseModel</span>):
+    messages:    <span class="tp">List</span>[<span class="cl">Message</span>]
+    model:       <span class="cl">ModelChoice</span> = <span class="cl">ModelChoice</span>.GPT4O_MINI
+    temperature: <span class="tp">float</span>        = <span class="cl">Field</span>(<span class="nm">0.7</span>, ge=<span class="nm">0</span>, le=<span class="nm">2</span>)
+    max_tokens:  <span class="tp">int</span>          = <span class="cl">Field</span>(<span class="nm">1024</span>, ge=<span class="nm">1</span>, le=<span class="nm">4096</span>)
+    stream:      <span class="tp">bool</span>         = <span class="nm">False</span>
+    session_id:  <span class="tp">Optional</span>[<span class="tp">str</span>] = <span class="nm">None</span>
+
+    <span class="dc">@field_validator</span>(<span class="st">"messages"</span>)
+    <span class="dc">@classmethod</span>
+    <span class="kw">def</span> <span class="fn">validate_messages</span>(<span class="vr">cls</span>, <span class="vr">v</span>):
+        <span class="kw">if not</span> <span class="vr">v</span>:
+            <span class="kw">raise</span> <span class="cl">ValueError</span>(<span class="st">"messages بوش بولمىسۇن"</span>)
+        <span class="kw">return</span> <span class="vr">v</span>
+
+<span class="cm"># ── Chat جاۋاپ ───────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cl">ChatResponse</span>(<span class="cl">BaseModel</span>):
+    id:           <span class="tp">str</span>
+    content:      <span class="tp">str</span>
+    model:        <span class="tp">str</span>
+    tokens_used:  <span class="tp">int</span>
+    created_at:   <span class="tp">str</span>
+
+<span class="cm"># ── RAG سوئال ────────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cl">RAGRequest</span>(<span class="cl">BaseModel</span>):
+    query:        <span class="tp">str</span>   = <span class="cl">Field</span>(..., min_length=<span class="nm">1</span>)
+    collection:   <span class="tp">str</span>   = <span class="st">"default"</span>
+    top_k:        <span class="tp">int</span>   = <span class="cl">Field</span>(<span class="nm">5</span>, ge=<span class="nm">1</span>, le=<span class="nm">20</span>)
+    model:        <span class="cl">ModelChoice</span> = <span class="cl">ModelChoice</span>.GPT4O_MINI
+    with_sources: <span class="tp">bool</span> = <span class="nm">True</span>
+
+<span class="kw">class</span> <span class="cl">RAGResponse</span>(<span class="cl">BaseModel</span>):
+    answer:    <span class="tp">str</span>
+    sources:   <span class="tp">List</span>[<span class="tp">dict</span>]
+    tokens:    <span class="tp">int</span>
+
+<span class="cm"># ── JWT Token ────────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cl">Token</span>(<span class="cl">BaseModel</span>):
+    access_token:  <span class="tp">str</span>
+    token_type:    <span class="tp">str</span> = <span class="st">"bearer"</span>
+    expires_in:    <span class="tp">int</span>
+
+<span class="kw">class</span> <span class="cl">TokenData</span>(<span class="cl">BaseModel</span>):
+    user_id:   <span class="tp">Optional</span>[<span class="tp">str</span>] = <span class="nm">None</span>
+    scopes:    <span class="tp">List</span>[<span class="tp">str</span>]     = []</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ CH 04: AUTH ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">04</div>
+    <div>
+      <div class="chap-title">Auth ۋە بىخەتەرلىك</div>
+      <div class="chap-en">Authentication — JWT, API Key, Rate Limiting</div>
+      <div class="chap-desc">JWT تەستىقلاش، API كىلىتى، تېزلىك چەك — Production بىخەتەرلىك</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/core/auth.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">fastapi</span>          <span class="kw">import</span> <span class="cl">Depends</span>, <span class="cl">HTTPException</span>, <span class="nm">status</span>
+<span class="kw">from</span> <span class="nm">fastapi.security</span> <span class="kw">import</span> <span class="cl">OAuth2PasswordBearer</span>, <span class="cl">APIKeyHeader</span>
+<span class="kw">from</span> <span class="nm">jose</span>            <span class="kw">import</span> <span class="nm">JWTError</span>, <span class="nm">jwt</span>
+<span class="kw">from</span> <span class="nm">datetime</span>        <span class="kw">import</span> <span class="nm">datetime</span>, <span class="nm">timedelta</span>
+<span class="kw">from</span> <span class="nm">app.config</span>      <span class="kw">import</span> <span class="fn">get_settings</span>
+
+<span class="vr">settings</span>       = <span class="fn">get_settings</span>()
+<span class="vr">oauth2_scheme</span>  = <span class="cl">OAuth2PasswordBearer</span>(tokenUrl=<span class="st">"/api/v1/auth/token"</span>)
+<span class="vr">api_key_header</span> = <span class="cl">APIKeyHeader</span>(name=<span class="st">"X-API-Key"</span>, auto_error=<span class="nm">False</span>)
+
+<span class="cm"># ── JWT Token ياساش ───────────────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">create_access_token</span>(<span class="vr">data</span>: <span class="tp">dict</span>) -> <span class="tp">str</span>:
+    <span class="vr">to_encode</span> = <span class="vr">data</span>.<span class="fn">copy</span>()
+    <span class="vr">expire</span>    = <span class="nm">datetime</span>.<span class="fn">utcnow</span>() + <span class="fn">timedelta</span>(minutes=<span class="vr">settings</span>.access_token_expire_minutes)
+    <span class="vr">to_encode</span>.<span class="fn">update</span>({<span class="st">"exp"</span>: <span class="vr">expire</span>})
+    <span class="kw">return</span> <span class="nm">jwt</span>.<span class="fn">encode</span>(<span class="vr">to_encode</span>, <span class="vr">settings</span>.secret_key, algorithm=<span class="vr">settings</span>.algorithm)
+
+<span class="cm"># ── JWT Token تەستىقلاش ───────────────────────────────────</span>
+<span class="kw">async def</span> <span class="fn">get_current_user</span>(<span class="vr">token</span>: <span class="tp">str</span> = <span class="cl">Depends</span>(<span class="vr">oauth2_scheme</span>)) -> <span class="tp">dict</span>:
+    <span class="vr">credentials_exception</span> = <span class="cl">HTTPException</span>(
+        status_code = <span class="nm">status</span>.HTTP_401_UNAUTHORIZED,
+        detail      = <span class="st">"كىملىك دەلىللىنىمىدى"</span>,
+        headers     = {<span class="st">"WWW-Authenticate"</span>: <span class="st">"Bearer"</span>},
+    )
+    <span class="kw">try</span>:
+        <span class="vr">payload</span> = <span class="nm">jwt</span>.<span class="fn">decode</span>(<span class="vr">token</span>, <span class="vr">settings</span>.secret_key, algorithms=[<span class="vr">settings</span>.algorithm])
+        <span class="vr">user_id</span>: <span class="tp">str</span> = <span class="vr">payload</span>.<span class="fn">get</span>(<span class="st">"sub"</span>)
+        <span class="kw">if</span> <span class="vr">user_id</span> <span class="kw">is None</span>:
+            <span class="kw">raise</span> <span class="vr">credentials_exception</span>
+        <span class="kw">return</span> {<span class="st">"user_id"</span>: <span class="vr">user_id</span>}
+    <span class="kw">except</span> <span class="nm">JWTError</span>:
+        <span class="kw">raise</span> <span class="vr">credentials_exception</span>
+
+<span class="cm"># ── API Key تەستىقلاش (ئاددىي) ───────────────────────────</span>
+<span class="kw">async def</span> <span class="fn">verify_api_key</span>(<span class="vr">api_key</span>: <span class="tp">str</span> = <span class="cl">Depends</span>(<span class="vr">api_key_header</span>)):
+    <span class="vr">valid_keys</span> = {<span class="st">"idirak-key-001"</span>, <span class="st">"idirak-key-002"</span>}  <span class="cm"># DB دىن ئالغىن</span>
+    <span class="kw">if not</span> <span class="vr">api_key</span> <span class="kw">or</span> <span class="vr">api_key</span> <span class="kw">not in</span> <span class="vr">valid_keys</span>:
+        <span class="kw">raise</span> <span class="cl">HTTPException</span>(status_code=<span class="nm">403</span>, detail=<span class="st">"API كىلىتى ئىناۋەتسىز"</span>)
+    <span class="kw">return</span> <span class="vr">api_key</span>
+
+<span class="cm"># ── تېزلىك چەك (Rate Limiting with Redis) ────────────────</span>
+<span class="kw">import</span> <span class="nm">redis.asyncio</span> <span class="kw">as</span> <span class="nm">aioredis</span>
+
+<span class="vr">redis_client</span> = <span class="nm">aioredis</span>.<span class="fn">from_url</span>(<span class="vr">settings</span>.redis_url)
+
+<span class="kw">async def</span> <span class="fn">rate_limiter</span>(<span class="vr">user_id</span>: <span class="tp">str</span>, <span class="vr">limit</span>: <span class="tp">int</span> = <span class="nm">60</span>):
+    <span class="vr">key</span>   = <span class="st">f"rate:{user_id}:{datetime.utcnow().minute}"</span>
+    <span class="vr">count</span> = <span class="kw">await</span> <span class="vr">redis_client</span>.<span class="fn">incr</span>(<span class="vr">key</span>)
+    <span class="kw">await</span> <span class="vr">redis_client</span>.<span class="fn">expire</span>(<span class="vr">key</span>, <span class="nm">60</span>)
+    <span class="kw">if</span> <span class="vr">count</span> > <span class="vr">limit</span>:
+        <span class="kw">raise</span> <span class="cl">HTTPException</span>(status_code=<span class="nm">429</span>, detail=<span class="st">"تېزلىك چەكتىن ئاشتى"</span>)</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ CH 05: LANGCHAIN INTEGRATION ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">05</div>
+    <div>
+      <div class="chap-title">LangChain بىرلەشتۈرۈش</div>
+      <div class="chap-en">LangChain + FastAPI — Chat Endpoint</div>
+      <div class="chap-desc">LLM خىزمەت قاتلىمى ۋە Chat API نۇقتىسى</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/services/llm_service.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">langchain_openai</span>    <span class="kw">import</span> <span class="cl">ChatOpenAI</span>
+<span class="kw">from</span> <span class="nm">langchain_anthropic</span> <span class="kw">import</span> <span class="cl">ChatAnthropic</span>
+<span class="kw">from</span> <span class="nm">langchain_ollama</span>   <span class="kw">import</span> <span class="cl">ChatOllama</span>
+<span class="kw">from</span> <span class="nm">langchain_core.messages</span>        <span class="kw">import</span> <span class="cl">HumanMessage</span>, <span class="cl">SystemMessage</span>, <span class="cl">AIMessage</span>
+<span class="kw">from</span> <span class="nm">langchain_core.output_parsers</span>  <span class="kw">import</span> <span class="cl">StrOutputParser</span>
+<span class="kw">from</span> <span class="nm">app.models.schemas</span> <span class="kw">import</span> <span class="cl">ModelChoice</span>, <span class="cl">Message</span>
+<span class="kw">from</span> <span class="nm">app.config</span>         <span class="kw">import</span> <span class="fn">get_settings</span>
+<span class="kw">from</span> <span class="nm">typing</span>             <span class="kw">import</span> <span class="cl">AsyncGenerator</span>
+
+<span class="vr">settings</span> = <span class="fn">get_settings</span>()
+
+<span class="kw">def</span> <span class="fn">get_llm</span>(<span class="vr">model</span>: <span class="cl">ModelChoice</span>, <span class="vr">temperature</span>: <span class="tp">float</span> = <span class="nm">0.7</span>, <span class="vr">streaming</span>: <span class="tp">bool</span> = <span class="nm">False</span>):
+    <span class="kw">match</span> <span class="vr">model</span>:
+        <span class="kw">case</span> <span class="cl">ModelChoice</span>.GPT4O | <span class="cl">ModelChoice</span>.GPT4O_MINI:
+            <span class="kw">return</span> <span class="cl">ChatOpenAI</span>(model=<span class="vr">model</span>.value, temperature=<span class="vr">temperature</span>, streaming=<span class="vr">streaming</span>)
+        <span class="kw">case</span> <span class="cl">ModelChoice</span>.CLAUDE:
+            <span class="kw">return</span> <span class="cl">ChatAnthropic</span>(model=<span class="vr">model</span>.value, temperature=<span class="vr">temperature</span>, streaming=<span class="vr">streaming</span>)
+        <span class="kw">case</span> <span class="cl">ModelChoice</span>.OLLAMA:
+            <span class="kw">return</span> <span class="cl">ChatOllama</span>(model=<span class="vr">model</span>.value, temperature=<span class="vr">temperature</span>)
+
+<span class="kw">def</span> <span class="fn">convert_messages</span>(<span class="vr">messages</span>: <span class="tp">list</span>[<span class="cl">Message</span>]):
+    <span class="vr">result</span> = []
+    <span class="kw">for</span> <span class="vr">m</span> <span class="kw">in</span> <span class="vr">messages</span>:
+        <span class="kw">match</span> <span class="vr">m</span>.role:
+            <span class="kw">case</span> <span class="st">"system"</span>:    <span class="vr">result</span>.<span class="fn">append</span>(<span class="cl">SystemMessage</span>(content=<span class="vr">m</span>.content))
+            <span class="kw">case</span> <span class="st">"user"</span>:      <span class="vr">result</span>.<span class="fn">append</span>(<span class="cl">HumanMessage</span>(content=<span class="vr">m</span>.content))
+            <span class="kw">case</span> <span class="st">"assistant"</span>: <span class="vr">result</span>.<span class="fn">append</span>(<span class="cl">AIMessage</span>(content=<span class="vr">m</span>.content))
+    <span class="kw">return</span> <span class="vr">result</span>
+
+<span class="kw">async def</span> <span class="fn">stream_response</span>(<span class="vr">messages</span>, <span class="vr">model</span>, <span class="vr">temperature</span>) -> <span class="cl">AsyncGenerator</span>[<span class="tp">str</span>, <span class="nm">None</span>]:
+    <span class="vr">llm</span>      = <span class="fn">get_llm</span>(<span class="vr">model</span>, <span class="vr">temperature</span>, streaming=<span class="nm">True</span>)
+    <span class="vr">lc_msgs</span>  = <span class="fn">convert_messages</span>(<span class="vr">messages</span>)
+    <span class="kw">async for</span> <span class="vr">chunk</span> <span class="kw">in</span> <span class="vr">llm</span>.<span class="fn">astream</span>(<span class="vr">lc_msgs</span>):
+        <span class="kw">yield</span> <span class="vr">chunk</span>.content</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/api/v1/chat.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">fastapi</span>              <span class="kw">import</span> <span class="cl">APIRouter</span>, <span class="cl">Depends</span>, <span class="cl">HTTPException</span>
+<span class="kw">from</span> <span class="nm">app.models.schemas</span>  <span class="kw">import</span> <span class="cl">ChatRequest</span>, <span class="cl">ChatResponse</span>
+<span class="kw">from</span> <span class="nm">app.core.auth</span>       <span class="kw">import</span> <span class="fn">get_current_user</span>, <span class="fn">rate_limiter</span>
+<span class="kw">from</span> <span class="nm">app.services.llm_service</span> <span class="kw">import</span> <span class="fn">get_llm</span>, <span class="fn">convert_messages</span>
+<span class="kw">from</span> <span class="nm">datetime</span>             <span class="kw">import</span> <span class="nm">datetime</span>
+<span class="kw">import</span> <span class="nm">uuid</span>
+
+<span class="vr">router</span> = <span class="cl">APIRouter</span>()
+
+<span class="dc">@router.post</span>(<span class="st">"/completions"</span>, response_model=<span class="cl">ChatResponse</span>)
+<span class="kw">async def</span> <span class="fn">chat_completions</span>(
+    <span class="vr">request</span>:      <span class="cl">ChatRequest</span>,
+    <span class="vr">current_user</span>: <span class="tp">dict</span> = <span class="cl">Depends</span>(<span class="fn">get_current_user</span>),
+):
+    <span class="cm"># تېزلىك چەك تەكشۈرۈش</span>
+    <span class="kw">await</span> <span class="fn">rate_limiter</span>(<span class="vr">current_user</span>[<span class="st">"user_id"</span>])
+
+    <span class="kw">try</span>:
+        <span class="vr">llm</span>      = <span class="fn">get_llm</span>(<span class="vr">request</span>.model, <span class="vr">request</span>.temperature)
+        <span class="vr">messages</span> = <span class="fn">convert_messages</span>(<span class="vr">request</span>.messages)
+        <span class="vr">response</span> = <span class="kw">await</span> <span class="vr">llm</span>.<span class="fn">ainvoke</span>(<span class="vr">messages</span>)
+
+        <span class="kw">return</span> <span class="cl">ChatResponse</span>(
+            id           = <span class="tp">str</span>(<span class="nm">uuid</span>.<span class="fn">uuid4</span>()),
+            content      = <span class="vr">response</span>.content,
+            model        = <span class="vr">request</span>.model.value,
+            tokens_used  = <span class="vr">response</span>.usage_metadata.<span class="fn">get</span>(<span class="st">"total_tokens"</span>, <span class="nm">0</span>),
+            created_at   = <span class="nm">datetime</span>.<span class="fn">utcnow</span>().<span class="fn">isoformat</span>(),
+        )
+    <span class="kw">except</span> <span class="cl">Exception</span> <span class="kw">as</span> <span class="vr">e</span>:
+        <span class="kw">raise</span> <span class="cl">HTTPException</span>(status_code=<span class="nm">500</span>, detail=<span class="tp">str</span>(<span class="vr">e</span>))</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ CH 06: STREAMING ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">06</div>
+    <div>
+      <div class="chap-title">Streaming API — SSE</div>
+      <div class="chap-en">Server-Sent Events Streaming</div>
+      <div class="chap-desc">تامغا-تامغا ئاقىملىق جاۋاپ — ChatGPT ئۇسلۇبى</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/api/v1/stream.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">fastapi</span>           <span class="kw">import</span> <span class="cl">APIRouter</span>, <span class="cl">Depends</span>
+<span class="kw">from</span> <span class="nm">fastapi.responses</span> <span class="kw">import</span> <span class="cl">StreamingResponse</span>
+<span class="kw">from</span> <span class="nm">app.models.schemas</span>        <span class="kw">import</span> <span class="cl">ChatRequest</span>
+<span class="kw">from</span> <span class="nm">app.core.auth</span>            <span class="kw">import</span> <span class="fn">get_current_user</span>
+<span class="kw">from</span> <span class="nm">app.services.llm_service</span> <span class="kw">import</span> <span class="fn">stream_response</span>
+<span class="kw">import</span> <span class="nm">json</span>
+
+<span class="vr">router</span> = <span class="cl">APIRouter</span>()
+
+<span class="dc">@router.post</span>(<span class="st">"/chat"</span>)
+<span class="kw">async def</span> <span class="fn">stream_chat</span>(
+    <span class="vr">request</span>:      <span class="cl">ChatRequest</span>,
+    <span class="vr">current_user</span>: <span class="tp">dict</span> = <span class="cl">Depends</span>(<span class="fn">get_current_user</span>),
+):
+    <span class="kw">async def</span> <span class="fn">generate</span>():
+        <span class="kw">async for</span> <span class="vr">chunk</span> <span class="kw">in</span> <span class="fn">stream_response</span>(
+            <span class="vr">request</span>.messages,
+            <span class="vr">request</span>.model,
+            <span class="vr">request</span>.temperature
+        ):
+            <span class="kw">if</span> <span class="vr">chunk</span>:
+                <span class="vr">data</span> = <span class="nm">json</span>.<span class="fn">dumps</span>({<span class="st">"content"</span>: <span class="vr">chunk</span>, <span class="st">"done"</span>: <span class="nm">False</span>})
+                <span class="kw">yield</span> <span class="st">f"data: {data}\n\n"</span>
+        <span class="cm"># تاماملاندى بەلگىسى</span>
+        <span class="kw">yield</span> <span class="st">f"data: {json.dumps({'content': '', 'done': True})}\n\n"</span>
+
+    <span class="kw">return</span> <span class="cl">StreamingResponse</span>(
+        <span class="fn">generate</span>(),
+        media_type = <span class="st">"text/event-stream"</span>,
+        headers    = {
+            <span class="st">"Cache-Control"</span>:  <span class="st">"no-cache"</span>,
+            <span class="st">"Connection"</span>:     <span class="st">"keep-alive"</span>,
+            <span class="st">"X-Accel-Buffering"</span>: <span class="st">"no"</span>,
+        }
+    )
+
+<span class="cm"># ── Frontend JavaScript مىسالى ────────────────────────────</span>
+<span class="cm">"""
+const response = await fetch('/api/v1/stream/chat', {
+  method: 'POST',
+  headers: {'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json'},
+  body: JSON.stringify({messages: [{role: 'user', content: 'سالام!'}]})
+});
+
+const reader = response.body.getReader();
+while (true) {
+  const {done, value} = await reader.read();
+  if (done) break;
+  const text = new TextDecoder().decode(value);
+  const lines = text.split('\n\n');
+  for (const line of lines) {
+    if (line.startsWith('data: ')) {
+      const data = JSON.parse(line.slice(6));
+      if (!data.done) console.log(data.content);
+    }
+  }
+}
+"""</span></pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ CH 07: RAG ENDPOINT ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">07</div>
+    <div>
+      <div class="chap-title">RAG API نۇقتىسى</div>
+      <div class="chap-en">RAG Endpoint — Document Upload & Query</div>
+      <div class="chap-desc">ھۆججەت يوللاش، Vector DB، سوئال-جاۋاپ نۇقتىلىرى</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/api/v1/rag.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">fastapi</span>  <span class="kw">import</span> <span class="cl">APIRouter</span>, <span class="cl">UploadFile</span>, <span class="cl">File</span>, <span class="cl">Depends</span>, <span class="cl">HTTPException</span>
+<span class="kw">from</span> <span class="nm">langchain_community.document_loaders</span> <span class="kw">import</span> <span class="cl">PyPDFLoader</span>, <span class="cl">TextLoader</span>
+<span class="kw">from</span> <span class="nm">langchain.text_splitter</span>             <span class="kw">import</span> <span class="cl">RecursiveCharacterTextSplitter</span>
+<span class="kw">from</span> <span class="nm">langchain_openai</span>                    <span class="kw">import</span> <span class="cl">OpenAIEmbeddings</span>
+<span class="kw">from</span> <span class="nm">langchain_chroma</span>                    <span class="kw">import</span> <span class="cl">Chroma</span>
+<span class="kw">from</span> <span class="nm">langchain.chains</span>                    <span class="kw">import</span> <span class="fn">create_retrieval_chain</span>
+<span class="kw">from</span> <span class="nm">langchain.chains.combine_documents</span>  <span class="kw">import</span> <span class="fn">create_stuff_documents_chain</span>
+<span class="kw">from</span> <span class="nm">langchain_core.prompts</span>              <span class="kw">import</span> <span class="cl">ChatPromptTemplate</span>
+<span class="kw">from</span> <span class="nm">app.models.schemas</span>  <span class="kw">import</span> <span class="cl">RAGRequest</span>, <span class="cl">RAGResponse</span>
+<span class="kw">from</span> <span class="nm">app.services.llm_service</span> <span class="kw">import</span> <span class="fn">get_llm</span>
+<span class="kw">from</span> <span class="nm">app.core.auth</span>        <span class="kw">import</span> <span class="fn">get_current_user</span>
+<span class="kw">import</span> <span class="nm">tempfile</span>, <span class="nm">os</span>
+
+<span class="vr">router</span>     = <span class="cl">APIRouter</span>()
+<span class="vr">embeddings</span> = <span class="cl">OpenAIEmbeddings</span>(model=<span class="st">"text-embedding-3-small"</span>)
+
+<span class="cm"># ── ھۆججەت يوللاش ────────────────────────────────────────</span>
+<span class="dc">@router.post</span>(<span class="st">"/upload"</span>)
+<span class="kw">async def</span> <span class="fn">upload_document</span>(
+    <span class="vr">file</span>:         <span class="cl">UploadFile</span> = <span class="cl">File</span>(...),
+    <span class="vr">collection</span>:   <span class="tp">str</span>        = <span class="st">"default"</span>,
+    <span class="vr">current_user</span>: <span class="tp">dict</span>       = <span class="cl">Depends</span>(<span class="fn">get_current_user</span>),
+):
+    <span class="cm"># ھۆججەت تۈرى تەكشۈرۈش</span>
+    <span class="kw">if not</span> <span class="vr">file</span>.filename.<span class="fn">endswith</span>((<span class="st">".pdf"</span>, <span class="st">".txt"</span>, <span class="st">".md"</span>)):
+        <span class="kw">raise</span> <span class="cl">HTTPException</span>(status_code=<span class="nm">400</span>, detail=<span class="st">"PDF، TXT، MD قوبۇل قىلىنىدۇ"</span>)
+
+    <span class="cm"># ۋاقىتلىق ھۆججەت ساقلاش</span>
+    <span class="kw">with</span> <span class="nm">tempfile</span>.<span class="fn">NamedTemporaryFile</span>(delete=<span class="nm">False</span>, suffix=<span class="vr">file</span>.filename) <span class="kw">as</span> <span class="vr">tmp</span>:
+        <span class="vr">tmp</span>.<span class="fn">write</span>(<span class="kw">await</span> <span class="vr">file</span>.<span class="fn">read</span>())
+        <span class="vr">tmp_path</span> = <span class="vr">tmp</span>.name
+
+    <span class="kw">try</span>:
+        <span class="cm"># يوللاش ۋە بۆلۈش</span>
+        <span class="vr">loader</span>   = <span class="cl">PyPDFLoader</span>(<span class="vr">tmp_path</span>) <span class="kw">if</span> <span class="vr">file</span>.filename.<span class="fn">endswith</span>(<span class="st">".pdf"</span>) <span class="kw">else</span> <span class="cl">TextLoader</span>(<span class="vr">tmp_path</span>)
+        <span class="vr">docs</span>     = <span class="vr">loader</span>.<span class="fn">load</span>()
+        <span class="vr">splitter</span> = <span class="cl">RecursiveCharacterTextSplitter</span>(chunk_size=<span class="nm">512</span>, chunk_overlap=<span class="nm">64</span>)
+        <span class="vr">chunks</span>   = <span class="vr">splitter</span>.<span class="fn">split_documents</span>(<span class="vr">docs</span>)
+
+        <span class="cm"># Vector DB غا قوشۇش</span>
+        <span class="vr">db</span> = <span class="cl">Chroma</span>(collection_name=<span class="vr">collection</span>, embedding_function=<span class="vr">embeddings</span>, persist_directory=<span class="st">"./chroma"</span>)
+        <span class="vr">db</span>.<span class="fn">add_documents</span>(<span class="vr">chunks</span>)
+
+        <span class="kw">return</span> {<span class="st">"message"</span>: <span class="st">f"{len(chunks)} بۆلۈك قوشۇلدى"</span>, <span class="st">"collection"</span>: <span class="vr">collection</span>}
+    <span class="kw">finally</span>:
+        <span class="nm">os</span>.<span class="fn">unlink</span>(<span class="vr">tmp_path</span>)
+
+<span class="cm"># ── RAG سوئال ────────────────────────────────────────────</span>
+<span class="dc">@router.post</span>(<span class="st">"/query"</span>, response_model=<span class="cl">RAGResponse</span>)
+<span class="kw">async def</span> <span class="fn">rag_query</span>(
+    <span class="vr">request</span>:      <span class="cl">RAGRequest</span>,
+    <span class="vr">current_user</span>: <span class="tp">dict</span> = <span class="cl">Depends</span>(<span class="fn">get_current_user</span>),
+):
+    <span class="vr">db</span>        = <span class="cl">Chroma</span>(collection_name=<span class="vr">request</span>.collection, embedding_function=<span class="vr">embeddings</span>, persist_directory=<span class="st">"./chroma"</span>)
+    <span class="vr">retriever</span> = <span class="vr">db</span>.<span class="fn">as_retriever</span>(search_kwargs={<span class="st">"k"</span>: <span class="vr">request</span>.top_k})
+    <span class="vr">llm</span>       = <span class="fn">get_llm</span>(<span class="vr">request</span>.model)
+
+    <span class="vr">qa_prompt</span> = <span class="cl">ChatPromptTemplate</span>.<span class="fn">from_messages</span>([
+        (<span class="st">"system"</span>, <span class="st">"پەقەت بىرىلگەن مەزمۇنغا ئاساسلانغان جاۋاپ بەر:\n{context}"</span>),
+        (<span class="st">"human"</span>,  <span class="st">"{input}"</span>),
+    ])
+
+    <span class="vr">chain</span>  = <span class="fn">create_retrieval_chain</span>(<span class="vr">retriever</span>, <span class="fn">create_stuff_documents_chain</span>(<span class="vr">llm</span>, <span class="vr">qa_prompt</span>))
+    <span class="vr">result</span> = <span class="kw">await</span> <span class="vr">chain</span>.<span class="fn">ainvoke</span>({<span class="st">"input"</span>: <span class="vr">request</span>.query})
+
+    <span class="vr">sources</span> = []
+    <span class="kw">if</span> <span class="vr">request</span>.with_sources:
+        <span class="vr">sources</span> = [{
+            <span class="st">"content"</span>: <span class="vr">d</span>.page_content[:<span class="nm">200</span>],
+            <span class="st">"source"</span>:  <span class="vr">d</span>.metadata.<span class="fn">get</span>(<span class="st">"source"</span>, <span class="st">"نامەلۇم"</span>),
+        } <span class="kw">for</span> <span class="vr">d</span> <span class="kw">in</span> <span class="vr">result</span>[<span class="st">"context"</span>]]
+
+    <span class="kw">return</span> <span class="cl">RAGResponse</span>(answer=<span class="vr">result</span>[<span class="st">"answer"</span>], sources=<span class="vr">sources</span>, tokens=<span class="nm">0</span>)</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ CH 08: AGENT ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">08</div>
+    <div>
+      <div class="chap-title">Agent API نۇقتىسى</div>
+      <div class="chap-en">Agent Endpoint — Tool-calling Agent</div>
+      <div class="chap-desc">قورال ئىشلىتىدىغان Agent — تور ئىزدەش، ھىسابلاش، ھۆججەت</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/api/v1/agent.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">fastapi</span>           <span class="kw">import</span> <span class="cl">APIRouter</span>, <span class="cl">Depends</span>
+<span class="kw">from</span> <span class="nm">pydantic</span>          <span class="kw">import</span> <span class="cl">BaseModel</span>
+<span class="kw">from</span> <span class="nm">langchain.agents</span>  <span class="kw">import</span> <span class="cl">AgentExecutor</span>, <span class="fn">create_tool_calling_agent</span>
+<span class="kw">from</span> <span class="nm">langchain.tools</span>   <span class="kw">import</span> <span class="fn">tool</span>
+<span class="kw">from</span> <span class="nm">langchain_community.tools</span> <span class="kw">import</span> <span class="cl">DuckDuckGoSearchRun</span>
+<span class="kw">from</span> <span class="nm">langchain_core.prompts</span>    <span class="kw">import</span> <span class="cl">ChatPromptTemplate</span>, <span class="cl">MessagesPlaceholder</span>
+<span class="kw">from</span> <span class="nm">app.services.llm_service</span>  <span class="kw">import</span> <span class="fn">get_llm</span>
+<span class="kw">from</span> <span class="nm">app.models.schemas</span>        <span class="kw">import</span> <span class="cl">ModelChoice</span>
+<span class="kw">from</span> <span class="nm">app.core.auth</span>             <span class="kw">import</span> <span class="fn">get_current_user</span>
+
+<span class="vr">router</span> = <span class="cl">APIRouter</span>()
+
+<span class="kw">class</span> <span class="cl">AgentRequest</span>(<span class="cl">BaseModel</span>):
+    task:  <span class="tp">str</span>
+    model: <span class="cl">ModelChoice</span> = <span class="cl">ModelChoice</span>.GPT4O_MINI
+
+<span class="cm"># ── قوراللار تارىفى ──────────────────────────────────────</span>
+<span class="dc">@tool</span>
+<span class="kw">def</span> <span class="fn">calculate</span>(<span class="vr">expression</span>: <span class="tp">str</span>) -> <span class="tp">str</span>:
+    <span class="st">"""ماتېماتىكىلىق ئىپادىنى ھىسابلا. مىسال: 2+2, sqrt(16)"""</span>
+    <span class="kw">import</span> <span class="nm">math</span>
+    <span class="kw">try</span>:
+        <span class="kw">return</span> <span class="tp">str</span>(<span class="fn">eval</span>(<span class="vr">expression</span>, {<span class="st">"__builtins__"</span>: {}}, <span class="vr">vars</span>(<span class="nm">math</span>)))
+    <span class="kw">except</span> <span class="cl">Exception</span> <span class="kw">as</span> <span class="vr">e</span>:
+        <span class="kw">return</span> <span class="st">f"خاتالىق: {e}"</span>
+
+<span class="vr">tools</span> = [<span class="cl">DuckDuckGoSearchRun</span>(), <span class="fn">calculate</span>]
+
+<span class="dc">@router.post</span>(<span class="st">"/run"</span>)
+<span class="kw">async def</span> <span class="fn">run_agent</span>(
+    <span class="vr">request</span>:      <span class="cl">AgentRequest</span>,
+    <span class="vr">current_user</span>: <span class="tp">dict</span> = <span class="cl">Depends</span>(<span class="fn">get_current_user</span>),
+):
+    <span class="vr">llm</span>    = <span class="fn">get_llm</span>(<span class="vr">request</span>.model)
+    <span class="vr">prompt</span> = <span class="cl">ChatPromptTemplate</span>.<span class="fn">from_messages</span>([
+        (<span class="st">"system"</span>, <span class="st">"سەن ئۇيغۇرچە ياردەمچىسەن. قورالدىن ئىشلىت."</span>),
+        (<span class="st">"human"</span>,  <span class="st">"{input}"</span>),
+        <span class="cl">MessagesPlaceholder</span>(<span class="st">"agent_scratchpad"</span>),
+    ])
+
+    <span class="vr">agent</span>    = <span class="fn">create_tool_calling_agent</span>(<span class="vr">llm</span>, <span class="vr">tools</span>, <span class="vr">prompt</span>)
+    <span class="vr">executor</span> = <span class="cl">AgentExecutor</span>(<span class="vr">agent</span>=<span class="vr">agent</span>, <span class="vr">tools</span>=<span class="vr">tools</span>, max_iterations=<span class="nm">5</span>)
+
+    <span class="vr">result</span> = <span class="kw">await</span> <span class="vr">executor</span>.<span class="fn">ainvoke</span>({<span class="st">"input"</span>: <span class="vr">request</span>.task})
+    <span class="kw">return</span> {<span class="st">"output"</span>: <span class="vr">result</span>[<span class="st">"output"</span>]}</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ CH 09: WEBSOCKET ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">09</div>
+    <div>
+      <div class="chap-title">WebSocket — يىلتىز ئىككى تەرەپلىك</div>
+      <div class="chap-en">WebSocket — Real-time Bidirectional Chat</div>
+      <div class="chap-desc">WebSocket ئارقىلىق يىلتىز سۆھبەت — چات ئاپپ ئۈچۈن</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">app/api/v1/websocket.py</span></div>
+<pre><span class="kw">from</span> <span class="nm">fastapi</span>           <span class="kw">import</span> <span class="cl">APIRouter</span>, <span class="cl">WebSocket</span>, <span class="cl">WebSocketDisconnect</span>
+<span class="kw">from</span> <span class="nm">langchain_openai</span>  <span class="kw">import</span> <span class="cl">ChatOpenAI</span>
+<span class="kw">from</span> <span class="nm">langchain_core.messages</span> <span class="kw">import</span> <span class="cl">HumanMessage</span>, <span class="cl">SystemMessage</span>
+<span class="kw">import</span> <span class="nm">json</span>
+
+<span class="vr">router</span> = <span class="cl">APIRouter</span>()
+
+<span class="cm"># بارلىق باغلانغان ئىشلەتكۈچىلەرنى ساقلاش</span>
+<span class="vr">connections</span>: <span class="tp">dict</span>[<span class="tp">str</span>, <span class="cl">WebSocket</span>] = {}
+
+<span class="dc">@router.websocket</span>(<span class="st">"/ws/{session_id}"</span>)
+<span class="kw">async def</span> <span class="fn">websocket_chat</span>(<span class="vr">websocket</span>: <span class="cl">WebSocket</span>, <span class="vr">session_id</span>: <span class="tp">str</span>):
+    <span class="kw">await</span> <span class="vr">websocket</span>.<span class="fn">accept</span>()
+    <span class="vr">connections</span>[<span class="vr">session_id</span>] = <span class="vr">websocket</span>
+
+    <span class="vr">llm</span>      = <span class="cl">ChatOpenAI</span>(model=<span class="st">"gpt-4o-mini"</span>, streaming=<span class="nm">True</span>)
+    <span class="vr">history</span>  = [<span class="cl">SystemMessage</span>(content=<span class="st">"سەن ئۇيغۇرچە ياردەمچىسەن."</span>)]
+
+    <span class="kw">try</span>:
+        <span class="kw">while</span> <span class="nm">True</span>:
+            <span class="cm"># ئىشلەتكۈچىدىن سوئال قوبۇل قىلىش</span>
+            <span class="vr">data</span>    = <span class="kw">await</span> <span class="vr">websocket</span>.<span class="fn">receive_text</span>()
+            <span class="vr">payload</span> = <span class="nm">json</span>.<span class="fn">loads</span>(<span class="vr">data</span>)
+            <span class="vr">history</span>.<span class="fn">append</span>(<span class="cl">HumanMessage</span>(content=<span class="vr">payload</span>[<span class="st">"message"</span>]))
+
+            <span class="cm"># ئاقىملىق جاۋاپ يوللاش</span>
+            <span class="vr">full_response</span> = <span class="st">""</span>
+            <span class="kw">async for</span> <span class="vr">chunk</span> <span class="kw">in</span> <span class="vr">llm</span>.<span class="fn">astream</span>(<span class="vr">history</span>):
+                <span class="kw">if</span> <span class="vr">chunk</span>.content:
+                    <span class="vr">full_response</span> += <span class="vr">chunk</span>.content
+                    <span class="kw">await</span> <span class="vr">websocket</span>.<span class="fn">send_json</span>({
+                        <span class="st">"type"</span>:    <span class="st">"chunk"</span>,
+                        <span class="st">"content"</span>: <span class="vr">chunk</span>.content
+                    })
+
+            <span class="cm"># تاماملاندى</span>
+            <span class="kw">await</span> <span class="vr">websocket</span>.<span class="fn">send_json</span>({<span class="st">"type"</span>: <span class="st">"done"</span>, <span class="st">"content"</span>: <span class="st">""</span>})
+            <span class="vr">history</span>.<span class="fn">append</span>(<span class="cl">AIMessage</span>(content=<span class="vr">full_response</span>))
+
+    <span class="kw">except</span> <span class="cl">WebSocketDisconnect</span>:
+        <span class="vr">connections</span>.<span class="fn">pop</span>(<span class="vr">session_id</span>, <span class="nm">None</span>)</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══ CH 10: DOCKER & DEPLOY ═══ -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">10</div>
+    <div>
+      <div class="chap-title">Docker ۋە يايدۇرۇش</div>
+      <div class="chap-en">Docker, Docker Compose, Deployment</div>
+      <div class="chap-desc">Production دەرىجىدە يايدۇرۇش — Docker، Nginx، HTTPS</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">DOCKERFILE</span><span class="code-file">Dockerfile</span></div>
+<pre><span class="kw">FROM</span> python:<span class="nm">3.12-slim</span>
+
+<span class="kw">WORKDIR</span> /app
+
+<span class="cm"># تەلەپلەر</span>
+<span class="kw">COPY</span> requirements.txt .
+<span class="kw">RUN</span> pip install --no-cache-dir -r requirements.txt
+
+<span class="cm"># كود</span>
+<span class="kw">COPY</span> . .
+
+<span class="cm"># Healthcheck</span>
+<span class="kw">HEALTHCHECK</span> --interval=<span class="nm">30s</span> --timeout=<span class="nm">10s</span> \
+    <span class="kw">CMD</span> curl -f http://localhost:<span class="nm">8000</span>/health || exit <span class="nm">1</span>
+
+<span class="cm"># ئىجرا</span>
+<span class="kw">CMD</span> [<span class="st">"uvicorn"</span>, <span class="st">"app.main:app"</span>, <span class="st">"--host"</span>, <span class="st">"0.0.0.0"</span>, <span class="st">"--port"</span>, <span class="st">"8000"</span>, <span class="st">"--workers"</span>, <span class="st">"4"</span>]</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">YAML</span><span class="code-file">docker-compose.yml</span></div>
+<pre><span class="vr">version</span>: <span class="st">'3.9'</span>
+
+<span class="vr">services</span>:
+  <span class="vr">api</span>:
+    <span class="vr">build</span>: .
+    <span class="vr">ports</span>: [<span class="st">"8000:8000"</span>]
+    <span class="vr">environment</span>:
+      - <span class="vr">OPENAI_API_KEY</span>=${OPENAI_API_KEY}
+      - <span class="vr">ANTHROPIC_API_KEY</span>=${ANTHROPIC_API_KEY}
+      - <span class="vr">SECRET_KEY</span>=${SECRET_KEY}
+      - <span class="vr">REDIS_URL</span>=redis://redis:<span class="nm">6379</span>
+    <span class="vr">depends_on</span>: [redis]
+    <span class="vr">volumes</span>:
+      - <span class="vr">./chroma_db</span>:/app/chroma_db
+    <span class="vr">restart</span>: unless-stopped
+
+  <span class="vr">redis</span>:
+    <span class="vr">image</span>: redis:<span class="nm">7-alpine</span>
+    <span class="vr">volumes</span>: [redis_data:/data]
+    <span class="vr">restart</span>: unless-stopped
+
+  <span class="vr">nginx</span>:
+    <span class="vr">image</span>: nginx:alpine
+    <span class="vr">ports</span>: [<span class="st">"80:80"</span>, <span class="st">"443:443"</span>]
+    <span class="vr">volumes</span>:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./certs:/etc/ssl/certs
+    <span class="vr">depends_on</span>: [api]
+
+<span class="vr">volumes</span>: {redis_data:}</pre>
+  </div>
+
+  <!-- API Endpoints summary -->
+  <h3 class="sub">تولۇق API نۇقتىلىرى خۇلاسىسى</h3>
+  <table class="tbl">
+    <thead><tr><th>نۇقتا</th><th>ئۇسۇل</th><th>ئۇيغۇرچە</th><th>Auth</th></tr></thead>
+    <tbody>
+      <tr><td class="tn">/api/v1/auth/token</td><td><span class="m-post">POST</span></td><td class="td">JWT token ئالىش</td><td><span class="tag tg-g">ئاچىق</span></td></tr>
+      <tr><td class="tn">/api/v1/chat/completions</td><td><span class="m-post">POST</span></td><td class="td">LLM جاۋاپ ئالىش</td><td><span class="tag tg-o">JWT</span></td></tr>
+      <tr><td class="tn">/api/v1/stream/chat</td><td><span class="m-post">POST</span></td><td class="td">ئاقىملىق SSE جاۋاپ</td><td><span class="tag tg-o">JWT</span></td></tr>
+      <tr><td class="tn">/api/v1/rag/upload</td><td><span class="m-post">POST</span></td><td class="td">ھۆججەت يوللاش</td><td><span class="tag tg-o">JWT</span></td></tr>
+      <tr><td class="tn">/api/v1/rag/query</td><td><span class="m-post">POST</span></td><td class="td">RAG سوئال-جاۋاپ</td><td><span class="tag tg-o">JWT</span></td></tr>
+      <tr><td class="tn">/api/v1/agent/run</td><td><span class="m-post">POST</span></td><td class="td">Agent ۋەزىپىسى</td><td><span class="tag tg-o">JWT</span></td></tr>
+      <tr><td class="tn">/ws/{session_id}</td><td><span class="m-ws">WS</span></td><td class="td">يىلتىز سۆھبەت</td><td><span class="tag tg-o">JWT</span></td></tr>
+      <tr><td class="tn">/health</td><td><span class="m-get">GET</span></td><td class="td">سىستېما ساغلاملىقى</td><td><span class="tag tg-g">ئاچىق</span></td></tr>
+      <tr><td class="tn">/docs</td><td><span class="m-get">GET</span></td><td class="td">Swagger UI</td><td><span class="tag tg-g">ئاچىق</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- end page -->
+
+<div class="footer">
+  <p style="font-family:var(--mono);font-size:11px;margin-bottom:10px;color:#2E1E00;">
+    // FastAPI_LangChain_API v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2025-2026
+  </p>
+  <p>تۈزگۈچى: <strong>سۈنئىي ئىدراك</strong> — <strong>idirak.com</strong> ئۈچۈن FastAPI + LangChain Production API يىلنامىسى</p>
+  <p style="margin-top:8px;color:#2E1E00;">Setup · Pydantic · Auth+JWT · LangChain · Streaming · RAG · Agent · WebSocket · Docker</p>
+</div>
+
+<script defer src="/articles/article-enhance.js?v=20260404-code-ltr"></script>
+</body>
+</html>

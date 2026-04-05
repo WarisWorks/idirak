@@ -174,6 +174,13 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-blue-400/20 bg-blue-400/10 text-blue-200",
     glow: "linear-gradient(135deg, rgba(66, 133, 244, 0.18), transparent 50%)",
   },
+  "fastapi-langchain": {
+    badgeClass: "border-orange-400/25 bg-orange-400/10 text-orange-200",
+    iconClass: "from-orange-400 to-yellow-400",
+    lineClass: "from-orange-400 via-amber-400 to-yellow-300",
+    chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
+    glow: "linear-gradient(135deg, rgba(255, 107, 0, 0.18), transparent 50%)",
+  },
 };
 
 export default function ArticlesPage() {

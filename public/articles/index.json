@@ -196,5 +196,23 @@
     },
     "icon": "cloud",
     "date": "2026-04"
+  },
+  {
+    "id": "fastapi-langchain",
+    "file": "fastapi-langchain.html",
+    "title": {
+      "uy": "FastAPI + LangChain — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "FastAPI + LangChain — Complete Guide"
+    },
+    "description": {
+      "uy": "FastAPI ۋە LangChain ئارقىلىق AI API قۇرۇش ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to building AI APIs with FastAPI and LangChain"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "code",
+    "date": "2026-04"
   }
 ]
