@@ -214,5 +214,23 @@
     },
     "icon": "code",
     "date": "2026-04"
+  },
+  {
+    "id": "hosting-platforms",
+    "file": "hosting-platforms.html",
+    "title": {
+      "uy": "Hosting & Deploy سۇپىلىرى — ئۇيغۇرچە يىلنامە",
+      "en": "Hosting & Deploy Platforms — Complete Guide"
+    },
+    "description": {
+      "uy": "Vercel، Netlify، Railway قاتارلىق ھوستىڭ سۇپىلىرىنىڭ مۇقايىسىسى",
+      "en": "Comparison of hosting platforms including Vercel, Netlify, Railway and more"
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "cloud",
+    "date": "2026-04"
   }
 ]

@@ -181,6 +181,13 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
     glow: "linear-gradient(135deg, rgba(255, 107, 0, 0.18), transparent 50%)",
   },
+  "hosting-platforms": {
+    badgeClass: "border-lime-400/25 bg-lime-400/10 text-lime-200",
+    iconClass: "from-lime-400 to-green-400",
+    lineClass: "from-lime-400 via-green-400 to-teal-300",
+    chipClass: "border-lime-400/20 bg-lime-400/10 text-lime-200",
+    glow: "linear-gradient(135deg, rgba(163, 230, 53, 0.18), transparent 50%)",
+  },
 };
 
 export default function ArticlesPage() {
