@@ -15,6 +15,59 @@
   font-display: swap;
 }
 
+/* ===== SITE HEADER ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #0E0C15;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 8px;
+}
+
+.site-header-logo img {
+  height: 32px;
+  width: auto;
+}
+
+.site-header-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.28);
+  border-radius: 8px;
+  color: #8AB4F8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-family: 'ALKATIP Basma', 'Alkatip Basma', 'Cairo', 'Amiri', serif;
+}
+
+.site-header-back:hover {
+  background: rgba(66, 133, 244, 0.18);
+  border-color: rgba(66, 133, 244, 0.45);
+}
+
+.site-header-back svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(180deg);
+}
+
 :root {
   --g-blue:   #4285F4;
   --g-red:    #EA4335;
@@ -198,6 +251,19 @@ h3.sub::before{content:'';display:inline-block;width:4px;height:20px;
 </style>
 </head>
 <body>
+
+<!-- SITE HEADER -->
+<header class="site-header">
+  <a href="https://idirak.com" class="site-header-logo">
+    <img src="https://idirak.com/assets/brainwave.svg" alt="Idirak">
+  </a>
+  <a href="https://idirak.com/articles" class="site-header-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+    ماقالىلەر
+  </a>
+</header>
 
 <!-- HERO -->
 <div class="hero">
@@ -646,5 +712,6 @@ h3.sub::before{content:'';display:inline-block;width:4px;height:20px;
   <p style="margin-top:8px;">Compute · Storage · Database · Networking · Vertex AI · BigQuery · Security · DevOps · 2025-2026</p>
 </div>
 
+<script defer src="/articles/article-enhance.js?v=20260404-code-ltr"></script>
 </body>
 </html>
