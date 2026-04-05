@@ -46,6 +46,65 @@ interface ArticleTheme {
 const articles = articleIndex as ArticleData[];
 const ARTICLE_THEME_STORAGE_KEY = "idirak-article-theme";
 const ARTICLE_THEME_EVENT = "idirak-article-theme-change";
+const ARTICLES_URL = "https://idirak.com/articles";
+
+const articlesCollectionJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Idirak Articles",
+  alternateName: "ماقالىلەر",
+  url: ARTICLES_URL,
+  inLanguage: ["ug", "en"],
+  description:
+    "Uyghur articles about artificial intelligence, cloud platforms, Python, hosting, and software engineering from Idirak.",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Idirak",
+    url: "https://idirak.com",
+  },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: articles.length,
+    itemListElement: articles.map((article, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${ARTICLES_URL}/${article.file}`,
+      item: {
+        "@type": "Article",
+        headline: article.title.en,
+        alternateName: article.title.uy,
+        description: article.description.en,
+        inLanguage: "ug",
+        articleSection: article.category.en,
+        datePublished: `${article.date}-01`,
+        author: {
+          "@type": "Organization",
+          name: "Idirak",
+        },
+      },
+    })),
+  },
+};
+
+const articlesBreadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Idirak",
+      item: "https://idirak.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Articles",
+      item: ARTICLES_URL,
+    },
+  ],
+};
 
 function getArticleThemeSnapshot(): "dark" | "light" {
   if (typeof window === "undefined") {
@@ -167,6 +226,13 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-indigo-400/20 bg-indigo-400/10 text-indigo-200",
     glow: "linear-gradient(135deg, rgba(99, 102, 241, 0.18), transparent 50%)",
   },
+  "prompt-engineering": {
+    badgeClass: "border-orange-400/25 bg-orange-400/10 text-orange-200",
+    iconClass: "from-orange-300 to-rose-400",
+    lineClass: "from-orange-300 via-amber-300 to-rose-400",
+    chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
+    glow: "linear-gradient(135deg, rgba(249, 115, 22, 0.18), transparent 50%)",
+  },
   gcp: {
     badgeClass: "border-blue-400/25 bg-blue-400/10 text-blue-200",
     iconClass: "from-blue-400 to-green-400",
@@ -187,6 +253,27 @@ const articleThemes: Record<string, ArticleTheme> = {
     lineClass: "from-lime-400 via-green-400 to-teal-300",
     chipClass: "border-lime-400/20 bg-lime-400/10 text-lime-200",
     glow: "linear-gradient(135deg, rgba(163, 230, 53, 0.18), transparent 50%)",
+  },
+  "ai-agents": {
+    badgeClass: "border-teal-400/25 bg-teal-400/10 text-teal-100",
+    iconClass: "from-teal-300 to-emerald-400",
+    lineClass: "from-teal-300 via-cyan-300 to-emerald-300",
+    chipClass: "border-teal-400/20 bg-teal-400/10 text-teal-100",
+    glow: "linear-gradient(135deg, rgba(20, 184, 166, 0.18), transparent 50%)",
+  },
+  "vllm-high-speed-inference": {
+    badgeClass: "border-cyan-400/25 bg-cyan-400/10 text-cyan-100",
+    iconClass: "from-cyan-300 to-sky-400",
+    lineClass: "from-cyan-300 via-sky-400 to-blue-300",
+    chipClass: "border-cyan-400/20 bg-cyan-400/10 text-cyan-100",
+    glow: "linear-gradient(135deg, rgba(56, 189, 248, 0.18), transparent 50%)",
+  },
+  "fine-tuning": {
+    badgeClass: "border-fuchsia-400/25 bg-fuchsia-400/10 text-fuchsia-100",
+    iconClass: "from-fuchsia-300 to-amber-300",
+    lineClass: "from-fuchsia-300 via-rose-300 to-amber-300",
+    chipClass: "border-fuchsia-400/20 bg-fuchsia-400/10 text-fuchsia-100",
+    glow: "linear-gradient(135deg, rgba(217, 70, 239, 0.18), transparent 50%)",
   },
 };
 
@@ -265,8 +352,22 @@ export default function ArticlesPage() {
   }[language];
 
   return (
-    <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
-      <Header />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articlesCollectionJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articlesBreadcrumbJsonLd),
+        }}
+      />
+
+      <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
+        <Header />
 
       <main>
         <Section className="pt-10 pb-16 lg:pt-14 lg:pb-24">
@@ -430,8 +531,9 @@ export default function ArticlesPage() {
         </Section>
       </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </>
   );
 }
 

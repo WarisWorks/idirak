@@ -180,6 +180,24 @@
     "date": "2026-04"
   },
   {
+    "id": "prompt-engineering",
+    "file": "prompt-engineering.html",
+    "title": {
+      "uy": "Prompt Engineering — ئۇيغۇرچە قوللانما",
+      "en": "Prompt Engineering — Complete Guide"
+    },
+    "description": {
+      "uy": "LLM ئۈچۈن Prompt قۇرۇش، Few-shot، System Prompt، Structured Output ۋە Safety ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete guide to prompt design, few-shot prompting, system prompts, structured output, evaluation, and safety for LLMs"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "zap",
+    "date": "2026-04"
+  },
+  {
     "id": "gcp",
     "file": "gcp.html",
     "title": {
@@ -231,6 +249,60 @@
       "en": "Technology"
     },
     "icon": "cloud",
+    "date": "2026-04"
+  },
+  {
+    "id": "ai-agents",
+    "file": "ai-agents.html",
+    "title": {
+      "uy": "AI Agents — قانداق قۇرۇش ۋە باشقۇرۇش",
+      "en": "AI Agents — Build and Operate Guide"
+    },
+    "description": {
+      "uy": "AI Agent نى قۇرۇش، tool use، memory، planner، guardrail ۋە monitoring ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to building, operating, and monitoring AI agents"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-04"
+  },
+  {
+    "id": "vllm-high-speed-inference",
+    "file": "vllm-high-speed-inference.html",
+    "title": {
+      "uy": "vLLM & High-Speed Inference — ئۇيغۇرچە",
+      "en": "vLLM & High-Speed Inference — Complete Guide"
+    },
+    "description": {
+      "uy": "vLLM ئارقىلىق تېز LLM inference، batching، KV cache ۋە deployment ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to fast LLM inference with vLLM, batching, KV cache, and deployment"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-04"
+  },
+  {
+    "id": "fine-tuning",
+    "file": "fine-tuning.html",
+    "title": {
+      "uy": "Fine-tuning — ئۇيغۇرچە قوللانما",
+      "en": "Fine-tuning — Complete Guide"
+    },
+    "description": {
+      "uy": "LLM fine-tuning، SFT، LoRA، QLoRA، dataset تەييارلاش ۋە evaluation ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to LLM fine-tuning, SFT, LoRA, QLoRA, datasets, and evaluation"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "zap",
     "date": "2026-04"
   }
 ]

@@ -57,6 +57,7 @@ body[data-reader-theme="dark"] .model-card,
 body[data-reader-theme="dark"] .safety-card,
 body[data-reader-theme="dark"] .compare-card,
 body[data-reader-theme="dark"] .cmp-card,
+body[data-reader-theme="dark"] .cc,
 body[data-reader-theme="dark"] .pipe-card,
 body[data-reader-theme="dark"] .wide-card,
 body[data-reader-theme="dark"] .concept-card,
@@ -80,7 +81,11 @@ body[data-reader-theme="dark"] .chapter-title,
 body[data-reader-theme="dark"] .chap-title,
 body[data-reader-theme="dark"] .model-name,
 body[data-reader-theme="dark"] .service-name,
-body[data-reader-theme="dark"] .concept-title {
+body[data-reader-theme="dark"] .concept-title,
+body[data-reader-theme="dark"] .cmp-title,
+body[data-reader-theme="dark"] .c-title,
+body[data-reader-theme="dark"] .tn,
+body[data-reader-theme="dark"] .tu {
   color: #ffffff !important;
 }
 
@@ -91,8 +96,23 @@ body[data-reader-theme="dark"] .chapter-desc,
 body[data-reader-theme="dark"] .chap-desc,
 body[data-reader-theme="dark"] .model-desc,
 body[data-reader-theme="dark"] .service-desc,
-body[data-reader-theme="dark"] .concept-desc {
+body[data-reader-theme="dark"] .concept-desc,
+body[data-reader-theme="dark"] .cmp-item,
+body[data-reader-theme="dark"] .c-desc,
+body[data-reader-theme="dark"] .c-en,
+body[data-reader-theme="dark"] .td,
+body[data-reader-theme="dark"] .ctag,
+body[data-reader-theme="dark"] .tag {
   color: #c8d4e6 !important;
+}
+
+body[data-reader-theme="dark"] :is(.t1, .t2, .t3, .t4, .t5, .t6) {
+  background: rgba(251, 146, 60, 0.16) !important;
+  border: 1px solid rgba(251, 146, 60, 0.28) !important;
+}
+
+body[data-reader-theme="dark"] :is(.tg-g, .tg-y, .tg-r, .tg-p) {
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
 }
 
 /* Dark mode table fixes */
@@ -764,6 +784,7 @@ body[data-reader-theme="dark"] table tr:hover td {
   .safety-card,
   .compare-card,
   .cmp-card,
+  .cc,
   .pipe-card,
   .concept-card,
   .tl-card,
@@ -790,9 +811,15 @@ body[data-reader-theme="dark"] table tr:hover td {
   .svc-desc,
   .service-desc,
   .cmp-desc,
+  .cmp-item,
+  .c-desc,
+  .c-en,
   .t-desc,
   .tl-event,
+  .td,
   .td-desc,
+  .ctag,
+  .tag,
   .pipe-ug,
   .cat-info p,
   .category-title-wrap p
@@ -901,6 +928,10 @@ body[data-reader-theme="dark"] table tr:hover td {
   .service-name,
   .svc-name,
   .t-name,
+  .cmp-title,
+  .c-title,
+  .tn,
+  .tu,
   .td-name,
   .cmp-name,
   .pipe-name

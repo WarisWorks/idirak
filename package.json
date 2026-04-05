@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:article-seo": "node scripts/sync-article-seo.mjs"
   },
   "dependencies": {
     "cookies-next": "^6.1.1",
