@@ -1,29 +1,29 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
+import {
+  SITE_DESCRIPTION,
+  SITE_DOMAIN,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  absoluteUrl,
+} from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://idirak.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "ئىدراك | سۈنئىي ئىدراك AI پلاتفورمىسى – Uyghur AI Platform",
+    default: SITE_TITLE,
     template: "%s | Idirak",
   },
-  description:
-    "ئىدراك (Idirak) بولسا ئۇيغۇرچە سۈنئىي ئىدراك (AI) پلاتفورمىسى بولۇپ، AI Chat، تەرجىمە، ئاۋاز تونۇش ۋە كۆپ خىل AI قوراللارنى تەمىنلەيدۇ.",
-  keywords: [
-    "ئىدراك",
-    "سۈنئىي ئىدراك",
-    "Uyghur AI",
-    "Idirak",
-    "ئۇيغۇرچە AI",
-    "ئۇيغۇر سۈنئىي ئىدراك",
-    "AI Chat Uyghur",
-  ],
-  authors: [{ name: "Uyghur AI" }],
-  creator: "Uyghur AI",
-  publisher: "Uyghur AI",
-  applicationName: "Idirak",
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  applicationName: SITE_NAME,
   robots: {
     index: true,
     follow: true,
@@ -39,14 +39,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ug_CN",
     alternateLocale: "en_US",
-    siteName: "Idirak",
-    title: "ئىدراك | سۈنئىي ئىدراك AI پلاتفورمىسى",
-    description:
-      "Idirak بولسا ئۇيغۇرچە سۈنئىي ئىدراك (AI) پلاتفورمىسى بولۇپ، تەرجىمە، ئاۋاز تونۇش، AI قوراللىرى ۋە ئۇيغۇرچە تېخنىكا مۇلازىمىتىنى تەمىنلەيدۇ.",
-    url: "https://idirak.com/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
     images: [
       {
-        url: "/og-image.svg",
+        url: absoluteUrl("/og-image.svg"),
         width: 1200,
         height: 630,
         alt: "Idirak Uyghur AI Platform",
@@ -57,16 +56,16 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@uyghurai",
     creator: "@uyghurai",
-    title: "ئىدراك | سۈنئىي ئىدراك AI پلاتفورمىسى",
-    description:
-      "Idirak بولسا ئۇيغۇرچە سۈنئىي ئىدراك (AI) پلاتفورمىسى بولۇپ، تەرجىمە، ئاۋاز تونۇش، AI قوراللىرى ۋە ئۇيغۇرچە تېخنىكا مۇلازىمىتىنى تەمىنلەيدۇ.",
-    images: ["/og-image.svg"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [absoluteUrl("/og-image.svg")],
   },
   alternates: {
-    canonical: "https://idirak.com/",
+    canonical: SITE_URL,
     languages: {
-      ug: "https://idirak.com/",
-      "x-default": "https://idirak.com/",
+      ug: SITE_URL,
+      en: SITE_URL,
+      "x-default": SITE_URL,
     },
   },
   verification: {
@@ -74,6 +73,7 @@ export const metadata: Metadata = {
   },
   other: {
     "theme-color": "#0b1220",
+    "application-domain": SITE_DOMAIN,
   },
   icons: {
     icon: [

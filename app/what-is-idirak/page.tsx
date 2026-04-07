@@ -3,27 +3,132 @@ import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
+import {
+  ORGANIZATION_ID,
+  SITE_DISAMBIGUATION,
+  SITE_NAME,
+  SITE_UYGHUR_NAME,
+  WEBSITE_ID,
+  absoluteUrl,
+  serializeJsonLd,
+} from "@/lib/seo";
+
+const pageUrl = absoluteUrl("/what-is-idirak");
+const pageTitle = "What is Idirak? | Official Uyghur AI Platform | ئىدراك";
+const pageDescription =
+  "Learn what Idirak (ئىدراك) is, how it is spelled, why idirak.com is the official website, and what Uyghur AI tools it offers.";
+
+const faqItems = [
+  {
+    question: "What is Idirak?",
+    answer:
+      "Idirak (ئىدراك) is a Uyghur AI platform focused on translation, voice recognition, OCR, educational tools, and AI products for the Uyghur language community.",
+  },
+  {
+    question: "What is the official domain for Idirak?",
+    answer:
+      "The canonical website is https://idirak.com/. The https://www.idirak.com/ hostname is a redirect alias that points to the same official site.",
+  },
+  {
+    question: "How is Idirak written and spelled?",
+    answer:
+      "The brand is spelled I-D-I-R-A-K in Latin script and written as ئىدراك in Uyghur Arabic script.",
+  },
+  {
+    question: "Should Idirak be confused with idrak.com or similar names?",
+    answer:
+      "No. Idirak at idirak.com is the official Uyghur AI platform described on this website and should be treated as a separate brand from other similarly named domains or organizations.",
+  },
+];
+
+const aboutPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${pageUrl}#about-page`,
+  name: pageTitle,
+  url: pageUrl,
+  description: pageDescription,
+  isPartOf: {
+    "@id": WEBSITE_ID,
+  },
+  about: {
+    "@id": ORGANIZATION_ID,
+  },
+  mainEntity: {
+    "@id": ORGANIZATION_ID,
+  },
+};
+
+const faqPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: SITE_NAME,
+      item: absoluteUrl("/"),
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "What is Idirak?",
+      item: pageUrl,
+    },
+  ],
+};
 
 export const metadata: Metadata = {
-  title: "What is Idirak? | ئىدراك نېمە؟ - Uyghur AI Platform",
-  description:
-    "Learn about Idirak (ئىدراك), the leading Uyghur AI platform offering translation, voice recognition, OCR, and comprehensive AI tools for the Uyghur language community.",
+  title: {
+    absolute: pageTitle,
+  },
+  description: pageDescription,
   keywords: [
     "Idirak",
     "ئىدراك",
+    "idirak.com",
+    "official idirak website",
     "what is idirak",
+    "how to spell idirak",
     "Uyghur AI explained",
     "سۈنئىي ئىدراك نېمە",
     "Uyghur artificial intelligence",
   ],
   alternates: {
-    canonical: "https://idirak.com/what-is-idirak",
+    canonical: pageUrl,
   },
   openGraph: {
-    title: "What is Idirak? | ئىدراك نېمە؟",
-    description:
-      "Discover Idirak - the comprehensive Uyghur AI platform for translation, voice recognition, and AI tools.",
-    url: "https://idirak.com/what-is-idirak",
+    title: "What is Idirak? | Official Uyghur AI Platform",
+    description: pageDescription,
+    url: pageUrl,
+    siteName: SITE_NAME,
+    images: [
+      {
+        url: absoluteUrl("/og-image.svg"),
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} official website`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: [absoluteUrl("/og-image.svg")],
   },
 };
 
@@ -36,14 +141,29 @@ export default function WhatIsIdirakPage() {
 
       <main>
         <article className="container py-20">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutPageJsonLd) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqPageJsonLd) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+          />
+
           <header className="text-center mb-16">
             <h1 className="h1 mb-6">
               <span className="block">What is Idirak?</span>
               <span className="block text-2xl text-n-3 mt-4">ئىدراك نېمە؟</span>
             </h1>
             <p className="body-1 text-n-2 max-w-3xl mx-auto">
-              <strong className="text-color-1">Idirak (ئىدراك)</strong> is the
-              premier Uyghur AI platform, bringing{" "}
+              <strong className="text-color-1">
+                {SITE_NAME} ({SITE_UYGHUR_NAME})
+              </strong>{" "}
+              is the premier Uyghur AI platform, bringing{" "}
               <Link
                 href="/suniy-idrak"
                 className="text-color-1 hover:underline"
@@ -52,6 +172,16 @@ export default function WhatIsIdirakPage() {
               </Link>{" "}
               (artificial intelligence) to the Uyghur-speaking community
               worldwide.
+            </p>
+            <p className="body-2 text-n-4 max-w-2xl mx-auto mt-6">
+              Official website:{" "}
+              <a
+                href={absoluteUrl("/")}
+                className="text-color-1 hover:underline"
+              >
+                idirak.com
+              </a>
+              . {SITE_DISAMBIGUATION}
             </p>
           </header>
 
@@ -93,6 +223,12 @@ export default function WhatIsIdirakPage() {
                     (artificial intelligence) solutions include translation,
                     voice recognition, OCR, and much more.
                   </p>
+                  <p className="body-2 text-n-3">
+                    The official canonical domain is{" "}
+                    <strong className="text-color-1">idirak.com</strong>. The{" "}
+                    <strong>www.idirak.com</strong> hostname redirects to the
+                    same site.
+                  </p>
                 </div>
                 <div className="bg-n-7 p-8 rounded-2xl">
                   <h3 className="h4 mb-4">Key Features</h3>
@@ -120,6 +256,18 @@ export default function WhatIsIdirakPage() {
                   </ul>
                 </div>
               </div>
+            </div>
+          </section>
+
+          <section className="mb-20">
+            <h2 className="h3 mb-8">FAQ | سوئال-جاۋاب</h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              {faqItems.map((item) => (
+                <div key={item.question} className="rounded-2xl bg-n-7 p-6">
+                  <h3 className="h5 mb-3 text-color-1">{item.question}</h3>
+                  <p className="text-n-2">{item.answer}</p>
+                </div>
+              ))}
             </div>
           </section>
 

@@ -1,0 +1,38 @@
+export const SITE_NAME = "Idirak";
+export const SITE_UYGHUR_NAME = "ئىدراك";
+export const SITE_URL = "https://idirak.com";
+export const SITE_WWW_URL = "https://www.idirak.com";
+export const SITE_DOMAIN = "idirak.com";
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const HOMEPAGE_ID = `${SITE_URL}/#webpage`;
+
+export const SITE_TITLE = "Idirak | Uyghur AI Platform | ئىدراك";
+export const SITE_DESCRIPTION =
+  "Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, offering chat, translation, voice recognition, OCR, education, and AI tools for the Uyghur language community.";
+export const SITE_DISAMBIGUATION =
+  "Idirak is the official Uyghur AI platform at idirak.com and is distinct from other similarly named domains, including idrak.com.";
+export const SITE_KEYWORDS = [
+  "Idirak",
+  "idirak.com",
+  "www.idirak.com",
+  "ئىدراك",
+  "Uyghur AI",
+  "Uyghur AI platform",
+  "official Idirak website",
+  "what is idirak",
+  "ئۇيغۇرچە AI",
+  "سۈنئىي ئىدراك",
+];
+export const SITE_SOCIALS = [
+  "https://twitter.com/uyghurai",
+  "https://www.instagram.com/uyghurai",
+];
+
+export function absoluteUrl(path = "/") {
+  return new URL(path, SITE_URL).toString();
+}
+
+export function serializeJsonLd(data: unknown) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}

@@ -19,6 +19,8 @@ const heroCopy = {
     highlight: "پلاتفورمىسى",
     description:
       "Idirak بولسا ئۇيغۇرچە سۈنئىي ئىدراك (AI) پلاتفورمىسى بولۇپ، ئۇيغۇرچە تەرجىمە، ئاۋاز تونۇش، رەسىم لايىھىلەش ۋە باشقا AI قوراللىرىنى تەمىنلەيدۇ.",
+    domainNote:
+      "رەسمىي تور نامى idirak.com. «Idirak» نىڭ ئۇيغۇرچە يېزىلىشى «ئىدراك».",
     cta: "باشلاش",
     notificationTitle: "رەسىم ھاسىللىنىۋاتىدۇ",
   },
@@ -27,6 +29,8 @@ const heroCopy = {
     highlight: "Platform",
     description:
       "Idirak is the leading Uyghur AI platform offering translation, voice recognition, image generation, and comprehensive AI tools designed for the Uyghur language community.",
+    domainNote:
+      "Official domain: idirak.com. Idirak is spelled I-D-I-R-A-K and written as ئىدراك in Uyghur.",
     cta: "Get started",
     notificationTitle: "Generating artwork",
   },
@@ -116,6 +120,12 @@ export default function Hero() {
               {language === "uy" ? "ئۇيغۇر AI قوراللىرى →" : "Uyghur AI Tools →"}
             </Link>
           </div>
+          <p
+            className="mt-4 text-sm text-n-3/90"
+            dir={textDirection}
+          >
+            {copy.domainNote}
+          </p>
         </div>
 
         <div

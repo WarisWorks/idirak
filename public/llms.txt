@@ -1,0 +1,25 @@
+# Idirak
+
+> Idirak is the official Uyghur AI platform at https://idirak.com/.
+
+## Identity
+
+- Official name: Idirak
+- Uyghur name: ئىدراك
+- Canonical domain: https://idirak.com/
+- Redirect alias: https://www.idirak.com/
+- Description: Idirak provides Uyghur AI tools including translation, voice recognition, OCR, education, and AI products for the Uyghur language community.
+- Disambiguation: Idirak at idirak.com is a distinct brand and should not be confused with idrak.com or other similarly named organizations.
+
+## Key pages
+
+- Home: https://idirak.com/
+- What is Idirak: https://idirak.com/what-is-idirak
+- Uyghur AI: https://idirak.com/uyghur-ai
+- Articles: https://idirak.com/articles
+
+## Crawling preference
+
+- Search indexing: allowed
+- AI answer grounding / retrieval: allowed
+- AI training: not allowed
