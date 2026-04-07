@@ -16,16 +16,20 @@
 
 /* ===== SITE HEADER ===== */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 1000;
-  background: #0E0C15;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: rgba(14, 12, 21, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
   padding: 12px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .site-header-logo {
@@ -104,6 +108,7 @@ body {
   direction: rtl;
   line-height: 1.9;
   font-size: 15px;
+  padding-top: 60px;
 }
 
 /* ── HERO ── */
@@ -456,26 +461,26 @@ h3.sub::before {
 
   <div class="hero-badge">
     <div class="badge-dot"></div>
-    VIBE CODING · ئۇيغۇرچە يىلنامە · 2025
+    VIBE CODING · ئۇيغۇرچە يىلنامە · 2026
   </div>
 
   <h1 class="hero-title">Vibe Coding</h1>
-  <div class="hero-sub">AI بىلەن كود يازىشنىڭ يېڭى دەۋرى</div>
+  <div class="hero-sub">AI بىلەن كود يېزىشنىڭ يېڭى دەۋرى</div>
   <p class="hero-desc">
-    «كود بىلمىسەڭمۇ بولىدۇ» — AI غا نېمە ياساتقىڭىزنى ئېيتساڭىز، شۇ چىقىدۇ.
+    «كود بىلمىسەڭمۇ بولىدۇ» — AI غا نېمە ياساتقىڭىزنى بۇيرۇسىڭىز، شۇ چىقىدۇ.
     Cursor، Claude، GitHub Copilot، Bolt، v0 قاتارلىق قوراللار بىلەن
-    ئىدىيىدىن ئىشلىتىشكە تاياق مەھسۇلاتقا چىقىش ئوندا مىنۇتتا.
+    ئىدىيىدىن ئىشلىتىشكە تاياق مەھسۇلاتقا چىقىش ئون مىنۇتتا.
   </p>
 
   <div class="pills">
     <span class="pill">💡 01 — Vibe Coding نىمە</span>
     <span class="pill">🛠️ 02 — ئاساسلىق قوراللار</span>
-    <span class="pill">✍️ 03 — Prompt يازىش سەنئىتى</span>
+    <span class="pill">✍️ 03 — Prompt يېزىش سەنئىتى</span>
     <span class="pill">⚡ 04 — Cursor IDE</span>
     <span class="pill">🤖 05 — Claude Code</span>
     <span class="pill">🌐 06 — v0 & Bolt</span>
     <span class="pill">🔄 07 — Vibe Coding جەريانى</span>
-    <span class="pill">📐 08 — ئامالىي مىساللار</span>
+    <span class="pill">📐 08 — ئەمەلىي مىساللار</span>
     <span class="pill">⚠️ 09 — كەملىكلىرى</span>
     <span class="pill">🚀 10 — كەلگۈسى</span>
   </div>
@@ -492,7 +497,7 @@ h3.sub::before {
     <div>
       <div class="chap-title">Vibe Coding دېگەن نېمە؟</div>
       <div class="chap-en">What is Vibe Coding?</div>
-      <div class="chap-desc">Andrej Karpathy تەرىپىدىن تەرەپكە چىقارىلغان يېڭى پروگرامما يازىش ئۇسلۇبى</div>
+      <div class="chap-desc">Andrej Karpathy تەرىپىدىن تەرەپكە چىقارىلغان يېڭى پروگرامما يېزىش ئۇسلۇبى</div>
     </div>
   </div>
 
@@ -509,9 +514,9 @@ h3.sub::before {
     <thead><tr><th>ئۆلچەم</th><th>ئەنئەنىۋى كودلاش</th><th>Vibe Coding</th></tr></thead>
     <tbody>
       <tr><td class="tn">باشلاش</td><td class="tu">ئۆگىنىش: ئايلار — يىللار</td><td class="tu">بۈگۈندىن باشلاش مۇمكىن</td></tr>
-      <tr><td class="tn">كود يازىش</td><td class="tu">قۇرمۇ-قۇر ئىنسان يازىدۇ</td><td class="tu">AI يازىدۇ، ئىنسان تەكشۈرىدۇ</td></tr>
+      <tr><td class="tn">كود يېزىش</td><td class="tu">قۇرمۇ-قۇر ئىنسان يازىدۇ</td><td class="tu">AI يازىدۇ، ئىنسان تەكشۈرىدۇ</td></tr>
       <tr><td class="tn">خاتالىق</td><td class="tu">ئۆزى چۈشىنىپ تۈزىتىدۇ</td><td class="tu">AI غا «مۇنى تۈزەت» دەيدۇ</td></tr>
-      <tr><td class="tn">تېزلىك</td><td class="tu">ئاستا — پىلان، يازىش، سىناش</td><td class="tu">ئىدىيىدىن ئىشلىتىشكىچە سائەت</td></tr>
+      <tr><td class="tn">تېزلىك</td><td class="tu">ئاستا — پىلان، يېزىش، سىناش</td><td class="tu">ئىدىيىدىن ئىشلىتىشكىچە سائەت</td></tr>
       <tr><td class="tn">چوڭقۇرلۇق</td><td class="tu">تولۇق كونترول ۋە چۈشىنىش</td><td class="tu">ئۈستى قاتلام كونترول</td></tr>
       <tr><td class="tn">ئىشلىتىش</td><td class="tu">مۇتەخەسسىسلەر</td><td class="tu">ھەر كىم — دىزاينىر، PM، تىجارىتچى</td></tr>
       <tr><td class="tn">نەتىجە</td><td class="tu">يۇقىرى سۈپەتلىك، ئىشەنچلىك</td><td class="tu">تېز، ئەمما سىناش كېرەك</td></tr>
@@ -529,7 +534,7 @@ h3.sub::before {
       <div class="ctag tb">قاغىلاش 2</div>
       <div class="c-en">Iteration over Perfection</div>
       <div class="c-title">تولۇقلاشتۇرۇش ئۈستۈن</div>
-      <div class="c-desc">كامىل كود يازىشنىڭ ئورنىغا تېز پروتوتىپ چىقىرىپ ئاندىن ئاستا-ئاستا ياخشىلاش. «ئىشلەيدۇ مۇ؟ ياخشى — كېيىنكى قەدەم.»</div>
+      <div class="c-desc">كامىل كود يېزىشنىڭ ئورنىغا تېز پروتوتىپ چىقىرىپ ئاندىن ئاستا-ئاستا ياخشىلاش. «ئىشلەيدۇ مۇ؟ ياخشى — كېيىنكى قەدەم.»</div>
     </div>
     <div class="cc gc">
       <div class="ctag tc">قاغىلاش 3</div>
@@ -624,7 +629,7 @@ h3.sub::before {
   <div class="chap-hdr">
     <div class="chap-num n3">03</div>
     <div>
-      <div class="chap-title">Prompt يازىش سەنئىتى</div>
+      <div class="chap-title">Prompt يېزىش سەنئىتى</div>
       <div class="chap-en">The Art of Prompting for Code</div>
       <div class="chap-desc">AI غا كود يازدۇرۇشنىڭ مۇھىم قائىدىلىرى — ياخشى Prompt = ياخشى كود</div>
     </div>
@@ -954,7 +959,7 @@ claude          <span class="cm"># → سۆھبەت باشلانىدۇ</span>
 <span class="wn">جەمئىي ۋاقىت: 1-3 سائەت — ئىشلىتىشكە تاياق ئاپپ!</span></pre>
   </div>
 
-  <h3 class="sub">ئامالىي جەريان — idirak.com ئۈچۈن بلوگ</h3>
+  <h3 class="sub">ئەمەلىي جەريان — idirak.com ئۈچۈن بلوگ</h3>
   <div class="code-wrap">
     <div class="code-header"><span class="code-lang cl-md">REAL EXAMPLE</span><span class="code-file">blog_example.md</span></div>
 <pre><span class="cm">## مىسال: idirak.com غا بلوگ قوشۇش</span>
@@ -994,7 +999,7 @@ claude          <span class="cm"># → سۆھبەت باشلانىدۇ</span>
   <div class="chap-hdr">
     <div class="chap-num n8">08</div>
     <div>
-      <div class="chap-title">ئامالىي مىساللار</div>
+      <div class="chap-title">ئەمەلىي مىساللار</div>
       <div class="chap-en">Practical Vibe Coding Recipes</div>
       <div class="chap-desc">كونكرېت Prompt نامۇنىلىرى — قىستۇرۇپ ئىشلىتىشكىچە</div>
     </div>
@@ -1111,7 +1116,7 @@ claude          <span class="cm"># → سۆھبەت باشلانىدۇ</span>
       <div class="ctag te">خەتەر 5</div>
       <div class="c-en">Hallucination</div>
       <div class="c-title">AI خىيالبازلىقى</div>
-      <div class="c-desc">AI مەۋجۇت بولمىغان API، كۈتۈپخانە، فۇنكسىيىنى يازىشى مۇمكىن. ھەمىشە سىناپ كۆرۈڭ.</div>
+      <div class="c-desc">AI مەۋجۇت بولمىغان API، كۈتۈپخانە، فۇنكسىيىنى يېزىشى مۇمكىن. ھەمىشە سىناپ كۆرۈڭ.</div>
       <div class="c-pts">
         <div class="cpt"><div class="dot"></div>API ئۈنۈمىنى ھۆججەتتىن تەكشۈرۈڭ</div>
         <div class="cpt"><div class="dot"></div>ئىشلىمىسە «مۇنداق يوق» دەپ ئېيتىڭ</div>
@@ -1150,14 +1155,14 @@ claude          <span class="cm"># → سۆھبەت باشلانىدۇ</span>
       <tr><td class="tn">2023</td><td class="tu">GitHub Copilot ئاممىلاشتى</td><td class="td2">كود تاماملاش ئادەتكە ئايلاندى. تەرەققىياتچى تېزلىكى 2x ئاشتى.</td></tr>
       <tr><td class="tn">2024</td><td class="tu">Cursor، v0، Bolt چىقتى</td><td class="td2">Vibe Coding ئىستىلاھى تارىلدى. Non-developer لار ئاپپ ياسىدى.</td></tr>
       <tr><td class="tn">2025</td><td class="tu">Claude Code، Devin Agent</td><td class="td2">AI Agent ئۆزلۈكىدىن پۈتۈن لايىھىنى ياسايدۇ. ئىنسان كۆزىتىدۇ.</td></tr>
-      <tr><td class="tn">2026+</td><td class="tu">AGI يىلتىزى</td><td class="td2">«كود يازىش» ئورنىغا «نېمە ياساتقاندا ئېيتىش» ئاساسلىق ماھارەت.</td></tr>
+      <tr><td class="tn">2026+</td><td class="tu">AGI يىلتىزى</td><td class="td2">«كود يېزىش» ئورنىغا «نېمە ياساتقاندا ئېيتىش» ئاساسلىق ماھارەت.</td></tr>
       <tr><td class="tn">2030</td><td class="tu">AI-Native دەۋرى</td><td class="td2">تەرەققىياتچى = ئارخىتېكتور + PM + AI باشقۇرغۇچى.</td></tr>
     </tbody>
   </table>
 
   <div class="wcard we">
     <div class="w-hdr"><span class="w-emoji">🎯</span>
-      <div><div class="w-title">Waris ئۈچۈن تەۋسىيە Stack</div><div class="w-en">idirak.com Vibe Coding Setup</div></div>
+      <div><div class="w-title">ئىدراك ئۈچۈن تەۋسىيە Stack</div><div class="w-en">idirak.com Vibe Coding Setup</div></div>
     </div>
     <div class="w-desc">
       <strong>IDE:</strong> Cursor Pro ($20/ئاي) — Claude 4 Sonnet بىلەن<br>
