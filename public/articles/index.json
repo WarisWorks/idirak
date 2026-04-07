@@ -304,5 +304,77 @@
     },
     "icon": "zap",
     "date": "2026-04"
+  },
+  {
+    "id": "vector-database",
+    "file": "vector-database.html",
+    "title": {
+      "uy": "Vector Database — Pinecone, Weaviate, Qdrant, Chroma",
+      "en": "Vector Database — Complete Guide"
+    },
+    "description": {
+      "uy": "Embedding، similarity search، Pinecone، Weaviate، Qdrant ۋە Chroma ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to embeddings, similarity search, and vector databases including Pinecone, Weaviate, Qdrant, and Chroma"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "database",
+    "date": "2026-04"
+  },
+  {
+    "id": "fine-tuning-vs-rag",
+    "file": "fine-tuning-vs-rag.html",
+    "title": {
+      "uy": "Fine-tuning vs RAG — قاچان قايسىنى تاللاش؟",
+      "en": "Fine-tuning vs RAG — Decision Guide"
+    },
+    "description": {
+      "uy": "RAG بىلەن Fine-tuning نىڭ پەرقى، قاچان قايسىنى تاللاش ۋە قاچان ئىككىسىنى بىرلەشتۈرۈش ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to choosing between RAG and fine-tuning, and when to combine both"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-04"
+  },
+  {
+    "id": "docker-containers",
+    "file": "docker-containers.html",
+    "title": {
+      "uy": "Docker & Containers — ئۇيغۇرچە تولۇق قوللانما",
+      "en": "Docker & Containers — Complete Guide"
+    },
+    "description": {
+      "uy": "Docker، container، image، volume، network ۋە deploy workflow ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to Docker, containers, images, volumes, networking, and deployment workflows"
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "cloud",
+    "date": "2026-04"
+  },
+  {
+    "id": "vibe-coding",
+    "file": "vibe-coding.html",
+    "title": {
+      "uy": "Vibe Coding — ئۇيغۇرچە تولۇق يىلنامە",
+      "en": "Vibe Coding — Complete Guide"
+    },
+    "description": {
+      "uy": "Cursor، Claude Code، v0 قاتارلىق AI كودلاش قوراللىرى ۋە workflow ھەققىدە",
+      "en": "Guide to AI coding tools like Cursor, Claude Code, v0 and modern development workflow"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "code",
+    "date": "2026-04"
   }
 ]

@@ -275,6 +275,34 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-fuchsia-400/20 bg-fuchsia-400/10 text-fuchsia-100",
     glow: "linear-gradient(135deg, rgba(217, 70, 239, 0.18), transparent 50%)",
   },
+  "vector-database": {
+    badgeClass: "border-cyan-400/25 bg-cyan-400/10 text-cyan-100",
+    iconClass: "from-cyan-300 to-teal-300",
+    lineClass: "from-cyan-300 via-teal-300 to-emerald-300",
+    chipClass: "border-cyan-400/20 bg-cyan-400/10 text-cyan-100",
+    glow: "linear-gradient(135deg, rgba(34, 211, 238, 0.18), transparent 50%)",
+  },
+  "fine-tuning-vs-rag": {
+    badgeClass: "border-rose-400/25 bg-rose-400/10 text-rose-100",
+    iconClass: "from-rose-300 to-amber-300",
+    lineClass: "from-rose-300 via-fuchsia-300 to-amber-300",
+    chipClass: "border-rose-400/20 bg-rose-400/10 text-rose-100",
+    glow: "linear-gradient(135deg, rgba(251, 113, 133, 0.18), transparent 50%)",
+  },
+  "docker-containers": {
+    badgeClass: "border-sky-400/25 bg-sky-400/10 text-sky-100",
+    iconClass: "from-sky-300 to-blue-400",
+    lineClass: "from-sky-300 via-blue-400 to-cyan-300",
+    chipClass: "border-sky-400/20 bg-sky-400/10 text-sky-100",
+    glow: "linear-gradient(135deg, rgba(56, 189, 248, 0.18), transparent 50%)",
+  },
+  "vibe-coding": {
+    badgeClass: "border-pink-400/25 bg-pink-400/10 text-pink-200",
+    iconClass: "from-pink-400 via-purple-400 to-cyan-400",
+    lineClass: "from-pink-400 via-purple-400 to-cyan-300",
+    chipClass: "border-pink-400/20 bg-pink-400/10 text-pink-200",
+    glow: "linear-gradient(135deg, rgba(255, 0, 110, 0.18), transparent 50%)",
+  },
 };
 
 export default function ArticlesPage() {
