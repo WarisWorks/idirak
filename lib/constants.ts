@@ -26,7 +26,6 @@ import {
   PenTool,
   ScanHeart,
   Scissors,
-  ShoppingBag,
   Sparkles,
   Sword,
   Volume2,
@@ -1022,10 +1021,10 @@ export const tools: Tool[] = [
   {
     id: 58,
     name: { uy: "بازار", en: "Bazar" },
-    description: { uy: "ئۇيغۇرچە سودا سۇپىسى", en: "Uyghur marketplace platform." },
+    description: { uy: "بازار ئويۇنى", en: "Bazar game." },
     url: "https://bazar.idirak.com/",
-    icon: ShoppingBag,
-    category: { key: "service", label: { uy: "مۇلازىمەت", en: "Service" } },
+    icon: HandHelping,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
 ];
