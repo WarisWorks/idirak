@@ -1027,5 +1027,14 @@ export const tools: Tool[] = [
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
+  {
+    id: 59,
+    name: { uy: "كەلگۈسى", en: "Kelgusi" },
+    description: { uy: "كەلگۈسى سۇپىسى", en: "Future platform." },
+    url: "https://kelgusi.idirak.com/",
+    icon: Sparkles,
+    category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
+    isNew: true,
+  },
 ];
 
