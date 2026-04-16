@@ -1038,7 +1038,7 @@ export const tools: Tool[] = [
   },
   {
     id: 60,
-    name: { uy: "گېنېرات", en: "Generate" },
+    name: { uy: "رەسىم ھاسىللىغۇچ", en: "Generate" },
     description: { uy: "مەزمۇن ياساش سۇپىسى", en: "Content generation platform." },
     url: "https://generate.idirak.com/",
     icon: Bot,
