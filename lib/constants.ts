@@ -1036,5 +1036,14 @@ export const tools: Tool[] = [
     category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
     isNew: true,
   },
+  {
+    id: 60,
+    name: { uy: "گېنېرات", en: "Generate" },
+    description: { uy: "مەزمۇن ياساش سۇپىسى", en: "Content generation platform." },
+    url: "https://generate.idirak.com/",
+    icon: Bot,
+    category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
+    isNew: true,
+  },
 ];
 
