@@ -29,6 +29,7 @@ import {
   Sparkles,
   Sword,
   Volume2,
+  FileText,
   LucideIcon,
 } from "lucide-react";
 
@@ -1043,6 +1044,15 @@ export const tools: Tool[] = [
     url: "https://generate.idirak.com/",
     icon: Bot,
     category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
+    isNew: true,
+  },
+  {
+    id: 61,
+    name: { uy: "ئاددى خاتىرە", en: "Simple Notes" },
+    description: { uy: "ئاددى ۋە تېز خاتىرە يېزىش سۇپىسى", en: "Simple and fast note-taking platform." },
+    url: "https://write.idirak.com/",
+    icon: FileText,
+    category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
     isNew: true,
   },
 ];
