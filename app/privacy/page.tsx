@@ -1,5 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import { Shield, ChevronRight, Lock, Eye, Server } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — idirak.com",
@@ -13,123 +16,169 @@ const projects = [
     icon: "✦",
     description: "Chrome Extension — Beautiful new tab experience",
     updated: "April 2025",
+    color: "from-color-1 to-color-5",
   },
-  // Add more projects here as needed
+];
+
+const principles = [
+  {
+    icon: Lock,
+    title: "Local First",
+    description: "Most of our tools work entirely on your device — your data never leaves your browser",
+  },
+  {
+    icon: Eye,
+    title: "No Tracking",
+    description: "We don't use analytics trackers or sell your information to third parties",
+  },
+  {
+    icon: Server,
+    title: "Minimal Collection",
+    description: "When server processing is needed, we collect only what's necessary and delete it promptly",
+  },
 ];
 
 export default function PrivacyHub() {
   return (
-    <div className="min-h-screen bg-[#09090f] text-[#e2e8f0]">
-      {/* Header */}
-      <header className="border-b border-white/8 bg-[#111120] py-8 text-center">
-        <Link href="/" className="inline-block">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            idirak<span className="text-violet-400">.com</span>
-          </h1>
-        </Link>
-        <p className="mt-2 text-sm text-white/50">Privacy Policies</p>
-      </header>
+    <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
+      <Header />
 
-      {/* Main Content */}
-      <main className="mx-auto max-w-3xl px-6 py-16">
-        <h2 className="mb-4 text-3xl font-semibold tracking-tight">
-          Privacy Center
-        </h2>
-        <p className="mb-12 text-white/60 leading-relaxed">
-          We believe in transparency. Below you&apos;ll find the privacy policies for
-          all idirak.com projects and services. Each policy explains what data
-          is collected (if any), how it&apos;s used, and your rights.
-        </p>
+      <main className="min-h-screen">
+        {/* Hero Section */}
+        <section className="relative py-20 lg:py-28 overflow-hidden">
+          {/* Background Effects */}
+          <div className="absolute inset-0 bg-n-8" />
+          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-color-1/10 rounded-full blur-[120px]" />
+          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-color-5/10 rounded-full blur-[100px]" />
+
+          {/* Floating Particles */}
+          <div className="absolute top-20 left-[10%] w-2 h-2 bg-color-1/40 rounded-full animate-float-slow" />
+          <div className="absolute top-40 right-[15%] w-1.5 h-1.5 bg-color-5/50 rounded-full animate-float-medium" />
+          <div className="absolute bottom-32 left-[20%] w-1 h-1 bg-color-1/30 rounded-full animate-float-fast" />
+
+          <div className="container relative z-10">
+            <div className="flex flex-col items-center text-center">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-n-6 bg-n-7/50 backdrop-blur-sm mb-6">
+                <Shield className="w-4 h-4 text-color-1" />
+                <span className="text-sm text-n-3">Privacy Center</span>
+              </div>
+
+              {/* Title */}
+              <h1 className="h1 mb-6 max-w-3xl">
+                <span className="inline-block benefits-heading-glow">
+                  مەخپىيەتلىك سىياسىتى
+                </span>
+              </h1>
+
+              <p className="body-1 text-n-3 max-w-2xl mb-4">
+                Privacy Policies
+              </p>
+
+              <p className="body-2 text-n-4 max-w-xl">
+                We believe in transparency. Below you&apos;ll find the privacy policies
+                for all idirak.com projects and services.
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* Projects Grid */}
-        <div className="space-y-4">
-          {projects.map((project) => (
-            <Link
-              key={project.id}
-              href={`/privacy/${project.id}`}
-              className="group block rounded-2xl border border-white/8 bg-[#111120] p-6 transition-all hover:border-violet-400/30 hover:bg-[#151528]"
-            >
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-400/10 text-2xl">
-                  {project.icon}
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-lg font-medium text-white group-hover:text-violet-300 transition-colors">
-                    {project.name}
-                  </h3>
-                  <p className="mt-1 text-sm text-white/50">
-                    {project.description}
-                  </p>
-                  <p className="mt-2 text-xs text-white/30">
-                    Last updated: {project.updated}
-                  </p>
-                </div>
-                <div className="text-white/30 group-hover:text-violet-400 transition-colors">
-                  <svg
-                    className="h-5 w-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <section className="py-16 relative">
+          <div className="container">
+            <h2 className="h5 mb-8 text-center">
+              <span className="text-n-3">Our Projects</span>
+            </h2>
 
-        {/* General Info */}
-        <div className="mt-16 rounded-2xl border border-white/8 bg-[#111120] p-8">
-          <h3 className="mb-4 text-lg font-medium">General Principles</h3>
-          <ul className="space-y-3 text-sm text-white/60 leading-relaxed">
-            <li className="flex gap-3">
-              <span className="text-violet-400">•</span>
-              We minimize data collection — most of our tools work entirely locally
-            </li>
-            <li className="flex gap-3">
-              <span className="text-violet-400">•</span>
-              We never sell personal information to third parties
-            </li>
-            <li className="flex gap-3">
-              <span className="text-violet-400">•</span>
-              We use industry-standard security practices
-            </li>
-            <li className="flex gap-3">
-              <span className="text-violet-400">•</span>
-              You can contact us anytime at{" "}
+            <div className="max-w-2xl mx-auto space-y-4">
+              {projects.map((project) => (
+                <Link
+                  key={project.id}
+                  href={`/privacy/${project.id}`}
+                  className="group block relative rounded-2xl border border-n-6 bg-n-7/50 backdrop-blur-sm p-6 transition-all duration-300 hover:border-color-1/30 hover:bg-n-7"
+                >
+                  {/* Hover Glow */}
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-color-1/5 to-color-5/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                  <div className="relative flex items-center gap-5">
+                    {/* Icon */}
+                    <div className={`flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br ${project.color} flex items-center justify-center text-2xl shadow-lg`}>
+                      {project.icon}
+                    </div>
+
+                    {/* Content */}
+                    <div className="flex-1 min-w-0">
+                      <h3 className="h6 text-n-1 group-hover:text-color-1 transition-colors">
+                        {project.name}
+                      </h3>
+                      <p className="text-sm text-n-4 mt-1">
+                        {project.description}
+                      </p>
+                      <p className="text-xs text-n-5 mt-2">
+                        Last updated: {project.updated}
+                      </p>
+                    </div>
+
+                    {/* Arrow */}
+                    <ChevronRight className="w-5 h-5 text-n-4 group-hover:text-color-1 group-hover:translate-x-1 transition-all rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Principles Section */}
+        <section className="py-16 border-t border-n-6">
+          <div className="container">
+            <h2 className="h5 mb-12 text-center">
+              <span className="collab-title-beam">General Principles</span>
+            </h2>
+
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              {principles.map((principle, index) => (
+                <div
+                  key={index}
+                  className="relative rounded-2xl border border-n-6 bg-n-7/30 p-6 text-center group hover:border-n-5 transition-colors"
+                >
+                  {/* Icon */}
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-n-6 mb-4 group-hover:bg-color-1/10 transition-colors">
+                    <principle.icon className="w-5 h-5 text-color-1" />
+                  </div>
+
+                  <h3 className="font-semibold text-n-1 mb-2">
+                    {principle.title}
+                  </h3>
+                  <p className="text-sm text-n-4 leading-relaxed">
+                    {principle.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section className="py-16 border-t border-n-6">
+          <div className="container">
+            <div className="max-w-xl mx-auto text-center">
+              <h2 className="h5 mb-4">Questions?</h2>
+              <p className="body-2 text-n-4 mb-6">
+                If you have any questions about our privacy practices,
+                feel free to reach out.
+              </p>
               <a
-                href="mailto:privacy@idirak.com"
-                className="text-violet-400 hover:underline"
+                href="mailto:uyghur@nate.com"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-color-1 hover:bg-color-1/80 transition-colors text-n-8 font-semibold"
               >
-                privacy@idirak.com
+                <span>uyghur@nate.com</span>
               </a>
-            </li>
-          </ul>
-        </div>
+            </div>
+          </div>
+        </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-white/8 py-8 text-center text-sm text-white/40">
-        <p>
-          © 2025 idirak.com ·{" "}
-          <Link href="/" className="text-violet-400 hover:underline">
-            Home
-          </Link>{" "}
-          ·{" "}
-          <a
-            href="mailto:privacy@idirak.com"
-            className="text-violet-400 hover:underline"
-          >
-            Contact
-          </a>
-        </p>
-      </footer>
+      <Footer />
     </div>
   );
 }
