@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Uyghur Prayer Times | مەخپىيەتلىك سىياسىتى</title>
+  <style>
+    :root {
+      --bg: #f8faf9;
+      --surface: #ffffff;
+      --ink: #12211c;
+      --ink-soft: #52645d;
+      --ink-muted: #7b8b85;
+      --accent: #0f766e;
+      --accent-soft: #d9f2eb;
+      --line: #d9e8e1;
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      padding: 0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--accent) 0%, #095f58 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .header .subtitle {
+      font-size: 1.5rem;
+      opacity: 0.9;
+      font-family: 'Noto Sans Arabic', sans-serif;
+      direction: rtl;
+    }
+
+    .header .date {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .card h2 {
+      color: var(--accent);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card h2 .icon {
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .card ul {
+      color: var(--ink-soft);
+      margin: 12px 0 12px 24px;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .card strong {
+      color: var(--ink);
+    }
+
+    .highlight {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+
+    .highlight p {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .lang-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .lang-btn {
+      padding: 10px 24px;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .lang-btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .uyghur {
+      display: none;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Noto Sans Arabic', 'Traditional Arabic', sans-serif;
+    }
+
+    .uyghur.active {
+      display: block;
+    }
+
+    .english {
+      display: block;
+    }
+
+    .english.hidden {
+      display: none;
+    }
+
+    .contact-info {
+      background: linear-gradient(135deg, var(--accent-soft) 0%, #e8f5e9 100%);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .contact-info h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .contact-info a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 1.8rem;
+      }
+      .header .subtitle {
+        font-size: 1.2rem;
+      }
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Privacy Policy</h1>
+    <div class="subtitle">مەخپىيەتلىك سىياسىتى</div>
+    <div class="date">Last Updated: April 2026 | يېڭىلانغان: 2026-يىل 4-ئاي</div>
+  </div>
+
+  <div class="container">
+
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="showEnglish()">English</button>
+      <button class="lang-btn" onclick="showUyghur()">ئۇيغۇرچە</button>
+    </div>
+
+    <!-- ENGLISH VERSION -->
+    <div class="english" id="english">
+
+      <div class="card">
+        <h2><span class="icon">🕌</span> About This Extension</h2>
+        <p><strong>Uyghur Prayer Times</strong> (ئۇيغۇر ناماز ۋاقتى) is a Chrome browser extension that displays daily Islamic prayer times with a Uyghur language interface.</p>
+        <p>We are committed to protecting your privacy. This policy explains what data we collect and how we use it.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📍</span> Data We Collect</h2>
+        <p>We collect <strong>only one type of data</strong>:</p>
+        <ul>
+          <li><strong>Location Data:</strong> Your geographic coordinates (latitude and longitude) to calculate accurate prayer times for your location.</li>
+        </ul>
+        <div class="highlight">
+          <p><strong>Important:</strong> We do NOT collect your name, email, browsing history, or any other personal information.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🔐</span> How We Use Your Data</h2>
+        <p>Your location data is used <strong>exclusively</strong> for:</p>
+        <ul>
+          <li>Calculating accurate prayer times based on your geographic position</li>
+          <li>Displaying your city name in the extension interface</li>
+        </ul>
+        <p>Your location is:</p>
+        <ul>
+          <li><strong>Stored locally</strong> on your device only</li>
+          <li><strong>Never uploaded</strong> to our servers</li>
+          <li><strong>Never sold</strong> or shared with third parties</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🌐</span> Third-Party Services</h2>
+        <p>We use the following external services to provide functionality:</p>
+        <ul>
+          <li><strong>Aladhan API</strong> (api.aladhan.com) - Prayer time calculations based on coordinates</li>
+          <li><strong>ipwho.is</strong> - IP-based location detection (fallback when GPS unavailable)</li>
+          <li><strong>OpenStreetMap Nominatim</strong> - Converting coordinates to city names</li>
+        </ul>
+        <p>These services receive only your coordinates (not personal information) to provide their functionality. Please review their respective privacy policies.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">💾</span> Data Storage</h2>
+        <p>All data is stored <strong>locally on your device</strong> using Chrome's storage API:</p>
+        <ul>
+          <li>User preferences (theme, time format, notification settings)</li>
+          <li>Cached prayer times for offline access</li>
+          <li>Last known location for faster loading</li>
+        </ul>
+        <p>You can clear all stored data anytime through the extension's Settings page.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🔔</span> Notifications</h2>
+        <p>If you enable prayer notifications:</p>
+        <ul>
+          <li>Notifications are generated and displayed locally on your device</li>
+          <li>No notification data is sent to any external server</li>
+          <li>You can enable/disable notifications for each prayer individually</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">👤</span> Your Rights</h2>
+        <p>You have the right to:</p>
+        <ul>
+          <li><strong>Deny location access</strong> - The extension will use IP-based location as fallback</li>
+          <li><strong>Clear your data</strong> - Use the "Clear Cache" button in Settings</li>
+          <li><strong>Uninstall</strong> - Removing the extension deletes all associated data</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🔄</span> Policy Updates</h2>
+        <p>We may update this privacy policy from time to time. Any changes will be reflected on this page with an updated revision date.</p>
+      </div>
+
+    </div>
+
+    <!-- UYGHUR VERSION -->
+    <div class="uyghur" id="uyghur">
+
+      <div class="card">
+        <h2>بۇ كېڭەيتىش ھەققىدە <span class="icon">🕌</span></h2>
+        <p><strong>ئۇيغۇر ناماز ۋاقتى</strong> بولسا كۈندىلىك ئىسلام ناماز ۋاقىتلىرىنى ئۇيغۇرچە كۆرۈنمە بىلەن كۆرسىتىدىغان Chrome توركۆرگۈ كېڭەيتىلمىسى.</p>
+        <p>بىز سىزنىڭ مەخپىيەتلىكىڭىزنى قوغداشقا ۋەدە بېرىمىز. بۇ سىياسەت قانداق سانلىق مەلۇماتلارنى توپلايدىغانلىقىمىزنى ۋە قانداق ئىشلىتىدىغانلىقىمىزنى چۈشەندۈرىدۇ.</p>
+      </div>
+
+      <div class="card">
+        <h2>توپلايدىغان سانلىق مەلۇماتلار <span class="icon">📍</span></h2>
+        <p>بىز <strong>پەقەت بىرلا خىل</strong> سانلىق مەلۇمات توپلايمىز:</p>
+        <ul>
+          <li><strong>ئورۇن سانلىق مەلۇماتى:</strong> ناماز ۋاقىتلىرىنى توغرا ھېسابلاش ئۈچۈن سىزنىڭ جۇغراپىيەلىك ئورنىڭىز (كەڭلىك ۋە ئۇزۇنلۇق).</li>
+        </ul>
+        <div class="highlight">
+          <p><strong>مۇھىم:</strong> بىز سىزنىڭ ئىسمىڭىز، ئېلخەت ئادرېسىڭىز، توركۆرگۈ تارىخىڭىز ياكى باشقا شەخسىي ئۇچۇرلىرىڭىزنى توپلىمايمىز.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>سانلىق مەلۇماتلىرىڭىزنى قانداق ئىشلىتىمىز <span class="icon">🔐</span></h2>
+        <p>ئورۇن سانلىق مەلۇماتىڭىز <strong>پەقەت</strong> تۆۋەندىكى مەقسەتلەردە ئىشلىتىلىدۇ:</p>
+        <ul>
+          <li>جۇغراپىيەلىك ئورنىڭىزغا ئاساسەن توغرا ناماز ۋاقىتلىرىنى ھېسابلاش</li>
+          <li>كېڭەيتىش كۆرۈنمىسىدە شەھەر نامىڭىزنى كۆرسىتىش</li>
+        </ul>
+        <p>ئورنىڭىز:</p>
+        <ul>
+          <li><strong>پەقەت يەرلىك ساقلىنىدۇ</strong> - ئۈسكۈنىڭىزدە</li>
+          <li><strong>ھەرگىز يۈكلەنمەيدۇ</strong> - مۇلازىمېتىرلىرىمىزغا</li>
+          <li><strong>ھەرگىز سېتىلمايدۇ</strong> - ياكى ئۈچىنچى تەرەپكە ھەمبەھىرلەنمەيدۇ</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>ئۈچىنچى تەرەپ مۇلازىمەتلىرى <span class="icon">🌐</span></h2>
+        <p>بىز تۆۋەندىكى سىرتقى مۇلازىمەتلەرنى ئىشلىتىمىز:</p>
+        <ul>
+          <li><strong>Aladhan API</strong> (api.aladhan.com) - كوئوردىناتلار ئاساسىدا ناماز ۋاقتى ھېسابلاش</li>
+          <li><strong>ipwho.is</strong> - IP ئاساسىدا ئورۇن تونۇش (GPS ئىشلىمىگەندە)</li>
+          <li><strong>OpenStreetMap Nominatim</strong> - كوئوردىناتلارنى شەھەر نامىغا ئايلاندۇرۇش</li>
+        </ul>
+        <p>بۇ مۇلازىمەتلەر پەقەت كوئوردىناتلىرىڭىزنى قوبۇل قىلىدۇ (شەخسىي ئۇچۇرلارنى ئەمەس).</p>
+      </div>
+
+      <div class="card">
+        <h2>سانلىق مەلۇمات ساقلاش <span class="icon">💾</span></h2>
+        <p>بارلىق سانلىق مەلۇماتلار Chrome نىڭ ساقلاش API سى ئارقىلىق <strong>ئۈسكۈنىڭىزدە يەرلىك ساقلىنىدۇ</strong>:</p>
+        <ul>
+          <li>ئىشلەتكۈچى مايىللىقى (تېما، ۋاقىت فورماتى، ئۇقتۇرۇش تەڭشەكلىرى)</li>
+          <li>توردىن ئۈزۈلگەندە زىيارەت قىلىش ئۈچۈن ساقلانغان ناماز ۋاقىتلىرى</li>
+          <li>تېزرەك يۈكلەش ئۈچۈن ئاخىرقى مەلۇم ئورۇن</li>
+        </ul>
+        <p>كېڭەيتىشنىڭ تەڭشەك بېتى ئارقىلىق ساقلانغان بارلىق سانلىق مەلۇماتلارنى خالىغان ۋاقىتتا تازىلىيالايسىز.</p>
+      </div>
+
+      <div class="card">
+        <h2>ئۇقتۇرۇشلار <span class="icon">🔔</span></h2>
+        <p>ناماز ئۇقتۇرۇشلىرىنى قوزغاتسىڭىز:</p>
+        <ul>
+          <li>ئۇقتۇرۇشلار ئۈسكۈنىڭىزدە يەرلىك ھاسىل قىلىنىدۇ ۋە كۆرسىتىلىدۇ</li>
+          <li>ھېچقانداق ئۇقتۇرۇش سانلىق مەلۇماتى سىرتقى مۇلازىمېتىرغا ئەۋەتىلمەيدۇ</li>
+          <li>ھەر بىر ناماز ئۈچۈن ئۇقتۇرۇشنى ئايرىم قوزغىتىش/تاقاش مۇمكىن</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>ھوقۇقلىرىڭىز <span class="icon">👤</span></h2>
+        <p>سىزدە تۆۋەندىكى ھوقۇقلار بار:</p>
+        <ul>
+          <li><strong>ئورۇن زىيارەتىنى رەت قىلىش</strong> - كېڭەيتىش IP ئاساسىدىكى ئورۇننى زاپاس سۈپىتىدە ئىشلىتىدۇ</li>
+          <li><strong>سانلىق مەلۇماتلىرىڭىزنى تازىلاش</strong> - تەڭشەكتىكى «ساقلانمىلارنى تازىلاش» كۇنۇپكىسىنى ئىشلىتىڭ</li>
+          <li><strong>ئۆچۈرۈش</strong> - كېڭەيتىشنى ئۆچۈرۈش بارلىق مۇناسىۋەتلىك سانلىق مەلۇماتلارنى ئۆچۈرىدۇ</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>سىياسەت يېڭىلانمىلىرى <span class="icon">🔄</span></h2>
+        <p>بىز بۇ مەخپىيەتلىك سىياسىتىنى ۋاقتى-ۋاقتى بىلەن يېڭىلىشىمىز مۇمكىن. ھەرقانداق ئۆزگىرىش بۇ بەتتە يېڭىلانغان چېسلا بىلەن بىللە ئەكىس ئەتتۈرۈلىدۇ.</p>
+      </div>
+
+    </div>
+
+    <div class="contact-info">
+      <h3>Contact Us | بىز بىلەن ئالاقىلىشىڭ</h3>
+      <p>If you have questions about this privacy policy:</p>
+      <p>ئەگەر بۇ مەخپىيەتلىك سىياسىتى ھەققىدە سوئالىڭىز بولسا:</p>
+      <p style="margin-top: 12px;">
+        <a href="mailto:contact@idirak.com">contact@idirak.com</a>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2026 Uyghur Prayer Times. All rights reserved.</p>
+    <p>ئۇيغۇر ناماز ۋاقتى. بارلىق ھوقۇقلار ساقلانغان.</p>
+    <p style="margin-top: 12px;"><a href="https://idirak.com">idirak.com</a></p>
+  </div>
+
+  <script>
+    function showEnglish() {
+      document.getElementById('english').classList.remove('hidden');
+      document.getElementById('uyghur').classList.remove('active');
+      document.querySelectorAll('.lang-btn')[0].classList.add('active');
+      document.querySelectorAll('.lang-btn')[1].classList.remove('active');
+    }
+
+    function showUyghur() {
+      document.getElementById('english').classList.add('hidden');
+      document.getElementById('uyghur').classList.add('active');
+      document.querySelectorAll('.lang-btn')[0].classList.remove('active');
+      document.querySelectorAll('.lang-btn')[1].classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
