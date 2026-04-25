@@ -1055,5 +1055,14 @@ export const tools: Tool[] = [
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
     isNew: true,
   },
+  {
+    id: 62,
+    name: { uy: "ناماز ۋاقتى", en: "Prayer Times" },
+    description: { uy: "ئۇيغۇرچە ناماز ۋاقتى كۆرسەتكۈچ Chrome كېڭەيتىلمىسى", en: "Uyghur Prayer Times Chrome Extension." },
+    url: "https://chromewebstore.google.com/detail/uyghur-prayer-times/YOUR_EXTENSION_ID",
+    icon: MoonStar,
+    category: { key: "faith", label: { uy: "دىنىي", en: "Faith" } },
+    isNew: true,
+  },
 ];
 
