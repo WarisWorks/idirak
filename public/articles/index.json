@@ -376,5 +376,77 @@
     },
     "icon": "code",
     "date": "2026-04"
+  },
+  {
+    "id": "mcp-model-context-protocol",
+    "file": "mcp-model-context-protocol.html",
+    "title": {
+      "uy": "MCP — Model Context Protocol ئۇيغۇرچە قوللانما",
+      "en": "MCP — Model Context Protocol Guide"
+    },
+    "description": {
+      "uy": "AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to MCP for connecting AI to external tools and data sources"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-04"
+  },
+  {
+    "id": "google-gemini",
+    "file": "google-gemini.html",
+    "title": {
+      "uy": "Google Gemini — ئۇيغۇرچە تولۇق قوللانما",
+      "en": "Google Gemini — Complete Guide"
+    },
+    "description": {
+      "uy": "گۈگىلنىڭ multimodal AI مودېل ئائىلىسى، Ultra، Pro، Flash ۋە API ئىشلىتىش ھەققىدە",
+      "en": "Guide to Google's multimodal AI model family including Ultra, Pro, Flash and API usage"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-04"
+  },
+  {
+    "id": "open-source-llms",
+    "file": "open-source-llms.html",
+    "title": {
+      "uy": "ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama",
+      "en": "Open Source LLMs — DeepSeek, Qwen, Llama Guide"
+    },
+    "description": {
+      "uy": "DeepSeek، Qwen، Llama، Mistral قاتارلىق ئوچۇق مەنبە مودېللار، deployment ۋە fine-tuning",
+      "en": "Guide to open source models like DeepSeek, Qwen, Llama, Mistral with deployment and fine-tuning"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "code",
+    "date": "2026-04"
+  },
+  {
+    "id": "ai-safety-alignment",
+    "file": "ai-safety-alignment.html",
+    "title": {
+      "uy": "AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما",
+      "en": "AI Safety & Alignment — Complete Guide"
+    },
+    "description": {
+      "uy": "RLHF، Constitutional AI، Red Teaming، Guardrails ۋە AI بىخەتەرلىك تېخنىكىلىرى ھەققىدە",
+      "en": "Guide to RLHF, Constitutional AI, Red Teaming, Guardrails and AI safety techniques"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "shield",
+    "date": "2026-04"
   }
 ]

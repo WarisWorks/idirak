@@ -303,6 +303,34 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-pink-400/20 bg-pink-400/10 text-pink-200",
     glow: "linear-gradient(135deg, rgba(255, 0, 110, 0.18), transparent 50%)",
   },
+  "mcp-model-context-protocol": {
+    badgeClass: "border-purple-400/25 bg-purple-400/10 text-purple-200",
+    iconClass: "from-purple-400 to-fuchsia-400",
+    lineClass: "from-purple-400 via-fuchsia-400 to-pink-300",
+    chipClass: "border-purple-400/20 bg-purple-400/10 text-purple-200",
+    glow: "linear-gradient(135deg, rgba(168, 85, 247, 0.18), transparent 50%)",
+  },
+  "google-gemini": {
+    badgeClass: "border-blue-400/25 bg-blue-400/10 text-blue-200",
+    iconClass: "from-blue-400 via-red-400 to-yellow-400",
+    lineClass: "from-blue-400 via-red-400 to-green-400",
+    chipClass: "border-blue-400/20 bg-blue-400/10 text-blue-200",
+    glow: "linear-gradient(135deg, rgba(66, 133, 244, 0.18), transparent 50%)",
+  },
+  "open-source-llms": {
+    badgeClass: "border-orange-400/25 bg-orange-400/10 text-orange-200",
+    iconClass: "from-orange-400 to-amber-400",
+    lineClass: "from-orange-400 via-amber-400 to-yellow-300",
+    chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
+    glow: "linear-gradient(135deg, rgba(249, 115, 22, 0.18), transparent 50%)",
+  },
+  "ai-safety-alignment": {
+    badgeClass: "border-red-400/25 bg-red-400/10 text-red-200",
+    iconClass: "from-red-400 to-rose-400",
+    lineClass: "from-red-400 via-rose-400 to-orange-300",
+    chipClass: "border-red-400/20 bg-red-400/10 text-red-200",
+    glow: "linear-gradient(135deg, rgba(239, 68, 68, 0.18), transparent 50%)",
+  },
 };
 
 export default function ArticlesPage() {
