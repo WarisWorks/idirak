@@ -42,7 +42,7 @@ const extensions: Extension[] = [
     id: 3,
     name: { uy: "Aether يېڭى بەت", en: "Aether New Tab" },
     description: {
-      uy: "چىرايلىق يېڭى بەت كېڭەيتىلمىسى. ھەر قېتىم يېڭى بەت ئاچقاندا گۆزەل كۆرۈنۈش.",
+      uy: "چىرايلىق يېڭى بەت كېڭەيتىلمىسى. ھەر قېتىم يېڭى بەت ئاچقاندا گۈزەل كۆرۈنۈش.",
       en: "Beautiful new tab extension. Stunning visuals every time you open a new tab.",
     },
     url: "https://chromewebstore.google.com/detail/aether-new-tab/oijcjkigfhjjfobncjepeikbheammfnk",
