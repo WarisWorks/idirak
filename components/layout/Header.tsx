@@ -110,7 +110,7 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 font-noto ${
         scrolled || openNavigation
           ? "bg-n-8/95 backdrop-blur-xl border-b border-n-6"
           : "bg-n-8/80 backdrop-blur-sm border-b border-transparent"
