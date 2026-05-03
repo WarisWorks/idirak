@@ -41,7 +41,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-uyghur)", ...fontFamily.sans],
         uyghur: ["var(--font-uyghur)"],
-        noto: ["var(--font-noto-arabic)"],
+        fustat: ["var(--font-fustat)"],
         code: "var(--font-code)",
         grotesk: "var(--font-grotesk)",
       },
