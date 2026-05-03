@@ -1,18 +1,25 @@
 @import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500&display=swap");
-@import url("https://fonts.googleapis.com/earlyaccess/notokufiarabic.css");
+
+/* Local Uyghur Font */
+@font-face {
+  font-family: 'ALKATIP Basma';
+  src: url('/fonts/ALKATIP Basma.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-kufi: 'Noto Kufi Arabic', sans-serif;
-  --font-sora: 'Noto Kufi Arabic', sans-serif;
-  --font-code: 'Noto Kufi Arabic', sans-serif;
-  --font-grotesk: 'Noto Kufi Arabic', sans-serif;
+  --font-uyghur: 'ALKATIP Basma', 'Noto Kufi Arabic', sans-serif;
+  --font-sora: 'Sora', sans-serif;
+  --font-code: 'Source Code Pro', monospace;
+  --font-grotesk: 'Space Grotesk', sans-serif;
   color-scheme: dark;
 }
 
