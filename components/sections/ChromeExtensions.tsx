@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import { useLanguage } from "@/lib/i18n/context";
-import { Chrome, Sun, StickyNote, Clock } from "lucide-react";
+import { Chrome, Sun, StickyNote, Clock, Sparkles } from "lucide-react";
 
 interface Extension {
   id: number;
@@ -48,6 +48,17 @@ const extensions: Extension[] = [
     url: "https://chromewebstore.google.com/detail/aether-new-tab/oijcjkigfhjjfobncjepeikbheammfnk",
     icon: Sun,
     gradient: "from-purple-500 to-pink-500",
+  },
+  {
+    id: 4,
+    name: { uy: "Uyghur Pro", en: "Uyghur Pro: Heritage & UI" },
+    description: {
+      uy: "ئۇيغۇر مىراسى ۋە كۆرۈنمە يۈز كېڭەيتىلمىسى. توركۆرگۈڭىزنى ئۇيغۇرچە ئۇسلۇبتا بېزەڭ.",
+      en: "Uyghur heritage and UI extension. Customize your browser with Uyghur cultural elements.",
+    },
+    url: "https://chromewebstore.google.com/detail/lkgncabjolllhhokpejadpibeakpojha",
+    icon: Sparkles,
+    gradient: "from-cyan-500 to-blue-500",
   },
 ];
 
@@ -93,7 +104,7 @@ const ChromeExtensions: React.FC = () => {
           text={copy.text}
         />
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {extensions.map((ext) => {
             const Icon = ext.icon;
             return (
