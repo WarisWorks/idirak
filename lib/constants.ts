@@ -1055,5 +1055,14 @@ export const tools: Tool[] = [
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
     isNew: true,
   },
+  {
+    id: 62,
+    name: { uy: "يازغۇچىلار", en: "Writers" },
+    description: { uy: "ئۇيغۇر يازغۇچىلار ۋە شائىرلارنىڭ رەقەملىك ئارخىپى", en: "Digital archive of Uyghur writers, poets, and scholars." },
+    url: "https://writers.idirak.com/",
+    icon: PenTool,
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
+    isNew: true,
+  },
 ];
 
