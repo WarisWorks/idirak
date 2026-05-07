@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import { useLanguage } from "@/lib/i18n/context";
-import { Chrome, Sun, StickyNote, Clock, Sparkles } from "lucide-react";
+import { Chrome, Sun, StickyNote, Clock, Sparkles, Type, Camera, BookOpen, CheckSquare } from "lucide-react";
 
 interface Extension {
   id: number;
@@ -59,6 +59,50 @@ const extensions: Extension[] = [
     url: "https://chromewebstore.google.com/detail/lkgncabjolllhhokpejadpibeakpojha",
     icon: Sparkles,
     gradient: "from-cyan-500 to-blue-500",
+  },
+  {
+    id: 5,
+    name: { uy: "ئۇيغۇرچە خەت گۈزەللىگۈچى", en: "Uyghur Font Beautifier" },
+    description: {
+      uy: "تور بەتلەردىكى ئۇيغۇرچە خەتلەرنى چىرايلىق قىلىدىغان كېڭەيتىلمە.",
+      en: "Extension that beautifies Uyghur fonts on web pages for better readability.",
+    },
+    url: "https://chromewebstore.google.com/detail/uyghur-font-beautifier/cahlkmoiibhnfbdkhboicpdjhpgihfod",
+    icon: Type,
+    gradient: "from-rose-500 to-red-500",
+  },
+  {
+    id: 6,
+    name: { uy: "Screenshot X", en: "Screenshot X" },
+    description: {
+      uy: "تور بەتلەرنى ئېكران رەسىمى تارتىش ۋە تەھرىرلەش قورالى.",
+      en: "Powerful screenshot capture and editing tool for web pages.",
+    },
+    url: "https://chromewebstore.google.com/detail/screenshot-x/cjbaphcjfeckacojflplcdpddaalnndg",
+    icon: Camera,
+    gradient: "from-indigo-500 to-violet-500",
+  },
+  {
+    id: 7,
+    name: { uy: "ئۇيغۇرچە ئۆگەنگۈچى", en: "Uyghur Learner" },
+    description: {
+      uy: "ئۇيغۇر تىلىنى ئۆگىنىشكە ياردەم بېرىدىغان كېڭەيتىلمە.",
+      en: "Extension to help you learn the Uyghur language effectively.",
+    },
+    url: "https://chromewebstore.google.com/detail/uyghur-learner-%D8%A6%DB%87%D9%8A%D8%BA%DB%87%D8%B1%DA%86%DB%95-%D8%A6/fdjaimhidlgmcopmeidoeaogdeofbclg",
+    icon: BookOpen,
+    gradient: "from-green-500 to-emerald-500",
+  },
+  {
+    id: 8,
+    name: { uy: "Focus To-Do", en: "Focus To-Do" },
+    description: {
+      uy: "ۋەزىپىلەرنى باشقۇرۇش ۋە ۋاقىت باشقۇرۇش قورالى. Pomodoro تېخنىكىسى بىلەن.",
+      en: "Task management and time tracking tool with Pomodoro technique.",
+    },
+    url: "https://chromewebstore.google.com/detail/focus-to-do/bcekglgakmjegkmhcfbloicmdbmehdnf",
+    icon: CheckSquare,
+    gradient: "from-sky-500 to-cyan-500",
   },
 ];
 
