@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import Script from "next/script";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
 import {
   SITE_DESCRIPTION,
@@ -110,6 +111,18 @@ export default async function RootLayout({
         <LanguageProvider initialLanguage={initialLanguage}>
           {children}
         </LanguageProvider>
+        <Script
+          src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"
+          strategy="lazyOnload"
+        />
+        <Script id="kofi-widget" strategy="lazyOnload">
+          {`kofiWidgetOverlay.draw('uyghurai', {
+            'type': 'floating-chat',
+            'floating-chat.donateButton.text': 'قوللاڭ',
+            'floating-chat.donateButton.background-color': '#00b9fe',
+            'floating-chat.donateButton.text-color': '#fff'
+          });`}
+        </Script>
       </body>
     </html>
   );
