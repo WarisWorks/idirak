@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, type CSSProperties } from "react";
+import { useSyncExternalStore, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
@@ -18,6 +18,7 @@ import {
   Cpu,
   Database,
   Globe,
+  Search,
   Shield,
   Smartphone,
   Zap,
@@ -356,14 +357,31 @@ const articleThemes: Record<string, ArticleTheme> = {
 
 export default function ArticlesPage() {
   const { language } = useLanguage();
+  const [searchQuery, setSearchQuery] = useState("");
   const pageTheme = useSyncExternalStore(
     subscribeToArticleTheme,
     getArticleThemeSnapshot,
     () => "dark"
   );
-  const featured = articles[0];
-  const remainingArticles = articles.slice(1);
-  const spotlightArticles = articles.slice(0, 3);
+
+  // Filter articles based on search query
+  const filteredArticles = articles.filter((article) => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase();
+    return (
+      article.title.uy.toLowerCase().includes(query) ||
+      article.title.en.toLowerCase().includes(query) ||
+      article.description.uy.toLowerCase().includes(query) ||
+      article.description.en.toLowerCase().includes(query) ||
+      article.category.uy.toLowerCase().includes(query) ||
+      article.category.en.toLowerCase().includes(query) ||
+      article.id.toLowerCase().includes(query)
+    );
+  });
+
+  const featured = filteredArticles[0];
+  const remainingArticles = filteredArticles.slice(1);
+  const spotlightArticles = filteredArticles.slice(0, 3);
   const categories = Array.from(
     new Set(articles.map((article) => article.category[language]))
   );
@@ -399,6 +417,9 @@ export default function ArticlesPage() {
       themeDark: "Dark",
       note:
         "بۇ ماقالە بۆلىكى تېخىمۇ كۆپ مەزمۇن قوشۇشقا ماسلاشتۇرۇلدى: تېز يولباشچى، راھەت ئوقۇش ۋە بىر خىل كۆرۈنۈش تەجرىبىسى.",
+      searchPlaceholder: "AI ئىزدەڭ... (ChatGPT، Claude، Gemini)",
+      noResults: "ماقالە تېپىلمىدى",
+      resultsCount: "نەتىجە",
     },
     en: {
       kicker: "",
@@ -425,6 +446,9 @@ export default function ArticlesPage() {
       themeDark: "Dark",
       note:
         "This article section is now set up to scale with more content while keeping the reading experience consistent and clean.",
+      searchPlaceholder: "Search AI... (ChatGPT, Claude, Gemini)",
+      noResults: "No articles found",
+      resultsCount: "results",
     },
   }[language];
 
@@ -518,6 +542,34 @@ export default function ArticlesPage() {
                           </span>
                         ))}
                       </div>
+
+                      <div className="mt-8">
+                        <div className={styles.searchContainer}>
+                          <Search className={styles.searchIcon} />
+                          <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder={content.searchPlaceholder}
+                            className={styles.searchInput}
+                          />
+                          {searchQuery && (
+                            <button
+                              type="button"
+                              onClick={() => setSearchQuery("")}
+                              className={styles.searchClear}
+                              aria-label="Clear search"
+                            >
+                              ×
+                            </button>
+                          )}
+                        </div>
+                        {searchQuery && (
+                          <div className={styles.searchResults}>
+                            {filteredArticles.length} {content.resultsCount}
+                          </div>
+                        )}
+                      </div>
                     </div>
 
                     <div className={styles.heroPanel}>
@@ -574,31 +626,40 @@ export default function ArticlesPage() {
                 </div>
               </ScrollReveal>
 
-              <ScrollReveal delay={80}>
-                <FeaturedArticleCard
-                  article={featured}
-                  queueArticles={remainingArticles.slice(0, 3)}
-                  language={language}
-                  content={content}
-                />
-              </ScrollReveal>
-
-              <div className="mt-8 grid gap-6 lg:grid-cols-2">
-                {remainingArticles.map((article, index) => (
-                  <ScrollReveal
-                    key={article.id}
-                    delay={120 + index * 70}
-                    direction={index % 2 === 0 ? "up" : "left"}
-                  >
-                    <ArticleCard
-                      article={article}
+              {filteredArticles.length > 0 ? (
+                <>
+                  <ScrollReveal delay={80}>
+                    <FeaturedArticleCard
+                      article={featured}
+                      queueArticles={remainingArticles.slice(0, 3)}
                       language={language}
-                      liveLabel={content.liveLabel}
-                      staticLabel={content.staticLabel}
+                      content={content}
                     />
                   </ScrollReveal>
-                ))}
-              </div>
+
+                  <div className="mt-8 grid gap-6 lg:grid-cols-2">
+                    {remainingArticles.map((article, index) => (
+                      <ScrollReveal
+                        key={article.id}
+                        delay={120 + index * 70}
+                        direction={index % 2 === 0 ? "up" : "left"}
+                      >
+                        <ArticleCard
+                          article={article}
+                          language={language}
+                          liveLabel={content.liveLabel}
+                          staticLabel={content.staticLabel}
+                        />
+                      </ScrollReveal>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <div className={styles.noResults}>
+                  <Search className="h-12 w-12 text-n-4" />
+                  <p className={styles.noResultsText}>{content.noResults}</p>
+                </div>
+              )}
 
               <div className={styles.bottomNote}>
                 <p className={styles.noteText}>{content.note}</p>

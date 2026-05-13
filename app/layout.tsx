@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     images: [
       {
-        url: absoluteUrl("/og-image.svg"),
+        url: absoluteUrl("/og-image.png"),
         width: 1200,
         height: 630,
         alt: "Idirak Uyghur AI Platform",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     creator: "@uyghurai",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [absoluteUrl("/og-image.svg")],
+    images: [absoluteUrl("/og-image.png")],
   },
   alternates: {
     canonical: SITE_URL,
