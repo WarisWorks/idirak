@@ -1,0 +1,143 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import { tools } from "@/lib/constants";
+import { absoluteUrl } from "@/lib/seo";
+import ToolView from "./ToolView";
+
+interface Props {
+  params: Promise<{ id: string }>;
+}
+
+export function generateStaticParams() {
+  return tools.map((tool) => ({ id: String(tool.id) }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const tool = tools.find((t) => String(t.id) === id);
+  if (!tool) return {};
+
+  const title = `${tool.name.en} — ${tool.name.uy} | Idirak`;
+  const description = `${tool.description.en} ${tool.description.uy}`;
+  const url = absoluteUrl(`/tools/${id}`);
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-snippet": -1 },
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Idirak",
+      type: "website",
+      images: [
+        {
+          url: "https://idirak.com/og-image.svg",
+          width: 1200,
+          height: 630,
+          alt: tool.name.en,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://idirak.com/og-image.svg"],
+    },
+  };
+}
+
+type SerializableTool = {
+  id: number;
+  name: { uy: string; en: string };
+  description: { uy: string; en: string };
+  url: string;
+  category: { key: string; label: { uy: string; en: string } };
+  isNew?: boolean;
+};
+
+function serialize(tool: (typeof tools)[number]): SerializableTool {
+  return {
+    id: tool.id,
+    name: tool.name,
+    description: tool.description,
+    url: tool.url,
+    category: tool.category,
+    isNew: tool.isNew,
+  };
+}
+
+export default async function ToolPage({ params }: Props) {
+  const { id } = await params;
+  const tool = tools.find((t) => String(t.id) === id);
+  if (!tool) return notFound();
+
+  const related = tools
+    .filter((t) => t.category.key === tool.category.key && t.id !== tool.id)
+    .slice(0, 4)
+    .map(serialize);
+
+  const toolData = serialize(tool);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: tool.name.en,
+    alternateName: tool.name.uy,
+    description: tool.description.en,
+    url: tool.url,
+    applicationCategory: tool.category.label.en,
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    isPartOf: { "@type": "WebSite", name: "Idirak", url: "https://idirak.com" },
+    author: {
+      "@type": "Organization",
+      name: "Idirak",
+      url: "https://idirak.com",
+    },
+  };
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Idirak", item: "https://idirak.com/" },
+      { "@type": "ListItem", position: 2, name: "Tools", item: "https://idirak.com/#projects" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: tool.name.en,
+        item: absoluteUrl(`/tools/${id}`),
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
+        <Header />
+        <main>
+          <ToolView tool={toolData} related={related} />
+        </main>
+        <Footer />
+      </div>
+    </>
+  );
+}
