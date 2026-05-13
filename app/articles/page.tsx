@@ -69,7 +69,7 @@ const articlesCollectionJsonLd = {
     itemListElement: articles.map((article, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${ARTICLES_URL}/${article.id}`,
+      url: `${ARTICLES_URL}/${article.file}`,
       item: {
         "@type": "Article",
         headline: article.title.en,
@@ -534,7 +534,7 @@ export default function ArticlesPage() {
                           return (
                             <Link
                               key={article.id}
-                              href={`/articles/${article.id}`}
+                              href={`/articles/${article.file}`}
                               className={styles.panelItem}
                             >
                               <div className="flex items-start gap-4">
@@ -636,7 +636,7 @@ function FeaturedArticleCard({
 
   return (
     <Link
-      href={`/articles/${article.id}`}
+      href={`/articles/${article.file}`}
       className={`group mt-10 block ${styles.featureCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
@@ -737,7 +737,7 @@ function ArticleCard({
 
   return (
     <Link
-      href={`/articles/${article.id}`}
+      href={`/articles/${article.file}`}
       className={`group block ${styles.articleCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
