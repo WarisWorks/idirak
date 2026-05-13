@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import { tools } from "@/lib/constants";
@@ -137,11 +138,9 @@ const Projects: React.FC = () => {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((tool) => (
-            <a
+            <Link
               key={tool.id}
-              href={tool.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`/tools/${tool.id}`}
               className="group block border border-n-1/10 rounded-2xl p-5 hover:border-color-1 transition-colors bg-n-7/40"
             >
               <div className="flex items-center justify-between mb-2">
@@ -162,7 +161,7 @@ const Projects: React.FC = () => {
               <div className="mt-4 text-color-1 text-sm opacity-80 group-hover:opacity-100">
                 {copy.open}
               </div>
-            </a>
+            </Link>
           ))}
           {filtered.length === 0 && (
             <div className="col-span-full text-center text-n-3 py-10">
