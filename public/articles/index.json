@@ -448,5 +448,59 @@
     },
     "icon": "shield",
     "date": "2026-04"
+  },
+  {
+    "id": "perplexity-ai",
+    "file": "perplexity-ai.html",
+    "title": {
+      "uy": "Perplexity AI — ئەقلىي ئىزدەش ماتورى",
+      "en": "Perplexity AI — Intelligent Search Engine"
+    },
+    "description": {
+      "uy": "Perplexity AI ئىزدەش ماتورى، Pro Search، سوئال-جاۋاب سىستېمىسى ۋە API ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to Perplexity AI search engine, Pro Search, Q&A system and API"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "date": "2026-05"
+  },
+  {
+    "id": "grok-xai",
+    "file": "grok-xai.html",
+    "title": {
+      "uy": "Grok & xAI — ئېلون ماسكنىڭ AI سى",
+      "en": "Grok & xAI — Elon Musk's AI"
+    },
+    "description": {
+      "uy": "xAI شىركىتى، Grok مودېلى، X بىلەن بىرلەشتۈرۈش ۋە ئوچۇق مەنبە ئىستراتېگىيىسى ھەققىدە",
+      "en": "Guide to xAI company, Grok model, X integration and open source strategy"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-05"
+  },
+  {
+    "id": "ai-search-engines",
+    "file": "ai-search-engines.html",
+    "title": {
+      "uy": "AI ئىزدەش ماتورلىرى — يېڭى دەۋر",
+      "en": "AI Search Engines — The New Era"
+    },
+    "description": {
+      "uy": "Perplexity، Google AI، Bing Copilot، You.com قاتارلىق AI ئىزدەش ماتورلىرىنىڭ سېلىشتۇرمىسى",
+      "en": "Comparison of AI search engines including Perplexity, Google AI, Bing Copilot, You.com"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "date": "2026-05"
   }
 ]

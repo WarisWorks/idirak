@@ -331,6 +331,27 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-red-400/20 bg-red-400/10 text-red-200",
     glow: "linear-gradient(135deg, rgba(239, 68, 68, 0.18), transparent 50%)",
   },
+  "perplexity-ai": {
+    badgeClass: "border-teal-400/25 bg-teal-400/10 text-teal-200",
+    iconClass: "from-teal-400 to-cyan-400",
+    lineClass: "from-teal-400 via-cyan-400 to-emerald-300",
+    chipClass: "border-teal-400/20 bg-teal-400/10 text-teal-200",
+    glow: "linear-gradient(135deg, rgba(20, 184, 166, 0.18), transparent 50%)",
+  },
+  "grok-xai": {
+    badgeClass: "border-sky-400/25 bg-sky-400/10 text-sky-200",
+    iconClass: "from-sky-400 to-blue-400",
+    lineClass: "from-sky-400 via-blue-400 to-indigo-300",
+    chipClass: "border-sky-400/20 bg-sky-400/10 text-sky-200",
+    glow: "linear-gradient(135deg, rgba(56, 189, 248, 0.18), transparent 50%)",
+  },
+  "ai-search-engines": {
+    badgeClass: "border-violet-400/25 bg-violet-400/10 text-violet-200",
+    iconClass: "from-violet-400 to-purple-400",
+    lineClass: "from-violet-400 via-purple-400 to-fuchsia-300",
+    chipClass: "border-violet-400/20 bg-violet-400/10 text-violet-200",
+    glow: "linear-gradient(135deg, rgba(139, 92, 246, 0.18), transparent 50%)",
+  },
 };
 
 export default function ArticlesPage() {
