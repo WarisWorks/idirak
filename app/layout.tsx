@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
-import KofiWidget from "@/components/KofiWidget";
+import BmcWidget from "@/components/BmcWidget";
 import {
   SITE_DESCRIPTION,
   SITE_DOMAIN,
@@ -111,7 +111,7 @@ export default async function RootLayout({
         <LanguageProvider initialLanguage={initialLanguage}>
           {children}
         </LanguageProvider>
-        <KofiWidget />
+        <BmcWidget />
       </body>
     </html>
   );
