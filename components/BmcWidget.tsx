@@ -6,17 +6,20 @@ export default function BmcWidget() {
   return (
     <>
       <Script
-        src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
-        data-name="BMC-Widget"
-        data-cfasync="false"
-        data-id="uyghurai"
-        data-description="Support me on Buy me a coffee!"
-        data-message="قوللىغانلىرىڭىزغا رەھمەت! Thanks for your support!"
-        data-color="#00b9fe"
-        data-position="Right"
-        data-x_margin="18"
-        data-y_margin="18"
+        src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"
         strategy="afterInteractive"
+        onLoad={() => {
+          // @ts-expect-error Ko-fi widget global
+          if (typeof kofiWidgetOverlay !== "undefined") {
+            // @ts-expect-error Ko-fi widget global
+            kofiWidgetOverlay.draw("uyghurAI", {
+              type: "floating-chat",
+              "floating-chat.donateButton.text": "Support",
+              "floating-chat.donateButton.background-color": "#00b9fe",
+              "floating-chat.donateButton.text-color": "#fff",
+            });
+          }
+        }}
       />
     </>
   );
