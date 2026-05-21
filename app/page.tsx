@@ -19,6 +19,8 @@ import ServiceWorkerRegister from "@/components/ui/ServiceWorkerRegister";
 import ButtonGradient from "@/components/svg/ButtonGradient";
 import { tools } from "@/lib/constants";
 import {
+  AUTHOR_NAME,
+  AUTHOR_URL,
   HOMEPAGE_ID,
   ORGANIZATION_ID,
   SITE_DESCRIPTION,
@@ -120,6 +122,83 @@ const collectionPageJsonLd = {
   },
 };
 
+// FAQPage schema for common questions
+const faqPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${SITE_URL}/#faq`,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Idirak دېگەن نېمە؟",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Idirak (ئىدراك) بولسا ئۇيغۇرچە سۈنئىي ئىدراك پلاتفورمىسى بولۇپ، تەرجىمە، OCR، ئاۋاز تونۇش، تېكىست-ئاۋاز، سۈنئىي ئىدراك پاراڭ، رەسىم ھاسىل قىلىش قاتارلىق 60 دىن ئارتۇق ھەقسىز قورال تەمىنلەيدۇ.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is Idirak?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Idirak (ئىدراك) is the official Uyghur AI platform offering 60+ free tools including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources for the Uyghur language community.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is Idirak free to use?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, all Idirak tools are completely free to use. Our mission is to preserve and promote the Uyghur language through accessible AI technology.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What languages does Idirak support?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Idirak primarily supports Uyghur (Arabic script), with translation capabilities to/from English, Chinese, Japanese, Turkish, and many other languages.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Who created Idirak?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Idirak was created by Waris Ruzi, a full-stack developer and AI specialist dedicated to Uyghur language technology.",
+      },
+    },
+  ],
+};
+
+// Person schema for the creator
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${AUTHOR_URL}/#person`,
+  name: AUTHOR_NAME,
+  url: AUTHOR_URL,
+  sameAs: SITE_SOCIALS,
+  jobTitle: "Full-Stack Developer & AI Specialist",
+  worksFor: {
+    "@id": ORGANIZATION_ID,
+  },
+};
+
+// BreadcrumbList schema for homepage
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Idirak",
+      item: SITE_URL,
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <>
@@ -151,6 +230,18 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionPageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqPageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
