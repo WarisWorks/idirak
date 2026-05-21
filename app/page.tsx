@@ -117,6 +117,12 @@ const collectionPageJsonLd = {
         description: tool.description.en,
         url: tool.url,
         applicationCategory: tool.category.label.en,
+        operatingSystem: "Web browser",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
       },
     })),
   },
