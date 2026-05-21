@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
 import Header from "@/components/layout/Header";
@@ -596,11 +595,9 @@ export default function ArticlesPage() {
                                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
                                 >
                                   {article.logo ? (
-                                    <Image
+                                    <img
                                       src={article.logo}
                                       alt={article.title.en}
-                                      width={20}
-                                      height={20}
                                       className="h-5 w-5"
                                     />
                                   ) : (
@@ -729,11 +726,9 @@ function FeaturedArticleCard({
               className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.4rem] bg-gradient-to-br ${theme.iconClass}`}
             >
               {article.logo ? (
-                <Image
+                <img
                   src={article.logo}
                   alt={article.title.en}
-                  width={28}
-                  height={28}
                   className="h-7 w-7"
                 />
               ) : (
@@ -831,11 +826,9 @@ function ArticleCard({
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
         >
           {article.logo ? (
-            <Image
+            <img
               src={article.logo}
               alt={article.title.en}
-              width={20}
-              height={20}
               className="h-5 w-5"
             />
           ) : (
