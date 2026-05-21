@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
 import Header from "@/components/layout/Header";
@@ -33,6 +34,7 @@ interface ArticleData {
   description: { uy: string; en: string };
   category: { uy: string; en: string };
   icon: string;
+  logo?: string;
   date: string;
 }
 
@@ -593,7 +595,17 @@ export default function ArticlesPage() {
                                 <div
                                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
                                 >
-                                  <Icon className="h-5 w-5 text-n-8" />
+                                  {article.logo ? (
+                                    <Image
+                                      src={article.logo}
+                                      alt={article.title.en}
+                                      width={20}
+                                      height={20}
+                                      className="h-5 w-5"
+                                    />
+                                  ) : (
+                                    <Icon className="h-5 w-5 text-n-8" />
+                                  )}
                                 </div>
 
                                 <div className="min-w-0 flex-1">
@@ -716,7 +728,17 @@ function FeaturedArticleCard({
             <div
               className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.4rem] bg-gradient-to-br ${theme.iconClass}`}
             >
-              <Icon className="h-7 w-7 text-n-8" />
+              {article.logo ? (
+                <Image
+                  src={article.logo}
+                  alt={article.title.en}
+                  width={28}
+                  height={28}
+                  className="h-7 w-7"
+                />
+              ) : (
+                <Icon className="h-7 w-7 text-n-8" />
+              )}
             </div>
 
             <div className="min-w-0">
@@ -808,7 +830,17 @@ function ArticleCard({
         <div
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
         >
-          <Icon className="h-5 w-5 text-n-8" />
+          {article.logo ? (
+            <Image
+              src={article.logo}
+              alt={article.title.en}
+              width={20}
+              height={20}
+              className="h-5 w-5"
+            />
+          ) : (
+            <Icon className="h-5 w-5 text-n-8" />
+          )}
         </div>
 
         <div className="flex flex-wrap justify-end gap-2">

@@ -33,6 +33,7 @@
       "en": "Technology"
     },
     "icon": "cloud",
+    "logo": "/icons/aws-color.svg",
     "date": "2026-04"
   },
   {
@@ -69,6 +70,7 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/huggingface-color.svg",
     "date": "2026-04"
   },
   {
@@ -87,6 +89,7 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/claude-color.svg",
     "date": "2026-04"
   },
   {
@@ -105,6 +108,7 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/openai.svg",
     "date": "2026-04"
   },
   {
@@ -159,6 +163,7 @@
       "en": "AI"
     },
     "icon": "cpu",
+    "logo": "/icons/ollama.svg",
     "date": "2026-04"
   },
   {
@@ -213,6 +218,7 @@
       "en": "Technology"
     },
     "icon": "cloud",
+    "logo": "/icons/googlecloud-color.svg",
     "date": "2026-04"
   },
   {
@@ -375,6 +381,7 @@
       "en": "AI"
     },
     "icon": "code",
+    "logo": "/icons/copilot-color.svg",
     "date": "2026-04"
   },
   {
@@ -393,6 +400,7 @@
       "en": "AI"
     },
     "icon": "cpu",
+    "logo": "/icons/anthropic.svg",
     "date": "2026-04"
   },
   {
@@ -411,6 +419,7 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/gemini-color.svg",
     "date": "2026-04"
   },
   {
@@ -429,6 +438,7 @@
       "en": "AI"
     },
     "icon": "code",
+    "logo": "/icons/deepseek-color.svg",
     "date": "2026-04"
   },
   {
@@ -465,6 +475,7 @@
       "en": "AI"
     },
     "icon": "globe",
+    "logo": "/icons/perplexity-color.svg",
     "date": "2026-05"
   },
   {
@@ -483,6 +494,7 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/grok.svg",
     "date": "2026-05"
   },
   {
