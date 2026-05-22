@@ -39,7 +39,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-kufi)", ...fontFamily.sans],
+        sans: ["var(--font-uyghur)", ...fontFamily.sans],
+        uyghur: ["var(--font-uyghur)"],
+        fustat: ["var(--font-fustat)"],
         code: "var(--font-code)",
         grotesk: "var(--font-grotesk)",
       },

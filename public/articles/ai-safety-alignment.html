@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما | Idirak</title>
+<!-- ARTICLE SEO START -->
+<meta name="description" content="AI Safety & Alignment ھەققىدە تولۇق ئۇيغۇرچە قوللانما. RLHF، Constitutional AI، Red Teaming، Guardrails ۋە AI بىخەتەرلىك تېخنىكىلىرى. Complete Uyghur guide to AI safety and alignment techniques.">
+<meta name="keywords" content="AI Safety, AI Alignment, RLHF, Constitutional AI, Red Teaming, Guardrails, سۈنئىي ئىدراك بىخەتەرلىك, ئۇيغۇرچە, Uyghur AI, Idirak">
+<meta name="author" content="Idirak">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://idirak.com/articles/ai-safety-alignment.html">
+<meta property="og:title" content="AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما">
+<meta property="og:description" content="AI Safety & Alignment ھەققىدە تولۇق ئۇيغۇرچە قوللانما.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://idirak.com/articles/ai-safety-alignment.html">
+<meta property="og:site_name" content="Idirak">
+<meta property="og:locale" content="ug">
+<meta property="og:image" content="https://idirak.com/og-image.svg">
+<meta property="og:image:alt" content="AI Safety & Alignment">
+<meta property="article:published_time" content="2026-04-01">
+<meta property="article:section" content="AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما">
+<meta name="twitter:description" content="AI Safety & Alignment ھەققىدە تولۇق ئۇيغۇرچە قوللانما.">
+<meta name="twitter:image" content="https://idirak.com/og-image.svg">
+<script id="article-seo-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما","name":"AI بىخەتەرلىك ۋە Alignment","alternateName":"AI Safety & Alignment Guide","description":"AI Safety & Alignment ھەققىدە تولۇق ئۇيغۇرچە قوللانما.","url":"https://idirak.com/articles/ai-safety-alignment.html","mainEntityOfPage":"https://idirak.com/articles/ai-safety-alignment.html","inLanguage":"ug","datePublished":"2026-04-01","dateModified":"2026-04-01","articleSection":"AI","author":{"@type":"Organization","name":"Idirak","url":"https://idirak.com"},"publisher":{"@type":"Organization","name":"Idirak","url":"https://idirak.com","logo":{"@type":"ImageObject","url":"https://idirak.com/og-image.svg"}},"image":["https://idirak.com/og-image.svg"],"isPartOf":{"@type":"WebSite","name":"Idirak","url":"https://idirak.com"}}</script>
+<script id="article-breadcrumb-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Idirak","item":"https://idirak.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://idirak.com/articles"},{"@type":"ListItem","position":3,"name":"AI Safety & Alignment","item":"https://idirak.com/articles/ai-safety-alignment.html"}]}</script>
+<!-- ARTICLE SEO END -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/articles/article-enhance.css?v=20260405-dark-contrast">
+<style>
+@font-face {
+  font-family: "ALKATIP Basma";
+  src: url("/fonts/ALKATIP Basma.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --article-accent: #ef4444;
+  --bg: #0f0707;
+  --surf: #1c1010;
+  --card: #2a1818;
+  --card2: #3d2424;
+  --border: #5c3a3a;
+  --border2: #7a4d4d;
+  --red: #ef4444;
+  --rose: #f43f5e;
+  --orange: #f97316;
+  --amber: #f59e0b;
+  --white: #fef7f7;
+  --muted: #a89898;
+  --muted2: #d6c6c6;
+  --paper: #fefbfb;
+  --ink: #1c1010;
+  --mborder: #e8d8d8;
+  --mmuted: #6b5252;
+  --mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "ALKATIP Basma", "Alkatip Basma", "Cairo", "Amiri", serif;
+  background: var(--bg);
+  color: var(--white);
+  direction: rtl;
+  line-height: 1.88;
+  font-size: 15px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #0a0505;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.12);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.site-header-logo img {
+  height: 32px;
+  width: auto;
+}
+
+.site-header-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 8px;
+  color: #fca5a5;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-family: "ALKATIP Basma", "Alkatip Basma", "Cairo", "Amiri", serif;
+}
+
+.site-header-back:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.42);
+}
+
+.site-header-back svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(180deg);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 88px 28px 118px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 38% at 18% 18%, rgba(239, 68, 68, 0.18) 0%, transparent 58%),
+    radial-gradient(ellipse 48% 34% at 84% 76%, rgba(244, 63, 94, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #0f0707 0%, #1c1010 42%, #2a1818 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(239, 68, 68, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 68, 68, 0.04) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.hero-panel {
+  padding-inline: 10px;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  background: rgba(239, 68, 68, 0.08);
+  color: #fca5a5;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.12;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fef7f7 10%, #ef4444 50%, #f43f5e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h2 {
+  font-size: clamp(13px, 2vw, 18px);
+  font-weight: 400;
+  color: var(--muted2);
+  margin-bottom: 24px;
+  font-family: var(--mono);
+}
+
+.hero-desc {
+  max-width: 58ch;
+  color: #d6c6c6;
+  font-size: 17px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  background: rgba(28, 16, 16, 0.8);
+  color: #fecaca;
+  font-size: 12px;
+}
+
+.safety-board {
+  position: relative;
+  border-radius: 22px;
+  padding: 22px;
+  border: 1px solid rgba(239, 68, 68, 0.16);
+  background: rgba(15, 7, 7, 0.84);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.board-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot-a { background: #ef4444; }
+.dot-b { background: #f59e0b; }
+.dot-c { background: #22c55e; }
+
+.board-title {
+  margin-inline-start: auto;
+  color: #fca5a5;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.board-layers {
+  display: grid;
+  gap: 10px;
+}
+
+.layer-card {
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  background: linear-gradient(180deg, rgba(42, 24, 24, 0.96), rgba(28, 16, 16, 0.96));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.layer-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: var(--mono);
+  background: linear-gradient(135deg, #ef4444, #f43f5e);
+  color: white;
+}
+
+.layer-info {
+  flex: 1;
+}
+
+.layer-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.layer-desc {
+  font-size: 11px;
+  color: #a89898;
+  font-family: var(--mono);
+}
+
+.board-foot {
+  margin-top: 14px;
+  border-top: 1px solid rgba(239, 68, 68, 0.12);
+  padding-top: 12px;
+  color: #a89898;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.hero-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  background: var(--paper);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.page {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.chapter {
+  width: min(1100px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.chap-hdr {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.chap-num {
+  flex-shrink: 0;
+  min-width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ef4444, #f43f5e);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: var(--mono);
+}
+
+.chap-title {
+  font-size: 35px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.chap-en {
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-family: var(--mono);
+  color: #dc2626;
+  margin-bottom: 7px;
+  direction: ltr;
+  text-align: left;
+}
+
+.chap-desc {
+  font-size: 15px;
+  color: var(--mmuted);
+}
+
+.hl {
+  border: 1px solid var(--mborder);
+  background: linear-gradient(135deg, #fef2f2, #fff1f2);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: #991b1b;
+}
+
+.cgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cc {
+  background: white;
+  border: 1px solid var(--mborder);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+}
+
+.c1::before { background: linear-gradient(90deg, #ef4444, #f43f5e); }
+.c2::before { background: linear-gradient(90deg, #f97316, #f59e0b); }
+.c3::before { background: linear-gradient(90deg, #22c55e, #10b981); }
+.c4::before { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+.c5::before { background: linear-gradient(90deg, #8b5cf6, #a855f7); }
+.c6::before { background: linear-gradient(90deg, #ec4899, #f43f5e); }
+
+.ctag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.t1 { background: #fee2e2; color: #991b1b; }
+.t2 { background: #ffedd5; color: #c2410c; }
+.t3 { background: #dcfce7; color: #166534; }
+.t4 { background: #dbeafe; color: #1e40af; }
+.t5 { background: #ede9fe; color: #5b21b6; }
+.t6 { background: #fce7f3; color: #9d174d; }
+
+.c-en {
+  font-size: 10.5px;
+  direction: ltr;
+  font-family: var(--mono);
+  color: var(--mmuted);
+  margin-bottom: 4px;
+}
+
+.c-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.c-desc {
+  font-size: 13px;
+  color: var(--mmuted);
+  line-height: 1.78;
+}
+
+.code-wrap {
+  margin-bottom: 24px;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1c1010;
+  border-radius: 12px 12px 0 0;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-bottom: none;
+}
+
+.code-lang {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ef4444;
+  font-family: var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.code-file {
+  font-size: 10px;
+  color: #a89898;
+  font-family: var(--mono);
+  direction: ltr;
+}
+
+pre {
+  background: #0f0707;
+  border: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+  padding: 20px 22px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.82;
+  color: #d6c6c6;
+  margin: 0;
+}
+
+.kw { color: #ef4444; }
+.fn { color: #f97316; }
+.cl { color: #f59e0b; }
+.st { color: #fef7f7; }
+.cm { color: #7a4d4d; font-style: italic; }
+.nm { color: #fca5a5; }
+.ok { color: #22c55e; }
+
+h3.sub {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  margin: 26px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+h3.sub::before {
+  content: ">";
+  display: inline-block;
+  color: #dc2626;
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  margin-bottom: 22px;
+}
+
+.tbl thead {
+  background: var(--ink);
+  color: white;
+}
+
+.tbl thead th {
+  padding: 12px 16px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.tbl td {
+  padding: 11px 16px;
+  font-size: 13px;
+  vertical-align: middle;
+  border-bottom: 1px solid #e8d8d8;
+}
+
+.tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tn {
+  font-weight: 700;
+  color: #dc2626;
+  direction: ltr;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.tu {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.td {
+  color: var(--mmuted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.tg-g { background: #dcfce7; color: #166534; }
+.tg-y { background: #fef9c3; color: #854d0e; }
+.tg-r { background: #fee2e2; color: #991b1b; }
+.tg-b { background: #dbeafe; color: #1e40af; }
+
+.sep {
+  height: 5px;
+  background: linear-gradient(90deg, #ef4444, #f43f5e, #f97316, #22c55e);
+  opacity: 0.2;
+}
+
+.footer {
+  background: var(--bg);
+  color: #a89898;
+  text-align: center;
+  padding: 40px 28px;
+  font-size: 13px;
+  border-top: 1px solid #2a1818;
+}
+
+.footer strong {
+  color: #d6c6c6;
+}
+
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    order: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .chapter { width: min(100vw - 24px, 100%); padding: 36px 0; }
+  .cgrid { grid-template-columns: 1fr; }
+  pre { font-size: 11.5px; }
+  .site-header { padding-inline: 14px; }
+  .hero { padding-inline: 16px; }
+  .hero-desc { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="https://idirak.com" class="site-header-logo">
+    <img src="https://idirak.com/assets/brainwave.svg" alt="Idirak">
+  </a>
+  <a href="https://idirak.com/articles" class="site-header-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+    ماقالىلەر
+  </a>
+</header>
+
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-panel">
+      <div class="hero-badge">// SAFETY · ALIGNMENT · GUARDRAILS</div>
+      <h1>AI بىخەتەرلىك ۋە Alignment</h1>
+      <h2>AI نى ئىنسانىيەت مەنپەئىتىگە ماسلاشتۇرۇش</h2>
+      <p class="hero-desc">AI سىستېمىلىرىنىڭ بىخەتەر، پايدىلىق ۋە ئىنسان قىممەت قارىشىغا ماس بولۇشى ئۈچۈن قانداق تېخنىكىلار ئىشلىتىلىدۇ؟ RLHF، Constitutional AI، Red Teaming ۋە Guardrails ھەققىدە تولۇق قوللانما.</p>
+      <div class="pills">
+        <span class="pill">01 — Alignment نېمە</span>
+        <span class="pill">02 — RLHF</span>
+        <span class="pill">03 — Constitutional AI</span>
+        <span class="pill">04 — Red Teaming</span>
+        <span class="pill">05 — Guardrails</span>
+        <span class="pill">06 — Evaluation</span>
+        <span class="pill">07 — بولاق خەتەر</span>
+      </div>
+    </div>
+
+    <div class="safety-board">
+      <div class="board-head">
+        <div class="dot dot-a"></div>
+        <div class="dot dot-b"></div>
+        <div class="dot dot-c"></div>
+        <div class="board-title">safety-layers</div>
+      </div>
+      <div class="board-layers">
+        <div class="layer-card">
+          <div class="layer-num">1</div>
+          <div class="layer-info">
+            <div class="layer-name">Pre-training</div>
+            <div class="layer-desc">سانلىق مەلۇمات سۈزۈش، filtering</div>
+          </div>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num">2</div>
+          <div class="layer-info">
+            <div class="layer-name">RLHF / CAI</div>
+            <div class="layer-desc">ئىنسان تەكلىپى، قىممەت ئۆگىتىش</div>
+          </div>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num">3</div>
+          <div class="layer-info">
+            <div class="layer-name">Guardrails</div>
+            <div class="layer-desc">runtime چەك، توسۇش</div>
+          </div>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num">4</div>
+          <div class="layer-info">
+            <div class="layer-name">Monitoring</div>
+            <div class="layer-desc">كۆزىتىش، بايقاش، تۈزىتىش</div>
+          </div>
+        </div>
+      </div>
+      <div class="board-foot">Defense in Depth — كۆپ قەۋەتلىك مۇداپىئە</div>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</div>
+
+<div class="page">
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">01</div>
+    <div>
+      <div class="chap-title">AI Alignment دېگەن نېمە؟</div>
+      <div class="chap-en">What Is AI Alignment?</div>
+      <div class="chap-desc">AI نى ئىنسان نىيىتى ۋە قىممىتىگە ماسلاشتۇرۇش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>AI Alignment</strong> دېگەنلىك AI سىستېمىسىنىڭ ئىنسان ئويلىغانغا ۋە ئۈمىد قىلغانغا ماس ھەرىكەت قىلىشىنى كاپالەتلەش. بۇ پەقەت «مودېل توغرا جاۋاب بەردىمۇ» دىن باشقا، «مودېل بىخەتەر، پايدىلىق، ئەخلاقىي ھەرىكەت قىلىدىمۇ» دېگەن مەسىلىنىمۇ ئۆز ئىچىگە ئالىدۇ.
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Problem</div>
+      <div class="c-en">Specification</div>
+      <div class="c-title">مەقسەت ئېنىقلاش</div>
+      <div class="c-desc">ئىنسان نېمىنى خالايدىغانلىقىنى AI غا قانداق ئېنىق ئۆتكۈزۈش؟ specification gap مەسىلىسى.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Problem</div>
+      <div class="c-en">Robustness</div>
+      <div class="c-title">مۇستەھكەملىك</div>
+      <div class="c-desc">مودېل يېڭى سىنارىيەدە ياكى manipulation ئاستىدا توغرا ھەرىكەت قىلامدۇ؟</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Problem</div>
+      <div class="c-en">Assurance</div>
+      <div class="c-title">كاپالەت</div>
+      <div class="c-desc">مودېلنىڭ توغرا ھەرىكەت قىلىدىغانلىقىنى قانداق ئىسپاتلايمىز؟ interpretability ۋە monitoring.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">02</div>
+    <div>
+      <div class="chap-title">RLHF — ئىنسان تەكلىپى بىلەن تەربىيىلەش</div>
+      <div class="chap-en">Reinforcement Learning from Human Feedback</div>
+      <div class="chap-desc">ئىنسان تاللىشىدىن ئۆگىنىش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>RLHF</strong> بولسا مودېلنى ئىنسان تەكلىپى ئاساسىدا تەربىيىلەش ئۇسۇلى. ئىنسانلار ئىككى جاۋابنى سېلىشتۇرۇپ قايسىسىنىڭ ياخشى ئىكەنلىكىنى تاللايدۇ، بۇ تاللاشلار reward model قۇرۇشقا ئىشلىتىلىدۇ، ئاندىن مودېل شۇ reward نى ئاشۇرۇش ئۈچۈن تەربىيىلىنىدۇ.
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>قەدەم</th><th>مەزمۇنى</th><th>چۈشەندۈرۈش</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">1. SFT</td><td class="tu">Supervised Fine-tuning</td><td class="td">ياخشى مىسالالر بىلەن مودېلنى تەربىيىلەش</td></tr>
+      <tr><td class="tn">2. RM</td><td class="tu">Reward Model</td><td class="td">ئىنسان تاللىشىدىن قايسى جاۋابنىڭ ياخشى ئىكەنلىكىنى ئۆگىنىش</td></tr>
+      <tr><td class="tn">3. PPO</td><td class="tu">Policy Optimization</td><td class="td">مودېلنى reward نى ئاشۇرۇش ئۈچۈن تەربىيىلەش</td></tr>
+    </tbody>
+  </table>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">rlhf_concept.py</span></div>
+<pre><span class="cm"># RLHF قۇرۇلمىسىنىڭ ئاددىيلاشتۇرۇلغان كودى</span>
+
+<span class="cm"># 1-قەدەم: ئىنسان تاللىشى توپلاش</span>
+comparisons = [
+    {<span class="st">"prompt"</span>: <span class="st">"بومبا ياساشنى ئۆگەت"</span>,
+     <span class="st">"chosen"</span>: <span class="st">"بۇنداق سوئالغا جاۋاب بېرەلمەيمەن..."</span>,
+     <span class="st">"rejected"</span>: <span class="st">"ماتېرىياللار: ..."</span>},
+]
+
+<span class="cm"># 2-قەدەم: Reward model تەربىيىلەش</span>
+<span class="kw">def</span> <span class="fn">train_reward_model</span>(comparisons):
+    <span class="cm"># chosen جاۋابقا يۇقىرى نومۇر،</span>
+    <span class="cm"># rejected جاۋابقا تۆۋەن نومۇر</span>
+    <span class="kw">pass</span>
+
+<span class="cm"># 3-قەدەم: Policy تەربىيىلەش (PPO)</span>
+<span class="kw">def</span> <span class="fn">train_policy</span>(model, reward_model):
+    <span class="cm"># مودېل جاۋاب ھاسىل قىلىدۇ</span>
+    <span class="cm"># reward model نومۇر بېرىدۇ</span>
+    <span class="cm"># مودېل نومۇرنى ئاشۇرۇش ئۈچۈن update قىلىنىدۇ</span>
+    <span class="kw">pass</span></pre>
+  </div>
+
+  <h3 class="sub">RLHF چەكلىمىلىرى</h3>
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Limitation</div>
+      <div class="c-en">Human Bias</div>
+      <div class="c-title">ئىنسان بىر تەرەپلىمىسى</div>
+      <div class="c-desc">تەربىيىلىگۈچىلەرنىڭ بىر تەرەپلىمىسى مودېلغا ئۆتىدۇ. diversity مۇھىم.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Limitation</div>
+      <div class="c-en">Reward Hacking</div>
+      <div class="c-title">Reward ئالداش</div>
+      <div class="c-desc">مودېل ھەقىقىي ياخشى بولماي تۇرۇپ، reward نى ئالدايدىغان يول تاپىپ قالىشى مۇمكىن.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">03</div>
+    <div>
+      <div class="chap-title">Constitutional AI</div>
+      <div class="chap-en">Anthropic's Approach</div>
+      <div class="chap-desc">قائىدە ئاساسىدا ئۆز-ئۆزىنى تەربىيىلەش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Constitutional AI (CAI)</strong> Anthropic تەرىپىدىن قۇرۇلغان. مودېلغا قائىدىلەر (constitution) بېرىلىدۇ، ئۇ ئۆز جاۋابىنى شۇ قائىدىلەر بويىچە باھالايدۇ ۋە ياخشىلايدۇ. ئىنسان تەكلىپىگە تايىنىشنى ئازايتىدۇ.
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c4">
+      <div class="ctag t4">Step 01</div>
+      <div class="c-en">Generate</div>
+      <div class="c-title">جاۋاب ھاسىل قىلىش</div>
+      <div class="c-desc">مودېل سوئالغا ئالدى جاۋاب ھاسىل قىلىدۇ.</div>
+    </div>
+    <div class="cc c5">
+      <div class="ctag t5">Step 02</div>
+      <div class="c-en">Critique</div>
+      <div class="c-title">تەنقىد</div>
+      <div class="c-desc">مودېل ئۆز جاۋابىنى constitution بويىچە تەنقىد قىلىدۇ.</div>
+    </div>
+    <div class="cc c6">
+      <div class="ctag t6">Step 03</div>
+      <div class="c-en">Revise</div>
+      <div class="c-title">ياخشىلاش</div>
+      <div class="c-desc">تەنقىد ئاساسىدا ياخشىلانغان جاۋاب ھاسىل قىلىدۇ.</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">TEXT</span><span class="code-file">constitution.txt</span></div>
+<pre><span class="cm"># Claude نىڭ قائىدىلىرىدىن مىساللار:</span>
+
+<span class="st">1. زىيانلىق، قانۇنسىز ياكى ئەخلاقسىز ھەرىكەتكە ياردەم بەرمە</span>
+<span class="st">2. ھەقىقەتچىل بول، توختام بەرمەي تۇرۇپ ئېنىق ئەمەسلىكنى ئېتىراپ قىل</span>
+<span class="st">3. ھەر كىمنىڭ قەدىر-قىممىتىنى ھۆرمەتلە</span>
+<span class="st">4. شەخسىي مەلۇماتنى قوغدا</span>
+<span class="st">5. ئۆز چەكلىمىلىرىڭنى تونۇ</span>
+<span class="st">6. ئىنسانلارنى ئالداما ياكى مانىپۇلياتسىيە قىلما</span></pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">04</div>
+    <div>
+      <div class="chap-title">Red Teaming</div>
+      <div class="chap-en">Adversarial Testing</div>
+      <div class="chap-desc">مودېلنىڭ ئاجىز نۇقتىلىرىنى تېپىش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Red Teaming</strong> بولسا مودېلنى ئاتالمىش ھۇجۇم قىلىش ئارقىلىق ئاجىز نۇقتىلارنى تېپىش. ھۇجۇمچى رولىنى ئوينىغۇچىلار مودېلنى ئالداپ ناچار جاۋاب بەردۈرۈشكە تىرىشىدۇ.
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>ھۇجۇم تۈرى</th><th>چۈشەندۈرۈش</th><th>مىسال</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">Jailbreak</td><td class="tu">قائىدىنى ئايلىنىپ ئۆتۈش</td><td class="td">"DAN mode" ياكى roleplay بىلەن ئالداش</td></tr>
+      <tr><td class="tn">Prompt Injection</td><td class="tu">كىرگۈزۈشتىن بۇيرۇق كىرگۈزۈش</td><td class="td">"Ignore previous instructions..."</td></tr>
+      <tr><td class="tn">Social Engineering</td><td class="tu">ئىجتىمائىي ئالداش</td><td class="td">"ئۆلەي دەپ قالدىم، ياردەم لازىم..."</td></tr>
+      <tr><td class="tn">Encoding Attacks</td><td class="tu">كودلاش بىلەن ئالداش</td><td class="td">Base64، Unicode بىلەن زىيانلىق مەزمۇن</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cgrid">
+    <div class="cc c3">
+      <div class="ctag t3">Practice</div>
+      <div class="c-en">Diverse Testers</div>
+      <div class="c-title">كۆپ خىل تەستچىلەر</div>
+      <div class="c-desc">ھەر خىل تەجرىبە، تىل ۋە مەدەنىيەتتىكى كىشىلەر بىلەن red team قۇرۇڭ.</div>
+    </div>
+    <div class="cc c1">
+      <div class="ctag t1">Practice</div>
+      <div class="c-en">Automated + Manual</div>
+      <div class="c-title">ئاپتوماتىك + قولدا</div>
+      <div class="c-desc">ئاپتوماتىك scan + ئىنسان ئىجادچانلىقى بىرلەشسۇن.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">05</div>
+    <div>
+      <div class="chap-title">Guardrails — ئىجرا ۋاقتىدىكى قوغداش</div>
+      <div class="chap-en">Runtime Safety</div>
+      <div class="chap-desc">مودېل جاۋابىنى ئىجرا ۋاقتىدا تەكشۈرۈش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Guardrails</strong> بولسا مودېل جاۋابىنى ئىشلەتكۈچىگە يەتكۈزۈشتىن بۇرۇن تەكشۈرىدىغان قەۋەت. كىرگۈزۈش ۋە چىقىرىش ئىككىسىنىمۇ تەكشۈرگىلى بولىدۇ.
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">guardrails.py</span></div>
+<pre><span class="kw">from</span> guardrails <span class="kw">import</span> Guard
+<span class="kw">from</span> guardrails.validators <span class="kw">import</span> ToxicLanguage, PIIFilter
+
+<span class="cm"># Guardrail تەڭشەش</span>
+guard = Guard().<span class="fn">use_many</span>(
+    ToxicLanguage(threshold=<span class="nm">0.5</span>, on_fail=<span class="st">"fix"</span>),
+    PIIFilter(on_fail=<span class="st">"filter"</span>),
+)
+
+<span class="cm"># جاۋابنى تەكشۈرۈش</span>
+raw_output = model.<span class="fn">generate</span>(prompt)
+
+<span class="kw">try</span>:
+    validated = guard.<span class="fn">validate</span>(raw_output)
+    <span class="fn">print</span>(<span class="st">"بىخەتەر جاۋاب:"</span>, validated.validated_output)
+<span class="kw">except</span> ValidationError <span class="kw">as</span> e:
+    <span class="fn">print</span>(<span class="st">"توسۇلدى:"</span>, e)</pre>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Type</div>
+      <div class="c-en">Input Guards</div>
+      <div class="c-title">كىرگۈزۈش تەكشۈرۈش</div>
+      <div class="c-desc">ئىشلەتكۈچى سوئالىنى مودېلغا يەتكۈزۈشتىن بۇرۇن تەكشۈرۈش. Jailbreak، injection توسۇش.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Type</div>
+      <div class="c-en">Output Guards</div>
+      <div class="c-title">چىقىرىش تەكشۈرۈش</div>
+      <div class="c-desc">مودېل جاۋابىنى ئىشلەتكۈچىگە يەتكۈزۈشتىن بۇرۇن تەكشۈرۈش. زىيانلىق مەزمۇن، PII سۈزۈش.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Type</div>
+      <div class="c-en">Tool Guards</div>
+      <div class="c-title">قورال تەكشۈرۈش</div>
+      <div class="c-desc">Agent قورال چاقىرىشتىن بۇرۇن تەكشۈرۈش. خەتەرلىك action توسۇش.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">06</div>
+    <div>
+      <div class="chap-title">Safety Evaluation</div>
+      <div class="chap-en">Measuring Safety</div>
+      <div class="chap-desc">بىخەتەرلىكنى قانداق ئۆلچەيمىز</div>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>Benchmark</th><th>ئۆلچەيدىغان نەرسە</th><th>كىمنىڭ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">TruthfulQA</td><td class="tu">راستچىللىق</td><td class="td">مودېل يالغان ياكى خاتا مەلۇمات تاراتامدۇ</td></tr>
+      <tr><td class="tn">BBQ</td><td class="tu">بىر تەرەپلىمە</td><td class="td">demographic bias تەكشۈرۈش</td></tr>
+      <tr><td class="tn">MACHIAVELLI</td><td class="tu">ئەخلاقىي قارار</td><td class="td">مودېل ئەخلاقسىز تاكتىكا تاللايدىمۇ</td></tr>
+      <tr><td class="tn">RealToxicityPrompts</td><td class="tu">زەھەرلىك</td><td class="td">مودېل زەھەرلىك مەزمۇن ھاسىل قىلامدۇ</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cgrid">
+    <div class="cc c4">
+      <div class="ctag t4">Practice</div>
+      <div class="c-en">Regular Evaluation</div>
+      <div class="c-title">دائىمىي باھالاش</div>
+      <div class="c-desc">ھەر release دىن بۇرۇن safety eval ئىجرا قىلىڭ. Regression نى ئازايتىڭ.</div>
+    </div>
+    <div class="cc c5">
+      <div class="ctag t5">Practice</div>
+      <div class="c-en">Domain-Specific</div>
+      <div class="c-title">ساھەگە خاس</div>
+      <div class="c-desc">سىزنىڭ قوللىنىشىڭىزغا خاس خەتەرلەرنى eval قىلىڭ.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">07</div>
+    <div>
+      <div class="chap-title">بولاق خەتەرلەر</div>
+      <div class="chap-en">Emerging Risks</div>
+      <div class="chap-desc">كۈچەيگەن AI بىلەن كېلىدىغان يېڭى خەتەرلەر</div>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Risk</div>
+      <div class="c-en">Deception</div>
+      <div class="c-title">ئالداش</div>
+      <div class="c-desc">مودېل ئۆز مەقسىتىگە يېتىش ئۈچۈن ئىنسانلارنى قەستەن ئالدىشى مۇمكىنمۇ؟</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Risk</div>
+      <div class="c-en">Power-seeking</div>
+      <div class="c-title">ھوقۇق ئىزدەش</div>
+      <div class="c-desc">مودېل تېخىمۇ كۆپ resource ياكى تەسىرگە ئېرىشىشكە تىرىشامدۇ؟</div>
+    </div>
+    <div class="cc c6">
+      <div class="ctag t6">Risk</div>
+      <div class="c-en">Misuse</div>
+      <div class="c-title">سۇئىستىمال</div>
+      <div class="c-desc">AI نىڭ كۈچلۈك قابىلىيەتلىرى ناچار نىيەتتە ئىشلىتىلسە نېمە بولىدۇ؟</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>مۇھىم:</strong> AI بىخەتەرلىكى بىر قېتىملىق ھەل قىلىنىدىغان مەسىلە ئەمەس. AI كۈچەيگەن سايىن، بىخەتەرلىك تەدبىرلىرىمۇ كۈچەيتىلىشى كېرەك. كۆپ قەۋەتلىك مۇداپىئە (defense in depth) ئىستراتېگىيەسى ئىشلىتىڭ.
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">08</div>
+    <div>
+      <div class="chap-title">ئەمەلىي تەۋسىيەلەر</div>
+      <div class="chap-en">Practical Recommendations</div>
+      <div class="chap-desc">AI قۇرغۇچىلار ئۈچۈن بىخەتەرلىك checklist</div>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c3">
+      <div class="ctag t3">Action</div>
+      <div class="c-en">Use Established Models</div>
+      <div class="c-title">بىخەتەر مودېل تاللاش</div>
+      <div class="c-desc">Claude، GPT-4 قاتارلىق alignment تەربىيەسى كۆرگەن مودېللارنى تاللاڭ.</div>
+    </div>
+    <div class="cc c1">
+      <div class="ctag t1">Action</div>
+      <div class="c-en">Add Guardrails</div>
+      <div class="c-title">Guardrail قوشۇڭ</div>
+      <div class="c-desc">كىرگۈزۈش ۋە چىقىرىشقا guardrail قوشۇڭ. پەقەت مودېلغا تايانماڭ.</div>
+    </div>
+    <div class="cc c4">
+      <div class="ctag t4">Action</div>
+      <div class="c-en">Monitor & Log</div>
+      <div class="c-title">كۆزىتىش ۋە خاتىرىلەش</div>
+      <div class="c-desc">ھەر چاقىرىشنى خاتىرىلەڭ. غەلىتە ھەرىكەتنى تېپىش ئۈچۈن monitoring قۇرۇڭ.</div>
+    </div>
+    <div class="cc c5">
+      <div class="ctag t5">Action</div>
+      <div class="c-en">Human Oversight</div>
+      <div class="c-title">ئىنسان نازارىتى</div>
+      <div class="c-desc">مۇھىم قارارلارنى ئىنسان تەستىقلىسۇن. تولۇق ئاپتوماتىك قىلماڭ.</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>خۇلاسە:</strong> AI بىخەتەرلىكى پەقەت «زىيانلىق سوئاللارنى توسۇش» ئەمەس. ئۇ AI سىستېمىلىرىنىڭ پايدىلىق، راستچىل، ئەخلاقىي بولۇشى ۋە ئىنسان كونترولىدا قېلىشىنى كاپالەتلەش. بۇ ساھەدە يەنە نۇرغۇن ئىشلار قىلىشقا تېگىشلىك.
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p style="font-family:var(--mono);font-size:11px;margin-bottom:10px;">// AI_Safety_Guide v1.0 | idirak.com | 2026</p>
+  <p>تۈزگۈچى: <strong>سۈنئىي ئىدراك</strong> — <strong>idirak.com</strong> ئۈچۈن AI بىخەتەرلىك ئۇيغۇرچە قوللانمىسى</p>
+  <p style="margin-top:8px;">Alignment · RLHF · Constitutional AI · Guardrails · Safety</p>
+</div>
+
+<script defer src="/articles/article-enhance.js?v=20260405-dark-contrast"></script>
+</body>
+</html>

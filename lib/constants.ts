@@ -540,7 +540,7 @@ export const integrations: Record<Language, Integration[]> = {
 export const socials: Social[] = [
   { id: "0", title: "Twitter", iconUrl: twitter, url: "https://twitter.com/uyghurai" },
   { id: "1", title: "Instagram", iconUrl: instagram, url: "https://www.instagram.com/uyghurai" },
-  { id: "2", title: "Buy Me a Coffee", icon: Coffee, url: "https://buymeacoffee.com/uyghurai" },
+  { id: "2", title: "Ko-fi", icon: Coffee, url: "https://ko-fi.com/uyghurAI" },
 ];
 
 // Tools - Full list (51 tools)
@@ -1053,6 +1053,15 @@ export const tools: Tool[] = [
     url: "https://write.idirak.com/",
     icon: FileText,
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
+    isNew: true,
+  },
+  {
+    id: 62,
+    name: { uy: "يازغۇچىلار", en: "Writers" },
+    description: { uy: "ئۇيغۇر يازغۇچىلار ۋە شائىرلارنىڭ رەقەملىك ئارخىپى", en: "Digital archive of Uyghur writers, poets, and scholars." },
+    url: "https://writers.idirak.com/",
+    icon: PenTool,
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
     isNew: true,
   },
 ];

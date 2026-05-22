@@ -33,6 +33,7 @@
       "en": "Technology"
     },
     "icon": "cloud",
+    "logo": "/icons/aws-color.svg",
     "date": "2026-04"
   },
   {
@@ -69,6 +70,7 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/huggingface-color.svg",
     "date": "2026-04"
   },
   {
@@ -87,6 +89,7 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/claude-color.svg",
     "date": "2026-04"
   },
   {
@@ -105,6 +108,7 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/openai.svg",
     "date": "2026-04"
   },
   {
@@ -159,6 +163,7 @@
       "en": "AI"
     },
     "icon": "cpu",
+    "logo": "/icons/ollama.svg",
     "date": "2026-04"
   },
   {
@@ -213,6 +218,7 @@
       "en": "Technology"
     },
     "icon": "cloud",
+    "logo": "/icons/googlecloud-color.svg",
     "date": "2026-04"
   },
   {
@@ -375,6 +381,138 @@
       "en": "AI"
     },
     "icon": "code",
+    "logo": "/icons/copilot-color.svg",
     "date": "2026-04"
+  },
+  {
+    "id": "mcp-model-context-protocol",
+    "file": "mcp-model-context-protocol.html",
+    "title": {
+      "uy": "MCP — Model Context Protocol ئۇيغۇرچە قوللانما",
+      "en": "MCP — Model Context Protocol Guide"
+    },
+    "description": {
+      "uy": "AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to MCP for connecting AI to external tools and data sources"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "logo": "/icons/anthropic.svg",
+    "date": "2026-04"
+  },
+  {
+    "id": "google-gemini",
+    "file": "google-gemini.html",
+    "title": {
+      "uy": "Google Gemini — ئۇيغۇرچە تولۇق قوللانما",
+      "en": "Google Gemini — Complete Guide"
+    },
+    "description": {
+      "uy": "گۈگىلنىڭ multimodal AI مودېل ئائىلىسى، Ultra، Pro، Flash ۋە API ئىشلىتىش ھەققىدە",
+      "en": "Guide to Google's multimodal AI model family including Ultra, Pro, Flash and API usage"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/gemini-color.svg",
+    "date": "2026-04"
+  },
+  {
+    "id": "open-source-llms",
+    "file": "open-source-llms.html",
+    "title": {
+      "uy": "ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama",
+      "en": "Open Source LLMs — DeepSeek, Qwen, Llama Guide"
+    },
+    "description": {
+      "uy": "DeepSeek، Qwen، Llama، Mistral قاتارلىق ئوچۇق مەنبە مودېللار، deployment ۋە fine-tuning",
+      "en": "Guide to open source models like DeepSeek, Qwen, Llama, Mistral with deployment and fine-tuning"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "code",
+    "logo": "/icons/deepseek-color.svg",
+    "date": "2026-04"
+  },
+  {
+    "id": "ai-safety-alignment",
+    "file": "ai-safety-alignment.html",
+    "title": {
+      "uy": "AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما",
+      "en": "AI Safety & Alignment — Complete Guide"
+    },
+    "description": {
+      "uy": "RLHF، Constitutional AI، Red Teaming، Guardrails ۋە AI بىخەتەرلىك تېخنىكىلىرى ھەققىدە",
+      "en": "Guide to RLHF, Constitutional AI, Red Teaming, Guardrails and AI safety techniques"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "shield",
+    "date": "2026-04"
+  },
+  {
+    "id": "perplexity-ai",
+    "file": "perplexity-ai.html",
+    "title": {
+      "uy": "Perplexity AI — ئەقلىي ئىزدەش ماتورى",
+      "en": "Perplexity AI — Intelligent Search Engine"
+    },
+    "description": {
+      "uy": "Perplexity AI ئىزدەش ماتورى، Pro Search، سوئال-جاۋاب سىستېمىسى ۋە API ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to Perplexity AI search engine, Pro Search, Q&A system and API"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "logo": "/icons/perplexity-color.svg",
+    "date": "2026-05"
+  },
+  {
+    "id": "grok-xai",
+    "file": "grok-xai.html",
+    "title": {
+      "uy": "Grok & xAI — ئېلون ماسكنىڭ AI سى",
+      "en": "Grok & xAI — Elon Musk's AI"
+    },
+    "description": {
+      "uy": "xAI شىركىتى، Grok مودېلى، X بىلەن بىرلەشتۈرۈش ۋە ئوچۇق مەنبە ئىستراتېگىيىسى ھەققىدە",
+      "en": "Guide to xAI company, Grok model, X integration and open source strategy"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/grok.svg",
+    "date": "2026-05"
+  },
+  {
+    "id": "ai-search-engines",
+    "file": "ai-search-engines.html",
+    "title": {
+      "uy": "AI ئىزدەش ماتورلىرى — يېڭى دەۋر",
+      "en": "AI Search Engines — The New Era"
+    },
+    "description": {
+      "uy": "Perplexity، Google AI، Bing Copilot، You.com قاتارلىق AI ئىزدەش ماتورلىرىنىڭ سېلىشتۇرمىسى",
+      "en": "Comparison of AI search engines including Perplexity, Google AI, Bing Copilot, You.com"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "date": "2026-05"
   }
 ]

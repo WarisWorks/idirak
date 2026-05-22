@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok & xAI — ئېلون ماسكنىڭ AI سى | Idirak</title>
+<!-- ARTICLE SEO START -->
+<meta name="description" content="xAI شىركىتى ۋە Grok مودېلى ھەققىدە تولۇق ئۇيغۇرچە قوللانما. X بىلەن بىرلەشتۈرۈش ۋە ئوچۇق مەنبە ئىستراتېگىيىسى.">
+<meta name="keywords" content="Grok, xAI, Elon Musk, X Twitter, سۈنئىي ئىدراك, ئۇيغۇرچە, Uyghur AI, Idirak">
+<meta name="author" content="Idirak">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://idirak.com/articles/grok-xai.html">
+<meta property="og:title" content="Grok & xAI — ئېلون ماسكنىڭ AI سى">
+<meta property="og:description" content="xAI شىركىتى ۋە Grok مودېلى ھەققىدە تولۇق ئۇيغۇرچە قوللانما.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://idirak.com/articles/grok-xai.html">
+<meta property="og:site_name" content="Idirak">
+<meta property="og:locale" content="ug">
+<meta property="og:image" content="https://idirak.com/og-image.svg">
+<meta property="article:published_time" content="2026-05-01">
+<meta property="article:section" content="AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grok & xAI — ئېلون ماسكنىڭ AI سى">
+<meta name="twitter:description" content="xAI شىركىتى ۋە Grok مودېلى ھەققىدە تولۇق ئۇيغۇرچە قوللانما.">
+<meta name="twitter:image" content="https://idirak.com/og-image.svg">
+<!-- ARTICLE SEO END -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/articles/article-enhance.css?v=20260405-dark-contrast">
+<style>
+@font-face {
+  font-family: "ALKATIP Basma";
+  src: url("/fonts/ALKATIP Basma.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --article-accent: #1d9bf0;
+  --bg: #0a0f1a;
+  --surf: #111827;
+  --card: #1f2937;
+  --border: #4b5563;
+  --x-blue: #1d9bf0;
+  --x-dark: #15202b;
+  --white: #f8fafc;
+  --muted: #9ca3af;
+  --muted2: #d1d5db;
+  --paper: #f8fafc;
+  --ink: #111827;
+  --mborder: #e5e7eb;
+  --mmuted: #6b7280;
+  --mono: "JetBrains Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "ALKATIP Basma", "Cairo", "Amiri", serif;
+  background: var(--bg);
+  color: var(--white);
+  direction: rtl;
+  line-height: 1.88;
+  font-size: 15px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #080c14;
+  border-bottom: 1px solid rgba(29, 155, 240, 0.12);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.site-header-logo img { height: 32px; width: auto; }
+
+.site-header-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(29, 155, 240, 0.1);
+  border: 1px solid rgba(29, 155, 240, 0.25);
+  border-radius: 8px;
+  color: #60a5fa;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-family: "ALKATIP Basma", "Cairo", serif;
+}
+
+.site-header-back:hover { background: rgba(29, 155, 240, 0.16); }
+.site-header-back svg { width: 16px; height: 16px; transform: rotate(180deg); }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 88px 28px 118px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 38% at 18% 18%, rgba(29, 155, 240, 0.18) 0%, transparent 58%),
+    radial-gradient(ellipse 48% 34% at 84% 76%, rgba(96, 165, 250, 0.12) 0%, transparent 60%),
+    linear-gradient(180deg, #0a0f1a 0%, #111827 42%, #1f2937 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(29, 155, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 155, 240, 0.04) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(29, 155, 240, 0.28);
+  background: rgba(29, 155, 240, 0.08);
+  color: #60a5fa;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 74px);
+  line-height: 1.12;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #1d9bf0 0%, #60a5fa 50%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h2 {
+  font-size: clamp(13px, 2vw, 18px);
+  font-weight: 400;
+  color: var(--muted2);
+  margin-bottom: 24px;
+  font-family: var(--mono);
+}
+
+.hero-desc { max-width: 58ch; color: #d1d5db; font-size: 17px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.pill {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 155, 240, 0.2);
+  background: rgba(17, 24, 39, 0.8);
+  color: #60a5fa;
+  font-size: 12px;
+}
+
+.grok-board {
+  position: relative;
+  border-radius: 22px;
+  padding: 22px;
+  border: 1px solid rgba(29, 155, 240, 0.16);
+  background: rgba(10, 15, 26, 0.84);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.board-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-a { background: #1d9bf0; }
+.dot-b { background: #60a5fa; }
+.dot-c { background: #93c5fd; }
+
+.board-title {
+  margin-inline-start: auto;
+  color: #60a5fa;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.grok-demo {
+  background: rgba(31, 41, 55, 0.96);
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid rgba(29, 155, 240, 0.15);
+}
+
+.grok-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(29, 155, 240, 0.1), rgba(96, 165, 250, 0.05));
+  border-radius: 12px;
+}
+
+.grok-icon {
+  font-size: 32px;
+}
+
+.grok-text {
+  font-size: 24px;
+  font-weight: 900;
+  color: white;
+  font-family: var(--mono);
+}
+
+.grok-features {
+  display: grid;
+  gap: 8px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(29, 155, 240, 0.08);
+  border-radius: 8px;
+  color: #d1d5db;
+  font-size: 13px;
+}
+
+.feature-icon { color: #60a5fa; }
+
+.hero-wave {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 92px;
+  background: var(--paper);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.page { background: var(--paper); color: var(--ink); }
+
+.chapter {
+  width: min(1100px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.chap-hdr {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.chap-num {
+  flex-shrink: 0;
+  min-width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1d9bf0, #60a5fa);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: var(--mono);
+}
+
+.chap-title { font-size: 35px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+.chap-en { font-size: 12px; letter-spacing: 1px; font-family: var(--mono); color: #1d9bf0; margin-bottom: 7px; direction: ltr; text-align: left; }
+.chap-desc { font-size: 15px; color: var(--mmuted); }
+
+.hl {
+  border: 1px solid var(--mborder);
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: #1e40af;
+}
+
+.cgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cc {
+  background: white;
+  border: 1px solid var(--mborder);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cc::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 3px; }
+.c1::before { background: linear-gradient(90deg, #1d9bf0, #60a5fa); }
+.c2::before { background: linear-gradient(90deg, #3b82f6, #93c5fd); }
+.c3::before { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+.c4::before { background: linear-gradient(90deg, #1e40af, #3b82f6); }
+
+.ctag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.t1 { background: #dbeafe; color: #1e40af; }
+.t2 { background: #bfdbfe; color: #1e3a8a; }
+.t3 { background: #93c5fd; color: #1e3a8a; }
+.t4 { background: #e0e7ff; color: #3730a3; }
+
+.c-en { font-size: 10.5px; direction: ltr; font-family: var(--mono); color: var(--mmuted); margin-bottom: 4px; }
+.c-title { font-size: 17px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+.c-desc { font-size: 13px; color: var(--mmuted); line-height: 1.78; }
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  margin-bottom: 22px;
+}
+
+.tbl thead { background: var(--ink); color: white; }
+.tbl thead th { padding: 12px 16px; text-align: right; font-size: 11px; font-weight: 700; }
+.tbl td { padding: 11px 16px; font-size: 13px; vertical-align: middle; border-bottom: 1px solid #e5e7eb; }
+.tbl tbody tr:last-child td { border-bottom: none; }
+
+.tn { font-weight: 700; color: #1d9bf0; direction: ltr; text-align: left; font-family: var(--mono); font-size: 12px; }
+.tu { font-weight: 600; color: var(--ink); }
+.td { color: var(--mmuted); font-size: 12.5px; }
+
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; font-family: var(--mono); }
+.tg-g { background: #dcfce7; color: #166534; }
+.tg-b { background: #dbeafe; color: #1e40af; }
+.tg-y { background: #fef3c7; color: #92400e; }
+
+.sep { height: 5px; background: linear-gradient(90deg, #1d9bf0, #60a5fa, #93c5fd); opacity: 0.2; }
+
+.footer {
+  background: var(--bg);
+  color: #9ca3af;
+  text-align: center;
+  padding: 40px 28px;
+  font-size: 13px;
+  border-top: 1px solid #1f2937;
+}
+
+.footer strong { color: #e5e7eb; }
+
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .chapter { width: min(100vw - 24px, 100%); padding: 36px 0; }
+  .cgrid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="https://idirak.com" class="site-header-logo">
+    <img src="https://idirak.com/assets/brainwave.svg" alt="Idirak">
+  </a>
+  <a href="https://idirak.com/articles" class="site-header-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+    ماقالىلەر
+  </a>
+</header>
+
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-panel">
+      <div class="hero-badge">// xAI · GROK · OPEN SOURCE</div>
+      <h1>Grok & xAI</h1>
+      <h2>ئېلون ماسكنىڭ سۈنئىي ئىدراك شىركىتى</h2>
+      <p class="hero-desc">xAI بولسا 2023-يىلى ئېلون ماسك تەرىپىدىن قۇرۇلغان AI شىركىتى. Grok ئۇلارنىڭ ئاساسىي مودېلى بولۇپ، X (Twitter) بىلەن چوڭقۇر بىرلەشتۈرۈلگەن. مودېل ئوچۇق مەنبە قىلىنغان ۋە «چۈشىنىش» گە ئەھمىيەت بېرىدۇ.</p>
+      <div class="pills">
+        <span class="pill">01 — xAI ھەققىدە</span>
+        <span class="pill">02 — Grok مودېللىرى</span>
+        <span class="pill">03 — X Integration</span>
+        <span class="pill">04 — ئوچۇق مەنبە</span>
+        <span class="pill">05 — مۇقايىسە</span>
+      </div>
+    </div>
+
+    <div class="grok-board">
+      <div class="board-head">
+        <div class="dot dot-a"></div>
+        <div class="dot dot-b"></div>
+        <div class="dot dot-c"></div>
+        <div class="board-title">grok.x.ai</div>
+      </div>
+      <div class="grok-demo">
+        <div class="grok-logo">
+          <span class="grok-icon">🤖</span>
+          <span class="grok-text">GROK</span>
+        </div>
+        <div class="grok-features">
+          <div class="feature-item"><span class="feature-icon">✓</span>X (Twitter) real-time</div>
+          <div class="feature-item"><span class="feature-icon">✓</span>ھازىل ۋە wit</div>
+          <div class="feature-item"><span class="feature-icon">✓</span>ئوچۇق مەنبە مودېل</div>
+          <div class="feature-item"><span class="feature-icon">✓</span>رەسىم ھاسىللاش</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</div>
+
+<div class="page">
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">01</div>
+    <div>
+      <div class="chap-title">xAI دېگەن نېمە؟</div>
+      <div class="chap-en">What Is xAI?</div>
+      <div class="chap-desc">ئېلون ماسكنىڭ AI شىركىتى</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>xAI</strong> — 2023-يىلى 12-ئىيۇلدا ئېلون ماسك تەرىپىدىن قۇرۇلغان سۈنئىي ئىدراك شىركىتى. نىشانى «ئالەمنىڭ ھەقىقىي تەبىئىتىنى چۈشىنىش» (understand the true nature of the universe). DeepMind، OpenAI ۋە Google دىن كەلگەن مۇتەخەسسىسلەردىن تەشكىللەنگەن.
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Mission</div>
+      <div class="c-en">Truth-Seeking AI</div>
+      <div class="c-title">ھەقىقەت ئىزدىگۈچى</div>
+      <div class="c-desc">xAI نىڭ نىشانى ئەڭ ھەقىقىي ۋە پايدىلىق AI قۇرۇش. سىياسىي تەرەپكەشلىك ياكى censorship ئاز.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Funding</div>
+      <div class="c-en">$6B+ Raised</div>
+      <div class="c-title">مايە سېلىش</div>
+      <div class="c-desc">6 مىليارد دوللاردىن ئارتۇق مايە يىغدى. ئەڭ تېز ئېشىۋاتقان AI شىركەتلىرىنىڭ بىرى.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Team</div>
+      <div class="c-en">Elite Researchers</div>
+      <div class="c-title">گۇرۇپپا</div>
+      <div class="c-desc">DeepMind، OpenAI، Google Research دىن كەلگەن تەتقىقاتچىلار. AlphaCode، GPT ئىشلىگۈچىلەر.</div>
+    </div>
+    <div class="cc c4">
+      <div class="ctag t4">Integration</div>
+      <div class="c-en">X Platform</div>
+      <div class="c-title">X بىرلەشتۈرۈش</div>
+      <div class="c-desc">X (Twitter) بىلەن چوڭقۇر بىرلەشتۈرۈلگەن. Real-time سوشىيال مېدىيا سانلىق مەلۇماتى.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">02</div>
+    <div>
+      <div class="chap-title">Grok مودېللىرى</div>
+      <div class="chap-en">Grok Model Family</div>
+      <div class="chap-desc">Grok-1، Grok-2 ۋە كېيىنكى نەسىللەر</div>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>مودېل</th><th>چىقىرىلغان ۋاقتى</th><th>پارامېتىر</th><th>ئالاھىدىلىكى</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">Grok-1</td><td class="tu">2023-نويابىر</td><td class="td">314B MoE</td><td><span class="tag tg-b">ئاساسىي مودېل</span></td></tr>
+      <tr><td class="tn">Grok-1.5</td><td class="tu">2024-مارت</td><td class="td">ياخشىلانغان</td><td><span class="tag tg-g">Vision قوشۇلدى</span></td></tr>
+      <tr><td class="tn">Grok-2</td><td class="tu">2024-ئاۋغۇست</td><td class="td">چوڭراق</td><td><span class="tag tg-g">SOTA سەۋىيە</span></td></tr>
+      <tr><td class="tn">Grok-3</td><td class="tu">2026</td><td class="td">ئەڭ چوڭ</td><td><span class="tag tg-y">يېڭى نەسىل</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="hl">
+    <strong>Grok-1</strong> دۇنيادىكى ئەڭ چوڭ ئوچۇق مەنبە LLM (314 مىليارد پارامېتىر، MoE). Apache 2.0 لىتسېنزىيىسى بىلەن ئېلان قىلىنغان.
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">03</div>
+    <div>
+      <div class="chap-title">Grok ئالاھىدىلىكلىرى</div>
+      <div class="chap-en">Key Features</div>
+      <div class="chap-desc">Grok نى باشقا مودېللاردىن ئايرىدىغان ئىقتىدارلار</div>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Feature</div>
+      <div class="c-en">Real-time X Data</div>
+      <div class="c-title">X سانلىق مەلۇماتى</div>
+      <div class="c-desc">X (Twitter) دىكى ئەڭ يېڭى مەزمۇنلارنى real-time كۆرەلەيدۇ. يېڭىلىقلار ۋە trend ھەققىدە بىلىدۇ.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Feature</div>
+      <div class="c-en">Wit & Humor</div>
+      <div class="c-title">ھازىل ۋە زەرىپلىك</div>
+      <div class="c-desc">باشقا مودېللاردىن پەرقلىق، Grok ھازىل قىلىدۇ ۋە «سارت» جاۋابلار بېرىدۇ.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Feature</div>
+      <div class="c-en">Image Generation</div>
+      <div class="c-title">رەسىم ھاسىللاش</div>
+      <div class="c-desc">Aurora ماتورى بىلەن رەسىم ھاسىللاش. X Premium+ دا ئىشلەتكىلى بولىدۇ.</div>
+    </div>
+    <div class="cc c4">
+      <div class="ctag t4">Feature</div>
+      <div class="c-en">Less Censorship</div>
+      <div class="c-title">ئاز چەكلىمە</div>
+      <div class="c-desc">باشقا AI لاردىن ئاز censorship. «ھەقىقەتنى ئىزدەش» پرىنسىپى.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">04</div>
+    <div>
+      <div class="chap-title">ئوچۇق مەنبە ئىستراتېگىيىسى</div>
+      <div class="chap-en">Open Source Strategy</div>
+      <div class="chap-desc">Grok-1 نى ئوچۇق مەنبە قىلىش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>2024-يىلى مارتتا</strong> xAI Grok-1 مودېلىنى ئوچۇق مەنبە قىلدى. 314 مىليارد پارامېتىر، MoE ئارخېتېكتۇرىسى، Apache 2.0 لىتسېنزىيىسى. بۇ ئەڭ چوڭ ئوچۇق مەنبە LLM.
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">License</div>
+      <div class="c-en">Apache 2.0</div>
+      <div class="c-title">ئەركىن لىتسېنزىيە</div>
+      <div class="c-desc">تىجارەت ئىشلىتىشكە بولىدۇ. ئۆزگەرتىش ۋە تارقىتىشقا بولىدۇ.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Architecture</div>
+      <div class="c-en">Mixture of Experts</div>
+      <div class="c-title">MoE ئارخېتېكتۇرىسى</div>
+      <div class="c-desc">314B پارامېتىر، ئەمما ھەر قېتىم 25% نىلا ئاكتىپلاشتۇرىدۇ. ئۈنۈملۈك.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">05</div>
+    <div>
+      <div class="chap-title">باشقا مودېللار بىلەن مۇقايىسە</div>
+      <div class="chap-en">Comparison</div>
+      <div class="chap-desc">GPT-4، Claude ۋە Grok</div>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>ئۆلچەم</th><th>Grok-2</th><th>GPT-4</th><th>Claude 3.5</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">Real-time</td><td class="tu">X integration</td><td class="td">Browse (Plus)</td><td class="td">يوق</td></tr>
+      <tr><td class="tn">ھازىل</td><td class="tu">كۈچلۈك</td><td class="td">ئاز</td><td class="td">ئوتتۇرا</td></tr>
+      <tr><td class="tn">ئوچۇق مەنبە</td><td class="tu">Grok-1 ھەئە</td><td class="td">يوق</td><td class="td">يوق</td></tr>
+      <tr><td class="tn">رەسىم ھاسىللاش</td><td class="tu">Aurora</td><td class="td">DALL-E</td><td class="td">يوق</td></tr>
+      <tr><td class="tn">باھا</td><td class="tu">X Premium+</td><td class="td">ChatGPT Plus</td><td class="td">Claude Pro</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hl">
+    <strong>قاچان Grok تاللاش:</strong> X سانلىق مەلۇماتىغا real-time زىيارەت لازىم بولغاندا. ھازىل ۋە ئەركىن سۆھبەت خالىغاندا. ئوچۇق مەنبە LLM لازىم بولغاندا.
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p style="font-family:var(--mono);font-size:11px;margin-bottom:10px;">// Grok_Guide v1.0 | idirak.com | 2026</p>
+  <p>تۈزگۈچى: <strong>سۈنئىي ئىدراك</strong> — <strong>idirak.com</strong> ئۈچۈن Grok & xAI ئۇيغۇرچە قوللانمىسى</p>
+  <p style="margin-top:8px;">xAI · Grok · Open Source · X Integration</p>
+</div>
+
+<script defer src="/articles/article-enhance.js?v=20260405-dark-contrast"></script>
+</body>
+</html>

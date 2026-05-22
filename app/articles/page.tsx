@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, type CSSProperties } from "react";
+import { useSyncExternalStore, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
@@ -18,6 +18,7 @@ import {
   Cpu,
   Database,
   Globe,
+  Search,
   Shield,
   Smartphone,
   Zap,
@@ -32,6 +33,7 @@ interface ArticleData {
   description: { uy: string; en: string };
   category: { uy: string; en: string };
   icon: string;
+  logo?: string;
   date: string;
 }
 
@@ -69,7 +71,7 @@ const articlesCollectionJsonLd = {
     itemListElement: articles.map((article, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${ARTICLES_URL}/${article.id}`,
+      url: `${ARTICLES_URL}/${article.file}`,
       item: {
         "@type": "Article",
         headline: article.title.en,
@@ -303,18 +305,84 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-pink-400/20 bg-pink-400/10 text-pink-200",
     glow: "linear-gradient(135deg, rgba(255, 0, 110, 0.18), transparent 50%)",
   },
+  "mcp-model-context-protocol": {
+    badgeClass: "border-purple-400/25 bg-purple-400/10 text-purple-200",
+    iconClass: "from-purple-400 to-fuchsia-400",
+    lineClass: "from-purple-400 via-fuchsia-400 to-pink-300",
+    chipClass: "border-purple-400/20 bg-purple-400/10 text-purple-200",
+    glow: "linear-gradient(135deg, rgba(168, 85, 247, 0.18), transparent 50%)",
+  },
+  "google-gemini": {
+    badgeClass: "border-blue-400/25 bg-blue-400/10 text-blue-200",
+    iconClass: "from-blue-400 via-red-400 to-yellow-400",
+    lineClass: "from-blue-400 via-red-400 to-green-400",
+    chipClass: "border-blue-400/20 bg-blue-400/10 text-blue-200",
+    glow: "linear-gradient(135deg, rgba(66, 133, 244, 0.18), transparent 50%)",
+  },
+  "open-source-llms": {
+    badgeClass: "border-orange-400/25 bg-orange-400/10 text-orange-200",
+    iconClass: "from-orange-400 to-amber-400",
+    lineClass: "from-orange-400 via-amber-400 to-yellow-300",
+    chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
+    glow: "linear-gradient(135deg, rgba(249, 115, 22, 0.18), transparent 50%)",
+  },
+  "ai-safety-alignment": {
+    badgeClass: "border-red-400/25 bg-red-400/10 text-red-200",
+    iconClass: "from-red-400 to-rose-400",
+    lineClass: "from-red-400 via-rose-400 to-orange-300",
+    chipClass: "border-red-400/20 bg-red-400/10 text-red-200",
+    glow: "linear-gradient(135deg, rgba(239, 68, 68, 0.18), transparent 50%)",
+  },
+  "perplexity-ai": {
+    badgeClass: "border-teal-400/25 bg-teal-400/10 text-teal-200",
+    iconClass: "from-teal-400 to-cyan-400",
+    lineClass: "from-teal-400 via-cyan-400 to-emerald-300",
+    chipClass: "border-teal-400/20 bg-teal-400/10 text-teal-200",
+    glow: "linear-gradient(135deg, rgba(20, 184, 166, 0.18), transparent 50%)",
+  },
+  "grok-xai": {
+    badgeClass: "border-sky-400/25 bg-sky-400/10 text-sky-200",
+    iconClass: "from-sky-400 to-blue-400",
+    lineClass: "from-sky-400 via-blue-400 to-indigo-300",
+    chipClass: "border-sky-400/20 bg-sky-400/10 text-sky-200",
+    glow: "linear-gradient(135deg, rgba(56, 189, 248, 0.18), transparent 50%)",
+  },
+  "ai-search-engines": {
+    badgeClass: "border-violet-400/25 bg-violet-400/10 text-violet-200",
+    iconClass: "from-violet-400 to-purple-400",
+    lineClass: "from-violet-400 via-purple-400 to-fuchsia-300",
+    chipClass: "border-violet-400/20 bg-violet-400/10 text-violet-200",
+    glow: "linear-gradient(135deg, rgba(139, 92, 246, 0.18), transparent 50%)",
+  },
 };
 
 export default function ArticlesPage() {
   const { language } = useLanguage();
+  const [searchQuery, setSearchQuery] = useState("");
   const pageTheme = useSyncExternalStore(
     subscribeToArticleTheme,
     getArticleThemeSnapshot,
     () => "dark"
   );
-  const featured = articles[0];
-  const remainingArticles = articles.slice(1);
-  const spotlightArticles = articles.slice(0, 3);
+
+  // Filter articles based on search query
+  const filteredArticles = articles.filter((article) => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase();
+    return (
+      article.title.uy.toLowerCase().includes(query) ||
+      article.title.en.toLowerCase().includes(query) ||
+      article.description.uy.toLowerCase().includes(query) ||
+      article.description.en.toLowerCase().includes(query) ||
+      article.category.uy.toLowerCase().includes(query) ||
+      article.category.en.toLowerCase().includes(query) ||
+      article.id.toLowerCase().includes(query)
+    );
+  });
+
+  const featured = filteredArticles[0];
+  const remainingArticles = filteredArticles.slice(1);
+  const spotlightArticles = filteredArticles.slice(0, 3);
   const categories = Array.from(
     new Set(articles.map((article) => article.category[language]))
   );
@@ -350,6 +418,9 @@ export default function ArticlesPage() {
       themeDark: "Dark",
       note:
         "بۇ ماقالە بۆلىكى تېخىمۇ كۆپ مەزمۇن قوشۇشقا ماسلاشتۇرۇلدى: تېز يولباشچى، راھەت ئوقۇش ۋە بىر خىل كۆرۈنۈش تەجرىبىسى.",
+      searchPlaceholder: "AI ئىزدەڭ... (ChatGPT، Claude، Gemini)",
+      noResults: "ماقالە تېپىلمىدى",
+      resultsCount: "نەتىجە",
     },
     en: {
       kicker: "",
@@ -376,6 +447,9 @@ export default function ArticlesPage() {
       themeDark: "Dark",
       note:
         "This article section is now set up to scale with more content while keeping the reading experience consistent and clean.",
+      searchPlaceholder: "Search AI... (ChatGPT, Claude, Gemini)",
+      noResults: "No articles found",
+      resultsCount: "results",
     },
   }[language];
 
@@ -469,6 +543,34 @@ export default function ArticlesPage() {
                           </span>
                         ))}
                       </div>
+
+                      <div className="mt-8">
+                        <div className={styles.searchContainer}>
+                          <Search className={styles.searchIcon} />
+                          <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder={content.searchPlaceholder}
+                            className={styles.searchInput}
+                          />
+                          {searchQuery && (
+                            <button
+                              type="button"
+                              onClick={() => setSearchQuery("")}
+                              className={styles.searchClear}
+                              aria-label="Clear search"
+                            >
+                              ×
+                            </button>
+                          )}
+                        </div>
+                        {searchQuery && (
+                          <div className={styles.searchResults}>
+                            {filteredArticles.length} {content.resultsCount}
+                          </div>
+                        )}
+                      </div>
                     </div>
 
                     <div className={styles.heroPanel}>
@@ -485,14 +587,22 @@ export default function ArticlesPage() {
                           return (
                             <Link
                               key={article.id}
-                              href={`/articles/${article.id}`}
+                              href={`/articles/${article.file}`}
                               className={styles.panelItem}
                             >
                               <div className="flex items-start gap-4">
                                 <div
                                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
                                 >
-                                  <Icon className="h-5 w-5 text-n-8" />
+                                  {article.logo ? (
+                                    <img
+                                      src={article.logo}
+                                      alt={article.title.en}
+                                      className="h-5 w-5"
+                                    />
+                                  ) : (
+                                    <Icon className="h-5 w-5 text-n-8" />
+                                  )}
                                 </div>
 
                                 <div className="min-w-0 flex-1">
@@ -525,31 +635,40 @@ export default function ArticlesPage() {
                 </div>
               </ScrollReveal>
 
-              <ScrollReveal delay={80}>
-                <FeaturedArticleCard
-                  article={featured}
-                  queueArticles={remainingArticles.slice(0, 3)}
-                  language={language}
-                  content={content}
-                />
-              </ScrollReveal>
-
-              <div className="mt-8 grid gap-6 lg:grid-cols-2">
-                {remainingArticles.map((article, index) => (
-                  <ScrollReveal
-                    key={article.id}
-                    delay={120 + index * 70}
-                    direction={index % 2 === 0 ? "up" : "left"}
-                  >
-                    <ArticleCard
-                      article={article}
+              {filteredArticles.length > 0 ? (
+                <>
+                  <ScrollReveal delay={80}>
+                    <FeaturedArticleCard
+                      article={featured}
+                      queueArticles={remainingArticles.slice(0, 3)}
                       language={language}
-                      liveLabel={content.liveLabel}
-                      staticLabel={content.staticLabel}
+                      content={content}
                     />
                   </ScrollReveal>
-                ))}
-              </div>
+
+                  <div className="mt-8 grid gap-6 lg:grid-cols-2">
+                    {remainingArticles.map((article, index) => (
+                      <ScrollReveal
+                        key={article.id}
+                        delay={120 + index * 70}
+                        direction={index % 2 === 0 ? "up" : "left"}
+                      >
+                        <ArticleCard
+                          article={article}
+                          language={language}
+                          liveLabel={content.liveLabel}
+                          staticLabel={content.staticLabel}
+                        />
+                      </ScrollReveal>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <div className={styles.noResults}>
+                  <Search className="h-12 w-12 text-n-4" />
+                  <p className={styles.noResultsText}>{content.noResults}</p>
+                </div>
+              )}
 
               <div className={styles.bottomNote}>
                 <p className={styles.noteText}>{content.note}</p>
@@ -587,7 +706,7 @@ function FeaturedArticleCard({
 
   return (
     <Link
-      href={`/articles/${article.id}`}
+      href={`/articles/${article.file}`}
       className={`group mt-10 block ${styles.featureCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
@@ -606,7 +725,15 @@ function FeaturedArticleCard({
             <div
               className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.4rem] bg-gradient-to-br ${theme.iconClass}`}
             >
-              <Icon className="h-7 w-7 text-n-8" />
+              {article.logo ? (
+                <img
+                  src={article.logo}
+                  alt={article.title.en}
+                  className="h-7 w-7"
+                />
+              ) : (
+                <Icon className="h-7 w-7 text-n-8" />
+              )}
             </div>
 
             <div className="min-w-0">
@@ -688,7 +815,7 @@ function ArticleCard({
 
   return (
     <Link
-      href={`/articles/${article.id}`}
+      href={`/articles/${article.file}`}
       className={`group block ${styles.articleCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
@@ -698,7 +825,15 @@ function ArticleCard({
         <div
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
         >
-          <Icon className="h-5 w-5 text-n-8" />
+          {article.logo ? (
+            <img
+              src={article.logo}
+              alt={article.title.en}
+              className="h-5 w-5"
+            />
+          ) : (
+            <Icon className="h-5 w-5 text-n-8" />
+          )}
         </div>
 
         <div className="flex flex-wrap justify-end gap-2">

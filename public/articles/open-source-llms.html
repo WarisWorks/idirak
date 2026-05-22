@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama | Idirak</title>
+<!-- ARTICLE SEO START -->
+<meta name="description" content="DeepSeek، Qwen، Llama، Mistral قاتارلىق ئوچۇق مەنبە LLM لار ھەققىدە تولۇق ئۇيغۇرچە قوللانما. Open-source AI models, deployment, fine-tuning guide in Uyghur.">
+<meta name="keywords" content="DeepSeek, Qwen, Llama, Mistral, open source LLM, AI models, سۈنئىي ئىدراك, ئوچۇق مەنبە, ئۇيغۇرچە, Uyghur AI, Idirak">
+<meta name="author" content="Idirak">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://idirak.com/articles/open-source-llms.html">
+<meta property="og:title" content="ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama">
+<meta property="og:description" content="ئوچۇق مەنبە LLM لار ھەققىدە تولۇق ئۇيغۇرچە قوللانما.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://idirak.com/articles/open-source-llms.html">
+<meta property="og:site_name" content="Idirak">
+<meta property="og:locale" content="ug">
+<meta property="og:image" content="https://idirak.com/og-image.svg">
+<meta property="og:image:alt" content="Open Source LLMs">
+<meta property="article:published_time" content="2026-04-01">
+<meta property="article:section" content="AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama">
+<meta name="twitter:description" content="ئوچۇق مەنبە LLM لار ھەققىدە تولۇق ئۇيغۇرچە قوللانما.">
+<meta name="twitter:image" content="https://idirak.com/og-image.svg">
+<script id="article-seo-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama","name":"ئوچۇق مەنبە LLM لار","alternateName":"Open Source LLMs Guide","description":"DeepSeek، Qwen، Llama، Mistral قاتارلىق ئوچۇق مەنبە LLM لار ھەققىدە تولۇق ئۇيغۇرچە قوللانما.","url":"https://idirak.com/articles/open-source-llms.html","mainEntityOfPage":"https://idirak.com/articles/open-source-llms.html","inLanguage":"ug","datePublished":"2026-04-01","dateModified":"2026-04-01","articleSection":"AI","author":{"@type":"Organization","name":"Idirak","url":"https://idirak.com"},"publisher":{"@type":"Organization","name":"Idirak","url":"https://idirak.com","logo":{"@type":"ImageObject","url":"https://idirak.com/og-image.svg"}},"image":["https://idirak.com/og-image.svg"],"isPartOf":{"@type":"WebSite","name":"Idirak","url":"https://idirak.com"}}</script>
+<script id="article-breadcrumb-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Idirak","item":"https://idirak.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://idirak.com/articles"},{"@type":"ListItem","position":3,"name":"Open Source LLMs","item":"https://idirak.com/articles/open-source-llms.html"}]}</script>
+<!-- ARTICLE SEO END -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/articles/article-enhance.css?v=20260405-dark-contrast">
+<style>
+@font-face {
+  font-family: "ALKATIP Basma";
+  src: url("/fonts/ALKATIP Basma.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --article-accent: #f97316;
+  --bg: #0f0a07;
+  --surf: #1c1410;
+  --card: #2a1f18;
+  --card2: #3d2e24;
+  --border: #5c453a;
+  --border2: #7a5c4d;
+  --orange: #f97316;
+  --amber: #f59e0b;
+  --yellow: #eab308;
+  --red: #ef4444;
+  --white: #fef7f0;
+  --muted: #a8998f;
+  --muted2: #d6cdc6;
+  --paper: #fefbf6;
+  --ink: #1c1410;
+  --mborder: #e8e0d8;
+  --mmuted: #6b5c52;
+  --mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "ALKATIP Basma", "Alkatip Basma", "Cairo", "Amiri", serif;
+  background: var(--bg);
+  color: var(--white);
+  direction: rtl;
+  line-height: 1.88;
+  font-size: 15px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #0a0705;
+  border-bottom: 1px solid rgba(249, 115, 22, 0.12);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.site-header-logo img {
+  height: 32px;
+  width: auto;
+}
+
+.site-header-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(249, 115, 22, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  border-radius: 8px;
+  color: #fdba74;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-family: "ALKATIP Basma", "Alkatip Basma", "Cairo", "Amiri", serif;
+}
+
+.site-header-back:hover {
+  background: rgba(249, 115, 22, 0.16);
+  border-color: rgba(249, 115, 22, 0.42);
+}
+
+.site-header-back svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(180deg);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 88px 28px 118px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 38% at 18% 18%, rgba(249, 115, 22, 0.18) 0%, transparent 58%),
+    radial-gradient(ellipse 48% 34% at 84% 76%, rgba(245, 158, 11, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(234, 179, 8, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #0f0a07 0%, #1c1410 42%, #2a1f18 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(249, 115, 22, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 115, 22, 0.04) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.hero-panel {
+  padding-inline: 10px;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(249, 115, 22, 0.28);
+  background: rgba(249, 115, 22, 0.08);
+  color: #fdba74;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.12;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fef7f0 10%, #f97316 50%, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h2 {
+  font-size: clamp(13px, 2vw, 18px);
+  font-weight: 400;
+  color: var(--muted2);
+  margin-bottom: 24px;
+  font-family: var(--mono);
+}
+
+.hero-desc {
+  max-width: 58ch;
+  color: #d6cdc6;
+  font-size: 17px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  background: rgba(28, 20, 16, 0.8);
+  color: #fed7aa;
+  font-size: 12px;
+}
+
+.models-board {
+  position: relative;
+  border-radius: 22px;
+  padding: 22px;
+  border: 1px solid rgba(249, 115, 22, 0.16);
+  background: rgba(15, 10, 7, 0.84);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.board-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot-a { background: #ef4444; }
+.dot-b { background: #f59e0b; }
+.dot-c { background: #22c55e; }
+
+.board-title {
+  margin-inline-start: auto;
+  color: #fdba74;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.board-models {
+  display: grid;
+  gap: 10px;
+}
+
+.model-card {
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(249, 115, 22, 0.15);
+  background: linear-gradient(180deg, rgba(42, 31, 24, 0.96), rgba(28, 20, 16, 0.96));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.model-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: var(--mono);
+}
+
+.model-icon.deepseek { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+.model-icon.qwen { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; }
+.model-icon.llama { background: linear-gradient(135deg, #0ea5e9, #0284c7); color: white; }
+.model-icon.mistral { background: linear-gradient(135deg, #f97316, #ea580c); color: white; }
+
+.model-info {
+  flex: 1;
+}
+
+.model-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+}
+
+.model-desc {
+  font-size: 11px;
+  color: #a8998f;
+  font-family: var(--mono);
+}
+
+.board-foot {
+  margin-top: 14px;
+  border-top: 1px solid rgba(249, 115, 22, 0.12);
+  padding-top: 12px;
+  color: #a8998f;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.hero-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  background: var(--paper);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.page {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.chapter {
+  width: min(1100px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.chap-hdr {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.chap-num {
+  flex-shrink: 0;
+  min-width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: var(--mono);
+}
+
+.chap-title {
+  font-size: 35px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.chap-en {
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-family: var(--mono);
+  color: #ea580c;
+  margin-bottom: 7px;
+  direction: ltr;
+  text-align: left;
+}
+
+.chap-desc {
+  font-size: 15px;
+  color: var(--mmuted);
+}
+
+.hl {
+  border: 1px solid var(--mborder);
+  background: linear-gradient(135deg, #fff7ed, #fffbeb);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: #9a3412;
+}
+
+.cgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cc {
+  background: white;
+  border: 1px solid var(--mborder);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+}
+
+.c1::before { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+.c2::before { background: linear-gradient(90deg, #8b5cf6, #6d28d9); }
+.c3::before { background: linear-gradient(90deg, #0ea5e9, #0284c7); }
+.c4::before { background: linear-gradient(90deg, #f97316, #ea580c); }
+.c5::before { background: linear-gradient(90deg, #22c55e, #16a34a); }
+.c6::before { background: linear-gradient(90deg, #ec4899, #db2777); }
+
+.ctag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.t1 { background: #dbeafe; color: #1e40af; }
+.t2 { background: #ede9fe; color: #5b21b6; }
+.t3 { background: #e0f2fe; color: #0369a1; }
+.t4 { background: #ffedd5; color: #c2410c; }
+.t5 { background: #dcfce7; color: #166534; }
+.t6 { background: #fce7f3; color: #9d174d; }
+
+.c-en {
+  font-size: 10.5px;
+  direction: ltr;
+  font-family: var(--mono);
+  color: var(--mmuted);
+  margin-bottom: 4px;
+}
+
+.c-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.c-desc {
+  font-size: 13px;
+  color: var(--mmuted);
+  line-height: 1.78;
+}
+
+.code-wrap {
+  margin-bottom: 24px;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1c1410;
+  border-radius: 12px 12px 0 0;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-bottom: none;
+}
+
+.code-lang {
+  font-size: 10px;
+  font-weight: 700;
+  color: #f97316;
+  font-family: var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.code-file {
+  font-size: 10px;
+  color: #a8998f;
+  font-family: var(--mono);
+  direction: ltr;
+}
+
+pre {
+  background: #0f0a07;
+  border: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+  padding: 20px 22px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.82;
+  color: #d6cdc6;
+  margin: 0;
+}
+
+.kw { color: #f97316; }
+.fn { color: #f59e0b; }
+.cl { color: #eab308; }
+.st { color: #fef7f0; }
+.cm { color: #7a5c4d; font-style: italic; }
+.nm { color: #fdba74; }
+.ok { color: #22c55e; }
+
+h3.sub {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  margin: 26px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+h3.sub::before {
+  content: ">";
+  display: inline-block;
+  color: #ea580c;
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  margin-bottom: 22px;
+}
+
+.tbl thead {
+  background: var(--ink);
+  color: white;
+}
+
+.tbl thead th {
+  padding: 12px 16px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.tbl td {
+  padding: 11px 16px;
+  font-size: 13px;
+  vertical-align: middle;
+  border-bottom: 1px solid #e8e0d8;
+}
+
+.tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tn {
+  font-weight: 700;
+  color: #ea580c;
+  direction: ltr;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.tu {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.td {
+  color: var(--mmuted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.tg-g { background: #dcfce7; color: #166534; }
+.tg-y { background: #fef9c3; color: #854d0e; }
+.tg-r { background: #fee2e2; color: #991b1b; }
+.tg-b { background: #dbeafe; color: #1e40af; }
+.tg-o { background: #ffedd5; color: #c2410c; }
+
+.sep {
+  height: 5px;
+  background: linear-gradient(90deg, #f97316, #f59e0b, #eab308, #22c55e);
+  opacity: 0.2;
+}
+
+.footer {
+  background: var(--bg);
+  color: #a8998f;
+  text-align: center;
+  padding: 40px 28px;
+  font-size: 13px;
+  border-top: 1px solid #2a1f18;
+}
+
+.footer strong {
+  color: #d6cdc6;
+}
+
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    order: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .chapter { width: min(100vw - 24px, 100%); padding: 36px 0; }
+  .cgrid { grid-template-columns: 1fr; }
+  pre { font-size: 11.5px; }
+  .site-header { padding-inline: 14px; }
+  .hero { padding-inline: 16px; }
+  .hero-desc { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="https://idirak.com" class="site-header-logo">
+    <img src="https://idirak.com/assets/brainwave.svg" alt="Idirak">
+  </a>
+  <a href="https://idirak.com/articles" class="site-header-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+    ماقالىلەر
+  </a>
+</header>
+
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-panel">
+      <div class="hero-badge">// OPEN SOURCE · FREE · SELF-HOST</div>
+      <h1>ئوچۇق مەنبە LLM لار</h1>
+      <h2>DeepSeek، Qwen، Llama، Mistral — ئەركىنلىك بىلەن ئىشلىتىڭ</h2>
+      <p class="hero-desc">ئوچۇق مەنبە LLM لار AI نى دېموكراتىيەلەشتۈردى. ئۆز مۇلازىمېتىرىڭىزدا ئىجرا قىلىڭ، fine-tune قىلىڭ، ئۆزگەرتىڭ. بۇ ماقالىدە DeepSeek، Qwen، Llama ۋە Mistral نىڭ قابىلىيەتلىرى، deployment ئۇسۇللىرى ۋە ئەمەلىي كود مىساللىرى بار.</p>
+      <div class="pills">
+        <span class="pill">01 — نېمىشقا ئوچۇق</span>
+        <span class="pill">02 — DeepSeek</span>
+        <span class="pill">03 — Qwen</span>
+        <span class="pill">04 — Llama</span>
+        <span class="pill">05 — Mistral</span>
+        <span class="pill">06 — Deployment</span>
+        <span class="pill">07 — Fine-tuning</span>
+      </div>
+    </div>
+
+    <div class="models-board">
+      <div class="board-head">
+        <div class="dot dot-a"></div>
+        <div class="dot dot-b"></div>
+        <div class="dot dot-c"></div>
+        <div class="board-title">open-models</div>
+      </div>
+      <div class="board-models">
+        <div class="model-card">
+          <div class="model-icon deepseek">DS</div>
+          <div class="model-info">
+            <div class="model-name">DeepSeek</div>
+            <div class="model-desc">reasoning، code، R1 MoE</div>
+          </div>
+        </div>
+        <div class="model-card">
+          <div class="model-icon qwen">QW</div>
+          <div class="model-info">
+            <div class="model-name">Qwen</div>
+            <div class="model-desc">Alibaba، multilingual، vision</div>
+          </div>
+        </div>
+        <div class="model-card">
+          <div class="model-icon llama">LL</div>
+          <div class="model-info">
+            <div class="model-name">Llama</div>
+            <div class="model-desc">Meta، general purpose</div>
+          </div>
+        </div>
+        <div class="model-card">
+          <div class="model-icon mistral">MI</div>
+          <div class="model-info">
+            <div class="model-name">Mistral</div>
+            <div class="model-desc">France، efficient، MoE</div>
+          </div>
+        </div>
+      </div>
+      <div class="board-foot">Download → Deploy → Fine-tune → Own</div>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</div>
+
+<div class="page">
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">01</div>
+    <div>
+      <div class="chap-title">نېمىشقا ئوچۇق مەنبە؟</div>
+      <div class="chap-en">Why Open Source LLMs?</div>
+      <div class="chap-desc">API غا تايانماي، ئۆز AI سىستېمىڭىزنى قۇرۇڭ</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>ئوچۇق مەنبە LLM</strong> لار سىزگە تولۇق كونترول بېرىدۇ. سانلىق مەلۇماتىڭىز ئۆزىڭىزدە قالىدۇ، API چىقىمى يوق، ھەر قانداق مەسىلىگە ماسلاشتۇرالايسىز. كارخانا، تەتقىقاتچى ۋە ياسىغۇچىلار ئۈچۈن ideal.
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Benefit</div>
+      <div class="c-en">Data Privacy</div>
+      <div class="c-title">سانلىق مەلۇمات بىخەتەرلىكى</div>
+      <div class="c-desc">سانلىق مەلۇمات ئۆز مۇلازىمېتىرىڭىزدىن چىقمايدۇ. GDPR، HIPAA تەلەپلىرىگە ماس.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Benefit</div>
+      <div class="c-en">Cost Control</div>
+      <div class="c-title">باھا كونترولى</div>
+      <div class="c-desc">ھەر چاقىرىشقا پۇل تۆلەش ئەمەس، ئۆز hardware ئۈستىدە ئىجرا. يۇقىرى چىقىمدا ئۈنۈملۈك.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Benefit</div>
+      <div class="c-en">Customization</div>
+      <div class="c-title">ماسلاشتۇرۇش</div>
+      <div class="c-desc">Fine-tune قىلىش، ئۆزگەرتىش، ئۆز domain ئۇچۇرىڭىز بىلەن تەربىيىلەش.</div>
+    </div>
+    <div class="cc c4">
+      <div class="ctag t4">Benefit</div>
+      <div class="c-en">No Vendor Lock</div>
+      <div class="c-title">تەمىنلىگۈچىگە باغلانماسلىق</div>
+      <div class="c-desc">API تۆختىسە ياكى باھا ئۆزگەرسە تەسىر قىلمايدۇ. تولۇق ئەركىنلىك.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- IMPORTANT WARNING SECTION -->
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num" style="background: linear-gradient(135deg, #ef4444, #dc2626);">⚠️</div>
+    <div>
+      <div class="chap-title" style="color: #dc2626;">مۇھىم ئاگاھلاندۇرۇش</div>
+      <div class="chap-en" style="color: #ef4444;">Important Privacy & Safety Warning</div>
+      <div class="chap-desc">خىتاي AI مودېللىرى ھەققىدە دىققەت قىلىشقا تېگىشلىك نۇقتىلار</div>
+    </div>
+  </div>
+
+  <div class="hl" style="background: linear-gradient(135deg, #fef2f2, #fee2e2); border-color: #fecaca; color: #991b1b;">
+    <strong style="color: #dc2626;">⚠️ شەخسىي ئىشلىتىش ئۈچۈن تەۋسىيە قىلىنمايدۇ:</strong> DeepSeek، Qwen قاتارلىق خىتاي AI مودېللىرى تېخنىكىلىق جەھەتتە كۈچلۈك بولسىمۇ، <strong>شەخسىي ئىشلىتىش ئۈچۈن تەۋسىيە قىلىنمايدۇ</strong>. بۇ مودېللارنىڭ API لىرى خىتاي مۇلازىمېتىرىدىن ئۆتىدۇ، سانلىق مەلۇماتىڭىز قانداق بىر تەرەپ قىلىنىدىغانلىقى ئېنىق ئەمەس. شەخسىي، مەخپىي ياكى سەزگۈر ئۇچۇرلار ئۈچۈن <strong>ChatGPT، Claude، Gemini</strong> قاتارلىق غەربىي شىركەتلەرنىڭ مودېللىرىنى ئىشلىتىشىڭىزنى تەۋسىيە قىلىمىز.
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">⚠️ Risk</div>
+      <div class="c-en">Data Privacy</div>
+      <div class="c-title">سانلىق مەلۇمات بىخەتەرلىكى</div>
+      <div class="c-desc">API ئارقىلىق ئەۋەتىلگەن سانلىق مەلۇمات خىتاي مۇلازىمېتىرىدىن ئۆتىدۇ. قانداق ساقلىنىدىغانلىقى ياكى ئىشلىتىلىدىغانلىقى ئېنىق ئەمەس.</div>
+    </div>
+    <div class="cc c1">
+      <div class="ctag t1">⚠️ Risk</div>
+      <div class="c-en">Censorship</div>
+      <div class="c-title">چەكلىمە ۋە سانسۈر</div>
+      <div class="c-desc">خىتاي AI مودېللىرى سىياسىي، تارىخىي ۋە بەزى تېمىلاردا چەكلىمىگە ئۇچرايدۇ. جاۋابلار تولۇق ياكى توغرا بولماسلىقى مۇمكىن.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">✓ تەۋسىيە</div>
+      <div class="c-en">Recommended</div>
+      <div class="c-title">شەخسىي ئىشلىتىش ئۈچۈن</div>
+      <div class="c-desc"><strong>ChatGPT (OpenAI)، Claude (Anthropic)، Gemini (Google)</strong> — بۇ مودېللار بىخەتەرلىك، شەخسىيەت قوغداش ۋە شەپپەئىيەتلىك جەھەتتە تېخىمۇ ئىشەنچلىك.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">✓ ئالتەرناتىپ</div>
+      <div class="c-en">Self-Hosted</div>
+      <div class="c-title">يەرلىك ئىجرا قىلىش</div>
+      <div class="c-desc">ئەگەر خىتاي مودېللىرىنى ئىشلىتمەكچى بولسىڭىز، <strong>ئۆز مۇلازىمېتىرىڭىزدا يەرلىك ئىجرا قىلىڭ</strong>. Ollama ياكى vLLM بىلەن API سىز ئىشلىتىڭ.</div>
+    </div>
+  </div>
+
+  <div class="hl" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #bbf7d0; color: #166534;">
+    <strong style="color: #16a34a;">✓ بىخەتەر تاللاش:</strong> كۈندىلىك ئىشلىتىش، شەخسىي سوئاللار ۋە مەخپىي ئۇچۇرلار ئۈچۈن <strong>Claude (claude.ai)</strong> ياكى <strong>ChatGPT (chat.openai.com)</strong> نى ئىشلىتىڭ. بۇ شىركەتلەر سانلىق مەلۇمات بىخەتەرلىكى ۋە شەخسىيەت قوغداش جەھەتتە ئېنىق سىياسەتكە ئىگە.
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">02</div>
+    <div>
+      <div class="chap-title">DeepSeek</div>
+      <div class="chap-en">Reasoning & Coding Champion</div>
+      <div class="chap-desc">خىتايدىن كەلگەن كۈچلۈك ئوچۇق مەنبە مودېل</div>
+    </div>
+  </div>
+
+  <div class="hl" style="background: linear-gradient(135deg, #fef9c3, #fef3c7); border-color: #fde047; color: #854d0e;">
+    <strong>⚠️ ئاگاھلاندۇرۇش:</strong> DeepSeek خىتاي شىركىتى. API ئىشلىتىش ئەمەس، پەقەت يەرلىك ئىجرا قىلىش تەۋسىيە. تۆۋەندىكى ئۇچۇر پەقەت تېخنىكىلىق تونۇشتۇرۇش ئۈچۈن.
+  </div>
+
+  <div class="hl">
+    <strong>DeepSeek</strong> خىتايدىكى AI ستارتاپ تەرىپىدىن قۇرۇلغان. DeepSeek-R1 بولسا reasoning دا GPT-4 ۋە Claude بىلەن رىقابەتلىشەلەيدىغان ئوچۇق مەنبە مودېل. MoE (Mixture of Experts) قۇرۇلمىسى بىلەن ئۈنۈملۈك.
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>مودېل</th><th>ئالاھىدىلىكى</th><th>چوڭلۇقى</th><th>ماس ئىشلار</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">DeepSeek-R1</td><td class="tu">Reasoning، math، coding</td><td class="td">671B MoE</td><td><span class="tag tg-b">complex reasoning</span></td></tr>
+      <tr><td class="tn">DeepSeek-V3</td><td class="tu">General purpose</td><td class="td">671B MoE</td><td><span class="tag tg-g">chat، coding</span></td></tr>
+      <tr><td class="tn">DeepSeek-Coder</td><td class="tu">Code specialized</td><td class="td">33B</td><td><span class="tag tg-o">programming</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">deepseek_example.py</span></div>
+<pre><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+<span class="cm"># DeepSeek API ئىشلىتىش (OpenAI compatible)</span>
+client = OpenAI(
+    api_key=<span class="st">"your-deepseek-key"</span>,
+    base_url=<span class="st">"https://api.deepseek.com"</span>
+)
+
+response = client.chat.completions.<span class="fn">create</span>(
+    model=<span class="st">"deepseek-reasoner"</span>,  <span class="cm"># R1 مودېلى</span>
+    messages=[
+        {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"بۇ ماتېماتىكا مەسىلىسىنى قەدەممۇ-قەدەم ھەل قىل..."</span>}
+    ]
+)
+
+<span class="fn">print</span>(response.choices[<span class="nm">0</span>].message.content)</pre>
+  </div>
+
+  <h3 class="sub">DeepSeek R1 ئالاھىدىلىكى</h3>
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Feature</div>
+      <div class="c-en">Chain of Thought</div>
+      <div class="c-title">قەدەممۇ-قەدەم ئويلاش</div>
+      <div class="c-desc">مۇرەككەپ مەسىلىنى قەدەمگە ئايرىپ ھەل قىلىش. Math، logic ۋە coding دا كۈچلۈك.</div>
+    </div>
+    <div class="cc c5">
+      <div class="ctag t5">Feature</div>
+      <div class="c-en">MoE Architecture</div>
+      <div class="c-title">MoE قۇرۇلمىسى</div>
+      <div class="c-desc">671B پارامېتىر، لېكىن ھەر چاقىرىشتا 37B نىلا ئىشلىتىدۇ. ئۈنۈملۈك.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">03</div>
+    <div>
+      <div class="chap-title">Qwen (通义千问)</div>
+      <div class="chap-en">Alibaba's Multilingual Powerhouse</div>
+      <div class="chap-desc">Alibaba Cloud نىڭ ئوچۇق مەنبە AI مودېلى</div>
+    </div>
+  </div>
+
+  <div class="hl" style="background: linear-gradient(135deg, #fef9c3, #fef3c7); border-color: #fde047; color: #854d0e;">
+    <strong>⚠️ ئاگاھلاندۇرۇش:</strong> Qwen خىتاي شىركىتى Alibaba نىڭ مەھسۇلاتى. API ئىشلىتىش ئەمەس، پەقەت يەرلىك ئىجرا قىلىش تەۋسىيە. تۆۋەندىكى ئۇچۇر پەقەت تېخنىكىلىق تونۇشتۇرۇش ئۈچۈن.
+  </div>
+
+  <div class="hl">
+    <strong>Qwen</strong> Alibaba Cloud تەرىپىدىن قۇرۇلغان. كۆپ تىللىق قوللاش، vision، audio ۋە code قابىلىيەتلىرى بار. Apache 2.0 ئىجازەتنامىسى بىلەن تولۇق ئوچۇق.
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>مودېل</th><th>ئالاھىدىلىكى</th><th>چوڭلۇقى</th><th>ماس ئىشلار</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">Qwen2.5</td><td class="tu">General、multilingual</td><td class="td">0.5B-72B</td><td><span class="tag tg-g">chat، reasoning</span></td></tr>
+      <tr><td class="tn">Qwen2.5-Coder</td><td class="tu">Code specialized</td><td class="td">1.5B-32B</td><td><span class="tag tg-o">programming</span></td></tr>
+      <tr><td class="tn">Qwen2-VL</td><td class="tu">Vision-Language</td><td class="td">2B-72B</td><td><span class="tag tg-b">image understanding</span></td></tr>
+      <tr><td class="tn">Qwen2-Audio</td><td class="tu">Audio understanding</td><td class="td">7B</td><td><span class="tag tg-y">speech، music</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">qwen_local.py</span></div>
+<pre><span class="kw">from</span> transformers <span class="kw">import</span> AutoModelForCausalLM, AutoTokenizer
+
+<span class="cm"># Qwen مودېلىنى يۈكلەش</span>
+model_name = <span class="st">"Qwen/Qwen2.5-7B-Instruct"</span>
+
+tokenizer = AutoTokenizer.<span class="fn">from_pretrained</span>(model_name)
+model = AutoModelForCausalLM.<span class="fn">from_pretrained</span>(
+    model_name,
+    torch_dtype=<span class="st">"auto"</span>,
+    device_map=<span class="st">"auto"</span>
+)
+
+<span class="cm"># سوئال سوراش</span>
+messages = [
+    {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"Python دىكى decorator نى چۈشەندۈر"</span>}
+]
+
+text = tokenizer.<span class="fn">apply_chat_template</span>(messages, tokenize=<span class="kw">False</span>, add_generation_prompt=<span class="kw">True</span>)
+inputs = tokenizer([text], return_tensors=<span class="st">"pt"</span>).<span class="fn">to</span>(model.device)
+
+outputs = model.<span class="fn">generate</span>(**inputs, max_new_tokens=<span class="nm">512</span>)
+<span class="fn">print</span>(tokenizer.<span class="fn">decode</span>(outputs[<span class="nm">0</span>], skip_special_tokens=<span class="kw">True</span>))</pre>
+  </div>
+
+  <h3 class="sub">Qwen ئالاھىدىلىكى</h3>
+  <div class="cgrid">
+    <div class="cc c2">
+      <div class="ctag t2">Feature</div>
+      <div class="c-en">Multilingual</div>
+      <div class="c-title">كۆپ تىللىق</div>
+      <div class="c-desc">ئىنگلىزچە، خىتايچە ۋە باشقا تىللاردا كۈچلۈك. ئازلىق تىللاردا قايتا تەربىيىلىگىلى بولىدۇ.</div>
+    </div>
+    <div class="cc c6">
+      <div class="ctag t6">Feature</div>
+      <div class="c-en">Size Range</div>
+      <div class="c-title">چوڭلۇق تاللاش</div>
+      <div class="c-desc">0.5B دىن 72B گىچە. تېلېفوندىن مۇلازىمېتىرغىچە ماسلاشتۇرغىلى بولىدۇ.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">04</div>
+    <div>
+      <div class="chap-title">Llama</div>
+      <div class="chap-en">Meta's Open Foundation</div>
+      <div class="chap-desc">Meta نىڭ ئوچۇق مەنبە LLM ئائىلىسى</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Llama</strong> Meta تەرىپىدىن قۇرۇلغان، ئوچۇق مەنبە LLM ھەرىكىتىنىڭ ئاساسىي مودېللىرىدىن بىرى. Llama 3 ئۆلچەمدە state-of-the-art سەۋىيىسىگە يەتتى. كۆپ قۇرۇلما ۋە قوراللار Llama ئۈستىگە قۇرۇلغان.
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>مودېل</th><th>ئالاھىدىلىكى</th><th>چوڭلۇقى</th><th>ماس ئىشلار</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">Llama 3.3</td><td class="tu">Latest، general</td><td class="td">70B</td><td><span class="tag tg-g">production ready</span></td></tr>
+      <tr><td class="tn">Llama 3.2</td><td class="tu">Vision، edge</td><td class="td">1B-90B</td><td><span class="tag tg-b">multimodal</span></td></tr>
+      <tr><td class="tn">Llama 3.1</td><td class="tu">Long context</td><td class="td">8B-405B</td><td><span class="tag tg-o">128K context</span></td></tr>
+      <tr><td class="tn">Code Llama</td><td class="tu">Code specialized</td><td class="td">7B-70B</td><td><span class="tag tg-y">programming</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">BASH</span><span class="code-file">ollama_llama.sh</span></div>
+<pre><span class="cm"># Ollama بىلەن Llama نى ئىجرا قىلىش</span>
+ollama pull llama3.3
+
+<span class="cm"># سۆھبەت باشلاش</span>
+ollama run llama3.3
+
+<span class="cm"># API سۈپىتىدە ئىشلىتىش</span>
+curl http://localhost:11434/api/generate -d '{
+  "model": "llama3.3",
+  "prompt": "Explain quantum computing"
+}'</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">05</div>
+    <div>
+      <div class="chap-title">Mistral</div>
+      <div class="chap-en">European Efficiency</div>
+      <div class="chap-desc">فرانسىيەدىن كەلگەن ئۈنۈملۈك مودېللار</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Mistral AI</strong> فرانسىيە ستارتاپى. ئۈنۈملۈك، تېز مودېللار بىلەن تونۇلغان. Mixtral MoE قۇرۇلمىسى بىلەن يۇقىرى سۈپەتنى تۆۋەن باھادا تەمىنلەيدۇ.
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>مودېل</th><th>ئالاھىدىلىكى</th><th>چوڭلۇقى</th><th>ماس ئىشلار</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">Mistral Large</td><td class="tu">Flagship</td><td class="td">123B</td><td><span class="tag tg-b">enterprise</span></td></tr>
+      <tr><td class="tn">Mixtral 8x22B</td><td class="tu">MoE، efficient</td><td class="td">141B MoE</td><td><span class="tag tg-g">high throughput</span></td></tr>
+      <tr><td class="tn">Mistral Small</td><td class="tu">Fast، cheap</td><td class="td">22B</td><td><span class="tag tg-y">latency sensitive</span></td></tr>
+      <tr><td class="tn">Codestral</td><td class="tu">Code specialized</td><td class="td">22B</td><td><span class="tag tg-o">programming</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="cgrid">
+    <div class="cc c4">
+      <div class="ctag t4">Advantage</div>
+      <div class="c-en">Efficiency</div>
+      <div class="c-title">ئۈنۈملۈكلۈك</div>
+      <div class="c-desc">ئاز پارامېتىر بىلەن يۇقىرى سۈپەت. MoE بىلەن كۆپ قىسىم ئىشلەتمەي تۇرۇپ توختايدۇ.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Advantage</div>
+      <div class="c-en">EU Compliance</div>
+      <div class="c-title">ياۋرۇپا ماسلىقى</div>
+      <div class="c-desc">EU دا قۇرۇلغان، GDPR ۋە AI Act تەلەپلىرىگە ماس.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">06</div>
+    <div>
+      <div class="chap-title">يەرلىك Deployment</div>
+      <div class="chap-en">Running Models Locally</div>
+      <div class="chap-desc">ئۆز كومپيۇتېرىڭىزدا LLM ئىجرا قىلىش</div>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Tool</div>
+      <div class="c-en">Ollama</div>
+      <div class="c-title">Ollama</div>
+      <div class="c-desc">ئەڭ ئاددىي يول. بىر بۇيرۇق بىلەن مودېل چۈشۈرۈپ ئىجرا قىلىش. Mac، Linux، Windows.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Tool</div>
+      <div class="c-en">vLLM</div>
+      <div class="c-title">vLLM</div>
+      <div class="c-desc">يۇقىرى throughput inference. Production deployment ئۈچۈن ماس. PagedAttention.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Tool</div>
+      <div class="c-en">llama.cpp</div>
+      <div class="c-title">llama.cpp</div>
+      <div class="c-desc">CPU دا ئىجرا. كىچىك quantized مودېللار. Edge deployment.</div>
+    </div>
+    <div class="cc c4">
+      <div class="ctag t4">Tool</div>
+      <div class="c-en">TGI</div>
+      <div class="c-title">Text Generation Inference</div>
+      <div class="c-desc">Hugging Face نىڭ inference server. Docker بىلەن ئاسان deployment.</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">BASH</span><span class="code-file">local_deployment.sh</span></div>
+<pre><span class="cm"># === Ollama بىلەن ===</span>
+<span class="cm"># ئورنىتىش</span>
+curl -fsSL https://ollama.com/install.sh | sh
+
+<span class="cm"># مودېل ئىجرا</span>
+ollama run qwen2.5:7b
+
+<span class="cm"># === vLLM بىلەن ===</span>
+pip install vllm
+
+<span class="cm"># API server قوزغىتىش</span>
+python -m vllm.entrypoints.openai.api_server \
+    --model Qwen/Qwen2.5-7B-Instruct \
+    --port 8000
+
+<span class="cm"># === Docker TGI بىلەن ===</span>
+docker run --gpus all -p 8080:80 \
+    ghcr.io/huggingface/text-generation-inference:latest \
+    --model-id meta-llama/Llama-3.3-70B-Instruct</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">07</div>
+    <div>
+      <div class="chap-title">Fine-tuning ئوچۇق مودېل</div>
+      <div class="chap-en">Customizing for Your Use Case</div>
+      <div class="chap-desc">ئۆز سانلىق مەلۇماتىڭىز بىلەن ماسلاشتۇرۇش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    ئوچۇق مەنبە مودېللارنىڭ ئەڭ چوڭ ئەۋزەللىكى fine-tune قىلغىلى بولۇشى. ئۆز domain، تىل ياكى ۋەزىپىڭىزگە ماسلاشتۇرۇڭ.
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">finetune_lora.py</span></div>
+<pre><span class="kw">from</span> unsloth <span class="kw">import</span> FastLanguageModel
+<span class="kw">from</span> trl <span class="kw">import</span> SFTTrainer
+
+<span class="cm"># مودېلنى يۈكلەش (4-bit quantized)</span>
+model, tokenizer = FastLanguageModel.<span class="fn">from_pretrained</span>(
+    model_name=<span class="st">"unsloth/Qwen2.5-7B-Instruct"</span>,
+    max_seq_length=<span class="nm">2048</span>,
+    load_in_4bit=<span class="kw">True</span>,
+)
+
+<span class="cm"># LoRA adapter قوشۇش</span>
+model = FastLanguageModel.<span class="fn">get_peft_model</span>(
+    model,
+    r=<span class="nm">16</span>,                    <span class="cm"># LoRA rank</span>
+    target_modules=[<span class="st">"q_proj"</span>, <span class="st">"k_proj"</span>, <span class="st">"v_proj"</span>, <span class="st">"o_proj"</span>],
+    lora_alpha=<span class="nm">16</span>,
+    lora_dropout=<span class="nm">0</span>,
+    bias=<span class="st">"none"</span>,
+)
+
+<span class="cm"># تەربىيىلەش</span>
+trainer = SFTTrainer(
+    model=model,
+    tokenizer=tokenizer,
+    train_dataset=dataset,
+    max_seq_length=<span class="nm">2048</span>,
+    dataset_text_field=<span class="st">"text"</span>,
+)
+
+trainer.<span class="fn">train</span>()</pre>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c5">
+      <div class="ctag t5">Method</div>
+      <div class="c-en">LoRA</div>
+      <div class="c-title">LoRA / QLoRA</div>
+      <div class="c-desc">ئاز پارامېتىر تەربىيىلەش. ئاز GPU ئىچكى ساقلىغۇچ بىلەن چوڭ مودېللارنى fine-tune قىلىش.</div>
+    </div>
+    <div class="cc c6">
+      <div class="ctag t6">Method</div>
+      <div class="c-en">Full Fine-tuning</div>
+      <div class="c-title">تولۇق تەربىيىلەش</div>
+      <div class="c-desc">پۈتۈن پارامېتىرنى تەربىيىلەش. كۆپ GPU لازىم، ئەمما ئەڭ ياخشى نەتىجە.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">08</div>
+    <div>
+      <div class="chap-title">مودېل تاللاش</div>
+      <div class="chap-en">Choosing the Right Model</div>
+      <div class="chap-desc">قايسى مودېل قايسى ئىشقا ماس</div>
+    </div>
+  </div>
+
+  <div class="hl" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #bbf7d0; color: #166534;">
+    <strong style="color: #16a34a;">✓ شەخسىي ئىشلىتىش ئۈچۈن بىخەتەر تاللاش:</strong>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>ئىشلەتىش سىنارىيەسى</th><th>بىخەتەر تەۋسىيە</th><th>سەۋەب</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tu">شەخسىي سوئال-جاۋاب</td><td class="tn" style="color: #16a34a;">Claude (Anthropic)</td><td class="td">بىخەتەر، ئىشەنچلىك، شەخسىيەت قوغداش</td></tr>
+      <tr><td class="tu">كۈندىلىك ياردەم</td><td class="tn" style="color: #16a34a;">ChatGPT (OpenAI)</td><td class="td">ئەڭ كۆپ ئىشلىتىلىدىغان، مۇقىم</td></tr>
+      <tr><td class="tu">ئىزدەش + AI</td><td class="tn" style="color: #16a34a;">Gemini (Google)</td><td class="td">Google ecosystem بىلەن integration</td></tr>
+      <tr><td class="tu">ئومۇمىي ئوچۇق مەنبە</td><td class="tn" style="color: #16a34a;">Llama 3.3 (Meta)</td><td class="td">غەربىي شىركەت، بىخەتەر، يەرلىك ئىجرا</td></tr>
+      <tr><td class="tu">ئۈنۈملۈك ئوچۇق مەنبە</td><td class="tn" style="color: #16a34a;">Mistral (France)</td><td class="td">ياۋرۇپا شىركىتى، GDPR ماس</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hl" style="background: linear-gradient(135deg, #fef9c3, #fef3c7); border-color: #fde047; color: #854d0e;">
+    <strong>⚠️ خىتاي مودېللىرى (پەقەت يەرلىك ئىجرا قىلسىڭىزلا):</strong>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>ئىشلەتىش سىنارىيەسى</th><th>مودېل (يەرلىك ئىجرا)</th><th>ئەسكەرتىش</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tu">مۇرەككەپ reasoning</td><td class="tn">DeepSeek-R1</td><td class="td" style="color: #dc2626;">⚠️ پەقەت يەرلىك، API ئەمەس</td></tr>
+      <tr><td class="tu">كۆپ تىللىق</td><td class="tn">Qwen2.5</td><td class="td" style="color: #dc2626;">⚠️ پەقەت يەرلىك، API ئەمەس</td></tr>
+      <tr><td class="tu">coding</td><td class="tn">DeepSeek-Coder</td><td class="td" style="color: #dc2626;">⚠️ پەقەت يەرلىك، API ئەمەس</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hl">
+    <strong>ئەسكەرتىش:</strong> ھەر مودېلنىڭ license ئۆزگىچە. تىجارەت ئىشلىتىش ئۈچۈن Apache 2.0 ياكى MIT license بولغانلارنى تاللاڭ. بەزى مودېللار (مەسىلەن Llama) تىجارەت چەكلىمىسى بار.
+  </div>
+
+  <div class="hl" style="background: linear-gradient(135deg, #fef2f2, #fee2e2); border-color: #fecaca; color: #991b1b;">
+    <strong style="color: #dc2626;">⚠️ ئاخىرقى ئەسكەرتىش:</strong> شەخسىي، مەخپىي ياكى سەزگۈر ئۇچۇرلارنى خىتاي AI مودېللىرىنىڭ API لىرىغا ئەۋەتمەڭ. ئەگەر بۇ مودېللارنى ئىشلىتىشنى خالىسىڭىز، چوقۇم <strong>ئۆز مۇلازىمېتىرىڭىزدا يەرلىك ئىجرا قىلىڭ</strong>.
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p style="font-family:var(--mono);font-size:11px;margin-bottom:10px;">// OpenSource_LLM_Guide v1.0 | idirak.com | 2026</p>
+  <p>تۈزگۈچى: <strong>سۈنئىي ئىدراك</strong> — <strong>idirak.com</strong> ئۈچۈن ئوچۇق مەنبە LLM ئۇيغۇرچە قوللانمىسى</p>
+  <p style="margin-top:8px;">DeepSeek · Qwen · Llama · Mistral · Self-Host · Fine-tune</p>
+</div>
+
+<script defer src="/articles/article-enhance.js?v=20260405-dark-contrast"></script>
+</body>
+</html>

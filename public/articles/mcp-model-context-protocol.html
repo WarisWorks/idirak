@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP — Model Context Protocol ئۇيغۇرچە قوللانما | Idirak</title>
+<!-- ARTICLE SEO START -->
+<meta name="description" content="Model Context Protocol (MCP) — AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق ئۇيغۇرچە قوللانما. Complete Uyghur guide to MCP for connecting AI to external tools and data.">
+<meta name="keywords" content="MCP, Model Context Protocol, AI tools, Anthropic, Claude, سۈنئىي ئىدراك, AI, ئۇيغۇرچە, Uyghur AI, Idirak">
+<meta name="author" content="Idirak">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://idirak.com/articles/mcp-model-context-protocol.html">
+<meta property="og:title" content="MCP — Model Context Protocol ئۇيغۇرچە قوللانما">
+<meta property="og:description" content="Model Context Protocol (MCP) — AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق ئۇيغۇرچە قوللانما.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://idirak.com/articles/mcp-model-context-protocol.html">
+<meta property="og:site_name" content="Idirak">
+<meta property="og:locale" content="ug">
+<meta property="og:image" content="https://idirak.com/og-image.svg">
+<meta property="og:image:alt" content="MCP — Model Context Protocol">
+<meta property="article:published_time" content="2026-04-01">
+<meta property="article:section" content="AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP — Model Context Protocol ئۇيغۇرچە قوللانما">
+<meta name="twitter:description" content="Model Context Protocol (MCP) — AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق ئۇيغۇرچە قوللانما.">
+<meta name="twitter:image" content="https://idirak.com/og-image.svg">
+<script id="article-seo-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP — Model Context Protocol ئۇيغۇرچە قوللانما","name":"MCP — Model Context Protocol ئۇيغۇرچە قوللانما","alternateName":"MCP — Model Context Protocol Guide","description":"Model Context Protocol (MCP) — AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق ئۇيغۇرچە قوللانما.","url":"https://idirak.com/articles/mcp-model-context-protocol.html","mainEntityOfPage":"https://idirak.com/articles/mcp-model-context-protocol.html","inLanguage":"ug","datePublished":"2026-04-01","dateModified":"2026-04-01","articleSection":"AI","author":{"@type":"Organization","name":"Idirak","url":"https://idirak.com"},"publisher":{"@type":"Organization","name":"Idirak","url":"https://idirak.com","logo":{"@type":"ImageObject","url":"https://idirak.com/og-image.svg"}},"image":["https://idirak.com/og-image.svg"],"isPartOf":{"@type":"WebSite","name":"Idirak","url":"https://idirak.com"}}</script>
+<script id="article-breadcrumb-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Idirak","item":"https://idirak.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://idirak.com/articles"},{"@type":"ListItem","position":3,"name":"MCP — Model Context Protocol","item":"https://idirak.com/articles/mcp-model-context-protocol.html"}]}</script>
+<!-- ARTICLE SEO END -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/articles/article-enhance.css?v=20260405-dark-contrast">
+<style>
+@font-face {
+  font-family: "ALKATIP Basma";
+  src: url("/fonts/ALKATIP Basma.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --article-accent: #a855f7;
+  --bg: #0c0612;
+  --surf: #140d1f;
+  --card: #1e1433;
+  --card2: #2a1d42;
+  --border: #3d2a5c;
+  --border2: #5a3d8a;
+  --purple: #a855f7;
+  --violet: #8b5cf6;
+  --fuchsia: #d946ef;
+  --pink: #ec4899;
+  --white: #faf5ff;
+  --muted: #a78bbd;
+  --muted2: #d8b4fe;
+  --paper: #fdfaff;
+  --ink: #1e0a2e;
+  --mborder: #e9d5ff;
+  --mmuted: #6b4a8a;
+  --mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "ALKATIP Basma", "Alkatip Basma", "Cairo", "Amiri", serif;
+  background: var(--bg);
+  color: var(--white);
+  direction: rtl;
+  line-height: 1.88;
+  font-size: 15px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #0a0510;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.12);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.site-header-logo img {
+  height: 32px;
+  width: auto;
+}
+
+.site-header-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 8px;
+  color: var(--muted2);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-family: "ALKATIP Basma", "Alkatip Basma", "Cairo", "Amiri", serif;
+}
+
+.site-header-back:hover {
+  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(168, 85, 247, 0.42);
+}
+
+.site-header-back svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(180deg);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 88px 28px 118px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 38% at 18% 18%, rgba(168, 85, 247, 0.18) 0%, transparent 58%),
+    radial-gradient(ellipse 48% 34% at 84% 76%, rgba(217, 70, 239, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, #0c0612 0%, #120a1c 42%, #1a1028 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.hero-panel {
+  padding-inline: 10px;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  background: rgba(168, 85, 247, 0.08);
+  color: var(--muted2);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 74px);
+  line-height: 1.12;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--white) 10%, var(--purple) 50%, var(--fuchsia));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h2 {
+  font-size: clamp(13px, 2vw, 18px);
+  font-weight: 400;
+  color: var(--muted2);
+  margin-bottom: 24px;
+  font-family: var(--mono);
+}
+
+.hero-desc {
+  max-width: 58ch;
+  color: #e9d5ff;
+  font-size: 17px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  background: rgba(20, 13, 31, 0.8);
+  color: #e9d5ff;
+  font-size: 12px;
+}
+
+.mcp-board {
+  position: relative;
+  border-radius: 22px;
+  padding: 22px;
+  border: 1px solid rgba(168, 85, 247, 0.16);
+  background: rgba(12, 6, 18, 0.84);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.board-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot-a { background: #fb7185; }
+.dot-b { background: #fbbf24; }
+.dot-c { background: #a855f7; }
+
+.board-title {
+  margin-inline-start: auto;
+  color: #c4b5fd;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.board-flow {
+  display: grid;
+  gap: 12px;
+}
+
+.flow-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.mcp-step {
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  background: linear-gradient(180deg, rgba(30, 20, 51, 0.96), rgba(20, 13, 31, 0.96));
+}
+
+.mcp-tag {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--purple);
+  letter-spacing: 1.4px;
+  margin-bottom: 6px;
+}
+
+.mcp-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.mcp-note {
+  font-size: 13px;
+  color: #c4b5fd;
+}
+
+.mcp-arrow {
+  font-size: 20px;
+  color: #a855f7;
+  font-family: var(--mono);
+}
+
+.board-foot {
+  margin-top: 14px;
+  border-top: 1px solid rgba(168, 85, 247, 0.12);
+  padding-top: 12px;
+  color: #a78bbd;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.hero-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  background: var(--paper);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.page {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.chapter {
+  width: min(1100px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.chap-hdr {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.chap-num {
+  flex-shrink: 0;
+  min-width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #2e1065;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: var(--mono);
+}
+
+.chap-title {
+  font-size: 35px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.chap-en {
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-family: var(--mono);
+  color: #7c3aed;
+  margin-bottom: 7px;
+  direction: ltr;
+  text-align: left;
+}
+
+.chap-desc {
+  font-size: 15px;
+  color: var(--mmuted);
+}
+
+.hl {
+  border: 1px solid var(--mborder);
+  background: linear-gradient(135deg, #fdf4ff, #faf5ff);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: #581c87;
+}
+
+.cgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cc {
+  background: white;
+  border: 1px solid var(--mborder);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+}
+
+.c1::before { background: linear-gradient(90deg, #a855f7, #d946ef); }
+.c2::before { background: linear-gradient(90deg, #8b5cf6, #a855f7); }
+.c3::before { background: linear-gradient(90deg, #7c3aed, #8b5cf6); }
+.c4::before { background: linear-gradient(90deg, #d946ef, #ec4899); }
+.c5::before { background: linear-gradient(90deg, #c026d3, #d946ef); }
+.c6::before { background: linear-gradient(90deg, #9333ea, #a855f7); }
+
+.ctag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.t1 { background: #f3e8ff; color: #6b21a8; }
+.t2 { background: #ede9fe; color: #5b21b6; }
+.t3 { background: #e9d5ff; color: #7e22ce; }
+.t4 { background: #fae8ff; color: #a21caf; }
+.t5 { background: #fce7f3; color: #9d174d; }
+.t6 { background: #f5d0fe; color: #86198f; }
+
+.c-en {
+  font-size: 10.5px;
+  direction: ltr;
+  font-family: var(--mono);
+  color: var(--mmuted);
+  margin-bottom: 4px;
+}
+
+.c-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.c-desc {
+  font-size: 13px;
+  color: var(--mmuted);
+  line-height: 1.78;
+}
+
+.code-wrap {
+  margin-bottom: 24px;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e0a2e;
+  border-radius: 12px 12px 0 0;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-bottom: none;
+}
+
+.code-lang {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--purple);
+  font-family: var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.code-file {
+  font-size: 10px;
+  color: #c4b5fd;
+  font-family: var(--mono);
+  direction: ltr;
+}
+
+pre {
+  background: #0c0612;
+  border: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+  padding: 20px 22px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.82;
+  color: #f5d0fe;
+  margin: 0;
+}
+
+.kw { color: #d946ef; }
+.fn { color: #a855f7; }
+.cl { color: #e879f9; }
+.st { color: #faf5ff; }
+.cm { color: #9333ea; font-style: italic; }
+.nm { color: #c4b5fd; }
+.ok { color: #a855f7; }
+
+h3.sub {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  margin: 26px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+h3.sub::before {
+  content: ">";
+  display: inline-block;
+  color: #7c3aed;
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cmp-card {
+  background: white;
+  border: 1px solid var(--mborder);
+  border-radius: 14px;
+  padding: 20px;
+  border-top: 3px solid var(--purple);
+}
+
+.cmp-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  direction: ltr;
+  font-family: var(--mono);
+}
+
+.cmp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #581c87;
+  margin-bottom: 7px;
+}
+
+.ci-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(30, 10, 46, 0.06);
+  margin-bottom: 22px;
+}
+
+.tbl thead {
+  background: var(--ink);
+  color: white;
+}
+
+.tbl thead th {
+  padding: 12px 16px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.tbl td {
+  padding: 11px 16px;
+  font-size: 13px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f3e8ff;
+}
+
+.tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tn {
+  font-weight: 700;
+  color: #7c3aed;
+  direction: ltr;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.tu {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.td {
+  color: var(--mmuted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.tg-g { background: #dcfce7; color: #166534; }
+.tg-y { background: #fef9c3; color: #854d0e; }
+.tg-r { background: #fee2e2; color: #991b1b; }
+.tg-p { background: #f3e8ff; color: #7c3aed; }
+
+.sep {
+  height: 5px;
+  background: linear-gradient(90deg, #a855f7, #d946ef, #ec4899, #8b5cf6);
+  opacity: 0.16;
+}
+
+.footer {
+  background: var(--bg);
+  color: #a78bbd;
+  text-align: center;
+  padding: 40px 28px;
+  font-size: 13px;
+  border-top: 1px solid #2e1065;
+}
+
+.footer strong {
+  color: #e9d5ff;
+}
+
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    order: 2;
+  }
+
+  .flow-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mcp-arrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .chapter { width: min(100vw - 24px, 100%); padding: 36px 0; }
+  .cgrid, .compare-grid { grid-template-columns: 1fr; }
+  pre { font-size: 11.5px; }
+  .site-header { padding-inline: 14px; }
+  .hero { padding-inline: 16px; }
+  .hero-desc { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="https://idirak.com" class="site-header-logo">
+    <img src="https://idirak.com/assets/brainwave.svg" alt="Idirak">
+  </a>
+  <a href="https://idirak.com/articles" class="site-header-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+    ماقالىلەر
+  </a>
+</header>
+
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-panel">
+      <div class="hero-badge">// TOOLS · RESOURCES · PROMPTS · SERVERS</div>
+      <h1>MCP</h1>
+      <h2>Model Context Protocol — AI نى سىرتقى دۇنياغا ئۇلاش ئۆلچىمى</h2>
+      <p class="hero-desc">MCP بولسا Anthropic تەرىپىدىن ئېلان قىلىنغان ئوچۇق ئۆلچەم بولۇپ، LLM لارنىڭ سىرتقى قورال، database، API ۋە ھۆججەتلەرگە بىخەتەر ئۇلىنىشىنى ئاددىيلاشتۇرىدۇ. بۇ ماقالىدە MCP نىڭ قۇرۇلمىسى، server قۇرۇش، Claude Desktop integration ۋە ئەمەلىي كود مىساللىرى بار.</p>
+      <div class="pills">
+        <span class="pill">01 — MCP نېمە</span>
+        <span class="pill">02 — قۇرۇلما</span>
+        <span class="pill">03 — Server</span>
+        <span class="pill">04 — Tools</span>
+        <span class="pill">05 — Resources</span>
+        <span class="pill">06 — Prompts</span>
+        <span class="pill">07 — Integration</span>
+        <span class="pill">08 — Security</span>
+      </div>
+    </div>
+
+    <div class="mcp-board">
+      <div class="board-head">
+        <div class="dot dot-a"></div>
+        <div class="dot dot-b"></div>
+        <div class="dot dot-c"></div>
+        <div class="board-title">mcp-protocol</div>
+      </div>
+      <div class="board-flow">
+        <div class="flow-row">
+          <div class="mcp-step">
+            <div class="mcp-tag">HOST</div>
+            <div class="mcp-name">Claude</div>
+            <div class="mcp-note">AI Assistant</div>
+          </div>
+          <div class="mcp-arrow">&lt;-&gt;</div>
+          <div class="mcp-step">
+            <div class="mcp-tag">CLIENT</div>
+            <div class="mcp-name">MCP Client</div>
+            <div class="mcp-note">Protocol Handler</div>
+          </div>
+          <div class="mcp-arrow">&lt;-&gt;</div>
+          <div class="mcp-step">
+            <div class="mcp-tag">SERVER</div>
+            <div class="mcp-name">MCP Server</div>
+            <div class="mcp-note">Tool Provider</div>
+          </div>
+        </div>
+        <div class="flow-row">
+          <div class="mcp-step">
+            <div class="mcp-tag">DATA</div>
+            <div class="mcp-name">Resources</div>
+            <div class="mcp-note">files، db، api</div>
+          </div>
+          <div class="mcp-arrow">&lt;-&gt;</div>
+          <div class="mcp-step">
+            <div class="mcp-tag">ACTION</div>
+            <div class="mcp-name">Tools</div>
+            <div class="mcp-note">functions، commands</div>
+          </div>
+          <div class="mcp-arrow">&lt;-&gt;</div>
+          <div class="mcp-step">
+            <div class="mcp-tag">TEMPLATE</div>
+            <div class="mcp-name">Prompts</div>
+            <div class="mcp-note">reusable templates</div>
+          </div>
+        </div>
+      </div>
+      <div class="board-foot">Host &lt;-&gt; Client &lt;-&gt; Server &lt;-&gt; External World</div>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</div>
+
+<div class="page">
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">01</div>
+    <div>
+      <div class="chap-title">MCP دېگەن نېمە؟</div>
+      <div class="chap-en">What Is Model Context Protocol?</div>
+      <div class="chap-desc">AI مودېللىرىنى سىرتقى قورال ۋە مەنبەلەرگە ئۇلاشنىڭ ئۆلچەملىك يولى</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Model Context Protocol (MCP)</strong> — Anthropic تەرىپىدىن 2024-يىلى نويابىردا ئېلان قىلىنغان ئوچۇق ئۆلچەم. ئۇ LLM لارنىڭ سىرتقى سىستېمىلار بىلەن ئالاقىلىشىش ئۇسۇلىنى ئۆلچەملەشتۈرۈپ، ھەر بىر integration ئۈچۈن يېڭىدىن كود يېزىشنى ئازايتىدۇ. USB-C نىڭ ھەر خىل ئۈسكۈنىلەرنى بىر خىل ئېغىز بىلەن ئۇلىغانلىقىدەك، MCP مۇ AI نى ھەر خىل data source غا بىر خىل protocol بىلەن ئۇلايدۇ.
+  </div>
+
+  <div class="compare-grid">
+    <div class="cmp-card">
+      <div class="cmp-title">ئەنئەنىۋى يول</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#ef4444;"></div>ھەر API ئۈچۈن ئايرىم integration</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#f59e0b;"></div>N×M ئۇلىنىش مەسىلىسى</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#f59e0b;"></div>كود قايتا-قايتا يېزىلىدۇ</div>
+    </div>
+    <div class="cmp-card">
+      <div class="cmp-title">MCP يولى</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#a855f7;"></div>بىر protocol، كۆپ server</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#a855f7;"></div>plug-and-play servers</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#22c55e;"></div>community servers ئورتاقلىشىلىدۇ</div>
+    </div>
+    <div class="cmp-card">
+      <div class="cmp-title">MCP ئەۋزەللىكى</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#22c55e;"></div>ئۆلچەملىك، بىخەتەر</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#22c55e;"></div>context كونترول قىلىنىدۇ</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#a855f7;"></div>tool use + resources + prompts</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">02</div>
+    <div>
+      <div class="chap-title">MCP قۇرۇلمىسى</div>
+      <div class="chap-en">Architecture</div>
+      <div class="chap-desc">Host، Client ۋە Server ئۈچ قەۋەت</div>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Layer 01</div>
+      <div class="c-en">Host</div>
+      <div class="c-title">يۈرگۈزگۈچى</div>
+      <div class="c-desc">Claude Desktop، IDE، ياكى باشقا AI ئىلتىماسى. Host بولسا MCP client نى باشقۇرىدۇ ۋە ئىشلەتكۈچىگە كۆرۈنىدۇ.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Layer 02</div>
+      <div class="c-en">Client</div>
+      <div class="c-title">ۋاكالەتچى</div>
+      <div class="c-desc">Host ئىچىدە ئىجرا بولىدۇ. ھەر بىر server بىلەن 1:1 ئالاقە قىلىدۇ، protocol نى بىر تەرەپ قىلىدۇ.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Layer 03</div>
+      <div class="c-en">Server</div>
+      <div class="c-title">مۇلازىمېتىر</div>
+      <div class="c-desc">سىرتقى دۇنيا بىلەن ئالاقە قىلىدۇ. Tools، Resources ۋە Prompts تەمىنلەيدۇ. يەرلىك ياكى remote بولالايدۇ.</div>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>بۆلەك</th><th>ۋەزىپىسى</th><th>مىسال</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">Host</td><td class="tu">ئىشلەتكۈچى كۆرمەخچىسى</td><td class="td">Claude Desktop، VS Code + Cline</td></tr>
+      <tr><td class="tn">Client</td><td class="tu">protocol handler</td><td class="td">MCP SDK client</td></tr>
+      <tr><td class="tn">Server</td><td class="tu">capability provider</td><td class="td">filesystem-server، postgres-server</td></tr>
+      <tr><td class="tn">Transport</td><td class="tu">ئالاقە قەۋىتى</td><td class="td">stdio، HTTP+SSE</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">03</div>
+    <div>
+      <div class="chap-title">MCP Server قۇرۇش</div>
+      <div class="chap-en">Building Your First Server</div>
+      <div class="chap-desc">Python SDK ئارقىلىق ئاددىي server يازايلى</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">weather_server.py</span></div>
+<pre><span class="kw">from</span> mcp.server.fastmcp <span class="kw">import</span> FastMCP
+
+<span class="cm"># MCP server قۇر</span>
+mcp = FastMCP(<span class="st">"Weather Server"</span>)
+
+<span class="dc">@mcp.tool()</span>
+<span class="kw">def</span> <span class="fn">get_weather</span>(city: <span class="tp">str</span>) -> <span class="tp">str</span>:
+    <span class="st">"""بىر شەھەرنىڭ ھاۋا ئېچىلىشىنى ئېلىش"""</span>
+    <span class="cm"># ئەمەلىي API چاقىرىش بۇ يەردە</span>
+    <span class="kw">return</span> <span class="st">f"</span>{city}<span class="st"> دا بۈگۈن ھاۋا ئېچىق، 22°C"</span>
+
+<span class="dc">@mcp.tool()</span>
+<span class="kw">def</span> <span class="fn">get_forecast</span>(city: <span class="tp">str</span>, days: <span class="tp">int</span> = <span class="nm">3</span>) -> <span class="tp">str</span>:
+    <span class="st">"""كېلەر كۈنلەرنىڭ ھاۋا مەلۇماتى"""</span>
+    <span class="kw">return</span> <span class="st">f"</span>{city}<span class="st"> ئۈچۈن </span>{days}<span class="st"> كۈنلۈك بولجال: ئامۇت، 18-24°C"</span>
+
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    mcp.<span class="fn">run</span>()</pre>
+  </div>
+
+  <h3 class="sub">ئورنىتىش ۋە ئىجرا</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">BASH</span><span class="code-file">terminal</span></div>
+<pre><span class="cm"># uv بىلەن ئورنىتىش</span>
+uv add mcp
+
+<span class="cm"># server نى ئىجرا قىلىش</span>
+python weather_server.py
+
+<span class="cm"># ياكى mcp dev بىلەن سىناش</span>
+mcp dev weather_server.py</pre>
+  </div>
+
+  <div class="hl">
+    <strong>FastMCP</strong> بولسا MCP Python SDK نىڭ ئاددىيلاشتۇرۇلغان API سى. <code>@mcp.tool()</code> decorator بىلەن ھەر قانداق function نى AI غا tool سۈپىتىدە ئاشكارىلىيالايسىز.
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">04</div>
+    <div>
+      <div class="chap-title">Tools — AI نىڭ قىلالايدىغان ئىشلىرى</div>
+      <div class="chap-en">Model-Controlled Functions</div>
+      <div class="chap-desc">LLM نىڭ چاقىرالايدىغان function لىرى</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Tools</strong> بولسا MCP نىڭ ئەڭ كۈچلۈك بۆلىكى. LLM قورالنى چاقىرىشقا قارار قىلىدۇ، server ئىجرا قىلىدۇ، نەتىجە قايتۇرىدۇ. ھەر قورالنىڭ ئېنىق schema سى بولۇشى كېرەك.
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">tools.py</span></div>
+<pre><span class="kw">from</span> mcp.server.fastmcp <span class="kw">import</span> FastMCP
+<span class="kw">from</span> pydantic <span class="kw">import</span> Field
+
+mcp = FastMCP(<span class="st">"Database Tools"</span>)
+
+<span class="dc">@mcp.tool()</span>
+<span class="kw">def</span> <span class="fn">query_database</span>(
+    sql: <span class="tp">str</span> = Field(description=<span class="st">"ئىجرا قىلىنىدىغان SQL"</span>),
+    limit: <span class="tp">int</span> = Field(default=<span class="nm">10</span>, description=<span class="st">"ئەڭ كۆپ قايتۇرۇلىدىغان قۇر"</span>)
+) -> <span class="tp">list</span>[<span class="tp">dict</span>]:
+    <span class="st">"""Database دىن سوئال قىلىش (read-only)"""</span>
+    <span class="cm"># بىخەتەرلىك تەكشۈرۈشى</span>
+    <span class="kw">if</span> <span class="st">"DROP"</span> <span class="kw">in</span> sql.upper() <span class="kw">or</span> <span class="st">"DELETE"</span> <span class="kw">in</span> sql.upper():
+        <span class="kw">raise</span> ValueError(<span class="st">"پەقەت SELECT سوئاللىرىغىلا رۇخسەت"</span>)
+
+    <span class="cm"># ئەمەلىي database چاقىرىش</span>
+    results = <span class="fn">execute_query</span>(sql, limit)
+    <span class="kw">return</span> results
+
+<span class="dc">@mcp.tool()</span>
+<span class="kw">def</span> <span class="fn">search_documents</span>(
+    query: <span class="tp">str</span>,
+    top_k: <span class="tp">int</span> = <span class="nm">5</span>
+) -> <span class="tp">list</span>[<span class="tp">dict</span>]:
+    <span class="st">"""ھۆججەتلەردىن semantic ئىزدەش"""</span>
+    <span class="kw">return</span> <span class="fn">vector_search</span>(query, top_k)</pre>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Principle</div>
+      <div class="c-en">Clear Schema</div>
+      <div class="c-title">ئېنىق schema</div>
+      <div class="c-desc">LLM قورالنى توغرا ئىشلىتىشى ئۈچۈن ھەر parameter نىڭ type ۋە description ئېنىق بولسۇن.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Principle</div>
+      <div class="c-en">Minimal Scope</div>
+      <div class="c-title">ئەڭ ئاز ھوقۇق</div>
+      <div class="c-desc">ھەر قورال پەقەت لازىملىق ئىشنىلا قىلسۇن. read-only بولالايدىغان نەرسىنى write قىلمىسۇن.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Principle</div>
+      <div class="c-en">Error Handling</div>
+      <div class="c-title">خاتالىقنى توغرا بىر تەرەپ قىل</div>
+      <div class="c-desc">قورال مەغلۇپ بولسا ئېنىق خاتالىق ئۇچۇرى قايتۇرسۇن. LLM قايتا سىناپ بېقىشى ياكى باشقا يول تاللىشى مۇمكىن.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">05</div>
+    <div>
+      <div class="chap-title">Resources — سانلىق مەلۇمات</div>
+      <div class="chap-en">Application-Controlled Data</div>
+      <div class="chap-desc">ئىلتىماس كونترولىدىكى context سانلىق مەلۇماتلىرى</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Resources</strong> بولسا سانلىق مەلۇمات تەمىنلەيدىغان بۆلەك. Tools دىن پەرقى شۇكى، resources نى ئىشلەتكۈچى ياكى ئىلتىماس تاللايدۇ، LLM ئەمەس. URI ئارقىلىق ئېنىقلىنىدۇ.
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">resources.py</span></div>
+<pre><span class="kw">from</span> mcp.server.fastmcp <span class="kw">import</span> FastMCP
+
+mcp = FastMCP(<span class="st">"File Server"</span>)
+
+<span class="dc">@mcp.resource("file://{path}")</span>
+<span class="kw">def</span> <span class="fn">read_file</span>(path: <span class="tp">str</span>) -> <span class="tp">str</span>:
+    <span class="st">"""يەرلىك ھۆججەتنى ئوقۇش"""</span>
+    <span class="kw">with</span> <span class="fn">open</span>(path, <span class="st">"r"</span>) <span class="kw">as</span> f:
+        <span class="kw">return</span> f.<span class="fn">read</span>()
+
+<span class="dc">@mcp.resource("config://app")</span>
+<span class="kw">def</span> <span class="fn">get_config</span>() -> <span class="tp">str</span>:
+    <span class="st">"""ئىلتىماس تەڭشەكلىرى"""</span>
+    <span class="kw">return</span> json.<span class="fn">dumps</span>({
+        <span class="st">"version"</span>: <span class="st">"1.0"</span>,
+        <span class="st">"debug"</span>: <span class="kw">False</span>,
+        <span class="st">"max_tokens"</span>: <span class="nm">4096</span>
+    })
+
+<span class="dc">@mcp.resource("db://users/{user_id}")</span>
+<span class="kw">def</span> <span class="fn">get_user</span>(user_id: <span class="tp">str</span>) -> <span class="tp">str</span>:
+    <span class="st">"""ئىشلەتكۈچى مەلۇماتى"""</span>
+    user = <span class="fn">fetch_user</span>(user_id)
+    <span class="kw">return</span> json.<span class="fn">dumps</span>(user)</pre>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>URI قېلىپى</th><th>مەنىسى</th><th>مىسال</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">file://{path}</td><td class="tu">يەرلىك ھۆججەت</td><td class="td">file:///home/user/doc.txt</td></tr>
+      <tr><td class="tn">db://{table}/{id}</td><td class="tu">database record</td><td class="td">db://users/123</td></tr>
+      <tr><td class="tn">config://{name}</td><td class="tu">تەڭشەك</td><td class="td">config://app</td></tr>
+      <tr><td class="tn">api://{endpoint}</td><td class="tu">API نەتىجىسى</td><td class="td">api://weather/current</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">06</div>
+    <div>
+      <div class="chap-title">Prompts — قايتا ئىشلىتىلىدىغان قېلىپلار</div>
+      <div class="chap-en">Reusable Templates</div>
+      <div class="chap-desc">تىپىك سىنارىيەلەر ئۈچۈن prompt قېلىپلىرى</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">prompts.py</span></div>
+<pre><span class="kw">from</span> mcp.server.fastmcp <span class="kw">import</span> FastMCP
+
+mcp = FastMCP(<span class="st">"Code Review Server"</span>)
+
+<span class="dc">@mcp.prompt()</span>
+<span class="kw">def</span> <span class="fn">code_review</span>(code: <span class="tp">str</span>, language: <span class="tp">str</span> = <span class="st">"python"</span>) -> <span class="tp">str</span>:
+    <span class="st">"""كود تەكشۈرۈش قېلىپى"""</span>
+    <span class="kw">return</span> <span class="st">f"""بۇ </span>{language}<span class="st"> كودنى تەكشۈرۈپ بېرىڭ:
+
+```</span>{language}<span class="st">
+</span>{code}<span class="st">
+```
+
+تەكشۈرۈش مەزمۇنى:
+1. بىخەتەرلىك مەسىلىسى بارمۇ؟
+2. ئىقتىدار ياخشىلاش تەكلىپى
+3. كود ئۇسلۇبى ۋە ئوقۇشچانلىق
+4. خاتالىق بىر تەرەپ قىلىش"""</span>
+
+<span class="dc">@mcp.prompt()</span>
+<span class="kw">def</span> <span class="fn">summarize_doc</span>(content: <span class="tp">str</span>, style: <span class="tp">str</span> = <span class="st">"brief"</span>) -> <span class="tp">str</span>:
+    <span class="st">"""ھۆججەت خۇلاسىسى قېلىپى"""</span>
+    <span class="kw">return</span> <span class="st">f"""بۇ ھۆججەتنى </span>{style}<span class="st"> ئۇسلۇبتا خۇلاسىلەڭ:
+
+</span>{content}<span class="st">
+
+خۇلاسە:"""</span></pre>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c4">
+      <div class="ctag t4">Usage</div>
+      <div class="c-en">Slash Commands</div>
+      <div class="c-title">تېز بۇيرۇق</div>
+      <div class="c-desc">Claude Desktop دا /code-review دەپ يېزىپ، prompt قېلىپىنى تېز چاقىرغىلى بولىدۇ.</div>
+    </div>
+    <div class="cc c5">
+      <div class="ctag t5">Usage</div>
+      <div class="c-en">Dynamic Content</div>
+      <div class="c-title">ھەرىكەتچان مەزمۇن</div>
+      <div class="c-desc">Prompt قېلىپى ئىچىدە resource نى embed قىلىپ، context نى ئاپتوماتىك تولدۇرغىلى بولىدۇ.</div>
+    </div>
+    <div class="cc c6">
+      <div class="ctag t6">Usage</div>
+      <div class="c-en">Standardization</div>
+      <div class="c-title">ئۆلچەملەشتۈرۈش</div>
+      <div class="c-desc">گۇرۇپپا بولۇپ ئورتاق prompt قۇرۇش، سۈپەتنى كاپالەتلەش.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">07</div>
+    <div>
+      <div class="chap-title">Claude Desktop Integration</div>
+      <div class="chap-en">Connecting MCP to Claude</div>
+      <div class="chap-desc">يازغان server نى Claude Desktop غا ئۇلاش</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">JSON</span><span class="code-file">claude_desktop_config.json</span></div>
+<pre>{
+  <span class="st">"mcpServers"</span>: {
+    <span class="st">"weather"</span>: {
+      <span class="st">"command"</span>: <span class="st">"python"</span>,
+      <span class="st">"args"</span>: [<span class="st">"/path/to/weather_server.py"</span>]
+    },
+    <span class="st">"filesystem"</span>: {
+      <span class="st">"command"</span>: <span class="st">"npx"</span>,
+      <span class="st">"args"</span>: [
+        <span class="st">"-y"</span>,
+        <span class="st">"@modelcontextprotocol/server-filesystem"</span>,
+        <span class="st">"/Users/me/documents"</span>
+      ]
+    },
+    <span class="st">"postgres"</span>: {
+      <span class="st">"command"</span>: <span class="st">"npx"</span>,
+      <span class="st">"args"</span>: [
+        <span class="st">"-y"</span>,
+        <span class="st">"@modelcontextprotocol/server-postgres"</span>
+      ],
+      <span class="st">"env"</span>: {
+        <span class="st">"POSTGRES_URL"</span>: <span class="st">"postgresql://localhost/mydb"</span>
+      }
+    }
+  }
+}</pre>
+  </div>
+
+  <h3 class="sub">config ھۆججەت ئورنى</h3>
+  <table class="tbl">
+    <thead>
+      <tr><th>سىستېما</th><th>ھۆججەت يولى</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">macOS</td><td class="td">~/Library/Application Support/Claude/claude_desktop_config.json</td></tr>
+      <tr><td class="tn">Windows</td><td class="td">%APPDATA%\Claude\claude_desktop_config.json</td></tr>
+      <tr><td class="tn">Linux</td><td class="td">~/.config/Claude/claude_desktop_config.json</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hl">
+    تەڭشەكنى ئۆزگەرتكەندىن كېيىن Claude Desktop نى قايتا قوزغىتىڭ. Claude سۆھبەت كۆزنىكىدە 🔌 بەلگىسىنى كۆرسىڭىز MCP server لار ئىشلەۋاتىدۇ دېگەنلىك.
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">08</div>
+    <div>
+      <div class="chap-title">بىخەتەرلىك ۋە ئەڭ ياخشى ئەمەلىيەت</div>
+      <div class="chap-en">Security Best Practices</div>
+      <div class="chap-desc">MCP server قۇرغاندا دىققەت قىلىشقا تېگىشلىك نۇقتىلار</div>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Security</div>
+      <div class="c-en">Input Validation</div>
+      <div class="c-title">كىرگۈزۈشنى تەكشۈر</div>
+      <div class="c-desc">ھەر قورال كىرگۈزۈشنى قاتتىق تەكشۈرسۇن. SQL injection، path traversal قاتارلىقلارنى توسۇڭ.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Security</div>
+      <div class="c-en">Least Privilege</div>
+      <div class="c-title">ئەڭ ئاز ھوقۇق</div>
+      <div class="c-desc">Server پەقەت لازىملىق ھوقۇقنىلا ئىشلەتسۇن. root بىلەن ئىجرا قىلماڭ.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Security</div>
+      <div class="c-en">Rate Limiting</div>
+      <div class="c-title">چەكلىمە</div>
+      <div class="c-desc">قورال چاقىرىش سانىنى چەكلەڭ. سىرتقى API چاقىرغاندا timeout قويۇڭ.</div>
+    </div>
+    <div class="cc c4">
+      <div class="ctag t4">Security</div>
+      <div class="c-en">Secrets Management</div>
+      <div class="c-title">مەخپىي ئاچقۇچ</div>
+      <div class="c-desc">API key لارنى كودقا يازماڭ. env variable ياكى secret manager ئىشلىتىڭ.</div>
+    </div>
+    <div class="cc c5">
+      <div class="ctag t5">Security</div>
+      <div class="c-en">Logging</div>
+      <div class="c-title">خاتىرىلەش</div>
+      <div class="c-desc">ھەر قورال چاقىرىشنى خاتىرىلەڭ. دېبۇگ ۋە audit ئۈچۈن پايدىلىق.</div>
+    </div>
+    <div class="cc c6">
+      <div class="ctag t6">Security</div>
+      <div class="c-en">Sandboxing</div>
+      <div class="c-title">ئايرىش</div>
+      <div class="c-desc">server نى container ياكى sandbox ئىچىدە ئىجرا قىلىش تەۋسىيە.</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>ئەسكەرتىش:</strong> MCP server سىرتقى دۇنيا بىلەن ئالاقە قىلىدۇ. ھەر قانداق كىرگۈزۈشنى ئىشەنچسىز دەپ قاراڭ. بىخەتەرلىك تەكشۈرۈشىنى قاتتىق ئىجرا قىلىڭ.
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">09</div>
+    <div>
+      <div class="chap-title">تەييار MCP Server لار</div>
+      <div class="chap-en">Official & Community Servers</div>
+      <div class="chap-desc">ئاللىبۇرۇن قۇرۇلغان server لارنى بىۋاسىتە ئىشلىتىڭ</div>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr><th>Server</th><th>ۋەزىپىسى</th><th>ئورنىتىش</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">filesystem</td><td class="tu">ھۆججەت ئوقۇش/يېزىش</td><td class="td">@modelcontextprotocol/server-filesystem</td></tr>
+      <tr><td class="tn">postgres</td><td class="tu">PostgreSQL سوئال</td><td class="td">@modelcontextprotocol/server-postgres</td></tr>
+      <tr><td class="tn">github</td><td class="tu">GitHub repo، PR، issue</td><td class="td">@modelcontextprotocol/server-github</td></tr>
+      <tr><td class="tn">slack</td><td class="tu">Slack ئۇچۇر</td><td class="td">@modelcontextprotocol/server-slack</td></tr>
+      <tr><td class="tn">puppeteer</td><td class="tu">توركۆرگۈ ئاپتوماتىكى</td><td class="td">@modelcontextprotocol/server-puppeteer</td></tr>
+      <tr><td class="tn">memory</td><td class="tu">ئۇزۇن مۇددەتلىك ئەستە</td><td class="td">@modelcontextprotocol/server-memory</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">GitHub دىن تېخىمۇ كۆپ</h3>
+  <div class="hl">
+    <strong>github.com/modelcontextprotocol/servers</strong> — رەسمىي ۋە جامائەت تەرىپىدىن قۇرۇلغان MCP server لار. Brave Search، Google Drive، Notion، Obsidian قاتارلىقلار بار. ئۆزىڭىزنىڭ server نىمۇ contribute قىلىڭ!
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p style="font-family:var(--mono);font-size:11px;margin-bottom:10px;">// MCP_Guide v1.0 | idirak.com | 2026</p>
+  <p>تۈزگۈچى: <strong>سۈنئىي ئىدراك</strong> — <strong>idirak.com</strong> ئۈچۈن MCP ئۇيغۇرچە قوللانمىسى</p>
+  <p style="margin-top:8px;">Host · Client · Server · Tools · Resources · Prompts</p>
+</div>
+
+<script defer src="/articles/article-enhance.js?v=20260405-dark-contrast"></script>
+</body>
+</html>

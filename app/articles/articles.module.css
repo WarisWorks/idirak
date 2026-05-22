@@ -471,3 +471,116 @@
     border-radius: 1.5rem;
   }
 }
+
+/* Search styles */
+.searchContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--page-text-muted);
+  pointer-events: none;
+}
+
+[dir="rtl"] .searchIcon {
+  left: auto;
+  right: 1rem;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.85rem 2.8rem 0.85rem 2.8rem;
+  border-radius: 9999px;
+  border: 1px solid var(--page-border);
+  background: var(--page-chip-bg);
+  color: var(--page-text);
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.searchInput::placeholder {
+  color: var(--page-text-muted);
+  opacity: 0.7;
+}
+
+.searchInput:focus {
+  border-color: rgba(172, 106, 255, 0.5);
+  background: color-mix(in srgb, var(--page-chip-bg) 88%, white 5%);
+  box-shadow: 0 0 0 3px rgba(172, 106, 255, 0.12);
+}
+
+.searchClear {
+  position: absolute;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--page-border);
+  color: var(--page-text-muted);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+[dir="rtl"] .searchClear {
+  right: auto;
+  left: 0.75rem;
+}
+
+.searchClear:hover {
+  background: var(--page-border-strong);
+  color: var(--page-text);
+}
+
+.searchResults {
+  margin-top: 0.75rem;
+  padding-left: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--page-text-muted);
+}
+
+[dir="rtl"] .searchResults {
+  padding-left: 0;
+  padding-right: 0.25rem;
+}
+
+.noResults {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4rem 2rem;
+  margin-top: 2rem;
+  border-radius: 1.6rem;
+  border: 1px dashed var(--page-border);
+  background: var(--page-chip-bg);
+  text-align: center;
+}
+
+.noResultsText {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--page-text-muted);
+}

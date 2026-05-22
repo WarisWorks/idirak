@@ -13,21 +13,66 @@ export const SITE_DESCRIPTION =
 export const SITE_DISAMBIGUATION =
   "Idirak is the official Uyghur AI platform at idirak.com and is distinct from other similarly named domains, including idrak.com.";
 export const SITE_KEYWORDS = [
+  // Brand keywords
   "Idirak",
   "idirak.com",
   "www.idirak.com",
+  "what is idirak",
+  "Waris Ruzi",
+  // Uyghur (Arabic script) - primary
   "ئىدراك",
+  "سۈنئىي ئىدراك",
+  "ئۇيغۇرچە AI",
+  "ئۇيغۇر تىلى",
+  "ئۇيغۇرچە تەرجىمە",
+  "ئۇيغۇرچە ئاۋاز تونۇش",
+  "ئۇيغۇرچە OCR",
+  "ئۇيغۇرچە پاراڭ",
+  "ئۇيغۇرچە سۆزلۈك",
+  "ئۇيغۇرچە ئۆگىنىش",
+  "ئۇيغۇرچە تېكىست-ئاۋاز",
+  "ئۇيغۇر سۈنئىي ئەقىل",
+  // English - high-intent
   "Uyghur AI",
+  "Uighur AI",
   "Uyghur AI platform",
   "official Idirak website",
-  "what is idirak",
-  "ئۇيغۇرچە AI",
-  "سۈنئىي ئىدراك",
+  "Uyghur language AI",
+  "Uyghur translator",
+  "Uyghur OCR",
+  "Uyghur text to speech",
+  "Uyghur speech recognition",
+  "Uyghur chatbot",
+  "Uyghur dictionary",
+  "Uyghur dictionary online",
+  "Uyghur learning platform",
+  "Uyghur language preservation",
+  "Uyghur language tools",
+  "East Turkestan AI",
+  "Turkic AI",
+  "Turkic AI tools",
+  "Central Asian AI",
+  "low-resource language AI",
+  // Latin Uyghur - diaspora
+  "Uyghurche AI",
+  "sun'iy idrak",
+  "Uyghurche terjime",
+  "Uyghurche awaz",
+  "Uyghurche oqush",
+  // Japanese
+  "ウイグル語AI",
+  "ウイグル翻訳",
+  "ウイグル語OCR",
+  "イドラク",
 ];
 export const SITE_SOCIALS = [
   "https://twitter.com/uyghurai",
   "https://www.instagram.com/uyghurai",
 ];
+
+// Author information
+export const AUTHOR_NAME = "Waris Ruzi";
+export const AUTHOR_URL = "https://warisruzi.com";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();

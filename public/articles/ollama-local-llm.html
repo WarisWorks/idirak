@@ -943,7 +943,7 @@ ollama pull llama3.1:8b-q4_K_M  <span class="cm"># تەۋسىيە</span></pre>
     <span class="kw">return</span> <span class="fn">len</span>(<span class="vr">x</span>[<span class="st">"input"</span>]) > <span class="nm">100</span>
 
 <span class="vr">smart_chain</span> = <span class="cl">RunnableBranch</span>(
-    (<span class="fn">is_complex</span>, <span class="cl">ChatAnthropic</span>(model=<span class="st">"claude-haiku-4-5-20251001"</span>)),
+    (<span class="fn">is_complex</span>, <span class="cl">ChatAnthropic</span>(model=<span class="st">"claude-haiku-4-5-20261001"</span>)),
     <span class="vr">llm</span>   <span class="cm"># ئاددىي → يەرلىك Ollama</span>
 ) | <span class="cl">StrOutputParser</span>()</pre>
   </div>
@@ -1242,7 +1242,7 @@ ollama pull llama3.1:8b-instruct-q4_K_M</pre>
 
 <div class="footer">
   <p style="font-family:var(--mono);font-size:11px;margin-bottom:10px;color:#0A1A10;">
-    // Ollama_Encyclopedia v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2025-2026
+    // Ollama_Encyclopedia v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2026-2026
   </p>
   <p>تۈزگۈچى: <strong>سۈنئىي ئىدراك</strong> — <strong>idirak.com</strong> ئۈچۈن Ollama & يەرلىك LLM ئۇيغۇرچە يىلنامىسى</p>
   <p style="margin-top:8px;color:#0A1A10;">ئورنىتىش · مودېللار · CLI · Python · LangChain · REST API · WebUI · تەڭشەش · بولۇت مۇقايىسىسى</p>

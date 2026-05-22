@@ -3,7 +3,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import articleIndex from "@/public/articles/index.json";
-import { absoluteUrl } from "@/lib/seo";
+import {
+  absoluteUrl,
+  serializeJsonLd,
+  AUTHOR_NAME,
+  AUTHOR_URL,
+  SITE_URL,
+} from "@/lib/seo";
 import ArticleView from "./ArticleView";
 
 interface ArticleData {
@@ -35,10 +41,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = article.description.en;
   const url = absoluteUrl(`/articles/${id}`);
 
+  // Generate keywords from article data
+  const keywords = [
+    article.title.en,
+    article.title.uy,
+    article.category.en,
+    article.category.uy,
+    "Idirak",
+    "ئىدراك",
+    "Uyghur AI",
+    "ئۇيغۇرچە AI",
+  ];
+
   return {
     title,
     description,
-    alternates: { canonical: url },
+    keywords,
+    authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
+    alternates: {
+      canonical: url,
+      languages: {
+        ug: url,
+        en: `${SITE_URL}/en/articles/${id}`,
+        "x-default": url,
+      },
+    },
     robots: {
       index: true,
       follow: true,
@@ -55,9 +82,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       siteName: "Idirak",
       type: "article",
+      locale: "ug_CN",
+      alternateLocale: ["en_US"],
+      publishedTime: `${article.date}-01`,
+      authors: [AUTHOR_NAME],
+      section: article.category.en,
       images: [
         {
-          url: "https://idirak.com/og-image.svg",
+          url: "https://idirak.com/og-image.png",
           width: 1200,
           height: 630,
           alt: article.title.en,
@@ -68,7 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["https://idirak.com/og-image.svg"],
+      images: ["https://idirak.com/og-image.png"],
     },
   };
 }
@@ -95,22 +127,29 @@ export default async function ArticlePage({ params }: Props) {
     datePublished: `${article.date}-01`,
     dateModified: `${article.date}-01`,
     articleSection: article.category.en,
-    author: {
-      "@type": "Organization",
-      name: "Idirak",
-      url: "https://idirak.com",
-    },
+    author: [
+      {
+        "@type": "Person",
+        name: AUTHOR_NAME,
+        url: AUTHOR_URL,
+      },
+      {
+        "@type": "Organization",
+        name: "Idirak",
+        url: SITE_URL,
+      },
+    ],
     publisher: {
       "@type": "Organization",
       name: "Idirak",
-      url: "https://idirak.com",
+      url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: "https://idirak.com/og-image.svg",
+        url: `${SITE_URL}/og-image.png`,
       },
     },
-    image: ["https://idirak.com/og-image.svg"],
-    isPartOf: { "@type": "WebSite", name: "Idirak", url: "https://idirak.com" },
+    image: [`${SITE_URL}/og-image.png`],
+    isPartOf: { "@type": "WebSite", name: "Idirak", url: SITE_URL },
   };
 
   const breadcrumbLd = {
@@ -121,13 +160,13 @@ export default async function ArticlePage({ params }: Props) {
         "@type": "ListItem",
         position: 1,
         name: "Idirak",
-        item: "https://idirak.com/",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Articles",
-        item: "https://idirak.com/articles",
+        item: `${SITE_URL}/articles`,
       },
       {
         "@type": "ListItem",
@@ -142,11 +181,11 @@ export default async function ArticlePage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
       />
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />

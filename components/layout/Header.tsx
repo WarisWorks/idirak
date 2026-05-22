@@ -110,7 +110,7 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 font-fustat ${
         scrolled || openNavigation
           ? "bg-n-8/95 backdrop-blur-xl border-b border-n-6"
           : "bg-n-8/80 backdrop-blur-sm border-b border-transparent"
@@ -159,7 +159,7 @@ export default function Header() {
                   key={item.id}
                   href={getNavHref(item.url)}
                   onClick={handleClick}
-                  className={`block relative w-full text-center font-code text-lg uppercase transition-colors px-6 py-4 rounded-xl lg:w-auto lg:text-xs lg:font-semibold lg:py-4 lg:px-4 xl:px-6 lg:rounded-none ${
+                  className={`block relative w-full text-center text-lg transition-colors px-6 py-4 rounded-xl lg:w-auto lg:text-sm lg:font-medium lg:py-4 lg:px-4 xl:px-6 lg:rounded-none ${
                     isActive
                       ? "text-color-1 bg-n-7 lg:bg-transparent"
                       : "text-n-1 hover:text-n-1 hover:bg-n-7 lg:hover:bg-transparent lg:text-n-1/80"
