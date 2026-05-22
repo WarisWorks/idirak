@@ -1,6 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&display=swap");
+
 @font-face {
-  font-family: "ALKATIP Basma";
-  src: url("/fonts/ALKATIP Basma.ttf") format("truetype");
+  font-family: "Alkatip Basma";
+  src: url("/fonts/alkatip-basma.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -13,7 +15,7 @@ html {
 body.article-enhanced {
   position: relative;
   isolation: isolate;
-  font-family: "ALKATIP Basma", "Cairo", "Amiri", serif !important;
+  font-family: "Alkatip Basma", "Noto Kufi Arabic", "Cairo", "Amiri", serif !important;
   --reader-font-scale: 1.1;
   --reader-bg: #eef3f9;
   --reader-surface: rgba(255, 255, 255, 0.94);
