@@ -6,6 +6,7 @@ import Collaboration from "@/components/sections/Collaboration";
 import Services from "@/components/sections/Services";
 import AIVideos from "@/components/sections/AIVideos";
 import Projects from "@/components/sections/Projects";
+import Games from "@/components/sections/Games";
 import ChromeExtensions from "@/components/sections/ChromeExtensions";
 import Pricing from "@/components/sections/Pricing";
 import Roadmap from "@/components/sections/Roadmap";
@@ -261,6 +262,7 @@ export default function HomePage() {
           <Services />
           <AIVideos />
           <Projects />
+          <Games />
           <ChromeExtensions />
           <Pricing />
           <Roadmap />
