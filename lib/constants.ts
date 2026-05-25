@@ -10,6 +10,7 @@ import {
   CheckSquare,
   ChefHat,
   Flag,
+  Gamepad2,
   Gauge,
   Gift,
   Globe,
@@ -1062,6 +1063,15 @@ export const tools: Tool[] = [
     url: "https://writers.idirak.com/",
     icon: PenTool,
     category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
+    isNew: true,
+  },
+  {
+    id: 63,
+    name: { uy: "ئويۇن ئىدراك", en: "Oyun Idirak" },
+    description: { uy: "ئۇيغۇرچە ئويۇنلار مەركىزى — بارلىق ئويۇنلار بىر جايدا", en: "Uyghur games hub — all games in one place." },
+    url: "https://oyun.idirak.com/",
+    icon: Gamepad2,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
 ];
