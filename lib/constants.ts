@@ -1074,5 +1074,23 @@ export const tools: Tool[] = [
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
+  {
+    id: 64,
+    name: { uy: "ئىنگلىزچە ئۆگىنىش", en: "Uyghur English" },
+    description: { uy: "ئۇيغۇرلار ئۈچۈن AI ئىنگلىزچە ئۆگىنىش سۇپىسى", en: "AI-powered English learning platform for Uyghur speakers." },
+    url: "https://english.idirak.com/",
+    icon: BookOpen,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 65,
+    name: { uy: "قەھرىمانلار", en: "Heroes" },
+    description: { uy: "ئۇيغۇر قەھرىمانلىرى ۋە تارىخىي شەخسلەر", en: "Uyghur heroes and historical figures." },
+    url: "https://heroes.idirak.com/",
+    icon: Sword,
+    category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
+    isNew: true,
+  },
 ];
 
