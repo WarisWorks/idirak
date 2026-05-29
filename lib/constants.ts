@@ -599,7 +599,7 @@ export const tools: Tool[] = [
     id: 5,
     name: { uy: "ئىزلاپ يېزىش", en: "Trace & Write" },
     description: { uy: "بالىلار ۋە ئۇيغۇرچە ئۆگىنىۋاتقانلار ئۈچۈن", en: "Designed for children and Uyghur learners." },
-    url: "https://depter.tilim.net/",
+    url: "https://depter.idirak.com/",
     icon: PenTool,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },
