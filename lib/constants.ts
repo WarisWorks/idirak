@@ -233,7 +233,7 @@ export const benefits: Record<Language, Benefit[]> = {
       backgroundUrl: "/assets/benefits/card-3.svg",
       iconUrl: benefitIcon3,
       imageUrl: benefitImage2,
-      url: "https://ogen.tilim.net/",
+      url: "https://ogen.idirak.com/",
     },
     {
       id: "3",
@@ -291,7 +291,7 @@ export const benefits: Record<Language, Benefit[]> = {
       backgroundUrl: "/assets/benefits/card-3.svg",
       iconUrl: benefitIcon3,
       imageUrl: benefitImage2,
-      url: "https://ogen.tilim.net/",
+      url: "https://ogen.idirak.com/",
     },
     {
       id: "3",
