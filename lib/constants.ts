@@ -233,7 +233,7 @@ export const benefits: Record<Language, Benefit[]> = {
       backgroundUrl: "/assets/benefits/card-3.svg",
       iconUrl: benefitIcon3,
       imageUrl: benefitImage2,
-      url: "https://ogen.tilim.net/",
+      url: "https://ogen.idirak.com/",
     },
     {
       id: "3",
@@ -291,7 +291,7 @@ export const benefits: Record<Language, Benefit[]> = {
       backgroundUrl: "/assets/benefits/card-3.svg",
       iconUrl: benefitIcon3,
       imageUrl: benefitImage2,
-      url: "https://ogen.tilim.net/",
+      url: "https://ogen.idirak.com/",
     },
     {
       id: "3",
@@ -599,7 +599,7 @@ export const tools: Tool[] = [
     id: 5,
     name: { uy: "ئىزلاپ يېزىش", en: "Trace & Write" },
     description: { uy: "بالىلار ۋە ئۇيغۇرچە ئۆگىنىۋاتقانلار ئۈچۈن", en: "Designed for children and Uyghur learners." },
-    url: "https://depter.tilim.net/",
+    url: "https://depter.idirak.com/",
     icon: PenTool,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },
