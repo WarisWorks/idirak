@@ -807,7 +807,7 @@ export const tools: Tool[] = [
     id: 31,
     name: { uy: "ئۇيغۇر تىلى ئۆگىنىش", en: "Learn Uyghur" },
     description: { uy: "باشقا تىل ئارقىلق ئۇيغۇر تىلى ئۆگىنىش سۇپىسى", en: "Learn Uyghur through other languages." },
-    url: "https://ogen.tilim.net/",
+    url: "https://ogen.idirak.com/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },
