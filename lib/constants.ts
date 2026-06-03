@@ -1092,5 +1092,14 @@ export const tools: Tool[] = [
     category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
     isNew: true,
   },
+  {
+    id: 66,
+    name: { uy: "نەقىش", en: "Neqish" },
+    description: { uy: "ھەر خىل نەقىشلەر ئۆرنەكلىرى ۋە ماترىياللار", en: "Pattern and style design platform." },
+    url: "https://neqish.idirak.com/",
+    icon: Palette,
+    category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
+    isNew: true,
+  },
 ];
 
