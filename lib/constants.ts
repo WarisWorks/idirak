@@ -767,7 +767,7 @@ export const tools: Tool[] = [
     id: 26,
     name: { uy: "قولاي كىچىك قوراللار", en: "Qolay Mini Tools" },
     description: { uy: "كۆرۈنمە يۈزگە كۆپلىگەن ئەپچاقلارنى كۆرسىتىپ ئىشلىتەلەيسىز", en: "Access a suite of handy desktop widgets." },
-    url: "https://desktop-widget.vercel.app/",
+    url: "https://widget.idirak.com/",
     icon: AppWindow,
     category: { key: "software", label: { uy: "پروگرامما", en: "Software" } },
   },
