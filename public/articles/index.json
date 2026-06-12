@@ -392,8 +392,8 @@
       "en": "MCP — Model Context Protocol Guide"
     },
     "description": {
-      "uy": "AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to MCP for connecting AI to external tools and data sources"
+      "uy": "MCP نىڭ تارىخى، قۇرۇلمىسى، server قۇرۇش ۋە ئىشلىتىش ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to MCP — history, architecture, building servers, and usage"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
