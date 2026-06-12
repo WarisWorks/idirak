@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MCP — Model Context Protocol ئۇيغۇرچە قوللانما | Idirak</title>
 <!-- ARTICLE SEO START -->
-<meta name="description" content="Model Context Protocol (MCP) — AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق ئۇيغۇرچە قوللانما. Complete Uyghur guide to MCP for connecting AI to external tools and data.">
+<meta name="description" content="Model Context Protocol (MCP) — تارىخى، قۇرۇلمىسى، server قۇرۇش ۋە ئىشلىتىش ھەققىدە تولۇق ئۇيغۇرچە قوللانما. Complete Uyghur guide to MCP — history, architecture, building servers, and connecting AI to external tools and data.">
 <meta name="keywords" content="MCP, Model Context Protocol, AI tools, Anthropic, Claude, سۈنئىي ئىدراك, AI, ئۇيغۇرچە, Uyghur AI, Idirak">
 <meta name="author" content="Idirak">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="MCP — Model Context Protocol ئۇيغۇرچە قوللانما">
 <meta name="twitter:description" content="Model Context Protocol (MCP) — AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق ئۇيغۇرچە قوللانما.">
 <meta name="twitter:image" content="https://idirak.com/og-image.svg">
-<script id="article-seo-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP — Model Context Protocol ئۇيغۇرچە قوللانما","name":"MCP — Model Context Protocol ئۇيغۇرچە قوللانما","alternateName":"MCP — Model Context Protocol Guide","description":"Model Context Protocol (MCP) — AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق ئۇيغۇرچە قوللانما.","url":"https://idirak.com/articles/mcp-model-context-protocol.html","mainEntityOfPage":"https://idirak.com/articles/mcp-model-context-protocol.html","inLanguage":"ug","datePublished":"2026-04-01","dateModified":"2026-04-01","articleSection":"AI","author":{"@type":"Organization","name":"Idirak","url":"https://idirak.com"},"publisher":{"@type":"Organization","name":"Idirak","url":"https://idirak.com","logo":{"@type":"ImageObject","url":"https://idirak.com/og-image.svg"}},"image":["https://idirak.com/og-image.svg"],"isPartOf":{"@type":"WebSite","name":"Idirak","url":"https://idirak.com"}}</script>
+<script id="article-seo-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP — Model Context Protocol ئۇيغۇرچە قوللانما","name":"MCP — Model Context Protocol ئۇيغۇرچە قوللانما","alternateName":"MCP — Model Context Protocol Guide","description":"Model Context Protocol (MCP) — AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق ئۇيغۇرچە قوللانما.","url":"https://idirak.com/articles/mcp-model-context-protocol.html","mainEntityOfPage":"https://idirak.com/articles/mcp-model-context-protocol.html","inLanguage":"ug","datePublished":"2026-04-01","dateModified":"2026-06-12","articleSection":"AI","author":{"@type":"Organization","name":"Idirak","url":"https://idirak.com"},"publisher":{"@type":"Organization","name":"Idirak","url":"https://idirak.com","logo":{"@type":"ImageObject","url":"https://idirak.com/og-image.svg"}},"image":["https://idirak.com/og-image.svg"],"isPartOf":{"@type":"WebSite","name":"Idirak","url":"https://idirak.com"}}</script>
 <script id="article-breadcrumb-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Idirak","item":"https://idirak.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://idirak.com/articles"},{"@type":"ListItem","position":3,"name":"MCP — Model Context Protocol","item":"https://idirak.com/articles/mcp-model-context-protocol.html"}]}</script>
 <!-- ARTICLE SEO END -->
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -529,6 +529,70 @@ h3.sub::before {
   font-weight: 700;
 }
 
+.timeline {
+  position: relative;
+  margin-bottom: 24px;
+  padding-inline-start: 28px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  inset-inline-start: 7px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #a855f7, #d946ef, #ec4899);
+  opacity: 0.3;
+}
+
+.tl-item {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -27px;
+  top: 9px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #a855f7;
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 2px #a855f7;
+}
+
+.tl-date {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #7c3aed;
+  direction: ltr;
+}
+
+.tl-title {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.tl-desc {
+  font-size: 13.5px;
+  color: var(--mmuted);
+  line-height: 1.82;
+}
+
 .compare-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -706,16 +770,18 @@ h3.sub::before {
       <div class="hero-badge">// TOOLS · RESOURCES · PROMPTS · SERVERS</div>
       <h1>MCP</h1>
       <h2>Model Context Protocol — AI نى سىرتقى دۇنياغا ئۇلاش ئۆلچىمى</h2>
-      <p class="hero-desc">MCP بولسا Anthropic تەرىپىدىن ئېلان قىلىنغان ئوچۇق ئۆلچەم بولۇپ، LLM لارنىڭ سىرتقى قورال، database، API ۋە ھۆججەتلەرگە بىخەتەر ئۇلىنىشىنى ئاددىيلاشتۇرىدۇ. بۇ ماقالىدە MCP نىڭ قۇرۇلمىسى، server قۇرۇش، Claude Desktop integration ۋە ئەمەلىي كود مىساللىرى بار.</p>
+      <p class="hero-desc">MCP بولسا Anthropic تەرىپىدىن ئېلان قىلىنغان ئوچۇق ئۆلچەم بولۇپ، LLM لارنىڭ سىرتقى قورال، database، API ۋە ھۆججەتلەرگە بىخەتەر ئۇلىنىشىنى ئاددىيلاشتۇرىدۇ. بۇ ماقالىدە MCP نىڭ تارىخى، قۇرۇلمىسى، server قۇرۇش، Claude Desktop ۋە باشقا قوراللارغا ئۇلاش، ھەمدە ئەمەلىي كود مىساللىرى بار.</p>
       <div class="pills">
         <span class="pill">01 — MCP نېمە</span>
-        <span class="pill">02 — قۇرۇلما</span>
-        <span class="pill">03 — Server</span>
-        <span class="pill">04 — Tools</span>
-        <span class="pill">05 — Resources</span>
-        <span class="pill">06 — Prompts</span>
-        <span class="pill">07 — Integration</span>
-        <span class="pill">08 — Security</span>
+        <span class="pill">02 — تارىخ</span>
+        <span class="pill">03 — قۇرۇلما</span>
+        <span class="pill">04 — Server</span>
+        <span class="pill">05 — Tools</span>
+        <span class="pill">06 — Resources</span>
+        <span class="pill">07 — Prompts</span>
+        <span class="pill">08 — Integration</span>
+        <span class="pill">09 — Clients</span>
+        <span class="pill">10 — Security</span>
       </div>
     </div>
 
@@ -816,6 +882,75 @@ h3.sub::before {
   <div class="chap-hdr">
     <div class="chap-num">02</div>
     <div>
+      <div class="chap-title">MCP نىڭ تارىخى</div>
+      <div class="chap-en">History &amp; Timeline</div>
+      <div class="chap-desc">بىر يىل ئىچىدە پۈتۈن AI سانائىتىنىڭ ئورتاق ئۆلچىمىگە ئايلانغان قىسقا، ئەمما تېز تارىخ</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    MCP دىن بۇرۇن ھەر بىر AI ئىلتىماسى ھەر بىر سىرتقى سىستېما ئۈچۈن ئايرىم integration يېزىشقا مەجبۇر ئىدى — بۇ «N×M مەسىلىسى» دەپ ئاتىلاتتى: N دانە AI ئىلتىماسى بىلەن M دانە قورالنى ئۇلاش ئۈچۈن N×M دانە كود يېزىش كېرەك بولاتتى. Anthropic بۇ مەسىلىنى ھەل قىلىش ئۈچۈن 2024-يىلى نويابىردا MCP نى ئوچۇق مەنبە ئۆلچەم سۈپىتىدە ئېلان قىلدى. ئارىدىن بىر يىل ئۆتمەيلا OpenAI، Google ۋە Microsoft قاتارلىق رەقىبلەرمۇ بۇ ئۆلچەمنى قوبۇل قىلىپ، MCP پۈتۈن سانائەتنىڭ ئورتاق تىلىغا ئايلاندى.
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">2024-11-25</div>
+      <div class="tl-title">Anthropic MCP نى ئېلان قىلدى</div>
+      <div class="tl-desc">MCP ئوچۇق مەنبە ئۆلچەم سۈپىتىدە ئېلان قىلىندى. Python ۋە TypeScript SDK لىرى، Claude Desktop قوللىشى ۋە filesystem، GitHub، Slack، Google Drive قاتارلىق دەسلەپكى server لار بىللە چىقتى. Block ۋە Apollo قاتارلىق شىركەتلەر ئەڭ دەسلەپكى قوللانغۇچىلاردىن بولدى.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2025-01 / 02</div>
+      <div class="tl-title">Developer قوراللىرى تېز قوبۇل قىلدى</div>
+      <div class="tl-desc">Cursor، Windsurf، Zed، Replit، Codeium ۋە Sourcegraph قاتارلىق كودلاش قوراللىرى ئارقا-ئارقىدىن MCP قوللىشىنى قوشتى. جامائەت تەرىپىدىن قۇرۇلغان server لارنىڭ سانى نەچچە يۈزدىن نەچچە مىڭغا يەتتى.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2025-03</div>
+      <div class="tl-title">OpenAI مۇ MCP نى قوبۇل قىلدى</div>
+      <div class="tl-desc">Sam Altman ئېلان قىلىپ، OpenAI نىڭ Agents SDK ۋە ChatGPT desktop ئىلتىماسىغا MCP قوللىشى قوشۇلىدىغانلىقىنى بىلدۈردى. ئەڭ چوڭ رەقىبنىڭ قوبۇل قىلىشى MCP نىڭ ھەقىقىي سانائەت ئۆلچىمىگە ئايلىنىشىدىكى بۇرۇلۇش نۇقتىسى بولدى.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2025-03-26</div>
+      <div class="tl-title">Spec يېڭىلىنىشى — Streamable HTTP</div>
+      <div class="tl-desc">پروتوكول قېلىپىنىڭ يېڭى نۇسخىسىدا كونا HTTP+SSE transport نىڭ ئورنىغا Streamable HTTP كىردى، OAuth 2.1 ئاساسىدىكى ھوقۇق دەلىللەش قوشۇلدى. بۇ remote (بۇلۇتتىكى) MCP server لارنى قۇرۇشنى كۆپ ئاسانلاشتۇردى.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2025-04 / 05</div>
+      <div class="tl-title">Google ۋە Microsoft قوشۇلدى</div>
+      <div class="tl-desc">Google DeepMind باشلىقى Demis Hassabis، Gemini مودېللىرىنىڭ MCP نى قوللايدىغانلىقىنى ئېلان قىلدى. Microsoft بولسا Copilot Studio، VS Code ۋە ھەتتا Windows مەشغۇلات سىستېمىسىغا MCP قوللىشىنى قوشتى.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2025-06-18</div>
+      <div class="tl-title">يېڭى spec — Elicitation ۋە Structured Output</div>
+      <div class="tl-desc">Server نىڭ ئىشلەتكۈچىدىن قوشۇمچە ئۇچۇر سورىيالايدىغان elicitation ئىقتىدارى، قورال نەتىجىسىنىڭ structured output قېلىپى ۋە بىخەتەرلىك ياخشىلىنىشلىرى قوشۇلدى.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2025-09</div>
+      <div class="tl-title">رەسمىي MCP Registry ئېچىلدى</div>
+      <div class="tl-desc">MCP server لارنى تىزىملاش ۋە ئىزدەشنىڭ مەركەزلىك كاتالوگى بولغان MCP Registry نىڭ preview نۇسخىسى ئېلان قىلىندى. ئىشلەتكۈچىلەر ئىشەنچلىك server لارنى بىر يەردىن تاپالايدىغان بولدى.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2025-12</div>
+      <div class="tl-title">Linux Foundation غا تاپشۇرۇلدى</div>
+      <div class="tl-desc">Anthropic، MCP نى Linux Foundation قارمىقىدا قۇرۇلغان Agentic AI Foundation غا تاپشۇردى. بۇ ئارقىلىق MCP بىر شىركەتكە تەۋە بولماي، نېترال ۋە ئۇزۇن مەزگىللىك جامائەت باشقۇرۇشىغا ئېرىشتى.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2026</div>
+      <div class="tl-title">بۈگۈن — سانائەتنىڭ ئورتاق تىلى</div>
+      <div class="tl-desc">بۈگۈنكى كۈندە مىڭلىغان MCP server بار؛ Claude، ChatGPT، Gemini، Copilot قاتارلىق بارلىق چوڭ AI سۇپىلىرى MCP نى قوللايدۇ. AI agent لارنىڭ سىرتقى دۇنيا بىلەن ئالاقىسىدە MCP ئۆلچەملىك يول بولۇپ قالدى.</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>نېمە ئۈچۈن بۇنچە تېز تارقالدى؟</strong> چۈنكى MCP توغرا ۋاقىتتا، توغرا مەسىلىنى ھەل قىلدى: AI agent لار دەۋرى باشلىنىۋاتقاندا، ھەممە شىركەت ئۆز مودېلىنى سىرتقى قورالغا ئۇلاشنىڭ ئورتاق يولىغا موھتاج ئىدى. ئوچۇق مەنبە بولغانلىقى، ئاددىي JSON-RPC ئاساسىدا قۇرۇلغانلىقى ۋە مەلۇم بىر مودېلغا باغلانمىغانلىقى ئۇنى ھەممەيلەن قوبۇل قىلالايدىغان نېترال ئۆلچەم قىلدى.
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">03</div>
+    <div>
       <div class="chap-title">MCP قۇرۇلمىسى</div>
       <div class="chap-en">Architecture</div>
       <div class="chap-desc">Host، Client ۋە Server ئۈچ قەۋەت</div>
@@ -860,7 +995,7 @@ h3.sub::before {
 
 <div class="chapter">
   <div class="chap-hdr">
-    <div class="chap-num">03</div>
+    <div class="chap-num">04</div>
     <div>
       <div class="chap-title">MCP Server قۇرۇش</div>
       <div class="chap-en">Building Your First Server</div>
@@ -912,7 +1047,7 @@ mcp dev weather_server.py</pre>
 
 <div class="chapter">
   <div class="chap-hdr">
-    <div class="chap-num">04</div>
+    <div class="chap-num">05</div>
     <div>
       <div class="chap-title">Tools — AI نىڭ قىلالايدىغان ئىشلىرى</div>
       <div class="chap-en">Model-Controlled Functions</div>
@@ -980,7 +1115,7 @@ mcp = FastMCP(<span class="st">"Database Tools"</span>)
 
 <div class="chapter">
   <div class="chap-hdr">
-    <div class="chap-num">05</div>
+    <div class="chap-num">06</div>
     <div>
       <div class="chap-title">Resources — سانلىق مەلۇمات</div>
       <div class="chap-en">Application-Controlled Data</div>
@@ -1037,7 +1172,7 @@ mcp = FastMCP(<span class="st">"File Server"</span>)
 
 <div class="chapter">
   <div class="chap-hdr">
-    <div class="chap-num">06</div>
+    <div class="chap-num">07</div>
     <div>
       <div class="chap-title">Prompts — قايتا ئىشلىتىلىدىغان قېلىپلار</div>
       <div class="chap-en">Reusable Templates</div>
@@ -1102,7 +1237,7 @@ mcp = FastMCP(<span class="st">"Code Review Server"</span>)
 
 <div class="chapter">
   <div class="chap-hdr">
-    <div class="chap-num">07</div>
+    <div class="chap-num">08</div>
     <div>
       <div class="chap-title">Claude Desktop Integration</div>
       <div class="chap-en">Connecting MCP to Claude</div>
@@ -1161,7 +1296,79 @@ mcp = FastMCP(<span class="st">"Code Review Server"</span>)
 
 <div class="chapter">
   <div class="chap-hdr">
-    <div class="chap-num">08</div>
+    <div class="chap-num">09</div>
+    <div>
+      <div class="chap-title">باشقا قوراللاردا MCP ئىشلىتىش</div>
+      <div class="chap-en">MCP in Other Clients</div>
+      <div class="chap-desc">Claude Code، Cursor، VS Code ۋە ChatGPT دا MCP server ئۇلاش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    MCP پەقەت Claude Desktop غىلا خاس ئەمەس — ئوچۇق ئۆلچەم بولغانلىقى ئۈچۈن، MCP نى قوللايدىغان ھەر قانداق client دا ئوخشاش server نى ئىشلىتەلەيسىز. بىر قېتىم يازغان server ئىڭىز ھەممە يەردە ئىشلەيدۇ.
+  </div>
+
+  <h3 class="sub">Claude Code (terminal)</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">BASH</span><span class="code-file">terminal</span></div>
+<pre><span class="cm"># يەرلىك (stdio) server قوشۇش</span>
+claude mcp add weather -- python /path/to/weather_server.py
+
+<span class="cm"># remote (HTTP) server قوشۇش</span>
+claude mcp add github --transport http https://api.githubcopilot.com/mcp/
+
+<span class="cm"># ئۇلانغان server لارنى كۆرۈش</span>
+claude mcp list</pre>
+  </div>
+
+  <h3 class="sub">Cursor</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">JSON</span><span class="code-file">~/.cursor/mcp.json</span></div>
+<pre>{
+  <span class="st">"mcpServers"</span>: {
+    <span class="st">"weather"</span>: {
+      <span class="st">"command"</span>: <span class="st">"python"</span>,
+      <span class="st">"args"</span>: [<span class="st">"/path/to/weather_server.py"</span>]
+    }
+  }
+}</pre>
+  </div>
+
+  <h3 class="sub">VS Code (GitHub Copilot)</h3>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">JSON</span><span class="code-file">.vscode/mcp.json</span></div>
+<pre>{
+  <span class="st">"servers"</span>: {
+    <span class="st">"weather"</span>: {
+      <span class="st">"type"</span>: <span class="st">"stdio"</span>,
+      <span class="st">"command"</span>: <span class="st">"python"</span>,
+      <span class="st">"args"</span>: [<span class="st">"/path/to/weather_server.py"</span>]
+    }
+  }
+}</pre>
+  </div>
+
+  <h3 class="sub">قايسى client لار MCP نى قوللايدۇ؟</h3>
+  <table class="tbl">
+    <thead>
+      <tr><th>Client</th><th>تۈرى</th><th>ئىزاھات</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tn">Claude Desktop</td><td class="tu">AI ياردەمچىسى</td><td class="td">config ھۆججىتى ئارقىلىق، tools + resources + prompts تولۇق قوللايدۇ</td></tr>
+      <tr><td class="tn">Claude Code</td><td class="tu">terminal agent</td><td class="td">claude mcp add بۇيرۇقى بىلەن، stdio ۋە HTTP transport</td></tr>
+      <tr><td class="tn">Cursor / Windsurf</td><td class="tu">AI كود تەھرىرلىگۈچ</td><td class="td">mcp.json تەڭشىكى ئارقىلىق</td></tr>
+      <tr><td class="tn">VS Code Copilot</td><td class="tu">كود تەھرىرلىگۈچ</td><td class="td">.vscode/mcp.json، agent mode دا ئىشلەيدۇ</td></tr>
+      <tr><td class="tn">ChatGPT</td><td class="tu">AI ياردەمچىسى</td><td class="td">Connectors / developer mode ئارقىلىق remote server لار</td></tr>
+      <tr><td class="tn">Gemini CLI</td><td class="tu">terminal agent</td><td class="td">settings.json دىكى mcpServers تەڭشىكى ئارقىلىق</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">10</div>
     <div>
       <div class="chap-title">بىخەتەرلىك ۋە ئەڭ ياخشى ئەمەلىيەت</div>
       <div class="chap-en">Security Best Practices</div>
@@ -1217,7 +1424,7 @@ mcp = FastMCP(<span class="st">"Code Review Server"</span>)
 
 <div class="chapter">
   <div class="chap-hdr">
-    <div class="chap-num">09</div>
+    <div class="chap-num">11</div>
     <div>
       <div class="chap-title">تەييار MCP Server لار</div>
       <div class="chap-en">Official & Community Servers</div>
@@ -1245,12 +1452,68 @@ mcp = FastMCP(<span class="st">"Code Review Server"</span>)
   </div>
 </div>
 
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">12</div>
+    <div>
+      <div class="chap-title">كۆپ سورىلىدىغان سوئاللار ۋە كەلگۈسى</div>
+      <div class="chap-en">FAQ &amp; The Road Ahead</div>
+      <div class="chap-desc">MCP ھەققىدە ئەڭ كۆپ سورىلىدىغان سوئاللار ۋە كېيىنكى قەدەملەر</div>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">FAQ</div>
+      <div class="c-en">MCP vs Tool Use</div>
+      <div class="c-title">MCP بىلەن tool use نىڭ پەرقى نېمە؟</div>
+      <div class="c-desc">Tool use بولسا مودېلنىڭ function چاقىرىش ئىقتىدارى؛ MCP بولسا شۇ قوراللارنى تەمىنلەش، بايقاش ۋە ئۇلاشنىڭ ئۆلچەملىك پروتوكولى. MCP بولمىسا ھەر قورالنى ھەر ئىلتىماسقا قولدا ئۇلاشقا توغرا كېلىدۇ.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">FAQ</div>
+      <div class="c-en">Anthropic Only?</div>
+      <div class="c-title">MCP پەقەت Claude ئۈچۈنلا مۇ؟</div>
+      <div class="c-desc">ياق. MCP ئوچۇق ئۆلچەم — ChatGPT، Gemini، Copilot ۋە ئوچۇق مەنبە مودېللار بىلەنمۇ ئىشلەيدۇ. ھازىر Linux Foundation تەرىپىدىن نېترال باشقۇرۇلىدۇ.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">FAQ</div>
+      <div class="c-en">Local vs Remote</div>
+      <div class="c-title">يەرلىك بىلەن remote نىڭ پەرقى؟</div>
+      <div class="c-desc">يەرلىك server كومپيۇتېرىڭىزدا stdio ئارقىلىق ئىجرا بولىدۇ — ھۆججەت، يەرلىك database قاتارلىقلارغا ماس. Remote server بۇلۇتتا Streamable HTTP بىلەن ئىشلەيدۇ — SaaS مۇلازىمەتلىرىگە ماس، OAuth بىلەن ھوقۇق دەلىللىنىدۇ.</div>
+    </div>
+    <div class="cc c4">
+      <div class="ctag t4">FAQ</div>
+      <div class="c-en">Getting Started</div>
+      <div class="c-title">قانداق باشلايمەن؟</div>
+      <div class="c-desc">ئەڭ ئاسان يول: Claude Desktop غا تەييار بىر server (مەسىلەن filesystem) ئۇلاپ سىناپ بېقىڭ. ئاندىن FastMCP بىلەن ئۆزىڭىزنىڭ ئاددىي server ىنى يېزىپ بېقىڭ — يۇقىرىدىكى 4-بابتىكى مىسال 20 قۇر كودتىن ئاشمايدۇ.</div>
+    </div>
+    <div class="cc c5">
+      <div class="ctag t5">Future</div>
+      <div class="c-en">Registry &amp; Discovery</div>
+      <div class="c-title">كەلگۈسى: بايقاش ۋە ئىشەنچ</div>
+      <div class="c-desc">رەسمىي MCP Registry كېڭىيىپ، server لارنى ئىزدەش، باھالاش ۋە ئىشەنچلىكلىكىنى دەلىللەش تېخىمۇ ئاسانلىشىدۇ.</div>
+    </div>
+    <div class="cc c6">
+      <div class="ctag t6">Future</div>
+      <div class="c-en">Agentic Workflows</div>
+      <div class="c-title">كەلگۈسى: agent لار دەۋرى</div>
+      <div class="c-desc">AI agent لار كۆپىيىشىگە ئەگىشىپ، MCP ئۇلارنىڭ سىرتقى دۇنيا بىلەن ئالاقىسىدىكى ئاساسىي قاتلام بولۇپ، ئۇزۇن مۇددەتلىك ۋەزىپىلەر ۋە كۆپ agent ھەمكارلىقىنى قوللاش يۆنىلىشىدە تەرەققىي قىلىۋاتىدۇ.</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>خۇلاسە:</strong> MCP، AI مودېللىرىنى سىرتقى دۇنياغا ئۇلاشنىڭ «USB-C» سى. 2024-يىلى Anthropic تەرىپىدىن ئېلان قىلىنىپ، بىر يىل ئىچىدە پۈتۈن سانائەتنىڭ ئورتاق ئۆلچىمىگە ئايلاندى. بىر قېتىم ئۆگىنىۋالسىڭىز — Claude، ChatGPT، Cursor قاتارلىق ھەممە قورالدا ئىشلىتەلەيسىز.
+  </div>
+</div>
+
 </div>
 
 <div class="footer">
-  <p style="font-family:var(--mono);font-size:11px;margin-bottom:10px;">// MCP_Guide v1.0 | idirak.com | 2026</p>
+  <p style="font-family:var(--mono);font-size:11px;margin-bottom:10px;">// MCP_Guide v2.0 | idirak.com | 2026</p>
   <p>تۈزگۈچى: <strong>سۈنئىي ئىدراك</strong> — <strong>idirak.com</strong> ئۈچۈن MCP ئۇيغۇرچە قوللانمىسى</p>
-  <p style="margin-top:8px;">Host · Client · Server · Tools · Resources · Prompts</p>
+  <p style="margin-top:8px;">History · Host · Client · Server · Tools · Resources · Prompts</p>
 </div>
 
 <script defer src="/articles/article-enhance.js?v=20260405-dark-contrast"></script>
