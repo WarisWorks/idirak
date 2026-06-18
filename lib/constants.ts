@@ -17,6 +17,7 @@ import {
   Grid2x2,
   HandHelping,
   Heart,
+  Home,
   ImageIcon,
   Keyboard,
   Landmark,
@@ -544,8 +545,17 @@ export const socials: Social[] = [
   { id: "2", title: "Ko-fi", icon: Coffee, url: "https://ko-fi.com/uyghurAI" },
 ];
 
-// Tools - Full list (51 tools)
+// Tools - Full list
 export const tools: Tool[] = [
+  {
+    id: 67,
+    name: { uy: "ماكانىم", en: "Makanim" },
+    description: { uy: "ئەقلىي ئۆي سىستېمىسى - ھاۋا، بىخەتەرلىك، يورۇقلۇق ۋە ئېنېرگىيە باشقۇرۇش", en: "Smart home system - climate, security, lighting & energy management." },
+    url: "https://makanim.idirak.com/",
+    icon: Home,
+    category: { key: "smarthome", label: { uy: "ئەقلىي ئۆي", en: "Smart Home" } },
+    isNew: true,
+  },
   {
     id: 47,
     name: { uy: "ئىسلام", en: "Islam" },
