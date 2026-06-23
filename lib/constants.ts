@@ -601,9 +601,10 @@ export const tools: Tool[] = [
     id: 4,
     name: { uy: "پىلانىتلار تور بېتى", en: "Planets Explorer" },
     description: { uy: "پىلانىتلار ھەققىدە مەلۇمات بېتى", en: "Discover information about planets." },
-    url: "https://planit.tilim.net/",
+    url: "https://planit.idirak.com/",
     icon: CheckSquare,
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
+    isNew: true,
   },
   {
     id: 5,

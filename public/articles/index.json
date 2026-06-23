@@ -15,7 +15,8 @@
       "en": "AI"
     },
     "icon": "brain",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-encyclopedia-art.webp"
   },
   {
     "id": "aws",
@@ -52,7 +53,8 @@
       "en": "Technology"
     },
     "icon": "cloud",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "huggingface",
@@ -127,7 +129,8 @@
       "en": "AI"
     },
     "icon": "cpu",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/rag-vector-art.webp"
   },
   {
     "id": "langchain",
@@ -145,7 +148,8 @@
       "en": "AI"
     },
     "icon": "code",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-agents-art.webp"
   },
   {
     "id": "ollama-local-llm",
@@ -182,7 +186,8 @@
       "en": "AI"
     },
     "icon": "code",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/model-tuning-art.webp"
   },
   {
     "id": "prompt-engineering",
@@ -200,7 +205,8 @@
       "en": "AI"
     },
     "icon": "zap",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/model-tuning-art.webp"
   },
   {
     "id": "gcp",
@@ -237,7 +243,8 @@
       "en": "AI"
     },
     "icon": "code",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "hosting-platforms",
@@ -255,7 +262,8 @@
       "en": "Technology"
     },
     "icon": "cloud",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "ai-agents",
@@ -273,7 +281,8 @@
       "en": "AI"
     },
     "icon": "brain",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-agents-art.webp"
   },
   {
     "id": "vllm-high-speed-inference",
@@ -291,7 +300,8 @@
       "en": "AI"
     },
     "icon": "cpu",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "fine-tuning",
@@ -309,7 +319,8 @@
       "en": "AI"
     },
     "icon": "zap",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/model-tuning-art.webp"
   },
   {
     "id": "vector-database",
@@ -327,7 +338,8 @@
       "en": "AI"
     },
     "icon": "database",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/rag-vector-art.webp"
   },
   {
     "id": "fine-tuning-vs-rag",
@@ -345,7 +357,8 @@
       "en": "AI"
     },
     "icon": "brain",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/rag-vector-art.webp"
   },
   {
     "id": "docker-containers",
@@ -363,7 +376,8 @@
       "en": "Technology"
     },
     "icon": "cloud",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "vibe-coding",
@@ -457,7 +471,8 @@
       "en": "AI"
     },
     "icon": "shield",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-safety-search-art.webp"
   },
   {
     "id": "perplexity-ai",
@@ -513,6 +528,26 @@
       "en": "AI"
     },
     "icon": "globe",
-    "date": "2026-05"
+    "date": "2026-05",
+    "image": "/articles/images/ai-safety-search-art.webp"
+  },
+  {
+    "id": "vpn-virtual-private-network",
+    "file": "vpn-virtual-private-network.html",
+    "title": {
+      "uy": "VPN — Virtual Private Network ئۇيغۇرچە قوللانما",
+      "en": "VPN — Virtual Private Network Complete Guide"
+    },
+    "description": {
+      "uy": "VPN نېمە، قانداق ئىشلەيدۇ، تۈرلىرى، ئىشلىتىش، بىخەتەرلىك ۋە privacy ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to VPN - what it is, how it works, types, usage, security and privacy"
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "shield",
+    "date": "2026-06",
+    "image": "/articles/images/ai-safety-search-art.webp"
   }
 ]
