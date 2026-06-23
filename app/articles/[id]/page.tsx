@@ -19,6 +19,7 @@ interface ArticleData {
   description: { uy: string; en: string };
   category: { uy: string; en: string };
   icon: string;
+  image?: string;
   date: string;
 }
 
@@ -28,18 +29,27 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
+function resolveArticle(rawId: string) {
+  const id = rawId.endsWith(".html") ? rawId.slice(0, -5) : rawId;
+
+  return articles.find((article) => article.id === id || article.file === rawId);
+}
+
 export function generateStaticParams() {
   return articles.map((a) => ({ id: a.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const article = articles.find((a) => a.id === id);
+  const { id: rawId } = await params;
+  const article = resolveArticle(rawId);
   if (!article) return {};
 
   const title = `${article.title.en} | Idirak`;
   const description = article.description.en;
-  const url = absoluteUrl(`/articles/${id}`);
+  const url = absoluteUrl(`/articles/${article.id}`);
+  const articleImage = article.image
+    ? absoluteUrl(article.image)
+    : absoluteUrl("/og-image.png");
 
   // Generate keywords from article data
   const keywords = [
@@ -62,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: url,
       languages: {
         ug: url,
-        en: `${SITE_URL}/en/articles/${id}`,
+        en: `${SITE_URL}/en/articles/${article.id}`,
         "x-default": url,
       },
     },
@@ -89,7 +99,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       section: article.category.en,
       images: [
         {
-          url: "https://idirak.com/og-image.png",
+          url: articleImage,
           width: 1200,
           height: 630,
           alt: article.title.en,
@@ -100,15 +110,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["https://idirak.com/og-image.png"],
+      images: [articleImage],
     },
   };
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const { id } = await params;
-  const article = articles.find((a) => a.id === id);
+  const { id: rawId } = await params;
+  const article = resolveArticle(rawId);
   if (!article) return notFound();
+  const articleImage = article.image
+    ? absoluteUrl(article.image)
+    : absoluteUrl("/og-image.png");
 
   const related = articles
     .filter(
@@ -122,7 +135,7 @@ export default async function ArticlePage({ params }: Props) {
     headline: article.title.en,
     alternateName: article.title.uy,
     description: article.description.en,
-    url: absoluteUrl(`/articles/${id}`),
+    url: absoluteUrl(`/articles/${article.id}`),
     inLanguage: "ug",
     datePublished: `${article.date}-01`,
     dateModified: `${article.date}-01`,
@@ -148,7 +161,7 @@ export default async function ArticlePage({ params }: Props) {
         url: `${SITE_URL}/og-image.png`,
       },
     },
-    image: [`${SITE_URL}/og-image.png`],
+    image: [articleImage],
     isPartOf: { "@type": "WebSite", name: "Idirak", url: SITE_URL },
   };
 
@@ -172,7 +185,7 @@ export default async function ArticlePage({ params }: Props) {
         "@type": "ListItem",
         position: 3,
         name: article.title.en,
-        item: absoluteUrl(`/articles/${id}`),
+        item: absoluteUrl(`/articles/${article.id}`),
       },
     ],
   };

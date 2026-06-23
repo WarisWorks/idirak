@@ -80,6 +80,7 @@
     const headings = collectHeadings(shell.main);
     const overview = buildOverview(shell.main, headings, tables);
     shell.main.prepend(overview);
+    insertArticleArt(overview);
 
     setupReaderPreferences();
     setupShareActions();
@@ -313,6 +314,67 @@
     `;
 
     return overview;
+  }
+
+  async function insertArticleArt(overview) {
+    try {
+      const response = await fetch("/articles/index.json", {
+        cache: "force-cache",
+      });
+
+      if (!response.ok) {
+        return;
+      }
+
+      const articles = await response.json();
+      const article = getCurrentArticleEntry(articles);
+
+      if (!article || !article.image) {
+        return;
+      }
+
+      const alt =
+        article.title?.uy ||
+        article.title?.en ||
+        document.querySelector(".hero h1")?.textContent.trim() ||
+        document.title;
+      const figure = document.createElement("figure");
+      figure.className = "article-overview__art";
+      figure.innerHTML = `
+        <img
+          src="${escapeHtml(article.image)}"
+          alt="${escapeHtml(alt)}"
+          loading="lazy"
+          decoding="async"
+        >
+      `;
+
+      overview.classList.add("article-overview--with-art");
+      overview.prepend(figure);
+    } catch {
+      // Article art is progressive enhancement; keep the reader shell usable.
+    }
+  }
+
+  function getCurrentArticleEntry(articles) {
+    if (!Array.isArray(articles)) {
+      return null;
+    }
+
+    const pathname = window.location.pathname.replace(/\/+$/, "");
+    const current = decodeURIComponent(pathname.split("/").pop() || "");
+
+    return articles.find((article) => {
+      if (!article) {
+        return false;
+      }
+
+      return (
+        article.file === current ||
+        article.id === current ||
+        article.file === `${current}.html`
+      );
+    });
   }
 
   function buildSidebar(headings) {

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const baseUrl = "https://idirak.com";
-const ogImageUrl = `${baseUrl}/og-image.svg`;
+const defaultOgImageUrl = `${baseUrl}/og-image.svg`;
 const articlesDir = path.join(process.cwd(), "public", "articles");
 const indexPath = path.join(articlesDir, "index.json");
 
@@ -18,6 +18,10 @@ function escapeHtml(value) {
 
 function stripBrand(title) {
   return title.replace(/\s*\|\s*Idirak\s*$/i, "").trim();
+}
+
+function absoluteAssetUrl(value) {
+  return new URL(value || "/og-image.svg", baseUrl).toString();
 }
 
 function extractMetaContent(html, attr, key) {
@@ -56,6 +60,9 @@ function buildKeywords(article) {
 function buildSeoBlock(article, html) {
   const canonical = `${baseUrl}/articles/${article.file}`;
   const publishedDate = `${article.date}-01`;
+  const articleImageUrl = article.image
+    ? absoluteAssetUrl(article.image)
+    : defaultOgImageUrl;
   const description =
     extractMetaContent(html, "name", "description") ||
     `${article.description.uy}. ${article.description.en}.`;
@@ -94,10 +101,10 @@ function buildSeoBlock(article, html) {
       url: baseUrl,
       logo: {
         "@type": "ImageObject",
-        url: ogImageUrl,
+        url: defaultOgImageUrl,
       },
     },
-    image: [ogImageUrl],
+    image: [articleImageUrl],
     isPartOf: {
       "@type": "WebSite",
       name: "Idirak",
@@ -142,14 +149,14 @@ function buildSeoBlock(article, html) {
 <meta property="og:url" content="${canonical}">
 <meta property="og:site_name" content="Idirak">
 <meta property="og:locale" content="ug">
-<meta property="og:image" content="${ogImageUrl}">
+<meta property="og:image" content="${articleImageUrl}">
 <meta property="og:image:alt" content="${escapeHtml(stripBrand(article.title.uy))}">
 <meta property="article:published_time" content="${publishedDate}">
 <meta property="article:section" content="${escapeHtml(article.category.en)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(twitterTitle)}">
 <meta name="twitter:description" content="${escapeHtml(twitterDescription)}">
-<meta name="twitter:image" content="${ogImageUrl}">
+<meta name="twitter:image" content="${articleImageUrl}">
 <script id="article-seo-json-ld" type="application/ld+json">${JSON.stringify(articleJsonLd)}</script>
 <script id="article-breadcrumb-json-ld" type="application/ld+json">${JSON.stringify(breadcrumbJsonLd)}</script>
 <!-- ARTICLE SEO END -->`;

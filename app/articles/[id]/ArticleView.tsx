@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowLeft,
   Calendar,
@@ -28,6 +29,7 @@ interface ArticleData {
   description: { uy: string; en: string };
   category: { uy: string; en: string };
   icon: string;
+  image?: string;
   date: string;
 }
 
@@ -183,6 +185,17 @@ export default function ArticleView({
                   <p className="mt-2 max-w-2xl text-sm text-n-3 leading-relaxed">
                     {article.description[language]}
                   </p>
+                  {article.image ? (
+                    <div className="relative mt-5 aspect-[16/9] max-w-3xl overflow-hidden rounded-2xl border border-n-1/10 bg-n-7/60">
+                      <Image
+                        src={article.image}
+                        alt={article.title[language]}
+                        fill
+                        sizes="(min-width: 1024px) 52rem, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : null}
                 </div>
               </div>
 
@@ -225,9 +238,9 @@ export default function ArticleView({
                   const relColor = resolveColor(rel.category.en);
                   const RelIcon = iconMap[rel.icon] ?? Cloud;
                   return (
-                    <Link
+                    <a
                       key={rel.id}
-                      href={`/articles/${rel.id}`}
+                      href={`/articles/${rel.file}`}
                       className="group block rounded-2xl border border-n-1/10 bg-n-7/40 p-5 transition-colors hover:border-color-1"
                     >
                       <div className="mb-3 flex items-center gap-3">
@@ -251,7 +264,7 @@ export default function ArticleView({
                       <div className="mt-3 text-sm font-semibold text-color-1 opacity-0 transition-opacity group-hover:opacity-100">
                         {copy.readMore} →
                       </div>
-                    </Link>
+                    </a>
                   );
                 })}
               </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, useState, type CSSProperties } from "react";
-import Link from "next/link";
+import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
 import Header from "@/components/layout/Header";
@@ -34,6 +34,7 @@ interface ArticleData {
   category: { uy: string; en: string };
   icon: string;
   logo?: string;
+  image?: string;
   date: string;
 }
 
@@ -48,6 +49,7 @@ interface ArticleTheme {
 const articles = articleIndex as ArticleData[];
 const ARTICLE_THEME_STORAGE_KEY = "idirak-article-theme";
 const ARTICLE_THEME_EVENT = "idirak-article-theme-change";
+const SITE_URL = "https://idirak.com";
 const ARTICLES_URL = "https://idirak.com/articles";
 
 const articlesCollectionJsonLd = {
@@ -77,6 +79,7 @@ const articlesCollectionJsonLd = {
         headline: article.title.en,
         alternateName: article.title.uy,
         description: article.description.en,
+        image: article.image ? `${SITE_URL}${article.image}` : undefined,
         inLanguage: "ug",
         articleSection: article.category.en,
         datePublished: `${article.date}-01`,
@@ -356,6 +359,39 @@ const articleThemes: Record<string, ArticleTheme> = {
   },
 };
 
+function ArticleArt({
+  article,
+  variant = "card",
+}: {
+  article: ArticleData;
+  variant?: "card" | "featured";
+}) {
+  if (!article.image) {
+    return null;
+  }
+
+  return (
+    <div
+      className={
+        variant === "featured" ? styles.featureMedia : styles.cardMedia
+      }
+      aria-hidden="true"
+    >
+      <Image
+        src={article.image}
+        alt=""
+        fill
+        sizes={
+          variant === "featured"
+            ? "(min-width: 1024px) 34vw, 100vw"
+            : "(min-width: 1024px) 46vw, 100vw"
+        }
+        className={styles.articleImage}
+      />
+    </div>
+  );
+}
+
 export default function ArticlesPage() {
   const { language } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
@@ -585,7 +621,7 @@ export default function ArticlesPage() {
                           const theme = articleThemes[article.id] || defaultTheme;
 
                           return (
-                            <Link
+                            <a
                               key={article.id}
                               href={`/articles/${article.file}`}
                               className={styles.panelItem}
@@ -595,9 +631,11 @@ export default function ArticlesPage() {
                                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
                                 >
                                   {article.logo ? (
-                                    <img
+                                    <Image
                                       src={article.logo}
                                       alt={article.title.en}
+                                      width={20}
+                                      height={20}
                                       className="h-5 w-5"
                                     />
                                   ) : (
@@ -616,7 +654,7 @@ export default function ArticlesPage() {
                                   </h3>
                                 </div>
                               </div>
-                            </Link>
+                            </a>
                           );
                         })}
                       </div>
@@ -705,7 +743,7 @@ function FeaturedArticleCard({
   const theme = articleThemes[article.id] || defaultTheme;
 
   return (
-    <Link
+    <a
       href={`/articles/${article.file}`}
       className={`group mt-10 block ${styles.featureCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
@@ -726,9 +764,11 @@ function FeaturedArticleCard({
               className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.4rem] bg-gradient-to-br ${theme.iconClass}`}
             >
               {article.logo ? (
-                <img
+                <Image
                   src={article.logo}
                   alt={article.title.en}
+                  width={28}
+                  height={28}
                   className="h-7 w-7"
                 />
               ) : (
@@ -763,39 +803,41 @@ function FeaturedArticleCard({
           </div>
         </div>
 
-        <div className={styles.queuePanel}>
-          <div
-            className={`h-1 w-full rounded-full bg-gradient-to-r ${theme.lineClass}`}
-          />
-          <div className={`mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] ${styles.metaText}`}>
-            <BookOpen className="h-4 w-4" />
-            {content.queueLabel}
-          </div>
+        <div className={styles.featureMediaColumn}>
+          <ArticleArt article={article} variant="featured" />
 
-          <div className="mt-4 grid gap-3">
-            {queueArticles.map((queuedArticle) => {
-              const queuedTheme = articleThemes[queuedArticle.id] || defaultTheme;
+          <div className={styles.queuePanel}>
+            <div
+              className={`h-1 w-full rounded-full bg-gradient-to-r ${theme.lineClass}`}
+            />
+            <div className={`mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] ${styles.metaText}`}>
+              <BookOpen className="h-4 w-4" />
+              {content.queueLabel}
+            </div>
 
-              return (
-                <div
-                  key={queuedArticle.id}
-                  className={styles.queueItem}
-                >
-                  <div
-                    className={`inline-flex rounded-full border px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${queuedTheme.badgeClass}`}
-                  >
-                    {queuedArticle.category[language]}
+            <div className="mt-4 grid gap-3">
+              {queueArticles.map((queuedArticle) => {
+                const queuedTheme =
+                  articleThemes[queuedArticle.id] || defaultTheme;
+
+                return (
+                  <div key={queuedArticle.id} className={styles.queueItem}>
+                    <div
+                      className={`inline-flex rounded-full border px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${queuedTheme.badgeClass}`}
+                    >
+                      {queuedArticle.category[language]}
+                    </div>
+                    <div className={`mt-3 text-sm font-medium ${styles.cardHeadingText}`}>
+                      {queuedArticle.title[language]}
+                    </div>
                   </div>
-                  <div className={`mt-3 text-sm font-medium ${styles.cardHeadingText}`}>
-                    {queuedArticle.title[language]}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
-    </Link>
+    </a>
   );
 }
 
@@ -814,21 +856,25 @@ function ArticleCard({
   const theme = articleThemes[article.id] || defaultTheme;
 
   return (
-    <Link
+    <a
       href={`/articles/${article.file}`}
       className={`group block ${styles.articleCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
       <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.lineClass}`} />
 
+      <ArticleArt article={article} />
+
       <div className="flex items-start justify-between gap-4">
         <div
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
         >
           {article.logo ? (
-            <img
+            <Image
               src={article.logo}
               alt={article.title.en}
+              width={20}
+              height={20}
               className="h-5 w-5"
             />
           ) : (
@@ -865,6 +911,6 @@ function ArticleCard({
         <span>{language === "uy" ? "تولۇق ئوقۇش" : "Read article"}</span>
         <ArrowRight className="h-4 w-4" />
       </div>
-    </Link>
+    </a>
   );
 }
