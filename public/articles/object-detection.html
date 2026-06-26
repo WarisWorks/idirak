@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ug" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Object Detection — ئۇيغۇرچە تولۇق قوللانما | Idirak</title>
+<!-- ARTICLE SEO START -->
+<meta name="description" content="Bounding box، IoU، anchor، NMS ۋە mAP قاتارلىق object detection ئاساسلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما. Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP.">
+<meta name="keywords" content="Object Detection — ئۇيغۇرچە تولۇق قوللانما, Object Detection — Complete Guide, سۈنئىي ئىدراك, AI, Object, Detection, ئۇيغۇرچە, Uyghur AI, Idirak">
+<meta name="author" content="Idirak">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://idirak.com/articles/object-detection.html">
+<meta property="og:title" content="Object Detection — ئۇيغۇرچە تولۇق قوللانما">
+<meta property="og:description" content="Bounding box، IoU، anchor، NMS ۋە mAP قاتارلىق object detection ئاساسلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما. Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://idirak.com/articles/object-detection.html">
+<meta property="og:site_name" content="Idirak">
+<meta property="og:locale" content="ug">
+<meta property="og:image" content="https://idirak.com/articles/images/model-tuning-art.webp">
+<meta property="og:image:alt" content="Object Detection — ئۇيغۇرچە تولۇق قوللانما">
+<meta property="article:published_time" content="2026-06-01">
+<meta property="article:section" content="AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Object Detection — ئۇيغۇرچە تولۇق قوللانما">
+<meta name="twitter:description" content="Bounding box، IoU، anchor، NMS ۋە mAP قاتارلىق object detection ئاساسلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما. Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP.">
+<meta name="twitter:image" content="https://idirak.com/articles/images/model-tuning-art.webp">
+<script id="article-seo-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Object Detection — ئۇيغۇرچە تولۇق قوللانما","name":"Object Detection — ئۇيغۇرچە تولۇق قوللانما","alternateName":"Object Detection — Complete Guide","description":"Bounding box، IoU، anchor، NMS ۋە mAP قاتارلىق object detection ئاساسلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما. Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP.","url":"https://idirak.com/articles/object-detection.html","mainEntityOfPage":"https://idirak.com/articles/object-detection.html","inLanguage":"ug","datePublished":"2026-06-01","dateModified":"2026-06-01","articleSection":"AI","author":{"@type":"Organization","name":"Idirak","url":"https://idirak.com"},"publisher":{"@type":"Organization","name":"Idirak","url":"https://idirak.com","logo":{"@type":"ImageObject","url":"https://idirak.com/og-image.svg"}},"image":["https://idirak.com/articles/images/model-tuning-art.webp"],"isPartOf":{"@type":"WebSite","name":"Idirak","url":"https://idirak.com"}}</script>
+<script id="article-breadcrumb-json-ld" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Idirak","item":"https://idirak.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://idirak.com/articles"},{"@type":"ListItem","position":3,"name":"Object Detection — ئۇيغۇرچە تولۇق قوللانما","item":"https://idirak.com/articles/object-detection.html"}]}</script>
+<!-- ARTICLE SEO END -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/articles/article-enhance.css?v=20260405-dark-contrast">
+<style>
+@font-face {
+  font-family: "ALKATIP Basma";
+  src: url("/fonts/alkatip-basma.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --article-accent: #10b981;
+  --bg: #061b16;
+  --surf: #0c2a22;
+  --card: #103a2e;
+  --card2: #154a3a;
+  --emerald: #10b981;
+  --teal: #2dd4bf;
+  --lime: #a3e635;
+  --amber: #fbbf24;
+  --sky: #38bdf8;
+  --white: #eafff5;
+  --muted: #6fae97;
+  --muted2: #b7ecd5;
+  --paper: #f7fffb;
+  --ink: #0c2a22;
+  --mborder: #d3f3e4;
+  --mmuted: #5b8b78;
+  --mono: "JetBrains Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Alkatip Basma", "Noto Kufi Arabic", "Cairo", "Amiri", serif;
+  background: var(--bg);
+  color: var(--white);
+  direction: rtl;
+  line-height: 1.88;
+  font-size: 15px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #08221b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.site-header-logo img { height: 32px; width: auto; }
+
+.site-header-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  border-radius: 8px;
+  color: #c8f7e3;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-family: "Alkatip Basma", "Noto Kufi Arabic", "Cairo", "Amiri", serif;
+}
+
+.site-header-back:hover { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.42); }
+.site-header-back svg { width: 16px; height: 16px; transform: rotate(180deg); }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 88px 28px 118px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 40% at 18% 18%, rgba(16, 185, 129, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse 48% 34% at 84% 72%, rgba(56, 189, 248, 0.1) 0%, transparent 58%),
+    linear-gradient(180deg, #061b16 0%, #0a2419 42%, #0e2e1f 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.94fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.hero-panel { padding-inline: 10px; }
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  background: rgba(16, 185, 129, 0.08);
+  color: #bdf5e0;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5.8vw, 74px);
+  line-height: 1.12;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--white) 10%, var(--emerald) 48%, var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h2 { font-size: clamp(13px, 2vw, 18px); font-weight: 400; color: var(--muted2); margin-bottom: 24px; font-family: var(--mono); }
+.hero-desc { max-width: 60ch; color: #d9fbec; font-size: 17px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.18);
+  background: rgba(12, 42, 34, 0.82);
+  color: #cdf7e6;
+  font-size: 12px;
+}
+
+.detect-board {
+  border-radius: 22px;
+  padding: 22px;
+  border: 1px solid rgba(16, 185, 129, 0.16);
+  background: rgba(6, 27, 22, 0.84);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.board-head { display: flex; align-items: center; gap: 7px; margin-bottom: 14px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-a { background: #fb7185; }
+.dot-b { background: #fbbf24; }
+.dot-c { background: #34d399; }
+.board-title { margin-inline-start: auto; color: #9fdfc4; font-family: var(--mono); font-size: 12px; }
+
+.box-frame {
+  position: relative;
+  height: 220px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #0c2a22, #103a2e);
+  border: 1px solid rgba(16, 185, 129, 0.14);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.bbox {
+  position: absolute;
+  border: 2px solid var(--emerald);
+  border-radius: 4px;
+}
+
+.bbox-1 { top: 28px; left: 30px; width: 110px; height: 90px; border-color: #10b981; }
+.bbox-2 { top: 80px; left: 170px; width: 80px; height: 70px; border-color: #38bdf8; }
+.bbox-3 { top: 130px; left: 60px; width: 70px; height: 60px; border-color: #fbbf24; }
+
+.bbox-label {
+  position: absolute;
+  top: -22px;
+  right: 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #04140f;
+  font-weight: 700;
+}
+
+.bbox-1 .bbox-label { background: #10b981; }
+.bbox-2 .bbox-label { background: #38bdf8; }
+.bbox-3 .bbox-label { background: #fbbf24; }
+
+.det-stat { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: #9fdfc4; padding: 4px 0; }
+
+.hero-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  background: var(--paper);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.page { background: var(--paper); color: var(--ink); }
+
+.chapter { width: min(1100px, calc(100vw - 32px)); margin: 0 auto; padding: 48px 0; }
+
+.chap-hdr { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 24px; }
+
+.chap-num {
+  flex-shrink: 0;
+  min-width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #0e3527;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: var(--mono);
+}
+
+.chap-title { font-size: 35px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+.chap-en { font-size: 12px; letter-spacing: 1px; font-family: var(--mono); color: #0d9c6f; margin-bottom: 7px; direction: ltr; text-align: left; }
+.chap-desc { font-size: 15px; color: var(--mmuted); }
+
+.hl {
+  border: 1px solid var(--mborder);
+  background: linear-gradient(135deg, #effff7, #f3fffb);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: #356350;
+}
+
+.cgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; margin-bottom: 24px; }
+
+.cc { background: white; border: 1px solid var(--mborder); border-radius: 16px; padding: 20px; position: relative; overflow: hidden; }
+.cc::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 3px; }
+
+.c1::before { background: linear-gradient(90deg, #10b981, #2dd4bf); }
+.c2::before { background: linear-gradient(90deg, #38bdf8, #10b981); }
+.c3::before { background: linear-gradient(90deg, #a3e635, #10b981); }
+.c4::before { background: linear-gradient(90deg, #fbbf24, #f97316); }
+.c5::before { background: linear-gradient(90deg, #2dd4bf, #38bdf8); }
+.c6::before { background: linear-gradient(90deg, #10b981, #a3e635); }
+
+.ctag { display: inline-block; margin-bottom: 8px; padding: 3px 9px; border-radius: 4px; font-size: 10px; font-weight: 700; font-family: var(--mono); letter-spacing: 1px; text-transform: uppercase; }
+.t1 { background: #d1fae5; color: #065f46; }
+.t2 { background: #cffafe; color: #155e75; }
+.t3 { background: #ecfccb; color: #3f6212; }
+.t4 { background: #fef3c7; color: #92400e; }
+.t5 { background: #d1fae5; color: #065f46; }
+.t6 { background: #cffafe; color: #155e75; }
+
+.c-en { font-size: 10.5px; direction: ltr; font-family: var(--mono); color: var(--mmuted); margin-bottom: 4px; }
+.c-title { font-size: 17px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+.c-desc { font-size: 13px; color: var(--mmuted); line-height: 1.78; }
+
+.code-wrap { margin-bottom: 24px; }
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0c2a22;
+  border-radius: 12px 12px 0 0;
+  padding: 10px 16px;
+  border: 1px solid #154a3a;
+  border-bottom: none;
+}
+
+.code-lang { font-size: 10px; font-weight: 700; color: #2dd4bf; font-family: var(--mono); letter-spacing: 1.4px; text-transform: uppercase; }
+.code-file { font-size: 10px; color: #a9e4cf; font-family: var(--mono); direction: ltr; }
+
+pre {
+  background: #061b16;
+  border: 1px solid #154a3a;
+  border-radius: 0 0 12px 12px;
+  padding: 20px 22px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.82;
+  color: #eafff5;
+  margin: 0;
+}
+
+.kw { color: #2dd4bf; }
+.fn { color: #10b981; }
+.cl { color: #fbbf24; }
+.st { color: #d9fbec; }
+.cm { color: #6fae97; font-style: italic; }
+.nm { color: #a7f3d0; }
+.ok { color: #38bdf8; }
+
+h3.sub { font-size: 18px; font-weight: 900; color: var(--ink); margin: 26px 0 12px; display: flex; align-items: center; gap: 9px; }
+h3.sub::before { content: ">"; display: inline-block; color: #10b981; font-family: var(--mono); font-weight: 700; }
+
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 24px; }
+
+.cmp-card { background: white; border: 1px solid var(--mborder); border-radius: 14px; padding: 20px; border-top: 3px solid var(--emerald); }
+.cmp-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 10px; direction: ltr; font-family: var(--mono); }
+.cmp-item { display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; color: #4f7d68; margin-bottom: 7px; }
+.ci-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+
+.tbl { width: 100%; border-collapse: collapse; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(12, 42, 34, 0.06); margin-bottom: 22px; }
+.tbl thead { background: var(--ink); color: white; }
+.tbl thead th { padding: 12px 16px; text-align: right; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+.tbl td { padding: 11px 16px; font-size: 13px; vertical-align: middle; border-bottom: 1px solid #e8f8ef; }
+.tbl tbody tr:last-child td { border-bottom: none; }
+
+.tn { font-weight: 700; color: #0d9c6f; direction: ltr; text-align: left; font-family: var(--mono); font-size: 12px; }
+.tu { font-weight: 600; color: var(--ink); }
+.td { color: var(--mmuted); font-size: 12.5px; line-height: 1.6; }
+
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; font-family: var(--mono); }
+.tg-g { background: #dcfce7; color: #166534; }
+.tg-y { background: #fef3c7; color: #92400e; }
+.tg-r { background: #fee2e2; color: #991b1b; }
+.tg-p { background: #cffafe; color: #155e75; }
+
+.sep { height: 5px; background: linear-gradient(90deg, #10b981, #2dd4bf, #38bdf8, #a3e635); opacity: 0.15; }
+
+.footer { background: var(--bg); color: #7cc6a8; text-align: center; padding: 40px 28px; font-size: 13px; border-top: 1px solid #154a3a; }
+.footer strong { color: #d9fbec; }
+
+@media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) {
+  .chapter { width: min(100vw - 24px, 100%); padding: 36px 0; }
+  .cgrid, .compare-grid { grid-template-columns: 1fr; }
+  pre { font-size: 11.5px; }
+  .site-header { padding-inline: 14px; }
+  .hero { padding-inline: 16px; }
+  .hero-desc { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="https://idirak.com" class="site-header-logo">
+    <img src="https://idirak.com/assets/brainwave.svg" alt="Idirak">
+  </a>
+  <a href="https://idirak.com/articles" class="site-header-back">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+    ماقالىلەر
+  </a>
+</header>
+
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-panel">
+      <div class="hero-badge">// BBOX · IOU · ANCHOR · NMS · MAP</div>
+      <h1>Object Detection</h1>
+      <h2>ئۇيغۇرچە تولۇق قوللانما — رەسىمدىكى ئوبيېكتنى تېپىش ۋە بەلگىلەش</h2>
+      <p class="hero-desc">Object Detection — رەسىم ياكى video ئىچىدىكى ئوبيېكتلارنىڭ <strong>قەيەردە</strong> تۇرغانلىقىنى (bounding box) ۋە <strong>نېمە</strong> ئىكەنلىكىنى (class label) بىرلا ۋاقىتتا بايقاش تېخنىكىسى. بۇ بەتتە bounding box، IoU، anchor، NMS، mAP قاتارلىق ئاساسىي ئۇقۇملار ۋە ئەمەلىي pipeline نى ئۇيغۇرچە چۈشەندۈردۇق.</p>
+      <div class="pills">
+        <span class="pill">01 — Detection نېمە</span>
+        <span class="pill">02 — Classification بىلەن پەرقى</span>
+        <span class="pill">03 — Bounding Box / IoU</span>
+        <span class="pill">04 — Anchor / NMS</span>
+        <span class="pill">05 — Pipeline</span>
+        <span class="pill">06 — mAP Evaluation</span>
+        <span class="pill">07 — Dataset Format</span>
+        <span class="pill">08 — Real-world Use</span>
+      </div>
+    </div>
+
+    <div class="detect-board">
+      <div class="board-head">
+        <div class="dot dot-a"></div>
+        <div class="dot dot-b"></div>
+        <div class="dot dot-c"></div>
+        <div class="board-title">detector-output</div>
+      </div>
+
+      <div class="box-frame">
+        <div class="bbox bbox-1"><span class="bbox-label">person 0.94</span></div>
+        <div class="bbox bbox-2"><span class="bbox-label">car 0.88</span></div>
+        <div class="bbox bbox-3"><span class="bbox-label">dog 0.79</span></div>
+      </div>
+      <div class="det-stat"><span>objects found</span><span>3</span></div>
+      <div class="det-stat"><span>avg confidence</span><span>0.87</span></div>
+      <div class="det-stat"><span>inference time</span><span>12ms</span></div>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</div>
+
+<div class="page">
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">01</div>
+    <div>
+      <div class="chap-title">Object Detection دېگەن نېمە؟</div>
+      <div class="chap-en">What Is Object Detection?</div>
+      <div class="chap-desc">"قەيەردە" ۋە "نېمە" سوئاللىرىغا بىرلا ۋاقىتتا جاۋاب بېرىش</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Object Detection</strong> — رەسىم ياكى video frame ئىچىدىكى ھەر بىر ئوبيېكتنى <strong>bounding box</strong> (تىك تۆتبۇلۇڭ كوردىنات) بىلەن بەلگىلەپ، شۇ box نىڭ ئىچىدىكى نەرسىنىڭ <strong>قايسى class</strong> (مەسىلەن: ئادەم، ماشىنا، ئىت) ئىكەنلىكىنى ئېيتىپ بېرىدىغان computer vision ۋەزىپىسى. بىر رەسىمدە كۆپ ئوبيېكت بولسا، ھەربىرى ئۈچۈن ئالاھىدە box+label چىقىرىلىدۇ.
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Output 01</div>
+      <div class="c-en">Bounding Box</div>
+      <div class="c-title">[x, y, w, h]</div>
+      <div class="c-desc">Ob يېكتنىڭ رەسىمدىكى ئورنىنى تەسۋىرلەيدىغان تۆتبۇلۇڭ كوردىنات.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Output 02</div>
+      <div class="c-en">Class Label</div>
+      <div class="c-title">person, car, dog…</div>
+      <div class="c-desc">Box ئىچىدىكى نەرسىنىڭ قايسى category گە تەۋەلىكىنى كۆرسىتىدۇ.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Output 03</div>
+      <div class="c-en">Confidence Score</div>
+      <div class="c-title">0.0 — 1.0</div>
+      <div class="c-desc">Model نىڭ شۇ bounding box+label نىڭ توغرىلىقىغا قانچىلىك ئىشەنگەنلىكى.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">02</div>
+    <div>
+      <div class="chap-title">Classification، Detection ۋە Segmentation</div>
+      <div class="chap-en">The Computer Vision Task Spectrum</div>
+      <div class="chap-desc">ئۆچىشلىك چۈشۈنۈش ئۈچۈن مۇھىم پەرق</div>
+    </div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="cmp-card">
+      <div class="cmp-title">Classification</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#10b981;"></div>پۈتۈن رەسىمگە بىر label</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#2dd4bf;"></div>ئورۇن مەلۇم ئەمەس</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#38bdf8;"></div>ئەڭ ئاددىي task</div>
+    </div>
+    <div class="cmp-card">
+      <div class="cmp-title">Object Detection</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#10b981;"></div>ھەر ئوبيېكتقا box + label</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#fbbf24;"></div>كۆپ ئوبيېكتنى بىرلا ۋاقىتتا بايقايدۇ</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#a3e635;"></div>YOLO، Faster R-CNN قاتارلىقلار</div>
+    </div>
+    <div class="cmp-card">
+      <div class="cmp-title">Segmentation</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#38bdf8;"></div>ھەر pixel غا label (mask)</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#fb7185;"></div>ئوبيېكتنىڭ روشەن شەكلىنى بېرىدۇ</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#a78bfa;"></div>compute ئەڭ قىممەت</div>
+    </div>
+  </div>
+
+  <h3 class="sub">قىسقا قارار قائىدىسى</h3>
+  <div class="hl">پەقەت "بۇ رەسىمدە نېمە بار؟" دېسىڭىز — classification. "نەدە ۋە قانچە دانە؟" دېسىڭىز — detection. "ئوبيېكتنىڭ پىخسىل دەرىجىلىك شەكلىنى" بىلىش لازىم بولسا — segmentation.</div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">03</div>
+    <div>
+      <div class="chap-title">Bounding Box ۋە IoU</div>
+      <div class="chap-en">Measuring Box Overlap</div>
+      <div class="chap-desc">Detection نىڭ توغرىلىقىنى قانداق ئۆلچەيمىز</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>IoU (Intersection over Union)</strong> — predicted box بىلەن ground-truth box نىڭ قانچىلىك دەرىجىدە ئۇستلاشقانلىقىنى ئۆلچەيدىغان نىسبەت. IoU = (Intersection Area) / (Union Area). IoU 1.0 گە يېقىن بولسا box ئالاھىدە توغرا.
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">iou.py</span></div>
+<pre><span class="kw">def</span> <span class="fn">compute_iou</span>(box_a, box_b):
+    xa1, ya1, xa2, ya2 = box_a
+    xb1, yb1, xb2, yb2 = box_b
+
+    inter_x1 = <span class="fn">max</span>(xa1, xb1)
+    inter_y1 = <span class="fn">max</span>(ya1, yb1)
+    inter_x2 = <span class="fn">min</span>(xa2, xb2)
+    inter_y2 = <span class="fn">min</span>(ya2, yb2)
+
+    inter_area = <span class="fn">max</span>(0, inter_x2 - inter_x1) * <span class="fn">max</span>(0, inter_y2 - inter_y1)
+    area_a = (xa2 - xa1) * (ya2 - ya1)
+    area_b = (xb2 - xb1) * (yb2 - yb1)
+
+    <span class="kw">return</span> inter_area / (area_a + area_b - inter_area + <span class="nm">1e-6</span>)</pre>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>IoU قىممىتى</th><th>مەنىسى</th><th>ئادەتتىكى Threshold</th></tr></thead>
+    <tbody>
+      <tr><td class="tn">≥ 0.5</td><td class="tu">"true positive" دەپ قارىلىدۇ</td><td><span class="tag tg-g">PASCAL VOC ئۆلچىمى</span></td></tr>
+      <tr><td class="tn">≥ 0.75</td><td class="tu">قاتتىق توغرا box</td><td><span class="tag tg-p">COCO strict</span></td></tr>
+      <tr><td class="tn">&lt; 0.5</td><td class="tu">false positive ياكى miss</td><td><span class="tag tg-r">رەت قىلىنىدۇ</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">04</div>
+    <div>
+      <div class="chap-title">Anchor Box ۋە NMS</div>
+      <div class="chap-en">Candidate Boxes and Cleanup</div>
+      <div class="chap-desc">Model نېمە ئۈچۈن مىڭلىغان box تەكلىپ قىلىدۇ، ئاندىن قانداق تازىلايدۇ</div>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Concept 01</div>
+      <div class="c-en">Anchor Box</div>
+      <div class="c-title">ئالدىن بەلگىلەنگەن شەكىل</div>
+      <div class="c-desc">Model ھەر grid cell دا بىرنەچچە ئۆلچەم/نىسبەتتىكى anchor box نى candidate قىلىپ باشلايدۇ.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Concept 02</div>
+      <div class="c-en">Regression</div>
+      <div class="c-title">Box نى تەڭشەش</div>
+      <div class="c-desc">Model anchor نى ground-truth غا يېقىنلاشتۇرۇش ئۈچۈن offset (dx, dy, dw, dh) ئۆگىنىدۇ.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Concept 03</div>
+      <div class="c-en">NMS</div>
+      <div class="c-title">Non-Max Suppression</div>
+      <div class="c-desc">بىر ئوبيېكتقا ئۇستلاشقان كۆپ box لاردىن ئەڭ يۇقىرى confidence لىقىنى ساقلاپ، قالغانلىرىنى ئۆچۈرىدۇ.</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">nms.py</span></div>
+<pre><span class="kw">def</span> <span class="fn">nms</span>(boxes, scores, iou_threshold=<span class="nm">0.5</span>):
+    order = scores.<span class="fn">argsort</span>()[::-1]
+    keep = []
+
+    <span class="kw">while</span> <span class="fn">len</span>(order) &gt; <span class="nm">0</span>:
+        current = order[<span class="nm">0</span>]
+        keep.<span class="fn">append</span>(current)
+        rest = order[<span class="nm">1</span>:]
+        ious = [<span class="fn">compute_iou</span>(boxes[current], boxes[i]) <span class="kw">for</span> i <span class="kw">in</span> rest]
+        order = [i <span class="kw">for</span> i, iou <span class="kw">in</span> <span class="fn">zip</span>(rest, ious) <span class="kw">if</span> iou &lt; iou_threshold]
+
+    <span class="kw">return</span> keep</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">05</div>
+    <div>
+      <div class="chap-title">Detection Pipeline قانداق ئىشلەيدۇ؟</div>
+      <div class="chap-en">From Pixels to Boxes</div>
+      <div class="chap-desc">Backbone، head ۋە post-processing نىڭ بىرلىشمىسى</div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">PYTHON</span><span class="code-file">detect_flow.py</span></div>
+<pre><span class="cm"># high-level inference pipeline</span>
+image = <span class="fn">load_image</span>(<span class="st">"street.jpg"</span>)
+tensor = <span class="fn">preprocess</span>(image, size=(<span class="nm">640</span>, <span class="nm">640</span>))
+
+features = backbone(tensor)             <span class="cm"># CNN feature extraction</span>
+raw_boxes, raw_scores = head(features)  <span class="cm"># box regression + classification</span>
+
+boxes, scores, labels = <span class="fn">filter_by_confidence</span>(
+    raw_boxes, raw_scores, threshold=<span class="nm">0.25</span>
+)
+final_boxes = <span class="fn">nms</span>(boxes, scores, iou_threshold=<span class="nm">0.45</span>)
+
+<span class="fn">draw_boxes</span>(image, final_boxes, labels)</pre>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>باسقۇچ</th><th>ۋەزىپىسى</th><th>ئىزاھ</th></tr></thead>
+    <tbody>
+      <tr><td class="tn">Backbone</td><td class="tu">CNN ياكى transformer feature map چىقىرىدۇ</td><td class="td">ResNet، CSPDarknet، ViT قاتارلىقلار</td></tr>
+      <tr><td class="tn">Detection Head</td><td class="tu">box coordinate + class probability چىقىرىدۇ</td><td class="td">anchor-based ياكى anchor-free</td></tr>
+      <tr><td class="tn">Post-processing</td><td class="tu">confidence filter + NMS</td><td class="td">ئاخىرقى clean box list</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">06</div>
+    <div>
+      <div class="chap-title">mAP بىلەن باھالاش</div>
+      <div class="chap-en">Mean Average Precision</div>
+      <div class="chap-desc">Detection model نى قانداق سېلىشتۇرىمىز</div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>mAP (mean Average Precision)</strong> — ھەر class ئۈچۈن precision-recall egri sizigi astidiki maydanni (AP) ھېسابلاپ، بارلىق class لارنىڭ ئوتتۇرىچە قىممىتىنى ئالىدۇ. <strong>mAP@0.5</strong> دىگەن IoU threshold 0.5 دىكى ئۆلچەم، <strong>mAP@0.5:0.95</strong> دىگەن بىرنەچچە IoU threshold نىڭ ئوتتۇرىچىسى (COCO ئۆلچىمى).
+  </div>
+
+  <div class="compare-grid">
+    <div class="cmp-card">
+      <div class="cmp-title">Precision</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#10b981;"></div>توپغان box لارنىڭ قانچىسى توغرا</div>
+    </div>
+    <div class="cmp-card">
+      <div class="cmp-title">Recall</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#38bdf8;"></div>بار ئوبيېكتلارنىڭ قانچىسى تېپىلدى</div>
+    </div>
+    <div class="cmp-card">
+      <div class="cmp-title">mAP</div>
+      <div class="cmp-item"><div class="ci-dot" style="background:#a3e635;"></div>ھەممىنى بىرلەشتۈرگەن يەكۈنلۈك metric</div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">07</div>
+    <div>
+      <div class="chap-title">Dataset Format لار</div>
+      <div class="chap-en">COCO, YOLO, VOC Annotation Styles</div>
+      <div class="chap-desc">Training ئۈچۈن label قانداق ساقلىنىدۇ</div>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>فورمات</th><th>Box ئىپادىسى</th><th>ھۆججەت تىپى</th></tr></thead>
+    <tbody>
+      <tr><td class="tn">COCO</td><td class="tu">[x_min, y_min, width, height]</td><td class="td">يەككە JSON</td></tr>
+      <tr><td class="tn">YOLO</td><td class="tu">[x_center, y_center, w, h] (normalized 0-1)</td><td class="td">ھەر رەسىمگە بىر .txt</td></tr>
+      <tr><td class="tn">VOC</td><td class="tu">[xmin, ymin, xmax, ymax]</td><td class="td">ھەر رەسىمگە بىر .xml</td></tr>
+    </tbody>
+  </table>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">TXT</span><span class="code-file">image001.txt</span></div>
+<pre><span class="cm"># class_id x_center y_center width height (барلىقى 0-1 ئارىسىدا)</span>
+0 0.482 0.331 0.220 0.410
+2 0.710 0.560 0.150 0.190</pre>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="chapter">
+  <div class="chap-hdr">
+    <div class="chap-num">08</div>
+    <div>
+      <div class="chap-title">ئەمەلىي قوللىنىش ساھەلىرى</div>
+      <div class="chap-en">Where Object Detection Is Used</div>
+      <div class="chap-desc">Detection بىر "demo" ئەمەس، كۆپ ئىندۇستىرىيىنىڭ تۈرتكىسى</div>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="cc c1">
+      <div class="ctag t1">Use Case</div>
+      <div class="c-en">Autonomous Driving</div>
+      <div class="c-title">يول، ئادەم، يول بەلگىسىنى تېپىش</div>
+      <div class="c-desc">Self-driving system لار real-time دا pedestrian، vehicle، traffic sign نى detect قىلىشى كېرەك.</div>
+    </div>
+    <div class="cc c2">
+      <div class="ctag t2">Use Case</div>
+      <div class="c-en">Retail / Inventory</div>
+      <div class="c-title">سودا تاختىسىدىكى مال سانىنى ساناش</div>
+      <div class="c-desc">Camera بىلەن shelf نى scan قىلىپ stock-out نى ئاپتوماتىك بايقاش.</div>
+    </div>
+    <div class="cc c3">
+      <div class="ctag t3">Use Case</div>
+      <div class="c-en">Security & Surveillance</div>
+      <div class="c-title">كىشى/تەرس ھەرىكەتنى بايقاش</div>
+      <div class="c-desc">CCTV stream دىن intruder ياكى anomaly نى real-time دا تاپىدۇ.</div>
+    </div>
+    <div class="cc c4">
+      <div class="ctag t4">Use Case</div>
+      <div class="c-en">Medical Imaging</div>
+      <div class="c-title">X-ray/MRI دىكى anomaly نى بەلگىلەش</div>
+      <div class="c-desc">Tumor ياكى fracture قاتارلىق ئالاھىدە رايوننى box بىلەن كۆرسىتىش.</div>
+    </div>
+  </div>
+
+  <h3 class="sub">ئەڭ قىسقا يەكۈن</h3>
+  <div class="hl"><strong>Object Detection = "نەدە" + "نېمە".</strong> Bounding box، confidence ۋە class label ئۇچىسى يۈرۈشلۈك بولسا، نەتىجىنى production غا تۇتاش ئىشلىتىش مۇمكىن. كېيىنكى مەزمۇندا YOLO، Faster R-CNN، SSD قاتارلىق ئاللىقاچان مەشهۇر model لارنى تەپسىلىي سېلىشتۇرىمىز.</div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p style="font-family:var(--mono);font-size:11px;margin-bottom:10px;">// ObjectDetection_Guide v1.0 | idirak.com | 2026</p>
+  <p>تۈزگۈچى: <strong>سۈنئىي ئىدراك</strong> — <strong>idirak.com</strong> ئۈچۈن Object Detection ئۇيغۇرچە قوللانمىسى</p>
+  <p style="margin-top:8px;">Bounding Box · IoU · Anchor · NMS · mAP</p>
+</div>
+
+<script defer src="/articles/article-enhance.js?v=20260405-dark-contrast"></script>
+</body>
+</html>

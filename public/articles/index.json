@@ -549,5 +549,43 @@
     "icon": "shield",
     "date": "2026-06",
     "image": "/articles/images/ai-safety-search-art.webp"
+  },
+  {
+    "id": "object-detection",
+    "file": "object-detection.html",
+    "title": {
+      "uy": "Object Detection — ئۇيغۇرچە تولۇق قوللانما",
+      "en": "Object Detection — Complete Guide"
+    },
+    "description": {
+      "uy": "Bounding box، IoU، anchor، NMS ۋە mAP قاتارلىق object detection ئاساسلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-06",
+    "image": "/articles/images/model-tuning-art.webp"
+  },
+  {
+    "id": "detection-models-yolo",
+    "file": "detection-models-yolo.html",
+    "title": {
+      "uy": "Detection Models — YOLO، R-CNN، SSD",
+      "en": "Detection Models — YOLO, R-CNN, SSD Guide"
+    },
+    "description": {
+      "uy": "YOLO (v5، v8، v11)، Faster R-CNN، SSD، RetinaNet ۋە DETR مودېللىرىنىڭ سېلىشتۇرمىسى ۋە تاللاش قوللانمىسى",
+      "en": "Comparison and selection guide for YOLO (v5, v8, v11), Faster R-CNN, SSD, RetinaNet, and DETR detection models"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-06",
+    "image": "/articles/images/model-tuning-art.webp"
   }
 ]
