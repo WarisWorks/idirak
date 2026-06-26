@@ -357,6 +357,20 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-violet-400/20 bg-violet-400/10 text-violet-200",
     glow: "linear-gradient(135deg, rgba(139, 92, 246, 0.18), transparent 50%)",
   },
+  "object-detection": {
+    badgeClass: "border-emerald-400/25 bg-emerald-400/10 text-emerald-200",
+    iconClass: "from-emerald-400 to-teal-400",
+    lineClass: "from-emerald-400 via-teal-400 to-sky-300",
+    chipClass: "border-emerald-400/20 bg-emerald-400/10 text-emerald-200",
+    glow: "linear-gradient(135deg, rgba(16, 185, 129, 0.18), transparent 50%)",
+  },
+  "detection-models-yolo": {
+    badgeClass: "border-orange-400/25 bg-orange-400/10 text-orange-200",
+    iconClass: "from-orange-400 to-amber-400",
+    lineClass: "from-orange-400 via-amber-400 to-red-400",
+    chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
+    glow: "linear-gradient(135deg, rgba(249, 115, 22, 0.18), transparent 50%)",
+  },
 };
 
 function ArticleArt({
