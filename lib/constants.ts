@@ -27,6 +27,7 @@ import {
   Palette,
   PenTool,
   ScanHeart,
+  ScanText,
   Scissors,
   Sparkles,
   Sword,
@@ -547,6 +548,15 @@ export const socials: Social[] = [
 
 // Tools - Full list
 export const tools: Tool[] = [
+  {
+    id: 68,
+    name: { uy: "OCR - تېكىست ئاجرىتىش", en: "AI OCR" },
+    description: { uy: "سۈنئىي ئەقىل ئارقىلىق رەسىم ۋە PDF دىن تېكىست ئاجرىتىش. 18 دىن ئارتۇق تىلنى قوللايدۇ.", en: "Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur." },
+    url: "https://aicor.idirak.com/",
+    icon: ScanText,
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
+    isNew: true,
+  },
   {
     id: 67,
     name: { uy: "ماكانىم", en: "Makanim" },
