@@ -550,6 +550,15 @@ export const socials: Social[] = [
 // Tools - Full list
 export const tools: Tool[] = [
   {
+    id: 70,
+    name: { uy: "سۈنئىي ئەقىل مودېلى", en: "AI Model" },
+    description: { uy: "ئۇيغۇرچە سۈنئىي ئەقىل مودېللىرىنى سىناپ بېقىڭ ۋە ئۆزىڭىزنىڭ ئىشلىتىشىگە ماسلاشتۇرۇڭ.", en: "Explore and interact with Uyghur AI models." },
+    url: "https://model.idirak.com/",
+    icon: Brain,
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
+    isNew: true,
+  },
+  {
     id: 69,
     name: { uy: "ئۇيغۇرچە كالېندار", en: "Uyghur Calendar" },
     description: { uy: "ئۇيغۇرچە كالېندار ئارقىلىق پىلانلىرىڭىزنى باشقۇرۇڭ. ئاي، ھەپتە، كۈن كۆرۈنۈشلىرى بار.", en: "Manage your schedule with the Uyghur calendar. Includes month, week and day views." },
