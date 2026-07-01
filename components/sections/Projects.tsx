@@ -16,7 +16,7 @@ const Projects: React.FC = () => {
     () =>
       ({
         uy: {
-          title: "ئەسەرلىرىمىز",
+          title: "قوراللىرىمىز",
           text: "تور بەتلەردىن سىزگە ئىھتىياجلىقنى تاللاپ زىيارەت قىلىڭ",
           placeholder: "قورال ياكى لايىھە ئىزدەڭ...",
           all: "ھەممىسى",
@@ -24,7 +24,7 @@ const Projects: React.FC = () => {
           empty: "ھېچنېمە تېپىلمىدى. باشقا سۆز ياكى كاتېگورىيە سىناپ كۆرۈڭ.",
         },
         en: {
-          title: "Our projects",
+          title: "Our Tools",
           text: "Browse the sites and tools that match what you need.",
           placeholder: "Search for a tool or project...",
           all: "All",
@@ -32,7 +32,7 @@ const Projects: React.FC = () => {
           empty: "No results found. Try a different term or category.",
         },
       })[language] || {
-        title: "ئەسەرلىرىمىز",
+        title: "قوراللىرىمىز",
         text: "تور بەتلەردىن سىزگە ئىھتىياجلىقنى تاللاپ زىيارەت قىلىڭ",
         placeholder: "قورال ياكى لايىھە ئىزدەڭ...",
         all: "ھەممىسى",

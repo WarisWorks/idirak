@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { disablePageScroll, enablePageScroll } from "scroll-lock";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft, Bot, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import { navigation } from "@/lib/constants";
 
@@ -174,7 +174,7 @@ export default function Header() {
               );
             })}
 
-            {/* Mobile-only: Language toggle & Zaman button */}
+            {/* Mobile-only: Language toggle, Yardem & Zaman buttons */}
             <div className="flex flex-col gap-4 w-full mt-8 pt-8 border-t border-n-6 lg:hidden">
               <button
                 onClick={() => {
@@ -185,6 +185,17 @@ export default function Header() {
               >
                 {language === "uy" ? "English" : "ئۇيغۇرچە"}
               </button>
+              <Link
+                href="https://yardem.idirak.com"
+                target="_blank"
+                onClick={handleClick}
+                className="flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl bg-n-7 hover:bg-n-6 border border-n-1/10 transition-colors"
+              >
+                <Bot className="w-5 h-5 text-color-1" />
+                <span className="text-lg font-semibold text-n-1">
+                  {language === "uy" ? "ياردەمچى ئورلاشتۇرغۇچ" : "Yardem Orchestrator"}
+                </span>
+              </Link>
               <Link
                 href="https://zaman.idirak.com"
                 target="_blank"
@@ -208,11 +219,23 @@ export default function Header() {
           {language === "uy" ? "English" : "ئۇيغۇرچە"}
         </button>
 
+        {/* Yardem Button */}
+        <Link
+          href="https://yardem.idirak.com"
+          target="_blank"
+          className="hidden lg:flex items-center gap-2 ms-2 px-4 py-2 rounded-lg bg-n-7 hover:bg-n-6 border border-n-1/10 transition-colors"
+        >
+          <Bot className="w-4 h-4 text-color-1" />
+          <span className="text-sm font-semibold text-n-1">
+            {language === "uy" ? "ياردەمچى" : "Yardem"}
+          </span>
+        </Link>
+
         {/* Zaman AI Button */}
         <Link
           href="https://zaman.idirak.com"
           target="_blank"
-          className="hidden lg:flex items-center gap-2 ms-4 px-4 py-2 rounded-lg bg-color-1 hover:bg-color-1/80 transition-colors"
+          className="hidden lg:flex items-center gap-2 ms-2 px-4 py-2 rounded-lg bg-color-1 hover:bg-color-1/80 transition-colors"
         >
           <Sparkles className="w-4 h-4 text-n-8" />
           <span className="text-sm font-semibold text-n-8">

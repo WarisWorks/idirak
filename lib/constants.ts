@@ -173,7 +173,7 @@ export const navigation: Record<Language, NavItem[]> = {
   uy: [
     { id: "0", title: "ئىقتىدارلىرى", url: "#features" },
     { id: "1", title: "بىرلەشتۈرۈش", url: "#integrations" },
-    { id: "6", title: "ئۇلىنىش", url: "#projects" },
+    { id: "6", title: "قوراللار", url: "#projects" },
     { id: "2", title: "قوللانما", url: "#how-to-use" },
     { id: "3", title: "ئىشلىتىش", url: "#roadmap" },
     { id: "8", title: "ماقالىلەر", url: "/articles" },
@@ -182,7 +182,7 @@ export const navigation: Record<Language, NavItem[]> = {
   en: [
     { id: "0", title: "Features", url: "#features" },
     { id: "1", title: "Integrations", url: "#integrations" },
-    { id: "6", title: "Projects", url: "#projects" },
+    { id: "6", title: "Tools", url: "#projects" },
     { id: "2", title: "How It Works", url: "#how-to-use" },
     { id: "3", title: "Roadmap", url: "#roadmap" },
     { id: "8", title: "Articles", url: "/articles" },
@@ -549,6 +549,15 @@ export const socials: Social[] = [
 
 // Tools - Full list
 export const tools: Tool[] = [
+  {
+    id: 71,
+    name: { uy: "ياردەمچى ئورلاشتۇرغۇچ", en: "Yardem" },
+    description: { uy: "AI ئاگېنت ئىش ئېقىمى قۇرۇش ۋە ئورلاشتۇرۇش سۇپىسى. ئاگېنتلارنى سۆرەپ قويۇش ئارقىلىق بىرلەشتۈرۈڭ.", en: "Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks." },
+    url: "https://yardem.idirak.com/",
+    icon: Bot,
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
+    isNew: true,
+  },
   {
     id: 70,
     name: { uy: "سۈنئىي ئەقىل مودېلى", en: "AI Model" },
