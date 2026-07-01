@@ -550,6 +550,15 @@ export const socials: Social[] = [
 // Tools - Full list
 export const tools: Tool[] = [
   {
+    id: 72,
+    name: { uy: "ئەلىپبە", en: "Elipbe" },
+    description: { uy: "ئۇيغۇر ئەلىپبەسىنى ئۆگىنىش ۋە مەشىق قىلىش سۇپىسى", en: "Uyghur alphabet learning and practice platform." },
+    url: "https://elipbe.idirak.com/",
+    icon: Keyboard,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
     id: 71,
     name: { uy: "ياردەمچى ئورلاشتۇرغۇچ", en: "Yardem" },
     description: { uy: "AI ئاگېنت ئىش ئېقىمى قۇرۇش ۋە ئورلاشتۇرۇش سۇپىسى. ئاگېنتلارنى سۆرەپ قويۇش ئارقىلىق بىرلەشتۈرۈڭ.", en: "Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks." },
