@@ -6,6 +6,7 @@ import {
   Bot,
   Brain,
   Braces,
+  CalendarDays,
   Coffee,
   CheckSquare,
   ChefHat,
@@ -548,6 +549,15 @@ export const socials: Social[] = [
 
 // Tools - Full list
 export const tools: Tool[] = [
+  {
+    id: 69,
+    name: { uy: "ئۇيغۇرچە كالېندار", en: "Uyghur Calendar" },
+    description: { uy: "ئۇيغۇرچە كالېندار ئارقىلىق پىلانلىرىڭىزنى باشقۇرۇڭ. ئاي، ھەپتە، كۈن كۆرۈنۈشلىرى بار.", en: "Manage your schedule with the Uyghur calendar. Includes month, week and day views." },
+    url: "https://calendar.idirak.com/",
+    icon: CalendarDays,
+    category: { key: "productivity", label: { uy: "ئىشلەتكۈچلۈك", en: "Productivity" } },
+    isNew: true,
+  },
   {
     id: 68,
     name: { uy: "OCR - تېكىست ئاجرىتىش", en: "AI OCR" },
