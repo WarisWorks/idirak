@@ -1144,7 +1144,7 @@ export const tools: Tool[] = [
   {
     id: 65,
     name: { uy: "قەھرىمانلار", en: "Heroes" },
-    description: { uy: "ئۇيغۇر قەھرىمانلىرى ۋە تارىخىي شەخسلەر", en: "Uyghur heroes and historical figures." },
+    description: { uy: "ئويغانغان زىمىن تور ئويۇنى تەشۋىقات بېتى", en: "Awakened Land online game promotional page." },
     url: "https://heroes.idirak.com/",
     icon: Sword,
     category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
