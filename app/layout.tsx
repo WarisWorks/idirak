@@ -71,12 +71,6 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: SITE_URL,
-    languages: {
-      ug: SITE_URL,
-      en: `${SITE_URL}/en`,
-      ja: `${SITE_URL}/ja`,
-      "x-default": SITE_URL,
-    },
   },
   verification: {
     google: "-uQIEyp5tWcJQfP1-mtc-9I1CAy6CzVjaA64ALVX0Ik",
