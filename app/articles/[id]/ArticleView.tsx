@@ -1,0 +1,150 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowLeft, BookOpen, Brain, Calendar, Cloud, Code, Cpu, Database,
+  Globe, Shield, Smartphone, Zap, type LucideIcon,
+} from "lucide-react";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import { useLanguage } from "@/lib/i18n/context";
+import type { ArticleBlock } from "@/lib/articles/content";
+
+interface ArticleData {
+  id: string;
+  file?: string;
+  title: { uy: string; en: string };
+  description: { uy: string; en: string };
+  category: { uy: string; en: string };
+  icon: string;
+  image?: string;
+  date: string;
+}
+
+const iconMap: Record<string, LucideIcon> = {
+  cloud: Cloud, brain: Brain, code: Code, book: BookOpen, cpu: Cpu,
+  globe: Globe, smartphone: Smartphone, database: Database, shield: Shield, zap: Zap,
+};
+
+function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
+  return (
+    <article className="mx-auto max-w-4xl space-y-6 text-n-2">
+      {blocks.map((block, index) => {
+        const key = `${block.type}-${index}`;
+        if (block.type === "heading") {
+          const Heading = block.level === 1 ? "h2" : block.level === 2 ? "h2" : "h3";
+          return (
+            <Heading key={key} className={Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}>
+              {block.text}
+            </Heading>
+          );
+        }
+        if (block.type === "code") {
+          return (
+            <div key={key} className="overflow-hidden rounded-2xl border border-n-1/10 bg-[#080b12] shadow-2xl">
+              <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+              </div>
+              <pre dir="ltr" className="max-w-full overflow-x-auto overscroll-x-contain p-4 text-left font-mono text-xs leading-6 text-sky-100 sm:p-5 sm:text-[0.82rem]"><code>{block.text}</code></pre>
+            </div>
+          );
+        }
+        if (block.type === "table") {
+          return (
+            <div key={key} className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-n-1/10">
+              <table className="w-full min-w-[32rem] border-collapse text-sm sm:min-w-[36rem]">
+                <tbody>{block.rows.map((row, rowIndex) => (
+                  <tr key={rowIndex} className="border-b border-n-1/10 last:border-0">
+                    {row.map((cell, cellIndex) => (
+                      <td key={cellIndex} className={`px-4 py-3 align-top leading-6 ${rowIndex === 0 ? "bg-n-1/[0.06] font-semibold text-n-1" : "text-n-3"}`}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          );
+        }
+        if (block.type === "list-item") {
+          return (
+            <div key={key} className="flex gap-3 rounded-xl border border-n-1/[0.06] bg-n-1/[0.025] px-4 py-3 leading-7">
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-color-1" />
+              <p>{block.text}</p>
+            </div>
+          );
+        }
+        return <p key={key} className="text-base leading-8 text-n-3 sm:text-lg">{block.text}</p>;
+      })}
+    </article>
+  );
+}
+
+export default function ArticleView({
+  article,
+  related,
+  blocks,
+}: {
+  article: ArticleData;
+  related: ArticleData[];
+  blocks: ArticleBlock[];
+}) {
+  const { language, dir } = useLanguage();
+  const Icon = iconMap[article.icon] ?? Cloud;
+  const copy = {
+    back: language === "uy" ? "ماقالىلەر" : "Articles",
+    related: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
+    empty: language === "uy" ? "بۇ ماقالە تەييارلىنىۋاتىدۇ." : "This article is being prepared.",
+  };
+
+  return (
+    <div dir={dir}>
+      <header className="relative overflow-hidden border-b border-n-1/10 bg-n-8/80">
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(92,124,250,.16),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(34,211,238,.10),transparent_35%)]" />
+        <div className="container relative py-8 sm:py-14">
+          <ScrollReveal>
+            <nav className="mb-7 flex items-center gap-2 text-sm text-n-4">
+              <Link href="/" className="transition-colors hover:text-n-1">Idirak</Link><span>/</span>
+              <Link href="/articles" className="transition-colors hover:text-n-1">{copy.back}</Link>
+            </nav>
+            <div className="grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-end">
+              <div>
+                <div className="mb-5 flex flex-wrap items-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-color-1 to-cyan-400 text-n-8"><Icon className="h-6 w-6" /></span>
+                  <span className="rounded-full border border-color-1/25 bg-color-1/10 px-3 py-1 text-xs font-semibold text-color-1">{article.category[language]}</span>
+                  <span className="inline-flex items-center gap-1.5 text-xs text-n-4"><Calendar className="h-3.5 w-3.5" />{article.date}</span>
+                </div>
+                <h1 className="max-w-4xl text-2xl font-semibold tracking-tight text-n-1 min-[380px]:text-3xl sm:text-5xl">{article.title[language]}</h1>
+                <p className="mt-5 max-w-3xl text-base leading-8 text-n-3 sm:text-lg">{article.description[language]}</p>
+              </div>
+              {article.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-n-1/10"><Image src={article.image} alt="" fill className="object-cover" sizes="21rem" /></div> : null}
+            </div>
+          </ScrollReveal>
+        </div>
+      </header>
+
+      <section className="container py-10 sm:py-16" aria-label="Article content">
+        {blocks.length ? <ArticleBody blocks={blocks} /> : <p className="text-center text-n-3">{copy.empty}</p>}
+      </section>
+
+      {related.length > 0 && (
+        <aside className="border-t border-n-1/10 bg-n-8/60">
+          <div className="container py-12">
+            <h2 className="mb-6 text-xl font-semibold text-n-1">{copy.related}</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => {
+                const RelatedIcon = iconMap[item.icon] ?? Cloud;
+                return <Link key={item.id} href={`/articles/${item.id}`} className="group rounded-2xl border border-n-1/10 bg-n-7/40 p-5 transition hover:-translate-y-1 hover:border-color-1/40">
+                  <RelatedIcon className="h-5 w-5 text-color-1" />
+                  <h3 className="mt-4 line-clamp-2 font-semibold text-n-1 group-hover:text-color-1">{item.title[language]}</h3>
+                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-n-4">{item.description[language]}</p>
+                </Link>;
+              })}
+            </div>
+            <Link href="/articles" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-color-1"><ArrowLeft className="h-4 w-4" />{copy.back}</Link>
+          </div>
+        </aside>
+      )}
+    </div>
+  );
+}

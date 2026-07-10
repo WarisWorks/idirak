@@ -1,179 +1,264 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import { useMemo } from "react";
 import Link from "next/link";
-import { ScrollParallax } from "react-just-parallax";
-import Section from "@/components/ui/Section";
-import Button from "@/components/ui/Button";
-import Generating from "@/components/ui/Generating";
-import Notification from "@/components/ui/Notification";
-import CompanyLogo from "@/components/ui/CompanyLogo";
-import { BackgroundCircles, BottomLine, Gradient } from "@/components/design/Hero";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  AudioLines,
+  Bot,
+  Braces,
+  ImageIcon,
+  Languages,
+  Mic2,
+  Network,
+  ScanText,
+  Sparkles,
+} from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
-import { heroCurve, heroIcons } from "@/lib/constants";
+import { tools } from "@/lib/constants";
 
-const heroCopy = {
+const copy = {
   uy: {
-    lines: ["Idirak", "ئۇيغۇرچە سۈنئىي ئىدراك"],
-    highlight: "پلاتفورمىسى",
+    eyebrow: "ئۇيغۇر تىلى ئۈچۈن ياسالغان AI ئېكولوگىيە سىستېمىسى",
+    titleA: "تىل، مەدەنىيەت ۋە بىلىم ئۈچۈن",
+    titleB: "ئۇيغۇرچە سۈنئىي ئىدراك.",
     description:
-      "Idirak بولسا ئۇيغۇرچە سۈنئىي ئىدراك (AI) پلاتفورمىسى بولۇپ، ئۇيغۇرچە تەرجىمە، ئاۋاز تونۇش، رەسىم لايىھىلەش ۋە باشقا AI قوراللىرىنى تەمىنلەيدۇ.",
-    domainNote:
-      "رەسمىي تور نامى idirak.com. «Idirak» نىڭ ئۇيغۇرچە يېزىلىشى «ئىدراك».",
-    cta: "باشلاش",
-    notificationTitle: "رەسىم ھاسىللىنىۋاتىدۇ",
+      "Idirak بولسا تەرجىمە، ئاۋاز تونۇش، OCR، مائارىپ، ئىجادىيەت ۋە كۈندىلىك ئىشلەپچىقىرىشنى بىرلەشتۈرگەن ئۇيغۇرچە AI ئېكولوگىيە سىستېمىسى.",
+    primary: "خىزمەت بوشلۇقىنى ئېچىش",
+    secondary: "زامان AI نى سىناش",
+    explore: "ئېكولوگىيە سىستېمىسىنى بايقاش",
+    tools: "قورال ۋە مۇلازىمەت",
+    languages: "ئۇيغۇرچە ئالدىن",
+    access: "ھەممەيلەنگە ئېچىۋېتىلگەن",
+    panelLabel: "ئىدراك ئەقلىي مەركىزى",
+    panelTitle: "نېمە قىلماقچىسىز؟",
+    prompt: "ئۇيغۇرچە ئاۋازنى تېكىستقا ئايلاندۇرۇپ، قىسقىچە خۇلاسىلەڭ...",
+    processing: "ئۇيغۇرچە مەزمۇن تەھلىل قىلىنىۋاتىدۇ",
   },
   en: {
-    lines: ["Idirak", "Uyghur AI"],
-    highlight: "Platform",
+    eyebrow: "The AI ecosystem built for the Uyghur language",
+    titleA: "Intelligence for language,",
+    titleB: "culture, and knowledge.",
     description:
-      "Idirak is the leading Uyghur AI platform offering translation, voice recognition, image generation, and comprehensive AI tools designed for the Uyghur language community.",
-    domainNote:
-      "Official domain: idirak.com. Idirak is spelled I-D-I-R-A-K and written as ئىدراك in Uyghur.",
-    cta: "Get started",
-    notificationTitle: "Generating artwork",
+      "Idirak brings translation, speech, OCR, education, creativity, and everyday productivity into one connected Uyghur-first AI ecosystem.",
+    primary: "Open Workspace",
+    secondary: "Try Zaman AI",
+    explore: "Discover the ecosystem",
+    tools: "tools and services",
+    languages: "Uyghur-first",
+    access: "Open to everyone",
+    panelLabel: "Idirak Intelligence Center",
+    panelTitle: "What would you like to create?",
+    prompt: "Transcribe this Uyghur audio and turn it into a clear summary...",
+    processing: "Understanding Uyghur context",
   },
 };
 
-export default function Hero() {
-  const parallaxRef = useRef<HTMLDivElement>(null);
-  const [videoLoaded, setVideoLoaded] = useState(false);
-  const { language } = useLanguage();
-  const copy = useMemo(() => heroCopy[language] || heroCopy.uy, [language]);
-  const textDirection = language === "uy" ? "rtl" : "ltr";
+const capabilities = [
+  { icon: Bot, uy: "پاراڭ", en: "Chat" },
+  { icon: Languages, uy: "تەرجىمە", en: "Translate" },
+  { icon: ScanText, uy: "OCR", en: "OCR" },
+  { icon: Mic2, uy: "ئاۋاز", en: "Speech" },
+  { icon: ImageIcon, uy: "كۆرۈش", en: "Vision" },
+  { icon: Braces, uy: "كود", en: "Developer" },
+];
 
-  const scrollToFeatures = () => {
-    const element = document.getElementById("features");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+export default function Hero() {
+  const { language, dir } = useLanguage();
+  const content = useMemo(() => copy[language], [language]);
 
   return (
-    <Section
-      className="pt-[12rem] -mt-[5.25rem] relative overflow-hidden"
-      crosses
-      crossesOffset="lg:translate-y-[5.25rem]"
-      customPaddings="pt-0"
-      id="hero"
-    >
-      {/* Background Video */}
-      <div className="absolute inset-0 w-full h-full -z-10">
-        {/* Loading placeholder */}
-        {!videoLoaded && (
-          <div className="absolute inset-0 bg-n-8 animate-pulse" />
-        )}
-        <video
-          src="https://pub-e996a69c756e4a53b179008287248f05.r2.dev/hero-9.mp4"
-          className={`w-full h-full object-cover transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          onLoadedData={() => setVideoLoaded(true)}
-        />
-      </div>
+    <section id="hero" className="v2-hero" dir={dir}>
+      <div aria-hidden="true" className="v2-aurora v2-aurora-one" />
+      <div aria-hidden="true" className="v2-aurora v2-aurora-two" />
+      <div aria-hidden="true" className="v2-neural-grid" />
+      <div aria-hidden="true" className="v2-atlas-band" />
 
-      <div className="container relative" ref={parallaxRef}>
-        <div className="relative z-1 max-w-[62rem] mx-auto text-center mb-[4rem] md:mb-20 lg:mb-[6rem]">
-          <h1 className="h1 mb-6 hero-title-glow" dir={textDirection}>
-            {copy.lines.map((line, index) => (
-              <span key={`${line}-${index}`} className="block">
-                {line}
+      <div className="container relative z-10">
+        <div className="grid min-h-[calc(100svh-2rem)] items-center gap-14 pb-20 pt-28 lg:grid-cols-[minmax(0,1.04fr)_minmax(25rem,0.96fr)] lg:gap-10 lg:pb-24 lg:pt-32 xl:gap-20">
+          <div className="max-w-[47rem]">
+            <div className="v2-eyebrow">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-            ))}
-            <span className="inline-block relative w-full">
-              {copy.highlight}
-              <Image
-                src={heroCurve}
-                className="absolute top-full left-0 w-full xl:-mt-2"
-                width={624}
-                height={28}
-                alt="Curve"
-                style={{ width: "100%", height: "auto" }}
-              />
-            </span>
-          </h1>
-          <p
-            className="text-xl max-w-3xl mx-auto mb-6 text-white lg:mb-8 bg-black/60 backdrop-blur-md px-8 py-6 rounded-xl font-medium shadow-lg"
-            dir={textDirection}
-          >
-            {copy.description}
-          </p>
-          <Button onClick={scrollToFeatures} white>
-            {copy.cta}
-          </Button>
-          <div className="flex flex-wrap justify-center gap-4 mt-6 text-sm">
-            <Link
-              href="/what-is-idirak"
-              className="text-n-3 hover:text-color-1 transition-colors underline-offset-4 hover:underline"
-            >
-              {language === "uy" ? "ئىدراك ھەققىدە →" : "About Idirak →"}
-            </Link>
-            <span className="text-n-5">|</span>
-            <Link
-              href="/uyghur-ai"
-              className="text-n-3 hover:text-color-1 transition-colors underline-offset-4 hover:underline"
-            >
-              {language === "uy" ? "ئۇيغۇر AI قوراللىرى →" : "Uyghur AI Tools →"}
-            </Link>
+              <span>{content.eyebrow}</span>
+            </div>
+
+            <h1 className="v2-hero-title mt-8">
+              <span className="block text-n-1">{content.titleA}</span>
+              <span className="v2-gradient-text block">{content.titleB}</span>
+            </h1>
+
+            <p className="mt-7 max-w-[41rem] text-base leading-8 text-n-3 sm:text-lg lg:text-xl lg:leading-9">
+              {content.description}
+            </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link
+                href="/workspace"
+                className="v2-primary-button h-12 px-6 sm:w-auto"
+              >
+                <Network aria-hidden="true" className="h-4 w-4" />
+                {content.primary}
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+              <Link
+                href="https://zaman.idirak.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="v2-secondary-button h-12 px-6 sm:w-auto"
+              >
+                {content.secondary}
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <dl className="mt-10 grid max-w-[39rem] grid-cols-3 gap-2 border-t border-n-1/10 pt-6 sm:gap-3">
+              <div>
+                <dt className="text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl">
+                  {tools.length}+
+                </dt>
+                <dd className="mt-1 text-xs leading-5 text-n-3 sm:text-sm">
+                  {content.tools}
+                </dd>
+              </div>
+              <div className="border-s border-n-1/10 ps-4">
+                <dt className="text-sm font-semibold text-n-1 sm:text-base">
+                  ئۇيغۇرچە
+                </dt>
+                <dd className="mt-1 text-xs leading-5 text-n-3 sm:text-sm">
+                  {content.languages}
+                </dd>
+              </div>
+              <div className="border-s border-n-1/10 ps-4">
+                <dt className="text-sm font-semibold text-n-1 sm:text-base">
+                  24/7
+                </dt>
+                <dd className="mt-1 text-xs leading-5 text-n-3 sm:text-sm">
+                  {content.access}
+                </dd>
+              </div>
+            </dl>
           </div>
-          <p
-            className="mt-4 text-sm text-n-3/90"
-            dir={textDirection}
-          >
-            {copy.domainNote}
-          </p>
-        </div>
 
-        <div
-          style={{ direction: textDirection }}
-          className="relative max-w-[23rem] mx-auto md:max-w-5xl xl:mb-24"
-        >
-          <div className="relative z-1 p-0.5 rounded-2xl bg-conic-gradient">
-            <div className="relative bg-n-8 rounded-[1rem]">
-              <div className="h-[1.4rem] bg-n-10 rounded-t-[0.9rem]" />
-              <div className="aspect-[33/40] rounded-b-[0.9rem] overflow-hidden md:aspect-[688/490] lg:aspect-[1024/490]">
-                <video
-                  src="/assets/ai-v/uyghur-ai.mp4"
-                  className="w-full h-full object-cover scale-[1.7] translate-y-[8%] md:scale-[1] md:-translate-y-[10%] lg:-translate-y-[23%]"
-                  width={1024}
-                  height={490}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  aria-label="Uyghur AI Demo"
-                />
-                <Generating className="absolute left-4 right-30 bottom-5 md:right-1/2 md:left-auto md:bottom-8 md:w-[31rem] md:translate-x-1/2" />
-                <ScrollParallax isAbsolutelyPositioned>
-                  <ul className="hidden absolute -left-[5.5rem] bottom-[7.5rem] px-1 py-1 bg-n-9/40 backdrop-blur border-n-1/10 rounded-2xl xl:flex">
-                    {heroIcons.map((icon, index) => (
-                      <li className="p-5" key={index}>
-                        <Image src={icon} width={24} height={25} alt="icon" style={{ width: "auto", height: "auto" }} />
-                      </li>
-                    ))}
-                  </ul>
-                </ScrollParallax>
+          <div className="relative mx-auto w-full max-w-[38rem] lg:mx-0">
+            <div
+              aria-hidden="true"
+              className="v2-hero-orbit v2-hero-orbit-one"
+            />
+            <div
+              aria-hidden="true"
+              className="v2-hero-orbit v2-hero-orbit-two"
+            />
 
-                <ScrollParallax isAbsolutelyPositioned>
-                  <Notification
-                    className="hidden absolute -right-[5.5rem] bottom-[11rem] w-[20rem] xl:flex"
-                    title={copy.notificationTitle}
+            <div className="v2-command-center">
+              <div className="flex items-center justify-between border-b border-n-1/10 px-5 py-4">
+                <div className="flex items-center gap-3">
+                  <span className="v2-logo-mark h-9 w-9">
+                    <Sparkles aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-n-1">
+                      {content.panelLabel}
+                    </p>
+                    <p className="mt-0.5 text-[0.68rem] uppercase tracking-[0.16em] text-n-3">
+                      AI OS · V2.0
+                    </p>
+                  </div>
+                </div>
+                <span className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[0.68rem] font-medium text-emerald-500 dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />{" "}
+                  Live
+                </span>
+              </div>
+
+              <div className="p-5 sm:p-7">
+                <p className="v2-kicker">{content.panelTitle}</p>
+                <div className="mt-5 grid grid-cols-3 gap-2">
+                  {capabilities.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.en} className="v2-capability-tile">
+                        <Icon aria-hidden="true" className="h-5 w-5" />
+                        <span>{item[language]}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="v2-prompt-box mt-5">
+                  <p className="min-h-[3rem] text-sm leading-6 text-n-2">
+                    {content.prompt}
+                  </p>
+                  <div className="mt-5 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        className="v2-mini-button"
+                        aria-label="Add audio"
+                      >
+                        <AudioLines className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        className="v2-mini-button"
+                        aria-label="Add image"
+                      >
+                        <ImageIcon className="h-4 w-4" />
+                      </button>
+                    </div>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-n-1 text-n-8 shadow-lg">
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex items-center gap-3 rounded-2xl border border-color-1/20 bg-color-1/5 px-4 py-3">
+                  <span className="v2-ai-loader" aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs font-medium text-n-2">
+                      {content.processing}
+                    </p>
+                    <div className="mt-2 h-1 overflow-hidden rounded-full bg-n-1/10">
+                      <div className="v2-progress-line h-full rounded-full" />
+                    </div>
+                  </div>
+                  <AudioLines
+                    aria-hidden="true"
+                    className="h-4 w-4 text-color-1"
                   />
-                </ScrollParallax>
+                </div>
               </div>
             </div>
 
-            <Gradient />
+            <div className="v2-floating-chip -start-3 top-[18%] sm:-start-8">
+              <Languages
+                aria-hidden="true"
+                className="h-4 w-4 text-cyan-500 dark:text-cyan-300"
+              />
+              <span>RTL · Uyghur</span>
+            </div>
+            <div className="v2-floating-chip -end-2 bottom-[16%] sm:-end-8">
+              <Mic2
+                aria-hidden="true"
+                className="h-4 w-4 text-violet-500 dark:text-violet-300"
+              />
+              <span>ASR · TTS</span>
+            </div>
           </div>
-          <BackgroundCircles parallaxRef={parallaxRef} />
         </div>
-        <CompanyLogo className="hidden relative z-10 mt-20 lg:block" />
+
+        <Link
+          href="#ecosystem"
+          className="absolute bottom-6 start-1/2 hidden -translate-x-1/2 items-center gap-3 text-xs font-medium text-n-3 transition-colors hover:text-n-1 lg:flex"
+        >
+          <span>{content.explore}</span>
+          <ArrowDown aria-hidden="true" className="h-4 w-4 animate-bounce" />
+        </Link>
       </div>
-      <BottomLine />
-    </Section>
+    </section>
   );
 }
+

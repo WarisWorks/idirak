@@ -1,178 +1,262 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Section from "@/components/ui/Section";
-import Heading from "@/components/ui/Heading";
+import {
+  ArrowUpRight,
+  Command,
+  Grid2x2,
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { tools } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
+import BorderGlow from "@/components/ui/BorderGlow";
 
-const Projects: React.FC = () => {
-  const [query, setQuery] = useState("");
-  const [activeCat, setActiveCat] = useState("ALL");
-  const { language } = useLanguage();
+const DIRECTORY_GLOW_COLORS = ["#7c5cff", "#22d3ee", "#34d399"];
 
-  const copy = useMemo(
-    () =>
-      ({
-        uy: {
-          title: "ئەسەرلىرىمىز",
-          text: "تور بەتلەردىن سىزگە ئىھتىياجلىقنى تاللاپ زىيارەت قىلىڭ",
-          placeholder: "قورال ياكى لايىھە ئىزدەڭ...",
-          all: "ھەممىسى",
-          open: "ئېچىش →",
-          empty: "ھېچنېمە تېپىلمىدى. باشقا سۆز ياكى كاتېگورىيە سىناپ كۆرۈڭ.",
-        },
-        en: {
-          title: "Our projects",
-          text: "Browse the sites and tools that match what you need.",
-          placeholder: "Search for a tool or project...",
-          all: "All",
-          open: "Open →",
-          empty: "No results found. Try a different term or category.",
-        },
-      })[language] || {
-        title: "ئەسەرلىرىمىز",
-        text: "تور بەتلەردىن سىزگە ئىھتىياجلىقنى تاللاپ زىيارەت قىلىڭ",
-        placeholder: "قورال ياكى لايىھە ئىزدەڭ...",
-        all: "ھەممىسى",
-        open: "ئېچىش →",
-        empty: "ھېچنېمە تېپىلمىدى. باشقا سۆز ياكى كاتېگورىيە سىناپ كۆرۈڭ.",
-      },
-    [language]
-  );
-
-  const categoryOptions = useMemo(() => {
-    const map = new Map<string, { key: string; label: string }>();
-    tools.forEach((tool) => {
-      if (!tool.category?.key) return;
-      if (!map.has(tool.category.key)) {
-        map.set(tool.category.key, {
-          key: tool.category.key,
-          label:
-            tool.category.label?.[language] ??
-            tool.category.label?.uy ??
-            tool.category.key,
-        });
-      }
-    });
-
-    return [{ key: "ALL", label: copy.all }, ...Array.from(map.values())];
-  }, [language, copy.all]);
-
-  const counts = useMemo(() => {
-    const map = new Map<string, number>();
-    tools.forEach((tool) => {
-      const key = tool.category?.key || "";
-      map.set(key, (map.get(key) || 0) + 1);
-    });
-    return map;
-  }, []);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return tools.filter((tool) => {
-      const categoryKey = tool.category?.key || "";
-      const inCat = activeCat === "ALL" || categoryKey === activeCat;
-      if (!inCat) return false;
-      if (!q) return true;
-      const hay = [
-        tool.name?.uy,
-        tool.name?.en,
-        tool.description?.uy,
-        tool.description?.en,
-        tool.category?.label?.uy,
-        tool.category?.label?.en,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      return hay.includes(q);
-    });
-  }, [query, activeCat]);
-
-  const dir = language === "uy" ? "rtl" : "ltr";
-
-  return (
-    <Section id="projects">
-      <div className="container" dir={dir}>
-        <Heading
-          title={<span className="project-title-glow">{copy.title}</span>}
-          text={copy.text}
-        />
-
-        {/* Filters */}
-        <div className="flex flex-col gap-4 mb-6">
-          <div className="relative">
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={copy.placeholder}
-              className="w-full rounded-xl bg-n-7/60 border border-n-1/10 text-n-1 placeholder:text-n-3/60 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-color-1/40"
-              dir={dir}
-            />
-          </div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar" dir={dir}>
-            {categoryOptions.map((cat) => {
-              const selected = activeCat === cat.key;
-              const total =
-                cat.key === "ALL" ? tools.length : counts.get(cat.key) || 0;
-              return (
-                <button
-                  key={cat.key}
-                  onClick={() => setActiveCat(cat.key)}
-                  aria-pressed={selected}
-                  className={`whitespace-nowrap px-3 py-1.5 rounded-full border text-sm transition-colors ${
-                    selected
-                      ? "bg-color-1/20 border-color-1 text-n-1"
-                      : "bg-n-7/40 border-n-1/10 text-n-3 hover:text-n-1/80 hover:border-n-1/30"
-                  }`}
-                >
-                  <span className="align-middle">{cat.label}</span>
-                  <span className="ml-2 text-xs opacity-70">{total}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filtered.map((tool) => (
-            <a
-              key={tool.id}
-              href={tool.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block border border-n-1/10 rounded-2xl p-5 hover:border-color-1 transition-colors bg-n-7/40"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <h4 className="text-n-1 font-semibold text-base md:text-lg truncate">
-                  {tool.name?.[language] || tool.name?.uy}
-                </h4>
-                {tool.category && (
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-n-6 text-n-3 border border-n-1/10">
-                    {tool.category.label?.[language] || tool.category.label?.uy}
-                  </span>
-                )}
-              </div>
-              {tool.description && (
-                <p className="text-n-3 text-sm leading-relaxed">
-                  {tool.description?.[language] || tool.description?.uy}
-                </p>
-              )}
-              <div className="mt-4 text-color-1 text-sm opacity-80 group-hover:opacity-100">
-                {copy.open}
-              </div>
-            </a>
-          ))}
-          {filtered.length === 0 && (
-            <div className="col-span-full text-center text-n-3 py-10">
-              {copy.empty}
-            </div>
-          )}
-        </div>
-      </div>
-    </Section>
-  );
+const copy = {
+  uy: {
+    eyebrow: "مەھسۇلات مۇندەرىجىسى",
+    title: "بارلىق Idirak قوراللىرى بىر جايدا",
+    description:
+      "AI، تىل، مائارىپ، لايىھە، ئويۇن ۋە كۈندىلىك ئىشلار ئۈچۈن ياسالغان بارلىق مۇلازىمەتلەرنى ئىزدەڭ ۋە سۈزۈڭ.",
+    search: "قورال، ئىقتىدار ياكى تۈر ئىزدەڭ...",
+    all: "ھەممىسى",
+    results: "نەتىجە",
+    open: "ئېچىش",
+    new: "يېڭى",
+    empty: "ماس كېلىدىغان قورال تېپىلمىدى.",
+    clear: "سۈزگۈچنى تازىلاش",
+    shortcut: "تېز ئىزدەش",
+  },
+  en: {
+    eyebrow: "Product directory",
+    title: "Every Idirak tool, in one place",
+    description:
+      "Search and filter the complete ecosystem of AI, language, education, design, games, and everyday productivity services.",
+    search: "Search tools, capabilities, or categories...",
+    all: "All",
+    results: "results",
+    open: "Open",
+    new: "New",
+    empty: "No matching tools found.",
+    clear: "Clear filters",
+    shortcut: "Quick search",
+  },
 };
 
-export default Projects;
+export default function Projects() {
+  const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("ALL");
+  const { language, dir } = useLanguage();
+  const content = copy[language];
+
+  const categories = useMemo(() => {
+    const map = new Map<string, { key: string; label: string }>();
+    tools.forEach((tool) =>
+      map.set(tool.category.key, {
+        key: tool.category.key,
+        label: tool.category.label[language],
+      }),
+    );
+    return Array.from(map.values());
+  }, [language]);
+
+  const filteredTools = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase();
+    return tools.filter((tool) => {
+      const categoryMatch =
+        activeCategory === "ALL" || tool.category.key === activeCategory;
+      if (!categoryMatch) return false;
+      if (!normalized) return true;
+      return [
+        tool.name.uy,
+        tool.name.en,
+        tool.description.uy,
+        tool.description.en,
+        tool.category.label.uy,
+        tool.category.label.en,
+      ]
+        .join(" ")
+        .toLocaleLowerCase()
+        .includes(normalized);
+    });
+  }, [activeCategory, query]);
+
+  const clear = () => {
+    setQuery("");
+    setActiveCategory("ALL");
+  };
+
+  return (
+    <section
+      id="projects"
+      className="relative overflow-hidden border-y border-n-1/10 bg-n-8 py-20 lg:py-28"
+      dir={dir}
+      aria-labelledby="tool-directory-title"
+    >
+      <div className="container">
+        <header className="grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+          <div>
+            <span className="v2-eyebrow">
+              <Grid2x2 aria-hidden="true" className="h-4 w-4" />
+              {content.eyebrow}
+            </span>
+            <h2 id="tool-directory-title" className="v2-section-title mt-6">
+              {content.title}
+            </h2>
+            <p className="v2-section-copy mt-5">{content.description}</p>
+          </div>
+
+          <div className="v2-directory-search-wrap">
+            <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-n-3" />
+            <label htmlFor="tool-directory-search" className="sr-only">
+              {content.search}
+            </label>
+            <input
+              id="tool-directory-search"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={content.search}
+              className="min-w-0 flex-1 bg-transparent text-sm text-n-1 outline-none placeholder:text-n-4"
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                className="v2-icon-button h-8 min-h-8 w-8"
+                aria-label="Clear search"
+              >
+                <X aria-hidden="true" className="h-4 w-4" />
+              </button>
+            ) : (
+              <span className="hidden items-center gap-1 rounded-md border border-n-1/10 bg-n-8 px-2 py-1 font-code text-[0.625rem] text-n-4 sm:flex">
+                <Command className="h-3 w-3" />K
+              </span>
+            )}
+          </div>
+        </header>
+
+        <div
+          className="mt-10 flex items-center gap-2 overflow-x-auto pb-3 no-scrollbar"
+          role="group"
+          aria-label="Tool categories"
+        >
+          <span className="me-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-n-1/10 text-n-3">
+            <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
+          </span>
+          <button
+            type="button"
+            onClick={() => setActiveCategory("ALL")}
+            className={`v2-filter-chip ${activeCategory === "ALL" ? "v2-filter-chip-active" : ""}`}
+          >
+            {content.all}
+          </button>
+          {categories.map((category) => (
+            <button
+              key={category.key}
+              type="button"
+              onClick={() => setActiveCategory(category.key)}
+              className={`v2-filter-chip ${activeCategory === category.key ? "v2-filter-chip-active" : ""}`}
+            >
+              {category.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-4">
+          <p className="text-xs text-n-4">
+            <strong className="font-semibold text-n-2">
+              {filteredTools.length}
+            </strong>{" "}
+            {content.results}
+          </p>
+          {(query || activeCategory !== "ALL") && (
+            <button
+              type="button"
+              onClick={clear}
+              className="text-xs font-medium text-color-1 hover:underline"
+            >
+              {content.clear}
+            </button>
+          )}
+        </div>
+
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredTools.map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <BorderGlow
+                key={tool.id}
+                className="h-full"
+                edgeSensitivity={28}
+                glowColor="263 92 72"
+                backgroundColor="rgb(var(--n-7))"
+                borderRadius={20}
+                glowRadius={22}
+                glowIntensity={0.72}
+                coneSpread={22}
+                colors={DIRECTORY_GLOW_COLORS}
+                fillOpacity={0.18}
+              >
+                <a
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative flex min-h-60 h-full flex-col p-[1.1rem]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="v2-tool-icon">
+                      <Icon aria-hidden="true" className="h-5 w-5" />
+                    </span>
+                    <div className="flex flex-wrap justify-end gap-1.5">
+                      {tool.isNew && (
+                        <span className="v2-new-badge">
+                          <Sparkles aria-hidden="true" className="h-3 w-3" />
+                          {content.new}
+                        </span>
+                      )}
+                      <span className="v2-category-badge">
+                        {tool.category.label[language]}
+                      </span>
+                    </div>
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold text-n-1 transition-colors group-hover:text-color-1">
+                    {tool.name[language]}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-n-3">
+                    {tool.description[language]}
+                  </p>
+                  <span className="mt-auto flex items-center gap-2 pt-5 text-xs font-semibold text-color-1">
+                    {content.open}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+                    />
+                  </span>
+                </a>
+              </BorderGlow>
+            );
+          })}
+        </div>
+
+        {filteredTools.length === 0 && (
+          <div className="mt-6 rounded-3xl border border-dashed border-n-1/15 bg-n-7/40 px-6 py-16 text-center">
+            <Search aria-hidden="true" className="mx-auto h-8 w-8 text-n-4" />
+            <p className="mt-4 text-n-3">{content.empty}</p>
+            <button
+              type="button"
+              onClick={clear}
+              className="v2-secondary-button mt-5"
+            >
+              {content.clear}
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

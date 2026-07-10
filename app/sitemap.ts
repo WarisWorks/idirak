@@ -5,7 +5,6 @@ import path from "path";
 
 interface ArticleJson {
   id: string;
-  file: string;
   title: { uy: string; en: string };
   description: { uy: string; en: string };
   category: { uy: string; en: string };
@@ -36,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${baseUrl}/workspace`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/what-is-idirak`,
       lastModified: currentDate,
       changeFrequency: "monthly",
@@ -54,6 +59,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/privacy/aether-newtab`,
+      lastModified: currentDate,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/privacy/namaztime`,
+      lastModified: currentDate,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
       url: `${baseUrl}/articles`,
       lastModified: currentDate,
       changeFrequency: "weekly",
@@ -64,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Article pages (read from JSON file)
   const articles = getArticles();
   const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}/articles/${article.file}`,
+    url: `${baseUrl}/articles/${article.id}`,
     lastModified: currentDate,
     changeFrequency: "monthly" as const,
     priority: 0.7,
@@ -94,3 +111,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...mainPages, ...articlePages, ...idirakSubdomainTools];
 }
+

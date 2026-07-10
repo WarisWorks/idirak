@@ -46,11 +46,11 @@ const Generating: React.FC<GeneratingProps> = ({ className }) => {
 
   return (
     <div
-      className={`flex items-center h-[3.5rem] px-6 bg-n-8/80 rounded-[1.7em] ${className || ""} text-base`}
+      className={`flex min-w-0 items-center h-[3.25rem] px-3 sm:px-5 bg-n-8/80 rounded-[1.7em] ${className || ""} text-sm sm:text-base backdrop-blur-md`}
       dir={dir}
     >
       <Image
-        className="w-5 h-5 mx-4 animate-spin"
+        className="me-3 h-5 w-5 shrink-0 animate-spin"
         src={loading}
         width={20}
         height={20}

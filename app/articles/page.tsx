@@ -1,7 +1,7 @@
 "use client";
 
-import { useSyncExternalStore, type CSSProperties } from "react";
-import Link from "next/link";
+import { useState, type CSSProperties } from "react";
+import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
 import Header from "@/components/layout/Header";
@@ -18,6 +18,7 @@ import {
   Cpu,
   Database,
   Globe,
+  Search,
   Shield,
   Smartphone,
   Zap,
@@ -27,11 +28,12 @@ import styles from "./articles.module.css";
 
 interface ArticleData {
   id: string;
-  file: string;
   title: { uy: string; en: string };
   description: { uy: string; en: string };
   category: { uy: string; en: string };
   icon: string;
+  logo?: string;
+  image?: string;
   date: string;
 }
 
@@ -44,8 +46,7 @@ interface ArticleTheme {
 }
 
 const articles = articleIndex as ArticleData[];
-const ARTICLE_THEME_STORAGE_KEY = "idirak-article-theme";
-const ARTICLE_THEME_EVENT = "idirak-article-theme-change";
+const SITE_URL = "https://idirak.com";
 const ARTICLES_URL = "https://idirak.com/articles";
 
 const articlesCollectionJsonLd = {
@@ -69,12 +70,13 @@ const articlesCollectionJsonLd = {
     itemListElement: articles.map((article, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${ARTICLES_URL}/${article.file}`,
+      url: `${ARTICLES_URL}/${article.id}`,
       item: {
         "@type": "Article",
         headline: article.title.en,
         alternateName: article.title.uy,
         description: article.description.en,
+        image: article.image ? `${SITE_URL}${article.image}` : undefined,
         inLanguage: "ug",
         articleSection: article.category.en,
         datePublished: `${article.date}-01`,
@@ -105,34 +107,6 @@ const articlesBreadcrumbJsonLd = {
     },
   ],
 };
-
-function getArticleThemeSnapshot(): "dark" | "light" {
-  if (typeof window === "undefined") {
-    return "dark";
-  }
-
-  const storedTheme = window.localStorage.getItem(ARTICLE_THEME_STORAGE_KEY);
-
-  return storedTheme === "light" || storedTheme === "dark"
-    ? storedTheme
-    : "dark";
-}
-
-function subscribeToArticleTheme(onStoreChange: () => void) {
-  if (typeof window === "undefined") {
-    return () => {};
-  }
-
-  const handleChange = () => onStoreChange();
-
-  window.addEventListener("storage", handleChange);
-  window.addEventListener(ARTICLE_THEME_EVENT, handleChange);
-
-  return () => {
-    window.removeEventListener("storage", handleChange);
-    window.removeEventListener(ARTICLE_THEME_EVENT, handleChange);
-  };
-}
 
 const iconMap: Record<string, LucideIcon> = {
   cloud: Cloud,
@@ -303,26 +277,130 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-pink-400/20 bg-pink-400/10 text-pink-200",
     glow: "linear-gradient(135deg, rgba(255, 0, 110, 0.18), transparent 50%)",
   },
+  "mcp-model-context-protocol": {
+    badgeClass: "border-purple-400/25 bg-purple-400/10 text-purple-200",
+    iconClass: "from-purple-400 to-fuchsia-400",
+    lineClass: "from-purple-400 via-fuchsia-400 to-pink-300",
+    chipClass: "border-purple-400/20 bg-purple-400/10 text-purple-200",
+    glow: "linear-gradient(135deg, rgba(168, 85, 247, 0.18), transparent 50%)",
+  },
+  "google-gemini": {
+    badgeClass: "border-blue-400/25 bg-blue-400/10 text-blue-200",
+    iconClass: "from-blue-400 via-red-400 to-yellow-400",
+    lineClass: "from-blue-400 via-red-400 to-green-400",
+    chipClass: "border-blue-400/20 bg-blue-400/10 text-blue-200",
+    glow: "linear-gradient(135deg, rgba(66, 133, 244, 0.18), transparent 50%)",
+  },
+  "open-source-llms": {
+    badgeClass: "border-orange-400/25 bg-orange-400/10 text-orange-200",
+    iconClass: "from-orange-400 to-amber-400",
+    lineClass: "from-orange-400 via-amber-400 to-yellow-300",
+    chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
+    glow: "linear-gradient(135deg, rgba(249, 115, 22, 0.18), transparent 50%)",
+  },
+  "ai-safety-alignment": {
+    badgeClass: "border-red-400/25 bg-red-400/10 text-red-200",
+    iconClass: "from-red-400 to-rose-400",
+    lineClass: "from-red-400 via-rose-400 to-orange-300",
+    chipClass: "border-red-400/20 bg-red-400/10 text-red-200",
+    glow: "linear-gradient(135deg, rgba(239, 68, 68, 0.18), transparent 50%)",
+  },
+  "perplexity-ai": {
+    badgeClass: "border-teal-400/25 bg-teal-400/10 text-teal-200",
+    iconClass: "from-teal-400 to-cyan-400",
+    lineClass: "from-teal-400 via-cyan-400 to-emerald-300",
+    chipClass: "border-teal-400/20 bg-teal-400/10 text-teal-200",
+    glow: "linear-gradient(135deg, rgba(20, 184, 166, 0.18), transparent 50%)",
+  },
+  "grok-xai": {
+    badgeClass: "border-sky-400/25 bg-sky-400/10 text-sky-200",
+    iconClass: "from-sky-400 to-blue-400",
+    lineClass: "from-sky-400 via-blue-400 to-indigo-300",
+    chipClass: "border-sky-400/20 bg-sky-400/10 text-sky-200",
+    glow: "linear-gradient(135deg, rgba(56, 189, 248, 0.18), transparent 50%)",
+  },
+  "ai-search-engines": {
+    badgeClass: "border-violet-400/25 bg-violet-400/10 text-violet-200",
+    iconClass: "from-violet-400 to-purple-400",
+    lineClass: "from-violet-400 via-purple-400 to-fuchsia-300",
+    chipClass: "border-violet-400/20 bg-violet-400/10 text-violet-200",
+    glow: "linear-gradient(135deg, rgba(139, 92, 246, 0.18), transparent 50%)",
+  },
+  "object-detection": {
+    badgeClass: "border-emerald-400/25 bg-emerald-400/10 text-emerald-200",
+    iconClass: "from-emerald-400 to-teal-400",
+    lineClass: "from-emerald-400 via-teal-400 to-sky-300",
+    chipClass: "border-emerald-400/20 bg-emerald-400/10 text-emerald-200",
+    glow: "linear-gradient(135deg, rgba(16, 185, 129, 0.18), transparent 50%)",
+  },
+  "detection-models-yolo": {
+    badgeClass: "border-orange-400/25 bg-orange-400/10 text-orange-200",
+    iconClass: "from-orange-400 to-amber-400",
+    lineClass: "from-orange-400 via-amber-400 to-red-400",
+    chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
+    glow: "linear-gradient(135deg, rgba(249, 115, 22, 0.18), transparent 50%)",
+  },
 };
+
+function ArticleArt({
+  article,
+  variant = "card",
+}: {
+  article: ArticleData;
+  variant?: "card" | "featured";
+}) {
+  if (!article.image) {
+    return null;
+  }
+
+  return (
+    <div
+      className={
+        variant === "featured" ? styles.featureMedia : styles.cardMedia
+      }
+      aria-hidden="true"
+    >
+      <Image
+        src={article.image}
+        alt=""
+        fill
+        sizes={
+          variant === "featured"
+            ? "(min-width: 1024px) 34vw, 100vw"
+            : "(min-width: 1024px) 46vw, 100vw"
+        }
+        className={styles.articleImage}
+      />
+    </div>
+  );
+}
 
 export default function ArticlesPage() {
   const { language } = useLanguage();
-  const pageTheme = useSyncExternalStore(
-    subscribeToArticleTheme,
-    getArticleThemeSnapshot,
-    () => "dark"
-  );
-  const featured = articles[0];
-  const remainingArticles = articles.slice(1);
-  const spotlightArticles = articles.slice(0, 3);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Filter articles based on search query
+  const filteredArticles = articles.filter((article) => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase();
+    return (
+      article.title.uy.toLowerCase().includes(query) ||
+      article.title.en.toLowerCase().includes(query) ||
+      article.description.uy.toLowerCase().includes(query) ||
+      article.description.en.toLowerCase().includes(query) ||
+      article.category.uy.toLowerCase().includes(query) ||
+      article.category.en.toLowerCase().includes(query) ||
+      article.id.toLowerCase().includes(query)
+    );
+  });
+
+  const featured = filteredArticles[0];
+  const remainingArticles = filteredArticles.slice(1);
+  const spotlightArticles = filteredArticles.slice(0, 3);
   const categories = Array.from(
     new Set(articles.map((article) => article.category[language]))
   );
 
-  const setArticleTheme = (theme: "dark" | "light") => {
-    window.localStorage.setItem(ARTICLE_THEME_STORAGE_KEY, theme);
-    window.dispatchEvent(new Event(ARTICLE_THEME_EVENT));
-  };
 
   const content = {
     uy: {
@@ -331,7 +409,7 @@ export default function ArticlesPage() {
       subtitle:
         "تېخنىكا ۋە سۈنئىي ئىدراكقا دائىر ماقالىلەر بۇ يەردە داۋاملىق قوشۇلۇپ بارىدۇ. ھەر بىر بەت تېخىمۇ راھەت ئوقۇش، تېز كۆرۈش ۋە RTL تەجرىبىسى ئۈچۈن تەرتىپلەنگەن.",
       stats: [
-        { value: `${articles.length}`, label: "HTML ماقالە" },
+        { value: `${articles.length}`, label: "TypeScript ماقالە" },
         { value: `${categories.length}`, label: "تۈركۈم" },
         { value: "Motion UI", label: "ئوقۇش تەجرىبىسى" },
       ],
@@ -344,12 +422,12 @@ export default function ArticlesPage() {
       featuredAction: "ماقالىنى ئېچىش",
       queueLabel: "كېيىنكى ئوقۇش",
       liveLabel: "ھازىر تەييار",
-      staticLabel: "Static HTML",
-      themeLabel: "كۆرۈنۈش",
-      themeLight: "Light",
-      themeDark: "Dark",
+      staticLabel: "Native React",
       note:
         "بۇ ماقالە بۆلىكى تېخىمۇ كۆپ مەزمۇن قوشۇشقا ماسلاشتۇرۇلدى: تېز يولباشچى، راھەت ئوقۇش ۋە بىر خىل كۆرۈنۈش تەجرىبىسى.",
+      searchPlaceholder: "AI ئىزدەڭ... (ChatGPT، Claude، Gemini)",
+      noResults: "ماقالە تېپىلمىدى",
+      resultsCount: "نەتىجە",
     },
     en: {
       kicker: "",
@@ -357,7 +435,7 @@ export default function ArticlesPage() {
       subtitle:
         "This article section will keep growing with more technology and AI guides. Each page is arranged for cleaner reading, faster scanning, and a better RTL-friendly experience.",
       stats: [
-        { value: `${articles.length}`, label: "HTML articles" },
+        { value: `${articles.length}`, label: "TypeScript articles" },
         { value: `${categories.length}`, label: "categories" },
         { value: "Motion UI", label: "reading experience" },
       ],
@@ -370,12 +448,12 @@ export default function ArticlesPage() {
       featuredAction: "Open article",
       queueLabel: "Read next",
       liveLabel: "Now live",
-      staticLabel: "Static HTML",
-      themeLabel: "Theme",
-      themeLight: "Light",
-      themeDark: "Dark",
+      staticLabel: "Native React",
       note:
         "This article section is now set up to scale with more content while keeping the reading experience consistent and clean.",
+      searchPlaceholder: "Search AI... (ChatGPT, Claude, Gemini)",
+      noResults: "No articles found",
+      resultsCount: "results",
     },
   }[language];
 
@@ -399,7 +477,7 @@ export default function ArticlesPage() {
 
       <main>
         <Section className="pt-10 pb-16 lg:pt-14 lg:pb-24">
-          <div className={styles.page} data-theme={pageTheme}>
+          <div className={styles.page}>
             <div className={styles.backdrop} aria-hidden="true">
               <div className={styles.grid} />
               <div className={`${styles.orb} ${styles.orbA}`} />
@@ -410,37 +488,6 @@ export default function ArticlesPage() {
             <div className="container relative z-10">
               <ScrollReveal>
                 <div className={styles.heroShell}>
-                  <div className={styles.heroTopBar}>
-                    <div />
-                    <div className={styles.themeBar}>
-                      <span className={styles.themeLabel}>
-                        {content.themeLabel}
-                      </span>
-                      <div className={styles.themeButtons}>
-                        <button
-                          type="button"
-                          className={`${styles.themeButton} ${
-                            pageTheme === "light" ? styles.themeButtonActive : ""
-                          }`}
-                          onClick={() => setArticleTheme("light")}
-                          aria-pressed={pageTheme === "light"}
-                        >
-                          {content.themeLight}
-                        </button>
-                        <button
-                          type="button"
-                          className={`${styles.themeButton} ${
-                            pageTheme === "dark" ? styles.themeButtonActive : ""
-                          }`}
-                          onClick={() => setArticleTheme("dark")}
-                          aria-pressed={pageTheme === "dark"}
-                        >
-                          {content.themeDark}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
                   <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] lg:items-start">
                     <div>
                       {content.kicker ? (
@@ -469,6 +516,34 @@ export default function ArticlesPage() {
                           </span>
                         ))}
                       </div>
+
+                      <div className="mt-8">
+                        <div className={styles.searchContainer}>
+                          <Search className={styles.searchIcon} />
+                          <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder={content.searchPlaceholder}
+                            className={styles.searchInput}
+                          />
+                          {searchQuery && (
+                            <button
+                              type="button"
+                              onClick={() => setSearchQuery("")}
+                              className={styles.searchClear}
+                              aria-label="Clear search"
+                            >
+                              ×
+                            </button>
+                          )}
+                        </div>
+                        {searchQuery && (
+                          <div className={styles.searchResults}>
+                            {filteredArticles.length} {content.resultsCount}
+                          </div>
+                        )}
+                      </div>
                     </div>
 
                     <div className={styles.heroPanel}>
@@ -483,16 +558,26 @@ export default function ArticlesPage() {
                           const theme = articleThemes[article.id] || defaultTheme;
 
                           return (
-                            <Link
+                            <a
                               key={article.id}
-                              href={`/articles/${article.file}`}
+                              href={`/articles/${article.id}`}
                               className={styles.panelItem}
                             >
                               <div className="flex items-start gap-4">
                                 <div
                                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
                                 >
-                                  <Icon className="h-5 w-5 text-n-8" />
+                                  {article.logo ? (
+                                    <Image
+                                      src={article.logo}
+                                      alt={article.title.en}
+                                      width={20}
+                                      height={20}
+                                      className="h-5 w-5"
+                                    />
+                                  ) : (
+                                    <Icon className="h-5 w-5 text-n-8" />
+                                  )}
                                 </div>
 
                                 <div className="min-w-0 flex-1">
@@ -506,7 +591,7 @@ export default function ArticlesPage() {
                                   </h3>
                                 </div>
                               </div>
-                            </Link>
+                            </a>
                           );
                         })}
                       </div>
@@ -525,31 +610,40 @@ export default function ArticlesPage() {
                 </div>
               </ScrollReveal>
 
-              <ScrollReveal delay={80}>
-                <FeaturedArticleCard
-                  article={featured}
-                  queueArticles={remainingArticles.slice(0, 3)}
-                  language={language}
-                  content={content}
-                />
-              </ScrollReveal>
-
-              <div className="mt-8 grid gap-6 lg:grid-cols-2">
-                {remainingArticles.map((article, index) => (
-                  <ScrollReveal
-                    key={article.id}
-                    delay={120 + index * 70}
-                    direction={index % 2 === 0 ? "up" : "left"}
-                  >
-                    <ArticleCard
-                      article={article}
+              {filteredArticles.length > 0 ? (
+                <>
+                  <ScrollReveal delay={80}>
+                    <FeaturedArticleCard
+                      article={featured}
+                      queueArticles={remainingArticles.slice(0, 3)}
                       language={language}
-                      liveLabel={content.liveLabel}
-                      staticLabel={content.staticLabel}
+                      content={content}
                     />
                   </ScrollReveal>
-                ))}
-              </div>
+
+                  <div className="mt-8 grid gap-6 lg:grid-cols-2">
+                    {remainingArticles.map((article, index) => (
+                      <ScrollReveal
+                        key={article.id}
+                        delay={120 + index * 70}
+                        direction={index % 2 === 0 ? "up" : "left"}
+                      >
+                        <ArticleCard
+                          article={article}
+                          language={language}
+                          liveLabel={content.liveLabel}
+                          staticLabel={content.staticLabel}
+                        />
+                      </ScrollReveal>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <div className={styles.noResults}>
+                  <Search className="h-12 w-12 text-n-4" />
+                  <p className={styles.noResultsText}>{content.noResults}</p>
+                </div>
+              )}
 
               <div className={styles.bottomNote}>
                 <p className={styles.noteText}>{content.note}</p>
@@ -586,8 +680,8 @@ function FeaturedArticleCard({
   const theme = articleThemes[article.id] || defaultTheme;
 
   return (
-    <Link
-      href={`/articles/${article.file}`}
+    <a
+      href={`/articles/${article.id}`}
       className={`group mt-10 block ${styles.featureCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
@@ -606,7 +700,17 @@ function FeaturedArticleCard({
             <div
               className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.4rem] bg-gradient-to-br ${theme.iconClass}`}
             >
-              <Icon className="h-7 w-7 text-n-8" />
+              {article.logo ? (
+                <Image
+                  src={article.logo}
+                  alt={article.title.en}
+                  width={28}
+                  height={28}
+                  className="h-7 w-7"
+                />
+              ) : (
+                <Icon className="h-7 w-7 text-n-8" />
+              )}
             </div>
 
             <div className="min-w-0">
@@ -636,39 +740,41 @@ function FeaturedArticleCard({
           </div>
         </div>
 
-        <div className={styles.queuePanel}>
-          <div
-            className={`h-1 w-full rounded-full bg-gradient-to-r ${theme.lineClass}`}
-          />
-          <div className={`mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] ${styles.metaText}`}>
-            <BookOpen className="h-4 w-4" />
-            {content.queueLabel}
-          </div>
+        <div className={styles.featureMediaColumn}>
+          <ArticleArt article={article} variant="featured" />
 
-          <div className="mt-4 grid gap-3">
-            {queueArticles.map((queuedArticle) => {
-              const queuedTheme = articleThemes[queuedArticle.id] || defaultTheme;
+          <div className={styles.queuePanel}>
+            <div
+              className={`h-1 w-full rounded-full bg-gradient-to-r ${theme.lineClass}`}
+            />
+            <div className={`mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] ${styles.metaText}`}>
+              <BookOpen className="h-4 w-4" />
+              {content.queueLabel}
+            </div>
 
-              return (
-                <div
-                  key={queuedArticle.id}
-                  className={styles.queueItem}
-                >
-                  <div
-                    className={`inline-flex rounded-full border px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${queuedTheme.badgeClass}`}
-                  >
-                    {queuedArticle.category[language]}
+            <div className="mt-4 grid gap-3">
+              {queueArticles.map((queuedArticle) => {
+                const queuedTheme =
+                  articleThemes[queuedArticle.id] || defaultTheme;
+
+                return (
+                  <div key={queuedArticle.id} className={styles.queueItem}>
+                    <div
+                      className={`inline-flex rounded-full border px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${queuedTheme.badgeClass}`}
+                    >
+                      {queuedArticle.category[language]}
+                    </div>
+                    <div className={`mt-3 text-sm font-medium ${styles.cardHeadingText}`}>
+                      {queuedArticle.title[language]}
+                    </div>
                   </div>
-                  <div className={`mt-3 text-sm font-medium ${styles.cardHeadingText}`}>
-                    {queuedArticle.title[language]}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
-    </Link>
+    </a>
   );
 }
 
@@ -687,18 +793,30 @@ function ArticleCard({
   const theme = articleThemes[article.id] || defaultTheme;
 
   return (
-    <Link
-      href={`/articles/${article.file}`}
+    <a
+      href={`/articles/${article.id}`}
       className={`group block ${styles.articleCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
       <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.lineClass}`} />
 
+      <ArticleArt article={article} />
+
       <div className="flex items-start justify-between gap-4">
         <div
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${theme.iconClass}`}
         >
-          <Icon className="h-5 w-5 text-n-8" />
+          {article.logo ? (
+            <Image
+              src={article.logo}
+              alt={article.title.en}
+              width={20}
+              height={20}
+              className="h-5 w-5"
+            />
+          ) : (
+            <Icon className="h-5 w-5 text-n-8" />
+          )}
         </div>
 
         <div className="flex flex-wrap justify-end gap-2">
@@ -730,6 +848,6 @@ function ArticleCard({
         <span>{language === "uy" ? "تولۇق ئوقۇش" : "Read article"}</span>
         <ArrowRight className="h-4 w-4" />
       </div>
-    </Link>
+    </a>
   );
 }

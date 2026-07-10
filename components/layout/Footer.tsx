@@ -1,95 +1,77 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { useMemo } from "react";
-import { useLanguage } from "@/lib/i18n/context";
-import { socials } from "@/lib/constants";
+import {
+  Coffee,
+  Globe2,
+  Instagram,
+  Twitter,
+  Youtube,
+  type LucideIcon,
+} from "lucide-react";
+
+type FooterLink = {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+};
+
+const footerLinks: FooterLink[] = [
+  {
+    label: "Instagram — @uyghurai",
+    href: "https://instagram.com/uyghurai",
+    icon: Instagram,
+  },
+  {
+    label: "X — @uyghurai",
+    href: "https://x.com/uyghurai",
+    icon: Twitter,
+  },
+  {
+    label: "YouTube — UyghurAI",
+    href: "https://www.youtube.com/@UyghurAI",
+    icon: Youtube,
+  },
+  {
+    label: "Idirak website",
+    href: "https://idirak.com",
+    icon: Globe2,
+  },
+  {
+    label: "Support UyghurAI on Ko-fi",
+    href: "https://ko-fi.com/uyghurAI",
+    icon: Coffee,
+  },
+];
 
 export default function Footer() {
-  const { language } = useLanguage();
-
-  const copyrightText = useMemo(() => {
-    return language === "uy"
-      ? "بارلىق ھوقۇقلار قوغدىلىدۇ."
-      : "All rights reserved.";
-  }, [language]);
-
   return (
-    <footer className="py-10 border-t border-n-6">
-      <div className="container">
-        {/* SEO Internal Links */}
-        <nav className="mb-8">
-          <ul className="flex flex-wrap gap-6 justify-center">
-            <li>
-              <Link
-                href="/what-is-idirak"
-                className="text-n-4 hover:text-n-1 transition-colors"
-              >
-                What is Idirak?
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/suniy-idrak"
-                className="text-n-4 hover:text-n-1 transition-colors"
-              >
-                سۈنئىي ئىدراك
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/uyghur-ai"
-                className="text-n-4 hover:text-n-1 transition-colors"
-              >
-                Uyghur AI
-              </Link>
-            </li>
-            <li>
+    <footer className="v2-footer relative overflow-hidden border-t border-n-1/10">
+      <div aria-hidden="true" className="v2-footer-atlas opacity-50" />
+      <nav
+        className="container relative flex min-h-32 items-center justify-center py-10"
+        aria-label="Social links"
+      >
+        <ul className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          {footerLinks.map(({ label, href, icon: Icon }) => (
+            <li key={href}>
               <a
-                href="https://zaman.idirak.com"
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-n-4 hover:text-n-1 transition-colors"
+                className="group flex h-12 w-12 items-center justify-center rounded-2xl border border-n-1/10 bg-n-1/[0.04] text-n-3 shadow-[0_12px_35px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-color-1/40 hover:bg-color-1/10 hover:text-n-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-color-1 focus-visible:ring-offset-4 focus-visible:ring-offset-n-8"
+                aria-label={label}
+                title={label}
               >
-                AI قوراللىرى
+                <Icon
+                  aria-hidden="true"
+                  className="h-5 w-5 transition-transform duration-300 group-hover:scale-110"
+                  strokeWidth={1.8}
+                />
               </a>
             </li>
-          </ul>
-        </nav>
-
-        <div className="flex sm:justify-between justify-center items-center gap-10 max-sm:flex-col">
-          <p className="caption text-n-4">
-            © {new Date().getFullYear()} Uyghur AI. {copyrightText}
-          </p>
-
-          <ul className="flex gap-5 flex-wrap">
-            {socials.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-10 h-10 bg-n-7 rounded-full transition-colors hover:bg-n-6"
-                  aria-label={item.title}
-                  title={item.title}
-                >
-                  {item.iconUrl ? (
-                    <Image
-                      src={item.iconUrl}
-                      alt={item.title}
-                      width={16}
-                      height={16}
-                    />
-                  ) : item.icon ? (
-                    <item.icon className="w-4 h-4" />
-                  ) : null}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+          ))}
+        </ul>
+      </nav>
     </footer>
   );
 }

@@ -1,7 +1,6 @@
 [
   {
     "id": "ai-encyclopedia",
-    "file": "ai-encyclopedia.html",
     "title": {
       "uy": "AI دۇنياسى — تولۇق ئۇيغۇرچە قامۇس",
       "en": "AI World — Complete Uyghur Encyclopedia"
@@ -15,11 +14,11 @@
       "en": "AI"
     },
     "icon": "brain",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-encyclopedia-art.webp"
   },
   {
     "id": "aws",
-    "file": "aws.html",
     "title": {
       "uy": "AWS — ئامازون بۈيۈك سان ھىسابلاش مۇلازىمىتى",
       "en": "AWS — Amazon Web Services"
@@ -33,11 +32,11 @@
       "en": "Technology"
     },
     "icon": "cloud",
+    "logo": "/icons/aws-color.svg",
     "date": "2026-04"
   },
   {
     "id": "azure",
-    "file": "azure.html",
     "title": {
       "uy": "Microsoft Azure — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Microsoft Azure — Complete Guide"
@@ -51,11 +50,11 @@
       "en": "Technology"
     },
     "icon": "cloud",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "huggingface",
-    "file": "huggingface.html",
     "title": {
       "uy": "Hugging Face — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Hugging Face — Complete Guide"
@@ -69,11 +68,11 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/huggingface-color.svg",
     "date": "2026-04"
   },
   {
     "id": "anthropic-claude",
-    "file": "anthropic-claude.html",
     "title": {
       "uy": "Anthropic & Claude — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Anthropic & Claude — Complete Guide"
@@ -87,11 +86,11 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/claude-color.svg",
     "date": "2026-04"
   },
   {
     "id": "openai-chatgpt",
-    "file": "openai-chatgpt.html",
     "title": {
       "uy": "OpenAI & ChatGPT — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "OpenAI & ChatGPT — Complete Guide"
@@ -105,11 +104,11 @@
       "en": "AI"
     },
     "icon": "brain",
+    "logo": "/icons/openai.svg",
     "date": "2026-04"
   },
   {
     "id": "rag-ai-algorithms",
-    "file": "rag-ai-algorithms.html",
     "title": {
       "uy": "RAG & AI ئالگورىزملىرى — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "RAG & AI Algorithms — Complete Guide"
@@ -123,11 +122,11 @@
       "en": "AI"
     },
     "icon": "cpu",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/rag-vector-art.webp"
   },
   {
     "id": "langchain",
-    "file": "langchain.html",
     "title": {
       "uy": "LangChain — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "LangChain — Complete Guide"
@@ -141,11 +140,11 @@
       "en": "AI"
     },
     "icon": "code",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-agents-art.webp"
   },
   {
     "id": "ollama-local-llm",
-    "file": "ollama-local-llm.html",
     "title": {
       "uy": "Ollama & يەرلىك LLM — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Ollama & Local LLM — Complete Guide"
@@ -159,11 +158,11 @@
       "en": "AI"
     },
     "icon": "cpu",
+    "logo": "/icons/ollama.svg",
     "date": "2026-04"
   },
   {
     "id": "python-ai",
-    "file": "python-ai.html",
     "title": {
       "uy": "Python AI كودلاش — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Python AI Coding — Complete Guide"
@@ -177,11 +176,11 @@
       "en": "AI"
     },
     "icon": "code",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/model-tuning-art.webp"
   },
   {
     "id": "prompt-engineering",
-    "file": "prompt-engineering.html",
     "title": {
       "uy": "Prompt Engineering — ئۇيغۇرچە قوللانما",
       "en": "Prompt Engineering — Complete Guide"
@@ -195,11 +194,11 @@
       "en": "AI"
     },
     "icon": "zap",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/model-tuning-art.webp"
   },
   {
     "id": "gcp",
-    "file": "gcp.html",
     "title": {
       "uy": "Google Cloud Platform — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Google Cloud Platform — Complete Guide"
@@ -213,11 +212,11 @@
       "en": "Technology"
     },
     "icon": "cloud",
+    "logo": "/icons/googlecloud-color.svg",
     "date": "2026-04"
   },
   {
     "id": "fastapi-langchain",
-    "file": "fastapi-langchain.html",
     "title": {
       "uy": "FastAPI + LangChain — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "FastAPI + LangChain — Complete Guide"
@@ -231,11 +230,11 @@
       "en": "AI"
     },
     "icon": "code",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "hosting-platforms",
-    "file": "hosting-platforms.html",
     "title": {
       "uy": "Hosting & Deploy سۇپىلىرى — ئۇيغۇرچە يىلنامە",
       "en": "Hosting & Deploy Platforms — Complete Guide"
@@ -249,11 +248,11 @@
       "en": "Technology"
     },
     "icon": "cloud",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "ai-agents",
-    "file": "ai-agents.html",
     "title": {
       "uy": "AI Agents — قانداق قۇرۇش ۋە باشقۇرۇش",
       "en": "AI Agents — Build and Operate Guide"
@@ -267,11 +266,11 @@
       "en": "AI"
     },
     "icon": "brain",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-agents-art.webp"
   },
   {
     "id": "vllm-high-speed-inference",
-    "file": "vllm-high-speed-inference.html",
     "title": {
       "uy": "vLLM & High-Speed Inference — ئۇيغۇرچە",
       "en": "vLLM & High-Speed Inference — Complete Guide"
@@ -285,11 +284,11 @@
       "en": "AI"
     },
     "icon": "cpu",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "fine-tuning",
-    "file": "fine-tuning.html",
     "title": {
       "uy": "Fine-tuning — ئۇيغۇرچە قوللانما",
       "en": "Fine-tuning — Complete Guide"
@@ -303,11 +302,11 @@
       "en": "AI"
     },
     "icon": "zap",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/model-tuning-art.webp"
   },
   {
     "id": "vector-database",
-    "file": "vector-database.html",
     "title": {
       "uy": "Vector Database — Pinecone, Weaviate, Qdrant, Chroma",
       "en": "Vector Database — Complete Guide"
@@ -321,11 +320,11 @@
       "en": "AI"
     },
     "icon": "database",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/rag-vector-art.webp"
   },
   {
     "id": "fine-tuning-vs-rag",
-    "file": "fine-tuning-vs-rag.html",
     "title": {
       "uy": "Fine-tuning vs RAG — قاچان قايسىنى تاللاش؟",
       "en": "Fine-tuning vs RAG — Decision Guide"
@@ -339,11 +338,11 @@
       "en": "AI"
     },
     "icon": "brain",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/rag-vector-art.webp"
   },
   {
     "id": "docker-containers",
-    "file": "docker-containers.html",
     "title": {
       "uy": "Docker & Containers — ئۇيغۇرچە تولۇق قوللانما",
       "en": "Docker & Containers — Complete Guide"
@@ -357,11 +356,11 @@
       "en": "Technology"
     },
     "icon": "cloud",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "vibe-coding",
-    "file": "vibe-coding.html",
     "title": {
       "uy": "Vibe Coding — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Vibe Coding — Complete Guide"
@@ -375,6 +374,187 @@
       "en": "AI"
     },
     "icon": "code",
+    "logo": "/icons/copilot-color.svg",
     "date": "2026-04"
+  },
+  {
+    "id": "mcp-model-context-protocol",
+    "title": {
+      "uy": "MCP — Model Context Protocol ئۇيغۇرچە قوللانما",
+      "en": "MCP — Model Context Protocol Guide"
+    },
+    "description": {
+      "uy": "MCP نىڭ تارىخى، قۇرۇلمىسى، server قۇرۇش ۋە ئىشلىتىش ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to MCP — history, architecture, building servers, and usage"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "logo": "/icons/anthropic.svg",
+    "date": "2026-04"
+  },
+  {
+    "id": "google-gemini",
+    "title": {
+      "uy": "Google Gemini — ئۇيغۇرچە تولۇق قوللانما",
+      "en": "Google Gemini — Complete Guide"
+    },
+    "description": {
+      "uy": "گۈگىلنىڭ multimodal AI مودېل ئائىلىسى، Ultra، Pro، Flash ۋە API ئىشلىتىش ھەققىدە",
+      "en": "Guide to Google's multimodal AI model family including Ultra, Pro, Flash and API usage"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/gemini-color.svg",
+    "date": "2026-04"
+  },
+  {
+    "id": "open-source-llms",
+    "title": {
+      "uy": "ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama",
+      "en": "Open Source LLMs — DeepSeek, Qwen, Llama Guide"
+    },
+    "description": {
+      "uy": "DeepSeek، Qwen، Llama، Mistral قاتارلىق ئوچۇق مەنبە مودېللار، deployment ۋە fine-tuning",
+      "en": "Guide to open source models like DeepSeek, Qwen, Llama, Mistral with deployment and fine-tuning"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "code",
+    "logo": "/icons/deepseek-color.svg",
+    "date": "2026-04"
+  },
+  {
+    "id": "ai-safety-alignment",
+    "title": {
+      "uy": "AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما",
+      "en": "AI Safety & Alignment — Complete Guide"
+    },
+    "description": {
+      "uy": "RLHF، Constitutional AI، Red Teaming، Guardrails ۋە AI بىخەتەرلىك تېخنىكىلىرى ھەققىدە",
+      "en": "Guide to RLHF, Constitutional AI, Red Teaming, Guardrails and AI safety techniques"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "shield",
+    "date": "2026-04",
+    "image": "/articles/images/ai-safety-search-art.webp"
+  },
+  {
+    "id": "perplexity-ai",
+    "title": {
+      "uy": "Perplexity AI — ئەقلىي ئىزدەش ماتورى",
+      "en": "Perplexity AI — Intelligent Search Engine"
+    },
+    "description": {
+      "uy": "Perplexity AI ئىزدەش ماتورى، Pro Search، سوئال-جاۋاب سىستېمىسى ۋە API ھەققىدە تولۇق قوللانما",
+      "en": "Complete guide to Perplexity AI search engine, Pro Search, Q&A system and API"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "logo": "/icons/perplexity-color.svg",
+    "date": "2026-05"
+  },
+  {
+    "id": "grok-xai",
+    "title": {
+      "uy": "Grok & xAI — ئېلون ماسكنىڭ AI سى",
+      "en": "Grok & xAI — Elon Musk's AI"
+    },
+    "description": {
+      "uy": "xAI شىركىتى، Grok مودېلى، X بىلەن بىرلەشتۈرۈش ۋە ئوچۇق مەنبە ئىستراتېگىيىسى ھەققىدە",
+      "en": "Guide to xAI company, Grok model, X integration and open source strategy"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/grok.svg",
+    "date": "2026-05"
+  },
+  {
+    "id": "ai-search-engines",
+    "title": {
+      "uy": "AI ئىزدەش ماتورلىرى — يېڭى دەۋر",
+      "en": "AI Search Engines — The New Era"
+    },
+    "description": {
+      "uy": "Perplexity، Google AI، Bing Copilot، You.com قاتارلىق AI ئىزدەش ماتورلىرىنىڭ سېلىشتۇرمىسى",
+      "en": "Comparison of AI search engines including Perplexity, Google AI, Bing Copilot, You.com"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "date": "2026-05",
+    "image": "/articles/images/ai-safety-search-art.webp"
+  },
+  {
+    "id": "vpn-virtual-private-network",
+    "title": {
+      "uy": "VPN — Virtual Private Network ئۇيغۇرچە قوللانما",
+      "en": "VPN — Virtual Private Network Complete Guide"
+    },
+    "description": {
+      "uy": "VPN نېمە، قانداق ئىشلەيدۇ، تۈرلىرى، ئىشلىتىش، بىخەتەرلىك ۋە privacy ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to VPN - what it is, how it works, types, usage, security and privacy"
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "shield",
+    "date": "2026-06",
+    "image": "/articles/images/ai-safety-search-art.webp"
+  },
+  {
+    "id": "object-detection",
+    "title": {
+      "uy": "Object Detection — ئۇيغۇرچە تولۇق قوللانما",
+      "en": "Object Detection — Complete Guide"
+    },
+    "description": {
+      "uy": "Bounding box، IoU، anchor، NMS ۋە mAP قاتارلىق object detection ئاساسلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-06",
+    "image": "/articles/images/model-tuning-art.webp"
+  },
+  {
+    "id": "detection-models-yolo",
+    "title": {
+      "uy": "Detection Models — YOLO، R-CNN، SSD",
+      "en": "Detection Models — YOLO, R-CNN, SSD Guide"
+    },
+    "description": {
+      "uy": "YOLO (v5، v8، v11)، Faster R-CNN، SSD، RetinaNet ۋە DETR مودېللىرىنىڭ سېلىشتۇرمىسى ۋە تاللاش قوللانمىسى",
+      "en": "Comparison and selection guide for YOLO (v5, v8, v11), Faster R-CNN, SSD, RetinaNet, and DETR detection models"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-06",
+    "image": "/articles/images/model-tuning-art.webp"
   }
 ]
