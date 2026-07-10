@@ -107,13 +107,30 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => {
+              try {
+                const stored = localStorage.getItem("idirak-theme");
+                const dark = stored
+                  ? stored === "dark"
+                  : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.classList.toggle("dark", dark);
+                document.documentElement.style.colorScheme = dark ? "dark" : "light";
+              } catch {
+                document.documentElement.classList.add("dark");
+                document.documentElement.style.colorScheme = "dark";
+              }
+            })();`,
+          }}
+        />
         <link rel="icon" href="/assets/brainwave-symbol.svg" type="image/svg+xml" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <link rel="apple-touch-icon" href="/assets/brainwave-symbol.svg" />
       </head>
-      <body className="font-sans bg-n-8 text-n-1 min-h-screen" suppressHydrationWarning>
+      <body className="min-h-screen bg-n-8 font-sans text-n-1 antialiased" suppressHydrationWarning>
         <LanguageProvider initialLanguage={initialLanguage}>
           {children}
         </LanguageProvider>
