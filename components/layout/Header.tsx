@@ -71,6 +71,10 @@ export default function Header() {
   };
 
   const closeMenu = () => setMenuOpen(false);
+  const themeLabels =
+    language === "uy"
+      ? { light: "يورۇق ھالەت", dark: "قاراڭغۇ ھالەت" }
+      : { light: "Light mode", dark: "Dark mode" };
 
   return (
     <>
@@ -78,11 +82,11 @@ export default function Header() {
         className={`v2-header ${scrolled || menuOpen ? "v2-header-scrolled" : ""}`}
         dir={dir}
       >
-        <div className="container flex h-[4.5rem] items-center gap-2 sm:gap-3 lg:h-[5rem]">
+        <div className="container v2-header-inner flex items-center gap-2 sm:gap-3">
           {!isHomePage && (
             <Link
               href="/"
-              className="v2-icon-button shrink-0"
+              className="v2-icon-button v2-header-action shrink-0"
               aria-label={language === "uy" ? "باش بەت" : "Home"}
             >
               <ArrowLeft
@@ -97,17 +101,17 @@ export default function Header() {
             className="group flex min-w-0 items-center gap-2 sm:gap-3"
             aria-label="Idirak home"
           >
-            <span className="v2-logo-mark">
+            <span className="v2-logo-mark v2-header-logo">
               <Image
                 src="/assets/brainwave-symbol.svg"
                 alt=""
                 width={32}
                 height={32}
                 priority
-                className="h-7 w-7"
+                className="h-6 w-6 sm:h-7 sm:w-7"
               />
             </span>
-            <span className="min-w-0 max-[359px]:hidden">
+            <span className="min-w-0 max-[419px]:hidden">
               <span className="block text-[1.05rem] font-semibold leading-none tracking-[-0.02em] text-n-1">
                 Idirak
               </span>
@@ -118,7 +122,7 @@ export default function Header() {
           </Link>
 
           <nav
-            className="mx-auto hidden items-center rounded-full border border-n-1/10 bg-n-8/45 p-1.5 backdrop-blur-xl xl:flex"
+            className="v2-desktop-nav mx-auto items-center rounded-full border border-n-1/10 bg-n-8/45 p-1.5 backdrop-blur-xl"
             aria-label="Primary navigation"
           >
             {items.map((item) => (
@@ -136,7 +140,7 @@ export default function Header() {
             <button
               type="button"
               onClick={openGlobalSearch}
-              className="v2-search-trigger"
+              className="v2-search-trigger v2-header-action"
               aria-label={language === "uy" ? "ئىزدەش" : "Search"}
             >
               <Search
@@ -151,12 +155,12 @@ export default function Header() {
               </kbd>
             </button>
 
-            <ThemeToggle className="hidden sm:inline-flex" />
+            <ThemeToggle className="v2-desktop-header-control v2-header-action" />
 
             <button
               type="button"
               onClick={toggleLanguage}
-              className="v2-language-button hidden lg:inline-flex"
+              className="v2-language-button v2-desktop-header-control"
               aria-label={
                 language === "uy"
                   ? "Switch to English"
@@ -170,17 +174,16 @@ export default function Header() {
               href="https://zaman.idirak.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="v2-primary-button hidden lg:inline-flex"
+              className="v2-primary-button v2-desktop-header-control v2-header-zaman"
             >
               <Sparkles aria-hidden="true" className="h-4 w-4" />
-              <span>{language === "uy" ? "زامان" : "Try Zaman"}</span>
-              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>{language === "uy" ? "زامان" : "Zaman"}</span>
             </Link>
 
             <button
               type="button"
               onClick={() => setMenuOpen((value) => !value)}
-              className="v2-icon-button xl:hidden"
+              className="v2-icon-button v2-header-action v2-header-menu-trigger"
               aria-expanded={menuOpen}
               aria-controls="v2-mobile-navigation"
               aria-label={menuOpen ? "Close navigation" : "Open navigation"}
@@ -202,8 +205,8 @@ export default function Header() {
         inert={!menuOpen}
         dir={dir}
       >
-        <div className="container flex min-h-full flex-col pb-[max(2rem,env(safe-area-inset-bottom))] pt-24">
-          <p className="v2-kicker mb-5">
+        <div className="container flex min-h-full flex-col pb-[max(1rem,env(safe-area-inset-bottom))] pt-20 sm:pt-24">
+          <p className="v2-kicker mb-4 sm:mb-5">
             {language === "uy" ? "ئىدراك V2.0" : "IDIRAK V2.0"}
           </p>
           <nav className="grid gap-1" aria-label="Mobile navigation">
@@ -226,35 +229,39 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="mt-auto grid gap-3 border-t border-n-1/10 pt-6 sm:grid-cols-2">
+          <div className="v2-mobile-actions mt-auto grid grid-cols-2 gap-2 border-t border-n-1/10 pt-4 sm:pt-5">
             <Link
               href="https://yardem.idirak.com"
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}
-              className="v2-secondary-button w-full"
+              className="v2-secondary-button v2-mobile-action"
             >
               <Bot aria-hidden="true" className="h-4 w-4" />
-              {language === "uy" ? "ياردەمچى" : "Open Yardem"}
+              {language === "uy" ? "ياردەمچى" : "Yardem"}
             </Link>
             <Link
               href="https://zaman.idirak.com"
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}
-              className="v2-primary-button w-full"
+              className="v2-primary-button v2-mobile-action"
             >
               <Sparkles aria-hidden="true" className="h-4 w-4" />
-              {language === "uy" ? "زاماننى سىناڭ" : "Try Zaman"}
+              {language === "uy" ? "زامان" : "Zaman"}
             </Link>
             <button
               type="button"
               onClick={toggleLanguage}
-              className="v2-secondary-button w-full"
+              className="v2-mobile-utility-button"
             >
               {language === "uy" ? "English" : "ئۇيغۇرچە"}
             </button>
-            <ThemeToggle className="w-full rounded-xl" />
+            <ThemeToggle
+              className="v2-mobile-utility-button"
+              showLabel
+              labels={themeLabels}
+            />
           </div>
         </div>
       </div>
@@ -263,4 +270,3 @@ export default function Header() {
     </>
   );
 }
-
