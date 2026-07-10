@@ -11,6 +11,7 @@ import {
   ImageIcon,
   Languages,
   Mic2,
+  Network,
   ScanText,
   Sparkles,
 } from "lucide-react";
@@ -24,7 +25,7 @@ const copy = {
     titleB: "ئۇيغۇرچە سۈنئىي ئىدراك.",
     description:
       "Idirak بولسا تەرجىمە، ئاۋاز تونۇش، OCR، مائارىپ، ئىجادىيەت ۋە كۈندىلىك ئىشلەپچىقىرىشنى بىرلەشتۈرگەن ئۇيغۇرچە AI ئېكولوگىيە سىستېمىسى.",
-    primary: "بارلىق قوراللارنى كۆرۈش",
+    primary: "خىزمەت بوشلۇقىنى ئېچىش",
     secondary: "زامان AI نى سىناش",
     explore: "ئېكولوگىيە سىستېمىسىنى بايقاش",
     tools: "قورال ۋە مۇلازىمەت",
@@ -41,7 +42,7 @@ const copy = {
     titleB: "culture, and knowledge.",
     description:
       "Idirak brings translation, speech, OCR, education, creativity, and everyday productivity into one connected Uyghur-first AI ecosystem.",
-    primary: "Explore all tools",
+    primary: "Open Workspace",
     secondary: "Try Zaman AI",
     explore: "Discover the ecosystem",
     tools: "tools and services",
@@ -96,12 +97,12 @@ export default function Hero() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
-                href="#products"
+                href="/workspace"
                 className="v2-primary-button h-12 px-6 sm:w-auto"
               >
-                <Sparkles aria-hidden="true" className="h-4 w-4" />
+                <Network aria-hidden="true" className="h-4 w-4" />
                 {content.primary}
-                <ArrowDown aria-hidden="true" className="h-4 w-4" />
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
                 href="https://zaman.idirak.com"
@@ -114,7 +115,7 @@ export default function Hero() {
               </Link>
             </div>
 
-            <dl className="mt-10 grid max-w-[39rem] grid-cols-3 gap-3 border-t border-n-1/10 pt-6">
+            <dl className="mt-10 grid max-w-[39rem] grid-cols-3 gap-2 border-t border-n-1/10 pt-6 sm:gap-3">
               <div>
                 <dt className="text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl">
                   {tools.length}+
@@ -260,3 +261,4 @@ export default function Hero() {
     </section>
   );
 }
+

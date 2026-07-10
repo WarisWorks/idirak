@@ -103,14 +103,14 @@ export default function PrivacyHub() {
                 <Link
                   key={project.id}
                   href={`/privacy/${project.id}`}
-                  className="group block relative rounded-2xl border border-n-6 bg-n-7/50 backdrop-blur-sm p-6 transition-all duration-300 hover:border-color-1/30 hover:bg-n-7"
+                  className="group relative block rounded-2xl border border-n-6 bg-n-7/50 p-4 backdrop-blur-sm transition-all duration-300 hover:border-color-1/30 hover:bg-n-7 sm:p-6"
                 >
                   {/* Hover Glow */}
                   <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-color-1/5 to-color-5/5 opacity-0 group-hover:opacity-100 transition-opacity" />
 
-                  <div className="relative flex items-center gap-5">
+                  <div className="relative flex items-center gap-3 sm:gap-5">
                     {/* Icon */}
-                    <div className={`flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br ${project.color} flex items-center justify-center text-2xl shadow-lg`}>
+                    <div className={`flex h-12 w-12 flex-shrink-0 rounded-xl sm:h-14 sm:w-14 bg-gradient-to-br ${project.color} flex items-center justify-center text-2xl shadow-lg`}>
                       {project.icon}
                     </div>
 

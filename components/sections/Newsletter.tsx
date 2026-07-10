@@ -76,7 +76,7 @@ export default function Newsletter() {
         <p className="text-n-3 mb-8">{copy.description}</p>
 
         {status === "success" ? (
-          <div className="flex items-center justify-center gap-2 text-green-400 bg-green-400/10 py-4 px-6 rounded-xl">
+          <div aria-live="polite" className="flex items-center justify-center gap-2 rounded-xl bg-green-400/10 px-6 py-4 text-green-400">
             <CheckCircle className="w-5 h-5" />
             <span>{copy.success}</span>
           </div>
@@ -87,7 +87,7 @@ export default function Newsletter() {
             data-netlify="true"
             netlify-honeypot="bot-field"
             onSubmit={handleSubmit}
-            className="flex gap-3 max-w-md mx-auto"
+            className="mx-auto flex max-w-md flex-col gap-3 sm:flex-row"
           >
             {/* Hidden fields for Netlify */}
             <input type="hidden" name="form-name" value="newsletter" />
@@ -99,21 +99,23 @@ export default function Newsletter() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={copy.placeholder}
-              className="flex-1 px-4 py-3 rounded-xl bg-n-7 border border-n-6 text-white placeholder:text-n-4 focus:border-color-1 focus:outline-none transition-colors"
+              autoComplete="email"
+              inputMode="email"
+              className="min-w-0 flex-1 rounded-xl border border-n-6 bg-n-7 px-4 py-3 text-n-1 placeholder:text-n-4 transition-colors focus:border-color-1 focus:outline-none"
               required
               dir="ltr"
             />
             <button
               type="submit"
               disabled={isLoading}
-              className="px-6 py-3 rounded-xl bg-color-1 text-white font-medium hover:bg-color-1/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-color-1 px-6 py-3 font-medium text-white transition-colors hover:bg-color-1/80 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? (
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
                 <>
                   <Send className="w-4 h-4" />
-                  <span className="hidden sm:inline">{copy.button}</span>
+                  <span>{copy.button}</span>
                 </>
               )}
             </button>
@@ -121,7 +123,7 @@ export default function Newsletter() {
         )}
 
         {status === "error" && (
-          <p className="mt-4 text-red-400 text-sm">{copy.error}</p>
+          <p aria-live="polite" className="mt-4 text-sm text-red-400">{copy.error}</p>
         )}
       </div>
     </section>

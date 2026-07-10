@@ -8,6 +8,7 @@ import {
   Bot,
   FileText,
   FlaskConical,
+  LayoutDashboard,
   Search,
   X,
 } from "lucide-react";
@@ -15,6 +16,12 @@ import { tools } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
 
 const pages = [
+  {
+    href: "/workspace",
+    uy: "ئىدراك خىزمەت بوشلۇقى",
+    en: "Idirak Workspace",
+    icon: LayoutDashboard,
+  },
   {
     href: "#ecosystem",
     uy: "AI ئېكولوگىيە سىستېمىسى",
@@ -111,7 +118,7 @@ export default function GlobalSearch() {
     <div
       className="v2-search-backdrop"
       role="presentation"
-      onMouseDown={(event) => {
+      onPointerDown={(event) => {
         if (event.currentTarget === event.target) close();
       }}
     >
@@ -252,3 +259,4 @@ export default function GlobalSearch() {
     </div>
   );
 }
+

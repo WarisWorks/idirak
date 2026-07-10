@@ -543,3 +543,39 @@
   font-weight: 600;
   color: var(--page-text-muted);
 }
+
+
+@media (max-width: 640px) {
+  .heroShell,
+  .featureCard,
+  .articleCard {
+    padding: 1rem;
+  }
+
+  .heroPanel,
+  .queuePanel {
+    padding: 1rem;
+  }
+
+  .featureMedia {
+    min-height: 10rem;
+  }
+
+  .panelItem {
+    padding: 0.85rem;
+  }
+
+  .statCard {
+    padding: 0.9rem;
+  }
+
+  .searchInput {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  .searchClear {
+    width: 2rem;
+    height: 2rem;
+  }
+}

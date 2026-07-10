@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { ArrowUpRight, Brain, Grid2x2, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
@@ -51,9 +52,11 @@ const positions = [
 function ToolCard({
   tool,
   language,
+  signalIndex = 0,
 }: {
   tool: ToolItem;
   language: "uy" | "en";
+  signalIndex?: number;
 }) {
   const Icon = tool.icon;
   const content = copy[language];
@@ -64,6 +67,7 @@ function ToolCard({
       target="_blank"
       rel="noopener noreferrer"
       className="v2-ecosystem-card group"
+      style={{ "--signal-delay": signalIndex * 0.62 + "s" } as CSSProperties}
     >
       <div className="flex items-start justify-between gap-3">
         <span className="v2-ecosystem-icon">
@@ -104,7 +108,7 @@ function Core({ language, count }: { language: "uy" | "en"; count: number }) {
     <div className="v2-ecosystem-core">
       <div aria-hidden="true" className="v2-core-rings" />
       <div className="relative z-10">
-        <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-color-1/30 bg-gradient-to-br from-color-1/20 via-n-8 to-cyan-400/10 shadow-[0_0_60px_rgba(124,92,255,0.2)]">
+        <span className="v2-core-brain mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-color-1/30 bg-gradient-to-br from-color-1/20 via-n-8 to-cyan-400/10 shadow-[0_0_60px_rgba(124,92,255,0.2)]">
           <Brain aria-hidden="true" className="h-9 w-9 text-color-1" />
         </span>
         <span className="v2-concept-badge mt-5 inline-flex">
@@ -132,35 +136,147 @@ function Core({ language, count }: { language: "uy" | "en"; count: number }) {
   );
 }
 
+const connectionPaths = [
+  "M600 420C490 290 410 80 260 60",
+  "M600 420C500 360 400 270 270 270",
+  "M600 420C500 470 400 490 270 500",
+  "M600 420C490 570 410 710 260 730",
+  "M600 420C710 290 790 80 940 60",
+  "M600 420C700 360 800 270 930 270",
+  "M600 420C700 470 800 490 930 500",
+  "M600 420C710 570 790 710 940 730",
+];
+
+const connectionNodes = [
+  [260, 60],
+  [270, 270],
+  [270, 500],
+  [260, 730],
+  [940, 60],
+  [930, 270],
+  [930, 500],
+  [940, 730],
+];
+
 function ConnectionLines() {
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
+      className="v2-connection-map pointer-events-none absolute inset-0 h-full w-full"
       viewBox="0 0 1200 840"
       preserveAspectRatio="none"
     >
       <defs>
         <linearGradient id="v2-ecosystem-line" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#36D8FF" stopOpacity="0.1" />
-          <stop offset="50%" stopColor="#7C5CFF" stopOpacity="0.7" />
-          <stop offset="100%" stopColor="#16B8A6" stopOpacity="0.1" />
+          <stop offset="0%" stopColor="#36D8FF" stopOpacity="0.12" />
+          <stop offset="48%" stopColor="#7C5CFF" stopOpacity="0.82" />
+          <stop offset="100%" stopColor="#16B8A6" stopOpacity="0.12" />
         </linearGradient>
+        <linearGradient id="v2-ecosystem-flow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#36D8FF" stopOpacity="0" />
+          <stop offset="48%" stopColor="#A78BFA" stopOpacity="1" />
+          <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
+        </linearGradient>
+        <filter id="v2-packet-glow" x="-300%" y="-300%" width="700%" height="700%">
+          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
-      <g
-        fill="none"
-        stroke="url(#v2-ecosystem-line)"
-        strokeWidth="1.5"
-        strokeDasharray="7 11"
-      >
-        <path d="M600 420C490 290 410 80 260 60" />
-        <path d="M600 420C500 360 400 270 270 270" />
-        <path d="M600 420C500 470 400 490 270 500" />
-        <path d="M600 420C490 570 410 710 260 730" />
-        <path d="M600 420C710 290 790 80 940 60" />
-        <path d="M600 420C700 360 800 270 930 270" />
-        <path d="M600 420C700 470 800 490 930 500" />
-        <path d="M600 420C710 570 790 710 940 730" />
+
+      <g className="v2-connection-base" fill="none">
+        {connectionPaths.map((path, index) => (
+          <path key={index} d={path} />
+        ))}
+      </g>
+
+      <g className="v2-connection-flow" fill="none">
+        {connectionPaths.map((path, index) => (
+          <path
+            key={index}
+            d={path}
+            style={{ "--flow-delay": index * -0.42 + "s" } as CSSProperties}
+          />
+        ))}
+      </g>
+
+      <g className="v2-connection-nodes">
+        {connectionNodes.map(([x, y], index) => (
+          <g
+            key={index}
+            className="v2-endpoint"
+            style={{ "--node-delay": index * -0.48 + "s" } as CSSProperties}
+          >
+            <circle className="v2-endpoint-halo" cx={x} cy={y} r="10" />
+            <circle className="v2-endpoint-dot" cx={x} cy={y} r="3.5" />
+          </g>
+        ))}
+        <circle className="v2-hub-wave v2-hub-wave-one" cx="600" cy="420" r="22" />
+        <circle className="v2-hub-wave v2-hub-wave-two" cx="600" cy="420" r="22" />
+        <circle className="v2-hub-dot" cx="600" cy="420" r="5" />
+      </g>
+
+      <g className="v2-data-packets">
+        {connectionPaths.map((path, index) => {
+          const reverse = index % 2 === 1;
+          const duration = 3.8 + (index % 3) * 0.55;
+          const color =
+            index % 3 === 0
+              ? "#34D399"
+              : index % 2
+                ? "#36D8FF"
+                : "#A78BFA";
+
+          return (
+            <g key={index}>
+              <circle
+                className="v2-data-packet"
+                r="4.5"
+                fill={color}
+                filter="url(#v2-packet-glow)"
+              >
+                <animateMotion
+                  dur={duration + "s"}
+                  begin={index * -0.57 + "s"}
+                  repeatCount="indefinite"
+                  path={path}
+                  keyPoints={reverse ? "1;0" : "0;1"}
+                  keyTimes="0;1"
+                  calcMode="linear"
+                />
+                <animate
+                  attributeName="opacity"
+                  values="0;1;1;0"
+                  keyTimes="0;0.16;0.84;1"
+                  dur={duration + "s"}
+                  begin={index * -0.57 + "s"}
+                  repeatCount="indefinite"
+                />
+              </circle>
+              <circle className="v2-data-packet-tail" r="1.8" fill={color}>
+                <animateMotion
+                  dur={duration + "s"}
+                  begin={index * -0.57 - 0.16 + "s"}
+                  repeatCount="indefinite"
+                  path={path}
+                  keyPoints={reverse ? "1;0" : "0;1"}
+                  keyTimes="0;1"
+                  calcMode="linear"
+                />
+                <animate
+                  attributeName="opacity"
+                  values="0;0.55;0.55;0"
+                  keyTimes="0;0.18;0.82;1"
+                  dur={duration + "s"}
+                  begin={index * -0.57 - 0.16 + "s"}
+                  repeatCount="indefinite"
+                />
+              </circle>
+            </g>
+          );
+        })}
       </g>
     </svg>
   );
@@ -199,11 +315,16 @@ export default function AIEcosystem() {
           </div>
           <div
             aria-hidden="true"
-            className="mx-auto h-14 w-px bg-gradient-to-b from-color-1 to-transparent"
+            className="v2-mobile-data-link mx-auto h-14 w-px"
           />
           <div className="grid gap-4 sm:grid-cols-2">
-            {featured.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} language={language} />
+            {featured.map((tool, index) => (
+              <ToolCard
+                key={tool.id}
+                tool={tool}
+                language={language}
+                signalIndex={index}
+              />
             ))}
           </div>
         </div>
@@ -218,7 +339,7 @@ export default function AIEcosystem() {
               key={tool.id}
               className={`absolute z-10 w-[20rem] ${positions[index]}`}
             >
-              <ToolCard tool={tool} language={language} />
+              <ToolCard tool={tool} language={language} signalIndex={index} />
             </div>
           ))}
         </div>
