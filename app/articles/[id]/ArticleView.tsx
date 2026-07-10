@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/lib/i18n/context";
-import { articleContent, type ArticleBlock } from "@/lib/articles/content";
+import type { ArticleBlock } from "@/lib/articles/content";
 
 interface ArticleData {
   id: string;
@@ -80,10 +80,17 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
   );
 }
 
-export default function ArticleView({ article, related }: { article: ArticleData; related: ArticleData[] }) {
+export default function ArticleView({
+  article,
+  related,
+  blocks,
+}: {
+  article: ArticleData;
+  related: ArticleData[];
+  blocks: ArticleBlock[];
+}) {
   const { language, dir } = useLanguage();
   const Icon = iconMap[article.icon] ?? Cloud;
-  const blocks = articleContent[article.id] ?? [];
   const copy = {
     back: language === "uy" ? "ماقالىلەر" : "Articles",
     related: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
@@ -116,9 +123,9 @@ export default function ArticleView({ article, related }: { article: ArticleData
         </div>
       </header>
 
-      <main className="container py-12 sm:py-16">
+      <section className="container py-12 sm:py-16" aria-label="Article content">
         {blocks.length ? <ArticleBody blocks={blocks} /> : <p className="text-center text-n-3">{copy.empty}</p>}
-      </main>
+      </section>
 
       {related.length > 0 && (
         <aside className="border-t border-n-1/10 bg-n-8/60">

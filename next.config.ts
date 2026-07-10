@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
   // Preserve indexed legacy article URLs after the native React migration
   async redirects() {
     return [
+      { source: "/privacy/namaztime.html", destination: "/privacy/namaztime", permanent: true },
       { source: "/articles/ai-encyclopedia.html", destination: "/articles/ai-encyclopedia", permanent: true },
       { source: "/articles/aws.html", destination: "/articles/aws", permanent: true },
       { source: "/articles/azure.html", destination: "/articles/azure", permanent: true },
