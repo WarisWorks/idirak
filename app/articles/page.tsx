@@ -462,7 +462,7 @@ export default function ArticlesPage() {
       featuredAction: "ماقالىنى ئېچىش",
       queueLabel: "كېيىنكى ئوقۇش",
       liveLabel: "ھازىر تەييار",
-      staticLabel: "Static HTML",
+      staticLabel: "Native React",
       themeLabel: "كۆرۈنۈش",
       themeLight: "Light",
       themeDark: "Dark",
@@ -478,7 +478,7 @@ export default function ArticlesPage() {
       subtitle:
         "This article section will keep growing with more technology and AI guides. Each page is arranged for cleaner reading, faster scanning, and a better RTL-friendly experience.",
       stats: [
-        { value: `${articles.length}`, label: "HTML articles" },
+        { value: `${articles.length}`, label: "TypeScript articles" },
         { value: `${categories.length}`, label: "categories" },
         { value: "Motion UI", label: "reading experience" },
       ],
@@ -491,7 +491,7 @@ export default function ArticlesPage() {
       featuredAction: "Open article",
       queueLabel: "Read next",
       liveLabel: "Now live",
-      staticLabel: "Static HTML",
+      staticLabel: "Native React",
       themeLabel: "Theme",
       themeLight: "Light",
       themeDark: "Dark",
@@ -637,7 +637,7 @@ export default function ArticlesPage() {
                           return (
                             <a
                               key={article.id}
-                              href={`/articles/${article.file}`}
+                              href={`/articles/${article.id}`}
                               className={styles.panelItem}
                             >
                               <div className="flex items-start gap-4">
@@ -758,7 +758,7 @@ function FeaturedArticleCard({
 
   return (
     <a
-      href={`/articles/${article.file}`}
+      href={`/articles/${article.id}`}
       className={`group mt-10 block ${styles.featureCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
@@ -871,7 +871,7 @@ function ArticleCard({
 
   return (
     <a
-      href={`/articles/${article.file}`}
+      href={`/articles/${article.id}`}
       className={`group block ${styles.articleCard}`}
       style={{ "--card-glow": theme.glow } as CSSProperties}
     >
