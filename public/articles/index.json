@@ -1,7 +1,6 @@
 [
   {
     "id": "ai-encyclopedia",
-    "file": "ai-encyclopedia.html",
     "title": {
       "uy": "AI دۇنياسى — تولۇق ئۇيغۇرچە قامۇس",
       "en": "AI World — Complete Uyghur Encyclopedia"
@@ -20,7 +19,6 @@
   },
   {
     "id": "aws",
-    "file": "aws.html",
     "title": {
       "uy": "AWS — ئامازون بۈيۈك سان ھىسابلاش مۇلازىمىتى",
       "en": "AWS — Amazon Web Services"
@@ -39,7 +37,6 @@
   },
   {
     "id": "azure",
-    "file": "azure.html",
     "title": {
       "uy": "Microsoft Azure — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Microsoft Azure — Complete Guide"
@@ -58,7 +55,6 @@
   },
   {
     "id": "huggingface",
-    "file": "huggingface.html",
     "title": {
       "uy": "Hugging Face — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Hugging Face — Complete Guide"
@@ -77,7 +73,6 @@
   },
   {
     "id": "anthropic-claude",
-    "file": "anthropic-claude.html",
     "title": {
       "uy": "Anthropic & Claude — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Anthropic & Claude — Complete Guide"
@@ -96,7 +91,6 @@
   },
   {
     "id": "openai-chatgpt",
-    "file": "openai-chatgpt.html",
     "title": {
       "uy": "OpenAI & ChatGPT — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "OpenAI & ChatGPT — Complete Guide"
@@ -115,7 +109,6 @@
   },
   {
     "id": "rag-ai-algorithms",
-    "file": "rag-ai-algorithms.html",
     "title": {
       "uy": "RAG & AI ئالگورىزملىرى — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "RAG & AI Algorithms — Complete Guide"
@@ -134,7 +127,6 @@
   },
   {
     "id": "langchain",
-    "file": "langchain.html",
     "title": {
       "uy": "LangChain — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "LangChain — Complete Guide"
@@ -153,7 +145,6 @@
   },
   {
     "id": "ollama-local-llm",
-    "file": "ollama-local-llm.html",
     "title": {
       "uy": "Ollama & يەرلىك LLM — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Ollama & Local LLM — Complete Guide"
@@ -172,7 +163,6 @@
   },
   {
     "id": "python-ai",
-    "file": "python-ai.html",
     "title": {
       "uy": "Python AI كودلاش — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Python AI Coding — Complete Guide"
@@ -191,7 +181,6 @@
   },
   {
     "id": "prompt-engineering",
-    "file": "prompt-engineering.html",
     "title": {
       "uy": "Prompt Engineering — ئۇيغۇرچە قوللانما",
       "en": "Prompt Engineering — Complete Guide"
@@ -210,7 +199,6 @@
   },
   {
     "id": "gcp",
-    "file": "gcp.html",
     "title": {
       "uy": "Google Cloud Platform — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Google Cloud Platform — Complete Guide"
@@ -229,7 +217,6 @@
   },
   {
     "id": "fastapi-langchain",
-    "file": "fastapi-langchain.html",
     "title": {
       "uy": "FastAPI + LangChain — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "FastAPI + LangChain — Complete Guide"
@@ -248,7 +235,6 @@
   },
   {
     "id": "hosting-platforms",
-    "file": "hosting-platforms.html",
     "title": {
       "uy": "Hosting & Deploy سۇپىلىرى — ئۇيغۇرچە يىلنامە",
       "en": "Hosting & Deploy Platforms — Complete Guide"
@@ -267,7 +253,6 @@
   },
   {
     "id": "ai-agents",
-    "file": "ai-agents.html",
     "title": {
       "uy": "AI Agents — قانداق قۇرۇش ۋە باشقۇرۇش",
       "en": "AI Agents — Build and Operate Guide"
@@ -286,7 +271,6 @@
   },
   {
     "id": "vllm-high-speed-inference",
-    "file": "vllm-high-speed-inference.html",
     "title": {
       "uy": "vLLM & High-Speed Inference — ئۇيغۇرچە",
       "en": "vLLM & High-Speed Inference — Complete Guide"
@@ -305,7 +289,6 @@
   },
   {
     "id": "fine-tuning",
-    "file": "fine-tuning.html",
     "title": {
       "uy": "Fine-tuning — ئۇيغۇرچە قوللانما",
       "en": "Fine-tuning — Complete Guide"
@@ -324,7 +307,6 @@
   },
   {
     "id": "vector-database",
-    "file": "vector-database.html",
     "title": {
       "uy": "Vector Database — Pinecone, Weaviate, Qdrant, Chroma",
       "en": "Vector Database — Complete Guide"
@@ -343,7 +325,6 @@
   },
   {
     "id": "fine-tuning-vs-rag",
-    "file": "fine-tuning-vs-rag.html",
     "title": {
       "uy": "Fine-tuning vs RAG — قاچان قايسىنى تاللاش؟",
       "en": "Fine-tuning vs RAG — Decision Guide"
@@ -362,7 +343,6 @@
   },
   {
     "id": "docker-containers",
-    "file": "docker-containers.html",
     "title": {
       "uy": "Docker & Containers — ئۇيغۇرچە تولۇق قوللانما",
       "en": "Docker & Containers — Complete Guide"
@@ -381,7 +361,6 @@
   },
   {
     "id": "vibe-coding",
-    "file": "vibe-coding.html",
     "title": {
       "uy": "Vibe Coding — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Vibe Coding — Complete Guide"
@@ -400,7 +379,6 @@
   },
   {
     "id": "mcp-model-context-protocol",
-    "file": "mcp-model-context-protocol.html",
     "title": {
       "uy": "MCP — Model Context Protocol ئۇيغۇرچە قوللانما",
       "en": "MCP — Model Context Protocol Guide"
@@ -419,7 +397,6 @@
   },
   {
     "id": "google-gemini",
-    "file": "google-gemini.html",
     "title": {
       "uy": "Google Gemini — ئۇيغۇرچە تولۇق قوللانما",
       "en": "Google Gemini — Complete Guide"
@@ -438,7 +415,6 @@
   },
   {
     "id": "open-source-llms",
-    "file": "open-source-llms.html",
     "title": {
       "uy": "ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama",
       "en": "Open Source LLMs — DeepSeek, Qwen, Llama Guide"
@@ -457,7 +433,6 @@
   },
   {
     "id": "ai-safety-alignment",
-    "file": "ai-safety-alignment.html",
     "title": {
       "uy": "AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما",
       "en": "AI Safety & Alignment — Complete Guide"
@@ -476,7 +451,6 @@
   },
   {
     "id": "perplexity-ai",
-    "file": "perplexity-ai.html",
     "title": {
       "uy": "Perplexity AI — ئەقلىي ئىزدەش ماتورى",
       "en": "Perplexity AI — Intelligent Search Engine"
@@ -495,7 +469,6 @@
   },
   {
     "id": "grok-xai",
-    "file": "grok-xai.html",
     "title": {
       "uy": "Grok & xAI — ئېلون ماسكنىڭ AI سى",
       "en": "Grok & xAI — Elon Musk's AI"
@@ -514,7 +487,6 @@
   },
   {
     "id": "ai-search-engines",
-    "file": "ai-search-engines.html",
     "title": {
       "uy": "AI ئىزدەش ماتورلىرى — يېڭى دەۋر",
       "en": "AI Search Engines — The New Era"
@@ -533,7 +505,6 @@
   },
   {
     "id": "vpn-virtual-private-network",
-    "file": "vpn-virtual-private-network.html",
     "title": {
       "uy": "VPN — Virtual Private Network ئۇيغۇرچە قوللانما",
       "en": "VPN — Virtual Private Network Complete Guide"
@@ -552,7 +523,6 @@
   },
   {
     "id": "object-detection",
-    "file": "object-detection.html",
     "title": {
       "uy": "Object Detection — ئۇيغۇرچە تولۇق قوللانما",
       "en": "Object Detection — Complete Guide"
@@ -571,7 +541,6 @@
   },
   {
     "id": "detection-models-yolo",
-    "file": "detection-models-yolo.html",
     "title": {
       "uy": "Detection Models — YOLO، R-CNN، SSD",
       "en": "Detection Models — YOLO, R-CNN, SSD Guide"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
@@ -28,7 +28,6 @@ import styles from "./articles.module.css";
 
 interface ArticleData {
   id: string;
-  file: string;
   title: { uy: string; en: string };
   description: { uy: string; en: string };
   category: { uy: string; en: string };
@@ -47,8 +46,6 @@ interface ArticleTheme {
 }
 
 const articles = articleIndex as ArticleData[];
-const ARTICLE_THEME_STORAGE_KEY = "idirak-article-theme";
-const ARTICLE_THEME_EVENT = "idirak-article-theme-change";
 const SITE_URL = "https://idirak.com";
 const ARTICLES_URL = "https://idirak.com/articles";
 
@@ -73,7 +70,7 @@ const articlesCollectionJsonLd = {
     itemListElement: articles.map((article, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${ARTICLES_URL}/${article.file}`,
+      url: `${ARTICLES_URL}/${article.id}`,
       item: {
         "@type": "Article",
         headline: article.title.en,
@@ -110,34 +107,6 @@ const articlesBreadcrumbJsonLd = {
     },
   ],
 };
-
-function getArticleThemeSnapshot(): "dark" | "light" {
-  if (typeof window === "undefined") {
-    return "dark";
-  }
-
-  const storedTheme = window.localStorage.getItem(ARTICLE_THEME_STORAGE_KEY);
-
-  return storedTheme === "light" || storedTheme === "dark"
-    ? storedTheme
-    : "dark";
-}
-
-function subscribeToArticleTheme(onStoreChange: () => void) {
-  if (typeof window === "undefined") {
-    return () => {};
-  }
-
-  const handleChange = () => onStoreChange();
-
-  window.addEventListener("storage", handleChange);
-  window.addEventListener(ARTICLE_THEME_EVENT, handleChange);
-
-  return () => {
-    window.removeEventListener("storage", handleChange);
-    window.removeEventListener(ARTICLE_THEME_EVENT, handleChange);
-  };
-}
 
 const iconMap: Record<string, LucideIcon> = {
   cloud: Cloud,
@@ -409,11 +378,6 @@ function ArticleArt({
 export default function ArticlesPage() {
   const { language } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
-  const pageTheme = useSyncExternalStore(
-    subscribeToArticleTheme,
-    getArticleThemeSnapshot,
-    () => "dark"
-  );
 
   // Filter articles based on search query
   const filteredArticles = articles.filter((article) => {
@@ -437,10 +401,6 @@ export default function ArticlesPage() {
     new Set(articles.map((article) => article.category[language]))
   );
 
-  const setArticleTheme = (theme: "dark" | "light") => {
-    window.localStorage.setItem(ARTICLE_THEME_STORAGE_KEY, theme);
-    window.dispatchEvent(new Event(ARTICLE_THEME_EVENT));
-  };
 
   const content = {
     uy: {
@@ -463,9 +423,6 @@ export default function ArticlesPage() {
       queueLabel: "كېيىنكى ئوقۇش",
       liveLabel: "ھازىر تەييار",
       staticLabel: "Native React",
-      themeLabel: "كۆرۈنۈش",
-      themeLight: "Light",
-      themeDark: "Dark",
       note:
         "بۇ ماقالە بۆلىكى تېخىمۇ كۆپ مەزمۇن قوشۇشقا ماسلاشتۇرۇلدى: تېز يولباشچى، راھەت ئوقۇش ۋە بىر خىل كۆرۈنۈش تەجرىبىسى.",
       searchPlaceholder: "AI ئىزدەڭ... (ChatGPT، Claude، Gemini)",
@@ -492,9 +449,6 @@ export default function ArticlesPage() {
       queueLabel: "Read next",
       liveLabel: "Now live",
       staticLabel: "Native React",
-      themeLabel: "Theme",
-      themeLight: "Light",
-      themeDark: "Dark",
       note:
         "This article section is now set up to scale with more content while keeping the reading experience consistent and clean.",
       searchPlaceholder: "Search AI... (ChatGPT, Claude, Gemini)",
@@ -523,7 +477,7 @@ export default function ArticlesPage() {
 
       <main>
         <Section className="pt-10 pb-16 lg:pt-14 lg:pb-24">
-          <div className={styles.page} data-theme={pageTheme}>
+          <div className={styles.page}>
             <div className={styles.backdrop} aria-hidden="true">
               <div className={styles.grid} />
               <div className={`${styles.orb} ${styles.orbA}`} />
@@ -534,37 +488,6 @@ export default function ArticlesPage() {
             <div className="container relative z-10">
               <ScrollReveal>
                 <div className={styles.heroShell}>
-                  <div className={styles.heroTopBar}>
-                    <div />
-                    <div className={styles.themeBar}>
-                      <span className={styles.themeLabel}>
-                        {content.themeLabel}
-                      </span>
-                      <div className={styles.themeButtons}>
-                        <button
-                          type="button"
-                          className={`${styles.themeButton} ${
-                            pageTheme === "light" ? styles.themeButtonActive : ""
-                          }`}
-                          onClick={() => setArticleTheme("light")}
-                          aria-pressed={pageTheme === "light"}
-                        >
-                          {content.themeLight}
-                        </button>
-                        <button
-                          type="button"
-                          className={`${styles.themeButton} ${
-                            pageTheme === "dark" ? styles.themeButtonActive : ""
-                          }`}
-                          onClick={() => setArticleTheme("dark")}
-                          aria-pressed={pageTheme === "dark"}
-                        >
-                          {content.themeDark}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
                   <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] lg:items-start">
                     <div>
                       {content.kicker ? (

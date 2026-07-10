@@ -11,10 +11,10 @@ import {
   SITE_URL,
 } from "@/lib/seo";
 import ArticleView from "./ArticleView";
+import { articleContent } from "@/lib/articles/content";
 
 interface ArticleData {
   id: string;
-  file: string;
   title: { uy: string; en: string };
   description: { uy: string; en: string };
   category: { uy: string; en: string };
@@ -30,9 +30,8 @@ interface Props {
 }
 
 function resolveArticle(rawId: string) {
-  const id = rawId.endsWith(".html") ? rawId.slice(0, -5) : rawId;
-
-  return articles.find((article) => article.id === id || article.file === rawId);
+  const id = decodeURIComponent(rawId).replace(/\.html$/, "");
+  return articles.find((article) => article.id === id);
 }
 
 export function generateStaticParams() {
@@ -203,7 +202,7 @@ export default async function ArticlePage({ params }: Props) {
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
         <main>
-          <ArticleView article={article} related={related} />
+          <ArticleView article={article} related={related} blocks={articleContent[article.id] ?? []} />
         </main>
         <Footer />
       </div>

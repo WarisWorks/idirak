@@ -45,7 +45,7 @@
 2. Add property: idirak.com
 3. Verify ownership (DNS, HTML file, or meta tag)
 4. Submit sitemap: https://idirak.com/sitemap.xml
-5. Request indexing for VPN article: https://idirak.com/articles/vpn-virtual-private-network.html
+5. Request indexing for VPN article: https://idirak.com/articles/vpn-virtual-private-network
 ```
 
 #### Bing Webmaster Tools

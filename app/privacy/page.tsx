@@ -15,8 +15,16 @@ const projects = [
     name: "Aether New Tab",
     icon: "✦",
     description: "Chrome Extension — Beautiful new tab experience",
-    updated: "April 2025",
+    updated: "April 2026",
     color: "from-color-1 to-color-5",
+  },
+  {
+    id: "namaztime",
+    name: "Uyghur Prayer Times",
+    icon: "◷",
+    description: "Chrome Extension — Uyghur prayer times and notifications",
+    updated: "April 2026",
+    color: "from-emerald-400 to-cyan-500",
   },
 ];
 
