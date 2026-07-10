@@ -168,7 +168,9 @@ export default function GlobalSearch() {
                   return (
                     <Link
                       key={page.href}
-                      href={page.href}
+                      href={
+                        page.href.startsWith("#") ? `/${page.href}` : page.href
+                      }
                       onClick={close}
                       className="v2-search-result"
                     >
