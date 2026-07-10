@@ -47,14 +47,14 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
               </div>
-              <pre dir="ltr" className="overflow-x-auto p-5 text-left font-mono text-[0.82rem] leading-6 text-sky-100"><code>{block.text}</code></pre>
+              <pre dir="ltr" className="max-w-full overflow-x-auto overscroll-x-contain p-4 text-left font-mono text-xs leading-6 text-sky-100 sm:p-5 sm:text-[0.82rem]"><code>{block.text}</code></pre>
             </div>
           );
         }
         if (block.type === "table") {
           return (
-            <div key={key} className="overflow-x-auto rounded-2xl border border-n-1/10">
-              <table className="w-full min-w-[36rem] border-collapse text-sm">
+            <div key={key} className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-n-1/10">
+              <table className="w-full min-w-[32rem] border-collapse text-sm sm:min-w-[36rem]">
                 <tbody>{block.rows.map((row, rowIndex) => (
                   <tr key={rowIndex} className="border-b border-n-1/10 last:border-0">
                     {row.map((cell, cellIndex) => (
@@ -101,7 +101,7 @@ export default function ArticleView({
     <div dir={dir}>
       <header className="relative overflow-hidden border-b border-n-1/10 bg-n-8/80">
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(92,124,250,.16),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(34,211,238,.10),transparent_35%)]" />
-        <div className="container relative py-10 sm:py-14">
+        <div className="container relative py-8 sm:py-14">
           <ScrollReveal>
             <nav className="mb-7 flex items-center gap-2 text-sm text-n-4">
               <Link href="/" className="transition-colors hover:text-n-1">Idirak</Link><span>/</span>
@@ -114,7 +114,7 @@ export default function ArticleView({
                   <span className="rounded-full border border-color-1/25 bg-color-1/10 px-3 py-1 text-xs font-semibold text-color-1">{article.category[language]}</span>
                   <span className="inline-flex items-center gap-1.5 text-xs text-n-4"><Calendar className="h-3.5 w-3.5" />{article.date}</span>
                 </div>
-                <h1 className="max-w-4xl text-3xl font-semibold tracking-tight text-n-1 sm:text-5xl">{article.title[language]}</h1>
+                <h1 className="max-w-4xl text-2xl font-semibold tracking-tight text-n-1 min-[380px]:text-3xl sm:text-5xl">{article.title[language]}</h1>
                 <p className="mt-5 max-w-3xl text-base leading-8 text-n-3 sm:text-lg">{article.description[language]}</p>
               </div>
               {article.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-n-1/10"><Image src={article.image} alt="" fill className="object-cover" sizes="21rem" /></div> : null}
@@ -123,7 +123,7 @@ export default function ArticleView({
         </div>
       </header>
 
-      <section className="container py-12 sm:py-16" aria-label="Article content">
+      <section className="container py-10 sm:py-16" aria-label="Article content">
         {blocks.length ? <ArticleBody blocks={blocks} /> : <p className="text-center text-n-3">{copy.empty}</p>}
       </section>
 

@@ -96,7 +96,7 @@ const Services: React.FC = () => {
   const dir = language === "uy" ? "rtl" : "ltr";
 
   return (
-    <Section id="how-to-use">
+    <Section className="overflow-hidden" id="how-to-use">
       <div className="container">
         <Heading
           title={<span className="services-title-sheen">{copy.title}</span>}
@@ -104,19 +104,19 @@ const Services: React.FC = () => {
         />
         <div className="relative">
           <div
-            className="relative z-1 flex items-center h-[39rem] mb-5 p-8 border border-n-1/10 rounded-3xl overflow-hidden lg:p-20 xl:h-[46rem]"
+            className="relative z-1 mb-5 flex min-h-[34rem] items-end overflow-hidden rounded-3xl border border-n-1/10 p-5 sm:min-h-[36rem] sm:items-center sm:p-8 lg:min-h-[39rem] lg:p-16 xl:min-h-[46rem] xl:p-20"
             style={{ direction: dir }}
           >
-            <div className="absolute top-0 left-0 w-full h-full pointer-events-none md:w-3/5 xl:w-auto">
+            <div className="pointer-events-none absolute inset-0 h-full w-full md:w-3/5 xl:w-auto">
               <Image
-                className="w-full h-full object-cover md:object-right"
+                className="h-full w-full object-cover object-center md:object-right"
                 width={800}
                 height={730}
                 alt="Smartest AI"
                 src={service1}
               />
             </div>
-            <div className="relative z-1 max-w-[17rem] ml-auto">
+            <div className="relative z-1 ms-auto w-full max-w-[19rem] rounded-2xl bg-n-8/70 p-4 backdrop-blur-md sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
               <h4 className="h4 mb-4">{copy.aiTitle}</h4>
               <p className="body-2 mb-[3rem] text-n-3">{copy.aiText}</p>
               <ul className="body-2">
@@ -126,7 +126,7 @@ const Services: React.FC = () => {
                     className="flex items-start py-4 border-t border-n-6"
                   >
                     <Image
-                      className="ml-4"
+                      className="me-3 mt-0.5 shrink-0"
                       width={24}
                       height={24}
                       src={check}
@@ -137,11 +137,11 @@ const Services: React.FC = () => {
                 ))}
               </ul>
             </div>
-            <Generating className="absolute right-4 left-4 bottom-4 border-n-1 border lg:right-1/2 lg-left-auto lg:bottom-8 lg:translate-x-1/2" />
+            <Generating className="absolute inset-x-4 bottom-4 border border-n-1 sm:inset-x-auto sm:left-1/2 sm:w-[24rem] sm:max-w-[calc(100%_-_2rem)] sm:-translate-x-1/2 lg:bottom-8" />
           </div>
 
           <div className="relative z-1 grid gap-5 lg:grid-cols-2">
-            <div className="relative min-h-[39rem] border border-n-1/10 rounded-3xl overflow-hidden">
+            <div className="relative min-h-[31rem] overflow-hidden rounded-3xl border border-n-1/10 sm:min-h-[36rem] lg:min-h-[39rem]">
               <div className="absolute inset-0">
                 <Image
                   src={service2}
@@ -153,7 +153,7 @@ const Services: React.FC = () => {
               </div>
 
               <div
-                className="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-b from-n-8/0 to-n-8/90 lg:p-15"
+                className="absolute inset-0 flex flex-col justify-end bg-gradient-to-b from-n-8/0 to-n-8/90 p-5 sm:p-8 lg:p-15"
                 dir={dir}
               >
                 <h4 className="h4 mb-4">{copy.imageTitle}</h4>
@@ -162,15 +162,15 @@ const Services: React.FC = () => {
               <PhotoChatMessage />
             </div>
             <div
-              className="p-4 bg-n-7 rounded-3xl overflow-hidden lg:min-h-[46rem]"
+              className="overflow-hidden rounded-3xl bg-n-7 p-3 sm:p-4 lg:min-h-[46rem]"
               dir={dir}
             >
-              <div className="py-12 px-4 xl:px-8">
+              <div className="px-2 py-8 sm:px-4 sm:py-10 xl:px-8 xl:py-12">
                 <h4 className="h4 mb-4">
                   <span className="ai-glow">{copy.videoTitle}</span>
                 </h4>
                 <p className="body-2 mb-[2rem] text-n-3">{copy.videoText}</p>
-                <ul className="flex items-center justify-between">
+                <ul className="flex items-center justify-between gap-2">
                   {brainwaveServicesIcons.map((item, index) => (
                     <li
                       key={index}
@@ -190,7 +190,7 @@ const Services: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="relative h-[20rem] bg-n-8 rounded-xl overflow-hidden md:h-[25rem]">
+              <div className="relative h-[17rem] overflow-hidden rounded-xl bg-n-8 sm:h-[20rem] md:h-[25rem]">
                 <video
                   ref={videoRef}
                   className="w-full h-full object-cover"

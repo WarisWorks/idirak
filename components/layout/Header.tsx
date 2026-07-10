@@ -76,7 +76,7 @@ export default function Header() {
         className={`v2-header ${scrolled || menuOpen ? "v2-header-scrolled" : ""}`}
         dir={dir}
       >
-        <div className="container flex h-[4.5rem] items-center gap-3 lg:h-[5rem]">
+        <div className="container flex h-[4.5rem] items-center gap-2 sm:gap-3 lg:h-[5rem]">
           {!isHomePage && (
             <Link
               href="/"
@@ -92,7 +92,7 @@ export default function Header() {
 
           <Link
             href="/"
-            className="group flex min-w-0 items-center gap-3"
+            className="group flex min-w-0 items-center gap-2 sm:gap-3"
             aria-label="Idirak home"
           >
             <span className="v2-logo-mark">
@@ -105,7 +105,7 @@ export default function Header() {
                 className="h-7 w-7"
               />
             </span>
-            <span className="min-w-0">
+            <span className="min-w-0 max-[359px]:hidden">
               <span className="block text-[1.05rem] font-semibold leading-none tracking-[-0.02em] text-n-1">
                 Idirak
               </span>
@@ -197,9 +197,10 @@ export default function Header() {
         id="v2-mobile-navigation"
         className={`v2-mobile-nav ${menuOpen ? "v2-mobile-nav-open" : ""}`}
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
         dir={dir}
       >
-        <div className="container flex h-full flex-col pb-8 pt-24">
+        <div className="container flex min-h-full flex-col pb-[max(2rem,env(safe-area-inset-bottom))] pt-24">
           <p className="v2-kicker mb-5">
             {language === "uy" ? "ئىدراك V2.0" : "IDIRAK V2.0"}
           </p>

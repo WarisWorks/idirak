@@ -79,7 +79,7 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
     <span
       ref={elementRef}
       aria-label={`${value}${suffix}`}
-      className="text-4xl font-bold tabular-nums tracking-tight text-n-1 md:text-5xl"
+      className="text-3xl font-bold tabular-nums tracking-tight text-n-1 sm:text-4xl md:text-5xl"
     >
       {count}
       {suffix}
@@ -101,7 +101,7 @@ export default function Stats() {
         <h2 id="trusted-numbers-title" className="v2-section-title text-center">
           {copy.title}
         </h2>
-        <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 md:grid-cols-4">
           {copy.stats.map((stat, index) => {
             const Icon = stat.icon;
             const glow = statGlows[index];
@@ -120,7 +120,7 @@ export default function Stats() {
                 colors={glow.colors}
                 fillOpacity={0.2}
               >
-                <div className="flex h-full min-h-52 flex-col items-center justify-center p-5 text-center sm:p-6">
+                <div className="flex h-full min-h-44 flex-col items-center justify-center p-3 text-center sm:min-h-52 sm:p-6">
                   <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-n-1/10 bg-color-1/10 text-color-1">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </span>
