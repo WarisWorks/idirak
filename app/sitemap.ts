@@ -35,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${baseUrl}/workspace`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/what-is-idirak`,
       lastModified: currentDate,
       changeFrequency: "monthly",
@@ -105,3 +111,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...mainPages, ...articlePages, ...idirakSubdomainTools];
 }
+

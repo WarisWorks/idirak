@@ -20,6 +20,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navigation = {
   uy: [
+    { title: "خىزمەت بوشلۇقى", url: "/workspace" },
     { title: "مەھسۇلاتلار", url: "#products" },
     { title: "مودېللار", url: "#models" },
     { title: "ئاچقۇچىلار", url: "#ecosystem" },
@@ -28,6 +29,7 @@ const navigation = {
     { title: "جەمئىيەت", url: "#community" },
   ],
   en: [
+    { title: "Workspace", url: "/workspace" },
     { title: "Products", url: "#products" },
     { title: "Models", url: "#models" },
     { title: "Developers", url: "#ecosystem" },
@@ -261,3 +263,4 @@ export default function Header() {
     </>
   );
 }
+
