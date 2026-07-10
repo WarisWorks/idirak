@@ -15,7 +15,6 @@ import Roadmap from "@/components/sections/Roadmap";
 import Stats from "@/components/sections/Stats";
 import Testimonials from "@/components/sections/Testimonials";
 import Newsletter from "@/components/sections/Newsletter";
-import MouseLight from "@/components/ui/MouseLight";
 import BackToTop from "@/components/ui/BackToTop";
 import KeyboardShortcuts from "@/components/ui/KeyboardShortcuts";
 import ServiceWorkerRegister from "@/components/ui/ServiceWorkerRegister";
@@ -218,7 +217,6 @@ export default function HomePage() {
       </form>
 
       <ButtonGradient />
-      <MouseLight />
       <BackToTop />
       <KeyboardShortcuts />
       <ServiceWorkerRegister />
