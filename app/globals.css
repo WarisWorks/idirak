@@ -703,6 +703,10 @@ body {
   color: rgb(var(--n-1));
 }
 
+html:not(.dark) .text-white {
+  color: rgb(var(--n-1));
+}
+
 :focus-visible {
   outline: 2px solid rgb(var(--accent-violet));
   outline-offset: 3px;
