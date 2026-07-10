@@ -1455,6 +1455,94 @@ main > div[id] {
     rgb(var(--n-8));
 }
 
+.v2-directory-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgb(var(--n-1) / 0.12);
+  border-radius: 1rem;
+  background: rgb(var(--n-7) / 0.74);
+  padding: 0.75rem 0.8rem 0.75rem 1rem;
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.08);
+}
+.v2-directory-search-wrap:focus-within {
+  border-color: rgb(var(--accent-violet) / 0.45);
+  box-shadow: 0 0 0 3px rgb(var(--accent-violet) / 0.1);
+}
+.v2-filter-chip {
+  flex: none;
+  border: 1px solid rgb(var(--n-1) / 0.1);
+  border-radius: 999px;
+  background: rgb(var(--n-7) / 0.58);
+  padding: 0.52rem 0.8rem;
+  color: rgb(var(--n-3));
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 180ms ease;
+}
+.v2-filter-chip:hover {
+  border-color: rgb(var(--accent-violet) / 0.25);
+  color: rgb(var(--n-1));
+}
+.v2-filter-chip-active {
+  border-color: rgb(var(--accent-violet) / 0.35);
+  background: rgb(var(--accent-violet) / 0.12);
+  color: rgb(var(--accent-violet));
+}
+.v2-tool-card {
+  position: relative;
+  display: flex;
+  min-height: 15rem;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(var(--n-1) / 0.09);
+  border-radius: 1.2rem;
+  background: linear-gradient(
+    145deg,
+    rgb(var(--n-7) / 0.78),
+    rgb(var(--n-8) / 0.7)
+  );
+  padding: 1.1rem;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+.v2-tool-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--accent-violet) / 0.48),
+    transparent
+  );
+  content: "";
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.v2-tool-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--accent-violet) / 0.28);
+  box-shadow: 0 24px 64px rgb(var(--accent-violet) / 0.09);
+}
+.v2-tool-card:hover::before {
+  opacity: 1;
+}
+.v2-tool-icon {
+  display: inline-flex;
+  width: 2.6rem;
+  height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--accent-violet) / 0.18);
+  border-radius: 0.8rem;
+  background: rgb(var(--accent-violet) / 0.09);
+  color: rgb(var(--accent-violet));
+}
+
 .v2-footer {
   position: relative;
   overflow: hidden;
