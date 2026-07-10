@@ -409,7 +409,7 @@ export default function ArticlesPage() {
       subtitle:
         "تېخنىكا ۋە سۈنئىي ئىدراكقا دائىر ماقالىلەر بۇ يەردە داۋاملىق قوشۇلۇپ بارىدۇ. ھەر بىر بەت تېخىمۇ راھەت ئوقۇش، تېز كۆرۈش ۋە RTL تەجرىبىسى ئۈچۈن تەرتىپلەنگەن.",
       stats: [
-        { value: `${articles.length}`, label: "HTML ماقالە" },
+        { value: `${articles.length}`, label: "TypeScript ماقالە" },
         { value: `${categories.length}`, label: "تۈركۈم" },
         { value: "Motion UI", label: "ئوقۇش تەجرىبىسى" },
       ],

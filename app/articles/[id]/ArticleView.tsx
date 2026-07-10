@@ -123,9 +123,9 @@ export default function ArticleView({
         </div>
       </header>
 
-      <main className="container py-12 sm:py-16">
+      <section className="container py-12 sm:py-16" aria-label="Article content">
         {blocks.length ? <ArticleBody blocks={blocks} /> : <p className="text-center text-n-3">{copy.empty}</p>}
-      </main>
+      </section>
 
       {related.length > 0 && (
         <aside className="border-t border-n-1/10 bg-n-8/60">
