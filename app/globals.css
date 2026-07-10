@@ -1423,6 +1423,38 @@ main > div[id] {
   padding: 0.9rem;
 }
 
+.v2-product-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(var(--n-1) / 0.1);
+  border-radius: 1.5rem;
+  background: rgb(var(--n-7) / 0.72);
+  box-shadow: 0 22px 70px rgb(0 0 0 / 0.08);
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+.v2-product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgb(var(--accent-violet) / 0.32);
+  box-shadow: 0 32px 90px rgb(var(--accent-violet) / 0.12);
+}
+.v2-product-preview {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(var(--n-1) / 0.08);
+  background:
+    radial-gradient(
+      circle at 70% 20%,
+      rgb(var(--accent-violet) / 0.2),
+      transparent 48%
+    ),
+    rgb(var(--n-8));
+}
+
 .v2-footer {
   position: relative;
   overflow: hidden;
