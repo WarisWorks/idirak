@@ -132,7 +132,7 @@ export default function Footer() {
                   {group.items.map(([title, href]) => (
                     <li key={href}>
                       <Link
-                        href={href}
+                        href={href.startsWith("#") ? `/${href}` : href}
                         className="text-sm text-n-3 transition-colors hover:text-n-1"
                       >
                         {title}
