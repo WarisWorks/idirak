@@ -1,6 +1,8 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
+import AIEcosystem from "@/components/sections/AIEcosystem";
+import AIModels from "@/components/sections/AIModels";
 import Benefits from "@/components/sections/Benefits";
 import Collaboration from "@/components/sections/Collaboration";
 import Services from "@/components/sections/Services";
@@ -251,23 +253,31 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
-      <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
+      <div className="overflow-hidden">
         <Header />
 
         <main>
           <Hero />
-          <Benefits />
+          <AIEcosystem />
+          <div id="products">
+            <Benefits />
+          </div>
+          <AIModels />
           <Stats />
           <Collaboration />
           <Services />
-          <AIVideos />
+          <div id="research">
+            <AIVideos />
+          </div>
           <Projects />
           <Games />
           <ChromeExtensions />
           <Pricing />
           <Roadmap />
-          <Testimonials />
-          <Newsletter />
+          <div id="community">
+            <Testimonials />
+            <Newsletter />
+          </div>
         </main>
 
         <Footer />
