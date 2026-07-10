@@ -104,14 +104,14 @@ const Services: React.FC = () => {
         />
         <div className="relative">
           <div
-            className="relative z-1 mb-5 flex min-h-[34rem] items-end overflow-hidden rounded-3xl border border-n-1/10 p-5 sm:min-h-[36rem] sm:items-center sm:p-8 lg:min-h-[39rem] lg:p-16 xl:min-h-[46rem] xl:p-20"
+            className="relative z-1 mb-5 flex min-h-[32rem] items-end overflow-hidden rounded-3xl border border-n-1/10 bg-n-8 p-5 sm:min-h-[34rem] sm:items-center sm:p-8 lg:min-h-[36rem] lg:p-16 xl:min-h-[40rem] xl:p-20"
             style={{ direction: dir }}
           >
-            <div className="pointer-events-none absolute inset-0 h-full w-full md:w-3/5 xl:w-auto">
+            <div className="pointer-events-none absolute inset-0 h-full w-full">
               <Image
-                className="h-full w-full object-cover object-center md:object-right"
-                width={800}
-                height={730}
+                className="h-full w-full object-contain object-top md:object-right"
+                width={1024}
+                height={1536}
                 alt="Smartest AI"
                 src={service1}
               />
