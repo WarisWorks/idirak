@@ -66,7 +66,7 @@ const Roadmap: React.FC = () => {
                 }`}
                 key={item.id}
               >
-                <div className="relative p-8 bg-n-8 rounded-[2.4rem] overflow-hidden xl:p-15">
+                <div className="relative overflow-hidden rounded-[2.4rem] bg-n-8 p-5 sm:p-8 xl:p-15">
                   <div className="absolute top-0 left-0 max-w-full">
                     <Image
                       className="w-full"
@@ -77,12 +77,12 @@ const Roadmap: React.FC = () => {
                     />
                   </div>
                   <div className="relative z-1">
-                    <div className="flex items-center justify-between max-w-[27rem] mb-8 md:mb-20">
+                    <div className="mb-8 flex max-w-[27rem] flex-wrap items-center justify-between gap-3 md:mb-20">
                       <Tagline>{item.date}</Tagline>
 
-                      <div className="flex items-center px-4 py-1 bg-n-1 rounded text-n-8">
+                      <div className="flex shrink-0 items-center rounded bg-n-1 px-3 py-1 text-n-8 sm:px-4">
                         <Image
-                          className="mr-2.5"
+                          className="me-2.5"
                           src={item.status === "done" ? check2 : loading}
                           width={16}
                           height={16}
@@ -92,7 +92,7 @@ const Roadmap: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mb-10 -my-10 -mx-15">
+                    <div className="-mx-5 -my-6 mb-8 sm:-mx-8 sm:-my-10 sm:mb-10 xl:-mx-15">
                       {item.videoUrl ? (
                         <video
                           className="w-full rounded-2xl"
@@ -123,12 +123,12 @@ const Roadmap: React.FC = () => {
                     </p>
 
                     {item.games && (
-                      <div className="flex flex-wrap gap-4 mt-6">
+                      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                         {item.games.map((game, index) => (
                           <Button
                             key={index}
                             href={game.url}
-                            className="min-w-[120px]"
+                            className="w-full sm:w-auto sm:min-w-[120px]"
                             white
                           >
                             {game.title}
@@ -138,12 +138,12 @@ const Roadmap: React.FC = () => {
                     )}
 
                     {item.links && (
-                      <div className="flex flex-wrap gap-4 mt-6">
+                      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                         {item.links.map((link, index) => (
                           <Button
                             key={index}
                             href={link.url}
-                            className="min-w-[120px]"
+                            className="w-full sm:w-auto sm:min-w-[120px]"
                             white
                           >
                             {link.title}

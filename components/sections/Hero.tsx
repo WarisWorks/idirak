@@ -114,7 +114,7 @@ export default function Hero() {
               </Link>
             </div>
 
-            <dl className="mt-10 grid max-w-[39rem] grid-cols-3 gap-3 border-t border-n-1/10 pt-6">
+            <dl className="mt-10 grid max-w-[39rem] grid-cols-3 gap-2 border-t border-n-1/10 pt-6 sm:gap-3">
               <div>
                 <dt className="text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl">
                   {tools.length}+

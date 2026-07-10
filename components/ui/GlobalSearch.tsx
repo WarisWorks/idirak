@@ -111,7 +111,7 @@ export default function GlobalSearch() {
     <div
       className="v2-search-backdrop"
       role="presentation"
-      onMouseDown={(event) => {
+      onPointerDown={(event) => {
         if (event.currentTarget === event.target) close();
       }}
     >

@@ -46,7 +46,7 @@ export const PhotoChatMessage: React.FC = () => {
 
   return (
     <div
-      className="absolute top-8 right-8 max-w-[17.5rem] py-6 px-8 bg-black rounded-t-xl rounded-bl-xl font-code text-base lg:top-16 lg:right-[8.75rem] lg:max-w-[17.5rem]"
+      className="absolute inset-x-4 top-5 max-w-[17.5rem] rounded-t-xl rounded-bl-xl bg-black px-5 py-4 font-code text-sm sm:inset-x-auto sm:right-8 sm:top-8 sm:px-8 sm:py-6 sm:text-base lg:top-16 lg:right-[8.75rem]"
       dir={dir}
     >
       <span className="ai-glow">{message}</span>
@@ -66,7 +66,7 @@ export const VideoChatMessage: React.FC = () => {
 
   return (
     <div
-      className="absolute top-8 left-[3.125rem] w-full max-w-[14rem] pt-2.5 pr-2.5 pb-7 pl-5 bg-n-6 rounded-t-xl rounded-br-xl font-code text-base md:max-w-[17.5rem]"
+      className="absolute inset-x-4 top-5 max-w-[17.5rem] rounded-t-xl rounded-br-xl bg-n-6 pb-7 pe-2.5 ps-5 pt-2.5 font-code text-sm sm:inset-x-auto sm:left-[3.125rem] sm:top-8 sm:w-full sm:text-base"
       dir={dir}
     >
       <span
@@ -96,7 +96,7 @@ export const VideoChatMessage: React.FC = () => {
 
 export const VideoBar: React.FC = () => {
   return (
-    <div className="absolute left-0 bottom-0 w-full flex items-center p-6">
+    <div className="absolute inset-x-0 bottom-0 flex w-full items-center p-4 sm:p-6">
       <Image
         src={play}
         width={24}
