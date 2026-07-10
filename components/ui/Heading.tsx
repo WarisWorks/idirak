@@ -1,6 +1,6 @@
 "use client";
 
-import Tagline from "./Tagline";
+import { Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 
 interface HeadingProps {
@@ -10,19 +10,27 @@ interface HeadingProps {
   tag?: string;
 }
 
-const Heading: React.FC<HeadingProps> = ({ className, title, text, tag }) => {
+export default function Heading({
+  className = "",
+  title,
+  text,
+  tag,
+}: HeadingProps) {
   const { dir } = useLanguage();
 
   return (
-    <div
-      className={`${className || ""} max-w-[50rem] mx-auto mb-12 lg:mb-20 md:text-center`}
+    <header
+      className={`mx-auto mb-12 max-w-[52rem] text-center lg:mb-16 ${className}`}
       dir={dir}
     >
-      {tag && <Tagline className="mb-4 md:justify-center">{tag}</Tagline>}
-      {title && <h3 className="h3">{title}</h3>}
-      {text && <p className="body-2 mt-4 text-n-4">{text}</p>}
-    </div>
+      {tag && (
+        <span className="v2-eyebrow">
+          <Sparkles aria-hidden="true" className="h-4 w-4" />
+          {tag}
+        </span>
+      )}
+      {title && <h2 className="v2-section-title mx-auto mt-5">{title}</h2>}
+      {text && <p className="v2-section-copy mx-auto mt-5">{text}</p>}
+    </header>
   );
-};
-
-export default Heading;
+}
