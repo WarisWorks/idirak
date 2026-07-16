@@ -1,13 +1,19 @@
 "use client";
 
-import { useMemo, useRef, useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import {
+  Bot,
+  CircuitBoard,
+  ScanLine,
+  Sparkles,
+  WandSparkles,
+} from "lucide-react";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import Generating from "@/components/ui/Generating";
 import {
   PhotoChatMessage,
-  Gradient,
   VideoBar,
   VideoChatMessage,
 } from "@/components/design/Services";
@@ -20,24 +26,87 @@ import {
   brainwaveServices,
   brainwaveServicesIcons,
 } from "@/lib/constants";
+import styles from "./Services.module.css";
+
+const servicesCopy = {
+  uy: {
+    tag: "ئىجادىي سۈنئىي ئەقىل",
+    title: "ئىجادكارلار ئۈچۈن ياسالغان AI",
+    text: "سۈنئىي ئىدراك قوللىنىشچان پروگراممىلارنىڭ يوشۇرۇن كۈچىنى ئاچىدۇ",
+    suite: "ئىجادىي AI سىستېمىسى",
+    online: "سىستېما ئىشلەۋاتىدۇ",
+    engine: "كۆپ موداللىق ئىجادىي ماتور",
+    aiTitle: "سۈنئ‍ىي ئىدراك",
+    aiText: "كۈچلۈك مەنبە سىزنىڭ خىزمىتىڭزگە ئاسانلىق يارىتىدۇ",
+    visionSystem: "AI كۆرۈش سىستېمىسى",
+    context: "مەزمۇن ماسلاشتى",
+    imageTitle: "رەسىم سۈزۈكلەشتۈرۈش",
+    imageText:
+      "غۇۋا، تۇتۇق رەسىملەرنى ئاسانلا يۇقىرى ئىنىقلىقتىكى رەسىمگە ئايلاندۇرالايسىز",
+    motionSystem: "AI ۋىدىئو سىستېمىسى",
+    videoTitle: "ۋىدىئو ھاسىللىغۇچ",
+    videoText:
+      "ئەڭ كۈچلۈك ۋىدىئو تەھرىرلىگۈچ، سۈنئىي ئىدراكتا ھوللىۋود فىلىملىرىنى ئۆيىڭىزدىلا ئىشلىيەلەيسىز",
+    assistantAlt: "ئىدراك سۈنئىي ئىدراك ياردەمچىسى",
+    enhanceAlt: "سۈنئىي ئىدراك ئارقىلىق رەسىم سۈزۈكلەشتۈرۈش كۆرۈنۈشى",
+    videoAlt: "سۈنئىي ئىدراك ۋىدىئو ھاسىللاش كۆرۈنۈشى",
+  },
+  en: {
+    tag: "Creative intelligence",
+    title: "AI built for creators",
+    text: "Reveal the hidden power of AI-enabled creative tools.",
+    suite: "Creative AI system",
+    online: "System online",
+    engine: "Multimodal creative engine",
+    aiTitle: "AI assistant",
+    aiText: "Powerful resources that work effortlessly for you.",
+    visionSystem: "AI vision system",
+    context: "Context synchronized",
+    imageTitle: "Image enhancement",
+    imageText:
+      "Sharpen blurry shots into crisp, high-resolution visuals in one click.",
+    motionSystem: "AI motion system",
+    videoTitle: "Video generator",
+    videoText:
+      "Hollywood-level editing tools let you craft cinematic stories at home.",
+    assistantAlt: "Idirak AI creative assistant",
+    enhanceAlt: "AI image enhancement preview",
+    videoAlt: "AI video generation preview",
+  },
+} as const;
 
 const Services: React.FC = () => {
   const { language } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const copy = servicesCopy[language];
+  const services = brainwaveServices[language];
+  const dir = language === "uy" ? "rtl" : "ltr";
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.play().catch(() => {
-        // Autoplay was prevented, will show paused state
-      });
-    }
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Reset video when switching between mobile/desktop
+    const syncVideoPlayback = () => {
+      if (!video) return;
+
+      if (motionQuery.matches) {
+        video.pause();
+        video.currentTime = 0;
+        return;
+      }
+
+      video.play().catch(() => {
+        // Autoplay was prevented, so the video remains on its first frame.
+      });
+    };
+
+    syncVideoPlayback();
+    motionQuery.addEventListener("change", syncVideoPlayback);
+
     let wasMobile = window.innerWidth < 768;
     const handleResize = () => {
       const isMobile = window.innerWidth < 768;
-      if (isMobile !== wasMobile && video) {
+      if (isMobile !== wasMobile && video && !motionQuery.matches) {
         video.currentTime = 0;
         video.play().catch(() => {});
         wasMobile = isMobile;
@@ -45,155 +114,168 @@ const Services: React.FC = () => {
     };
 
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      motionQuery.removeEventListener("change", syncVideoPlayback);
+    };
   }, []);
-  const copy = useMemo(
-    () =>
-      ({
-        uy: {
-          title: "ئىجادكارلار ئۈچۈن ياسالغان AI",
-          text: "سۈنئىي ئىدراك قوللىنىشچان پروگراممىلارنىڭ يوشۇرۇن كۈچىنى ئاچىدۇ",
-          aiTitle: "سۈنئ‍ىي ئىدراك",
-          aiText: "كۈچلۈك مەنبە سىزنىڭ خىزمىتىڭزگە ئاسانلىق يارىتىدۇ",
-          imageTitle: "رەسىم سۈزۈكلەشتۈرۈش",
-          imageText:
-            "غۇۋا، تۇتۇق رەسىملەرنى ئاسانلا يۇقىرى ئىنىقلىقتىكى رەسىمگە ئايلاندۇرالايسىز",
-          videoTitle: "ۋىدىئو ھاسىللىغۇچ",
-          videoText:
-            "ئەڭ كۈچلۈك ۋىدىئو تەھرىرلىگۈچ، سۈنئىي ئىدراكتا ھوللىۋود فىلىملىرىنى ئۆيىڭىزدىلا ئىشلىيەلەيسىز",
-        },
-        en: {
-          title: "AI built for creators",
-          text: "Reveal the hidden power of AI-enabled creative tools.",
-          aiTitle: "AI assistant",
-          aiText: "Powerful resources that work effortlessly for you.",
-          imageTitle: "Image enhancement",
-          imageText:
-            "Sharpen blurry shots into crisp, high-resolution visuals in one click.",
-          videoTitle: "Video generator",
-          videoText:
-            "Hollywood-level editing tools let you craft cinematic stories at home.",
-        },
-      })[language] || {
-        title: "ئىجادكارلار ئۈچۈن ياسالغان AI",
-        text: "سۈنئىي ئىدراك قوللىنىشچان پروگراممىلارنىڭ يوشۇرۇن كۈچىنى ئاچىدۇ",
-        aiTitle: "سۈنئ‍ىي ئىدراك",
-        aiText: "كۈچلۈك مەنبە سىزنىڭ خىزمىتىڭزگە ئاسانلىق يارىتىدۇ",
-        imageTitle: "رەسىم سۈزۈكلەشتۈرۈش",
-        imageText:
-          "غۇۋا، تۇتۇق رەسىملەرنى ئاسانلا يۇقىرى ئىنىقلىقتىكى رەسىمگە ئايلاندۇرالايسىز",
-        videoTitle: "ۋىدىئو ھاسىللىغۇچ",
-        videoText:
-          "ئەڭ كۈچلۈك ۋىدىئو تەھرىرلىگۈچ، سۈنئىي ئىدراكتا ھوللىۋود فىلىملىرىنى ئۆيىڭىزدىلا ئىشلىيەلەيسىز",
-      },
-    [language]
-  );
-
-  const services = useMemo(
-    () => brainwaveServices[language] || brainwaveServices.uy,
-    [language]
-  );
-  const dir = language === "uy" ? "rtl" : "ltr";
 
   return (
-    <Section className="overflow-hidden" id="how-to-use">
-      <div className="container">
+    <Section className={styles.section} id="how-to-use">
+      <div aria-hidden="true" className={`v2-neural-grid ${styles.grid}`} />
+      <div aria-hidden="true" className={`${styles.aurora} ${styles.auroraOne}`} />
+      <div aria-hidden="true" className={`${styles.aurora} ${styles.auroraTwo}`} />
+
+      <div className="container relative z-1">
         <Heading
+          className={styles.heading}
+          tag={copy.tag}
           title={<span className="services-title-sheen">{copy.title}</span>}
           text={copy.text}
         />
-        <div className="relative">
-          <div
-            className="relative z-1 mb-5 flex min-h-[32rem] items-end overflow-hidden rounded-3xl border border-n-1/10 bg-n-8 p-5 sm:min-h-[34rem] sm:items-center sm:p-8 lg:min-h-[36rem] lg:p-16 xl:min-h-[40rem] xl:p-20"
-            style={{ direction: dir }}
-          >
-            <div className="pointer-events-none absolute inset-0 h-full w-full">
-              <Image
-                className="h-full w-full object-contain object-top md:object-right"
-                width={1024}
-                height={1536}
-                alt="Smartest AI"
-                src={service1}
-              />
-            </div>
-            <div className="relative z-1 ms-auto w-full max-w-[19rem] rounded-2xl bg-n-8/70 p-4 backdrop-blur-md sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
-              <h4 className="h4 mb-4">{copy.aiTitle}</h4>
-              <p className="body-2 mb-[3rem] text-n-3">{copy.aiText}</p>
-              <ul className="body-2">
-                {services.map((item, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start py-4 border-t border-n-6"
-                  >
-                    <Image
-                      className="me-3 mt-0.5 shrink-0"
-                      width={24}
-                      height={24}
-                      src={check}
-                      alt="check"
-                    />
-                    <p>{item}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Generating className="absolute inset-x-4 bottom-4 border border-n-1 sm:inset-x-auto sm:left-1/2 sm:w-[24rem] sm:max-w-[calc(100%_-_2rem)] sm:-translate-x-1/2 lg:bottom-8" />
-          </div>
 
-          <div className="relative z-1 grid gap-5 lg:grid-cols-2">
-            <div className="relative min-h-[31rem] overflow-hidden rounded-3xl border border-n-1/10 sm:min-h-[36rem] lg:min-h-[39rem]">
-              <div className="absolute inset-0">
+        <div className={styles.scene}>
+          <article className={styles.heroCard}>
+            <span aria-hidden="true" className={`${styles.corner} ${styles.cornerTop}`} />
+            <span aria-hidden="true" className={`${styles.corner} ${styles.cornerBottom}`} />
+
+            <div className={styles.topbar}>
+              <div className={styles.brand}>
+                <span className={styles.brandIcon}>
+                  <CircuitBoard aria-hidden="true" className="h-4 w-4" />
+                </span>
+                <div dir={dir}>
+                  <p className={styles.brandName}>Idirak Intelligence</p>
+                  <p className={styles.brandMeta}>{copy.suite} · V2.0</p>
+                </div>
+              </div>
+
+              <div className={styles.online} dir={dir}>
+                <span className={styles.onlinePulse} aria-hidden="true">
+                  <span />
+                </span>
+                <span>{copy.online}</span>
+              </div>
+            </div>
+
+            <div className={styles.heroCanvas}>
+              <div className={styles.portraitPane}>
+                <div aria-hidden="true" className={styles.portraitHalo} />
+                <Image
+                  className={styles.portrait}
+                  width={1024}
+                  height={1536}
+                  alt={copy.assistantAlt}
+                  src={service1}
+                  sizes="(min-width: 1024px) 48vw, 100vw"
+                />
+                <div aria-hidden="true" className={styles.portraitFade} />
+                <div aria-hidden="true" className={styles.scanSweep} />
+
+                <div className={styles.visionHud} dir={dir}>
+                  <span className={styles.hudIcon}>
+                    <ScanLine aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                  <span>
+                    <small>{copy.visionSystem}</small>
+                    <strong>{copy.context}</strong>
+                  </span>
+                  <bdi>98.6%</bdi>
+                </div>
+              </div>
+
+              <div className={styles.copyPanel} dir={dir}>
+                <span className={styles.engineLabel}>
+                  <Bot aria-hidden="true" className="h-4 w-4" />
+                  {copy.engine}
+                </span>
+                <h3 className={styles.aiTitle}>
+                  {copy.aiTitle}
+                  <span aria-hidden="true" className={styles.titleSpark} />
+                </h3>
+                <p className={styles.aiText}>{copy.aiText}</p>
+
+                <ul className={styles.capabilities}>
+                  {services.map((item, index) => (
+                    <li key={item} className={styles.capability}>
+                      <span className={styles.checkIcon}>
+                        <Image width={18} height={18} src={check} alt="" />
+                      </span>
+                      <span>{item}</span>
+                      <bdi className={styles.capabilityIndex}>
+                        {String(index + 1).padStart(2, "0")}
+                      </bdi>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <Generating
+              className={`${styles.promptDock} absolute inset-x-4 bottom-5 border sm:inset-x-auto sm:left-1/2 sm:w-[28rem] sm:max-w-[calc(100%_-_2rem)] sm:-translate-x-1/2 lg:bottom-7`}
+            />
+          </article>
+
+          <div className={styles.cardGrid}>
+            <article className={styles.mediaCard}>
+              <div className={styles.mediaImage}>
                 <Image
                   src={service2}
                   className="h-full w-full object-cover"
                   width={630}
                   height={750}
-                  alt="AI robot"
+                  alt={copy.enhanceAlt}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                 />
               </div>
 
-              <div
-                className="absolute inset-0 flex flex-col justify-end bg-gradient-to-b from-n-8/0 to-n-8/90 p-5 sm:p-8 lg:p-15"
-                dir={dir}
-              >
-                <h4 className="h4 mb-4">{copy.imageTitle}</h4>
-                <p className="body-2 mb-[3rem] text-n-3">{copy.imageText}</p>
+              <div className={styles.mediaTopbar} aria-hidden="true">
+                <span className={styles.productBadge}>
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {copy.visionSystem}
+                </span>
+                <span className={styles.liveBadge}>
+                  <i /> LIVE
+                </span>
+              </div>
+
+              <div className={styles.mediaOverlay} dir={dir}>
+                <span className={styles.cardNumber}>01 / VISION</span>
+                <h3 className={styles.cardTitle}>{copy.imageTitle}</h3>
+                <p className={styles.cardText}>{copy.imageText}</p>
               </div>
               <PhotoChatMessage />
-            </div>
-            <div
-              className="overflow-hidden rounded-3xl bg-n-7 p-3 sm:p-4 lg:min-h-[46rem]"
-              dir={dir}
-            >
-              <div className="px-2 py-8 sm:px-4 sm:py-10 xl:px-8 xl:py-12">
-                <h4 className="h4 mb-4">
+            </article>
+
+            <article className={styles.motionCard} dir={dir}>
+              <div className={styles.motionHeader}>
+                <span className={styles.engineLabel}>
+                  <WandSparkles aria-hidden="true" className="h-4 w-4" />
+                  {copy.motionSystem}
+                </span>
+                <span className={styles.cardNumber}>02 / MOTION</span>
+
+                <h3 className={styles.cardTitle}>
                   <span className="ai-glow">{copy.videoTitle}</span>
-                </h4>
-                <p className="body-2 mb-[2rem] text-n-3">{copy.videoText}</p>
-                <ul className="flex items-center justify-between gap-2">
+                </h3>
+                <p className={styles.cardText}>{copy.videoText}</p>
+
+                <ul className={styles.iconRail} aria-hidden="true">
                   {brainwaveServicesIcons.map((item, index) => (
                     <li
-                      key={index}
-                      className={`rounded-2xl flex items-center justify-center ${index === 2 ? "w-[3rem] h-[3rem] p-0.25 bg-conic-gradient md:w-[4.5rem] md:h-[4.5rem]" : "flex w-10 h-10 bg-n-6 md:w-15 md:h-15"}`}
+                      key={item}
+                      className={`${styles.iconItem} ${index === 2 ? styles.iconActive : ""}`}
                     >
-                      <div
-                        className={
-                          index === 2
-                            ? "flex items-center justify-center w-full h-full bg-n-7 rounded-[1rem]"
-                            : ""
-                        }
-                      >
-                        <Image src={item} width={24} height={24} alt={item} />
-                      </div>
+                      <Image src={item} width={22} height={22} alt="" />
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="relative h-[17rem] overflow-hidden rounded-xl bg-n-8 sm:h-[20rem] md:h-[25rem]">
+              <div className={styles.videoShell}>
                 <video
                   ref={videoRef}
-                  className="w-full h-full object-cover"
+                  className="h-full w-full object-cover"
                   src={`${service3}?v=3`}
                   width={520}
                   height={400}
@@ -201,17 +283,17 @@ const Services: React.FC = () => {
                   loop
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   disablePictureInPicture
                   disableRemotePlayback
-                  aria-label="Cool Robot"
+                  aria-label={copy.videoAlt}
                 />
+                <span aria-hidden="true" className={styles.videoScan} />
                 <VideoChatMessage />
                 <VideoBar />
               </div>
-            </div>
+            </article>
           </div>
-          <Gradient />
         </div>
       </div>
     </Section>
