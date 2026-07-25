@@ -19,7 +19,7 @@ const DIRECTORY_GLOW_COLORS = ["#7c5cff", "#22d3ee", "#34d399"];
 const copy = {
   uy: {
     eyebrow: "مەھسۇلات مۇندەرىجىسى",
-    title: "بارلىق Idirak قوراللىرى بىر جايدا",
+    title: "بارلىق ئىدراك قوراللىرى بىر جايدا",
     description:
       "AI، تىل، مائارىپ، لايىھە، ئويۇن ۋە كۈندىلىك ئىشلار ئۈچۈن ياسالغان بارلىق مۇلازىمەتلەرنى ئىزدەڭ ۋە سۈزۈڭ.",
     search: "قورال، ئىقتىدار ياكى تۈر ئىزدەڭ...",
@@ -92,7 +92,7 @@ export default function Projects() {
 
   return (
     <section
-      id="projects"
+      id="products"
       className="relative overflow-hidden border-y border-n-1/10 bg-n-8 py-20 lg:py-28"
       dir={dir}
       aria-labelledby="tool-directory-title"

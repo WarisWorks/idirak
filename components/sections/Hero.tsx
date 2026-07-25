@@ -144,14 +144,20 @@ export default function Hero() {
           </div>
 
           <div className="relative mx-auto w-full max-w-[38rem] lg:mx-0">
+            {/* Orbit rings + corner accent dots */}
             <div
               aria-hidden="true"
               className="v2-hero-orbit v2-hero-orbit-one"
-            />
+            >
+              <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400/60 shadow-[0_0_6px_2px_rgba(139,92,246,0.5)]" />
+              <span className="absolute bottom-0 right-0 h-1 w-1 translate-x-1/2 translate-y-1/2 rounded-full bg-cyan-400/50" />
+            </div>
             <div
               aria-hidden="true"
               className="v2-hero-orbit v2-hero-orbit-two"
-            />
+            >
+              <span className="absolute right-0 top-1/2 h-1 w-1 translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/50 shadow-[0_0_4px_2px_rgba(52,211,153,0.4)]" />
+            </div>
 
             <div className="v2-command-center">
               <div className="flex items-center justify-between border-b border-n-1/10 px-5 py-4">
@@ -218,11 +224,25 @@ export default function Hero() {
                 <div className="mt-5 flex items-center gap-3 rounded-2xl border border-color-1/20 bg-color-1/5 px-4 py-3">
                   <span className="v2-ai-loader" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-medium text-n-2">
-                      {content.processing}
-                    </p>
+                    <div className="flex items-center justify-between">
+                      <p className="truncate text-xs font-medium text-n-2">
+                        {content.processing}
+                      </p>
+                      <span className="font-code text-[0.6rem] text-color-1 opacity-80 tabular-nums">
+                        {language === "uy" ? "٪٧٤" : "74%"}
+                      </span>
+                    </div>
                     <div className="mt-2 h-1 overflow-hidden rounded-full bg-n-1/10">
                       <div className="v2-progress-line h-full rounded-full" />
+                    </div>
+                    <div className="mt-2 flex gap-1" aria-hidden="true">
+                      {Array.from({ length: 8 }).map((_, i) => (
+                        <span
+                          key={i}
+                          className="h-0.5 flex-1 rounded-full bg-color-1/30"
+                          style={{ opacity: i < 6 ? 1 : 0.25 }}
+                        />
+                      ))}
                     </div>
                   </div>
                   <AudioLines
@@ -246,6 +266,13 @@ export default function Hero() {
                 className="h-4 w-4 text-violet-500 dark:text-violet-300"
               />
               <span>ASR · TTS</span>
+            </div>
+            <div className="v2-floating-chip start-1/2 -translate-x-1/2 -top-4 sm:-top-6">
+              <Network
+                aria-hidden="true"
+                className="h-4 w-4 text-emerald-500 dark:text-emerald-300"
+              />
+              <span>NLP · AI</span>
             </div>
           </div>
         </div>

@@ -2308,3 +2308,194 @@ blockquote,
     box-shadow: none;
   }
 }
+
+
+/* ===================================================================
+   AI DARK MODE — deep space aesthetic with neon accents
+   =================================================================== */
+
+/* Body: multi-point violet/cyan glow behind the page */
+html.dark body {
+  background:
+    radial-gradient(ellipse 65% 52% at 8% -6%,  rgb(108 78 238 / 0.15), transparent),
+    radial-gradient(ellipse 48% 38% at 93% 108%, rgb(62  91 224 / 0.10), transparent),
+    radial-gradient(ellipse 80% 60% at 50%  55%, rgb(54 216 255 / 0.025), transparent),
+    rgb(var(--n-8));
+}
+
+/* Neural grid — tinted violet so it reads as a circuit lattice */
+html.dark .v2-neural-grid {
+  background-image:
+    linear-gradient(rgb(var(--accent-violet) / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent-violet) / 0.055) 1px, transparent 1px),
+    radial-gradient(circle, rgb(var(--accent-violet) / 0.28) 1px, transparent 1.5px);
+  opacity: 1;
+}
+
+/* Auroras — more vibrant */
+html.dark .v2-aurora            { opacity: 0.5; }
+html.dark .v2-aurora-one        { background: radial-gradient(ellipse at center, rgb(108 78 238 / 0.62), rgb(var(--accent-violet) / 0.2) 80%); }
+html.dark .v2-aurora-two        { background: radial-gradient(ellipse at center, rgb(54 216 255 / 0.42), rgb(var(--accent-blue)    / 0.16) 80%); }
+
+/* Orbit rings — slow counter-rotation */
+@keyframes v2-orbit-cw  { to { transform: rotate( 360deg); } }
+@keyframes v2-orbit-ccw { to { transform: rotate(-360deg); } }
+
+html.dark .v2-hero-orbit-one {
+  border-color: rgb(var(--accent-violet) / 0.2);
+  box-shadow: 0 0 40px rgb(var(--accent-violet) / 0.06);
+  animation: v2-orbit-cw 38s linear infinite;
+}
+html.dark .v2-hero-orbit-two {
+  border-color: rgb(54 216 255 / 0.16);
+  box-shadow: 0 0 30px rgb(54 216 255 / 0.05);
+  animation: v2-orbit-ccw 55s linear infinite;
+}
+
+/* Gradient headline text — brighter, faster cycle */
+html.dark .v2-gradient-text {
+  background: linear-gradient(110deg, rgb(188 152 255), rgb(100 225 255), rgb(80 228 185), rgb(188 152 255));
+  background-size: 220% auto;
+  background-clip: text;
+  color: transparent;
+  animation: v2-gradient-flow 5.5s linear infinite;
+  filter: brightness(1.12);
+}
+
+/* Command center — deep glass with violet halo */
+html.dark .v2-command-center {
+  background: linear-gradient(145deg, rgb(17 22 33 / 0.97), rgb(9 11 19 / 0.94));
+  box-shadow:
+    0 48px 130px rgb(0 0 0 / 0.62),
+    0 0  90px rgb(var(--accent-violet) / 0.11),
+    inset 0 1px rgb(255 255 255 / 0.06);
+}
+
+/* Tool & ecosystem icon: gradient fill + glow ring */
+html.dark .v2-tool-icon,
+html.dark .v2-ecosystem-icon {
+  background: linear-gradient(135deg, rgb(var(--accent-violet) / 0.24), rgb(var(--accent-blue) / 0.12));
+  border-color: rgb(var(--accent-violet) / 0.34);
+  box-shadow: 0 0 20px rgb(var(--accent-violet) / 0.28), inset 0 1px rgb(255 255 255 / 0.1);
+  color: rgb(188 150 255);
+}
+
+/* Eyebrow pill: glowing violet border */
+html.dark .v2-eyebrow {
+  border-color: rgb(var(--accent-violet) / 0.38);
+  background: rgb(var(--accent-violet) / 0.14);
+  box-shadow: 0 0 28px rgb(var(--accent-violet) / 0.16), inset 0 1px rgb(255 255 255 / 0.08);
+  color: rgb(190 155 255);
+}
+
+/* Kicker labels: subtle violet glow */
+html.dark .v2-kicker { color: rgb(var(--accent-violet) / 0.88); }
+
+/* Primary CTA: neon glow */
+html.dark .v2-primary-button {
+  box-shadow:
+    0 0  24px rgb(var(--accent-violet) / 0.36),
+    0 12px 30px rgb(var(--accent-violet) / 0.26),
+    inset 0 1px rgb(255 255 255 / 0.22);
+}
+html.dark .v2-primary-button:hover {
+  box-shadow:
+    0 0  38px rgb(var(--accent-violet) / 0.56),
+    0 16px 38px rgb(var(--accent-violet) / 0.38),
+    inset 0 1px rgb(255 255 255 / 0.26);
+}
+
+/* Floating chips: near-black with neon fringe */
+html.dark .v2-floating-chip {
+  background: rgb(7 8 13 / 0.91);
+  border-color: rgb(var(--accent-violet) / 0.26);
+  box-shadow:
+    0 18px 50px rgb(0 0 0 / 0.48),
+    0 0   22px rgb(var(--accent-violet) / 0.14),
+    inset 0 1px rgb(255 255 255 / 0.06);
+}
+
+/* Filter chip selected */
+html.dark .v2-filter-chip-active {
+  background: rgb(var(--accent-violet) / 0.2);
+  border-color: rgb(var(--accent-violet) / 0.46);
+  box-shadow: 0 0 14px rgb(var(--accent-violet) / 0.18);
+}
+
+/* "New" badge: brighter emerald glow */
+html.dark .v2-new-badge {
+  border-color: rgb(22 184 166 / 0.42);
+  background: rgb(22 184 166 / 0.15);
+  box-shadow: 0 0 12px rgb(22 184 166 / 0.2);
+  color: rgb(52 211 153);
+}
+
+/* Logo mark: stronger violet halo */
+html.dark .v2-logo-mark {
+  background: linear-gradient(145deg, rgb(var(--accent-violet) / 0.34), rgb(var(--n-7) / 0.9));
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 0.14),
+    0 0  26px rgb(var(--accent-violet) / 0.26),
+    0 12px 32px rgb(var(--accent-violet) / 0.22);
+  color: rgb(188 152 255);
+}
+
+/* Header when scrolled: darker plate + subtle neon top edge */
+html.dark .v2-header-scrolled {
+  background: rgb(7 8 13 / 0.91);
+  border-color: rgb(var(--accent-violet) / 0.12);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.48), 0 0 0 1px rgb(var(--accent-violet) / 0.06);
+}
+
+/* Ecosystem & model card hover: stronger violet lift */
+html.dark .v2-ecosystem-card:hover {
+  border-color: rgb(var(--accent-violet) / 0.46);
+  box-shadow:
+    0 28px 70px rgb(var(--accent-violet) / 0.18),
+    inset 0 1px rgb(255 255 255 / 0.07);
+}
+html.dark .v2-model-card:hover {
+  border-color: rgb(var(--accent-violet) / 0.42);
+  box-shadow:
+    0 28px 80px rgb(var(--accent-violet) / 0.15),
+    inset 0 1px rgb(255 255 255 / 0.06);
+}
+
+/* AI spinner + progress bar: neon glow */
+html.dark .v2-ai-loader  { box-shadow: 0 0 10px rgb(var(--accent-violet) / 0.55); }
+html.dark .v2-progress-line { box-shadow: 0 0 14px rgb(var(--accent-violet) / 0.55); }
+
+/* Core rings: stronger */
+html.dark .v2-core-rings {
+  border-color: rgb(var(--accent-violet) / 0.24);
+  box-shadow:
+    0 0 0 2rem rgb(var(--accent-violet) / 0.05),
+    0 0 0 4rem rgb(54 216 255 / 0.03);
+}
+
+/* Directory search focus: neon ring */
+html.dark .v2-directory-search-wrap:focus-within {
+  border-color: rgb(var(--accent-violet) / 0.56);
+  box-shadow:
+    0 0 0 3px rgb(var(--accent-violet) / 0.13),
+    0 0  24px rgb(var(--accent-violet) / 0.12);
+}
+
+/* Search trigger dark */
+html.dark .v2-search-trigger {
+  background: rgb(var(--n-7) / 0.82);
+  border-color: rgb(var(--n-1) / 0.12);
+}
+
+/* Mobile nav dark: subtle violet tint */
+html.dark .v2-mobile-nav {
+  background:
+    linear-gradient(rgb(7 8 13 / 0.97), rgb(7 8 13 / 0.99)),
+    url("/assets/v2/atlas-grid.svg");
+}
+
+/* Stat counter numbers: faint glow */
+html.dark [aria-label] .tabular-nums,
+html.dark .tabular-nums {
+  text-shadow: 0 0 22px rgb(var(--accent-violet) / 0.22);
+}

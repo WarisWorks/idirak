@@ -257,9 +257,7 @@ export default function HomePage() {
         <main>
           <Hero />
           <AIEcosystem />
-          <div id="products">
-            <Benefits />
-          </div>
+          <Benefits />
           <AIModels />
           <Stats />
           <Collaboration />
