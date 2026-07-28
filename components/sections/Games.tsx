@@ -30,6 +30,7 @@ const gameThemes: Record<
   45: { start: "#059669", end: "#84cc16", rgb: "52 211 153" },
   58: { start: "#d97706", end: "#facc15", rgb: "250 204 21" },
   63: { start: "#7c3aed", end: "#4f46e5", rgb: "139 92 246" },
+  76: { start: "#0f766e", end: "#facc15", rgb: "45 212 191" },
 };
 
 const defaultTheme = {

@@ -357,6 +357,7 @@ export const roadmap: Record<Language, RoadmapItem[]> = {
         { title: "تېپىڭ", url: "https://tap.idirak.com/" },
         { title: "رېتىم", url: "https://retim.idirak.com/" },
         { title: "يىلان", url: "https://yilan.idirak.com/" },
+        { title: "مەيدان سوقۇش ئويۇنى", url: "https://meydan.idirak.com/" },
       ],
     },
     {
@@ -402,6 +403,7 @@ export const roadmap: Record<Language, RoadmapItem[]> = {
         { title: "Heads Up!", url: "https://tap.idirak.com/" },
         { title: "Image Game", url: "https://retim.idirak.com/" },
         { title: "Snake", url: "https://yilan.idirak.com/" },
+        { title: "Meydan Battle Game", url: "https://meydan.idirak.com/" },
       ],
     },
     {
@@ -1188,5 +1190,16 @@ export const tools: Tool[] = [
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
     isNew: true,
   },
+  {
+    id: 76,
+    name: { uy: "مەيدان سوقۇش ئويۇنى", en: "Meydan Battle Game" },
+    description: {
+      uy: "ئۈچ قەۋەتلىك يىپەك شەھەرچىسىدىكى رەڭ مۇسابىقىسى",
+      en: "A colorful battle in a three-level Silk City.",
+    },
+    url: "https://meydan.idirak.com/",
+    icon: Sword,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
+    isNew: true,
+  },
 ];
-
