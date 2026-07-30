@@ -4,8 +4,13 @@ import { useMemo } from "react";
 import Image from "next/image";
 import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
+import RadialOrbitalTimeline, {
+  type OrbitalItem,
+  type OrbitalStatus,
+} from "@/components/ui/RadialOrbitalTimeline";
 import { LeftCurve, RightCurve } from "@/components/design/Collaboration";
 import { useLanguage } from "@/lib/i18n/context";
+import { projectRegistry } from "@/lib/project-registry";
 import {
   brainwaveSymbol,
   check,
@@ -20,6 +25,12 @@ const orbitTools = ORBIT_TOOL_IDS.map((id) => tools.find((tool) => tool.id === i
   (tool): tool is (typeof tools)[number] => Boolean(tool)
 );
 
+function getOrbitStatus(toolId: number): OrbitalStatus {
+  const status = projectRegistry.find((project) => project.id === toolId)?.status;
+
+  return status === "beta" ? "beta" : status === "active" ? "active" : "paused";
+}
+
 const Collaboration: React.FC = () => {
   const { language } = useLanguage();
   const dir = language === "uy" ? "rtl" : "ltr";
@@ -31,19 +42,54 @@ const Collaboration: React.FC = () => {
           button: "بارلىق قوراللارنى كۆرۈش",
           content: collabContent.uy,
           text: collabText.uy,
+          hint: "قورال بەلگىسىنى بېسىپ چۈشەندۈرۈشىنى كۆرۈڭ",
+          related: "باغلانغان قوراللار",
+          cta: "قورالنى ئېچىش",
+          close: "تاقاش",
+          status: { active: "ئاكتىپ", beta: "سىناق", paused: "توختىتىلغان" },
         },
         en: {
           title: "One engine. Every idirak tool.",
           button: "Browse all tools",
           content: collabContent.en,
           text: collabText.en,
+          hint: "Tap a tool to read what it does",
+          related: "Connected tools",
+          cta: "Open tool",
+          close: "Close",
+          status: { active: "Active", beta: "Beta", paused: "Paused" },
         },
       })[language] || {
         title: "بىر مۇھەررىك. بەشلا ئىدراك قورالى.",
         button: "بارلىق قوراللارنى كۆرۈش",
         content: collabContent.uy,
         text: collabText.uy,
+        hint: "قورال بەلگىسىنى بېسىپ چۈشەندۈرۈشىنى كۆرۈڭ",
+        related: "باغلانغان قوراللار",
+        cta: "قورالنى ئېچىش",
+        close: "تاقاش",
+        status: { active: "ئاكتىپ", beta: "سىناق", paused: "توختىتىلغان" },
       },
+    [language]
+  );
+
+  const orbitItems = useMemo<OrbitalItem[]>(
+    () =>
+      orbitTools.map((tool, index) => {
+        const previous = orbitTools[(index - 1 + orbitTools.length) % orbitTools.length];
+        const next = orbitTools[(index + 1) % orbitTools.length];
+
+        return {
+          id: tool.id,
+          title: tool.name[language] || tool.name.uy,
+          category: tool.category.label[language] || tool.category.label.uy,
+          content: tool.description[language] || tool.description.uy,
+          icon: tool.icon,
+          url: tool.url,
+          status: getOrbitStatus(tool.id),
+          relatedIds: [previous.id, next.id].filter((id) => id !== tool.id),
+        };
+      }),
     [language]
   );
 
@@ -79,50 +125,28 @@ const Collaboration: React.FC = () => {
           <p className="body-2 mx-auto mb-10 max-w-[30rem] text-n-4 md:mb-14 lg:mb-20">
             {copy.text}
           </p>
-          <div
-            className="relative mx-auto flex aspect-square w-[min(100%,22rem)] border border-n-6 rounded-full scale-[0.82] sm:scale-90 md:scale-100"
-          >
-            <div className="m-auto flex aspect-square w-[68%] border border-n-6 rounded-full">
-              <div className="m-auto aspect-square w-[27%] max-w-[6rem] p-[0.2rem] bg-conic-gradient rounded-full">
-                <div className="flex items-center justify-center w-full h-full bg-n-8 rounded-full">
-                  <Image
-                    src={brainwaveSymbol}
-                    width={48}
-                    height={48}
-                    alt="Idirak"
-                  />
+          <div className="relative mx-auto w-[min(100%,26rem)]">
+            <RadialOrbitalTimeline
+              items={orbitItems}
+              relatedLabel={copy.related}
+              ctaLabel={copy.cta}
+              closeLabel={copy.close}
+              statusLabels={copy.status}
+              hub={
+                <div className="aspect-square w-[4.5rem] rounded-full bg-conic-gradient p-[0.2rem]">
+                  <div className="flex h-full w-full items-center justify-center rounded-full bg-n-8">
+                    <Image
+                      src={brainwaveSymbol}
+                      width={48}
+                      height={48}
+                      alt="Idirak"
+                    />
+                  </div>
                 </div>
-              </div>
-            </div>
-            <ul>
-              {orbitTools.map((tool, index) => {
-                const angle = (360 / orbitTools.length) * index;
-                const name = tool.name[language] || tool.name.uy;
-                const Icon = tool.icon;
-                return (
-                  <li
-                    key={tool.id}
-                    className="absolute top-0 left-1/2 h-1/2 -ml-[1.6rem] origin-bottom"
-                    style={{ transform: `rotate(${angle}deg)` }}
-                  >
-                    <a
-                      href={tool.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={name}
-                      className="group/orbit relative -top-[1.6rem] flex h-[3.2rem] w-[3.2rem] items-center justify-center rounded-xl border border-n-1/15 bg-n-7 text-color-1 transition hover:scale-110 hover:border-color-1/40"
-                      style={{ transform: `rotate(-${angle}deg)` }}
-                    >
-                      <Icon
-                        aria-hidden="true"
-                        className="h-5 w-5 transition group-hover/orbit:scale-110"
-                      />
-                      <span className="sr-only">{name}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+              }
+            />
+
+            <p className="mt-6 text-center text-xs text-n-4">{copy.hint}</p>
 
             <LeftCurve />
             <RightCurve />
