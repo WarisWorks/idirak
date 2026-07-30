@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
+import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Uyghur AI - Artificial Intelligence for Uyghur Language | Idirak",
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
     "سۈنئىي ئىدراك",
   ],
   alternates: {
-    canonical: "https://idirak.com/uyghur-ai",
+    canonical: absoluteUrl("/uyghur-ai"),
   },
   openGraph: {
     title: "Uyghur AI - Artificial Intelligence for Uyghur Language",
     description:
       "Discover cutting-edge Uyghur AI tools: translation, voice recognition, OCR, and AI chat. The leading platform for Uyghur artificial intelligence.",
-    url: "https://idirak.com/uyghur-ai",
+    url: absoluteUrl("/uyghur-ai"),
   },
 };
 
@@ -268,7 +269,7 @@ export default function UyghurAIPage() {
               </li>
               <li>
                 <Link
-                  href="/"
+                  href="/en"
                   className="inline-block px-6 py-3 bg-color-1 text-n-8 rounded-lg hover:bg-color-1/90 transition-colors"
                 >
                   Idirak Homepage

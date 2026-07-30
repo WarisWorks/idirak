@@ -1,4 +1,5 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -31,7 +32,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/_next/"],
       },
     ],
-    sitemap: "https://idirak.com/sitemap.xml",
-    host: "https://idirak.com",
+    sitemap: `${CANONICAL_SITE_ORIGIN}/sitemap.xml`,
+    host: CANONICAL_SITE_ORIGIN,
   };
 }

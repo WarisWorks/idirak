@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
-import { absoluteUrl } from "@/lib/seo";
+import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
 import ToolView from "./ToolView";
 
 interface Props {
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: "https://idirak.com/og-image.svg",
+          url: absoluteUrl("/og-image.svg"),
           width: 1200,
           height: 630,
           alt: tool.name.en,
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["https://idirak.com/og-image.svg"],
+      images: [absoluteUrl("/og-image.svg")],
     },
   };
 }
@@ -98,11 +98,15 @@ export default async function ToolPage({ params }: Props) {
     applicationCategory: tool.category.label.en,
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    isPartOf: { "@type": "WebSite", name: "Idirak", url: "https://idirak.com" },
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Idirak",
+      url: DEFAULT_HOMEPAGE_URL,
+    },
     author: {
       "@type": "Organization",
       name: "Idirak",
-      url: "https://idirak.com",
+      url: DEFAULT_HOMEPAGE_URL,
     },
   };
 
@@ -110,8 +114,18 @@ export default async function ToolPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Idirak", item: "https://idirak.com/" },
-      { "@type": "ListItem", position: 2, name: "Tools", item: "https://idirak.com/#projects" },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Idirak",
+        item: DEFAULT_HOMEPAGE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Tools",
+        item: `${DEFAULT_HOMEPAGE_URL}#products`,
+      },
       {
         "@type": "ListItem",
         position: 3,

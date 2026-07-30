@@ -3,10 +3,17 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Shield, ChevronRight, Lock, Eye, Server } from "lucide-react";
+import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — idirak.com",
   description: "Privacy policies for idirak.com projects and services",
+  alternates: { canonical: absoluteUrl("/privacy") },
+  openGraph: {
+    title: "Idirak Privacy Center",
+    description: "Privacy policies for idirak.com projects and services",
+    url: absoluteUrl("/privacy"),
+  },
 };
 
 const projects = [

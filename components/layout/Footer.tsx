@@ -8,6 +8,7 @@ import {
   Youtube,
   type LucideIcon,
 } from "lucide-react";
+import { DEFAULT_HOMEPAGE_URL } from "@/lib/seo";
 
 type FooterLink = {
   label: string;
@@ -33,7 +34,7 @@ const footerLinks: FooterLink[] = [
   },
   {
     label: "Idirak website",
-    href: "https://idirak.com",
+    href: DEFAULT_HOMEPAGE_URL,
     icon: Globe2,
   },
   {

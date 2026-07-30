@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import NamazPrivacy from "./NamazPrivacy";
+import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Uyghur Prayer Times Privacy Policy",
   description:
     "Privacy policy for the Uyghur Prayer Times Chrome extension, available in Uyghur and English.",
-  alternates: { canonical: "https://idirak.com/privacy/namaztime" },
+  alternates: { canonical: absoluteUrl("/privacy/namaztime") },
+  openGraph: {
+    title: "Uyghur Prayer Times Privacy Policy",
+    description:
+      "Privacy policy for the Uyghur Prayer Times Chrome extension.",
+    url: absoluteUrl("/privacy/namaztime"),
+  },
 };
 
 export default function NamazPrivacyPage() {

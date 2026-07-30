@@ -65,11 +65,17 @@ export default function ToolView({
         {/* Breadcrumb */}
         <ScrollReveal>
           <nav className="mb-10 flex items-center gap-2 text-sm text-n-4">
-            <Link href="/" className="hover:text-n-1 transition-colors">
+            <Link
+              href={language === "uy" ? "/ug" : "/en"}
+              className="hover:text-n-1 transition-colors"
+            >
               Idirak
             </Link>
             <span className="opacity-40">/</span>
-            <Link href="/#projects" className="hover:text-n-1 transition-colors">
+            <Link
+              href={`${language === "uy" ? "/ug" : "/en"}#products`}
+              className="hover:text-n-1 transition-colors"
+            >
               {copy.back}
             </Link>
             <span className="opacity-40">/</span>

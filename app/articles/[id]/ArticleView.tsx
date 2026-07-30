@@ -104,7 +104,13 @@ export default function ArticleView({
         <div className="container relative py-8 sm:py-14">
           <ScrollReveal>
             <nav className="mb-7 flex items-center gap-2 text-sm text-n-4">
-              <Link href="/" className="transition-colors hover:text-n-1">Idirak</Link><span>/</span>
+              <Link
+                href={language === "uy" ? "/ug" : "/en"}
+                className="transition-colors hover:text-n-1"
+              >
+                Idirak
+              </Link>
+              <span>/</span>
               <Link href="/articles" className="transition-colors hover:text-n-1">{copy.back}</Link>
             </nav>
             <div className="grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-end">

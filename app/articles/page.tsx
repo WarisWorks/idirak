@@ -4,6 +4,11 @@ import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
+import {
+  DEFAULT_HOMEPAGE_URL,
+  SITE_URL,
+  absoluteUrl,
+} from "@/lib/seo";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Section from "@/components/ui/Section";
@@ -46,8 +51,7 @@ interface ArticleTheme {
 }
 
 const articles = articleIndex as ArticleData[];
-const SITE_URL = "https://idirak.com";
-const ARTICLES_URL = "https://idirak.com/articles";
+const ARTICLES_URL = absoluteUrl("/articles");
 
 const articlesCollectionJsonLd = {
   "@context": "https://schema.org",
@@ -61,7 +65,7 @@ const articlesCollectionJsonLd = {
   isPartOf: {
     "@type": "WebSite",
     name: "Idirak",
-    url: "https://idirak.com",
+    url: DEFAULT_HOMEPAGE_URL,
   },
   mainEntity: {
     "@type": "ItemList",
@@ -97,7 +101,7 @@ const articlesBreadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "Idirak",
-      item: "https://idirak.com/",
+      item: DEFAULT_HOMEPAGE_URL,
     },
     {
       "@type": "ListItem",

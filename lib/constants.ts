@@ -123,12 +123,6 @@ export const recording03 = "/assets/recording-03.svg";
 export const searchMd = "/assets/search-md.svg";
 export const sliders04 = "/assets/sliders-04.svg";
 
-export const discord = "/assets/collaboration/discord.png";
-export const framer = "/assets/collaboration/framer.png";
-export const photoshop = "/assets/collaboration/photoshop.png";
-export const protopie = "/assets/collaboration/protopie.png";
-export const raindrop = "/assets/collaboration/raindrop.png";
-
 export const notification2 = "/assets/notification/image-2.png";
 export const notification3 = "/assets/notification/image-3.png";
 export const notification4 = "/assets/notification/image-4.png";
@@ -158,9 +152,7 @@ export const brainwaveSymbol = "/assets/brainwave-symbol.svg";
 export const lines = "/assets/pricing/lines.svg";
 export const stars = "/assets/pricing/stars.svg";
 export const smallSphere = "/assets/4-small.png";
-export const grid = "/assets/grid.png";
 export const check = "/assets/check.svg";
-export const check2 = "/assets/check-02.svg";
 export const loading = "/assets/loading.png";
 export const notification1 = "/assets/notification/image-1.png";
 export const service1 = "/assets/services/service-1.png";
@@ -427,30 +419,22 @@ export const roadmap: Record<Language, RoadmapItem[]> = {
 
 // Collaboration
 export const collabText: Record<Language, string> = {
-  uy: "ئىدراكلاشقان ۋە بىخەتەرلىكى كۈچلۈك دىتال بىلەن ھەر ساھەدىكى سۇپىلار بىلەن بىمالال بىرلەشتۈرۈپ ئىشلىتەلەيسىز،سىزنىڭ ئەڭ ياخشى خىزمەت ياردەمچىڭىز بولالايدۇ .",
-  en: "Seamlessly integrate with platforms in any industry through secure intelligent software—your most reliable teammate.",
+  uy: "خاتىرە، AI OCR، تېكىستنى ئاۋازغا ئايلاندۇرۇش، ياردەمچى ئاگېنت قۇرغۇچ ۋە AI پاراڭ — ھەممىسى ئوخشاش ئۇيغۇرچە تىل مۇھەررىكى ئۈستىگە قۇرۇلغان، شۇڭا بىر قورالدا ئۆگەنگىنىڭىز باشقىلىرىدا بىكار كەتمەيدۇ.",
+  en: "Notes, AI OCR, text-to-speech, the Yardem agent builder, and AI chat all run on the same Uyghur-language engine — what you learn in one tool carries over to the rest.",
 };
 
 export const collabContent: Record<Language, { id: string; title: string; text?: string }[]> = {
   uy: [
-    { id: "0", title: "قولاي بىرىكتۈرۈش", text: collabText.uy },
-    { id: "1", title: "ئىدراكلاشقان" },
-    { id: "2", title: "بىخەتەرلىكى كۈچلۈك" },
+    { id: "0", title: "بىر مۇھەررىك، بەش قورال", text: collabText.uy },
+    { id: "1", title: "ئۇيغۇرچىگە ئالاھىدە مۆلچەرلەنگەن" },
+    { id: "2", title: "توختىماي كېڭىيىۋاتىدۇ" },
   ],
   en: [
-    { id: "0", title: "Easy Integration", text: collabText.en },
-    { id: "1", title: "Smart" },
-    { id: "2", title: "Secure" },
+    { id: "0", title: "One engine, five tools", text: collabText.en },
+    { id: "1", title: "Purpose-built for Uyghur" },
+    { id: "2", title: "Always expanding" },
   ],
 };
-
-export const collabApps = [
-  { id: "0", title: "Discord", icon: discord, width: 48, height: 40 },
-  { id: "1", title: "Photoshop", icon: photoshop, width: 46, height: 46 },
-  { id: "2", title: "Protopie", icon: protopie, width: 46, height: 46 },
-  { id: "3", title: "Framer", icon: framer, width: 38, height: 46 },
-  { id: "4", title: "Raindrop", icon: raindrop, width: 50, height: 44 },
-];
 
 // Integrations
 export const integrations: Record<Language, Integration[]> = {
@@ -620,7 +604,7 @@ export const tools: Tool[] = [
     id: 68,
     name: { uy: "OCR - تېكىست ئاجرىتىش", en: "AI OCR" },
     description: { uy: "سۈنئىي ئەقىل ئارقىلىق رەسىم ۋە PDF دىن تېكىست ئاجرىتىش. 18 دىن ئارتۇق تىلنى قوللايدۇ.", en: "Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur." },
-    url: "https://aicor.idirak.com/",
+    url: "https://aiocr.idirak.com/",
     icon: ScanText,
     category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
     isNew: true,

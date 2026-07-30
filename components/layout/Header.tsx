@@ -44,7 +44,10 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const { language, toggleLanguage, dir } = useLanguage();
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
+  const isLocalizedHomePage = pathname === "/en" || pathname === "/ug";
+  const isHomePage = pathname === "/" || isLocalizedHomePage;
+  const localeHomePath = language === "uy" ? "/ug" : "/en";
+  const alternateLocalePath = language === "uy" ? "/en" : "/ug";
   const items = useMemo(() => navigation[language], [language]);
 
   useEffect(() => {
@@ -62,11 +65,12 @@ export default function Header() {
   }, [menuOpen]);
 
   useEffect(() => {
-    setMenuOpen(false);
+    const frame = window.requestAnimationFrame(() => setMenuOpen(false));
+    return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
 
   const hrefFor = (url: string) => {
-    if (url.startsWith("#") && !isHomePage) return `/${url}`;
+    if (url.startsWith("#") && !isHomePage) return `${localeHomePath}${url}`;
     return url;
   };
 
@@ -85,7 +89,7 @@ export default function Header() {
         <div className="container v2-header-inner flex items-center gap-2 sm:gap-3">
           {!isHomePage && (
             <Link
-              href="/"
+              href={localeHomePath}
               className="v2-icon-button v2-header-action shrink-0"
               aria-label={language === "uy" ? "باش بەت" : "Home"}
             >
@@ -97,7 +101,7 @@ export default function Header() {
           )}
 
           <Link
-            href="/"
+            href={localeHomePath}
             className="group flex min-w-0 items-center gap-2 sm:gap-3"
             aria-label="Idirak home"
           >
@@ -157,18 +161,33 @@ export default function Header() {
 
             <ThemeToggle className="v2-desktop-header-control v2-header-action" />
 
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              className="v2-language-button v2-desktop-header-control"
-              aria-label={
-                language === "uy"
-                  ? "Switch to English"
-                  : "ئۇيغۇرچىغا ئالماشتۇرۇش"
-              }
-            >
-              {language === "uy" ? "EN" : "ئۇيغۇرچە"}
-            </button>
+            {isLocalizedHomePage ? (
+              <Link
+                href={alternateLocalePath}
+                hrefLang={language === "uy" ? "en" : "ug"}
+                className="v2-language-button v2-desktop-header-control"
+                aria-label={
+                  language === "uy"
+                    ? "Switch to English"
+                    : "ئۇيغۇرچىغا ئالماشتۇرۇش"
+                }
+              >
+                {language === "uy" ? "EN" : "ئۇيغۇرچە"}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                className="v2-language-button v2-desktop-header-control"
+                aria-label={
+                  language === "uy"
+                    ? "Switch to English"
+                    : "ئۇيغۇرچىغا ئالماشتۇرۇش"
+                }
+              >
+                {language === "uy" ? "EN" : "ئۇيغۇرچە"}
+              </button>
+            )}
 
             <Link
               href="https://zaman.idirak.com"
@@ -250,13 +269,24 @@ export default function Header() {
               <Sparkles aria-hidden="true" className="h-4 w-4" />
               {language === "uy" ? "زامان" : "Zaman"}
             </Link>
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              className="v2-mobile-utility-button"
-            >
-              {language === "uy" ? "English" : "ئۇيغۇرچە"}
-            </button>
+            {isLocalizedHomePage ? (
+              <Link
+                href={alternateLocalePath}
+                hrefLang={language === "uy" ? "en" : "ug"}
+                onClick={closeMenu}
+                className="v2-mobile-utility-button"
+              >
+                {language === "uy" ? "English" : "ئۇيغۇرچە"}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                className="v2-mobile-utility-button"
+              >
+                {language === "uy" ? "English" : "ئۇيغۇرچە"}
+              </button>
+            )}
             <ThemeToggle
               className="v2-mobile-utility-button"
               showLabel

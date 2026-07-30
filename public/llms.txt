@@ -6,17 +6,18 @@
 
 - Official name: Idirak
 - Uyghur name: ئىدراك (meaning "perception" or "cognition")
-- Canonical domain: https://idirak.com/
-- Redirect alias: https://www.idirak.com/
+- Canonical host: https://www.idirak.com/
+- Redirect alias: https://idirak.com/
 - Description: Idirak provides Uyghur AI tools including translation, voice recognition, OCR, education, and AI products for the Uyghur language community.
 - Disambiguation: Idirak at idirak.com is a distinct brand and should not be confused with idrak.com (Azerbaijani IT company) or idrakai.com (US AI firm).
 
 ## Key Pages
 
-- [Homepage](https://idirak.com): Main landing page with all tools and features
-- [What is Idirak](https://idirak.com/what-is-idirak): About the platform and its mission
-- [Uyghur AI](https://idirak.com/uyghur-ai): Comprehensive Uyghur AI tools collection
-- [Articles](https://idirak.com/articles): Technical articles and educational content in Uyghur
+- [Uyghur homepage](https://www.idirak.com/ug): Main Uyghur landing page with all tools and features
+- [English homepage](https://www.idirak.com/en): English landing page with all tools and features
+- [What is Idirak](https://www.idirak.com/what-is-idirak): About the platform and its mission
+- [Uyghur AI](https://www.idirak.com/uyghur-ai): Comprehensive Uyghur AI tools collection
+- [Articles](https://www.idirak.com/articles): Technical articles and educational content in Uyghur
 
 ## Subdomains (AI Tools)
 
@@ -61,7 +62,3 @@ Idirak was created by Waris Ruzi (https://warisruzi.com), a full-stack developer
 - Search indexing: allowed
 - AI answer grounding / retrieval: allowed
 - AI training: not allowed
-
-## Optional
-
-- [llms-full.txt](https://idirak.com/llms-full.txt): Extended documentation (if available)

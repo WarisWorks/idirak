@@ -48,6 +48,7 @@ export default function GlobalSearch() {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const { language, dir } = useLanguage();
+  const localeHomePath = language === "uy" ? "/ug" : "/en";
 
   useEffect(() => {
     const handleKeyboard = (event: KeyboardEvent) => {
@@ -176,7 +177,9 @@ export default function GlobalSearch() {
                     <Link
                       key={page.href}
                       href={
-                        page.href.startsWith("#") ? `/${page.href}` : page.href
+                        page.href.startsWith("#")
+                          ? `${localeHomePath}${page.href}`
+                          : page.href
                       }
                       onClick={close}
                       className="v2-search-result"
@@ -259,4 +262,3 @@ export default function GlobalSearch() {
     </div>
   );
 }
-

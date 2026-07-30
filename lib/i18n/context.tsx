@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   createContext,
   useContext,
   useState,
@@ -8,7 +9,8 @@ import {
   ReactNode,
   useMemo,
 } from "react";
-import { setCookie, getCookie } from "cookies-next";
+import { usePathname, useRouter } from "next/navigation";
+import { setCookie } from "cookies-next";
 
 export type Language = "uy" | "en";
 
@@ -29,38 +31,48 @@ export function LanguageProvider({
   children: ReactNode;
   initialLanguage?: Language;
 }) {
-  const [language, setLanguageState] = useState<Language>(initialLanguage);
-  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const [selectedLanguage, setSelectedLanguage] =
+    useState<Language>(initialLanguage);
+  const routeLanguage = useMemo<Language | null>(() => {
+    const locale = pathname.split("/")[1];
+    if (locale === "en") return "en";
+    if (locale === "ug") return "uy";
+    return null;
+  }, [pathname]);
+  const language = routeLanguage ?? selectedLanguage;
 
-  // Read from cookie on mount
+  // Keep client navigations between localized routes in sync with the
+  // server-rendered <html> attributes.
   useEffect(() => {
-    const saved = getCookie("lang") as Language | undefined;
-    if (saved && (saved === "uy" || saved === "en")) {
-      setLanguageState(saved);
-    }
-    setMounted(true);
-  }, []);
+    document.documentElement.lang = language === "uy" ? "ug" : "en";
+    document.documentElement.dir = language === "uy" ? "rtl" : "ltr";
+  }, [language]);
 
-  // Update DOM attributes when language changes
-  useEffect(() => {
-    if (mounted) {
-      document.documentElement.lang = language === "uy" ? "ug" : "en";
-      document.documentElement.dir = language === "uy" ? "rtl" : "ltr";
-    }
-  }, [language, mounted]);
+  const setLanguage = useCallback(
+    (lang: Language) => {
+      setSelectedLanguage(lang);
+      setCookie("lang", lang, {
+        maxAge: 60 * 60 * 24 * 365,
+        path: "/",
+        sameSite: "lax",
+      });
 
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    setCookie("lang", lang, { maxAge: 60 * 60 * 24 * 365 }); // 1 year
-  };
+      if (routeLanguage) {
+        const segments = pathname.split("/");
+        segments[1] = lang === "uy" ? "ug" : "en";
+        router.push(segments.join("/") || "/");
+      }
+    },
+    [pathname, routeLanguage, router],
+  );
 
-  const toggleLanguage = () => {
-    const newLang = language === "uy" ? "en" : "uy";
-    setLanguage(newLang);
-  };
+  const toggleLanguage = useCallback(() => {
+    setLanguage(language === "uy" ? "en" : "uy");
+  }, [language, setLanguage]);
 
   const dir: "rtl" | "ltr" = language === "uy" ? "rtl" : "ltr";
-  const textDirection: "rtl" | "ltr" = dir;
 
   const value = useMemo(
     () => ({
@@ -68,9 +80,9 @@ export function LanguageProvider({
       setLanguage,
       toggleLanguage,
       dir,
-      textDirection,
+      textDirection: dir,
     }),
-    [language, dir]
+    [language, setLanguage, toggleLanguage, dir],
   );
 
   return (

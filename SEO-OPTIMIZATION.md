@@ -22,11 +22,12 @@
 - ✅ Sitemap reference included
 - ✅ Content-Signal metadata for AI training
 
-### 3. **Sitemap** (Auto-Generated)
+### 3. **Main-host Sitemap** (Auto-Generated)
 - ✅ Includes all main pages
-- ✅ Includes all 29 articles (including VPN)
-- ✅ Includes all idirak.com subdomain tools
-- ✅ Hreflang alternates for multilingual support
+- ✅ Includes all published articles (including VPN)
+- ✅ Includes only canonical `www.idirak.com` URLs
+- ✅ Keeps standalone subdomains in their own host-specific sitemap scope
+- ✅ Includes reciprocal `/en` and `/ug` hreflang alternates
 - ✅ Priority and change frequency metadata
 
 ### 4. **Image Optimization** (Completed)
@@ -42,10 +43,10 @@
 #### Google Search Console
 ```bash
 1. Go to: https://search.google.com/search-console
-2. Add property: idirak.com
+2. Add an `idirak.com` Domain property
 3. Verify ownership (DNS, HTML file, or meta tag)
-4. Submit sitemap: https://idirak.com/sitemap.xml
-5. Request indexing for VPN article: https://idirak.com/articles/vpn-virtual-private-network
+4. Submit sitemap: https://www.idirak.com/sitemap.xml
+5. Request indexing for VPN article: https://www.idirak.com/articles/vpn-virtual-private-network
 ```
 
 #### Bing Webmaster Tools

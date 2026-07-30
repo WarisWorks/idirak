@@ -10,7 +10,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { tools } from "@/lib/constants";
+import { projectRegistry } from "@/lib/project-registry";
 import { useLanguage } from "@/lib/i18n/context";
 import BorderGlow from "@/components/ui/BorderGlow";
 
@@ -55,7 +55,7 @@ export default function Projects() {
 
   const categories = useMemo(() => {
     const map = new Map<string, { key: string; label: string }>();
-    tools.forEach((tool) =>
+    projectRegistry.forEach((tool) =>
       map.set(tool.category.key, {
         key: tool.category.key,
         label: tool.category.label[language],
@@ -66,7 +66,7 @@ export default function Projects() {
 
   const filteredTools = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
-    return tools.filter((tool) => {
+    return projectRegistry.filter((tool) => {
       const categoryMatch =
         activeCategory === "ALL" || tool.category.key === activeCategory;
       if (!categoryMatch) return false;
@@ -203,7 +203,7 @@ export default function Projects() {
                 fillOpacity={0.18}
               >
                 <a
-                  href={tool.url}
+                  href={tool.canonicalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative flex min-h-60 h-full flex-col p-[1.1rem]"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
+import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "سۈنئىي ئىدراك | Uyghur Artificial Intelligence - Idirak",
@@ -17,14 +18,14 @@ export const metadata: Metadata = {
     "ئۇيغۇر تېخنىكىسى",
   ],
   alternates: {
-    canonical: "https://idirak.com/suniy-idrak",
+    canonical: absoluteUrl("/suniy-idrak"),
   },
   openGraph: {
     locale: "ug_CN",
     title: "سۈنئىي ئىدراك | Uyghur Artificial Intelligence",
     description:
       "سۈنئىي ئىدراك ھەققىدە ئۇيغۇرچە ئۆگىنىڭ. Idirak AI قوراللىرى بىلەن تونۇشۇڭ.",
-    url: "https://idirak.com/suniy-idrak",
+    url: absoluteUrl("/suniy-idrak"),
   },
 };
 
@@ -48,7 +49,7 @@ export default function SuniyIdrakPage() {
               <strong>سۈنئىي ئىدراك</strong> (Artificial Intelligence) بولسا
               كومپيۇتېر سىستېمىلىرىنىڭ ئادەم ئەقلىگە ئوخشاش ۋەزىپىلەرنى ئورۇنلاش
               ئىقتىدارى.{" "}
-              <Link href="/" className="text-color-1 hover:underline">
+              <Link href="/ug" className="text-color-1 hover:underline">
                 ئىدراك
               </Link>{" "}
               سۇپىسى بۇ تېخنىكىنى ئۇيغۇر تىلىغا تەمىنلەيدۇ.
@@ -82,7 +83,7 @@ export default function SuniyIdrakPage() {
                   دا سۈنئىي ئىدراك
                 </h3>
                 <p className="body-2 text-n-3 mb-6">
-                  <Link href="/" className="text-color-1 hover:underline">
+                  <Link href="/ug" className="text-color-1 hover:underline">
                     ئىدراك
                   </Link>{" "}
                   سۇپىسى ئۇيغۇر تىلىغا ماس كېلىدىغان سۈنئىي ئىدراك قوراللىرىنى
@@ -100,7 +101,7 @@ export default function SuniyIdrakPage() {
 
           <section className="mb-20">
             <h2 className="h3 mb-8">
-              <Link href="/" className="hover:text-color-1">
+              <Link href="/ug" className="hover:text-color-1">
                 ئىدراك
               </Link>{" "}
               قوراللىرى
@@ -186,7 +187,7 @@ export default function SuniyIdrakPage() {
               </li>
               <li>
                 <Link
-                  href="/"
+                  href="/ug"
                   className="inline-block px-6 py-3 bg-color-1 text-n-8 rounded-lg hover:bg-color-1/90 transition-colors"
                 >
                   ئىدراك باش بەت

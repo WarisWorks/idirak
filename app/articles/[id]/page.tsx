@@ -8,7 +8,7 @@ import {
   serializeJsonLd,
   AUTHOR_NAME,
   AUTHOR_URL,
-  SITE_URL,
+  DEFAULT_HOMEPAGE_URL,
 } from "@/lib/seo";
 import ArticleView from "./ArticleView";
 import { articleContent } from "@/lib/articles/content";
@@ -69,11 +69,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
     alternates: {
       canonical: url,
-      languages: {
-        ug: url,
-        en: `${SITE_URL}/en/articles/${article.id}`,
-        "x-default": url,
-      },
     },
     robots: {
       index: true,
@@ -148,20 +143,24 @@ export default async function ArticlePage({ params }: Props) {
       {
         "@type": "Organization",
         name: "Idirak",
-        url: SITE_URL,
+        url: DEFAULT_HOMEPAGE_URL,
       },
     ],
     publisher: {
       "@type": "Organization",
       name: "Idirak",
-      url: SITE_URL,
+      url: DEFAULT_HOMEPAGE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/og-image.png`,
+        url: absoluteUrl("/og-image.png"),
       },
     },
     image: [articleImage],
-    isPartOf: { "@type": "WebSite", name: "Idirak", url: SITE_URL },
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Idirak",
+      url: DEFAULT_HOMEPAGE_URL,
+    },
   };
 
   const breadcrumbLd = {
@@ -172,13 +171,13 @@ export default async function ArticlePage({ params }: Props) {
         "@type": "ListItem",
         position: 1,
         name: "Idirak",
-        item: SITE_URL,
+        item: DEFAULT_HOMEPAGE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Articles",
-        item: `${SITE_URL}/articles`,
+        item: absoluteUrl("/articles"),
       },
       {
         "@type": "ListItem",

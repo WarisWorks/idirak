@@ -337,7 +337,10 @@ export default function AetherNewTabPrivacy() {
       <footer className="border-t border-white/8 px-4 py-8 text-center text-sm leading-7 text-white/40">
         <p>
           © 2025 Aether New Tab · Built by{" "}
-          <Link href="/" className="text-violet-400 hover:underline">
+          <Link
+            href={lang === "ug" ? "/ug" : "/en"}
+            className="text-violet-400 hover:underline"
+          >
             idirak.com
           </Link>{" "}
           ·{" "}

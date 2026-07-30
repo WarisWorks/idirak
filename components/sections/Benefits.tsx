@@ -4,6 +4,9 @@ import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import { benefits } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
+import ZoomTextTunnel from "@/components/ui/ZoomTextTunnel";
+
+const TUNNEL_WORDS = ["ئىزدەش", "سوئال", "جاۋاب", "ئۇيغۇرچە", "ئىدراك"];
 
 const copy = {
   uy: {
@@ -83,6 +86,24 @@ export default function Benefits() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-n-7 via-n-7/20 to-transparent"
                 />
+                {index === 0 && (
+                  <div className="pointer-events-none absolute inset-x-6 top-16 bottom-24 flex items-center justify-center">
+                    <ZoomTextTunnel
+                      texts={TUNNEL_WORDS}
+                      font={{
+                        fontFamily: "var(--font-uyghur)",
+                        fontWeight: 700,
+                        fontSize: "clamp(2.25rem, 6vw, 4.5rem)",
+                        lineHeight: "1em",
+                        letterSpacing: "0em",
+                        textAlign: "center",
+                      }}
+                      color="rgb(var(--n-1) / 0.85)"
+                      maxScale={14}
+                      hold={1400}
+                    />
+                  </div>
+                )}
                 <div className="absolute inset-x-5 top-5 flex items-center justify-between">
                   <span className="v2-new-badge">
                     <Sparkles aria-hidden="true" className="h-3 w-3" />

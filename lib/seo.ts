@@ -1,11 +1,15 @@
 export const SITE_NAME = "Idirak";
 export const SITE_UYGHUR_NAME = "ئىدراك";
-export const SITE_URL = "https://idirak.com";
-export const SITE_WWW_URL = "https://www.idirak.com";
 export const SITE_DOMAIN = "idirak.com";
-export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
-export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const HOMEPAGE_ID = `${SITE_URL}/#webpage`;
+export const CANONICAL_SITE_ORIGIN = "https://www.idirak.com";
+export const SITE_HOST = CANONICAL_SITE_ORIGIN.replace("https://", "");
+export const SITE_URL = CANONICAL_SITE_ORIGIN;
+export const SITE_WWW_URL = SITE_URL;
+export const DEFAULT_LOCALE = "ug";
+export const DEFAULT_HOMEPAGE_URL = `${SITE_URL}/${DEFAULT_LOCALE}`;
+export const ORGANIZATION_ID = `${DEFAULT_HOMEPAGE_URL}#organization`;
+export const WEBSITE_ID = `${DEFAULT_HOMEPAGE_URL}#website`;
+export const HOMEPAGE_ID = `${DEFAULT_HOMEPAGE_URL}#webpage`;
 
 export const SITE_TITLE = "Idirak | Uyghur AI Platform | ئىدراك";
 export const SITE_DESCRIPTION =
@@ -76,6 +80,10 @@ export const AUTHOR_URL = "https://warisruzi.com";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();
+}
+
+export function localizedHomeUrl(locale: "en" | "ug") {
+  return `${SITE_URL}/${locale}`;
 }
 
 export function serializeJsonLd(data: unknown) {

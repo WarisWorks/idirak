@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
 import {
+  DEFAULT_HOMEPAGE_URL,
   ORGANIZATION_ID,
   SITE_DISAMBIGUATION,
   SITE_NAME,
@@ -27,7 +28,7 @@ const faqItems = [
   {
     question: "What is the official domain for Idirak?",
     answer:
-      "The canonical website is https://idirak.com/. The https://www.idirak.com/ hostname is a redirect alias that points to the same official site.",
+      "The canonical website is https://www.idirak.com/. The https://idirak.com/ hostname permanently redirects to the canonical www host.",
   },
   {
     question: "How is Idirak written and spelled?",
@@ -80,7 +81,7 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: SITE_NAME,
-      item: absoluteUrl("/"),
+      item: DEFAULT_HOMEPAGE_URL,
     },
     {
       "@type": "ListItem",
@@ -176,10 +177,10 @@ export default function WhatIsIdirakPage() {
             <p className="body-2 text-n-4 max-w-2xl mx-auto mt-6">
               Official website:{" "}
               <a
-                href={absoluteUrl("/")}
+                href={DEFAULT_HOMEPAGE_URL}
                 className="text-color-1 hover:underline"
               >
-                idirak.com
+                www.idirak.com
               </a>
               . {SITE_DISAMBIGUATION}
             </p>
@@ -224,10 +225,10 @@ export default function WhatIsIdirakPage() {
                     voice recognition, OCR, and much more.
                   </p>
                   <p className="body-2 text-n-3">
-                    The official canonical domain is{" "}
-                    <strong className="text-color-1">idirak.com</strong>. The{" "}
-                    <strong>www.idirak.com</strong> hostname redirects to the
-                    same site.
+                    The official canonical host is{" "}
+                    <strong className="text-color-1">www.idirak.com</strong>.
+                    The <strong>idirak.com</strong> hostname permanently
+                    redirects to it.
                   </p>
                 </div>
                 <div className="bg-n-7 p-8 rounded-2xl">
@@ -320,7 +321,7 @@ export default function WhatIsIdirakPage() {
               </li>
               <li>
                 <Link
-                  href="/"
+                  href="/en"
                   className="inline-block px-6 py-3 bg-color-1 text-n-8 rounded-lg hover:bg-color-1/90 transition-colors"
                 >
                   ئىدراك Homepage

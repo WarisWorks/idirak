@@ -9,10 +9,16 @@ import { useLanguage } from "@/lib/i18n/context";
 import {
   brainwaveSymbol,
   check,
-  collabApps,
   collabContent,
   collabText,
+  tools,
 } from "@/lib/constants";
+
+// write (Simple Notes), aiocr (AI OCR), tts (Text to Speech), yardem (agent builder), chat (AI Chat)
+const ORBIT_TOOL_IDS = [61, 68, 52, 71, 28];
+const orbitTools = ORBIT_TOOL_IDS.map((id) => tools.find((tool) => tool.id === id)).filter(
+  (tool): tool is (typeof tools)[number] => Boolean(tool)
+);
 
 const Collaboration: React.FC = () => {
   const { language } = useLanguage();
@@ -21,20 +27,20 @@ const Collaboration: React.FC = () => {
     () =>
       ({
         uy: {
-          title: "AI پاراڭ دىتالى بىلەن باشقا دىتالنى ئۇلاش",
-          button: "ئاۋازنى تېكىستقا",
+          title: "بىر مۇھەررىك. بەشلا ئىدراك قورالى.",
+          button: "بارلىق قوراللارنى كۆرۈش",
           content: collabContent.uy,
           text: collabText.uy,
         },
         en: {
-          title: "Connect AI chat with any platform",
-          button: "Try it now",
+          title: "One engine. Every idirak tool.",
+          button: "Browse all tools",
           content: collabContent.en,
           text: collabText.en,
         },
       })[language] || {
-        title: "AI پاراڭ دىتالى بىلەن باشقا دىتالنى ئۇلاش",
-        button: "2ئاۋازنى تېكىستقا",
+        title: "بىر مۇھەررىك. بەشلا ئىدراك قورالى.",
+        button: "بارلىق قوراللارنى كۆرۈش",
         content: collabContent.uy,
         text: collabText.uy,
       },
@@ -67,7 +73,7 @@ const Collaboration: React.FC = () => {
               </li>
             ))}
           </ul>
-          <Button>{copy.button}</Button>
+          <Button href="#features">{copy.button}</Button>
         </div>
         <div className="mt-2 min-w-0 lg:ms-auto lg:w-full xl:max-w-[38rem]">
           <p className="body-2 mx-auto mb-10 max-w-[30rem] text-n-4 md:mb-14 lg:mb-20">
@@ -83,32 +89,39 @@ const Collaboration: React.FC = () => {
                     src={brainwaveSymbol}
                     width={48}
                     height={48}
-                    alt="brainwave"
+                    alt="Idirak"
                   />
                 </div>
               </div>
             </div>
             <ul>
-              {collabApps.map((app, index) => (
-                <li
-                  key={app.id}
-                  className="absolute top-0 left-1/2 h-1/2 -ml-[1.6rem] origin-bottom"
-                  style={{ transform: `rotate(${index * 45}deg)` }}
-                >
-                  <div
-                    className="relative -top-[1.6rem] flex w-[3.2rem] h-[3.2rem] bg-n-7 border border-n-1/15 rounded-xl"
-                    style={{ transform: `rotate(-${index * 45}deg)` }}
+              {orbitTools.map((tool, index) => {
+                const angle = (360 / orbitTools.length) * index;
+                const name = tool.name[language] || tool.name.uy;
+                const Icon = tool.icon;
+                return (
+                  <li
+                    key={tool.id}
+                    className="absolute top-0 left-1/2 h-1/2 -ml-[1.6rem] origin-bottom"
+                    style={{ transform: `rotate(${angle}deg)` }}
                   >
-                    <Image
-                      className="m-auto"
-                      width={app.width}
-                      height={app.height}
-                      alt={app.title}
-                      src={app.icon}
-                    />
-                  </div>
-                </li>
-              ))}
+                    <a
+                      href={tool.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={name}
+                      className="group/orbit relative -top-[1.6rem] flex h-[3.2rem] w-[3.2rem] items-center justify-center rounded-xl border border-n-1/15 bg-n-7 text-color-1 transition hover:scale-110 hover:border-color-1/40"
+                      style={{ transform: `rotate(-${angle}deg)` }}
+                    >
+                      <Icon
+                        aria-hidden="true"
+                        className="h-5 w-5 transition group-hover/orbit:scale-110"
+                      />
+                      <span className="sr-only">{name}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
 
             <LeftCurve />
