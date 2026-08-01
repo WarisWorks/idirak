@@ -1186,4 +1186,16 @@ export const tools: Tool[] = [
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
+  {
+    id: 77,
+    name: { uy: "موتور ئويۇنى", en: "Motor Game" },
+    description: {
+      uy: "قىزىقارلىق موتور مۇسابىقە ئويۇنى",
+      en: "An exciting motor racing game.",
+    },
+    url: "https://motor-game.idirak.com/",
+    icon: Gauge,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
+    isNew: true,
+  },
 ];
