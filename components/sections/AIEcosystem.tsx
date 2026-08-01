@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowUpRight, Brain, Grid2x2, Sparkles } from "lucide-react";
+import BilingualBlobNameLoop from "@/components/ui/BilingualBlobNameLoop";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
 
@@ -114,15 +115,7 @@ function Core({ language, count }: { language: "uy" | "en"; count: number }) {
         <span className="v2-concept-badge mt-5 inline-flex">
           {content.core}
         </span>
-        <h3
-          className="mt-4 text-3xl font-semibold tracking-tight text-n-1"
-          dir="ltr"
-        >
-          Idirak
-        </h3>
-        <p className="mt-1 text-lg text-color-1" dir="rtl">
-          ئىدراك
-        </p>
+        <BilingualBlobNameLoop />
         <p className="mx-auto mt-4 max-w-[17rem] text-sm leading-6 text-n-3">
           {content.coreCopy}
         </p>
@@ -158,6 +151,87 @@ const connectionNodes = [
   [940, 730],
 ];
 
+const PACKET_COLORS = [
+  { id: "v2-streak-emerald", hex: "#34D399" },
+  { id: "v2-streak-cyan", hex: "#36D8FF" },
+  { id: "v2-streak-violet", hex: "#A78BFA" },
+];
+
+function packetTiming(index: number, phase: 0 | 1) {
+  const duration = 3.8 + (index % 3) * 0.55;
+  const begin = index * -0.57 - (phase * duration) / 2;
+  return { duration, begin };
+}
+
+function DataPacket({
+  path,
+  index,
+  phase,
+}: {
+  path: string;
+  index: number;
+  phase: 0 | 1;
+}) {
+  const reverse = index % 2 === 1;
+  const { duration, begin: beginValue } = packetTiming(index, phase);
+  const { hex: color, id: streakId } = PACKET_COLORS[index % 3];
+  const begin = beginValue + "s";
+
+  return (
+    <>
+      <line
+        className="v2-data-streak"
+        x1="-18"
+        y1="0"
+        x2="0"
+        y2="0"
+        stroke={`url(#${streakId})`}
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        filter="url(#v2-packet-glow)"
+      >
+        <animateMotion
+          dur={duration + "s"}
+          begin={begin}
+          repeatCount="indefinite"
+          path={path}
+          rotate="auto"
+          keyPoints={reverse ? "1;0" : "0;1"}
+          keyTimes="0;1"
+          calcMode="linear"
+        />
+        <animate
+          attributeName="opacity"
+          values="0;1;1;0"
+          keyTimes="0;0.14;0.86;1"
+          dur={duration + "s"}
+          begin={begin}
+          repeatCount="indefinite"
+        />
+      </line>
+      <circle className="v2-data-packet" r="5.5" fill={color} filter="url(#v2-packet-glow)">
+        <animateMotion
+          dur={duration + "s"}
+          begin={begin}
+          repeatCount="indefinite"
+          path={path}
+          keyPoints={reverse ? "1;0" : "0;1"}
+          keyTimes="0;1"
+          calcMode="linear"
+        />
+        <animate
+          attributeName="opacity"
+          values="0;1;1;0"
+          keyTimes="0;0.14;0.86;1"
+          dur={duration + "s"}
+          begin={begin}
+          repeatCount="indefinite"
+        />
+      </circle>
+    </>
+  );
+}
+
 function ConnectionLines() {
   return (
     <svg
@@ -177,8 +251,14 @@ function ConnectionLines() {
           <stop offset="48%" stopColor="#A78BFA" stopOpacity="1" />
           <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
         </linearGradient>
+        {PACKET_COLORS.map(({ id, hex }) => (
+          <linearGradient key={id} id={id} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor={hex} stopOpacity="0" />
+            <stop offset="100%" stopColor={hex} stopOpacity="0.95" />
+          </linearGradient>
+        ))}
         <filter id="v2-packet-glow" x="-300%" y="-300%" width="700%" height="700%">
-          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feGaussianBlur stdDeviation="4" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
@@ -203,80 +283,61 @@ function ConnectionLines() {
       </g>
 
       <g className="v2-connection-nodes">
-        {connectionNodes.map(([x, y], index) => (
-          <g
-            key={index}
-            className="v2-endpoint"
-            style={{ "--node-delay": index * -0.48 + "s" } as CSSProperties}
-          >
-            <circle className="v2-endpoint-halo" cx={x} cy={y} r="10" />
-            <circle className="v2-endpoint-dot" cx={x} cy={y} r="3.5" />
-          </g>
-        ))}
+        {connectionNodes.map(([x, y], index) => {
+          const { hex: color } = PACKET_COLORS[index % 3];
+          return (
+            <g
+              key={index}
+              className="v2-endpoint"
+              style={{ "--node-delay": index * -0.48 + "s" } as CSSProperties}
+            >
+              <circle className="v2-endpoint-halo" cx={x} cy={y} r="10" />
+              <circle className="v2-endpoint-dot" cx={x} cy={y} r="3.5" />
+              {([0, 1] as const).map((phase) => {
+                const { duration, begin } = packetTiming(index, phase);
+                return (
+                  <circle
+                    key={phase}
+                    className="v2-endpoint-arrival"
+                    cx={x}
+                    cy={y}
+                    r="3.5"
+                    stroke={color}
+                  >
+                    <animate
+                      attributeName="r"
+                      values="3.5;3.5;10;3.5"
+                      keyTimes="0;0.83;0.9;1"
+                      dur={duration + "s"}
+                      begin={begin + "s"}
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="opacity"
+                      values="0;0;0.85;0"
+                      keyTimes="0;0.83;0.9;1"
+                      dur={duration + "s"}
+                      begin={begin + "s"}
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                );
+              })}
+            </g>
+          );
+        })}
         <circle className="v2-hub-wave v2-hub-wave-one" cx="600" cy="420" r="22" />
         <circle className="v2-hub-wave v2-hub-wave-two" cx="600" cy="420" r="22" />
         <circle className="v2-hub-dot" cx="600" cy="420" r="5" />
       </g>
 
       <g className="v2-data-packets">
-        {connectionPaths.map((path, index) => {
-          const reverse = index % 2 === 1;
-          const duration = 3.8 + (index % 3) * 0.55;
-          const color =
-            index % 3 === 0
-              ? "#34D399"
-              : index % 2
-                ? "#36D8FF"
-                : "#A78BFA";
-
-          return (
-            <g key={index}>
-              <circle
-                className="v2-data-packet"
-                r="4.5"
-                fill={color}
-                filter="url(#v2-packet-glow)"
-              >
-                <animateMotion
-                  dur={duration + "s"}
-                  begin={index * -0.57 + "s"}
-                  repeatCount="indefinite"
-                  path={path}
-                  keyPoints={reverse ? "1;0" : "0;1"}
-                  keyTimes="0;1"
-                  calcMode="linear"
-                />
-                <animate
-                  attributeName="opacity"
-                  values="0;1;1;0"
-                  keyTimes="0;0.16;0.84;1"
-                  dur={duration + "s"}
-                  begin={index * -0.57 + "s"}
-                  repeatCount="indefinite"
-                />
-              </circle>
-              <circle className="v2-data-packet-tail" r="1.8" fill={color}>
-                <animateMotion
-                  dur={duration + "s"}
-                  begin={index * -0.57 - 0.16 + "s"}
-                  repeatCount="indefinite"
-                  path={path}
-                  keyPoints={reverse ? "1;0" : "0;1"}
-                  keyTimes="0;1"
-                  calcMode="linear"
-                />
-                <animate
-                  attributeName="opacity"
-                  values="0;0.55;0.55;0"
-                  keyTimes="0;0.18;0.82;1"
-                  dur={duration + "s"}
-                  begin={index * -0.57 - 0.16 + "s"}
-                  repeatCount="indefinite"
-                />
-              </circle>
-            </g>
-          );
-        })}
+        {connectionPaths.map((path, index) => (
+          <g key={index}>
+            <DataPacket path={path} index={index} phase={0} />
+            <DataPacket path={path} index={index} phase={1} />
+          </g>
+        ))}
       </g>
     </svg>
   );
@@ -329,7 +390,7 @@ export default function AIEcosystem() {
           </div>
         </div>
 
-        <div className="relative mt-16 hidden min-h-[52.5rem] xl:block">
+        <div className="relative mt-16 hidden min-h-[63rem] xl:block">
           <ConnectionLines />
           <div className="absolute left-1/2 top-1/2 z-10 w-[22rem] -translate-x-1/2 -translate-y-1/2">
             <Core language={language} count={featured.length} />

@@ -20,7 +20,8 @@ import {
 import { useLanguage } from "@/lib/i18n/context";
 import {
   service1,
-  service2,
+  serviceBefore,
+  serviceAfter,
   service3,
   check,
   brainwaveServices,
@@ -48,7 +49,10 @@ const servicesCopy = {
     videoText:
       "ئەڭ كۈچلۈك ۋىدىئو تەھرىرلىگۈچ، سۈنئىي ئىدراكتا ھوللىۋود فىلىملىرىنى ئۆيىڭىزدىلا ئىشلىيەلەيسىز",
     assistantAlt: "ئىدراك سۈنئىي ئىدراك ياردەمچىسى",
-    enhanceAlt: "سۈنئىي ئىدراك ئارقىلىق رەسىم سۈزۈكلەشتۈرۈش كۆرۈنۈشى",
+    beforeAlt: "سۈزۈك بولمىغان ئەسلى رەسىم",
+    afterAlt: "سۈنئىي ئىدراك ئارقىلىق سۈزۈكلەشتۈرۈلگەن رەسىم",
+    beforeLabel: "ئەسلى",
+    afterLabel: "AI نەتىجىسى",
     videoAlt: "سۈنئىي ئىدراك ۋىدىئو ھاسىللاش كۆرۈنۈشى",
   },
   en: {
@@ -70,7 +74,10 @@ const servicesCopy = {
     videoText:
       "Hollywood-level editing tools let you craft cinematic stories at home.",
     assistantAlt: "Idirak AI creative assistant",
-    enhanceAlt: "AI image enhancement preview",
+    beforeAlt: "Original blurry photo",
+    afterAlt: "AI-enhanced sharp result",
+    beforeLabel: "Before",
+    afterLabel: "AI Enhanced",
     videoAlt: "AI video generation preview",
   },
 } as const;
@@ -219,14 +226,37 @@ const Services: React.FC = () => {
           <div className={styles.cardGrid}>
             <article className={styles.mediaCard}>
               <div className={styles.mediaImage}>
-                <Image
-                  src={service2}
-                  className="h-full w-full object-cover"
-                  width={630}
-                  height={750}
-                  alt={copy.enhanceAlt}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                />
+                <div className={styles.compareStage}>
+                  <Image
+                    src={serviceBefore}
+                    fill
+                    className={`${styles.compareLayer} ${styles.compareBefore}`}
+                    alt={copy.beforeAlt}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                  />
+                  <div className={styles.compareAfterMask}>
+                    <Image
+                      src={serviceAfter}
+                      fill
+                      className={`${styles.compareLayer} ${styles.compareAfter}`}
+                      alt={copy.afterAlt}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                    />
+                  </div>
+                  <span aria-hidden="true" className={styles.compareDivider} />
+                  <span
+                    aria-hidden="true"
+                    className={`${styles.compareTag} ${styles.compareTagBefore}`}
+                  >
+                    {copy.beforeLabel}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`${styles.compareTag} ${styles.compareTagAfter}`}
+                  >
+                    {copy.afterLabel}
+                  </span>
+                </div>
               </div>
 
               <div className={styles.mediaTopbar} aria-hidden="true">

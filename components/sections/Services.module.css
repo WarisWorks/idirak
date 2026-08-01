@@ -505,6 +505,95 @@
   transition: transform 700ms cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
+.compareStage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.compareLayer {
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.compareBefore {
+  filter: saturate(0.5) contrast(0.9) blur(2px);
+}
+
+.compareAfterMask {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: servicesCompareWipe 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  will-change: clip-path;
+}
+
+.compareAfter {
+  filter: saturate(1.08) contrast(1.06);
+}
+
+.compareDivider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgb(var(--accent-blue) / 0.9) 20%,
+    rgb(var(--accent-violet) / 0.9) 80%,
+    transparent
+  );
+  box-shadow:
+    0 0 18px rgb(var(--accent-blue) / 0.55),
+    0 0 32px rgb(var(--accent-violet) / 0.35);
+  animation: servicesCompareDivider 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  pointer-events: none;
+}
+
+.compareDivider::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px solid rgb(var(--accent-blue) / 0.5);
+  border-radius: 50%;
+  background: rgb(var(--n-8) / 0.85);
+  box-shadow: 0 0 20px rgb(var(--accent-violet) / 0.4);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.compareTag {
+  position: absolute;
+  top: 42%;
+  z-index: 6;
+  border: 1px solid rgb(var(--n-1) / 0.14);
+  border-radius: 999px;
+  background: rgb(var(--n-8) / 0.72);
+  padding: 0.3rem 0.65rem;
+  color: rgb(var(--n-2));
+  font-family: var(--font-code);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.compareTagBefore {
+  left: 1.1rem;
+}
+
+.compareTagAfter {
+  right: 1.1rem;
+  border-color: rgb(var(--accent-blue) / 0.35);
+  color: rgb(var(--accent-blue));
+}
+
 .mediaTopbar {
   position: absolute;
   inset: 1.15rem 1.15rem auto;
@@ -823,6 +912,36 @@
   }
 }
 
+@keyframes servicesCompareWipe {
+  0%,
+  6% {
+    clip-path: inset(0 100% 0 0);
+  }
+  46%,
+  54% {
+    clip-path: inset(0 0 0 0);
+  }
+  94%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes servicesCompareDivider {
+  0%,
+  6% {
+    left: 0%;
+  }
+  46%,
+  54% {
+    left: 100%;
+  }
+  94%,
+  100% {
+    left: 0%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aurora,
   .onlinePulse::before,
@@ -836,5 +955,15 @@
   .mediaImage img,
   .capability {
     transition: none;
+  }
+
+  .compareAfterMask {
+    animation: none !important;
+    clip-path: inset(0 45% 0 0);
+  }
+
+  .compareDivider {
+    animation: none !important;
+    left: 55%;
   }
 }

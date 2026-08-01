@@ -1390,12 +1390,17 @@ main > div[id] {
 }
 .v2-core-rings {
   position: absolute;
-  inset: 8% 15%;
-  border: 1px solid rgb(var(--accent-violet) / 0.12);
+  inset: -18%;
   border-radius: 50%;
-  box-shadow:
-    0 0 0 2rem rgb(var(--accent-violet) / 0.03),
-    0 0 0 4rem rgb(54 216 255 / 0.025);
+  background: radial-gradient(
+    circle,
+    rgb(var(--accent-violet) / 0.16) 0%,
+    rgb(var(--accent-violet) / 0.08) 34%,
+    rgb(54 216 255 / 0.05) 58%,
+    transparent 74%
+  );
+  filter: blur(20px);
+  pointer-events: none;
 }
 .v2-model-card {
   border: 1px solid rgb(var(--n-1) / 0.1);
@@ -1687,12 +1692,18 @@ main > div[id] {
 
 .v2-connection-flow path {
   stroke: url("#v2-ecosystem-flow");
-  stroke-width: 2.2;
-  stroke-dasharray: 2 22;
+  stroke-width: 2.6;
+  stroke-dasharray: 3 20;
   stroke-linecap: round;
-  opacity: 0.88;
-  animation: v2-data-dash 2.8s linear infinite;
+  opacity: 0.92;
+  animation: v2-data-dash 2.1s linear infinite;
   animation-delay: var(--flow-delay, 0s);
+}
+
+.v2-data-packet,
+.v2-data-streak {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .v2-endpoint-halo {
@@ -1703,6 +1714,15 @@ main > div[id] {
   transform-origin: center;
   animation: v2-endpoint-pulse 3.6s ease-in-out infinite;
   animation-delay: var(--node-delay, 0s);
+}
+
+.v2-endpoint-arrival {
+  fill: none;
+  stroke-width: 1.6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: url(#v2-packet-glow);
 }
 
 .v2-endpoint-dot {
@@ -1730,12 +1750,6 @@ main > div[id] {
   filter: drop-shadow(0 0 10px rgb(var(--accent-violet) / 0.85));
 }
 
-.v2-data-packet,
-.v2-data-packet-tail {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
 .v2-core-rings {
   transform-origin: center;
   animation: v2-core-breathe 4.8s ease-in-out infinite;
@@ -1751,8 +1765,13 @@ main > div[id] {
 .v2-core-brain::after {
   position: absolute;
   z-index: -1;
-  border: 1px solid rgb(var(--accent-violet) / 0.26);
-  border-radius: inherit;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(var(--accent-violet) / 0.4),
+    transparent 72%
+  );
+  filter: blur(9px);
   content: "";
   pointer-events: none;
   animation: v2-core-halo 3.2s ease-out infinite;
@@ -1764,7 +1783,11 @@ main > div[id] {
 
 .v2-core-brain::after {
   inset: -1.15rem;
-  border-color: rgb(54 216 255 / 0.18);
+  background: radial-gradient(
+    circle,
+    rgb(54 216 255 / 0.28),
+    transparent 72%
+  );
   animation-delay: -1.6s;
 }
 
@@ -1975,6 +1998,7 @@ main > div[id] {
   }
 
   .v2-data-packets,
+  .v2-endpoint-arrival,
   .v2-hub-wave {
     display: none;
   }
@@ -2467,10 +2491,13 @@ html.dark .v2-progress-line { box-shadow: 0 0 14px rgb(var(--accent-violet) / 0.
 
 /* Core rings: stronger */
 html.dark .v2-core-rings {
-  border-color: rgb(var(--accent-violet) / 0.24);
-  box-shadow:
-    0 0 0 2rem rgb(var(--accent-violet) / 0.05),
-    0 0 0 4rem rgb(54 216 255 / 0.03);
+  background: radial-gradient(
+    circle,
+    rgb(var(--accent-violet) / 0.3) 0%,
+    rgb(var(--accent-violet) / 0.14) 34%,
+    rgb(54 216 255 / 0.08) 58%,
+    transparent 74%
+  );
 }
 
 /* Directory search focus: neon ring */

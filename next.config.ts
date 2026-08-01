@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
   // Standalone output for Netlify
   output: "standalone",
 
+  // Allow local dev access via 127.0.0.1 (in addition to localhost)
+  allowedDevOrigins: ["127.0.0.1"],
+
   // Image optimization settings
   images: {
     unoptimized: true, // Netlify handles image optimization
