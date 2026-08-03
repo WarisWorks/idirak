@@ -36,6 +36,7 @@ import {
   Sword,
   Volume2,
   FileText,
+  Zap,
   LucideIcon,
 } from "lucide-react";
 
@@ -1197,6 +1198,42 @@ export const tools: Tool[] = [
     url: "https://motor-game.idirak.com/",
     icon: Gauge,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
+    isNew: true,
+  },
+  {
+    id: 78,
+    name: { uy: "ئاناتومىيە دەرىسخانىسى", en: "Anatomy Studio" },
+    description: {
+      uy: "يۈرەك، مېڭە، ئۆپكە قاتارلىق ئەزالارنىڭ تەپسىلىي 3D ئۈلگىلىرى ئارقىلىق ئاناتومىيەنى رەسسامدەك ئۆگىنىڭ.",
+      en: "Learn anatomy like an artist with detailed, interactive 3D models of the heart, brain, lungs, and more.",
+    },
+    url: "https://anatomy.idirak.com/",
+    icon: ScanHeart,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 79,
+    name: { uy: "بۈلبۈلباغ", en: "Bulbulbagh" },
+    description: {
+      uy: "قەشقەردىن ئىلھاملانغان قولدا سىزىلغان 3D ئۇيغۇر ۋاھە شەھىرىنى ئارىلاڭ، ھەقىقىي ئۇيغۇرچە سۆزلەرنى ئۆگىنىڭ ۋە ئىدراك مۇنارىغا چىقىڭ.",
+      en: "Explore a hand-painted 3D Uyghur oasis town inspired by Kashgar, learn real Uyghur words, and climb the Idirak Tower.",
+    },
+    url: "https://bulbulbagh.idirak.com/",
+    icon: MapPin,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
+    isNew: true,
+  },
+  {
+    id: 80,
+    name: { uy: "Circuitz", en: "Circuitz" },
+    description: {
+      uy: "ئېلېكتر توك تىزمىسىنى قول بىلەن سىزىپ، ئويناپ تۇرۇپ ئۆگىنىدىغان ئۆز-ئارا تەسىرلىشىدىغان لابوراتورىيە.",
+      en: "An interactive circuit-drawing lab that teaches electrical circuits by playing, in Uyghur.",
+    },
+    url: "https://tokyoli.idirak.com/",
+    icon: Zap,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
     isNew: true,
   },
 ];
