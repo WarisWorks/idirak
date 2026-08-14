@@ -1226,7 +1226,7 @@ export const tools: Tool[] = [
   },
   {
     id: 80,
-    name: { uy: "Circuitz", en: "Circuitz" },
+    name: { uy: "توك يولى", en: "Circuitz" },
     description: {
       uy: "ئېلېكتر توك تىزمىسىنى قول بىلەن سىزىپ، ئويناپ تۇرۇپ ئۆگىنىدىغان ئۆز-ئارا تەسىرلىشىدىغان لابوراتورىيە.",
       en: "An interactive circuit-drawing lab that teaches electrical circuits by playing, in Uyghur.",
@@ -1234,6 +1234,54 @@ export const tools: Tool[] = [
     url: "https://tokyoli.idirak.com/",
     icon: Zap,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 81,
+    name: { uy: "بېتىم", en: "Betim" },
+    description: {
+      uy: "سۈنئىي ئەقىل بىلەن نەچچە سېكۇنتتا سۈپەتلىك ئۇيغۇرچە تور بەتلىرىنى قۇرۇڭ، جانلىق كۆرۈڭ ۋە تەييار قېلىپلاردىن باشلاڭ.",
+      en: "Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.",
+    },
+    url: "https://betim.idirak.com/",
+    icon: Layout,
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
+    isNew: true,
+  },
+  {
+    id: 82,
+    name: { uy: "ئۇيغۇر سىزما دەپتىرى", en: "Uyghur Coloring Book" },
+    description: {
+      uy: "قەشقەردىن تەڭرىتاغقىچە سوزۇلغان 25 سۇلۇق بوياق سىزمىسى ئارقىلىق ئۇيغۇر مەدەنىيىتى، تارىخى، شەھەرلىرى ۋە ھۈنەرلىرىنى بايقاڭ.",
+      en: "Discover Uyghur culture, history, cities, and crafts through 25 line-art illustrations stretching from Kashgar to the Tianshan.",
+    },
+    url: "https://sizma.idirak.com/",
+    icon: Palette,
+    category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
+    isNew: true,
+  },
+  {
+    id: 83,
+    name: { uy: "مېمار", en: "Mimar" },
+    description: {
+      uy: "ئۇيغۇر مېمارچىلىقىنىڭ ئۈچ ئۆلچەملىك ئاتلىسى. سەككىز ئىمارەتنى ئايلاندۇرۇپ كۆرۈڭ، ھەر بىر بۆلىكىنى ئوقۇڭ.",
+      en: "A 3D atlas of Uyghur architecture — rotate eight buildings and read about each part.",
+    },
+    url: "https://mimar.idirak.com/",
+    icon: Landmark,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 84,
+    name: { uy: "چىن تۆمۈر باتۇر", en: "Chin Tömür Batur" },
+    description: {
+      uy: "ئۇيغۇر رىۋايىتىدىكى قەھرىمان چىن تۆمۈر باتۇر ۋە ئۇنىڭ ئېتى بىلەن ئۇيغۇر بىناكارلىقىدىن ئىلھاملانغان رەڭدار بوستان ھويلىسىدا قىزىقارلىق ئۈچ ئۆلچەملىك سەپەرگە چىقىڭ.",
+      en: "Join the legendary Uyghur hero Chin Tömür Batur and his horse on an exciting 3D journey through a colorful garden courtyard inspired by Uyghur architecture.",
+    },
+    url: "https://batur.idirak.com/",
+    icon: Sword,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
 ];
