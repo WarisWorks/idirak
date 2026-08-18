@@ -38,7 +38,7 @@ const copy = {
   },
 };
 
-const featuredIds = [28, 27, 49, 50, 52, 31, 60, 63];
+const featuredIds = [28, 27, 49, 50, 52, 31, 85, 63];
 const positions = [
   "left-0 top-0",
   "left-3 top-[25%]",
