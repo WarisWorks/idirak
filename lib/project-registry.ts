@@ -1,6 +1,6 @@
-import type { Tool } from "@/lib/constants";
-import { tools } from "@/lib/constants";
-import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
+import type { Tool } from "./constants";
+import { tools } from "./constants";
+import { CANONICAL_SITE_ORIGIN } from "./seo";
 
 export { CANONICAL_SITE_ORIGIN };
 export const IDIRAK_ROOT_DOMAIN = "idirak.com";
