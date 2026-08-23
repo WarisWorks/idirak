@@ -1310,4 +1310,16 @@ export const tools: Tool[] = [
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
     isNew: true,
   },
+  {
+    id: 87,
+    name: { uy: "ئۇيغۇرچە ئىسىملار لۇغىتى", en: "Uyghur Names Dictionary" },
+    description: {
+      uy: "7132 ئۇيغۇرچە ئىسىمنىڭ مەنىسى، باشقا شەكىللىرى ۋە كېلىپ چىقىشىنى ئىزدەڭ.",
+      en: "Search 7,132 Uyghur names and explore their meanings, variants, and origins.",
+    },
+    url: "https://isim.idirak.com/",
+    icon: BookMarked,
+    category: { key: "language", label: { uy: "تىل", en: "Language" } },
+    isNew: true,
+  },
 ];
