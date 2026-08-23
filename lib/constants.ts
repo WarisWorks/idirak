@@ -35,6 +35,7 @@ import {
   ShoppingBag,
   Sparkles,
   SpellCheck,
+  Sprout,
   Sword,
   Volume2,
   FileText,
@@ -1320,6 +1321,18 @@ export const tools: Tool[] = [
     url: "https://isim.idirak.com/",
     icon: BookMarked,
     category: { key: "language", label: { uy: "تىل", en: "Language" } },
+    isNew: true,
+  },
+  {
+    id: 88,
+    name: { uy: "ئۇرۇق ئاتلىسى", en: "Seed Atlas" },
+    description: {
+      uy: "سەككىز ئاساسىي زىرائەتنىڭ ئۇرۇق قۇرۇلۇشى، ساقلاش توقۇلمىسى، تۆرەلمىسى، بىخلىنىشى ۋە جۇغراپىيەسىنى 3D شەكىلدە ئۆگىنىڭ.",
+      en: "Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.",
+    },
+    url: "https://seeds.idirak.com/",
+    icon: Sprout,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
     isNew: true,
   },
 ];
