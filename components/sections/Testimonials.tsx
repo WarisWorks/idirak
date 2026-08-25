@@ -1,72 +1,175 @@
 "use client";
 
 import { useMemo } from "react";
-import Image from "next/image";
+import { MessageCircleHeart } from "lucide-react";
+import StaggerTestimonials, {
+  type StaggerTestimonial,
+} from "@/components/ui/stagger-testimonials";
 import { useLanguage } from "@/lib/i18n/context";
-import { Star, Quote } from "lucide-react";
 
-const testimonialsCopy = {
+type TestimonialsCopy = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  hint: string;
+  previous: string;
+  next: string;
+  region: string;
+  goTo: (name: string) => string;
+  testimonials: StaggerTestimonial[];
+};
+
+const avatars = [
+  "/assets/notification/image-1.png",
+  "/assets/notification/image-2.png",
+  "/assets/notification/image-3.png",
+  "/assets/notification/image-4.png",
+];
+
+const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
   uy: {
+    eyebrow: "ئىدراك جامائىتى",
     title: "ئىشلەتكۈچىلەر پىكىرى",
+    description:
+      "ئۇيغۇرچە AI قوراللىرىنى ھەر كۈنى ئىشلىتىۋاتقان ئوقۇتقۇچى، تەتقىقاتچى ۋە ئىجادىيەتچىلەرنىڭ ئاۋازى.",
+    hint: "كارتىنى بېسىڭ، سۈرۈڭ ياكى ← → كۇنۇپكىسى بىلەن كۆرۈڭ.",
+    previous: "ئالدىنقى پىكىر",
+    next: "كېيىنكى پىكىر",
+    region: "ئىشلەتكۈچىلەر پىكىرى",
+    goTo: (name) => `${name} نىڭ پىكرىنى كۆرۈش`,
     testimonials: [
       {
         id: 1,
         name: "ئەخمەت",
         role: "پروگراممېر",
-        avatar: "/assets/notification/image-1.png",
-        content:
-          "ئىدراك سۇپىسى ئۇيغۇرچە AI قوراللىرى بىلەن ئىشلەشنى ناھايىتى ئاسانلاشتۇردى. ھەر كۈنى ئىشلىتىۋاتىمەن!",
+        avatar: avatars[0],
         rating: 5,
+        quote:
+          "ئىدراك سۇپىسى ئۇيغۇرچە AI قوراللىرى بىلەن ئىشلەشنى ناھايىتى ئاسانلاشتۇردى. ھەر كۈنى ئىشلىتىۋاتىمەن!",
       },
       {
         id: 2,
-        name: "ئەخمەت",
+        name: "مەريەم",
         role: "ئوقۇتقۇچى",
-        avatar: "/assets/notification/image-2.png",
-        content:
-          "بالىلارغا ئۇيغۇرچە ئۆگىتىشتە كۆپ پايدىلىنىۋاتىمەن. ئاجايىپ قوراللار!",
+        avatar: avatars[1],
         rating: 5,
+        quote:
+          "بالىلارغا ئۇيغۇرچە ئۆگىتىشتە كۆپ پايدىلىنىۋاتىمەن. ئاجايىپ قوراللار!",
       },
       {
         id: 3,
-        name: "لالە",
+        name: "ئىبراھىم",
         role: "تەتقىقاتچى",
-        avatar: "/assets/notification/image-3.png",
-        content:
-          "OCR ۋە تەرجىمە قوراللىرى ئىلمىي خىزمىتىمگە كۆپ ياردەم بەردى. تەۋسىيە قىلىمەن.",
+        avatar: avatars[2],
         rating: 5,
+        quote:
+          "OCR ۋە تەرجىمە قوراللىرى ئىلمىي خىزمىتىمگە كۆپ ياردەم بەردى. تەۋسىيە قىلىمەن.",
+      },
+      {
+        id: 4,
+        name: "دىلنۇر",
+        role: "ئوقۇغۇچى",
+        avatar: avatars[3],
+        rating: 5,
+        quote:
+          "دەرس تەييارلىقىمدا ئۇيغۇرچە سوئال-جاۋاب قورالى ۋاقتىمنى يېرىمغا قىسقارتتى.",
+      },
+      {
+        id: 5,
+        name: "ئابدۇللا",
+        role: "تەرجىمان",
+        rating: 5,
+        quote:
+          "تېكىست، ئاۋاز ۋە رەسىم قوراللىرىنىڭ بىر سۇپىدا يىغىلىشى ئىش ئۇسۇلۇمنى تولۇق ئۆزگەرتتى.",
+      },
+      {
+        id: 6,
+        name: "گۈلنار",
+        role: "لايىھىلىگۈچى",
+        rating: 5,
+        quote:
+          "ئۇيغۇرچە خەت نۇسخىسى ۋە RTL قوللىشى بەك پۇختا ئىشلەنگەن ــ تەپسىلاتلارغا كۆڭۈل بۆلۈنگەن.",
+      },
+      {
+        id: 7,
+        name: "نۇرمۇھەممەت",
+        role: "ئاتا-ئانا",
+        rating: 5,
+        quote:
+          "بالىلىرىم ئانا تىلىنى ئۆگىنىشكە قىزىقىپ قالدى. بۇنداق سۇپىنى ئۇزۇندىن بېرى كۈتكەنىدۇق.",
       },
     ],
   },
   en: {
+    eyebrow: "Idirak community",
     title: "What Users Say",
+    description:
+      "Voices from the teachers, researchers, and makers working with Uyghur AI tools every day.",
+    hint: "Click a card, swipe, or use ← → to browse.",
+    previous: "Previous testimonial",
+    next: "Next testimonial",
+    region: "Testimonials",
+    goTo: (name) => `Show the testimonial from ${name}`,
     testimonials: [
       {
         id: 1,
         name: "Ahmed",
         role: "Developer",
-        avatar: "/assets/notification/image-1.png",
-        content:
-          "Idirak platform made working with Uyghur AI tools incredibly easy. I use it every day!",
+        avatar: avatars[0],
         rating: 5,
+        quote:
+          "Idirak made working with Uyghur AI tools incredibly easy. I use it every single day.",
       },
       {
         id: 2,
         name: "Maryam",
         role: "Teacher",
-        avatar: "/assets/notification/image-2.png",
-        content:
-          "I use it extensively for teaching Uyghur to children. Amazing tools!",
+        avatar: avatars[1],
         rating: 5,
+        quote:
+          "I use it constantly for teaching Uyghur to children. The tools are genuinely amazing.",
       },
       {
         id: 3,
         name: "Ibrahim",
         role: "Researcher",
-        avatar: "/assets/notification/image-3.png",
-        content:
-          "The OCR and translation tools have greatly helped my research work. Highly recommended.",
+        avatar: avatars[2],
         rating: 5,
+        quote:
+          "The OCR and translation tools have massively helped my research work. Highly recommended.",
+      },
+      {
+        id: 4,
+        name: "Dilnur",
+        role: "Student",
+        avatar: avatars[3],
+        rating: 5,
+        quote:
+          "The Uyghur Q&A tool cut my study prep time in half. I can finally work in my own language.",
+      },
+      {
+        id: 5,
+        name: "Abdulla",
+        role: "Translator",
+        rating: 5,
+        quote:
+          "Having text, voice, and image tools gathered in one place completely changed how I work.",
+      },
+      {
+        id: 6,
+        name: "Gulnar",
+        role: "Designer",
+        rating: 5,
+        quote:
+          "The Uyghur typography and RTL support are properly built — someone clearly cared about the details.",
+      },
+      {
+        id: 7,
+        name: "Nurmuhemmet",
+        role: "Parent",
+        rating: 5,
+        quote:
+          "My kids actually got curious about their mother tongue. We waited a long time for a platform like this.",
       },
     ],
   },
@@ -75,50 +178,44 @@ const testimonialsCopy = {
 export default function Testimonials() {
   const { language, dir } = useLanguage();
   const copy = useMemo(
-    () => testimonialsCopy[language] || testimonialsCopy.uy,
-    [language]
+    () => testimonialsCopy[language] ?? testimonialsCopy.uy,
+    [language],
   );
 
   return (
-    <section className="py-16 lg:py-24 bg-n-8" dir={dir}>
+    <section
+      id="testimonials"
+      className="v2-testimonials-section"
+      dir={dir}
+      aria-labelledby="testimonials-title"
+    >
+      <div aria-hidden="true" className="v2-atlas-field" />
       <div className="container">
-        <h2 className="h3 text-center mb-12 text-white">{copy.title}</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {copy.testimonials.map((testimonial, index) => (
-            <div
-              key={testimonial.id}
-              className="relative p-6 rounded-2xl bg-n-7 border border-n-6 hover:border-color-1/30 transition-all duration-300"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <Quote className="absolute top-4 right-4 w-8 h-8 text-color-1/20" />
-              <div className="flex items-center gap-4 mb-4">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden">
-                  <Image
-                    src={testimonial.avatar}
-                    alt={testimonial.name}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">
-                    {testimonial.name}
-                  </h4>
-                  <p className="text-sm text-n-3">{testimonial.role}</p>
-                </div>
-              </div>
-              <div className="flex gap-1 mb-3">
-                {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-4 h-4 fill-yellow-400 text-yellow-400"
-                  />
-                ))}
-              </div>
-              <p className="text-n-2 leading-relaxed">{testimonial.content}</p>
-            </div>
-          ))}
+        <header className="mx-auto max-w-3xl text-center">
+          <span className="v2-eyebrow">
+            <MessageCircleHeart aria-hidden="true" className="h-4 w-4" />
+            {copy.eyebrow}
+          </span>
+          <h2 id="testimonials-title" className="v2-section-title mx-auto mt-6">
+            {copy.title}
+          </h2>
+          <p className="v2-section-copy mx-auto mt-5">{copy.description}</p>
+        </header>
+
+        <div className="mt-12">
+          <StaggerTestimonials
+            testimonials={copy.testimonials}
+            dir={dir}
+            labels={{
+              previous: copy.previous,
+              next: copy.next,
+              region: copy.region,
+              goTo: copy.goTo,
+            }}
+          />
         </div>
+
+        <p className="mt-6 text-center text-xs text-n-4">{copy.hint}</p>
       </div>
     </section>
   );
