@@ -175,3 +175,22 @@ export const projectRegistry: readonly ProjectRecord[] = Object.freeze(
 );
 
 validateProjectRegistry(projectRegistry);
+
+const projectsBySlug = new Map(
+  projectRegistry.map((project) => [project.slug, project]),
+);
+
+/**
+ * Canonical URL for a project, looked up by its slug (the subdomain label for
+ * projects hosted under idirak.com). Prefer this over writing a project URL by
+ * hand: a hand-written copy skips every check in `validateProjectRegistry` and
+ * silently drifts — usually into a missing trailing slash, which costs a
+ * redirect on every click — when the project moves.
+ */
+export function projectUrl(slug: string): string {
+  const project = projectsBySlug.get(slug);
+  if (!project) {
+    throw new Error(`Unknown project slug: ${slug}`);
+  }
+  return project.canonicalUrl;
+}

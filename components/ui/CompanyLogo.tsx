@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import Image from "next/image";
 import { companyLogos } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
+import { projectUrl } from "@/lib/project-registry";
 
 interface CompanyLogoProps {
   className?: string;
@@ -11,7 +12,7 @@ interface CompanyLogoProps {
 
 // Logo links - mylogo2 (index 2) links to zaman.idirak.com
 const logoLinks: Record<number, string> = {
-  2: "https://zaman.idirak.com", // mylogo2
+  2: projectUrl("zaman"), // mylogo2
 };
 
 const CompanyLogo: React.FC<CompanyLogoProps> = ({ className }) => {

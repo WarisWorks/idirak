@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
 import { absoluteUrl } from "@/lib/seo";
+import { projectUrl } from "@/lib/project-registry";
 
 export const metadata: Metadata = {
   title: "Uyghur AI - Artificial Intelligence for Uyghur Language | Idirak",
@@ -79,7 +80,7 @@ export default function UyghurAIPage() {
                   and dictation.
                 </p>
                 <a
-                  href="https://voice.idirak.com"
+                  href={projectUrl("voice")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-color-1 hover:underline"
@@ -96,7 +97,7 @@ export default function UyghurAIPage() {
                   translations.
                 </p>
                 <a
-                  href="https://terjime.idirak.com"
+                  href={projectUrl("terjime")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-color-1 hover:underline"
@@ -112,7 +113,7 @@ export default function UyghurAIPage() {
                   English. Perfect for digitizing documents and books.
                 </p>
                 <a
-                  href="https://ocr.idirak.com"
+                  href={projectUrl("ocr")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-color-1 hover:underline"
@@ -128,7 +129,7 @@ export default function UyghurAIPage() {
                   Uyghur. Get answers, help with tasks, and learn interactively.
                 </p>
                 <a
-                  href="https://chat.idirak.com"
+                  href={projectUrl("chat")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-color-1 hover:underline"
@@ -144,7 +145,7 @@ export default function UyghurAIPage() {
                   answers quickly without searching through multiple sources.
                 </p>
                 <a
-                  href="https://search.idirak.com"
+                  href={projectUrl("search")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-color-1 hover:underline"
@@ -160,7 +161,7 @@ export default function UyghurAIPage() {
                   Experience the future of Uyghur artificial intelligence.
                 </p>
                 <a
-                  href="https://zaman.idirak.com"
+                  href={projectUrl("zaman")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-color-1 hover:underline"

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "validate:seo": "node scripts/validate-seo.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "typecheck": "tsc --noEmit",
     "prebuild": "npm run validate:seo",
     "build": "next build",

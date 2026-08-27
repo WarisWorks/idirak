@@ -8,7 +8,7 @@ import {
   Youtube,
   type LucideIcon,
 } from "lucide-react";
-import { DEFAULT_HOMEPAGE_URL } from "@/lib/seo";
+import { DEFAULT_HOMEPAGE_URL, SOCIAL_PROFILES } from "@/lib/seo";
 
 type FooterLink = {
   label: string;
@@ -19,17 +19,17 @@ type FooterLink = {
 const footerLinks: FooterLink[] = [
   {
     label: "Instagram — @uyghurai",
-    href: "https://instagram.com/uyghurai",
+    href: SOCIAL_PROFILES.instagram,
     icon: Instagram,
   },
   {
     label: "X — @uyghurai",
-    href: "https://x.com/uyghurai",
+    href: SOCIAL_PROFILES.x,
     icon: Twitter,
   },
   {
     label: "YouTube — UyghurAI",
-    href: "https://www.youtube.com/@UyghurAI",
+    href: SOCIAL_PROFILES.youtube,
     icon: Youtube,
   },
   {
@@ -39,7 +39,7 @@ const footerLinks: FooterLink[] = [
   },
   {
     label: "Support UyghurAI on Ko-fi",
-    href: "https://ko-fi.com/uyghurAI",
+    href: SOCIAL_PROFILES.koFi,
     icon: Coffee,
   },
 ];

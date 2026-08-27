@@ -28,8 +28,14 @@ export default function Button({
   );
 
   if (href) {
+    const isExternal = /^https?:\/\//.test(href);
     return (
-      <a href={href} className={classes}>
+      <a
+        href={href}
+        className={classes}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+      >
         {content}
       </a>
     );

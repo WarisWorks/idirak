@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
+import { projectUrl } from "@/lib/project-registry";
 
 const copy = {
   uy: {
@@ -105,7 +106,7 @@ export default function Hero() {
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
-                href="https://zaman.idirak.com"
+                href={projectUrl("zaman")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="v2-secondary-button h-12 px-6 sm:w-auto"

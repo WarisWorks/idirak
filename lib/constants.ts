@@ -42,6 +42,7 @@ import {
   Zap,
   LucideIcon,
 } from "lucide-react";
+import { SOCIAL_PROFILES } from "./seo";
 
 // Types
 export type Language = "uy" | "en";
@@ -535,9 +536,9 @@ export const integrations: Record<Language, Integration[]> = {
 
 // Social links
 export const socials: Social[] = [
-  { id: "0", title: "Twitter", iconUrl: twitter, url: "https://twitter.com/uyghurai" },
-  { id: "1", title: "Instagram", iconUrl: instagram, url: "https://www.instagram.com/uyghurai" },
-  { id: "2", title: "Ko-fi", icon: Coffee, url: "https://ko-fi.com/uyghurAI" },
+  { id: "0", title: "X", iconUrl: twitter, url: SOCIAL_PROFILES.x },
+  { id: "1", title: "Instagram", iconUrl: instagram, url: SOCIAL_PROFILES.instagram },
+  { id: "2", title: "Ko-fi", icon: Coffee, url: SOCIAL_PROFILES.koFi },
 ];
 
 // Tools - Full list
