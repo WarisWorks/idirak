@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 60+ free tools for the Uyghur language community including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 88 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -18,17 +18,188 @@
 - [What is Idirak](https://www.idirak.com/what-is-idirak): About the platform and its mission
 - [Uyghur AI](https://www.idirak.com/uyghur-ai): Comprehensive Uyghur AI tools collection
 - [Articles](https://www.idirak.com/articles): Technical articles and educational content in Uyghur
+- [Tool categories](https://www.idirak.com/tools/category): Every tool grouped by category
 
-## Subdomains (AI Tools)
+## Categories
 
-- chat.idirak.com — AI chat assistant in Uyghur
-- ocr.idirak.com — Uyghur/Arabic/English OCR (optical character recognition)
-- voice.idirak.com — Speech-to-text for Uyghur
-- tts.idirak.com — Text-to-speech for Uyghur
-- asr.idirak.com — Automatic speech recognition
-- terjime.idirak.com — Translation between Uyghur and other languages
-- search.idirak.com — Uyghur AI-powered search
-- zaman.idirak.com — AI tools hub
+- [Education](https://www.idirak.com/tools/category/education): 18 tools
+- [AI](https://www.idirak.com/tools/category/ai): 15 tools
+- [Games](https://www.idirak.com/tools/category/games): 10 tools
+- [Tools](https://www.idirak.com/tools/category/tools): 7 tools
+- [Design](https://www.idirak.com/tools/category/design): 6 tools
+- [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
+- [Language](https://www.idirak.com/tools/category/language): 3 tools
+- [Utility](https://www.idirak.com/tools/category/utility): 3 tools
+- [Culture](https://www.idirak.com/tools/category/culture): 2 tools
+- [Faith](https://www.idirak.com/tools/category/faith): 2 tools
+- [Hero](https://www.idirak.com/tools/category/hero): 2 tools
+- [Intelligence](https://www.idirak.com/tools/category/intelligence): 2 tools
+- [Service](https://www.idirak.com/tools/category/service): 2 tools
+- [Software](https://www.idirak.com/tools/category/software): 2 tools
+- [Crypto](https://www.idirak.com/tools/category/crypto): 1 tool
+- [Finance](https://www.idirak.com/tools/category/finance): 1 tool
+- [Health](https://www.idirak.com/tools/category/health): 1 tool
+- [Productivity](https://www.idirak.com/tools/category/productivity): 1 tool
+- [Recipe](https://www.idirak.com/tools/category/recipe): 1 tool
+- [Research](https://www.idirak.com/tools/category/research): 1 tool
+- [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
+- [Technology](https://www.idirak.com/tools/category/technology): 1 tool
+
+## All Tools (88)
+
+### Education
+
+- [Elipbe](https://elipbe.idirak.com/) (ئېلىپبە) — Uyghur alphabet learning and practice platform.
+- [Trace & Write](https://depter.idirak.com/) (ئىزلاپ يېزىش) — Designed for children and Uyghur learners.
+- [Wisdom Treasury](https://hekimet.idirak.com/) (ھېكىمەت خەزىنىسى) — Collection of proverbs and sayings.
+- [KeyDrill](https://konupka.idirak.com/) (كونۇپكا - قول كۆندۈرۈش) — Uyghur typing practice utility.
+- [Tilim](https://www.tilim.net/) (تىلىم) — Uyghur learning platform (in progress).
+- [Fairy Tale Treasury](https://chochek.tilim.net/) (چۆچەكلەر خەزىنىسى) — Write stories with AI assistance.
+- [Learn Uyghur](https://ogen.idirak.com/) (ئۇيغۇر تىلى ئۆگىنىش) — Learn Uyghur through other languages.
+- [Science Hub](https://ilimpen.tilim.net/) (ئىلمپەن) — Uyghur science learning hub.
+- [Children](https://sheir.tilim.net/) (بالىلار) — Poems, songs, and games for kids.
+- [Dictionaries](https://sozluk.tilim.net/) (سۆزلۈكلەر) — Collection of Uyghur dictionaries.
+- [Kitaphumar](https://kitaphumar.idirak.com/) (كىتابخۇمار) — Resources for Uyghur book lovers.
+- [Dunyarim](https://dunyarim.idirak.com/) (دۇنيارىم) — Creative education platform for children.
+- [Uyghur English](https://english.idirak.com/) (ئىنگلىزچە ئۆگىنىش) — AI-powered English learning platform for Uyghur speakers.
+- [Anatomy Studio](https://anatomy.idirak.com/) (ئاناتومىيە دەرىسخانىسى) — Learn anatomy like an artist with detailed, interactive 3D models of the heart, brain, lungs, and more.
+- [Circuitz](https://tokyoli.idirak.com/) (توك يولى) — An interactive circuit-drawing lab that teaches electrical circuits by playing, in Uyghur.
+- [Mimar](https://mimar.idirak.com/) (مېمار) — A 3D atlas of Uyghur architecture — rotate eight buildings and read about each part.
+- [Qutadghu Bilig](https://bilik.idirak.com/) (قۇتادغۇبىلىك) — Explore verses of wisdom from the classic 11th-century Qutadghu Bilig, presented as an interactive royal letter archive.
+- [Seed Atlas](https://seeds.idirak.com/) (ئۇرۇق ئاتلىسى) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.
+
+### AI
+
+- [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
+- [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — Explore and interact with Uyghur AI models.
+- [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
+- [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI assistant for Turkish dialects.
+- [Idirak](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — Uyghur AI portal.
+- [Atlas AI](https://etlesai.vercel.app/) (ئەتلەس AI) — Generate images with AI.
+- [Ulan AI](https://ulan-ai.vercel.app/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
+- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — 3D Uyghur cultural characters and professions.
+- [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
+- [Zerre +](https://zerre.idirak.com/) (زەررە) — Zerre platform.
+- [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
+- [Voice to Text](https://voice.idirak.com/) (ئاۋازنى تېكىستقا) — Convert Uyghur speech to text automatically.
+- [ASR Voice Recognition](https://asr.idirak.com/) (ASR ئاۋاز تونۇش) — AI-powered automatic speech recognition system.
+- [Text to Speech](https://tts.idirak.com/) (تېكىستنى ئاۋازغا) — Convert Uyghur text to natural speech with AI.
+- [Betim](https://betim.idirak.com/) (بېتىم) — Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.
+
+### Games
+
+- [Word Chain Game](https://zenjirsoz.tilim.net/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
+- [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
+- [Image Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Family or friends game to test mother tongue skills.
+- [Snake](https://yilan.idirak.com/) (يىلان) — Classic snake game.
+- [Bazar](https://bazar.idirak.com/) (بازار) — Bazar game.
+- [Oyun Idirak](https://oyun.idirak.com/) (ئويۇن ئىدراك) — Uyghur games hub — all games in one place.
+- [Meydan Battle Game](https://meydan.idirak.com/) (مەيدان سوقۇش ئويۇنى) — A colorful battle in a three-level Silk City.
+- [Motor Game](https://motor-game.idirak.com/) (موتور ئويۇنى) — An exciting motor racing game.
+- [Bulbulbagh](https://bulbulbagh.idirak.com/) (بۈلبۈلباغ) — Explore a hand-painted 3D Uyghur oasis town inspired by Kashgar, learn real Uyghur words, and climb the Idirak Tower.
+- [Chin Tömür Batur](https://batur.idirak.com/) (چىن تۆمۈر باتۇر) — Join the legendary Uyghur hero Chin Tömür Batur and his horse on an exciting 3D journey through a colorful garden courtyard inspired by Uyghur architecture.
+
+### Tools
+
+- [Map](https://map.idirak.com/) (خەرىتە) — Uyghur location map and exploration platform.
+- [World Clock](https://waqit.vercel.app/) (دۇنيا سائىتى) — Check time around the globe.
+- [Power QR](https://qr.idirak.com/) (Power QR) — Create Uyghur QR codes and tools.
+- [Heads Up!](https://tap.idirak.com/) (تېپىڭ) — Family & Party Game.
+- [Speed Test](https://speed.idirak.com/) (تېزلىك سىنىقى) — Test your internet speed - Download, Upload & Ping.
+- [Kelgusi](https://kelgusi.idirak.com/) (كەلگۈسى) — Future platform.
+- [Generate](https://generate.idirak.com/) (رەسىم ھاسىللىغۇچ) — Content generation platform.
+
+### Design
+
+- [Doors](https://doors.idirak.com/) (ئىشىك) — Door design and selection platform.
+- [Fashion](https://fashion.idirak.com/) (مودا) — Uyghur fashion and clothing platform.
+- [Design](https://design.idirak.com/) (لايىھە) — Graphic design tools.
+- [Arzu](https://arzu.idirak.com/) (ئارزۇ) — Share your wishes and dreams.
+- [Weten](https://weten.idirak.com/) (ۋەتەن) — Homeland culture and design platform.
+- [Neqish](https://neqish.idirak.com/) (نەقىش) — Pattern and style design platform.
+
+### Graphics
+
+- [Wallpaper](https://teglik.idirak.com/) (تەگلىكلەر) — Downloadable wallpaper collection.
+- [Greeting Cards](https://tebrik.netlify.app/) (تەبرىكنامە) — Create personalised greeting cards.
+- [Borderless](https://tegsiz.idirak.com/) (تەگسىز) — Remove image backgrounds instantly.
+- [Resimger](https://resimger.idirak.com/) (رەسىمگەر) — Convert image formats.
+- [Paint](https://boyash.idirak.com/) (بوياش) — Image painting platform.
+- [Uyghur Coloring Book](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 25 line-art illustrations stretching from Kashgar to the Tianshan.
+
+### Language
+
+- [Translation Hub](https://terjime.idirak.com/) (تەرجىمە تىللار) — Translate across all languages.
+- [Imla](https://imla.idirak.com/) (ئىملا) — Quickly and safely check spelling errors in Uyghur text.
+- [Uyghur Names Dictionary](https://isim.idirak.com/) (ئۇيغۇرچە ئىسىملار لۇغىتى) — Search 7,132 Uyghur names and explore their meanings, variants, and origins.
+
+### Utility
+
+- [Planets Explorer](https://planit.idirak.com/) (پىلانىتلار تور بېتى) — Discover information about planets.
+- [Memory](https://note.idirak.com/) (خاتىرە) — Memory and plan writing platform.
+- [Simple Notes](https://write.idirak.com/) (ئاددى خاتىرە) — Simple and fast note-taking platform.
+
+### Culture
+
+- [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — Search Uyghur cultural knowledge.
+- [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
+
+### Faith
+
+- [Islam](https://islam.idirak.com/) (ئىسلام) — Islamic knowledge and resources.
+- [Ramadan Assistant](https://ramizan.idirak.com/) (رامىزان ياردەمچىسى) — Stay on top of Ramadan schedules and Islamic resources.
+
+### Hero
+
+- [Palwan](https://palwan.idirak.com/) (پالۋان) — Heroes and historical figures platform.
+- [Heroes](https://heroes.idirak.com/) (قەھرىمانلار) — Awakened Land online game promotional page.
+
+### Intelligence
+
+- [AI Chat](https://chat.idirak.com/) (AI پاراڭ) — Currently in internal testing.
+- [Hashtag Generator](https://teswir.vercel.app/) (ھەشتەگ ھاسىللىغۇچ) — Generate social media hashtags.
+
+### Service
+
+- [Qolay](https://qolay.idirak.com/) (قولاي) — Easy-to-use Uyghur service platform.
+- [Forum](https://munber.idirak.com/) (مۇنبەر) — Debate and discussion platform.
+
+### Software
+
+- [Programming Languages](https://programmer.idirak.com/) (پروگرامما تىلى) — Discover programming languages and AI topics.
+- [Qolay Mini Tools](https://widget.idirak.com/) (قولاي كىچىك قوراللار) — Access a suite of handy desktop widgets.
+
+### Crypto
+
+- [Crypto Market](https://crypto.idirak.com/) (كىرىپتو بازار Crypto) — Insights on digital currencies.
+
+### Finance
+
+- [Budget Manager](https://maliye.vercel.app/) (كىرىم-چىقىم باشقۇرۇش) — Manage income and expenses easily.
+
+### Health
+
+- [Stay Healthy](https://saghlam.vercel.app/) (سالامەت بولۇڭ) — Stay mindful about your health.
+
+### Productivity
+
+- [Uyghur Calendar](https://calendar.idirak.com/) (ئۇيغۇرچە كالېندار) — Manage your schedule with the Uyghur calendar. Includes month, week and day views.
+
+### Recipe
+
+- [Uyghur Cuisine](https://risale.netlify.app/) (ئۇيغۇر تائاملىرى) — Traditional recipe collection.
+
+### Research
+
+- [Uyghur Scholar](https://uyghur.netlify.app/) (ئۇيغۇر ئالىم) — Research hub for Uyghur studies.
+
+### Smart Home
+
+- [Makanim](https://makanim.idirak.com/) (ماكانىم) — Smart home system - climate, security, lighting & energy management.
+
+### Technology
+
+- [Danishmen AI](https://danishmenai.vercel.app/) (دانىشمەن AI) — Concept assistant to explore new ideas.
 
 ## Features
 
@@ -48,14 +219,50 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
+## Articles (31)
+
+- [AI World — Complete Uyghur Encyclopedia](https://www.idirak.com/articles/ai-encyclopedia): Complete Uyghur encyclopedia and guide to the world of artificial intelligence
+- [AWS — Amazon Web Services](https://www.idirak.com/articles/aws): Comprehensive guide to Amazon's cloud computing platform
+- [Microsoft Azure — Complete Guide](https://www.idirak.com/articles/azure): Complete guide to Microsoft's Azure cloud platform
+- [Hugging Face — Complete Guide](https://www.idirak.com/articles/huggingface): Complete guide to the AI models and NLP tools platform
+- [Anthropic & Claude — Complete Guide](https://www.idirak.com/articles/anthropic-claude): Complete guide to Anthropic and Claude AI assistant
+- [OpenAI & ChatGPT — Complete Guide](https://www.idirak.com/articles/openai-chatgpt): Complete guide to OpenAI and ChatGPT AI assistant
+- [RAG & AI Algorithms — Complete Guide](https://www.idirak.com/articles/rag-ai-algorithms): Complete guide to RAG and AI algorithms
+- [LangChain — Complete Guide](https://www.idirak.com/articles/langchain): Complete guide to LangChain framework and LLM applications
+- [Ollama & Local LLM — Complete Guide](https://www.idirak.com/articles/ollama-local-llm): Complete guide to Ollama and running local AI models
+- [Python AI Coding — Complete Guide](https://www.idirak.com/articles/python-ai): Complete guide to Python AI and machine learning libraries with practical code examples
+- [Prompt Engineering — Complete Guide](https://www.idirak.com/articles/prompt-engineering): Complete guide to prompt design, few-shot prompting, system prompts, structured output, evaluation, and safety for LLMs
+- [Google Cloud Platform — Complete Guide](https://www.idirak.com/articles/gcp): Complete Uyghur guide to Google Cloud Platform
+- [FastAPI + LangChain — Complete Guide](https://www.idirak.com/articles/fastapi-langchain): Complete guide to building AI APIs with FastAPI and LangChain
+- [Hosting & Deploy Platforms — Complete Guide](https://www.idirak.com/articles/hosting-platforms): Comparison of hosting platforms including Vercel, Netlify, Railway and more
+- [AI Agents — Build and Operate Guide](https://www.idirak.com/articles/ai-agents): Complete Uyghur guide to building, operating, and monitoring AI agents
+- [vLLM & High-Speed Inference — Complete Guide](https://www.idirak.com/articles/vllm-high-speed-inference): Complete Uyghur guide to fast LLM inference with vLLM, batching, KV cache, and deployment
+- [Fine-tuning — Complete Guide](https://www.idirak.com/articles/fine-tuning): Complete Uyghur guide to LLM fine-tuning, SFT, LoRA, QLoRA, datasets, and evaluation
+- [Vector Database — Complete Guide](https://www.idirak.com/articles/vector-database): Complete Uyghur guide to embeddings, similarity search, and vector databases including Pinecone, Weaviate, Qdrant, and Chroma
+- [Fine-tuning vs RAG — Decision Guide](https://www.idirak.com/articles/fine-tuning-vs-rag): Complete guide to choosing between RAG and fine-tuning, and when to combine both
+- [Docker & Containers — Complete Guide](https://www.idirak.com/articles/docker-containers): Complete Uyghur guide to Docker, containers, images, volumes, networking, and deployment workflows
+- [Vibe Coding — Complete Guide](https://www.idirak.com/articles/vibe-coding): Guide to AI coding tools like Cursor, Claude Code, v0 and modern development workflow
+- [MCP — Model Context Protocol Guide](https://www.idirak.com/articles/mcp-model-context-protocol): Complete Uyghur guide to MCP — history, architecture, building servers, and usage
+- [Google Gemini — Complete Guide](https://www.idirak.com/articles/google-gemini): Guide to Google's multimodal AI model family including Ultra, Pro, Flash and API usage
+- [Open Source LLMs — DeepSeek, Qwen, Llama Guide](https://www.idirak.com/articles/open-source-llms): Guide to open source models like DeepSeek, Qwen, Llama, Mistral with deployment and fine-tuning
+- [AI Safety & Alignment — Complete Guide](https://www.idirak.com/articles/ai-safety-alignment): Guide to RLHF, Constitutional AI, Red Teaming, Guardrails and AI safety techniques
+- [Perplexity AI — Intelligent Search Engine](https://www.idirak.com/articles/perplexity-ai): Complete guide to Perplexity AI search engine, Pro Search, Q&A system and API
+- [Grok & xAI — Elon Musk's AI](https://www.idirak.com/articles/grok-xai): Guide to xAI company, Grok model, X integration and open source strategy
+- [AI Search Engines — The New Era](https://www.idirak.com/articles/ai-search-engines): Comparison of AI search engines including Perplexity, Google AI, Bing Copilot, You.com
+- [VPN — Virtual Private Network Complete Guide](https://www.idirak.com/articles/vpn-virtual-private-network): Complete Uyghur guide to VPN - what it is, how it works, types, usage, security and privacy
+- [Object Detection — Complete Guide](https://www.idirak.com/articles/object-detection): Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP
+- [Detection Models — YOLO, R-CNN, SSD Guide](https://www.idirak.com/articles/detection-models-yolo): Comparison and selection guide for YOLO (v5, v8, v11), Faster R-CNN, SSD, RetinaNet, and DETR detection models
+
 ## Creator
 
 Idirak was created by Waris Ruzi (https://warisruzi.com), a full-stack developer and AI specialist focused on Uyghur language technology and preservation.
 
 ## Social Media
 
-- Twitter/X: https://twitter.com/uyghurai
+- X: https://x.com/uyghurai
 - Instagram: https://www.instagram.com/uyghurai
+- YouTube: https://www.youtube.com/@UyghurAI
+- Ko-fi: https://ko-fi.com/uyghurAI
 
 ## Crawling Preference
 

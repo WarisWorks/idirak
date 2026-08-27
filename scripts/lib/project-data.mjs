@@ -111,7 +111,41 @@ export function parseTools(onError) {
       return [];
     }
 
-    return [{ id: Number(idText), englishName, rawUrl }];
+    // Optional extras. Callers that only need identity ignore them; the
+    // llms.txt generator needs the prose and the grouping.
+    const localized = (property, language) => {
+      if (!property || !ts.isObjectLiteralExpression(property.initializer)) {
+        return undefined;
+      }
+      const value = objectProperty(property.initializer, language);
+      return value && literalValue(value.initializer);
+    };
+
+    const descriptionProperty = objectProperty(element, "description");
+    const categoryProperty = objectProperty(element, "category");
+
+    let categoryKey;
+    let categoryLabel;
+    if (categoryProperty && ts.isObjectLiteralExpression(categoryProperty.initializer)) {
+      const keyProperty = objectProperty(categoryProperty.initializer, "key");
+      categoryKey = keyProperty && literalValue(keyProperty.initializer);
+      categoryLabel = localized(
+        objectProperty(categoryProperty.initializer, "label"),
+        "en",
+      );
+    }
+
+    return [
+      {
+        id: Number(idText),
+        englishName,
+        rawUrl,
+        uyghurName: localized(nameProperty, "uy"),
+        description: localized(descriptionProperty, "en"),
+        categoryKey,
+        categoryLabel,
+      },
+    ];
   });
 }
 
@@ -126,4 +160,67 @@ export function readProjectTargets() {
       slug: projectSlug(project, url),
     };
   });
+}
+
+/** Everything the llms.txt generator needs about a project, in registry order. */
+export function readProjectCatalogue() {
+  return parseTools().map((project) => {
+    const url = new URL(project.rawUrl);
+    return {
+      id: project.id,
+      name: project.englishName,
+      uyghurName: project.uyghurName ?? "",
+      description: project.description ?? "",
+      url: project.rawUrl,
+      host: url.hostname,
+      slug: projectSlug(project, url),
+      categoryKey: project.categoryKey ?? "other",
+      categoryLabel: project.categoryLabel ?? "Other",
+    };
+  });
+}
+
+/**
+ * The canonical social profiles, read from lib/seo.ts so llms.txt cannot drift
+ * from what the site's schema.org `sameAs` and footer already use.
+ */
+export function readSocialProfiles() {
+  const source = ts.createSourceFile(
+    "lib/seo.ts",
+    fs.readFileSync(path.join(process.cwd(), "lib/seo.ts"), "utf8"),
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TS,
+  );
+
+  const profiles = {};
+  for (const statement of source.statements) {
+    if (!ts.isVariableStatement(statement)) continue;
+    for (const declaration of statement.declarationList.declarations) {
+      if (
+        !ts.isIdentifier(declaration.name) ||
+        declaration.name.text !== "SOCIAL_PROFILES" ||
+        !declaration.initializer
+      ) {
+        continue;
+      }
+      // `{...} as const` wraps the object literal in an assertion.
+      const literal = ts.isAsExpression(declaration.initializer)
+        ? declaration.initializer.expression
+        : declaration.initializer;
+      if (!ts.isObjectLiteralExpression(literal)) continue;
+      for (const property of literal.properties) {
+        if (!ts.isPropertyAssignment(property) || !ts.isIdentifier(property.name)) {
+          continue;
+        }
+        const value = literalValue(property.initializer);
+        if (value) profiles[property.name.text] = value;
+      }
+    }
+  }
+
+  if (!Object.keys(profiles).length) {
+    throw new Error("Could not read SOCIAL_PROFILES from lib/seo.ts");
+  }
+  return profiles;
 }
