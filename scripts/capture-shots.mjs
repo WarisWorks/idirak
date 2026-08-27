@@ -1,14 +1,8 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import { chromium } from "playwright";
-import { classifyPage } from "./lib/page-health.mjs";
-import {
-  isReady,
-  looksLoading,
-  READINESS_DEFAULTS,
-  READINESS_PROBE,
-} from "./lib/page-readiness.mjs";
+import { spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { readProjectTargets } from "./lib/project-data.mjs";
 import {
   mergeProjects,
@@ -16,37 +10,44 @@ import {
   summarize,
   unvisitedFailures,
 } from "./lib/health-manifest.mjs";
+import {
+  buildManifestEntry,
+  CAPTURE_STATUS,
+  isSuspiciousCapture,
+  isValidJpeg,
+  retryIsBetter,
+} from "./lib/capture-result.mjs";
+import { READINESS_DEFAULTS } from "./lib/page-readiness.mjs";
 
 const projectRoot = process.cwd();
+const WORKER = path.join(projectRoot, "scripts/lib/capture-worker.mjs");
 
 const DEFAULTS = {
-  /**
-   * Path to a Chromium binary. Leave unset to use the one Playwright installed
-   * (`npx playwright install chromium`); set it when the image already ships a
-   * compatible Chromium, which is common in CI and dev containers.
-   */
   executable: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || null,
   out: "public/shots",
   manifest: "public/project-health.json",
   concurrency: 4,
   timeout: 30_000,
-  /** Time a client-rendered app gets to paint after load fires. */
   settle: 2_000,
-  /**
-   * Extra budget, on top of `settle`, for a page still showing a splash or
-   * progress screen. Spent only while the page still looks unready, so a page
-   * that is already done costs one extra poll rather than the whole budget.
-   */
   readyTimeout: READINESS_DEFAULTS.timeout,
   readyInterval: READINESS_DEFAULTS.interval,
+  captureTimeout: 15_000,
+  /**
+   * The real safety boundary: wall-clock budget for one project's worker
+   * process, enforced by the parent with a signal. Every page-side timeout is
+   * advisory — a wedged renderer can ignore all of them — so this is the only
+   * bound that always holds.
+   */
+  hardTimeout: 45_000,
+  /** Disable the one bounded retry for a poor-looking capture. */
+  retry: true,
   viewport: { width: 1280, height: 800 },
-  /** Halves the pixel dimensions, so a 1280x800 view lands as a 640x400 thumb. */
   scale: 0.5,
   quality: 72,
 };
 
 function parseArgs(argv) {
-  const options = { ...DEFAULTS, targets: null, only: null, keepFailures: null };
+  const options = { ...DEFAULTS, targets: null, only: null };
 
   for (let i = 0; i < argv.length; i += 1) {
     const [flag, inline] = argv[i].split("=");
@@ -62,29 +63,33 @@ function parseArgs(argv) {
       case "--only": options.only = consume().split(","); break;
       case "--out": options.out = consume(); break;
       case "--manifest": options.manifest = consume(); break;
-      case "--keep-failures": options.keepFailures = consume(); break;
       case "--concurrency": options.concurrency = Number(consume()); break;
       case "--timeout": options.timeout = Number(consume()); break;
       case "--settle": options.settle = Number(consume()); break;
       case "--ready-timeout": options.readyTimeout = Number(consume()); break;
       case "--ready-interval": options.readyInterval = Number(consume()); break;
+      case "--capture-timeout": options.captureTimeout = Number(consume()); break;
+      case "--hard-timeout": options.hardTimeout = Number(consume()); break;
+      case "--no-retry": options.retry = false; break;
       case "--help":
         console.log(
           [
             "Capture a thumbnail per project and check the page actually serves.",
             "",
-            "  --targets <file>    JSON [{slug,url,name}] instead of the project registry",
-            "  --executable <path> Chromium binary to use (env PLAYWRIGHT_CHROMIUM_EXECUTABLE)",
-            "  --only <a,b>        restrict to these slugs",
-            "  --out <dir>         thumbnail directory (default public/shots)",
-            "  --manifest <file>   health manifest (default public/project-health.json)",
-            "  --keep-failures <dir>  also save captures of failing pages",
-            "  --concurrency <n>   parallel pages (default 4)",
-            "  --timeout <ms>      navigation timeout (default 30000)",
-            "  --settle <ms>       paint budget after load (default 2000)",
-            "  --ready-timeout <ms>  extra wait while a page still looks like it is",
-            "                        loading; 0 disables (default 6000)",
+            "  --targets <file>      JSON [{slug,url,name}] instead of the registry",
+            "  --only <a,b>          restrict to these slugs",
+            "  --out <dir>           thumbnail directory (default public/shots)",
+            "  --manifest <file>     health manifest (default public/project-health.json)",
+            "  --executable <path>   Chromium binary (env PLAYWRIGHT_CHROMIUM_EXECUTABLE)",
+            "  --concurrency <n>     parallel workers (default 4)",
+            "  --timeout <ms>        navigation timeout (default 30000)",
+            "  --settle <ms>         paint budget after load (default 2000)",
+            "  --ready-timeout <ms>  bounded wait while still loading; 0 disables (default 6000)",
             "  --ready-interval <ms> readiness poll gap (default 400)",
+            "  --capture-timeout <ms>  per page operation bound (default 15000)",
+            "  --hard-timeout <ms>   wall-clock budget per project, enforced by",
+            "                        killing the worker process (default 45000)",
+            "  --no-retry            skip the single bounded retry for poor captures",
           ].join("\n"),
         );
         process.exit(0);
@@ -105,126 +110,159 @@ async function loadTargets(options) {
     const raw = await fsp.readFile(path.resolve(projectRoot, options.targets), "utf8");
     return JSON.parse(raw);
   }
-
   return readProjectTargets();
 }
 
-/** Signals gathered inside the page, kept small and serialisable. */
-const COLLECT_SIGNALS = `(() => {
-  const body = document.body;
-  return {
-    title: document.title || "",
-    text: body ? (body.innerText || "").slice(0, 4000) : "",
-    elementCount: document.querySelectorAll("*").length,
-  };
-})()`;
-
-/** Existing manifest, or an empty one when absent or unreadable. */
 async function readManifest(manifestPath) {
   try {
     const parsed = JSON.parse(await fsp.readFile(manifestPath, "utf8"));
-    if (parsed && typeof parsed.projects === "object" && parsed.projects) {
-      return parsed;
-    }
+    if (parsed && typeof parsed.projects === "object" && parsed.projects) return parsed;
   } catch {
     // No manifest yet, or one this version cannot read: start clean.
   }
   return { projects: {} };
 }
 
+async function fileExists(filePath) {
+  try {
+    const stat = await fsp.stat(filePath);
+    return stat.isFile() && stat.size > 0;
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Poll until the page stops looking like it is loading, or the budget runs out.
- * Returns how long it waited and whether it gave up while still unready, so a
- * thumbnail taken over a splash can be reported rather than silently shipped.
+ * Runs one capture in a child process under a wall-clock budget the parent
+ * enforces itself.
+ *
+ * This is the whole point of the worker split. Playwright's own timeouts are
+ * requests to a renderer that may never answer; SIGKILL is not. Nothing here
+ * awaits anything owned by the page, so a wedged project costs its budget and
+ * no more, and cannot hold up the queue behind it.
  */
-async function waitForReadiness(page, options) {
-  if (options.readyTimeout <= 0) {
-    return { waitedMs: 0, ready: true, stillLoading: false };
+function runWorker(job, hardTimeout) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [WORKER, JSON.stringify(job)], {
+      cwd: projectRoot,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+
+    let settled = false;
+    let stdout = "";
+    child.stdout.on("data", (chunk) => { stdout += chunk; });
+    child.stderr.on("data", () => {});
+
+    const finish = (outcome) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(outcome);
+    };
+
+    const timer = setTimeout(() => {
+      // SIGKILL, not SIGTERM: a process blocked inside a native call may never
+      // reach a handler, and the guarantee has to hold even then.
+      child.kill("SIGKILL");
+      finish({ timedOut: true });
+    }, hardTimeout);
+
+    child.on("error", () => finish({ timedOut: false, spawnFailed: true }));
+
+    child.on("exit", () => {
+      const marker = stdout.lastIndexOf("RESULT:");
+      if (marker === -1) return finish({ timedOut: false });
+      try {
+        finish({ timedOut: false, result: JSON.parse(stdout.slice(marker + 7).trim()) });
+      } catch {
+        finish({ timedOut: false });
+      }
+    });
+  });
+}
+
+/**
+ * Installs a captured temp file over the real thumbnail, atomically.
+ *
+ * The existing file is only ever replaced by `rename`, which is atomic on the
+ * same filesystem, and only after the new bytes have been validated. A capture
+ * that fails, times out, or produces a broken file leaves the old thumbnail
+ * exactly where it was — a failed refresh must never make the directory worse
+ * than it was before the refresh.
+ */
+async function installShot(tempPath, finalPath, { existingBytes = 0, suspicious = false } = {}) {
+  if (!tempPath) return { installed: false, bytes: 0 };
+
+  let buffer;
+  try {
+    buffer = await fsp.readFile(tempPath);
+  } catch {
+    return { installed: false, bytes: 0 };
   }
 
-  const startedAt = Date.now();
-  const deadline = startedAt + options.readyTimeout;
-  let previous = null;
-  let probe = null;
-
-  while (Date.now() < deadline) {
-    probe = await page.evaluate(READINESS_PROBE);
-
-    if (isReady(probe, previous)) {
-      return {
-        waitedMs: Date.now() - startedAt,
-        ready: true,
-        stillLoading: false,
-      };
-    }
-
-    previous = probe;
-    await page.waitForTimeout(
-      Math.min(options.readyInterval, Math.max(0, deadline - Date.now())),
-    );
+  if (!isValidJpeg(buffer)) {
+    await fsp.rm(tempPath, { force: true });
+    return { installed: false, bytes: buffer.length };
   }
 
-  // Budget spent. Capture whatever is on screen rather than waiting forever.
+  // A capture that looks like a splash must not displace a better thumbnail
+  // that is already on disk. Replacing a real screenshot with a spinner is
+  // still making the directory worse, even though the capture "succeeded".
+  if (suspicious && existingBytes > 0 && buffer.length <= existingBytes) {
+    await fsp.rm(tempPath, { force: true });
+    return { installed: false, bytes: buffer.length, keptBetter: true };
+  }
+
+  await fsp.rename(tempPath, finalPath);
+  return { installed: true, bytes: buffer.length };
+}
+
+/** Size of a file on disk, or 0 when it is absent. */
+async function sizeOf(filePath) {
+  try {
+    return (await fsp.stat(filePath)).size;
+  } catch {
+    return 0;
+  }
+}
+
+function buildJob(target, options, tempDir) {
+  const id = randomUUID();
   return {
-    waitedMs: Date.now() - startedAt,
-    ready: false,
-    stillLoading: looksLoading(probe),
+    slug: target.slug,
+    url: target.url,
+    tempPath: path.join(tempDir, `${id}.jpg`),
+    resultPath: path.join(tempDir, `${id}.json`),
+    executable: options.executable,
+    timeout: options.timeout,
+    settle: options.settle,
+    readyTimeout: options.readyTimeout,
+    readyInterval: options.readyInterval,
+    captureTimeout: options.captureTimeout,
+    viewport: options.viewport,
+    scale: options.scale,
+    quality: options.quality,
   };
 }
 
-async function capture(context, target, options) {
-  const page = await context.newPage();
-  const started = Date.now();
-  let navigationError = null;
-  let status = null;
-  let readiness = { waitedMs: 0, ready: true, stillLoading: false };
+async function captureOne(target, options, tempDir, overrides = {}) {
+  const job = { ...buildJob(target, options, tempDir), ...overrides };
+  const outcome = await runWorker(job, overrides.hardTimeout ?? options.hardTimeout);
 
-  try {
-    const response = await page.goto(target.url, {
-      waitUntil: "load",
-      timeout: options.timeout,
-    });
-    status = response ? response.status() : null;
-
-    // Give a client-rendered app time to paint before judging it blank.
-    await page.waitForTimeout(options.settle);
-
-    // Then wait, bounded, for anything still mounting or showing a splash.
-    readiness = await waitForReadiness(page, options);
-  } catch (error) {
-    navigationError = error.message.split("\n")[0];
+  if (outcome.timedOut) {
+    await fsp.rm(job.tempPath, { force: true });
+    return { captureStatus: CAPTURE_STATUS.TIMEOUT, job };
+  }
+  if (!outcome.result || outcome.result.workerError) {
+    await fsp.rm(job.tempPath, { force: true });
+    return {
+      captureStatus: CAPTURE_STATUS.FAILED,
+      job,
+      workerError: outcome.result?.workerError,
+    };
   }
 
-  let signals = { title: "", text: "", elementCount: 0 };
-  let image = null;
-
-  if (!navigationError) {
-    try {
-      signals = await page.evaluate(COLLECT_SIGNALS);
-      image = await page.screenshot({ type: "jpeg", quality: options.quality });
-    } catch (error) {
-      navigationError = `capture failed: ${error.message.split("\n")[0]}`;
-    }
-  }
-
-  await page.close();
-
-  const verdict = classifyPage({
-    navigationError,
-    status,
-    title: signals.title,
-    text: signals.text,
-    elementCount: signals.elementCount,
-    imageBytes: image ? image.length : 0,
-  });
-
-  return {
-    ...verdict,
-    status,
-    image,
-    readiness,
-    ms: Date.now() - started,
-  };
+  return { captureStatus: CAPTURE_STATUS.OK, job, ...outcome.result };
 }
 
 async function run() {
@@ -238,94 +276,121 @@ async function run() {
 
   const outDir = path.resolve(projectRoot, options.out);
   const publicDir = path.resolve(projectRoot, "public");
-  await fsp.mkdir(outDir, { recursive: true });
+  const manifestPath = path.resolve(projectRoot, options.manifest);
+  const tempDir = path.join(outDir, ".capture-tmp");
 
-  /**
-   * The manifest is read by the site, so a thumbnail is only addressable when
-   * it lands inside `public/`. A run pointed elsewhere (a test, a dry run)
-   * records the verdict without claiming a URL that would 404.
-   */
+  await fsp.mkdir(outDir, { recursive: true });
+  await fsp.mkdir(tempDir, { recursive: true });
+
   const webPath = (filePath) => {
     const relative = path.relative(publicDir, filePath);
-    if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) {
-      return null;
-    }
+    if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) return null;
     return `/${relative.split(path.sep).join("/")}`;
   };
-  if (options.keepFailures) {
-    await fsp.mkdir(path.resolve(projectRoot, options.keepFailures), {
-      recursive: true,
-    });
-  }
+
+  const previous = await readManifest(manifestPath);
 
   console.log(
-    `Capturing ${targets.length} project pages (concurrency ${options.concurrency})...\n`,
+    `Capturing ${targets.length} project pages (concurrency ${options.concurrency}, hard timeout ${options.hardTimeout}ms)...\n`,
   );
-
-  const browser = await chromium.launch(
-    options.executable ? { executablePath: options.executable } : {},
-  );
-  const context = await browser.newContext({
-    viewport: options.viewport,
-    deviceScaleFactor: options.scale,
-    // A project may look different to a phone; the directory shows desktop.
-    userAgent:
-      "Mozilla/5.0 (compatible; IdirakShots/1.0; +https://www.idirak.com/)",
-  });
 
   const results = {};
+  const suspicious = [];
   let cursor = 0;
   let done = 0;
+
+  async function settleProject(target, capture) {
+    const finalPath = path.join(outDir, `${target.slug}.jpg`);
+    const hadShot = await fileExists(finalPath);
+
+    const existingBytes = await sizeOf(finalPath);
+
+    let installed = { installed: false, bytes: 0 };
+    if (capture.captureStatus === CAPTURE_STATUS.OK && capture.verdict?.ok) {
+      installed = await installShot(capture.tempPath, finalPath, {
+        existingBytes,
+        suspicious: isSuspiciousCapture({
+          captureStatus: capture.captureStatus,
+          bytes: capture.bytes ?? 0,
+          capturedWhileLoading: capture.capturedWhileLoading,
+          ok: true,
+        }),
+      });
+    } else if (capture.tempPath) {
+      // Not installed: an unhealthy page's picture is never shown (the site
+      // hides thumbnails for failing projects), and a stale good one is worth
+      // more than a fresh picture of a 404.
+      await fsp.rm(capture.tempPath, { force: true });
+    }
+
+    const shotExists = installed.installed || hadShot;
+    const verdict = capture.verdict ?? {
+      ok: false,
+      failures: ["unreachable"],
+      detail: [
+        capture.captureStatus === CAPTURE_STATUS.TIMEOUT
+          ? `capture exceeded its ${options.hardTimeout}ms hard budget`
+          : (capture.workerError ?? "capture worker produced no result"),
+      ],
+    };
+
+    // A capture problem is never a health verdict. When the worker was killed
+    // we learned nothing about the application, so a project that was healthy
+    // stays healthy on its previous evidence.
+    const previousEntry = previous.projects[target.slug];
+    const healthVerdict =
+      capture.captureStatus === CAPTURE_STATUS.OK
+        ? verdict
+        : previousEntry
+          ? { ok: previousEntry.ok, failures: previousEntry.failures ?? [], detail: previousEntry.detail ?? [] }
+          : { ok: true, failures: [], detail: [] };
+
+    results[target.slug] = buildManifestEntry({
+      verdict: healthVerdict,
+      status: capture.status ?? previousEntry?.status ?? null,
+      captureStatus: capture.captureStatus,
+      shotUrl: shotExists ? webPath(finalPath) : null,
+      shotUpdated: installed.installed,
+      capturedWhileLoading: Boolean(capture.capturedWhileLoading),
+    });
+
+    if (
+      options.retry &&
+      isSuspiciousCapture({
+        captureStatus: capture.captureStatus,
+        bytes: installed.bytes || capture.bytes || 0,
+        capturedWhileLoading: capture.capturedWhileLoading,
+        ok: healthVerdict.ok,
+      })
+    ) {
+      // Compare a retry against whatever is actually on disk now, which is the
+      // better of the previous thumbnail and this capture.
+      suspicious.push({
+        target,
+        bytes: await sizeOf(finalPath),
+        finalPath,
+      });
+    }
+
+    done += 1;
+    const label =
+      capture.captureStatus === CAPTURE_STATUS.TIMEOUT
+        ? "capture timed out"
+        : capture.captureStatus === CAPTURE_STATUS.FAILED
+          ? "capture failed"
+          : healthVerdict.ok
+            ? installed.installed
+              ? "ok"
+              : "ok (thumbnail kept)"
+            : healthVerdict.failures.join(",");
+
+    console.log(`[${done}/${targets.length}] ${label.padEnd(22)} ${target.slug}`);
+  }
 
   async function worker() {
     while (cursor < targets.length) {
       const target = targets[cursor++];
-      const result = await capture(context, target, options);
-      const shotPath = path.join(outDir, `${target.slug}.jpg`);
-
-      if (result.ok && result.image) {
-        await fsp.writeFile(shotPath, result.image);
-      } else {
-        // Never leave a stale thumbnail of a page that is now broken — the
-        // card falls back to its icon instead of showing a screenshot of a 404.
-        await fsp.rm(shotPath, { force: true });
-        if (options.keepFailures && result.image) {
-          await fsp.writeFile(
-            path.resolve(projectRoot, options.keepFailures, `${target.slug}.jpg`),
-            result.image,
-          );
-        }
-      }
-
-      const shotUrl = result.ok ? webPath(shotPath) : null;
-
-      results[target.slug] = {
-        ok: result.ok,
-        status: result.status,
-        ...(result.ok
-          ? shotUrl
-            ? { shot: shotUrl }
-            : {}
-          : { failures: result.failures, detail: result.detail }),
-        // Thumbnail quality, not health: the page served fine, it just had not
-        // finished painting when the readiness budget ran out.
-        ...(result.readiness.stillLoading ? { capturedWhileLoading: true } : {}),
-      };
-
-      done += 1;
-      const label = result.ok
-        ? result.readiness.stillLoading
-          ? "ok (still loading)"
-          : "ok"
-        : result.failures.join(",");
-      const note = result.ok
-        ? result.readiness.waitedMs >= options.readyInterval
-          ? `waited ${result.readiness.waitedMs}ms for content`
-          : ""
-        : result.detail.join("; ");
-      console.log(
-        `[${done}/${targets.length}] ${label.padEnd(22)} ${target.slug}  ${note}`,
-      );
+      await settleProject(target, await captureOne(target, options, tempDir));
     }
   }
 
@@ -333,23 +398,49 @@ async function run() {
     Array.from({ length: Math.min(options.concurrency, targets.length) }, worker),
   );
 
-  await context.close();
-  await browser.close();
+  // One bounded retry, run alone with a longer settle. Concurrency makes a slow
+  // page slower, so a capture that competed with three others can land on a
+  // splash that an isolated attempt clears.
+  if (suspicious.length) {
+    console.log(`\nRetrying ${suspicious.length} poor capture(s) in isolation...`);
+    for (const { target, bytes, finalPath } of suspicious) {
+      const retry = await captureOne(target, options, tempDir, {
+        settle: options.settle * 2,
+        readyTimeout: options.readyTimeout * 2,
+      });
 
-  const manifestPath = path.resolve(projectRoot, options.manifest);
+      let improved = false;
+      if (retry.captureStatus === CAPTURE_STATUS.OK && retry.verdict?.ok && retry.tempPath) {
+        const buffer = await fsp.readFile(retry.tempPath).catch(() => null);
+        if (buffer && retryIsBetter(buffer, bytes)) {
+          await fsp.rename(retry.tempPath, finalPath);
+          improved = true;
+        }
+      }
+      if (!improved && retry.tempPath) await fsp.rm(retry.tempPath, { force: true });
 
-  /**
-   * Merge into whatever the manifest already holds. A filtered run only visits
-   * some projects, so replacing the file wholesale would drop every other
-   * project's entry and blank its thumbnail on the site even though the image
-   * is still on disk. A full run still prunes entries whose project has left
-   * the registry.
-   */
-  const previous = await readManifest(manifestPath);
-  const ordered = mergeProjects(previous.projects, results, {
-    filtered: Boolean(options.only),
-  });
+      const entry = results[target.slug];
+      if (improved) {
+        entry.shot = webPath(finalPath);
+        entry.shotUpdated = true;
+        delete entry.capturedWhileLoading;
+      }
+      console.log(`  ${improved ? "improved" : "kept previous"}  ${target.slug}`);
+    }
+  }
+
+  await fsp.rm(tempDir, { recursive: true, force: true });
+
   const filtered = Boolean(options.only);
+  const ordered = mergeProjects(previous.projects, results, { filtered });
+
+  // Last line of defence for the manifest invariant: a `shot` must name a file
+  // that exists right now, including entries carried over from earlier runs.
+  for (const [slug, entry] of Object.entries(ordered)) {
+    if (!entry.shot) continue;
+    if (!(await fileExists(path.join(outDir, `${slug}.jpg`)))) delete entry.shot;
+  }
+
   const failed = reportableFailures(ordered, results, { filtered });
   const stale = unvisitedFailures(ordered, results, { filtered });
   const visited = Object.keys(results).length;
@@ -364,34 +455,29 @@ async function run() {
 
   console.log(
     `\n${manifest.healthy}/${manifest.total} healthy` +
-      (options.only ? ` (${visited} visited this run).` : "."),
+      (filtered ? ` (${visited} visited this run).` : "."),
   );
+
+  const notRefreshed = Object.entries(results).filter(
+    ([, entry]) => entry.captureStatus !== CAPTURE_STATUS.OK,
+  );
+  if (notRefreshed.length) {
+    console.log(
+      `\nThumbnail not refreshed (${notRefreshed.length}): ` +
+        notRefreshed.map(([slug, e]) => `${slug} (${e.captureStatus})`).join(", ") +
+        `\n  These projects kept whatever thumbnail they already had.`,
+    );
+  }
 
   if (failed.length) {
     console.log(`\nNeeds attention (${failed.length}):`);
     for (const [slug, entry] of failed) {
-      console.log(`  ${slug} — ${entry.failures.join(", ")}`);
-      for (const line of entry.detail) console.log(`    ${line}`);
+      console.log(`  ${slug} — ${(entry.failures ?? []).join(", ")}`);
+      for (const line of entry.detail ?? []) console.log(`    ${line}`);
     }
     process.exitCode = 1;
   }
 
-  // Healthy only: a failing project is already reported above, and its
-  // thumbnail was deleted, so its paint state is not the interesting part.
-  const loading = Object.entries(ordered)
-    .filter(([, entry]) => entry.ok && entry.capturedWhileLoading)
-    .map(([slug]) => slug);
-
-  // Thumbnail quality, never fatal — these projects are healthy.
-  if (loading.length) {
-    console.log(
-      `\nCaptured while still loading (${loading.length}): ${loading.join(", ")}` +
-        `\n  Their pages served fine; the thumbnail may show a splash screen.` +
-        `\n  Retry one with: npm run shots -- --only <slug> --ready-timeout 12000`,
-    );
-  }
-
-  // Reported, never fatal: this run did not re-check these.
   if (stale.length) {
     console.log(
       `\nStill failing from an earlier run, not re-checked (${stale.length}): ${stale.join(", ")}`,

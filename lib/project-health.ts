@@ -1,16 +1,25 @@
 import manifest from "@/public/project-health.json";
 
+export type CaptureStatus = "ok" | "timeout" | "failed";
+
 export interface ProjectHealthEntry {
+  /** Application health. Decided only by what the page served. */
   ok: boolean;
   status: number | null;
-  /** Web path of the thumbnail. Present only when the page captured cleanly. */
+  /**
+   * Web path of the thumbnail. Present only when that file exists — a failed
+   * refresh keeps the previous thumbnail and this keeps pointing at it.
+   */
   shot?: string;
   failures?: string[];
   detail?: string[];
+  /** Result of the most recent thumbnail refresh, separate from `ok`. */
+  captureStatus?: CaptureStatus;
+  /** Whether this run replaced the thumbnail, as opposed to keeping the old one. */
+  shotUpdated?: boolean;
   /**
-   * The readiness budget ran out while the page still looked like it was
-   * loading, so the thumbnail may show a splash screen. Quality only — the
-   * project is healthy and `ok` is unaffected.
+   * The page had not finished painting when its budget ran out, so the
+   * thumbnail may show a splash. Quality only — `ok` is unaffected.
    */
   capturedWhileLoading?: boolean;
 }

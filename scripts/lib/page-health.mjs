@@ -67,6 +67,11 @@ function matchSignature(haystack, signatures) {
  * @param {string} [signals.text] body innerText
  * @param {number} [signals.elementCount] rendered element count
  * @param {number} [signals.imageBytes] screenshot size in bytes
+ * @param {boolean} [signals.measured] whether the page could actually be read.
+ *   Defaults to true. When false the blank check is skipped: a page that could
+ *   not be read within budget has not been shown to be empty, and a capture
+ *   timeout is a thumbnail problem rather than a health verdict. No threshold
+ *   changes — the same rule applies to every page that was measured.
  * @returns {{ok: boolean, failures: string[], detail: string[]}}
  */
 export function classifyPage(signals) {
@@ -77,6 +82,7 @@ export function classifyPage(signals) {
     text = "",
     elementCount = 0,
     imageBytes = 0,
+    measured = true,
   } = signals;
 
   const failures = [];
@@ -113,7 +119,7 @@ export function classifyPage(signals) {
   const thinDom = elementCount < THRESHOLDS.minElements;
   const thinImage = imageBytes < THRESHOLDS.minImageBytes;
 
-  if (thinText && thinDom && thinImage) {
+  if (measured && thinText && thinDom && thinImage) {
     failures.push(FAILURE.BLANK);
     detail.push(
       `blank: ${text.trim().length} chars, ${elementCount} elements, ${imageBytes} image bytes`,
