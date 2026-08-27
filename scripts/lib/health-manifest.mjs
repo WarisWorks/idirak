@@ -30,3 +30,31 @@ export function summarize(projects) {
     healthy: slugs.filter((slug) => projects[slug].ok).length,
   };
 }
+
+/**
+ * The failures this run is accountable for. A filtered run only visited some
+ * projects, so it answers for those alone: failing it over another project's
+ * result from an earlier run would make a targeted check unusable, and that
+ * result has not been re-verified anyway.
+ *
+ * @returns {[string, object][]} entries, sorted by slug
+ */
+export function reportableFailures(mergedProjects, runResults, { filtered }) {
+  const scope = filtered ? runResults : mergedProjects;
+  return Object.keys(scope)
+    .sort()
+    .filter((slug) => !scope[slug].ok)
+    .map((slug) => [slug, scope[slug]]);
+}
+
+/**
+ * Projects the manifest still records as failing that this run did not visit.
+ * Worth mentioning after a filtered run so a stale failure is not forgotten,
+ * but it must not affect the exit code.
+ */
+export function unvisitedFailures(mergedProjects, runResults, { filtered }) {
+  if (!filtered) return [];
+  return Object.keys(mergedProjects)
+    .sort()
+    .filter((slug) => !(slug in runResults) && !mergedProjects[slug].ok);
+}

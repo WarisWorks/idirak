@@ -4,7 +4,12 @@ import process from "node:process";
 import { chromium } from "playwright";
 import { classifyPage } from "./lib/page-health.mjs";
 import { readProjectTargets } from "./lib/project-data.mjs";
-import { mergeProjects, summarize } from "./lib/health-manifest.mjs";
+import {
+  mergeProjects,
+  reportableFailures,
+  summarize,
+  unvisitedFailures,
+} from "./lib/health-manifest.mjs";
 
 const projectRoot = process.cwd();
 
@@ -266,7 +271,9 @@ async function run() {
   const ordered = mergeProjects(previous.projects, results, {
     filtered: Boolean(options.only),
   });
-  const failed = Object.entries(ordered).filter(([, entry]) => !entry.ok);
+  const filtered = Boolean(options.only);
+  const failed = reportableFailures(ordered, results, { filtered });
+  const stale = unvisitedFailures(ordered, results, { filtered });
   const visited = Object.keys(results).length;
 
   const manifest = {
@@ -289,6 +296,13 @@ async function run() {
       for (const line of entry.detail) console.log(`    ${line}`);
     }
     process.exitCode = 1;
+  }
+
+  // Reported, never fatal: this run did not re-check these.
+  if (stale.length) {
+    console.log(
+      `\nStill failing from an earlier run, not re-checked (${stale.length}): ${stale.join(", ")}`,
+    );
   }
 }
 
