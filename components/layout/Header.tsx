@@ -17,6 +17,7 @@ import {
 import { useLanguage } from "@/lib/i18n/context";
 import GlobalSearch, { openGlobalSearch } from "@/components/ui/GlobalSearch";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { projectUrl } from "@/lib/project-registry";
 
 const navigation = {
   uy: [
@@ -190,7 +191,7 @@ export default function Header() {
             )}
 
             <Link
-              href="https://zaman.idirak.com"
+              href={projectUrl("zaman")}
               target="_blank"
               rel="noopener noreferrer"
               className="v2-primary-button v2-desktop-header-control v2-header-zaman"
@@ -250,7 +251,7 @@ export default function Header() {
 
           <div className="v2-mobile-actions mt-auto grid grid-cols-2 gap-2 border-t border-n-1/10 pt-4 sm:pt-5">
             <Link
-              href="https://yardem.idirak.com"
+              href={projectUrl("yardem")}
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}
@@ -260,7 +261,7 @@ export default function Header() {
               {language === "uy" ? "ياردەمچى" : "Yardem"}
             </Link>
             <Link
-              href="https://zaman.idirak.com"
+              href={projectUrl("zaman")}
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}

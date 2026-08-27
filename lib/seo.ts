@@ -69,9 +69,22 @@ export const SITE_KEYWORDS = [
   "ウイグル語OCR",
   "イドラク",
 ];
-export const SITE_SOCIALS = [
-  "https://twitter.com/uyghurai",
-  "https://www.instagram.com/uyghurai",
+// Single source of truth for the brand's official profiles. The footer, the
+// `socials` list and the schema.org `sameAs` array all read from here so the
+// three can never drift apart on host or spelling (x.com vs twitter.com,
+// instagram.com vs www.instagram.com).
+export const SOCIAL_PROFILES = {
+  x: "https://x.com/uyghurai",
+  instagram: "https://www.instagram.com/uyghurai",
+  youtube: "https://www.youtube.com/@UyghurAI",
+  koFi: "https://ko-fi.com/uyghurAI",
+} as const;
+
+export const SITE_SOCIALS: string[] = [
+  SOCIAL_PROFILES.x,
+  SOCIAL_PROFILES.instagram,
+  SOCIAL_PROFILES.youtube,
+  SOCIAL_PROFILES.koFi,
 ];
 
 // Author information

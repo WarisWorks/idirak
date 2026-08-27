@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
 import { absoluteUrl } from "@/lib/seo";
+import { projectUrl } from "@/lib/project-registry";
 
 export const metadata: Metadata = {
   title: "سۈنئىي ئىدراك | Uyghur Artificial Intelligence - Idirak",
@@ -146,7 +147,7 @@ export default function SuniyIdrakPage() {
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href="https://chat.idirak.com"
+                href={projectUrl("chat")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block px-6 py-3 bg-color-1 text-n-8 rounded-lg hover:bg-color-1/90 transition-colors"
@@ -154,7 +155,7 @@ export default function SuniyIdrakPage() {
                 AI پاراڭنى سىناڭ
               </a>
               <a
-                href="https://voice.idirak.com"
+                href={projectUrl("voice")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block px-6 py-3 bg-n-6 rounded-lg hover:bg-n-5 transition-colors"
