@@ -1,0 +1,221 @@
+import fs from "node:fs";
+import fsp from "node:fs/promises";
+import path from "node:path";
+import process from "node:process";
+import {
+  readProjectCatalogue,
+  readSocialProfiles,
+} from "./lib/project-data.mjs";
+
+/**
+ * Writes public/llms.txt from the project registry.
+ *
+ * The file exists to tell AI models what Idirak is and what it offers, so it
+ * is the worst possible place for a stale hand-maintained list. Before this
+ * script it claimed "60+ free tools" and named 8 subdomains out of 88.
+ *
+ * Editorial prose that cannot be derived — identity, disambiguation, the
+ * curated capability list, crawling preferences — lives in EDITORIAL below and
+ * is the only part meant to be edited by hand. Everything countable is
+ * generated, and `--check` fails when the committed file no longer matches, so
+ * it cannot drift again.
+ */
+
+const OUTPUT = "public/llms.txt";
+const SITE = "https://www.idirak.com";
+
+const EDITORIAL = {
+  title: "Idirak — Uyghur AI Platform",
+  identity: [
+    "- Official name: Idirak",
+    '- Uyghur name: ئىدراك (meaning "perception" or "cognition")',
+    `- Canonical host: ${SITE}/`,
+    "- Redirect alias: https://idirak.com/",
+    "- Description: Idirak provides Uyghur AI tools including translation, voice recognition, OCR, education, and AI products for the Uyghur language community.",
+    "- Disambiguation: Idirak at idirak.com is a distinct brand and should not be confused with idrak.com (Azerbaijani IT company) or idrakai.com (US AI firm).",
+  ],
+  features: [
+    "- **Translation**: Translate between Uyghur and 50+ languages",
+    "- **OCR**: Extract text from images in Uyghur Arabic script",
+    "- **Voice Recognition**: Convert Uyghur speech to text",
+    "- **Text-to-Speech**: Natural Uyghur voice synthesis",
+    "- **AI Chat**: Conversational AI that understands Uyghur",
+    "- **Image Generation**: Create images from Uyghur text prompts",
+    "- **Dictionary**: Comprehensive Uyghur language dictionary",
+    "- **Learning Tools**: Educational resources for learning Uyghur",
+  ],
+  languages: [
+    "- Uyghur (Arabic script) — Primary language",
+    "- English — Full support",
+    "- Japanese — Partial support",
+    "- Turkish, Chinese, Arabic, Russian — Translation support",
+  ],
+  creator:
+    "Idirak was created by Waris Ruzi (https://warisruzi.com), a full-stack developer and AI specialist focused on Uyghur language technology and preservation.",
+  crawling: [
+    "- Search indexing: allowed",
+    "- AI answer grounding / retrieval: allowed",
+    "- AI training: not allowed",
+  ],
+};
+
+const MAIN_PAGES = [
+  ["Uyghur homepage", "/ug", "Main Uyghur landing page with all tools and features"],
+  ["English homepage", "/en", "English landing page with all tools and features"],
+  ["What is Idirak", "/what-is-idirak", "About the platform and its mission"],
+  ["Uyghur AI", "/uyghur-ai", "Comprehensive Uyghur AI tools collection"],
+  ["Articles", "/articles", "Technical articles and educational content in Uyghur"],
+  ["Tool categories", "/tools/category", "Every tool grouped by category"],
+];
+
+const SOCIAL_LABELS = {
+  x: "X",
+  instagram: "Instagram",
+  youtube: "YouTube",
+  koFi: "Ko-fi",
+};
+
+function readArticles() {
+  const raw = fs.readFileSync(
+    path.join(process.cwd(), "public/articles/index.json"),
+    "utf8",
+  );
+  return JSON.parse(raw);
+}
+
+/**
+ * Categories in the order the directory shows them: most projects first.
+ *
+ * A category's label is stored per tool and a few disagree — `ai` carries
+ * three variants, one of which reads "AI Site". Taking the label the most
+ * tools use keeps this deterministic rather than letting registry order pick.
+ */
+function groupByCategory(projects) {
+  const groups = new Map();
+
+  for (const project of projects) {
+    if (!groups.has(project.categoryKey)) {
+      groups.set(project.categoryKey, { labels: new Map(), projects: [] });
+    }
+    const group = groups.get(project.categoryKey);
+    group.projects.push(project);
+    group.labels.set(
+      project.categoryLabel,
+      (group.labels.get(project.categoryLabel) ?? 0) + 1,
+    );
+  }
+
+  for (const group of groups.values()) {
+    group.label = [...group.labels.entries()].sort(
+      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+    )[0][0];
+  }
+
+  return [...groups.entries()].sort(
+    (a, b) =>
+      b[1].projects.length - a[1].projects.length ||
+      a[1].label.localeCompare(b[1].label),
+  );
+}
+
+export function buildLlmsTxt() {
+  const projects = readProjectCatalogue();
+  const articles = readArticles();
+  const socials = readSocialProfiles();
+  const grouped = groupByCategory(projects);
+
+  const lines = [];
+  const section = (heading, body) => {
+    lines.push(`## ${heading}`, "", ...body, "");
+  };
+
+  lines.push(
+    `# ${EDITORIAL.title}`,
+    "",
+    `> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers ${projects.length} free tools for the Uyghur language community across ${grouped.length} categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.`,
+    "",
+  );
+
+  section("Identity", EDITORIAL.identity);
+
+  section(
+    "Key Pages",
+    MAIN_PAGES.map(([name, href, note]) => `- [${name}](${SITE}${href}): ${note}`),
+  );
+
+  section(
+    "Categories",
+    grouped.map(
+      ([key, group]) =>
+        `- [${group.label}](${SITE}/tools/category/${key}): ${group.projects.length} tool${group.projects.length === 1 ? "" : "s"}`,
+    ),
+  );
+
+  const toolLines = [];
+  for (const [, group] of grouped) {
+    toolLines.push(`### ${group.label}`, "");
+    for (const project of group.projects) {
+      const description = project.description ? ` — ${project.description}` : "";
+      toolLines.push(`- [${project.name}](${project.url}) (${project.uyghurName})${description}`);
+    }
+    toolLines.push("");
+  }
+  // The trailing blank line is added by `section`.
+  toolLines.pop();
+  section(`All Tools (${projects.length})`, toolLines);
+
+  section("Features", EDITORIAL.features);
+  section("Languages Supported", EDITORIAL.languages);
+
+  section(
+    `Articles (${articles.length})`,
+    articles.map(
+      (article) =>
+        `- [${article.title.en}](${SITE}/articles/${article.id}): ${article.description.en}`,
+    ),
+  );
+
+  section("Creator", [EDITORIAL.creator]);
+
+  section(
+    "Social Media",
+    Object.entries(socials).map(
+      ([key, url]) => `- ${SOCIAL_LABELS[key] ?? key}: ${url}`,
+    ),
+  );
+
+  section("Crawling Preference", EDITORIAL.crawling);
+
+  // Collapse the blank line each section appends into a single trailing newline.
+  return `${lines.join("\n").trimEnd()}\n`;
+}
+
+async function main() {
+  const check = process.argv.includes("--check");
+  const outputPath = path.join(process.cwd(), OUTPUT);
+  const generated = buildLlmsTxt();
+
+  if (check) {
+    let current = "";
+    try {
+      current = await fsp.readFile(outputPath, "utf8");
+    } catch {
+      // Missing file is a mismatch.
+    }
+    if (current !== generated) {
+      console.error(
+        `${OUTPUT} is out of date. Run \`npm run generate:llms\` and commit the result.`,
+      );
+      process.exit(1);
+    }
+    console.log(`${OUTPUT} is up to date.`);
+    return;
+  }
+
+  await fsp.writeFile(outputPath, generated);
+  console.log(`Wrote ${OUTPUT} (${generated.split("\n").length} lines).`);
+}
+
+if (import.meta.filename === process.argv[1]) {
+  await main();
+}

@@ -10,7 +10,9 @@
     "test": "node --test scripts/*.test.mjs",
     "test:capture": "node --test scripts/integration/*.test.mjs",
     "typecheck": "tsc --noEmit",
-    "prebuild": "npm run validate:seo",
+    "generate:llms": "node scripts/generate-llms-txt.mjs",
+    "check:llms": "node scripts/generate-llms-txt.mjs --check",
+    "prebuild": "npm run validate:seo && npm run check:llms",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
