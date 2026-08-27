@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import ts from "typescript";
+import { parseTools, projectSlug } from "./lib/project-data.mjs";
 
 const projectRoot = process.cwd();
 const expectedOrigin = "https://www.idirak.com";
@@ -19,104 +19,6 @@ function read(relativePath) {
   return fs.readFileSync(path.join(projectRoot, relativePath), "utf8");
 }
 
-function propertyName(property) {
-  if (
-    ts.isIdentifier(property.name) ||
-    ts.isStringLiteral(property.name) ||
-    ts.isNumericLiteral(property.name)
-  ) {
-    return property.name.text;
-  }
-  return undefined;
-}
-
-function objectProperty(object, name) {
-  return object.properties.find(
-    (property) =>
-      ts.isPropertyAssignment(property) && propertyName(property) === name,
-  );
-}
-
-function literalValue(node) {
-  if (ts.isStringLiteral(node) || ts.isNumericLiteral(node)) return node.text;
-  return undefined;
-}
-
-function parseTools() {
-  const source = ts.createSourceFile(
-    "lib/constants.ts",
-    read("lib/constants.ts"),
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TS,
-  );
-
-  let toolsArray;
-  for (const statement of source.statements) {
-    if (!ts.isVariableStatement(statement)) continue;
-    for (const declaration of statement.declarationList.declarations) {
-      if (
-        ts.isIdentifier(declaration.name) &&
-        declaration.name.text === "tools" &&
-        declaration.initializer &&
-        ts.isArrayLiteralExpression(declaration.initializer)
-      ) {
-        toolsArray = declaration.initializer;
-      }
-    }
-  }
-
-  if (!toolsArray) {
-    report("lib/constants.ts must export tools as an array literal");
-    return [];
-  }
-
-  return toolsArray.elements.flatMap((element, index) => {
-    if (!ts.isObjectLiteralExpression(element)) {
-      report(`Tool entry ${index} must be an object literal`);
-      return [];
-    }
-
-    const idProperty = objectProperty(element, "id");
-    const urlProperty = objectProperty(element, "url");
-    const nameProperty = objectProperty(element, "name");
-    const idText = idProperty && literalValue(idProperty.initializer);
-    const rawUrl = urlProperty && literalValue(urlProperty.initializer);
-    let englishName;
-
-    if (
-      nameProperty &&
-      ts.isObjectLiteralExpression(nameProperty.initializer)
-    ) {
-      const englishNameProperty = objectProperty(nameProperty.initializer, "en");
-      englishName =
-        englishNameProperty && literalValue(englishNameProperty.initializer);
-    }
-
-    if (!idText || !rawUrl || !englishName) {
-      report(`Tool entry ${index} must have literal id, name.en, and url fields`);
-      return [];
-    }
-
-    return [{ id: Number(idText), englishName, rawUrl }];
-  });
-}
-
-function slugify(value) {
-  return value
-    .normalize("NFKD")
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function projectSlug(project, url) {
-  const suffix = `.${rootDomain}`;
-  return url.hostname.endsWith(suffix)
-    ? url.hostname.slice(0, -suffix.length)
-    : slugify(project.englishName) || `project-${project.id}`;
-}
 
 function validateProjects(projects) {
   const ids = new Set();
@@ -319,7 +221,7 @@ function scanForbiddenHostSpellings() {
   visit(projectRoot);
 }
 
-const projects = parseTools();
+const projects = parseTools(report);
 validateProjects(projects);
 const articles = validateArticles();
 validateCanonicalConfiguration();
