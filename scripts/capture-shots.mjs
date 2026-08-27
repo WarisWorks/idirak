@@ -4,6 +4,7 @@ import process from "node:process";
 import { chromium } from "playwright";
 import { classifyPage } from "./lib/page-health.mjs";
 import { readProjectTargets } from "./lib/project-data.mjs";
+import { mergeProjects, summarize } from "./lib/health-manifest.mjs";
 
 const projectRoot = process.cwd();
 
@@ -94,6 +95,19 @@ const COLLECT_SIGNALS = `(() => {
     elementCount: document.querySelectorAll("*").length,
   };
 })()`;
+
+/** Existing manifest, or an empty one when absent or unreadable. */
+async function readManifest(manifestPath) {
+  try {
+    const parsed = JSON.parse(await fsp.readFile(manifestPath, "utf8"));
+    if (parsed && typeof parsed.projects === "object" && parsed.projects) {
+      return parsed;
+    }
+  } catch {
+    // No manifest yet, or one this version cannot read: start clean.
+  }
+  return { projects: {} };
+}
 
 async function capture(context, target, options) {
   const page = await context.newPage();
@@ -239,24 +253,34 @@ async function run() {
   await context.close();
   await browser.close();
 
-  const ordered = Object.fromEntries(
-    Object.keys(results).sort().map((slug) => [slug, results[slug]]),
-  );
+  const manifestPath = path.resolve(projectRoot, options.manifest);
+
+  /**
+   * Merge into whatever the manifest already holds. A filtered run only visits
+   * some projects, so replacing the file wholesale would drop every other
+   * project's entry and blank its thumbnail on the site even though the image
+   * is still on disk. A full run still prunes entries whose project has left
+   * the registry.
+   */
+  const previous = await readManifest(manifestPath);
+  const ordered = mergeProjects(previous.projects, results, {
+    filtered: Boolean(options.only),
+  });
   const failed = Object.entries(ordered).filter(([, entry]) => !entry.ok);
+  const visited = Object.keys(results).length;
 
   const manifest = {
     checkedAt: new Date().toISOString(),
-    total: targets.length,
-    healthy: targets.length - failed.length,
+    ...summarize(ordered),
     projects: ordered,
   };
 
-  await fsp.writeFile(
-    path.resolve(projectRoot, options.manifest),
-    `${JSON.stringify(manifest, null, 2)}\n`,
-  );
+  await fsp.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
-  console.log(`\n${manifest.healthy}/${manifest.total} healthy.`);
+  console.log(
+    `\n${manifest.healthy}/${manifest.total} healthy` +
+      (options.only ? ` (${visited} visited this run).` : "."),
+  );
 
   if (failed.length) {
     console.log(`\nNeeds attention (${failed.length}):`);
