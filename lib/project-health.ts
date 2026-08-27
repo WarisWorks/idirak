@@ -9,8 +9,9 @@ export interface ProjectHealthEntry {
   detail?: string[];
   /**
    * The readiness budget ran out while the page still looked like it was
-   * loading, so the thumbnail may show a splash screen. Quality only — the
-   * project is healthy and `ok` is unaffected.
+   * loading, or the page could not be read or photographed within its budget.
+   * Either way the thumbnail may be missing or show a splash screen. Quality
+   * only — the project is healthy and `ok` is unaffected.
    */
   capturedWhileLoading?: boolean;
 }

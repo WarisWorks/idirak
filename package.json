@@ -8,6 +8,7 @@
     "check:links": "node scripts/check-links.mjs",
     "shots": "node scripts/capture-shots.mjs",
     "test": "node --test scripts/*.test.mjs",
+    "test:capture": "node --test scripts/integration/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "prebuild": "npm run validate:seo",
     "build": "next build",

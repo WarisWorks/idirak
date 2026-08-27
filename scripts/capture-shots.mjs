@@ -4,10 +4,8 @@ import process from "node:process";
 import { chromium } from "playwright";
 import { classifyPage } from "./lib/page-health.mjs";
 import {
-  isReady,
-  looksLoading,
   READINESS_DEFAULTS,
-  READINESS_PROBE,
+  READINESS_PREDICATE,
 } from "./lib/page-readiness.mjs";
 import { readProjectTargets } from "./lib/project-data.mjs";
 import {
@@ -39,6 +37,13 @@ const DEFAULTS = {
    */
   readyTimeout: READINESS_DEFAULTS.timeout,
   readyInterval: READINESS_DEFAULTS.interval,
+  /**
+   * Upper bound for each page operation that needs the renderer's main thread
+   * (reading signals, taking the picture). A page busy-looping in JS cannot
+   * serve either, so both are bounded rather than left on Playwright's 30s
+   * default, which is most of a minute for one stuck project.
+   */
+  captureTimeout: 15_000,
   viewport: { width: 1280, height: 800 },
   /** Halves the pixel dimensions, so a 1280x800 view lands as a 640x400 thumb. */
   scale: 0.5,
@@ -68,6 +73,7 @@ function parseArgs(argv) {
       case "--settle": options.settle = Number(consume()); break;
       case "--ready-timeout": options.readyTimeout = Number(consume()); break;
       case "--ready-interval": options.readyInterval = Number(consume()); break;
+      case "--capture-timeout": options.captureTimeout = Number(consume()); break;
       case "--help":
         console.log(
           [
@@ -85,6 +91,8 @@ function parseArgs(argv) {
             "  --ready-timeout <ms>  extra wait while a page still looks like it is",
             "                        loading; 0 disables (default 6000)",
             "  --ready-interval <ms> readiness poll gap (default 400)",
+            "  --capture-timeout <ms>  per-operation bound for reading the page and",
+            "                        taking the picture (default 15000)",
           ].join("\n"),
         );
         process.exit(0);
@@ -109,15 +117,19 @@ async function loadTargets(options) {
   return readProjectTargets();
 }
 
-/** Signals gathered inside the page, kept small and serialisable. */
-const COLLECT_SIGNALS = `(() => {
+/**
+ * Signals gathered inside the page, kept small and serialisable. Unchanged
+ * from the original measurement — `innerText` and the same slice — so health
+ * classification sees exactly what it always did.
+ */
+const COLLECT_SIGNALS_FN = `() => {
   const body = document.body;
   return {
     title: document.title || "",
     text: body ? (body.innerText || "").slice(0, 4000) : "",
     elementCount: document.querySelectorAll("*").length,
   };
-})()`;
+}`;
 
 /** Existing manifest, or an empty one when absent or unreadable. */
 async function readManifest(manifestPath) {
@@ -133,9 +145,13 @@ async function readManifest(manifestPath) {
 }
 
 /**
- * Poll until the page stops looking like it is loading, or the budget runs out.
- * Returns how long it waited and whether it gave up while still unready, so a
- * thumbnail taken over a splash can be reported rather than silently shipped.
+ * Wait, bounded, for the page to stop looking like it is loading.
+ *
+ * One `waitForFunction` does the whole job: Playwright owns the deadline and
+ * enforces it on the Node side, so a page whose main thread is busy cannot
+ * overrun the budget. It also tears down its own polling loop on timeout,
+ * which a Node-side loop racing a timer cannot do — losing a race does not
+ * cancel an outstanding `page.evaluate`, it just stops waiting for it.
  */
 async function waitForReadiness(page, options) {
   if (options.readyTimeout <= 0) {
@@ -143,33 +159,63 @@ async function waitForReadiness(page, options) {
   }
 
   const startedAt = Date.now();
-  const deadline = startedAt + options.readyTimeout;
-  let previous = null;
-  let probe = null;
 
-  while (Date.now() < deadline) {
-    probe = await page.evaluate(READINESS_PROBE);
-
-    if (isReady(probe, previous)) {
-      return {
-        waitedMs: Date.now() - startedAt,
-        ready: true,
-        stillLoading: false,
-      };
-    }
-
-    previous = probe;
-    await page.waitForTimeout(
-      Math.min(options.readyInterval, Math.max(0, deadline - Date.now())),
-    );
+  try {
+    await page.waitForFunction(READINESS_PREDICATE, undefined, {
+      timeout: options.readyTimeout,
+      polling: options.readyInterval,
+    });
+    return { waitedMs: Date.now() - startedAt, ready: true, stillLoading: false };
+  } catch {
+    // Budget spent without the page settling. It never reported ready, so by
+    // definition it still looked like it was loading.
+    return { waitedMs: Date.now() - startedAt, ready: false, stillLoading: true };
   }
+}
 
-  // Budget spent. Capture whatever is on screen rather than waiting forever.
-  return {
-    waitedMs: Date.now() - startedAt,
-    ready: false,
-    stillLoading: looksLoading(probe),
-  };
+/**
+ * Read the health signals under a Playwright-enforced bound.
+ *
+ * `page.evaluate` takes no timeout, so it is wrapped in a `waitForFunction`
+ * whose predicate returns the signals object. Truthy resolves on the first
+ * poll, and the deadline is Playwright's.
+ *
+ * Returns `null` when the page could not be read in time — distinct from
+ * "read the page and it was empty", which the caller must not conflate.
+ */
+async function collectSignals(page, options) {
+  try {
+    const handle = await page.waitForFunction(
+      // Immediately invoked: Playwright evaluates a string predicate as an
+      // expression, and a bare function expression would resolve as truthy
+      // without ever running.
+      `(${COLLECT_SIGNALS_FN})()`,
+      undefined,
+      { timeout: options.captureTimeout, polling: 500 },
+    );
+    try {
+      return await handle.jsonValue();
+    } finally {
+      await handle.dispose().catch(() => {});
+    }
+  } catch {
+    return null;
+  }
+}
+
+/** Screenshot under an explicit bound; null rather than throwing on timeout. */
+async function screenshot(page, options) {
+  try {
+    return await page.screenshot({
+      type: "jpeg",
+      quality: options.quality,
+      timeout: options.captureTimeout,
+      // Settle CSS animations so a spinner cannot keep the frame unstable.
+      animations: "disabled",
+    });
+  } catch {
+    return null;
+  }
 }
 
 async function capture(context, target, options) {
@@ -178,6 +224,7 @@ async function capture(context, target, options) {
   let navigationError = null;
   let status = null;
   let readiness = { waitedMs: 0, ready: true, stillLoading: false };
+  let provisional = null;
 
   try {
     const response = await page.goto(target.url, {
@@ -191,31 +238,51 @@ async function capture(context, target, options) {
 
     // Then wait, bounded, for anything still mounting or showing a splash.
     readiness = await waitForReadiness(page, options);
+
+    if (!readiness.ready) {
+      // The page never settled, which on a busy main thread often means the
+      // final screenshot will not come back either. Whatever was on screen
+      // when the budget expired beats no thumbnail at all, so keep it as a
+      // fallback. Waiting could only ever have improved on this frame.
+      provisional = await screenshot(page, options);
+    }
   } catch (error) {
     navigationError = error.message.split("\n")[0];
   }
 
-  let signals = { title: "", text: "", elementCount: 0 };
+  let signals = null;
   let image = null;
 
   if (!navigationError) {
-    try {
-      signals = await page.evaluate(COLLECT_SIGNALS);
-      image = await page.screenshot({ type: "jpeg", quality: options.quality });
-    } catch (error) {
-      navigationError = `capture failed: ${error.message.split("\n")[0]}`;
+    // Every remaining step needs the renderer's main thread. If the page never
+    // settled and could not even be photographed, that thread is busy and the
+    // rest will time out too — so stop rather than spending a full budget per
+    // step proving the same thing three times over.
+    const responsive = readiness.ready || provisional !== null;
+
+    if (responsive) {
+      signals = await collectSignals(page, options);
+      image = (await screenshot(page, options)) ?? provisional;
+    } else {
+      image = provisional;
     }
   }
 
-  await page.close();
+  await page.close().catch(() => {});
+
+  const measured = signals !== null;
+  const readSignals = signals ?? { title: "", text: "", elementCount: 0 };
 
   const verdict = classifyPage({
     navigationError,
     status,
-    title: signals.title,
-    text: signals.text,
-    elementCount: signals.elementCount,
+    title: readSignals.title,
+    text: readSignals.text,
+    elementCount: readSignals.elementCount,
     imageBytes: image ? image.length : 0,
+    // Distinguishes "read the page and it was empty" from "could not read the
+    // page in time". Only the first is evidence of a blank page.
+    measured,
   });
 
   return {
@@ -223,6 +290,9 @@ async function capture(context, target, options) {
     status,
     image,
     readiness,
+    // A page that served fine but could not be read or photographed within
+    // budget is a thumbnail problem, not a health problem.
+    unmeasured: !navigationError && (!measured || image === null),
     ms: Date.now() - started,
   };
 }
@@ -309,14 +379,18 @@ async function run() {
           : { failures: result.failures, detail: result.detail }),
         // Thumbnail quality, not health: the page served fine, it just had not
         // finished painting when the readiness budget ran out.
-        ...(result.readiness.stillLoading ? { capturedWhileLoading: true } : {}),
+        ...(result.readiness.stillLoading || result.unmeasured
+          ? { capturedWhileLoading: true }
+          : {}),
       };
 
       done += 1;
       const label = result.ok
-        ? result.readiness.stillLoading
-          ? "ok (still loading)"
-          : "ok"
+        ? result.unmeasured
+          ? "ok (capture timed out)"
+          : result.readiness.stillLoading
+            ? "ok (still loading)"
+            : "ok"
         : result.failures.join(",");
       const note = result.ok
         ? result.readiness.waitedMs >= options.readyInterval

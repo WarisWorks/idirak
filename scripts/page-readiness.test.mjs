@@ -1,10 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  collectReadinessProbe,
   isReady,
   isStable,
   looksLoading,
   READINESS_DEFAULTS,
+  READINESS_PREDICATE,
+  READINESS_STATE_KEY,
 } from "./lib/page-readiness.mjs";
 
 function probe(overrides = {}) {
@@ -88,4 +91,44 @@ test("the extra budget is bounded and short enough to keep a full run fast", () 
   assert.ok(READINESS_DEFAULTS.timeout <= 10_000);
   assert.ok(READINESS_DEFAULTS.interval > 0);
   assert.ok(READINESS_DEFAULTS.interval < READINESS_DEFAULTS.timeout);
+});
+
+// The predicate is serialised into the page, so these unit tests are only
+// meaningful if the browser runs this exact source. Guard against drift.
+
+test("the predicate embeds the real probe, not a copy", () => {
+  assert.ok(READINESS_PREDICATE.includes(collectReadinessProbe.toString()));
+});
+
+test("the predicate embeds the real looksLoading, not a copy", () => {
+  assert.ok(READINESS_PREDICATE.includes(looksLoading.toString()));
+});
+
+test("the predicate embeds the real isStable, not a copy", () => {
+  assert.ok(READINESS_PREDICATE.includes(isStable.toString()));
+});
+
+test("the predicate carries its previous sample on the page, not in Node", () => {
+  assert.ok(READINESS_PREDICATE.includes(JSON.stringify(READINESS_STATE_KEY)));
+});
+
+test("the predicate evaluates to a boolean, never to a function object", () => {
+  // Playwright evaluates a string predicate as an expression. A bare
+  // `() => {...}` would yield a function, and a function is truthy, so
+  // waitForFunction would resolve on the very first poll regardless of the
+  // page. Confirmed against Playwright: "() => false" resolves in ~30ms while
+  // "(() => false)()" polls and times out. This is the guard for that.
+  const value = new Function(`return (${READINESS_PREDICATE})`)();
+  assert.equal(
+    typeof value,
+    "boolean",
+    `predicate produced a ${typeof value}; it must be immediately invoked`,
+  );
+});
+
+test("the predicate reports not-ready when it cannot run at all", () => {
+  // Evaluated here there is no document, which is the same shape as a probe
+  // that throws in the page: it must say "not ready" so the Playwright
+  // deadline ends the wait, rather than claiming the page settled.
+  assert.equal(new Function(`return (${READINESS_PREDICATE})`)(), false);
 });
