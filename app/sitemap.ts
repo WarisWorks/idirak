@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import articleIndex from "@/public/articles/index.json";
 import { projectRegistry } from "@/lib/project-registry";
+import { categoryRegistry, CATEGORY_BASE_PATH } from "@/lib/categories";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 
 interface ArticleSitemapData {
@@ -75,7 +76,20 @@ const mainPages: MetadataRoute.Sitemap = [
     changeFrequency: "weekly",
     priority: 0.8,
   },
+  {
+    url: siteUrl(CATEGORY_BASE_PATH),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  },
 ];
+
+const categoryPages: MetadataRoute.Sitemap = categoryRegistry.map(
+  (category) => ({
+    url: siteUrl(category.path as `/${string}`),
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }),
+);
 
 const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
   url: siteUrl(`/articles/${article.id}`),
@@ -96,5 +110,10 @@ const projectDirectoryPages: MetadataRoute.Sitemap = projectRegistry
   }));
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...mainPages, ...articlePages, ...projectDirectoryPages];
+  return [
+    ...mainPages,
+    ...categoryPages,
+    ...articlePages,
+    ...projectDirectoryPages,
+  ];
 }

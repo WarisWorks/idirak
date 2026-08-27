@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
+import { getCategoryLabel } from "@/lib/categories";
 import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
 import ToolView from "./ToolView";
 
@@ -71,7 +72,12 @@ function serialize(tool: (typeof tools)[number]): SerializableTool {
     name: tool.name,
     description: tool.description,
     url: tool.url,
-    category: tool.category,
+    // Use the canonical category label so a tool page, its card and its
+    // category landing page all name the category the same way.
+    category: {
+      key: tool.category.key,
+      label: getCategoryLabel(tool.category.key, tool.category.label),
+    },
     isNew: tool.isNew,
   };
 }
@@ -95,7 +101,8 @@ export default async function ToolPage({ params }: Props) {
     alternateName: tool.name.uy,
     description: tool.description.en,
     url: tool.url,
-    applicationCategory: tool.category.label.en,
+    applicationCategory: getCategoryLabel(tool.category.key, tool.category.label)
+      .en,
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     isPartOf: {

@@ -1,0 +1,151 @@
+import type { Tool } from "./constants";
+import { projectRegistry, type ProjectRecord } from "./project-registry";
+
+export type CategoryLabel = Tool["category"]["label"];
+
+export interface CategoryRecord {
+  /** The `category.key` carried by every tool in this group. */
+  key: string;
+  /** URL segment. Identical to `key`, but validated as a slug. */
+  slug: string;
+  label: CategoryLabel;
+  /** Landing page path, e.g. `/tools/category/games`. */
+  path: string;
+  count: number;
+  /**
+   * Hand-written opening paragraph for the landing page. Optional: a category
+   * without one falls back to a generated summary. Uyghur copy here is worth
+   * writing by hand — it is the text search engines and AI models quote.
+   */
+  intro?: CategoryLabel;
+}
+
+export const CATEGORY_BASE_PATH = "/tools/category";
+
+/**
+ * A category's label is stored per tool, so the same key can carry conflicting
+ * labels. `ai` does: ten tools say `AI / AI`, four say `سۈنئىي ئەقىل / AI`, and
+ * one says `تەرجىمان / AI Site` (its Uyghur reads "translator", which looks like
+ * a copy/paste slip). A landing page needs one name, so the canonical label is
+ * pinned here and every conflicting copy defers to it.
+ */
+const CATEGORY_LABEL_OVERRIDES: Readonly<Record<string, CategoryLabel>> =
+  Object.freeze({
+    ai: { uy: "سۈنئىي ئەقىل", en: "AI" },
+  });
+
+/**
+ * Optional hand-written intros, keyed by category. Add entries here as the
+ * copy gets written; anything missing falls back to `describeCategory` below.
+ */
+const CATEGORY_INTROS: Readonly<Record<string, CategoryLabel>> = Object.freeze(
+  {},
+);
+
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function buildCategories(
+  projects: readonly ProjectRecord[],
+): readonly CategoryRecord[] {
+  const grouped = new Map<string, { label: CategoryLabel; count: number }>();
+
+  for (const project of projects) {
+    const { key, label } = project.category;
+    const existing = grouped.get(key);
+
+    if (existing) {
+      existing.count += 1;
+      continue;
+    }
+
+    grouped.set(key, {
+      label: CATEGORY_LABEL_OVERRIDES[key] ?? label,
+      count: 1,
+    });
+  }
+
+  return Object.freeze(
+    [...grouped.entries()]
+      .map(([key, { label, count }]) =>
+        Object.freeze({
+          key,
+          slug: key,
+          label,
+          path: `${CATEGORY_BASE_PATH}/${key}`,
+          count,
+          intro: CATEGORY_INTROS[key],
+        }),
+      )
+      .sort(
+        (a, b) => b.count - a.count || a.label.en.localeCompare(b.label.en),
+      ),
+  );
+}
+
+export function validateCategoryRegistry(
+  categories: readonly CategoryRecord[],
+) {
+  const slugs = new Set<string>();
+
+  for (const category of categories) {
+    if (!SLUG_PATTERN.test(category.slug)) {
+      throw new Error(`Invalid category slug: ${category.slug}`);
+    }
+    if (slugs.has(category.slug)) {
+      throw new Error(`Duplicate category slug: ${category.slug}`);
+    }
+    slugs.add(category.slug);
+
+    if (!category.label.uy.trim() || !category.label.en.trim()) {
+      throw new Error(`Category ${category.slug} is missing a label`);
+    }
+    if (category.count < 1) {
+      throw new Error(`Category ${category.slug} has no projects`);
+    }
+    if (category.path !== `${CATEGORY_BASE_PATH}/${category.slug}`) {
+      throw new Error(`Category ${category.slug} has a mismatched path`);
+    }
+  }
+
+  // `/tools/category` must never collide with a tool's own `/tools/[id]` page.
+  if (slugs.has("category")) {
+    throw new Error('"category" is reserved and cannot be a category slug');
+  }
+}
+
+export const categoryRegistry = buildCategories(projectRegistry);
+
+validateCategoryRegistry(categoryRegistry);
+
+const categoriesBySlug = new Map(
+  categoryRegistry.map((category) => [category.slug, category]),
+);
+
+export function getCategory(slug: string): CategoryRecord | undefined {
+  return categoriesBySlug.get(slug);
+}
+
+/** Projects in a category, in registry order. */
+export function getCategoryProjects(slug: string): readonly ProjectRecord[] {
+  return projectRegistry.filter((project) => project.category.key === slug);
+}
+
+/**
+ * The canonical label for a tool's category, so a card, a filter chip and a
+ * landing page never disagree about what the category is called.
+ */
+export function getCategoryLabel(key: string, fallback: CategoryLabel) {
+  return getCategory(key)?.label ?? fallback;
+}
+
+/** Fallback description used wherever a category has no hand-written intro. */
+export function describeCategory(
+  category: CategoryRecord,
+  language: "uy" | "en",
+) {
+  if (category.intro) return category.intro[language];
+
+  return language === "uy"
+    ? `ئىدراكتىكى بارلىق ${category.label.uy} قوراللىرى — جەمئىي ${category.count} قورال، ھەممىسى ھەقسىز.`
+    : `Every ${category.label.en} tool on Idirak — ${category.count} in total, all free to use.`;
+}

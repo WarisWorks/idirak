@@ -1,20 +1,33 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowUpRight,
   Command,
   Grid2x2,
   Search,
   SlidersHorizontal,
-  Sparkles,
   X,
 } from "lucide-react";
 import { projectRegistry } from "@/lib/project-registry";
+import { categoryRegistry, getCategory } from "@/lib/categories";
 import { useLanguage } from "@/lib/i18n/context";
-import BorderGlow from "@/components/ui/BorderGlow";
+import ProjectGrid from "@/components/sections/ProjectGrid";
 
-const DIRECTORY_GLOW_COLORS = ["#7c5cff", "#22d3ee", "#34d399"];
+const ALL_CATEGORIES = "ALL";
+const CATEGORY_PARAM = "c";
+const QUERY_PARAM = "q";
+
+/**
+ * Filter state lives in the URL so a filtered view can be linked and shared.
+ * It seeds the initial state through `useSearchParams`, which resolves the same
+ * on the server and on the client, and is written back with
+ * `history.replaceState` rather than a router navigation: the filtering is
+ * client-side, so navigating per keystroke would cost a server round-trip and
+ * buy nothing.
+ */
 
 const copy = {
   uy: {
@@ -30,6 +43,7 @@ const copy = {
     empty: "ماس كېلىدىغان قورال تېپىلمىدى.",
     clear: "سۈزگۈچنى تازىلاش",
     shortcut: "تېز ئىزدەش",
+    categoryPage: "بۇ تۈرنىڭ تولۇق بېتىنى كۆرۈش",
   },
   en: {
     eyebrow: "Product directory",
@@ -44,31 +58,81 @@ const copy = {
     empty: "No matching tools found.",
     clear: "Clear filters",
     shortcut: "Quick search",
+    categoryPage: "View this category page",
   },
 };
 
 export default function Projects() {
-  const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("ALL");
+  const searchParams = useSearchParams();
+  const [query, setQuery] = useState(
+    () => searchParams.get(QUERY_PARAM) ?? "",
+  );
+  const [activeCategory, setActiveCategory] = useState(() => {
+    const requested = searchParams.get(CATEGORY_PARAM);
+    return requested && getCategory(requested) ? requested : ALL_CATEGORIES;
+  });
   const { language, dir } = useLanguage();
   const content = copy[language];
 
-  const categories = useMemo(() => {
-    const map = new Map<string, { key: string; label: string }>();
-    projectRegistry.forEach((tool) =>
-      map.set(tool.category.key, {
-        key: tool.category.key,
-        label: tool.category.label[language],
-      }),
+  const syncLocation = useCallback((category: string, search: string) => {
+    if (typeof window === "undefined") return;
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (category === ALL_CATEGORIES) params.delete(CATEGORY_PARAM);
+    else params.set(CATEGORY_PARAM, category);
+
+    if (search.trim()) params.set(QUERY_PARAM, search);
+    else params.delete(QUERY_PARAM);
+
+    const search_ = params.toString();
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${search_ ? `?${search_}` : ""}${window.location.hash}`,
     );
-    return Array.from(map.values());
-  }, [language]);
+  }, []);
+
+  const applyCategory = useCallback(
+    (category: string) => {
+      setActiveCategory(category);
+      syncLocation(category, query);
+    },
+    [query, syncLocation],
+  );
+
+  const applyQuery = useCallback(
+    (search: string) => {
+      setQuery(search);
+      syncLocation(activeCategory, search);
+    },
+    [activeCategory, syncLocation],
+  );
+
+  const categories = useMemo(
+    () =>
+      categoryRegistry.map((category) => ({
+        key: category.key,
+        label: category.label[language],
+        path: category.path,
+      })),
+    [language],
+  );
+
+  const activeCategoryPath = useMemo(
+    () =>
+      activeCategory === ALL_CATEGORIES
+        ? undefined
+        : getCategory(activeCategory)?.path,
+    [activeCategory],
+  );
 
   const filteredTools = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
     return projectRegistry.filter((tool) => {
       const categoryMatch =
-        activeCategory === "ALL" || tool.category.key === activeCategory;
+        activeCategory === ALL_CATEGORIES ||
+        tool.category.key === activeCategory;
       if (!categoryMatch) return false;
       if (!normalized) return true;
       return [
@@ -87,7 +151,8 @@ export default function Projects() {
 
   const clear = () => {
     setQuery("");
-    setActiveCategory("ALL");
+    setActiveCategory(ALL_CATEGORIES);
+    syncLocation(ALL_CATEGORIES, "");
   };
 
   return (
@@ -119,14 +184,14 @@ export default function Projects() {
               id="tool-directory-search"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => applyQuery(event.target.value)}
               placeholder={content.search}
               className="min-w-0 flex-1 bg-transparent text-sm text-n-1 outline-none placeholder:text-n-4"
             />
             {query ? (
               <button
                 type="button"
-                onClick={() => setQuery("")}
+                onClick={() => applyQuery("")}
                 className="v2-icon-button h-8 min-h-8 w-8"
                 aria-label="Clear search"
               >
@@ -150,8 +215,8 @@ export default function Projects() {
           </span>
           <button
             type="button"
-            onClick={() => setActiveCategory("ALL")}
-            className={`v2-filter-chip ${activeCategory === "ALL" ? "v2-filter-chip-active" : ""}`}
+            onClick={() => applyCategory(ALL_CATEGORIES)}
+            className={`v2-filter-chip ${activeCategory === ALL_CATEGORIES ? "v2-filter-chip-active" : ""}`}
           >
             {content.all}
           </button>
@@ -159,7 +224,7 @@ export default function Projects() {
             <button
               key={category.key}
               type="button"
-              onClick={() => setActiveCategory(category.key)}
+              onClick={() => applyCategory(category.key)}
               className={`v2-filter-chip ${activeCategory === category.key ? "v2-filter-chip-active" : ""}`}
             >
               {category.label}
@@ -174,73 +239,30 @@ export default function Projects() {
             </strong>{" "}
             {content.results}
           </p>
-          {(query || activeCategory !== "ALL") && (
-            <button
-              type="button"
-              onClick={clear}
-              className="text-xs font-medium text-color-1 hover:underline"
-            >
-              {content.clear}
-            </button>
-          )}
+          <div className="flex items-center gap-4">
+            {activeCategoryPath && (
+              <Link
+                href={activeCategoryPath}
+                className="flex items-center gap-1 text-xs font-medium text-color-1 hover:underline"
+              >
+                {content.categoryPage}
+                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </Link>
+            )}
+            {(query || activeCategory !== ALL_CATEGORIES) && (
+              <button
+                type="button"
+                onClick={clear}
+                className="text-xs font-medium text-color-1 hover:underline"
+              >
+                {content.clear}
+              </button>
+            )}
+          </div>
         </div>
 
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredTools.map((tool) => {
-            const Icon = tool.icon;
-            return (
-              <BorderGlow
-                key={tool.id}
-                className="h-full"
-                edgeSensitivity={28}
-                glowColor="263 92 72"
-                backgroundColor="rgb(var(--n-7))"
-                borderRadius={20}
-                glowRadius={22}
-                glowIntensity={0.72}
-                coneSpread={22}
-                colors={DIRECTORY_GLOW_COLORS}
-                fillOpacity={0.18}
-              >
-                <a
-                  href={tool.canonicalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative flex min-h-60 h-full flex-col p-[1.1rem]"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="v2-tool-icon">
-                      <Icon aria-hidden="true" className="h-5 w-5" />
-                    </span>
-                    <div className="flex flex-wrap justify-end gap-1.5">
-                      {tool.isNew && (
-                        <span className="v2-new-badge">
-                          <Sparkles aria-hidden="true" className="h-3 w-3" />
-                          {content.new}
-                        </span>
-                      )}
-                      <span className="v2-category-badge">
-                        {tool.category.label[language]}
-                      </span>
-                    </div>
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold text-n-1 transition-colors group-hover:text-color-1">
-                    {tool.name[language]}
-                  </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-n-3">
-                    {tool.description[language]}
-                  </p>
-                  <span className="mt-auto flex items-center gap-2 pt-5 text-xs font-semibold text-color-1">
-                    {content.open}
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-                    />
-                  </span>
-                </a>
-              </BorderGlow>
-            );
-          })}
+        <div className="mt-6">
+          <ProjectGrid projects={filteredTools} />
         </div>
 
         {filteredTools.length === 0 && (
