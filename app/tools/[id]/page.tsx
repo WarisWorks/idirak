@@ -33,26 +33,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       follow: true,
       googleBot: { index: true, follow: true, "max-snippet": -1 },
     },
+    // `images` is deliberately omitted from both blocks: opengraph-image.tsx in
+    // this directory supplies a per-project picture for og:image and
+    // twitter:image alike, and naming images here would override it and send
+    // every project back to the one shared file.
     openGraph: {
       title,
       description,
       url,
       siteName: "Idirak",
       type: "website",
-      images: [
-        {
-          url: absoluteUrl("/og-image.svg"),
-          width: 1200,
-          height: 630,
-          alt: tool.name.en,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl("/og-image.svg")],
     },
   };
 }
