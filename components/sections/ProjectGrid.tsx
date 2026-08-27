@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { getCategoryLabel } from "@/lib/categories";
+import { getProjectShot } from "@/lib/project-health";
 import type { ProjectRecord } from "@/lib/project-registry";
 import { useLanguage } from "@/lib/i18n/context";
 import BorderGlow from "@/components/ui/BorderGlow";
@@ -33,6 +35,7 @@ export default function ProjectGrid({ projects }: ProjectGridProps) {
           tool.category.key,
           tool.category.label,
         );
+        const shot = getProjectShot(tool.slug);
 
         return (
           <BorderGlow
@@ -54,6 +57,19 @@ export default function ProjectGrid({ projects }: ProjectGridProps) {
               rel="noopener noreferrer"
               className="group relative flex min-h-60 h-full flex-col p-[1.1rem]"
             >
+              {shot && (
+                <div className="-mx-[1.1rem] -mt-[1.1rem] mb-4 overflow-hidden rounded-t-[1.15rem] border-b border-n-1/10 bg-n-8">
+                  {/* Decorative: the tool's name and description follow below. */}
+                  <Image
+                    src={shot}
+                    alt=""
+                    width={640}
+                    height={400}
+                    sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                    className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+              )}
               <div className="flex items-start justify-between gap-3">
                 <span className="v2-tool-icon">
                   <Icon aria-hidden="true" className="h-5 w-5" />
