@@ -3,6 +3,12 @@ import path from "node:path";
 import process from "node:process";
 import { chromium } from "playwright";
 import { classifyPage } from "./lib/page-health.mjs";
+import {
+  isReady,
+  looksLoading,
+  READINESS_DEFAULTS,
+  READINESS_PROBE,
+} from "./lib/page-readiness.mjs";
 import { readProjectTargets } from "./lib/project-data.mjs";
 import {
   mergeProjects,
@@ -26,6 +32,13 @@ const DEFAULTS = {
   timeout: 30_000,
   /** Time a client-rendered app gets to paint after load fires. */
   settle: 2_000,
+  /**
+   * Extra budget, on top of `settle`, for a page still showing a splash or
+   * progress screen. Spent only while the page still looks unready, so a page
+   * that is already done costs one extra poll rather than the whole budget.
+   */
+  readyTimeout: READINESS_DEFAULTS.timeout,
+  readyInterval: READINESS_DEFAULTS.interval,
   viewport: { width: 1280, height: 800 },
   /** Halves the pixel dimensions, so a 1280x800 view lands as a 640x400 thumb. */
   scale: 0.5,
@@ -53,6 +66,8 @@ function parseArgs(argv) {
       case "--concurrency": options.concurrency = Number(consume()); break;
       case "--timeout": options.timeout = Number(consume()); break;
       case "--settle": options.settle = Number(consume()); break;
+      case "--ready-timeout": options.readyTimeout = Number(consume()); break;
+      case "--ready-interval": options.readyInterval = Number(consume()); break;
       case "--help":
         console.log(
           [
@@ -67,6 +82,9 @@ function parseArgs(argv) {
             "  --concurrency <n>   parallel pages (default 4)",
             "  --timeout <ms>      navigation timeout (default 30000)",
             "  --settle <ms>       paint budget after load (default 2000)",
+            "  --ready-timeout <ms>  extra wait while a page still looks like it is",
+            "                        loading; 0 disables (default 6000)",
+            "  --ready-interval <ms> readiness poll gap (default 400)",
           ].join("\n"),
         );
         process.exit(0);
@@ -114,11 +132,52 @@ async function readManifest(manifestPath) {
   return { projects: {} };
 }
 
+/**
+ * Poll until the page stops looking like it is loading, or the budget runs out.
+ * Returns how long it waited and whether it gave up while still unready, so a
+ * thumbnail taken over a splash can be reported rather than silently shipped.
+ */
+async function waitForReadiness(page, options) {
+  if (options.readyTimeout <= 0) {
+    return { waitedMs: 0, ready: true, stillLoading: false };
+  }
+
+  const startedAt = Date.now();
+  const deadline = startedAt + options.readyTimeout;
+  let previous = null;
+  let probe = null;
+
+  while (Date.now() < deadline) {
+    probe = await page.evaluate(READINESS_PROBE);
+
+    if (isReady(probe, previous)) {
+      return {
+        waitedMs: Date.now() - startedAt,
+        ready: true,
+        stillLoading: false,
+      };
+    }
+
+    previous = probe;
+    await page.waitForTimeout(
+      Math.min(options.readyInterval, Math.max(0, deadline - Date.now())),
+    );
+  }
+
+  // Budget spent. Capture whatever is on screen rather than waiting forever.
+  return {
+    waitedMs: Date.now() - startedAt,
+    ready: false,
+    stillLoading: looksLoading(probe),
+  };
+}
+
 async function capture(context, target, options) {
   const page = await context.newPage();
   const started = Date.now();
   let navigationError = null;
   let status = null;
+  let readiness = { waitedMs: 0, ready: true, stillLoading: false };
 
   try {
     const response = await page.goto(target.url, {
@@ -129,6 +188,9 @@ async function capture(context, target, options) {
 
     // Give a client-rendered app time to paint before judging it blank.
     await page.waitForTimeout(options.settle);
+
+    // Then wait, bounded, for anything still mounting or showing a splash.
+    readiness = await waitForReadiness(page, options);
   } catch (error) {
     navigationError = error.message.split("\n")[0];
   }
@@ -156,7 +218,13 @@ async function capture(context, target, options) {
     imageBytes: image ? image.length : 0,
   });
 
-  return { ...verdict, status, image, ms: Date.now() - started };
+  return {
+    ...verdict,
+    status,
+    image,
+    readiness,
+    ms: Date.now() - started,
+  };
 }
 
 async function run() {
@@ -239,14 +307,24 @@ async function run() {
             ? { shot: shotUrl }
             : {}
           : { failures: result.failures, detail: result.detail }),
+        // Thumbnail quality, not health: the page served fine, it just had not
+        // finished painting when the readiness budget ran out.
+        ...(result.readiness.stillLoading ? { capturedWhileLoading: true } : {}),
       };
 
       done += 1;
-      const label = result.ok ? "ok" : result.failures.join(",");
+      const label = result.ok
+        ? result.readiness.stillLoading
+          ? "ok (still loading)"
+          : "ok"
+        : result.failures.join(",");
+      const note = result.ok
+        ? result.readiness.waitedMs >= options.readyInterval
+          ? `waited ${result.readiness.waitedMs}ms for content`
+          : ""
+        : result.detail.join("; ");
       console.log(
-        `[${done}/${targets.length}] ${label.padEnd(22)} ${target.slug}  ${
-          result.ok ? "" : result.detail.join("; ")
-        }`,
+        `[${done}/${targets.length}] ${label.padEnd(22)} ${target.slug}  ${note}`,
       );
     }
   }
@@ -296,6 +374,21 @@ async function run() {
       for (const line of entry.detail) console.log(`    ${line}`);
     }
     process.exitCode = 1;
+  }
+
+  // Healthy only: a failing project is already reported above, and its
+  // thumbnail was deleted, so its paint state is not the interesting part.
+  const loading = Object.entries(ordered)
+    .filter(([, entry]) => entry.ok && entry.capturedWhileLoading)
+    .map(([slug]) => slug);
+
+  // Thumbnail quality, never fatal — these projects are healthy.
+  if (loading.length) {
+    console.log(
+      `\nCaptured while still loading (${loading.length}): ${loading.join(", ")}` +
+        `\n  Their pages served fine; the thumbnail may show a splash screen.` +
+        `\n  Retry one with: npm run shots -- --only <slug> --ready-timeout 12000`,
+    );
   }
 
   // Reported, never fatal: this run did not re-check these.
