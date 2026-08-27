@@ -19,12 +19,15 @@ type TestimonialsCopy = {
   testimonials: StaggerTestimonial[];
 };
 
-const avatars = [
-  "/assets/notification/image-1.png",
-  "/assets/notification/image-2.png",
-  "/assets/notification/image-3.png",
-  "/assets/notification/image-4.png",
-];
+const testimonialAvatars = {
+  ahmed: "/assets/testimonials/ahmed.png",
+  maryam: "/assets/testimonials/maryam.png",
+  ibrahim: "/assets/testimonials/ibrahim.png",
+  dilnur: "/assets/testimonials/dilnur.png",
+  abdulla: "/assets/testimonials/abdulla.png",
+  gulnar: "/assets/testimonials/gulnar.png",
+  nurmuhemmet: "/assets/testimonials/nurmuhemmet.png",
+} as const;
 
 const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
   uy: {
@@ -42,7 +45,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 1,
         name: "ئەخمەت",
         role: "پروگراممېر",
-        avatar: avatars[0],
+        avatar: testimonialAvatars.ahmed,
         rating: 5,
         quote:
           "ئىدراك سۇپىسى ئۇيغۇرچە AI قوراللىرى بىلەن ئىشلەشنى ناھايىتى ئاسانلاشتۇردى. ھەر كۈنى ئىشلىتىۋاتىمەن!",
@@ -51,7 +54,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 2,
         name: "مەريەم",
         role: "ئوقۇتقۇچى",
-        avatar: avatars[1],
+        avatar: testimonialAvatars.maryam,
         rating: 5,
         quote:
           "بالىلارغا ئۇيغۇرچە ئۆگىتىشتە كۆپ پايدىلىنىۋاتىمەن. ئاجايىپ قوراللار!",
@@ -60,7 +63,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 3,
         name: "ئىبراھىم",
         role: "تەتقىقاتچى",
-        avatar: avatars[2],
+        avatar: testimonialAvatars.ibrahim,
         rating: 5,
         quote:
           "OCR ۋە تەرجىمە قوراللىرى ئىلمىي خىزمىتىمگە كۆپ ياردەم بەردى. تەۋسىيە قىلىمەن.",
@@ -69,7 +72,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 4,
         name: "دىلنۇر",
         role: "ئوقۇغۇچى",
-        avatar: avatars[3],
+        avatar: testimonialAvatars.dilnur,
         rating: 5,
         quote:
           "دەرس تەييارلىقىمدا ئۇيغۇرچە سوئال-جاۋاب قورالى ۋاقتىمنى يېرىمغا قىسقارتتى.",
@@ -78,6 +81,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 5,
         name: "ئابدۇللا",
         role: "تەرجىمان",
+        avatar: testimonialAvatars.abdulla,
         rating: 5,
         quote:
           "تېكىست، ئاۋاز ۋە رەسىم قوراللىرىنىڭ بىر سۇپىدا يىغىلىشى ئىش ئۇسۇلۇمنى تولۇق ئۆزگەرتتى.",
@@ -86,6 +90,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 6,
         name: "گۈلنار",
         role: "لايىھىلىگۈچى",
+        avatar: testimonialAvatars.gulnar,
         rating: 5,
         quote:
           "ئۇيغۇرچە خەت نۇسخىسى ۋە RTL قوللىشى بەك پۇختا ئىشلەنگەن ــ تەپسىلاتلارغا كۆڭۈل بۆلۈنگەن.",
@@ -94,6 +99,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 7,
         name: "نۇرمۇھەممەت",
         role: "ئاتا-ئانا",
+        avatar: testimonialAvatars.nurmuhemmet,
         rating: 5,
         quote:
           "بالىلىرىم ئانا تىلىنى ئۆگىنىشكە قىزىقىپ قالدى. بۇنداق سۇپىنى ئۇزۇندىن بېرى كۈتكەنىدۇق.",
@@ -115,7 +121,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 1,
         name: "Ahmed",
         role: "Developer",
-        avatar: avatars[0],
+        avatar: testimonialAvatars.ahmed,
         rating: 5,
         quote:
           "Idirak made working with Uyghur AI tools incredibly easy. I use it every single day.",
@@ -124,7 +130,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 2,
         name: "Maryam",
         role: "Teacher",
-        avatar: avatars[1],
+        avatar: testimonialAvatars.maryam,
         rating: 5,
         quote:
           "I use it constantly for teaching Uyghur to children. The tools are genuinely amazing.",
@@ -133,7 +139,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 3,
         name: "Ibrahim",
         role: "Researcher",
-        avatar: avatars[2],
+        avatar: testimonialAvatars.ibrahim,
         rating: 5,
         quote:
           "The OCR and translation tools have massively helped my research work. Highly recommended.",
@@ -142,7 +148,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 4,
         name: "Dilnur",
         role: "Student",
-        avatar: avatars[3],
+        avatar: testimonialAvatars.dilnur,
         rating: 5,
         quote:
           "The Uyghur Q&A tool cut my study prep time in half. I can finally work in my own language.",
@@ -151,6 +157,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 5,
         name: "Abdulla",
         role: "Translator",
+        avatar: testimonialAvatars.abdulla,
         rating: 5,
         quote:
           "Having text, voice, and image tools gathered in one place completely changed how I work.",
@@ -159,6 +166,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 6,
         name: "Gulnar",
         role: "Designer",
+        avatar: testimonialAvatars.gulnar,
         rating: 5,
         quote:
           "The Uyghur typography and RTL support are properly built — someone clearly cared about the details.",
@@ -167,6 +175,7 @@ const testimonialsCopy: Record<"uy" | "en", TestimonialsCopy> = {
         id: 7,
         name: "Nurmuhemmet",
         role: "Parent",
+        avatar: testimonialAvatars.nurmuhemmet,
         rating: 5,
         quote:
           "My kids actually got curious about their mother tongue. We waited a long time for a platform like this.",

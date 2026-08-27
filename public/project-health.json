@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-08-27T09:11:35.137Z",
+  "checkedAt": "2026-08-27T13:19:21.596Z",
   "total": 88,
   "healthy": 88,
   "projects": {
@@ -47,9 +47,10 @@
     },
     "batur": {
       "ok": true,
-      "status": null,
-      "captureStatus": "timeout",
-      "shotUpdated": false
+      "status": 200,
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shot": "/shots/batur.jpg"
     },
     "bazar": {
       "ok": true,
@@ -91,8 +92,8 @@
       "ok": true,
       "status": 200,
       "captureStatus": "ok",
-      "shotUpdated": false,
-      "capturedWhileLoading": true
+      "shotUpdated": true,
+      "shot": "/shots/bulbulbagh.jpg"
     },
     "calendar": {
       "ok": true,
