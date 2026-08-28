@@ -16,20 +16,44 @@
  */
 
 const ARABIC_SCRIPT = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
+const LATIN_STRONG = /[A-Za-zÀ-ɏ]/;
 
 export function containsArabicScript(text: string): boolean {
   return ARABIC_SCRIPT.test(text);
 }
 
 /**
+ * The paragraph's base direction, taken from its first strong character — the
+ * same rule the bidi algorithm uses, and what decides which end of the line a
+ * mixed-script name anchors to.
+ *
+ * `OCR - تېكىست ئاجرىتىش` opens with Latin, so a browser anchors `OCR` on the
+ * left. `كىرىپتو بازار Crypto` opens with Arabic, so the Uyghur words sit on
+ * the right. Text with no strong character either way is treated as LTR.
+ */
+export function baseDirection(text: string): "ltr" | "rtl" {
+  for (const character of text) {
+    if (ARABIC_SCRIPT.test(character)) return "rtl";
+    if (LATIN_STRONG.test(character)) return "ltr";
+  }
+  return "ltr";
+}
+
+/**
  * Word order as Satori must receive it to display `text` the way a browser
- * would. Single-word and Latin-only strings are returned unchanged.
+ * would.
+ *
+ * Only an RTL-based string needs compensating: Satori lays runs out left to
+ * right, so reversing its words restores the visual order a browser produces.
+ * An LTR-based string — a Latin name, or a mixed name that opens with Latin —
+ * already matches, and reversing it would be the bug rather than the fix.
  */
 export function orderForSatori(text: string): string {
-  if (!containsArabicScript(text)) return text;
+  const trimmed = text.trim();
+  if (baseDirection(trimmed) !== "rtl") return trimmed;
 
-  const words = text.trim().split(/\s+/);
-  if (words.length < 2) return text.trim();
+  const words = trimmed.split(/\s+/);
+  if (words.length < 2) return trimmed;
 
   return words.reverse().join(" ");
 }
