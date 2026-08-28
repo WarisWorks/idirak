@@ -45,20 +45,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       siteName: "Idirak",
       type: "website",
-      images: [
-        {
-          url: absoluteUrl("/og-image.svg"),
-          width: 1200,
-          height: 630,
-          alt: `${category.label.en} tools on Idirak`,
-        },
-      ],
     },
+    // `images` is deliberately omitted from both blocks: opengraph-image.tsx in
+    // this directory supplies a per-category picture for og:image and
+    // twitter:image alike, and naming images here would override it and send
+    // every category back to the one shared file.
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl("/og-image.svg")],
     },
   };
 }
