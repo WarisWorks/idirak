@@ -1,9 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { orderForSatori, uyghurNameFontSize } from "../lib/og-text.ts";
+import {
+  OG_CARD_DESIGN_VERSION,
+  ogCardVersion,
+} from "../lib/og-card-version.ts";
 import { readProjectCatalogue } from "./lib/project-data.mjs";
 
 /**
@@ -154,7 +159,79 @@ test("the category card is described per category, not by one shared string", ()
   );
   assert.match(
     page,
-    /url: `\$\{url\}\/opengraph-image`/,
+    /url: `\$\{url\}\/opengraph-image\?\$\{version\}`/,
     "the named image must point at the route opengraph-image.tsx serves",
   );
+});
+
+/**
+ * Files that decide how a card is drawn. Naming the image from the page means
+ * supplying the version Next would otherwise append, and a version that misses
+ * a redesign is worse than none: crawlers would keep serving the old bitmap
+ * with no sign anything had changed.
+ */
+const CARD_DESIGN_SOURCES = [
+  "app/tools/category/[slug]/opengraph-image.tsx",
+  "lib/og-theme.ts",
+  "lib/og-text.ts",
+  "public/fonts/alkatip-basma.ttf",
+];
+
+function hashDesignSources() {
+  const hash = createHash("sha256");
+  for (const file of CARD_DESIGN_SOURCES) {
+    hash.update(file);
+    hash.update(readFileSync(path.join(repoRoot, file)));
+  }
+  return hash.digest("hex").slice(0, 16);
+}
+
+test("the recorded design version matches the files that draw the card", () => {
+  const actual = hashDesignSources();
+  assert.equal(
+    OG_CARD_DESIGN_VERSION,
+    actual,
+    `the card design changed. Set OG_CARD_DESIGN_VERSION in lib/og-card-version.ts to "${actual}" so shared links pick up the new picture.`,
+  );
+});
+
+test("a card version is stable for unchanged inputs", () => {
+  // Social crawlers key on the URL, so a version that moved on its own would
+  // invalidate every shared link on an ordinary rebuild.
+  const inputs = ["ئويۇن", "Games", 10];
+  assert.equal(ogCardVersion(inputs), ogCardVersion([...inputs]));
+  assert.match(ogCardVersion(inputs), /^[0-9a-f]{16}$/);
+});
+
+test("a card version moves when the card would look different", () => {
+  const base = ["ئويۇن", "Games", 10];
+  const cases = [
+    ["ئويۇنلار", "Games", 10],
+    ["ئويۇن", "Play", 10],
+    ["ئويۇن", "Games", 11],
+  ];
+  for (const changed of cases) {
+    assert.notEqual(
+      ogCardVersion(base),
+      ogCardVersion(changed),
+      `${changed.join("/")} should not reuse the base version`,
+    );
+  }
+});
+
+test("no two categories share a card version", () => {
+  const versions = new Map();
+  for (const [slug, group] of categories) {
+    const version = ogCardVersion([
+      [...group.uyghurLabels].sort().join(" "),
+      [...group.labels].sort().join(" "),
+      group.count,
+    ]);
+    assert.ok(
+      !versions.has(version),
+      `${slug} and ${versions.get(version)} would share one image URL`,
+    );
+    versions.set(version, slug);
+  }
+  assert.equal(versions.size, 22);
 });

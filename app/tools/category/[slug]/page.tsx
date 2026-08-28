@@ -12,6 +12,7 @@ import {
   getCategoryProjects,
   CATEGORY_BASE_PATH,
 } from "@/lib/categories";
+import { ogCardVersion } from "@/lib/og-card-version";
 import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
 
 interface Props {
@@ -38,9 +39,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `alt` string for the whole route, which would describe all 22 cards
     identically; pointing at the same route by hand keeps the image and gives
     each category alt text of its own.
+
+    Naming it also means supplying the version Next would otherwise append.
+    Crawlers keep images by URL, so without it a shared link would go on
+    showing the old card after a label, a count, or the design changed.
   */
+  const version = ogCardVersion([
+    category.label.uy,
+    category.label.en,
+    category.count,
+  ]);
   const image = {
-    url: `${url}/opengraph-image`,
+    url: `${url}/opengraph-image?${version}`,
     width: 1200,
     height: 630,
     type: "image/png",
