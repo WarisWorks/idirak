@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  baseDirection,
   containsArabicScript,
   orderForSatori,
   uyghurNameFontSize,
@@ -27,7 +28,7 @@ test("a mixed name is reversed, matching how bidi places the runs", () => {
   assert.equal(orderForSatori("ئوغۇز AI"), "AI ئوغۇز");
 });
 
-test("reversing twice returns the original, so the transform is total", () => {
+test("reversing twice returns the original for an RTL-based name", () => {
   const name = "ئۇيغۇرچە ئىسىملار لۇغىتى";
   assert.equal(orderForSatori(orderForSatori(name)), name);
 });
@@ -78,9 +79,48 @@ test("no project name exceeds the length the 72px layout was checked at", () => 
   );
 });
 
-test("reversal is reversible for every real project name", () => {
+test("reversal is reversible for every RTL-based project name", () => {
+  // Not a universal property: reversing a mixed name can move a Latin word to
+  // the front and flip the base direction, which is correct rather than a bug.
   for (const project of catalogue) {
     const name = project.uyghurName.trim();
-    assert.equal(orderForSatori(orderForSatori(name)), name, project.slug);
+    if (baseDirection(name) !== "rtl") continue;
+    const once = orderForSatori(name);
+    if (baseDirection(once) !== "rtl") continue;
+    assert.equal(orderForSatori(once), name, project.slug);
   }
+});
+
+// Regression cover for the two mixed-script names checked by eye against a
+// browser. Both were wrong under the earlier rule, which reversed any string
+// containing Arabic regardless of where the run started.
+
+test("id 68 keeps OCR on the left, because the name opens with Latin", () => {
+  const name = "OCR - تېكىست ئاجرىتىش";
+  assert.equal(baseDirection(name), "ltr");
+  assert.equal(
+    orderForSatori(name),
+    name,
+    "an LTR-based name must not be reversed",
+  );
+});
+
+test("id 25 keeps the Uyghur phrase on the right, with Crypto to its left", () => {
+  const name = "كىرىپتو بازار Crypto";
+  assert.equal(baseDirection(name), "rtl");
+  assert.equal(orderForSatori(name), "Crypto بازار كىرىپتو");
+});
+
+test("both mixed-script cases still match the registry they came from", () => {
+  const byId = new Map(catalogue.map((p) => [p.id, p.uyghurName.trim()]));
+  assert.equal(byId.get(68), "OCR - تېكىست ئاجرىتىش");
+  assert.equal(byId.get(25), "كىرىپتو بازار Crypto");
+});
+
+test("base direction follows the first strong character", () => {
+  assert.equal(baseDirection("AI پاراڭ"), "ltr");
+  assert.equal(baseDirection("ئوغۇز AI"), "rtl");
+  assert.equal(baseDirection("Power QR"), "ltr");
+  assert.equal(baseDirection("خەرىتە"), "rtl");
+  assert.equal(baseDirection("- 2026 —"), "ltr", "no strong character falls back to ltr");
 });
