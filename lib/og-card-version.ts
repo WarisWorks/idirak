@@ -20,9 +20,16 @@ import { createHash } from "node:crypto";
  * the font it is drawn in.
  *
  * It is written down rather than computed because those sources are not on
- * disk at runtime — `output: standalone` ships the build, not the tree. A test
- * hashes the same files and fails with the value to paste here if any of them
- * changes, so a redesign cannot quietly keep the old version.
+ * disk at runtime — `output: standalone` ships the build, not the tree.
+ * `npm run check:og-version` hashes the same files and fails with the value to
+ * paste here if any of them changes. It runs in `prebuild`, so a redesign
+ * shipped without a bump fails the deploy rather than silently keeping the old
+ * URLs; a unit test asserts the same thing for anyone running the suite.
+ *
+ * Text the card renders through a helper — the tool-count phrase — is passed
+ * to `ogCardVersion` as rendered text instead of being fingerprinted here, so
+ * rewording it moves the URL without dragging the whole project registry into
+ * this value.
  */
 export const OG_CARD_DESIGN_VERSION = "57fd39c4ecb1eb22";
 

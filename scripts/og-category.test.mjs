@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +9,10 @@ import {
   ogCardVersion,
 } from "../lib/og-card-version.ts";
 import { readProjectCatalogue } from "./lib/project-data.mjs";
+import {
+  fingerprintCardDesign,
+  readRecordedDesignVersion,
+} from "./lib/og-card-fingerprint.mjs";
 
 /**
  * Category cards are derived from the same registry as the project cards, so
@@ -164,30 +167,8 @@ test("the category card is described per category, not by one shared string", ()
   );
 });
 
-/**
- * Files that decide how a card is drawn. Naming the image from the page means
- * supplying the version Next would otherwise append, and a version that misses
- * a redesign is worse than none: crawlers would keep serving the old bitmap
- * with no sign anything had changed.
- */
-const CARD_DESIGN_SOURCES = [
-  "app/tools/category/[slug]/opengraph-image.tsx",
-  "lib/og-theme.ts",
-  "lib/og-text.ts",
-  "public/fonts/alkatip-basma.ttf",
-];
-
-function hashDesignSources() {
-  const hash = createHash("sha256");
-  for (const file of CARD_DESIGN_SOURCES) {
-    hash.update(file);
-    hash.update(readFileSync(path.join(repoRoot, file)));
-  }
-  return hash.digest("hex").slice(0, 16);
-}
-
 test("the recorded design version matches the files that draw the card", () => {
-  const actual = hashDesignSources();
+  const actual = fingerprintCardDesign();
   assert.equal(
     OG_CARD_DESIGN_VERSION,
     actual,
@@ -195,20 +176,60 @@ test("the recorded design version matches the files that draw the card", () => {
   );
 });
 
+test("the build guard reads the same version the app compiles in", () => {
+  // The guard runs on Node 20, which cannot import the TypeScript module, so
+  // it reads the constant out of the source. This is what keeps that shortcut
+  // honest: the value it extracts must be the value the app actually uses.
+  assert.equal(readRecordedDesignVersion(), OG_CARD_DESIGN_VERSION);
+});
+
+test("the design guard runs on the way to production, not only in tests", () => {
+  // Nothing runs this suite before a deploy, so the assertion above would
+  // never fire on a redesign shipped straight to Netlify. prebuild is the hook
+  // the deploy does go through.
+  const manifest = JSON.parse(readSource("package.json"));
+  assert.ok(
+    manifest.scripts["check:og-version"],
+    "expected a check:og-version script",
+  );
+  assert.match(
+    manifest.scripts.prebuild,
+    /check:og-version/,
+    "prebuild must run the card version guard",
+  );
+});
+
+test("the count wording reaches the version as rendered text", () => {
+  // The card draws categoryToolCount(category), so rewording it changes the
+  // picture while every raw count stays put. Passing the number alone would
+  // leave those URLs frozen.
+  const page = readSource("app/tools/category/[slug]/page.tsx");
+  assert.match(
+    page,
+    /categoryToolCount\(category\),/,
+    "the version inputs must include the rendered count phrase",
+  );
+  assert.notEqual(
+    ogCardVersion(["ئويۇن", "Games", "10 tools"]),
+    ogCardVersion(["ئويۇن", "Games", "10 apps"]),
+    "a reworded count must move the version",
+  );
+});
+
 test("a card version is stable for unchanged inputs", () => {
   // Social crawlers key on the URL, so a version that moved on its own would
   // invalidate every shared link on an ordinary rebuild.
-  const inputs = ["ئويۇن", "Games", 10];
+  const inputs = ["ئويۇن", "Games", "10 tools"];
   assert.equal(ogCardVersion(inputs), ogCardVersion([...inputs]));
   assert.match(ogCardVersion(inputs), /^[0-9a-f]{16}$/);
 });
 
 test("a card version moves when the card would look different", () => {
-  const base = ["ئويۇن", "Games", 10];
+  const base = ["ئويۇن", "Games", "10 tools"];
   const cases = [
-    ["ئويۇنلار", "Games", 10],
-    ["ئويۇن", "Play", 10],
-    ["ئويۇن", "Games", 11],
+    ["ئويۇنلار", "Games", "10 tools"],
+    ["ئويۇن", "Play", "10 tools"],
+    ["ئويۇن", "Games", "11 tools"],
   ];
   for (const changed of cases) {
     assert.notEqual(
@@ -225,7 +246,7 @@ test("no two categories share a card version", () => {
     const version = ogCardVersion([
       [...group.uyghurLabels].sort().join(" "),
       [...group.labels].sort().join(" "),
-      group.count,
+      `${group.count} ${group.count === 1 ? "tool" : "tools"}`,
     ]);
     assert.ok(
       !versions.has(version),

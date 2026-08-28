@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import CategoryProjectGrid from "@/components/sections/CategoryProjectGrid";
 import {
   categoryRegistry,
+  categoryToolCount,
   describeCategory,
   describeCategoryCard,
   getCategory,
@@ -47,7 +48,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const version = ogCardVersion([
     category.label.uy,
     category.label.en,
-    category.count,
+    // The rendered phrase, not the bare number: the card draws this exact
+    // string, so rewording it changes the picture even when the count has not
+    // moved, and the URL has to move with it.
+    categoryToolCount(category),
   ]);
   const image = {
     url: `${url}/opengraph-image?${version}`,
