@@ -1,10 +1,20 @@
-import fs from "node:fs";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { tools } from "@/lib/constants";
 import { getCategoryLabel } from "@/lib/categories";
 import { orderForSatori, uyghurNameFontSize } from "@/lib/og-text";
+import {
+  ACCENT,
+  GROUND,
+  INK,
+  MUTED,
+  OG_BACKGROUND_IMAGE,
+  OG_CONTENT_TYPE,
+  OG_SIZE,
+  RULE,
+  SURFACE,
+  ogFonts,
+} from "@/lib/og-theme";
 
 /**
  * Per-project social preview image.
@@ -17,8 +27,8 @@ import { orderForSatori, uyghurNameFontSize } from "@/lib/og-text";
  * The font is read from disk rather than fetched, so a build needs no network.
  */
 
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const size = OG_SIZE;
+export const contentType = OG_CONTENT_TYPE;
 export const alt = "Idirak project";
 
 /** One image per project, pre-rendered alongside the tool pages. */
@@ -26,18 +36,6 @@ export function generateStaticParams() {
   return tools.map((tool) => ({ id: String(tool.id) }));
 }
 
-// Read once per process: 88 images should not re-read the same file 88 times.
-const uyghurFont = fs.readFileSync(
-  path.join(process.cwd(), "public/fonts/alkatip-basma.ttf"),
-);
-
-// The site's own dark palette, from app/globals.css.
-const INK = "#F7F8FB";
-const MUTED = "#9BA5B7";
-const GROUND = "#07080D";
-const SURFACE = "#111621";
-const ACCENT = "#7C5CFF";
-const RULE = "#202633";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -66,8 +64,7 @@ export default async function OpengraphImage({ params }: Props) {
           backgroundColor: GROUND,
           // A gradient rather than a shape: Satori has no blur, so a circle
           // would render as a hard edge.
-          backgroundImage:
-            "radial-gradient(1000px 620px at 88% -12%, rgba(124,92,255,0.30), rgba(7,8,13,0) 62%)",
+          backgroundImage: OG_BACKGROUND_IMAGE,
           padding: "60px 72px",
         }}
       >
@@ -162,16 +159,6 @@ export default async function OpengraphImage({ params }: Props) {
         </div>
       </div>
     ),
-    {
-      ...size,
-      fonts: [
-        {
-          name: "Alkatip",
-          data: uyghurFont as unknown as ArrayBuffer,
-          weight: 400,
-          style: "normal",
-        },
-      ],
-    },
+    { ...size, fonts: ogFonts },
   );
 }
