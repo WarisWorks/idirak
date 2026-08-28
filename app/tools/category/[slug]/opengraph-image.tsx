@@ -1,7 +1,11 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { Grid2x2 } from "lucide-react";
-import { categoryRegistry, getCategory } from "@/lib/categories";
+import {
+  categoryRegistry,
+  categoryToolCount,
+  getCategory,
+} from "@/lib/categories";
 import { orderForSatori, uyghurNameFontSize } from "@/lib/og-text";
 import {
   ACCENT,
@@ -20,9 +24,10 @@ import {
  * Per-category social preview image.
  *
  * The same file convention as the project cards, so `/tools/category/<slug>`
- * gets its own picture for `og:image` and `twitter:image` — and a category
- * that appears because a project was added to it is covered automatically,
- * since the registry derives categories from the projects themselves.
+ * gets its own picture, named by that page's metadata for `og:image` and
+ * `twitter:image` alike — and a category that appears because a project was
+ * added to it is covered automatically, since the registry derives categories
+ * from the projects themselves.
  *
  * Deliberately the same layout as the project card: these are seen side by
  * side when someone shares a few Idirak links.
@@ -30,7 +35,9 @@ import {
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = "Idirak tool category";
+// No `alt` export: a single string here would describe all 22 cards the same
+// way. page.tsx names this image in its metadata and supplies alt text built
+// from the category, so each card is described by its own name and size.
 
 /** One image per category, pre-rendered alongside the category pages. */
 export function generateStaticParams() {
@@ -47,8 +54,6 @@ export default async function CategoryOpengraphImage({ params }: Props) {
 
   // An unknown slug has no image, the same way it has no page.
   if (!category) notFound();
-
-  const toolWord = category.count === 1 ? "tool" : "tools";
 
   return new ImageResponse(
     (
@@ -142,7 +147,7 @@ export default async function CategoryOpengraphImage({ params }: Props) {
               padding: "10px 24px",
             }}
           >
-            {category.count} {toolWord}
+            {categoryToolCount(category)}
           </div>
           <div style={{ display: "flex", fontSize: 28, color: MUTED }}>
             idirak.com
