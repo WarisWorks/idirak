@@ -126,13 +126,13 @@ export function parseTools(onError) {
 
     let categoryKey;
     let categoryLabel;
+    let categoryLabelUy;
     if (categoryProperty && ts.isObjectLiteralExpression(categoryProperty.initializer)) {
       const keyProperty = objectProperty(categoryProperty.initializer, "key");
       categoryKey = keyProperty && literalValue(keyProperty.initializer);
-      categoryLabel = localized(
-        objectProperty(categoryProperty.initializer, "label"),
-        "en",
-      );
+      const labelProperty = objectProperty(categoryProperty.initializer, "label");
+      categoryLabel = localized(labelProperty, "en");
+      categoryLabelUy = localized(labelProperty, "uy");
     }
 
     return [
@@ -144,6 +144,7 @@ export function parseTools(onError) {
         description: localized(descriptionProperty, "en"),
         categoryKey,
         categoryLabel,
+        categoryLabelUy,
       },
     ];
   });
@@ -176,6 +177,9 @@ export function readProjectCatalogue() {
       slug: projectSlug(project, url),
       categoryKey: project.categoryKey ?? "other",
       categoryLabel: project.categoryLabel ?? "Other",
+      // The Uyghur label is what the category card actually renders, so the
+      // layout guards must measure this one rather than the English label.
+      categoryLabelUy: project.categoryLabelUy ?? "",
     };
   });
 }

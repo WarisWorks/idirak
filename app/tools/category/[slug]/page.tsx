@@ -7,6 +7,7 @@ import CategoryProjectGrid from "@/components/sections/CategoryProjectGrid";
 import {
   categoryRegistry,
   describeCategory,
+  describeCategoryCard,
   getCategory,
   getCategoryProjects,
   CATEGORY_BASE_PATH,
@@ -30,6 +31,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `${describeCategory(category, "en")} ${describeCategory(category, "uy")}`;
   const url = absoluteUrl(category.path);
 
+  /*
+    The picture itself comes from opengraph-image.tsx in this directory, which
+    is prerendered per category at this exact path. It is named here rather
+    than left to the file convention because the convention can only carry one
+    `alt` string for the whole route, which would describe all 22 cards
+    identically; pointing at the same route by hand keeps the image and gives
+    each category alt text of its own.
+  */
+  const image = {
+    url: `${url}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    type: "image/png",
+    alt: describeCategoryCard(category),
+  };
+
   return {
     title,
     description,
@@ -45,15 +62,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       siteName: "Idirak",
       type: "website",
+      images: [image],
     },
-    // `images` is deliberately omitted from both blocks: opengraph-image.tsx in
-    // this directory supplies a per-category picture for og:image and
-    // twitter:image alike, and naming images here would override it and send
-    // every category back to the one shared file.
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [image],
     },
   };
 }
