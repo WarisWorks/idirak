@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type ImageProps } from "next/image";
 import {
   useCallback,
   useEffect,
@@ -20,7 +20,7 @@ export type StaggerTestimonial = {
   name: string;
   role: string;
   /** Optional local image. Falls back to a gradient monogram tile. */
-  avatar?: string;
+  avatar?: ImageProps["src"];
   /** 0–5. Omit to hide the star row. */
   rating?: number;
 };
