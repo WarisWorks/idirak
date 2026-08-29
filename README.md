@@ -17,7 +17,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The Stay Updated form posts to `POST /api/newsletter/subscribe`. The handler creates or restores a [Resend Contact](https://resend.com/docs/api-reference/contacts/create-contact) and adds it to the configured segment.
 
-`netlify/functions/send-weekly-newsletter.ts` runs every Monday at `00:00 UTC` (`09:00` Japan time). It rotates through six bilingual editions that introduce Idirak tools, articles, and games. Broadcast names include the ISO week, and the function checks recent broadcasts before sending so a retry does not send the same edition twice.
+Vercel Cron calls `GET /api/newsletter/send-weekly` every Monday at `00:00 UTC` (`09:00` Japan time). The route requires Vercel's `CRON_SECRET` bearer token. It rotates through six bilingual editions that introduce Idirak tools, articles, and games. Broadcast names include the ISO week, and the sender checks recent broadcasts before sending so a retry does not send the same edition twice.
 
 ### Resend setup
 
@@ -25,7 +25,7 @@ The Stay Updated form posts to `POST /api/newsletter/subscribe`. The handler cre
 2. Create a Segment named `Idirak Weekly`.
 3. Optionally create a public Topic for the weekly newsletter.
 4. Copy `.env.example` to `.env.local` for local development and fill in the values.
-5. Add the same variables in Netlify under **Project configuration > Environment variables**.
+5. Add the same variables in Vercel under **Project Settings > Environment Variables**, add a random `CRON_SECRET`, and redeploy.
 
 Required variables:
 
@@ -33,6 +33,7 @@ Required variables:
 RESEND_API_KEY
 RESEND_NEWSLETTER_SEGMENT_ID
 NEWSLETTER_FROM
+CRON_SECRET
 ```
 
 Optional variables:
@@ -52,4 +53,4 @@ npm run typecheck
 npm run build
 ```
 
-Production deploys use Netlify and `@netlify/plugin-nextjs`; configuration lives in `netlify.toml`.
+The Vercel schedule is configured in `vercel.json`. `CRON_SECRET` must be set in the Production environment before deployment so Vercel can authenticate its requests.
