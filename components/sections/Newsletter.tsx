@@ -7,33 +7,33 @@ import { CalendarDays, CheckCircle, Send } from "lucide-react";
 const newsletterCopy = {
   uy: {
     title: "يېڭىلىقلاردىن خەۋەردار بولۇڭ",
-    description:
-      "يېڭى AI قوراللىرى ۋە يېڭىلىقلار ھەققىدە ئالدىن بىلىڭ. ھەپتىدە بىر قېتىم ئەۋەتىلىدۇ.",
+    description: (projectCount: number) =>
+      `ھەر دۈشەنبە كۈنى ئىدراكتىكى ${projectCount} تۈرنىڭ بىرى بىلەن تونۇشۇڭ.`,
     placeholder: "ئېلېكترونلۇق خەت ئادرېسىڭىز",
     button: "مۇشتەرى بولۇش",
     loading: "قوشۇلۇۋاتىدۇ",
     success: "مۇشتەرى بولدىڭىز. تۇنجى ھەپتىلىك خەۋەر دۈشەنبە كۈنى كېلىدۇ.",
     error: "ھازىر مۇشتەرى قىلغىلى بولمىدى. سەل تۇرۇپ قايتا سىناڭ.",
     invalid: "توغرا ئېلېكترونلۇق خەت ئادرېسى كىرگۈزۈڭ.",
-    cadence: "ھەر دۈشەنبە كۈنى بىر پايدىلىق ئېلخەت",
+    cadence: "ھەر دۈشەنبە كۈنى بىر ئىدراك تۈرى",
     privacy: "خالىغان ۋاقىتتا مۇشتەرىلىكتىن چىقالايسىز.",
   },
   en: {
     title: "Stay Updated",
-    description:
-      "Be the first to know about new AI tools and updates. Weekly newsletter, no spam.",
+    description: (projectCount: number) =>
+      `Discover one of Idirak's ${projectCount} projects every Monday. No spam.`,
     placeholder: "Your email address",
     button: "Subscribe",
     loading: "Subscribing",
     success: "You're subscribed. Your first weekly update arrives on Monday.",
     error: "We couldn't subscribe you right now. Please try again shortly.",
     invalid: "Enter a valid email address.",
-    cadence: "One useful email every Monday",
+    cadence: "One Idirak project every Monday",
     privacy: "Unsubscribe anytime.",
   },
 };
 
-export default function Newsletter() {
+export default function Newsletter({ projectCount }: { projectCount: number }) {
   const { language, dir } = useLanguage();
   const copy = useMemo(
     () => newsletterCopy[language] || newsletterCopy.uy,
@@ -92,7 +92,7 @@ export default function Newsletter() {
     >
       <div className="container max-w-2xl text-center">
         <h2 className="h3 mb-4 text-white">{copy.title}</h2>
-        <p className="text-n-3 mb-8">{copy.description}</p>
+        <p className="text-n-3 mb-8">{copy.description(projectCount)}</p>
 
         {status === "success" ? (
           <div
