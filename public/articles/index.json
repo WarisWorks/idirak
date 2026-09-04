@@ -573,7 +573,27 @@
     },
     "icon": "brain",
     "logo": "/icons/openai.svg",
-    "date": "2026-09"
+    "date": "2026-09",
+    "keywords": [
+      "GPT-6 Astra",
+      "GPT-6 Astra نېمە",
+      "GPT-6 ئۇيغۇرچە",
+      "GPT-6 Astra باھاسى",
+      "GPT-5.6 Sol",
+      "GPT-5.6 Terra",
+      "GPT-5.6 Luna",
+      "GPT-5.6 ئۇيغۇرچە",
+      "OpenAI يېڭى مودېل",
+      "OpenAI ئۇيغۇرچە",
+      "ChatGPT يېڭى مودېل",
+      "سۈنئىي ئىدراك مودېلى",
+      "AGI نېمە",
+      "GPT-6 Astra Uyghur",
+      "GPT-6 Astra pricing",
+      "GPT-6 Astra benchmarks",
+      "GPT-5.6 Sol vs Terra vs Luna",
+      "OpenAI models Uyghur guide"
+    ]
   },
   {
     "id": "claude-fable-mythos-5-1",
@@ -591,7 +611,25 @@
     },
     "icon": "brain",
     "logo": "/icons/claude-color.svg",
-    "date": "2026-09"
+    "date": "2026-09",
+    "keywords": [
+      "Claude Fable 5.1",
+      "Claude Fable 5.1 نېمە",
+      "Claude ئۇيغۇرچە",
+      "Claude Mythos 5.1",
+      "Claude Fable 5",
+      "Claude Opus 5",
+      "Anthropic يېڭى مودېل",
+      "Anthropic ئۇيغۇرچە",
+      "Claude باھاسى",
+      "Claude effort دەرىجىسى",
+      "Claude سۇ بەلگىسى",
+      "Claude watermark ئۇيغۇرچە",
+      "Claude Fable 5.1 Uyghur",
+      "Claude Fable 5.1 pricing",
+      "Claude Fable vs Mythos",
+      "Anthropic models Uyghur guide"
+    ]
   },
   {
     "id": "ai-models-2026-comparison",
@@ -609,6 +647,22 @@
     },
     "icon": "cpu",
     "image": "/articles/images/model-tuning-art.webp",
-    "date": "2026-09"
+    "date": "2026-09",
+    "keywords": [
+      "AI مودېل سېلىشتۇرما",
+      "ئەڭ ياخشى AI مودېلى",
+      "قايسى AI ياخشى",
+      "GPT-6 Astra بىلەن Claude Fable 5.1",
+      "AI مودېل باھاسى",
+      "كودلاش ئۈچۈن AI",
+      "AI benchmark ئۇيغۇرچە",
+      "2026 AI مودېللىرى",
+      "Gemini 3.8 Flash",
+      "Claude Opus 5 سېلىشتۇرما",
+      "AI model comparison Uyghur",
+      "GPT-6 Astra vs Claude Fable 5.1",
+      "best AI model for coding 2026",
+      "LLM pricing comparison 2026"
+    ]
   }
 ]

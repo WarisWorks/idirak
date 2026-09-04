@@ -138,6 +138,23 @@ function validateArticles() {
         report(`Article ${id} is missing description.${locale}`);
       }
     }
+
+    // Keywords are optional, but a malformed or duplicated list silently
+    // weakens the very tag it is there to strengthen.
+    if (article.keywords !== undefined) {
+      if (
+        !Array.isArray(article.keywords) ||
+        article.keywords.some(
+          (keyword) => typeof keyword !== "string" || !keyword.trim(),
+        )
+      ) {
+        report(`Article ${id} has a malformed keywords list`);
+      } else if (
+        new Set(article.keywords).size !== article.keywords.length
+      ) {
+        report(`Article ${id} has duplicate keywords`);
+      }
+    }
   }
 
   const contentSource = read("lib/articles/content.ts");
@@ -149,6 +166,16 @@ function validateArticles() {
   }
   for (const id of contentIds) {
     if (!ids.has(id)) report(`Article content ${id} has no index entry`);
+  }
+
+  // FAQ entries become FAQPage structured data, so an entry pointing at an
+  // article that no longer exists would publish schema for a dead URL.
+  const faqSource = read("lib/articles/faq.ts");
+  const faqIds = [...faqSource.matchAll(/^  "([^"]+)": \[$/gm)].map(
+    (match) => match[1],
+  );
+  for (const id of faqIds) {
+    if (!ids.has(id)) report(`Article FAQ ${id} has no index entry`);
   }
 
   return articles;

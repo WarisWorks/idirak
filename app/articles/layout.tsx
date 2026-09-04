@@ -85,8 +85,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ماقالىلەر | Articles - Idirak",
     description,
-    site: "@IdirakAI",
-    creator: "@IdirakAI",
+    site: "@uyghurai",
+    creator: "@uyghurai",
     images: [
       {
         url: absoluteUrl("/assets/og-articles.png"),
