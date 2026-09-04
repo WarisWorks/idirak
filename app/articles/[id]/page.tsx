@@ -12,6 +12,7 @@ import {
 } from "@/lib/seo";
 import ArticleView from "./ArticleView";
 import { articleContent } from "@/lib/articles/content";
+import { articleFaq } from "@/lib/articles/faq";
 
 interface ArticleData {
   id: string;
@@ -20,6 +21,7 @@ interface ArticleData {
   category: { uy: string; en: string };
   icon: string;
   image?: string;
+  keywords?: string[];
   date: string;
 }
 
@@ -43,15 +45,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = resolveArticle(rawId);
   if (!article) return {};
 
-  const title = `${article.title.en} | Idirak`;
-  const description = article.description.en;
+  // The body of every article is Uyghur, so the Uyghur title and description
+  // lead: that is the text a Uyghur reader's query has to match. The English
+  // half follows so the article stays findable in English too.
+  const title = `${article.title.uy} | ${article.title.en} | Idirak`;
+  const description = `${article.description.uy} ${article.description.en}`;
   const url = absoluteUrl(`/articles/${article.id}`);
   const articleImage = article.image
     ? absoluteUrl(article.image)
     : absoluteUrl("/og-image.png");
 
-  // Generate keywords from article data
+  // Per-article keywords from the index come first; the derived ones below are
+  // the floor every article gets.
   const keywords = [
+    ...(article.keywords ?? []),
     article.title.en,
     article.title.uy,
     article.category.en,
@@ -60,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "ئىدراك",
     "Uyghur AI",
     "ئۇيغۇرچە AI",
-  ];
+  ].filter((keyword, index, all) => all.indexOf(keyword) === index);
 
   return {
     title,
@@ -102,6 +109,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
+      site: "@uyghurai",
+      creator: "@uyghurai",
       title,
       description,
       images: [articleImage],
@@ -123,6 +132,8 @@ export default async function ArticlePage({ params }: Props) {
     )
     .slice(0, 3);
 
+  const faq = articleFaq[article.id] ?? [];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -134,6 +145,7 @@ export default async function ArticlePage({ params }: Props) {
     datePublished: `${article.date}-01`,
     dateModified: `${article.date}-01`,
     articleSection: article.category.en,
+    keywords: article.keywords ?? undefined,
     author: [
       {
         "@type": "Person",
@@ -188,6 +200,25 @@ export default async function ArticlePage({ params }: Props) {
     ],
   };
 
+  // Emitted from the same source the page renders the FAQ from, so the markup
+  // can never claim a question the reader cannot see on the page.
+  const faqLd = faq.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        inLanguage: "ug",
+        url: absoluteUrl(`/articles/${article.id}`),
+        mainEntity: faq.map((entry) => ({
+          "@type": "Question",
+          name: entry.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: entry.answer,
+          },
+        })),
+      }
+    : null;
+
   return (
     <>
       <script
@@ -198,10 +229,21 @@ export default async function ArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
       />
+      {faqLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
+        />
+      ) : null}
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
         <main>
-          <ArticleView article={article} related={related} blocks={articleContent[article.id] ?? []} />
+          <ArticleView
+            article={article}
+            related={related}
+            blocks={articleContent[article.id] ?? []}
+            faq={faq}
+          />
         </main>
         <Footer />
       </div>

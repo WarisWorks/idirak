@@ -9,6 +9,7 @@ import {
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/lib/i18n/context";
 import type { ArticleBlock } from "@/lib/articles/content";
+import type { ArticleFaqEntry } from "@/lib/articles/faq";
 
 interface ArticleData {
   id: string;
@@ -84,10 +85,12 @@ export default function ArticleView({
   article,
   related,
   blocks,
+  faq = [],
 }: {
   article: ArticleData;
   related: ArticleData[];
   blocks: ArticleBlock[];
+  faq?: ArticleFaqEntry[];
 }) {
   const { language, dir } = useLanguage();
   const Icon = iconMap[article.icon] ?? Cloud;
@@ -95,6 +98,7 @@ export default function ArticleView({
     back: language === "uy" ? "ماقالىلەر" : "Articles",
     related: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
     empty: language === "uy" ? "بۇ ماقالە تەييارلىنىۋاتىدۇ." : "This article is being prepared.",
+    faq: language === "uy" ? "كۆپ سورىلىدىغان سوئاللار" : "Frequently asked questions",
   };
 
   return (
@@ -132,6 +136,22 @@ export default function ArticleView({
       <section className="container py-10 sm:py-16" aria-label="Article content">
         {blocks.length ? <ArticleBody blocks={blocks} /> : <p className="text-center text-n-3">{copy.empty}</p>}
       </section>
+
+      {faq.length > 0 && (
+        <section className="container pb-12 sm:pb-16" aria-label="Frequently asked questions">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl">{copy.faq}</h2>
+            <dl className="mt-6 space-y-4">
+              {faq.map((entry) => (
+                <div key={entry.question} className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4">
+                  <dt className="text-lg font-semibold text-n-1">{entry.question}</dt>
+                  <dd className="mt-2 text-base leading-8 text-n-3">{entry.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <aside className="border-t border-n-1/10 bg-n-8/60">
