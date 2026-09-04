@@ -219,7 +219,7 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (31)
+## Articles (34)
 
 - [AI World — Complete Uyghur Encyclopedia](https://www.idirak.com/articles/ai-encyclopedia): Complete Uyghur encyclopedia and guide to the world of artificial intelligence
 - [AWS — Amazon Web Services](https://www.idirak.com/articles/aws): Comprehensive guide to Amazon's cloud computing platform
@@ -252,6 +252,9 @@
 - [VPN — Virtual Private Network Complete Guide](https://www.idirak.com/articles/vpn-virtual-private-network): Complete Uyghur guide to VPN - what it is, how it works, types, usage, security and privacy
 - [Object Detection — Complete Guide](https://www.idirak.com/articles/object-detection): Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP
 - [Detection Models — YOLO, R-CNN, SSD Guide](https://www.idirak.com/articles/detection-models-yolo): Comparison and selection guide for YOLO (v5, v8, v11), Faster R-CNN, SSD, RetinaNet, and DETR detection models
+- [GPT-6 Astra — OpenAI's New Model Generation](https://www.idirak.com/articles/openai-gpt-6-astra): Complete Uyghur guide to GPT-6 Astra, GPT-5.6 Sol, Terra and Luna — capabilities, pricing and benchmarks
+- [Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models](https://www.idirak.com/articles/claude-fable-mythos-5-1): Complete Uyghur guide to Claude Fable 5.1, Mythos 5.1 and Fable 5 — capabilities, pricing, effort levels and benchmarks
+- [Frontier AI Models of 2026 — Full Comparison](https://www.idirak.com/articles/ai-models-2026-comparison): GPT-6 Astra, Claude Fable 5.1, Opus 5 and Gemini 3.8 Flash compared on benchmarks, pricing and context windows
 
 ## Creator
 

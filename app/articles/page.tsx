@@ -344,6 +344,27 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
     glow: "linear-gradient(135deg, rgba(249, 115, 22, 0.18), transparent 50%)",
   },
+  "openai-gpt-6-astra": {
+    badgeClass: "border-emerald-300/25 bg-emerald-300/10 text-emerald-100",
+    iconClass: "from-emerald-300 to-sky-400",
+    lineClass: "from-emerald-300 via-sky-400 to-indigo-300",
+    chipClass: "border-emerald-300/20 bg-emerald-300/10 text-emerald-100",
+    glow: "linear-gradient(135deg, rgba(16, 185, 129, 0.18), transparent 50%)",
+  },
+  "claude-fable-mythos-5-1": {
+    badgeClass: "border-orange-300/25 bg-orange-300/10 text-orange-100",
+    iconClass: "from-orange-300 to-teal-300",
+    lineClass: "from-orange-300 via-amber-300 to-teal-300",
+    chipClass: "border-orange-300/20 bg-orange-300/10 text-orange-100",
+    glow: "linear-gradient(135deg, rgba(217, 119, 87, 0.18), transparent 50%)",
+  },
+  "ai-models-2026-comparison": {
+    badgeClass: "border-violet-400/25 bg-violet-400/10 text-violet-200",
+    iconClass: "from-violet-400 to-cyan-400",
+    lineClass: "from-violet-400 via-fuchsia-400 to-cyan-300",
+    chipClass: "border-violet-400/20 bg-violet-400/10 text-violet-200",
+    glow: "linear-gradient(135deg, rgba(139, 92, 246, 0.18), transparent 50%)",
+  },
 };
 
 function ArticleArt({
