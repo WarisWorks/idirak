@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import articleIndex from "@/public/articles/index.json";
 import {
   absoluteUrl,
+  faqPageJsonLd,
   serializeJsonLd,
   AUTHOR_NAME,
   AUTHOR_URL,
@@ -13,6 +14,7 @@ import {
 import ArticleView from "./ArticleView";
 import { articleContent } from "@/lib/articles/content";
 import { articleFaq } from "@/lib/articles/faq";
+import { toolsForArticle } from "@/lib/tools/related";
 
 interface ArticleData {
   id: string;
@@ -134,6 +136,15 @@ export default async function ArticlePage({ params }: Props) {
 
   const faq = articleFaq[article.id] ?? [];
 
+  // Resolved on the server so the links ship in the crawled HTML. Only the
+  // fields the card renders are passed across the boundary — a Tool carries a
+  // Lucide component in `icon`, which is not serializable.
+  const relatedTools = toolsForArticle(article.id).map((tool) => ({
+    id: tool.id,
+    name: tool.name,
+    description: tool.description,
+  }));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -202,22 +213,7 @@ export default async function ArticlePage({ params }: Props) {
 
   // Emitted from the same source the page renders the FAQ from, so the markup
   // can never claim a question the reader cannot see on the page.
-  const faqLd = faq.length
-    ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        inLanguage: "ug",
-        url: absoluteUrl(`/articles/${article.id}`),
-        mainEntity: faq.map((entry) => ({
-          "@type": "Question",
-          name: entry.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: entry.answer,
-          },
-        })),
-      }
-    : null;
+  const faqLd = faqPageJsonLd(absoluteUrl(`/articles/${article.id}`), faq);
 
   return (
     <>
@@ -243,6 +239,7 @@ export default async function ArticlePage({ params }: Props) {
             related={related}
             blocks={articleContent[article.id] ?? []}
             faq={faq}
+            relatedTools={relatedTools}
           />
         </main>
         <Footer />
