@@ -191,7 +191,7 @@
 
 ### Research
 
-- [Uyghur Scholar](https://uyghur.netlify.app/) (ئۇيغۇر ئالىم) — Research hub for Uyghur studies.
+- [Uyghur Scholar](https://uyghur.idirak.com/) (ئۇيغۇر ئالىم) — Research hub for Uyghur studies.
 
 ### Smart Home
 

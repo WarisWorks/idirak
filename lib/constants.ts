@@ -758,7 +758,7 @@ export const tools: Tool[] = [
     id: 15,
     name: { uy: "ئۇيغۇر ئالىم", en: "Uyghur Scholar" },
     description: { uy: "تەتقىقات ئۈچۈن ئۇيغۇرچە تور بەت", en: "Research hub for Uyghur studies." },
-    url: "https://uyghur.netlify.app/",
+    url: "https://uyghur.idirak.com/",
     icon: BookOpen,
     category: { key: "research", label: { uy: "تەتقىقات", en: "Research" } },
   },
