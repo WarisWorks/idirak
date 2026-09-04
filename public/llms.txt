@@ -219,7 +219,7 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (34)
+## Articles (39)
 
 - [AI World — Complete Uyghur Encyclopedia](https://www.idirak.com/articles/ai-encyclopedia): Complete Uyghur encyclopedia and guide to the world of artificial intelligence
 - [AWS — Amazon Web Services](https://www.idirak.com/articles/aws): Comprehensive guide to Amazon's cloud computing platform
@@ -255,6 +255,11 @@
 - [GPT-6 Astra — OpenAI's New Model Generation](https://www.idirak.com/articles/openai-gpt-6-astra): Complete Uyghur guide to GPT-6 Astra, GPT-5.6 Sol, Terra and Luna — capabilities, pricing and benchmarks
 - [Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models](https://www.idirak.com/articles/claude-fable-mythos-5-1): Complete Uyghur guide to Claude Fable 5.1, Mythos 5.1 and Fable 5 — capabilities, pricing, effort levels and benchmarks
 - [Frontier AI Models of 2026 — Full Comparison](https://www.idirak.com/articles/ai-models-2026-comparison): GPT-6 Astra, Claude Fable 5.1, Opus 5 and Gemini 3.8 Flash compared on benchmarks, pricing and context windows
+- [Uyghur AI Terminology Glossary](https://www.idirak.com/articles/uyghur-ai-glossary): 70+ AI terms with their English form, recommended Uyghur equivalent and a plain explanation
+- [Speech AI — Complete Guide to ASR and TTS](https://www.idirak.com/articles/speech-ai-asr-tts): How speech recognition and speech synthesis work, why Uyghur is hard, and how to improve results
+- [OCR and Text Recognition — The Arabic-Script Challenge](https://www.idirak.com/articles/ocr-text-recognition): How OCR works, why Uyghur Arabic script is hard to recognise, and how to get cleaner scans
+- [Uyghur and AI — The Low-Resource Language Problem](https://www.idirak.com/articles/uyghur-nlp-low-resource): Why AI performs worse in Uyghur — tokenization, script, spelling and evaluation — and what can be done
+- [AI Image and Video Generation](https://www.idirak.com/articles/ai-image-video-generation): How diffusion models work, the current image and video models, and how to write prompts that land
 
 ## Creator
 

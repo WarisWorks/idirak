@@ -21,30 +21,37 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
   Object.freeze({
     // Oghuz AI — a Turkic-language assistant, so the open-model landscape is
     // the relevant background.
-    10: ["open-source-llms", "ai-encyclopedia"],
+    10: ["uyghur-nlp-low-resource", "open-source-llms", "ai-encyclopedia"],
     // Idirak search portal — an AI answer engine.
     12: ["ai-search-engines", "perplexity-ai"],
     // Idrak AI searches a Uyghur cultural corpus: retrieval over a knowledge
     // base is exactly what the RAG article covers.
     13: ["ai-search-engines", "rag-ai-algorithms"],
     // Atlas AI generates images from a prompt.
-    14: ["ai-encyclopedia", "prompt-engineering"],
+    14: ["ai-image-video-generation", "prompt-engineering"],
     16: ["ai-encyclopedia", "ai-search-engines"],
     // Writing stories with AI assistance is prompt work.
     19: ["prompt-engineering"],
     24: ["python-ai", "vibe-coding", "docker-containers"],
-    27: ["openai-chatgpt", "google-gemini"],
+    // A collection of Uyghur dictionaries and a glossary of AI terms are the
+    // same kind of reference work, in the same language.
+    36: ["uyghur-ai-glossary"],
+    // A spell checker lives or dies on the script and orthography problems the
+    // low-resource article is about.
+    85: ["uyghur-nlp-low-resource"],
+    27: ["uyghur-nlp-low-resource", "openai-chatgpt", "google-gemini"],
     28: ["openai-chatgpt", "anthropic-claude", "ai-models-2026-comparison"],
-    49: ["object-detection", "ai-encyclopedia"],
-    50: ["ai-encyclopedia"],
+    49: ["ocr-text-recognition", "object-detection"],
+    50: ["speech-ai-asr-tts", "ai-encyclopedia"],
     // Adapting a speech model to Uyghur audio is a fine-tuning problem.
-    51: ["fine-tuning", "ai-encyclopedia"],
-    52: ["ai-encyclopedia"],
+    51: ["speech-ai-asr-tts", "fine-tuning"],
+    52: ["speech-ai-asr-tts"],
     // A speed test is what a reader reaches for while reading about VPNs.
     53: ["vpn-virtual-private-network"],
-    60: ["prompt-engineering", "ai-encyclopedia"],
-    68: ["object-detection", "detection-models-yolo", "ai-encyclopedia"],
+    60: ["ai-image-video-generation", "prompt-engineering"],
+    68: ["ocr-text-recognition", "object-detection", "detection-models-yolo"],
     70: [
+      "uyghur-nlp-low-resource",
       "open-source-llms",
       "ollama-local-llm",
       "huggingface",
