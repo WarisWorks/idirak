@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
 import BmcWidget from "@/components/BmcWidget";
 import {
@@ -47,11 +47,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ug_CN",
-    alternateLocale: ["en_US", "ja_JP"],
+    alternateLocale: ["en_US"],
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: SITE_URL,
     images: [
       {
         url: absoluteUrl("/og-image.png"),
@@ -68,15 +67,6 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [absoluteUrl("/og-image.png")],
-  },
-  alternates: {
-    canonical: SITE_URL,
-    languages: {
-      ug: SITE_URL,
-      en: `${SITE_URL}/en`,
-      ja: `${SITE_URL}/ja`,
-      "x-default": SITE_URL,
-    },
   },
   verification: {
     google: "-uQIEyp5tWcJQfP1-mtc-9I1CAy6CzVjaA64ALVX0Ik",
@@ -101,10 +91,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Read language from cookie for initial SSR
-  const cookieStore = await cookies();
+  const [cookieStore, requestHeaders] = await Promise.all([cookies(), headers()]);
+  const requestLanguage = requestHeaders.get("x-idirak-language");
   const langCookie = cookieStore.get("lang")?.value;
-  const initialLanguage: Language = langCookie === "en" ? "en" : "uy";
+  const initialLanguage: Language =
+    requestLanguage === "en" || requestLanguage === "uy"
+      ? requestLanguage
+      : langCookie === "en"
+        ? "en"
+        : "uy";
 
   return (
     <html
@@ -113,13 +108,30 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => {
+              try {
+                const stored = localStorage.getItem("idirak-theme");
+                const dark = stored
+                  ? stored === "dark"
+                  : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.classList.toggle("dark", dark);
+                document.documentElement.style.colorScheme = dark ? "dark" : "light";
+              } catch {
+                document.documentElement.classList.add("dark");
+                document.documentElement.style.colorScheme = "dark";
+              }
+            })();`,
+          }}
+        />
         <link rel="icon" href="/assets/brainwave-symbol.svg" type="image/svg+xml" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <link rel="apple-touch-icon" href="/assets/brainwave-symbol.svg" />
       </head>
-      <body className="font-sans bg-n-8 text-n-1 min-h-screen" suppressHydrationWarning>
+      <body className="min-h-screen bg-n-8 font-sans text-n-1 antialiased">
         <LanguageProvider initialLanguage={initialLanguage}>
           {children}
         </LanguageProvider>

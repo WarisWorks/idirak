@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
-import { absoluteUrl } from "@/lib/seo";
+import { getCategoryLabel } from "@/lib/categories";
+import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
 import ToolView from "./ToolView";
 
 interface Props {
@@ -32,26 +33,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       follow: true,
       googleBot: { index: true, follow: true, "max-snippet": -1 },
     },
+    // `images` is deliberately omitted from both blocks: opengraph-image.tsx in
+    // this directory supplies a per-project picture for og:image and
+    // twitter:image alike, and naming images here would override it and send
+    // every project back to the one shared file.
     openGraph: {
       title,
       description,
       url,
       siteName: "Idirak",
       type: "website",
-      images: [
-        {
-          url: "https://idirak.com/og-image.svg",
-          width: 1200,
-          height: 630,
-          alt: tool.name.en,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["https://idirak.com/og-image.svg"],
     },
   };
 }
@@ -71,7 +67,12 @@ function serialize(tool: (typeof tools)[number]): SerializableTool {
     name: tool.name,
     description: tool.description,
     url: tool.url,
-    category: tool.category,
+    // Use the canonical category label so a tool page, its card and its
+    // category landing page all name the category the same way.
+    category: {
+      key: tool.category.key,
+      label: getCategoryLabel(tool.category.key, tool.category.label),
+    },
     isNew: tool.isNew,
   };
 }
@@ -95,14 +96,19 @@ export default async function ToolPage({ params }: Props) {
     alternateName: tool.name.uy,
     description: tool.description.en,
     url: tool.url,
-    applicationCategory: tool.category.label.en,
+    applicationCategory: getCategoryLabel(tool.category.key, tool.category.label)
+      .en,
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    isPartOf: { "@type": "WebSite", name: "Idirak", url: "https://idirak.com" },
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Idirak",
+      url: DEFAULT_HOMEPAGE_URL,
+    },
     author: {
       "@type": "Organization",
       name: "Idirak",
-      url: "https://idirak.com",
+      url: DEFAULT_HOMEPAGE_URL,
     },
   };
 
@@ -110,8 +116,18 @@ export default async function ToolPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Idirak", item: "https://idirak.com/" },
-      { "@type": "ListItem", position: 2, name: "Tools", item: "https://idirak.com/#projects" },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Idirak",
+        item: DEFAULT_HOMEPAGE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Tools",
+        item: `${DEFAULT_HOMEPAGE_URL}#products`,
+      },
       {
         "@type": "ListItem",
         position: 3,

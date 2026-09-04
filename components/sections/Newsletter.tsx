@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useLanguage } from "@/lib/i18n/context";
-import { Send, CheckCircle } from "lucide-react";
+import { CalendarDays, CheckCircle, Send } from "lucide-react";
 
 const newsletterCopy = {
   uy: {
@@ -11,8 +11,12 @@ const newsletterCopy = {
       "يېڭى AI قوراللىرى ۋە يېڭىلىقلار ھەققىدە ئالدىن بىلىڭ. ھەپتىدە بىر قېتىم ئەۋەتىلىدۇ.",
     placeholder: "ئېلېكترونلۇق خەت ئادرېسىڭىز",
     button: "مۇشتەرى بولۇش",
-    success: "رەھمەت! مۇۋەپپەقىيەتلىك قوشۇلدىڭىز.",
-    error: "خاتالىق! قايتا سىناڭ.",
+    loading: "قوشۇلۇۋاتىدۇ",
+    success: "مۇشتەرى بولدىڭىز. تۇنجى ھەپتىلىك خەۋەر دۈشەنبە كۈنى كېلىدۇ.",
+    error: "ھازىر مۇشتەرى قىلغىلى بولمىدى. سەل تۇرۇپ قايتا سىناڭ.",
+    invalid: "توغرا ئېلېكترونلۇق خەت ئادرېسى كىرگۈزۈڭ.",
+    cadence: "ھەر دۈشەنبە كۈنى بىر پايدىلىق ئېلخەت",
+    privacy: "خالىغان ۋاقىتتا مۇشتەرىلىكتىن چىقالايسىز.",
   },
   en: {
     title: "Stay Updated",
@@ -20,8 +24,12 @@ const newsletterCopy = {
       "Be the first to know about new AI tools and updates. Weekly newsletter, no spam.",
     placeholder: "Your email address",
     button: "Subscribe",
-    success: "Thanks! You've been subscribed.",
-    error: "Error! Please try again.",
+    loading: "Subscribing",
+    success: "You're subscribed. Your first weekly update arrives on Monday.",
+    error: "We couldn't subscribe you right now. Please try again shortly.",
+    invalid: "Enter a valid email address.",
+    cadence: "One useful email every Monday",
+    privacy: "Unsubscribe anytime.",
   },
 };
 
@@ -32,39 +40,50 @@ export default function Newsletter() {
     [language]
   );
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "success" | "error" | "invalid"
+  >("idle");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email) return;
+    const formData = new FormData(e.currentTarget);
+    const company = String(formData.get("company") || "");
+
+    if (!email) {
+      setStatus("invalid");
+      return;
+    }
 
     setIsLoading(true);
+    setStatus("idle");
 
     try {
-      // Send to Netlify Forms
-      const response = await fetch("/", {
+      const response = await fetch("/api/newsletter/subscribe", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          "form-name": "newsletter",
-          email: email,
-        }).toString(),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, company }),
       });
+      const result = (await response.json().catch(() => null)) as {
+        code?: string;
+      } | null;
 
       if (response.ok) {
         setStatus("success");
         setEmail("");
+      } else if (result?.code === "invalid_email") {
+        setStatus("invalid");
       } else {
         setStatus("error");
       }
     } catch {
       setStatus("error");
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
-    setTimeout(() => setStatus("idle"), 3000);
   };
+
+  const errorMessage = status === "invalid" ? copy.invalid : copy.error;
 
   return (
     <section
@@ -76,53 +95,96 @@ export default function Newsletter() {
         <p className="text-n-3 mb-8">{copy.description}</p>
 
         {status === "success" ? (
-          <div className="flex items-center justify-center gap-2 text-green-400 bg-green-400/10 py-4 px-6 rounded-xl">
-            <CheckCircle className="w-5 h-5" />
+          <div
+            aria-live="polite"
+            className="flex items-center justify-center gap-2 rounded-lg border border-green-400/20 bg-green-400/10 px-6 py-4 text-green-300"
+          >
+            <CheckCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span>{copy.success}</span>
           </div>
         ) : (
           <form
-            name="newsletter"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
             onSubmit={handleSubmit}
-            className="flex gap-3 max-w-md mx-auto"
+            className="relative mx-auto flex max-w-md flex-col gap-3 sm:flex-row"
           >
-            {/* Hidden fields for Netlify */}
-            <input type="hidden" name="form-name" value="newsletter" />
-            <input type="hidden" name="bot-field" />
-
             <input
+              type="text"
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              inert
+              className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+            />
+
+            <label htmlFor="newsletter-email" className="sr-only">
+              {copy.placeholder}
+            </label>
+            <input
+              id="newsletter-email"
               type="email"
               name="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (status !== "idle") setStatus("idle");
+              }}
               placeholder={copy.placeholder}
-              className="flex-1 px-4 py-3 rounded-xl bg-n-7 border border-n-6 text-white placeholder:text-n-4 focus:border-color-1 focus:outline-none transition-colors"
+              autoComplete="email"
+              inputMode="email"
+              aria-invalid={status === "invalid"}
+              aria-describedby={
+                status === "error" || status === "invalid"
+                  ? "newsletter-details newsletter-error"
+                  : "newsletter-details"
+              }
+              disabled={isLoading}
+              className="min-w-0 flex-1 rounded-lg border border-n-6 bg-n-7 px-4 py-3 text-n-1 placeholder:text-n-4 transition-colors focus:border-color-1 focus:outline-none disabled:opacity-60"
               required
               dir="ltr"
             />
             <button
               type="submit"
               disabled={isLoading}
-              className="px-6 py-3 rounded-xl bg-color-1 text-white font-medium hover:bg-color-1/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-color-1 px-6 py-3 font-medium text-white transition-colors hover:bg-color-1/80 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isLoading ? (
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <>
+                  <span
+                    className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                    aria-hidden="true"
+                  />
+                  <span>{copy.loading}</span>
+                </>
               ) : (
                 <>
-                  <Send className="w-4 h-4" />
-                  <span className="hidden sm:inline">{copy.button}</span>
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  <span>{copy.button}</span>
                 </>
               )}
             </button>
           </form>
         )}
 
-        {status === "error" && (
-          <p className="mt-4 text-red-400 text-sm">{copy.error}</p>
+        {(status === "error" || status === "invalid") && (
+          <p
+            id="newsletter-error"
+            aria-live="polite"
+            className="mt-4 text-sm text-red-400"
+          >
+            {errorMessage}
+          </p>
         )}
+
+        <div
+          id="newsletter-details"
+          className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-n-4"
+        >
+          <CalendarDays className="h-4 w-4" aria-hidden="true" />
+          <span>{copy.cadence}</span>
+          <span aria-hidden="true">·</span>
+          <span>{copy.privacy}</span>
+        </div>
       </div>
     </section>
   );

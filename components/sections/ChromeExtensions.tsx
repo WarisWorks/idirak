@@ -1,18 +1,33 @@
 "use client";
 
-import { useMemo } from "react";
+import type { CSSProperties } from "react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Camera,
+  CheckSquare,
+  Chrome,
+  Clock,
+  Languages,
+  ShieldCheck,
+  Sparkles,
+  StickyNote,
+  Sun,
+  Type,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import { useLanguage } from "@/lib/i18n/context";
-import { Chrome, Sun, StickyNote, Clock, Sparkles, Type, Camera, BookOpen, CheckSquare } from "lucide-react";
+import styles from "./ChromeExtensions.module.css";
 
 interface Extension {
   id: number;
   name: { uy: string; en: string };
   description: { uy: string; en: string };
   url: string;
-  icon: React.ComponentType<{ className?: string }>;
-  gradient: string;
+  icon: LucideIcon;
+  theme: { start: string; end: string; rgb: string };
 }
 
 const extensions: Extension[] = [
@@ -25,7 +40,7 @@ const extensions: Extension[] = [
     },
     url: "https://chromewebstore.google.com/detail/%D8%AE%D8%A7%D8%AA%D9%89%D8%B1%DB%95-%E2%80%94-uyghur-note/egmljadmjgikffphdkckejjeingehbok",
     icon: StickyNote,
-    gradient: "from-amber-500 to-orange-500",
+    theme: { start: "#f59e0b", end: "#f97316", rgb: "245 158 11" },
   },
   {
     id: 2,
@@ -36,7 +51,7 @@ const extensions: Extension[] = [
     },
     url: "https://chromewebstore.google.com/detail/%D8%A6%DB%87%D9%8A%D8%BA%DB%87%D8%B1-%D9%86%D8%A7%D9%85%D8%A7%D8%B2-%DB%8B%D8%A7%D9%82%D8%AA%D9%89-uyghur/dhbeiialmihppipofiokgckcdngpohaa",
     icon: Clock,
-    gradient: "from-emerald-500 to-teal-500",
+    theme: { start: "#10b981", end: "#14b8a6", rgb: "16 185 129" },
   },
   {
     id: 3,
@@ -47,7 +62,7 @@ const extensions: Extension[] = [
     },
     url: "https://chromewebstore.google.com/detail/aether-new-tab/oijcjkigfhjjfobncjepeikbheammfnk",
     icon: Sun,
-    gradient: "from-purple-500 to-pink-500",
+    theme: { start: "#8b5cf6", end: "#ec4899", rgb: "139 92 246" },
   },
   {
     id: 4,
@@ -58,7 +73,7 @@ const extensions: Extension[] = [
     },
     url: "https://chromewebstore.google.com/detail/lkgncabjolllhhokpejadpibeakpojha",
     icon: Sparkles,
-    gradient: "from-cyan-500 to-blue-500",
+    theme: { start: "#06b6d4", end: "#3b82f6", rgb: "6 182 212" },
   },
   {
     id: 5,
@@ -69,7 +84,7 @@ const extensions: Extension[] = [
     },
     url: "https://chromewebstore.google.com/detail/uyghur-font-beautifier/cahlkmoiibhnfbdkhboicpdjhpgihfod",
     icon: Type,
-    gradient: "from-rose-500 to-red-500",
+    theme: { start: "#f43f5e", end: "#ef4444", rgb: "244 63 94" },
   },
   {
     id: 6,
@@ -80,7 +95,7 @@ const extensions: Extension[] = [
     },
     url: "https://chromewebstore.google.com/detail/screenshot-x/cjbaphcjfeckacojflplcdpddaalnndg",
     icon: Camera,
-    gradient: "from-indigo-500 to-violet-500",
+    theme: { start: "#6366f1", end: "#8b5cf6", rgb: "99 102 241" },
   },
   {
     id: 7,
@@ -91,7 +106,7 @@ const extensions: Extension[] = [
     },
     url: "https://chromewebstore.google.com/detail/uyghur-learner-%D8%A6%DB%87%D9%8A%D8%BA%DB%87%D8%B1%DA%86%DB%95-%D8%A6/fdjaimhidlgmcopmeidoeaogdeofbclg",
     icon: BookOpen,
-    gradient: "from-green-500 to-emerald-500",
+    theme: { start: "#22c55e", end: "#10b981", rgb: "34 197 94" },
   },
   {
     id: 8,
@@ -102,105 +117,162 @@ const extensions: Extension[] = [
     },
     url: "https://chromewebstore.google.com/detail/focus-to-do/bcekglgakmjegkmhcfbloicmdbmehdnf",
     icon: CheckSquare,
-    gradient: "from-sky-500 to-cyan-500",
+    theme: { start: "#0ea5e9", end: "#06b6d4", rgb: "14 165 233" },
   },
 ];
 
+const extensionsCopy = {
+  uy: {
+    eyebrow: "توركۆرگۈ قوراللىرى",
+    title: "Chrome كېڭەيتىلمىلىرىمىز",
+    text: "خاتىرە، ئۆگىنىش، ۋاقىت باشقۇرۇش ۋە كۈندىلىك تور ئىشلىرى ئۈچۈن ئۇيغۇرچە مەزمۇننى ئالدىنقى ئورۇنغا قويغان Chrome قوراللىرى.",
+    install: "Chrome غا قوشۇش",
+    badge: "Chrome كېڭەيتىلمە",
+    extensions: "كېڭەيتىلمە",
+    store: "رەسمىي دۇكان",
+    uyghurFirst: "ئۇيغۇرچە مەزمۇن",
+    available: "ئىشلەتكىلى بولىدۇ",
+    newTab: "يېڭى بەتكۈچتە ئېچىلىدۇ",
+  },
+  en: {
+    eyebrow: "Browser tools",
+    title: "Our Chrome Extensions",
+    text: "Uyghur-first browser tools for notes, learning, time management, and everyday work on the web.",
+    install: "Add to Chrome",
+    badge: "Chrome Extension",
+    extensions: "extensions",
+    store: "Official store",
+    uyghurFirst: "Uyghur-first",
+    available: "Available now",
+    newTab: "opens in a new tab",
+  },
+} as const;
+
 const ChromeExtensions: React.FC = () => {
-  const { language } = useLanguage();
-
-  const copy = useMemo(
-    () =>
-      ({
-        uy: {
-          title: "Chrome كېڭەيتىلمىلىرىمىز",
-          text: "توركۆرگۈڭىزنى كۈچەيتىدىغان ئىشلەتكۈچىگە قولايلىق كېڭەيتىلمىلەر",
-          install: "ئورنىتىش",
-          badge: "Chrome كېڭەيتىلمە",
-        },
-        en: {
-          title: "Our Chrome Extensions",
-          text: "User-friendly extensions that enhance your browsing experience",
-          install: "Install",
-          badge: "Chrome Extension",
-        },
-      })[language] || {
-        title: "Chrome كېڭەيتىلمىلىرىمىز",
-        text: "توركۆرگۈڭىزنى كۈچەيتىدىغان ئىشلەتكۈچىگە قولايلىق كېڭەيتىلمىلەر",
-        install: "ئورنىتىش",
-        badge: "Chrome كېڭەيتىلمە",
-      },
-    [language]
-  );
-
-  const dir = language === "uy" ? "rtl" : "ltr";
+  const { language, dir } = useLanguage();
+  const copy = extensionsCopy[language];
 
   return (
-    <Section id="extensions">
-      <div className="container" dir={dir}>
+    <Section id="extensions" className={styles.section}>
+      <div aria-hidden="true" className={`v2-neural-grid ${styles.gridTexture}`} />
+      <div aria-hidden="true" className={`${styles.aurora} ${styles.auroraOne}`} />
+      <div aria-hidden="true" className={`${styles.aurora} ${styles.auroraTwo}`} />
+
+      <div className="container relative z-1" dir={dir}>
         <Heading
+          className={styles.heading}
+          tag={copy.eyebrow}
           title={
-            <span className="inline-flex items-center gap-3">
-              <Chrome className="w-8 h-8 text-color-1" />
-              <span className="chrome-title-glow">{copy.title}</span>
+            <span className={styles.headingTitle}>
+              <span className={styles.headingIcon} aria-hidden="true">
+                <Chrome />
+              </span>
+              <span>{copy.title}</span>
             </span>
           }
           text={copy.text}
         />
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {extensions.map((ext) => {
+        <div className={styles.overview} aria-label={copy.title}>
+          <div className={styles.overviewItem}>
+            <span className={styles.overviewIcon}>
+              <Chrome aria-hidden="true" />
+            </span>
+            <span>
+              <strong>{extensions.length}</strong>
+              <small>{copy.extensions}</small>
+            </span>
+          </div>
+          <span className={styles.overviewDivider} aria-hidden="true" />
+          <div className={styles.overviewItem}>
+            <span className={styles.overviewIcon}>
+              <ShieldCheck aria-hidden="true" />
+            </span>
+            <span>
+              <strong>Chrome Web Store</strong>
+              <small>{copy.store}</small>
+            </span>
+          </div>
+          <span className={styles.overviewDivider} aria-hidden="true" />
+          <div className={styles.overviewItem}>
+            <span className={styles.overviewIcon}>
+              <Languages aria-hidden="true" />
+            </span>
+            <span>
+              <strong>ئۇيغۇرچە</strong>
+              <small>{copy.uyghurFirst}</small>
+            </span>
+          </div>
+        </div>
+
+        <div className={styles.extensionGrid}>
+          {extensions.map((ext, index) => {
             const Icon = ext.icon;
+            const style = {
+              "--extension-start": ext.theme.start,
+              "--extension-end": ext.theme.end,
+              "--extension-rgb": ext.theme.rgb,
+            } as CSSProperties;
+
             return (
               <a
                 key={ext.id}
                 href={ext.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex flex-col p-6 bg-n-7/50 border border-n-1/10 rounded-2xl hover:border-color-1/50 transition-all duration-300 hover:shadow-lg hover:shadow-color-1/5"
+                className={styles.extensionCard}
+                style={style}
+                aria-label={`${copy.install}: ${ext.name[language]} (${copy.newTab})`}
               >
-                {/* Glow effect */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-color-1/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div aria-hidden="true" className={styles.cardGlow} />
 
-                {/* Badge */}
-                <div className="relative flex items-center gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-n-6 border border-n-1/10 text-n-3">
-                    <Chrome className="w-3 h-3" />
-                    {copy.badge}
+                <div className={styles.browserBar}>
+                  <span className={styles.browserDots} aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className={styles.addressBar} dir="ltr">
+                    <ShieldCheck aria-hidden="true" />
+                    chrome://idirak/{String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className={styles.extensionNumber} dir="ltr">
+                    EXT {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
 
-                {/* Icon */}
-                <div
-                  className={`relative w-14 h-14 mb-4 rounded-xl bg-gradient-to-br ${ext.gradient} flex items-center justify-center shadow-lg`}
-                >
-                  <Icon className="w-7 h-7 text-white" />
-                </div>
+                <div className={styles.cardBody}>
+                  <div className={styles.cardTopline}>
+                    <span className={styles.extensionBadge}>
+                      <Chrome aria-hidden="true" />
+                      {copy.badge}
+                    </span>
+                    <span className={styles.status}>
+                      <i aria-hidden="true" />
+                      {copy.available}
+                    </span>
+                  </div>
 
-                {/* Content */}
-                <h3 className="relative text-xl font-semibold text-n-1 mb-2 group-hover:text-color-1 transition-colors">
-                  {ext.name[language]}
-                </h3>
-                <p className="relative text-sm text-n-3 leading-relaxed mb-4 flex-grow">
-                  {ext.description[language]}
-                </p>
+                  <div className={styles.iconStage} aria-hidden="true">
+                    <span className={styles.iconOrbit} />
+                    <span className={styles.extensionIcon}>
+                      <Icon />
+                    </span>
+                  </div>
 
-                {/* Install button */}
-                <div className="relative flex items-center gap-2 text-sm font-medium text-color-1 group-hover:gap-3 transition-all">
-                  <span>{copy.install}</span>
-                  <svg
-                    className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M17 8l4 4m0 0l-4 4m4-4H3"
-                    />
-                  </svg>
+                  <h3>{ext.name[language]}</h3>
+                  <p>{ext.description[language]}</p>
+
+                  <div className={styles.cardFooter}>
+                    <span className={styles.storeLabel}>
+                      <Chrome aria-hidden="true" />
+                      Web Store
+                    </span>
+                    <span className={styles.installButton}>
+                      {copy.install}
+                      <ArrowUpRight aria-hidden="true" />
+                    </span>
+                  </div>
                 </div>
               </a>
             );

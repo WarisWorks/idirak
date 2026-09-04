@@ -1,14 +1,23 @@
 "use client";
 
-import { useEffect, useState, useRef, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Globe, Sparkles, Users, Zap } from "lucide-react";
+import BorderGlow from "@/components/ui/BorderGlow";
 import { useLanguage } from "@/lib/i18n/context";
-import { Sparkles, Users, Globe, Zap } from "lucide-react";
+import { tools } from "@/lib/constants";
+
+const statGlows = [
+  { glowColor: "263 92 72", colors: ["#7c5cff", "#a78bfa", "#38bdf8"] },
+  { glowColor: "190 88 62", colors: ["#22d3ee", "#38bdf8", "#7c5cff"] },
+  { glowColor: "158 78 52", colors: ["#34d399", "#22d3ee", "#38bdf8"] },
+  { glowColor: "350 92 70", colors: ["#fb7185", "#f472b6", "#7c5cff"] },
+];
 
 const statsCopy = {
   uy: {
     title: "ئىشەنچلىك سانلار",
     stats: [
-      { value: 51, suffix: "+", label: "AI قوراللىرى", icon: Sparkles },
+      { value: tools.length, suffix: "+", label: "AI قوراللىرى", icon: Sparkles },
       { value: 10, suffix: "K+", label: "ئىشلەتكۈچىلەر", icon: Users },
       { value: 4, suffix: "+", label: "تىل قوللايدۇ", icon: Globe },
       { value: 99, suffix: "%", label: "ئىشەنچلىك", icon: Zap },
@@ -17,7 +26,7 @@ const statsCopy = {
   en: {
     title: "Trusted Numbers",
     stats: [
-      { value: 51, suffix: "+", label: "AI Tools", icon: Sparkles },
+      { value: tools.length, suffix: "+", label: "AI Tools", icon: Sparkles },
       { value: 10, suffix: "K+", label: "Users", icon: Users },
       { value: 4, suffix: "+", label: "Languages", icon: Globe },
       { value: 99, suffix: "%", label: "Uptime", icon: Zap },
@@ -27,43 +36,51 @@ const statsCopy = {
 
 function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
   const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
+  const elementRef = useRef<HTMLSpanElement>(null);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
+    const element = elementRef.current;
+    if (!element) return;
+
+    let animationFrame = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          let start = 0;
-          const duration = 2000;
-          const increment = value / (duration / 16);
+        if (!entry.isIntersecting || hasAnimated.current) return;
+        hasAnimated.current = true;
+        observer.disconnect();
 
-          const timer = setInterval(() => {
-            start += increment;
-            if (start >= value) {
-              setCount(value);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(start));
-            }
-          }, 16);
-
-          return () => clearInterval(timer);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setCount(value);
+          return;
         }
+
+        const startedAt = performance.now();
+        const duration = 1500;
+        const tick = () => {
+          const progress = Math.min((performance.now() - startedAt) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setCount(Math.round(value * eased));
+          if (progress < 1) animationFrame = requestAnimationFrame(tick);
+        };
+        animationFrame = requestAnimationFrame(tick);
       },
-      { threshold: 0.5 }
+      { threshold: 0.45 },
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
-  }, [value, hasAnimated]);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [value]);
 
   return (
-    <span ref={ref} className="text-4xl md:text-5xl font-bold text-white">
+    <span
+      ref={elementRef}
+      aria-label={`${value}${suffix}`}
+      className="text-3xl font-bold tabular-nums tracking-tight text-n-1 sm:text-4xl md:text-5xl"
+    >
       {count}
       {suffix}
     </span>
@@ -75,25 +92,42 @@ export default function Stats() {
   const copy = useMemo(() => statsCopy[language] || statsCopy.uy, [language]);
 
   return (
-    <section className="py-16 lg:py-24 bg-n-8/50 backdrop-blur-sm" dir={dir}>
+    <section
+      className="border-y border-n-1/10 bg-n-8/50 py-16 backdrop-blur-sm lg:py-24"
+      dir={dir}
+      aria-labelledby="trusted-numbers-title"
+    >
       <div className="container">
-        <h2 className="h3 text-center mb-12 text-white">{copy.title}</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <h2 id="trusted-numbers-title" className="v2-section-title text-center">
+          {copy.title}
+        </h2>
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 md:grid-cols-4">
           {copy.stats.map((stat, index) => {
             const Icon = stat.icon;
+            const glow = statGlows[index];
+
             return (
-              <div
-                key={index}
-                className="text-center p-6 rounded-2xl bg-n-7/50 border border-n-6 hover:border-color-1/50 transition-all duration-300 hover:scale-105"
+              <BorderGlow
+                key={stat.label}
+                className="h-full"
+                edgeSensitivity={24}
+                glowColor={glow.glowColor}
+                backgroundColor="rgb(var(--n-7))"
+                borderRadius={22}
+                glowRadius={24}
+                glowIntensity={0.78}
+                coneSpread={24}
+                colors={glow.colors}
+                fillOpacity={0.2}
               >
-                <div className="flex justify-center mb-4">
-                  <div className="p-3 rounded-full bg-color-1/20">
-                    <Icon className="w-6 h-6 text-color-1" />
-                  </div>
+                <div className="flex h-full min-h-44 flex-col items-center justify-center p-3 text-center sm:min-h-52 sm:p-6">
+                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-n-1/10 bg-color-1/10 text-color-1">
+                    <Icon aria-hidden="true" className="h-6 w-6" />
+                  </span>
+                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                  <p className="mt-2 text-sm text-n-3">{stat.label}</p>
                 </div>
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                <p className="text-n-3 mt-2 text-sm">{stat.label}</p>
-              </div>
+              </BorderGlow>
             );
           })}
         </div>

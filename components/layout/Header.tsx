@@ -1,267 +1,303 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
-import { disablePageScroll, enablePageScroll } from "scroll-lock";
-import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Bot,
+  Command,
+  Menu,
+  Search,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
-import { navigation } from "@/lib/constants";
+import GlobalSearch, { openGlobalSearch } from "@/components/ui/GlobalSearch";
+import ThemeToggle from "@/components/ui/ThemeToggle";
+import { projectUrl } from "@/lib/project-registry";
+
+const navigation = {
+  uy: [
+    { title: "خىزمەت بوشلۇقى", url: "/workspace" },
+    { title: "مەھسۇلاتلار", url: "#products" },
+    { title: "مودېللار", url: "#models" },
+    { title: "ئاچقۇچىلار", url: "#ecosystem" },
+    { title: "تەتقىقات", url: "#research" },
+    { title: "ماقالىلەر", url: "/articles" },
+    { title: "جەمئىيەت", url: "#community" },
+  ],
+  en: [
+    { title: "Workspace", url: "/workspace" },
+    { title: "Products", url: "#products" },
+    { title: "Models", url: "#models" },
+    { title: "Developers", url: "#ecosystem" },
+    { title: "Research", url: "#research" },
+    { title: "Blog", url: "/articles" },
+    { title: "Community", url: "#community" },
+  ],
+};
 
 export default function Header() {
-  const [openNavigation, setOpenNavigation] = useState(false);
-  const [activeHash, setActiveHash] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const navigationRef = useRef<HTMLElement | null>(null);
-  const { language, toggleLanguage } = useLanguage();
+  const { language, toggleLanguage, dir } = useLanguage();
   const pathname = usePathname();
+  const isLocalizedHomePage = pathname === "/en" || pathname === "/ug";
+  const isHomePage = pathname === "/" || isLocalizedHomePage;
+  const localeHomePath = language === "uy" ? "/ug" : "/en";
+  const alternateLocalePath = language === "uy" ? "/en" : "/ug";
+  const items = useMemo(() => navigation[language], [language]);
 
-  const isHomePage = pathname === "/";
-
-  const navItems = useMemo(
-    () => navigation[language] || navigation.uy,
-    [language]
-  );
-
-  // Scroll effect
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Active section observer
   useEffect(() => {
-    if (!isHomePage) return;
-
-    const sectionIds = navItems
-      .map((n) => (n.url?.startsWith("#") ? n.url.slice(1) : null))
-      .filter(Boolean) as string[];
-
-    if (!sectionIds.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveHash(`#${entry.target.id}`);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [navItems, isHomePage]);
-
-  useEffect(() => {
-    const navigationElement = navigationRef.current;
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
-      enablePageScroll(navigationElement ?? undefined);
+      document.body.style.overflow = "";
     };
-  }, []);
+  }, [menuOpen]);
 
   useEffect(() => {
-    if (!openNavigation) return;
+    const frame = window.requestAnimationFrame(() => setMenuOpen(false));
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
 
-    const mediaQuery = window.matchMedia("(min-width: 1024px)");
-    const handleDesktopBreakpoint = (event: MediaQueryListEvent) => {
-      if (!event.matches) return;
-      setOpenNavigation(false);
-      enablePageScroll(navigationRef.current ?? undefined);
-    };
-
-    mediaQuery.addEventListener("change", handleDesktopBreakpoint);
-    return () => mediaQuery.removeEventListener("change", handleDesktopBreakpoint);
-  }, [openNavigation]);
-
-  const closeNavigation = () => {
-    setOpenNavigation(false);
-    enablePageScroll(navigationRef.current ?? undefined);
-  };
-
-  const toggleNavigation = () => {
-    if (openNavigation) {
-      closeNavigation();
-    } else {
-      setOpenNavigation(true);
-      disablePageScroll(navigationRef.current ?? undefined);
-    }
-  };
-
-  const handleClick = () => {
-    if (!openNavigation) return;
-    closeNavigation();
-  };
-
-  const getNavHref = (url: string) => {
-    if (isHomePage) return url;
-    if (url.startsWith("#")) return `/${url}`;
+  const hrefFor = (url: string) => {
+    if (url.startsWith("#") && !isHomePage) return `${localeHomePath}${url}`;
     return url;
   };
 
+  const closeMenu = () => setMenuOpen(false);
+  const themeLabels =
+    language === "uy"
+      ? { light: "يورۇق ھالەت", dark: "قاراڭغۇ ھالەت" }
+      : { light: "Light mode", dark: "Dark mode" };
+
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 font-fustat ${
-        scrolled || openNavigation
-          ? "bg-n-8/95 backdrop-blur-xl border-b border-n-6"
-          : "bg-n-8/80 backdrop-blur-sm border-b border-transparent"
-      }`}
-    >
-      <div className="container flex items-center h-[4.75rem] lg:h-[5.25rem]">
-        {/* Back button for sub-pages */}
-        {!isHomePage && (
+    <>
+      <header
+        className={`v2-header ${scrolled || menuOpen ? "v2-header-scrolled" : ""}`}
+        dir={dir}
+      >
+        <div className="container v2-header-inner flex items-center gap-2 sm:gap-3">
+          {!isHomePage && (
+            <Link
+              href={localeHomePath}
+              className="v2-icon-button v2-header-action shrink-0"
+              aria-label={language === "uy" ? "باش بەت" : "Home"}
+            >
+              <ArrowLeft
+                aria-hidden="true"
+                className="h-4 w-4 rtl:rotate-180"
+              />
+            </Link>
+          )}
+
           <Link
-            href="/"
-            className="group flex items-center gap-2 me-4 px-3 py-2 rounded-lg bg-n-7 hover:bg-n-6 transition-colors"
+            href={localeHomePath}
+            className="group flex min-w-0 items-center gap-2 sm:gap-3"
+            aria-label="Idirak home"
           >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 rtl:group-hover:translate-x-1 rtl:rotate-180" />
-            <span className="hidden sm:inline text-sm">
-              {language === "uy" ? "باش بەت" : "Home"}
+            <span className="v2-logo-mark v2-header-logo">
+              <Image
+                src="/assets/brainwave-symbol.svg"
+                alt=""
+                width={32}
+                height={32}
+                priority
+                className="h-6 w-6 sm:h-7 sm:w-7"
+              />
+            </span>
+            <span className="min-w-0 max-[419px]:hidden">
+              <span className="block text-[1.05rem] font-semibold leading-none tracking-[-0.02em] text-n-1">
+                Idirak
+              </span>
+              <span className="mt-1 hidden text-[0.6rem] font-medium uppercase tracking-[0.18em] text-n-3 sm:block">
+                Uyghur AI Ecosystem
+              </span>
             </span>
           </Link>
-        )}
 
-        {/* Logo */}
-        <Link href="/" className="block w-[10rem] xl:w-[12rem]">
-          <Image
-            src="/assets/brainwave.svg"
-            alt="Idirak"
-            width={190}
-            height={40}
-            priority
-            style={{ width: "100%", height: "auto" }}
-          />
-        </Link>
+          <nav
+            className="v2-desktop-nav mx-auto items-center rounded-full border border-n-1/10 bg-n-8/45 p-1.5 backdrop-blur-xl"
+            aria-label="Primary navigation"
+          >
+            {items.map((item) => (
+              <Link
+                key={item.url}
+                href={hrefFor(item.url)}
+                className="v2-nav-link"
+              >
+                {item.title}
+              </Link>
+            ))}
+          </nav>
 
-        {/* Navigation */}
-        <nav
-          ref={navigationRef}
-          id="site-navigation"
-          data-scroll-lock-scrollable
-          className={`${
-            openNavigation ? "flex" : "hidden"
-          } absolute top-full left-0 right-0 z-40 h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-n-6 bg-n-8 lg:static lg:flex lg:h-auto lg:ms-auto lg:me-auto lg:overflow-visible lg:border-t-0 lg:bg-transparent lg:z-auto`}
-        >
-          <div className="relative z-50 flex min-h-full flex-col items-center w-full px-6 py-8 lg:min-h-0 lg:flex-row lg:p-0 lg:w-auto lg:justify-center lg:m-auto">
-            {navItems.map((item) => {
-              const isActive = isHomePage && item.url === activeHash;
-              return (
-                <Link
-                  key={item.id}
-                  href={getNavHref(item.url)}
-                  onClick={handleClick}
-                  className={`block relative w-full text-center text-lg transition-colors px-6 py-4 rounded-xl lg:w-auto lg:text-sm lg:font-medium lg:py-4 lg:px-4 xl:px-6 lg:rounded-none ${
-                    isActive
-                      ? "text-color-1 bg-n-7 lg:bg-transparent"
-                      : "text-n-1 hover:text-n-1 hover:bg-n-7 lg:hover:bg-transparent lg:text-n-1/80"
-                  }`}
-                >
-                  {item.title}
-                  {/* Active indicator */}
-                  {isActive && (
-                    <span className="absolute bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-color-1 hidden lg:block" />
-                  )}
-                </Link>
-              );
-            })}
+          <div className="ms-auto flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={openGlobalSearch}
+              className="v2-search-trigger v2-header-action"
+              aria-label={language === "uy" ? "ئىزدەش" : "Search"}
+            >
+              <Search
+                aria-hidden="true"
+                className="h-[1.125rem] w-[1.125rem]"
+              />
+              <span className="hidden 2xl:inline">
+                {language === "uy" ? "ئىزدەش" : "Search"}
+              </span>
+              <kbd className="hidden 2xl:flex">
+                <Command className="h-3 w-3" />K
+              </kbd>
+            </button>
 
-            {/* Mobile-only: Language toggle & Zaman button */}
-            <div className="flex flex-col gap-4 w-full mt-8 pt-8 border-t border-n-6 lg:hidden">
+            <ThemeToggle className="v2-desktop-header-control v2-header-action" />
+
+            {isLocalizedHomePage ? (
+              <Link
+                href={alternateLocalePath}
+                hrefLang={language === "uy" ? "en" : "ug"}
+                className="v2-language-button v2-desktop-header-control"
+                aria-label={
+                  language === "uy"
+                    ? "Switch to English"
+                    : "ئۇيغۇرچىغا ئالماشتۇرۇش"
+                }
+              >
+                {language === "uy" ? "EN" : "ئۇيغۇرچە"}
+              </Link>
+            ) : (
               <button
-                onClick={() => {
-                  toggleLanguage();
-                  handleClick();
-                }}
-                className="w-full px-6 py-4 rounded-xl text-n-1 hover:bg-n-7 transition-colors text-lg font-medium text-center"
+                type="button"
+                onClick={toggleLanguage}
+                className="v2-language-button v2-desktop-header-control"
+                aria-label={
+                  language === "uy"
+                    ? "Switch to English"
+                    : "ئۇيغۇرچىغا ئالماشتۇرۇش"
+                }
+              >
+                {language === "uy" ? "EN" : "ئۇيغۇرچە"}
+              </button>
+            )}
+
+            <Link
+              href={projectUrl("zaman")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="v2-primary-button v2-desktop-header-control v2-header-zaman"
+            >
+              <Sparkles aria-hidden="true" className="h-4 w-4" />
+              <span>{language === "uy" ? "زامان" : "Zaman"}</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((value) => !value)}
+              className="v2-icon-button v2-header-action v2-header-menu-trigger"
+              aria-expanded={menuOpen}
+              aria-controls="v2-mobile-navigation"
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            >
+              {menuOpen ? (
+                <X aria-hidden="true" className="h-5 w-5" />
+              ) : (
+                <Menu aria-hidden="true" className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        id="v2-mobile-navigation"
+        className={`v2-mobile-nav ${menuOpen ? "v2-mobile-nav-open" : ""}`}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+        dir={dir}
+      >
+        <div className="container flex min-h-full flex-col pb-[max(1rem,env(safe-area-inset-bottom))] pt-20 sm:pt-24">
+          <p className="v2-kicker mb-4 sm:mb-5">
+            {language === "uy" ? "ئىدراك V2.0" : "IDIRAK V2.0"}
+          </p>
+          <nav className="grid gap-1" aria-label="Mobile navigation">
+            {items.map((item, index) => (
+              <Link
+                key={item.url}
+                href={hrefFor(item.url)}
+                onClick={closeMenu}
+                className="v2-mobile-nav-link"
+              >
+                <span className="font-code text-[0.68rem] text-n-3">
+                  0{index + 1}
+                </span>
+                <span>{item.title}</span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="ms-auto h-4 w-4 text-n-3"
+                />
+              </Link>
+            ))}
+          </nav>
+
+          <div className="v2-mobile-actions mt-auto grid grid-cols-2 gap-2 border-t border-n-1/10 pt-4 sm:pt-5">
+            <Link
+              href={projectUrl("yardem")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="v2-secondary-button v2-mobile-action"
+            >
+              <Bot aria-hidden="true" className="h-4 w-4" />
+              {language === "uy" ? "ياردەمچى" : "Yardem"}
+            </Link>
+            <Link
+              href={projectUrl("zaman")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="v2-primary-button v2-mobile-action"
+            >
+              <Sparkles aria-hidden="true" className="h-4 w-4" />
+              {language === "uy" ? "زامان" : "Zaman"}
+            </Link>
+            {isLocalizedHomePage ? (
+              <Link
+                href={alternateLocalePath}
+                hrefLang={language === "uy" ? "en" : "ug"}
+                onClick={closeMenu}
+                className="v2-mobile-utility-button"
+              >
+                {language === "uy" ? "English" : "ئۇيغۇرچە"}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                className="v2-mobile-utility-button"
               >
                 {language === "uy" ? "English" : "ئۇيغۇرچە"}
               </button>
-              <Link
-                href="https://zaman.idirak.com"
-                target="_blank"
-                onClick={handleClick}
-                className="flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl bg-color-1 hover:bg-color-1/80 transition-colors"
-              >
-                <Sparkles className="w-5 h-5 text-n-8" />
-                <span className="text-lg font-semibold text-n-8">
-                  {language === "uy" ? "زامان AI قوراللىرى" : "Zaman AI Tools"}
-                </span>
-              </Link>
-            </div>
+            )}
+            <ThemeToggle
+              className="v2-mobile-utility-button"
+              showLabel
+              labels={themeLabels}
+            />
           </div>
-        </nav>
-
-        {/* Language toggle */}
-        <button
-          onClick={toggleLanguage}
-          className="hidden lg:block px-4 py-2 rounded-lg text-n-1/60 hover:text-n-1 hover:bg-n-7 transition-colors text-sm font-medium"
-        >
-          {language === "uy" ? "English" : "ئۇيغۇرچە"}
-        </button>
-
-        {/* Zaman AI Button */}
-        <Link
-          href="https://zaman.idirak.com"
-          target="_blank"
-          className="hidden lg:flex items-center gap-2 ms-4 px-4 py-2 rounded-lg bg-color-1 hover:bg-color-1/80 transition-colors"
-        >
-          <Sparkles className="w-4 h-4 text-n-8" />
-          <span className="text-sm font-semibold text-n-8">
-            {language === "uy" ? "زامان" : "Zaman"}
-          </span>
-        </Link>
-
-        {/* Mobile menu button */}
-        <button
-          className="ms-auto lg:hidden p-2"
-          onClick={toggleNavigation}
-          aria-label="Toggle navigation"
-          aria-controls="site-navigation"
-          aria-expanded={openNavigation}
-        >
-          <svg className="w-6 h-5" viewBox="0 0 24 20">
-            <rect
-              className={`transition-all duration-300 origin-center ${
-                openNavigation ? "rotate-45 translate-y-[9px]" : ""
-              }`}
-              y="0"
-              width="24"
-              height="2"
-              rx="1"
-              fill="white"
-            />
-            <rect
-              className={`transition-all duration-300 ${
-                openNavigation ? "opacity-0" : ""
-              }`}
-              y="9"
-              width="24"
-              height="2"
-              rx="1"
-              fill="white"
-            />
-            <rect
-              className={`transition-all duration-300 origin-center ${
-                openNavigation ? "-rotate-45 -translate-y-[9px]" : ""
-              }`}
-              y="18"
-              width="24"
-              height="2"
-              rx="1"
-              fill="white"
-            />
-          </svg>
-        </button>
+        </div>
       </div>
-    </header>
+
+      <GlobalSearch />
+    </>
   );
 }

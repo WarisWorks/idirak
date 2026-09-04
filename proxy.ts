@@ -2,15 +2,33 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function proxy(request: NextRequest) {
-  const response = NextResponse.next();
-
-  // Read language preference from cookie
+  const localeSegment = request.nextUrl.pathname.split("/")[1];
   const langCookie = request.cookies.get("lang")?.value;
-  const language = langCookie === "en" ? "en" : "uy";
+  const language =
+    localeSegment === "en"
+      ? "en"
+      : localeSegment === "ug"
+        ? "uy"
+        : langCookie === "en"
+          ? "en"
+          : "uy";
 
-  // Set headers for server components to access
-  response.headers.set("x-language", language);
-  response.headers.set("x-direction", language === "uy" ? "rtl" : "ltr");
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-idirak-language", language);
+
+  const response = NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
+
+  if (localeSegment === "en" || localeSegment === "ug") {
+    response.cookies.set("lang", language, {
+      maxAge: 60 * 60 * 24 * 365,
+      path: "/",
+      sameSite: "lax",
+    });
+  }
 
   return response;
 }

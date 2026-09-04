@@ -2,7 +2,7 @@
   "name": "Idirak - Uyghur AI Platform",
   "short_name": "Idirak",
   "description": "The leading Uyghur AI platform offering translation, voice recognition, image generation, and comprehensive AI tools.",
-  "start_url": "/",
+  "start_url": "/ug",
   "display": "standalone",
   "background_color": "#0E0C15",
   "theme_color": "#AC6AFF",

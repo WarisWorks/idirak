@@ -1,11 +1,15 @@
 export const SITE_NAME = "Idirak";
 export const SITE_UYGHUR_NAME = "ئىدراك";
-export const SITE_URL = "https://idirak.com";
-export const SITE_WWW_URL = "https://www.idirak.com";
 export const SITE_DOMAIN = "idirak.com";
-export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
-export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const HOMEPAGE_ID = `${SITE_URL}/#webpage`;
+export const CANONICAL_SITE_ORIGIN = "https://www.idirak.com";
+export const SITE_HOST = CANONICAL_SITE_ORIGIN.replace("https://", "");
+export const SITE_URL = CANONICAL_SITE_ORIGIN;
+export const SITE_WWW_URL = SITE_URL;
+export const DEFAULT_LOCALE = "ug";
+export const DEFAULT_HOMEPAGE_URL = `${SITE_URL}/${DEFAULT_LOCALE}`;
+export const ORGANIZATION_ID = `${DEFAULT_HOMEPAGE_URL}#organization`;
+export const WEBSITE_ID = `${DEFAULT_HOMEPAGE_URL}#website`;
+export const HOMEPAGE_ID = `${DEFAULT_HOMEPAGE_URL}#webpage`;
 
 export const SITE_TITLE = "Idirak | Uyghur AI Platform | ئىدراك";
 export const SITE_DESCRIPTION =
@@ -65,9 +69,22 @@ export const SITE_KEYWORDS = [
   "ウイグル語OCR",
   "イドラク",
 ];
-export const SITE_SOCIALS = [
-  "https://twitter.com/uyghurai",
-  "https://www.instagram.com/uyghurai",
+// Single source of truth for the brand's official profiles. The footer, the
+// `socials` list and the schema.org `sameAs` array all read from here so the
+// three can never drift apart on host or spelling (x.com vs twitter.com,
+// instagram.com vs www.instagram.com).
+export const SOCIAL_PROFILES = {
+  x: "https://x.com/uyghurai",
+  instagram: "https://www.instagram.com/uyghurai",
+  youtube: "https://www.youtube.com/@UyghurAI",
+  koFi: "https://ko-fi.com/uyghurAI",
+} as const;
+
+export const SITE_SOCIALS: string[] = [
+  SOCIAL_PROFILES.x,
+  SOCIAL_PROFILES.instagram,
+  SOCIAL_PROFILES.youtube,
+  SOCIAL_PROFILES.koFi,
 ];
 
 // Author information
@@ -76,6 +93,10 @@ export const AUTHOR_URL = "https://warisruzi.com";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();
+}
+
+export function localizedHomeUrl(locale: "en" | "ug") {
+  return `${SITE_URL}/${locale}`;
 }
 
 export function serializeJsonLd(data: unknown) {

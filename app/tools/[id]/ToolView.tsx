@@ -34,6 +34,7 @@ const categoryGradients: Record<string, string> = {
   language: "from-teal-400 to-cyan-500",
   intelligence: "from-color-1 to-color-2",
   health: "from-red-400 to-rose-500",
+  productivity: "from-violet-400 to-indigo-500",
   design: "from-color-5 to-color-6",
   hero: "from-amber-400 to-yellow-500",
 };
@@ -48,6 +49,7 @@ export default function ToolView({
   const { language, dir } = useLanguage();
   const gradient = categoryGradients[tool.category.key] ?? "from-color-1 to-color-5";
   const initial = (tool.name.en[0] ?? "T").toUpperCase();
+  const localizedProjectsHref = `${language === "uy" ? "/ug" : "/en"}#projects`;
 
   const copy = {
     back: language === "uy" ? "ھەممە قوراللار" : "All Tools",
@@ -64,11 +66,17 @@ export default function ToolView({
         {/* Breadcrumb */}
         <ScrollReveal>
           <nav className="mb-10 flex items-center gap-2 text-sm text-n-4">
-            <Link href="/" className="hover:text-n-1 transition-colors">
+            <Link
+              href={language === "uy" ? "/ug" : "/en"}
+              className="hover:text-n-1 transition-colors"
+            >
               Idirak
             </Link>
             <span className="opacity-40">/</span>
-            <Link href="/#projects" className="hover:text-n-1 transition-colors">
+            <Link
+              href={`${language === "uy" ? "/ug" : "/en"}#products`}
+              className="hover:text-n-1 transition-colors"
+            >
               {copy.back}
             </Link>
             <span className="opacity-40">/</span>
@@ -124,7 +132,7 @@ export default function ToolView({
                     <ExternalLink className="h-4 w-4" />
                   </a>
                   <Link
-                    href="/#projects"
+                    href={localizedProjectsHref}
                     className="inline-flex items-center gap-2 rounded-xl border border-n-1/10 px-7 py-3.5 text-sm font-semibold text-n-1 transition-colors hover:border-n-1/30"
                   >
                     <ArrowLeft className="h-4 w-4" />

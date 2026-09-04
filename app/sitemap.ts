@@ -1,112 +1,119 @@
-import { MetadataRoute } from "next";
-import { tools } from "@/lib/constants";
-import fs from "fs";
-import path from "path";
+import type { MetadataRoute } from "next";
+import articleIndex from "@/public/articles/index.json";
+import { projectRegistry } from "@/lib/project-registry";
+import { categoryRegistry, CATEGORY_BASE_PATH } from "@/lib/categories";
+import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 
-interface ArticleJson {
+interface ArticleSitemapData {
   id: string;
-  file: string;
-  title: { uy: string; en: string };
-  description: { uy: string; en: string };
-  category: { uy: string; en: string };
-  icon: string;
   date: string;
 }
 
-function getArticles(): ArticleJson[] {
-  try {
-    const filePath = path.join(process.cwd(), "public", "articles", "index.json");
-    const fileContent = fs.readFileSync(filePath, "utf-8");
-    return JSON.parse(fileContent);
-  } catch {
-    return [];
-  }
+const articles = articleIndex as ArticleSitemapData[];
+
+function siteUrl(path: `/${string}`) {
+  return path === "/" ? CANONICAL_SITE_ORIGIN : `${CANONICAL_SITE_ORIGIN}${path}`;
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://idirak.com";
-  const currentDate = new Date().toISOString();
+const homeLanguageAlternates = {
+  languages: {
+    en: siteUrl("/en"),
+    ug: siteUrl("/ug"),
+    "x-default": siteUrl("/ug"),
+  },
+};
 
-  // Helper to generate hreflang alternates
-  const getAlternates = (path: string = "") => ({
-    languages: {
-      ug: `${baseUrl}${path}`,
-      en: `${baseUrl}/en${path}`,
-      ja: `${baseUrl}/ja${path}`,
-      "x-default": `${baseUrl}${path}`,
-    },
-  });
+const mainPages: MetadataRoute.Sitemap = [
+  {
+    url: siteUrl("/en"),
+    changeFrequency: "weekly",
+    priority: 1,
+    alternates: homeLanguageAlternates,
+  },
+  {
+    url: siteUrl("/ug"),
+    changeFrequency: "weekly",
+    priority: 1,
+    alternates: homeLanguageAlternates,
+  },
+  {
+    url: siteUrl("/workspace"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: siteUrl("/what-is-idirak"),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    url: siteUrl("/suniy-idrak"),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  {
+    url: siteUrl("/uyghur-ai"),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  {
+    url: siteUrl("/privacy"),
+    changeFrequency: "yearly",
+    priority: 0.3,
+  },
+  {
+    url: siteUrl("/privacy/aether-newtab"),
+    changeFrequency: "yearly",
+    priority: 0.3,
+  },
+  {
+    url: siteUrl("/privacy/namaztime"),
+    changeFrequency: "yearly",
+    priority: 0.3,
+  },
+  {
+    url: siteUrl("/articles"),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  },
+  {
+    url: siteUrl(CATEGORY_BASE_PATH),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  },
+];
 
-  // Main pages with hreflang alternates
-  const mainPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 1,
-      alternates: getAlternates(),
-    },
-    {
-      url: `${baseUrl}/what-is-idirak`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.9,
-      alternates: getAlternates("/what-is-idirak"),
-    },
-    {
-      url: `${baseUrl}/suniy-idrak`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.9,
-      alternates: getAlternates("/suniy-idrak"),
-    },
-    {
-      url: `${baseUrl}/uyghur-ai`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.9,
-      alternates: getAlternates("/uyghur-ai"),
-    },
-    {
-      url: `${baseUrl}/articles`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-      alternates: getAlternates("/articles"),
-    },
-  ];
-
-  // Article pages (read from JSON file) with hreflang alternates
-  const articles = getArticles();
-  const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}/articles/${article.file}`,
-    lastModified: currentDate,
-    changeFrequency: "monthly" as const,
+const categoryPages: MetadataRoute.Sitemap = categoryRegistry.map(
+  (category) => ({
+    url: siteUrl(category.path as `/${string}`),
+    changeFrequency: "weekly" as const,
     priority: 0.7,
-    alternates: getAlternates(`/articles/${article.file}`),
+  }),
+);
+
+const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
+  url: siteUrl(`/articles/${article.id}`),
+  lastModified: `${article.date}-01`,
+  changeFrequency: "monthly",
+  priority: 0.7,
+}));
+
+const projectDirectoryPages: MetadataRoute.Sitemap = projectRegistry
+  .filter(
+    (project) =>
+      project.status === "active" && project.includeInMainSitemap,
+  )
+  .map((project) => ({
+    url: siteUrl(project.directoryPath),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
   }));
 
-  // Filter only idirak.com subdomains and force HTTPS
-  const idirakSubdomainTools: MetadataRoute.Sitemap = tools
-    .filter((tool) => {
-      try {
-        const url = new URL(tool.url);
-        return url.hostname.endsWith("idirak.com");
-      } catch {
-        return false;
-      }
-    })
-    .map((tool) => {
-      const url = new URL(tool.url);
-      url.protocol = "https:";
-
-      return {
-        url: url.toString(),
-        lastModified: currentDate,
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-      };
-    });
-
-  return [...mainPages, ...articlePages, ...idirakSubdomainTools];
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    ...mainPages,
+    ...categoryPages,
+    ...articlePages,
+    ...projectDirectoryPages,
+  ];
 }

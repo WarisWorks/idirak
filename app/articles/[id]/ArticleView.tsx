@@ -1,263 +1,175 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
-  Calendar,
-  ExternalLink,
-  Cloud,
-  Brain,
-  Code,
-  BookOpen,
-  Cpu,
-  Globe,
-  Smartphone,
-  Database,
-  Shield,
-  Zap,
-  type LucideIcon,
+  ArrowLeft, BookOpen, Brain, Calendar, Cloud, Code, Cpu, Database,
+  Globe, Shield, Smartphone, Zap, type LucideIcon,
 } from "lucide-react";
-import { useLanguage } from "@/lib/i18n/context";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { useLanguage } from "@/lib/i18n/context";
+import type { ArticleBlock } from "@/lib/articles/content";
+import type { ArticleFaqEntry } from "@/lib/articles/faq";
 
 interface ArticleData {
   id: string;
-  file: string;
+  file?: string;
   title: { uy: string; en: string };
   description: { uy: string; en: string };
   category: { uy: string; en: string };
   icon: string;
+  image?: string;
   date: string;
 }
 
 const iconMap: Record<string, LucideIcon> = {
-  cloud: Cloud,
-  brain: Brain,
-  code: Code,
-  book: BookOpen,
-  cpu: Cpu,
-  globe: Globe,
-  smartphone: Smartphone,
-  database: Database,
-  shield: Shield,
-  zap: Zap,
+  cloud: Cloud, brain: Brain, code: Code, book: BookOpen, cpu: Cpu,
+  globe: Globe, smartphone: Smartphone, database: Database, shield: Shield, zap: Zap,
 };
 
-const categoryColors: Record<string, { badge: string; gradient: string; glow: string }> = {
-  AI: {
-    badge: "border-sky-400/25 bg-sky-400/10 text-sky-200",
-    gradient: "from-sky-300 to-cyan-400",
-    glow: "rgba(96,165,250,0.15)",
-  },
-  Technology: {
-    badge: "border-cyan-400/25 bg-cyan-400/10 text-cyan-200",
-    gradient: "from-cyan-300 to-blue-400",
-    glow: "rgba(80,176,240,0.15)",
-  },
-};
-
-function resolveColor(category: string) {
+function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
   return (
-    categoryColors[category] ?? {
-      badge: "border-color-1/25 bg-color-1/10 text-color-1",
-      gradient: "from-color-1 to-color-5",
-      glow: "rgba(172,106,255,0.15)",
-    }
-  );
-}
-
-function ArticleIframe({ src }: { src: string }) {
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-
-  useEffect(() => {
-    const iframe = iframeRef.current;
-    if (!iframe) return;
-
-    function onLoad() {
-      try {
-        const doc = iframe!.contentDocument;
-        if (!doc) return;
-
-        // Hide the article's own header to avoid duplication with site Header
-        const hideHeader = doc.createElement("style");
-        hideHeader.textContent =
-          ".site-header { display: none !important; } body { margin-top: 0 !important; }";
-        doc.head.appendChild(hideHeader);
-
-        // Auto-resize iframe to full content height
-        const setHeight = () => {
-          const h = doc.documentElement.scrollHeight || doc.body.scrollHeight;
-          if (h > 0) iframe!.style.height = h + "px";
-        };
-
-        setHeight();
-
-        // Recheck after images / fonts settle
-        const ro = new ResizeObserver(setHeight);
-        ro.observe(doc.body);
-        return () => ro.disconnect();
-      } catch {
-        // cross-origin guard (shouldn't happen on same domain)
-      }
-    }
-
-    iframe.addEventListener("load", onLoad);
-    return () => iframe.removeEventListener("load", onLoad);
-  }, [src]);
-
-  return (
-    <iframe
-      ref={iframeRef}
-      src={src}
-      title="Article content"
-      className="w-full border-0 block"
-      style={{ minHeight: "60vh" }}
-      loading="lazy"
-    />
+    <article className="mx-auto max-w-4xl space-y-6 text-n-2">
+      {blocks.map((block, index) => {
+        const key = `${block.type}-${index}`;
+        if (block.type === "heading") {
+          const Heading = block.level === 1 ? "h2" : block.level === 2 ? "h2" : "h3";
+          return (
+            <Heading key={key} className={Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}>
+              {block.text}
+            </Heading>
+          );
+        }
+        if (block.type === "code") {
+          return (
+            <div key={key} className="overflow-hidden rounded-2xl border border-n-1/10 bg-[#080b12] shadow-2xl">
+              <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+              </div>
+              <pre dir="ltr" className="max-w-full overflow-x-auto overscroll-x-contain p-4 text-left font-mono text-xs leading-6 text-sky-100 sm:p-5 sm:text-[0.82rem]"><code>{block.text}</code></pre>
+            </div>
+          );
+        }
+        if (block.type === "table") {
+          return (
+            <div key={key} className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-n-1/10">
+              <table className="w-full min-w-[32rem] border-collapse text-sm sm:min-w-[36rem]">
+                <tbody>{block.rows.map((row, rowIndex) => (
+                  <tr key={rowIndex} className="border-b border-n-1/10 last:border-0">
+                    {row.map((cell, cellIndex) => (
+                      <td key={cellIndex} className={`px-4 py-3 align-top leading-6 ${rowIndex === 0 ? "bg-n-1/[0.06] font-semibold text-n-1" : "text-n-3"}`}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          );
+        }
+        if (block.type === "list-item") {
+          return (
+            <div key={key} className="flex gap-3 rounded-xl border border-n-1/[0.06] bg-n-1/[0.025] px-4 py-3 leading-7">
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-color-1" />
+              <p>{block.text}</p>
+            </div>
+          );
+        }
+        return <p key={key} className="text-base leading-8 text-n-3 sm:text-lg">{block.text}</p>;
+      })}
+    </article>
   );
 }
 
 export default function ArticleView({
   article,
   related,
+  blocks,
+  faq = [],
 }: {
   article: ArticleData;
   related: ArticleData[];
+  blocks: ArticleBlock[];
+  faq?: ArticleFaqEntry[];
 }) {
   const { language, dir } = useLanguage();
-  const color = resolveColor(article.category.en);
   const Icon = iconMap[article.icon] ?? Cloud;
-
   const copy = {
     back: language === "uy" ? "ماقالىلەر" : "Articles",
-    readFull: language === "uy" ? "بەتتە ئوقۇ" : "Open full page",
-    related: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related Articles",
-    readMore: language === "uy" ? "ئوقۇش" : "Read",
+    related: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
+    empty: language === "uy" ? "بۇ ماقالە تەييارلىنىۋاتىدۇ." : "This article is being prepared.",
+    faq: language === "uy" ? "كۆپ سورىلىدىغان سوئاللار" : "Frequently asked questions",
   };
 
   return (
     <div dir={dir}>
-      {/* ── Metadata strip ── */}
-      <div className="border-b border-n-1/10 bg-n-8/80 backdrop-blur-sm">
-        <div className="container py-6">
+      <header className="relative overflow-hidden border-b border-n-1/10 bg-n-8/80">
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(92,124,250,.16),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(34,211,238,.10),transparent_35%)]" />
+        <div className="container relative py-8 sm:py-14">
           <ScrollReveal>
-            {/* Breadcrumb */}
-            <nav className="mb-5 flex items-center gap-2 text-sm text-n-4">
-              <Link href="/" className="hover:text-n-1 transition-colors">
+            <nav className="mb-7 flex items-center gap-2 text-sm text-n-4">
+              <Link
+                href={language === "uy" ? "/ug" : "/en"}
+                className="transition-colors hover:text-n-1"
+              >
                 Idirak
               </Link>
-              <span className="opacity-40">/</span>
-              <Link href="/articles" className="hover:text-n-1 transition-colors">
-                {copy.back}
-              </Link>
-              <span className="opacity-40">/</span>
-              <span className="text-n-2 truncate max-w-[220px]">
-                {article.title[language]}
-              </span>
+              <span>/</span>
+              <Link href="/articles" className="transition-colors hover:text-n-1">{copy.back}</Link>
             </nav>
-
-            {/* Header */}
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-              <div className="flex items-start gap-4">
-                <div
-                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${color.gradient}`}
-                >
-                  <Icon className="h-7 w-7 text-n-8" />
+            <div className="grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-end">
+              <div>
+                <div className="mb-5 flex flex-wrap items-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-color-1 to-cyan-400 text-n-8"><Icon className="h-6 w-6" /></span>
+                  <span className="rounded-full border border-color-1/25 bg-color-1/10 px-3 py-1 text-xs font-semibold text-color-1">{article.category[language]}</span>
+                  <span className="inline-flex items-center gap-1.5 text-xs text-n-4"><Calendar className="h-3.5 w-3.5" />{article.date}</span>
                 </div>
-                <div>
-                  <div className="mb-2 flex flex-wrap gap-2">
-                    <span
-                      className={`inline-flex rounded-full border px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-widest ${color.badge}`}
-                    >
-                      {article.category[language]}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-n-1/10 bg-n-7/60 px-3 py-1 text-[0.7rem] text-n-3">
-                      <Calendar className="h-3.5 w-3.5" />
-                      {article.date}
-                    </span>
-                  </div>
-                  <h1 className="text-2xl font-bold text-n-1 lg:text-3xl">
-                    {article.title[language]}
-                  </h1>
-                  <p className="mt-2 max-w-2xl text-sm text-n-3 leading-relaxed">
-                    {article.description[language]}
-                  </p>
-                </div>
+                <h1 className="max-w-4xl text-2xl font-semibold tracking-tight text-n-1 min-[380px]:text-3xl sm:text-5xl">{article.title[language]}</h1>
+                <p className="mt-5 max-w-3xl text-base leading-8 text-n-3 sm:text-lg">{article.description[language]}</p>
               </div>
-
-              <div className="flex shrink-0 flex-wrap gap-3">
-                <a
-                  href={`/articles/${article.file}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-n-1/10 px-5 py-2.5 text-sm font-semibold text-n-1 hover:border-n-1/30 transition-colors"
-                >
-                  {copy.readFull}
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-                <Link
-                  href="/articles"
-                  className="inline-flex items-center gap-2 rounded-xl border border-n-1/10 px-5 py-2.5 text-sm font-semibold text-n-1 hover:border-n-1/30 transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  {copy.back}
-                </Link>
-              </div>
+              {article.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-n-1/10"><Image src={article.image} alt="" fill className="object-cover" sizes="21rem" /></div> : null}
             </div>
           </ScrollReveal>
         </div>
-      </div>
+      </header>
 
-      {/* ── Embedded article ── */}
-      <div className="w-full overflow-hidden">
-        <ArticleIframe src={`/articles/${article.file}`} />
-      </div>
+      <section className="container py-10 sm:py-16" aria-label="Article content">
+        {blocks.length ? <ArticleBody blocks={blocks} /> : <p className="text-center text-n-3">{copy.empty}</p>}
+      </section>
 
-      {/* ── Related articles ── */}
-      {related.length > 0 && (
-        <div className="border-t border-n-1/10 bg-n-8/60">
-          <div className="container py-12">
-            <ScrollReveal>
-              <h2 className="mb-6 text-xl font-bold text-n-1">{copy.related}</h2>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {related.map((rel) => {
-                  const relColor = resolveColor(rel.category.en);
-                  const RelIcon = iconMap[rel.icon] ?? Cloud;
-                  return (
-                    <Link
-                      key={rel.id}
-                      href={`/articles/${rel.id}`}
-                      className="group block rounded-2xl border border-n-1/10 bg-n-7/40 p-5 transition-colors hover:border-color-1"
-                    >
-                      <div className="mb-3 flex items-center gap-3">
-                        <div
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${relColor.gradient}`}
-                        >
-                          <RelIcon className="h-5 w-5 text-n-8" />
-                        </div>
-                        <span
-                          className={`inline-flex rounded-full border px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider ${relColor.badge}`}
-                        >
-                          {rel.category[language]}
-                        </span>
-                      </div>
-                      <p className="font-semibold text-n-1 transition-colors group-hover:text-color-1 line-clamp-2">
-                        {rel.title[language]}
-                      </p>
-                      <p className="mt-1 text-sm text-n-4 line-clamp-2">
-                        {rel.description[language]}
-                      </p>
-                      <div className="mt-3 text-sm font-semibold text-color-1 opacity-0 transition-opacity group-hover:opacity-100">
-                        {copy.readMore} →
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </ScrollReveal>
+      {faq.length > 0 && (
+        <section className="container pb-12 sm:pb-16" aria-label="Frequently asked questions">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl">{copy.faq}</h2>
+            <dl className="mt-6 space-y-4">
+              {faq.map((entry) => (
+                <div key={entry.question} className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4">
+                  <dt className="text-lg font-semibold text-n-1">{entry.question}</dt>
+                  <dd className="mt-2 text-base leading-8 text-n-3">{entry.answer}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <aside className="border-t border-n-1/10 bg-n-8/60">
+          <div className="container py-12">
+            <h2 className="mb-6 text-xl font-semibold text-n-1">{copy.related}</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => {
+                const RelatedIcon = iconMap[item.icon] ?? Cloud;
+                return <Link key={item.id} href={`/articles/${item.id}`} className="group rounded-2xl border border-n-1/10 bg-n-7/40 p-5 transition hover:-translate-y-1 hover:border-color-1/40">
+                  <RelatedIcon className="h-5 w-5 text-color-1" />
+                  <h3 className="mt-4 line-clamp-2 font-semibold text-n-1 group-hover:text-color-1">{item.title[language]}</h3>
+                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-n-4">{item.description[language]}</p>
+                </Link>;
+              })}
+            </div>
+            <Link href="/articles" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-color-1"><ArrowLeft className="h-4 w-4" />{copy.back}</Link>
+          </div>
+        </aside>
       )}
     </div>
   );

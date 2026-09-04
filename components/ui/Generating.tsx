@@ -19,38 +19,62 @@ const Generating: React.FC<GeneratingProps> = ({ className }) => {
   const text = messages[language] || messages.uy;
   const dir = language === "uy" ? "rtl" : "ltr";
 
-  const [displayedText, setDisplayedText] = useState("");
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [animation, setAnimation] = useState({
+    text,
+    displayedText: "",
+    currentIndex: 0,
+  });
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    setDisplayedText("");
-    setCurrentIndex(0);
-  }, [language]);
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = () => {
+      setPrefersReducedMotion(mediaQuery.matches);
+    };
+
+    updateMotionPreference();
+    mediaQuery.addEventListener("change", updateMotionPreference);
+    return () => mediaQuery.removeEventListener("change", updateMotionPreference);
+  }, []);
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      return;
+    }
+
+    const currentIndex = animation.text === text ? animation.currentIndex : 0;
+
     const timeout = setTimeout(
       () => {
         if (currentIndex < text.length) {
-          setDisplayedText(text.slice(0, currentIndex + 1));
-          setCurrentIndex(currentIndex + 1);
+          setAnimation({
+            text,
+            displayedText: text.slice(0, currentIndex + 1),
+            currentIndex: currentIndex + 1,
+          });
         } else {
-          setDisplayedText("");
-          setCurrentIndex(0);
+          setAnimation({ text, displayedText: "", currentIndex: 0 });
         }
       },
       currentIndex < text.length ? 100 : 1000
     );
 
     return () => clearTimeout(timeout);
-  }, [currentIndex, text]);
+  }, [animation, prefersReducedMotion, text]);
+
+  const displayedText = prefersReducedMotion
+    ? text
+    : animation.text === text
+      ? animation.displayedText
+      : "";
 
   return (
     <div
-      className={`flex items-center h-[3.5rem] px-6 bg-n-8/80 rounded-[1.7em] ${className || ""} text-base`}
+      className={`flex min-w-0 items-center h-[3.25rem] px-3 sm:px-5 bg-n-8/80 rounded-[1.7em] ${className || ""} text-sm sm:text-base backdrop-blur-md`}
       dir={dir}
     >
       <Image
-        className="w-5 h-5 mx-4 animate-spin"
+        className="me-3 h-5 w-5 shrink-0 animate-spin motion-reduce:animate-none"
         src={loading}
         width={20}
         height={20}

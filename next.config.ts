@@ -1,8 +1,189 @@
 import type { NextConfig } from "next";
+import articleIndex from "./public/articles/index.json";
+import { projectRegistry } from "./lib/project-registry";
+import { CANONICAL_SITE_ORIGIN } from "./lib/seo";
+
+function canonicalUrl(path: `/${string}`) {
+  return `${CANONICAL_SITE_ORIGIN}${path}`;
+}
+
+const canonicalArticleRedirects = articleIndex.flatMap(({ id }) => {
+  const destination = canonicalUrl(`/articles/${id}`);
+
+  return [
+    {
+      source: `/en/articles/${id}`,
+      destination,
+      permanent: true,
+    },
+    {
+      source: `/en/articles/${id}.html`,
+      destination,
+      permanent: true,
+    },
+    {
+      source: `/ug/articles/${id}`,
+      destination,
+      permanent: true,
+    },
+    {
+      source: `/ug/articles/${id}.html`,
+      destination,
+      permanent: true,
+    },
+    {
+      source: `/articles/${id}.html`,
+      destination,
+      permanent: true,
+    },
+    {
+      source: `/blog/${id}`,
+      destination,
+      permanent: true,
+    },
+    {
+      source: `/blog/${id}.html`,
+      destination,
+      permanent: true,
+    },
+    {
+      source: `/article/${id}`,
+      destination,
+      permanent: true,
+    },
+    {
+      source: `/article/${id}.html`,
+      destination,
+      permanent: true,
+    },
+  ];
+});
+
+const canonicalToolRedirects = projectRegistry.flatMap(
+  ({ id, slug, directoryPath }) => {
+    const destination = canonicalUrl(directoryPath);
+    const slugPaths = [
+      `/tools/${slug}`,
+      `/projects/${slug}`,
+      `/tool/${slug}`,
+    ] as const;
+
+    return [
+      ...slugPaths.flatMap((source) => [
+        {
+          source,
+          destination,
+          permanent: true,
+        },
+        {
+          source: `${source}.html`,
+          destination,
+          permanent: true,
+        },
+      ]),
+      {
+        source: `/tools/${id}.html`,
+        destination,
+        permanent: true,
+      },
+    ];
+  },
+);
+
+const legacyStaticPageRedirects = [
+  {
+    source: "/index.html",
+    destination: canonicalUrl("/ug"),
+    permanent: true,
+  },
+  {
+    source: "/home",
+    destination: canonicalUrl("/ug"),
+    permanent: true,
+  },
+  {
+    source: "/home.html",
+    destination: canonicalUrl("/ug"),
+    permanent: true,
+  },
+  {
+    source: "/articles.html",
+    destination: canonicalUrl("/articles"),
+    permanent: true,
+  },
+  {
+    source: "/blog",
+    destination: canonicalUrl("/articles"),
+    permanent: true,
+  },
+  {
+    source: "/blog.html",
+    destination: canonicalUrl("/articles"),
+    permanent: true,
+  },
+  {
+    source: "/article",
+    destination: canonicalUrl("/articles"),
+    permanent: true,
+  },
+  {
+    source: "/article.html",
+    destination: canonicalUrl("/articles"),
+    permanent: true,
+  },
+  {
+    source: "/en/articles",
+    destination: canonicalUrl("/articles"),
+    permanent: true,
+  },
+  {
+    source: "/en/articles.html",
+    destination: canonicalUrl("/articles"),
+    permanent: true,
+  },
+  {
+    source: "/ug/articles",
+    destination: canonicalUrl("/articles"),
+    permanent: true,
+  },
+  {
+    source: "/ug/articles.html",
+    destination: canonicalUrl("/articles"),
+    permanent: true,
+  },
+  {
+    source: "/what-is-idirak.html",
+    destination: canonicalUrl("/what-is-idirak"),
+    permanent: true,
+  },
+  {
+    source: "/suniy-idrak.html",
+    destination: canonicalUrl("/suniy-idrak"),
+    permanent: true,
+  },
+  {
+    source: "/uyghur-ai.html",
+    destination: canonicalUrl("/uyghur-ai"),
+    permanent: true,
+  },
+  {
+    source: "/privacy.html",
+    destination: canonicalUrl("/privacy"),
+    permanent: true,
+  },
+  {
+    source: "/workspace.html",
+    destination: canonicalUrl("/workspace"),
+    permanent: true,
+  },
+];
 
 const nextConfig: NextConfig = {
   // Standalone output for Netlify
   output: "standalone",
+
+  // Allow local dev access via 127.0.0.1 (in addition to localhost)
+  allowedDevOrigins: ["127.0.0.1"],
 
   // Image optimization settings
   images: {
@@ -17,6 +198,43 @@ const nextConfig: NextConfig = {
 
   // No trailing slashes
   trailingSlash: false,
+
+  // Preserve indexed legacy article URLs after the native React migration
+  async redirects() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "host", value: "idirak.com" }],
+        destination: canonicalUrl("/ug"),
+        permanent: true,
+      },
+      {
+        source: "/",
+        has: [{ type: "host", value: "www.idirak.com" }],
+        destination: "/ug",
+        permanent: true,
+      },
+      {
+        source: "/",
+        destination: "/ug",
+        permanent: false,
+      },
+      {
+        source: "/privacy/namaztime.html",
+        destination: canonicalUrl("/privacy/namaztime"),
+        permanent: true,
+      },
+      ...legacyStaticPageRedirects,
+      ...canonicalArticleRedirects,
+      ...canonicalToolRedirects,
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "idirak.com" }],
+        destination: `${CANONICAL_SITE_ORIGIN}/:path*`,
+        permanent: true,
+      },
+    ];
+  },
 
   // Headers for caching static assets
   async headers() {

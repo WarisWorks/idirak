@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import articleIndex from "@/public/articles/index.json";
+import { absoluteUrl } from "@/lib/seo";
 
 interface ArticleSeoData {
   category: { uy: string; en: string };
@@ -49,12 +50,7 @@ export const metadata: Metadata = {
     "تېخنىكا ماقالە",
   ],
   alternates: {
-    canonical: "https://idirak.com/articles",
-    languages: {
-      "ug": "https://idirak.com/articles",
-      "en": "https://idirak.com/articles",
-      "x-default": "https://idirak.com/articles",
-    },
+    canonical: absoluteUrl("/articles"),
   },
   robots: {
     index: true,
@@ -70,14 +66,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ماقالىلەر | Articles - Idirak",
     description,
-    url: "https://idirak.com/articles",
+    url: absoluteUrl("/articles"),
     siteName: "Idirak",
     locale: "ug",
     alternateLocale: ["en"],
     type: "website",
     images: [
       {
-        url: "https://idirak.com/assets/og-articles.png",
+        url: absoluteUrl("/assets/og-articles.png"),
         width: 1200,
         height: 630,
         alt: "Idirak Articles - ماقالىلەر",
@@ -89,11 +85,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ماقالىلەر | Articles - Idirak",
     description,
-    site: "@IdirakAI",
-    creator: "@IdirakAI",
+    site: "@uyghurai",
+    creator: "@uyghurai",
     images: [
       {
-        url: "https://idirak.com/assets/og-articles.png",
+        url: absoluteUrl("/assets/og-articles.png"),
         alt: "Idirak Articles - ماقالىلەر",
       },
     ],

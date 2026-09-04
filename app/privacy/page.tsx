@@ -3,10 +3,17 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Shield, ChevronRight, Lock, Eye, Server } from "lucide-react";
+import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — idirak.com",
   description: "Privacy policies for idirak.com projects and services",
+  alternates: { canonical: absoluteUrl("/privacy") },
+  openGraph: {
+    title: "Idirak Privacy Center",
+    description: "Privacy policies for idirak.com projects and services",
+    url: absoluteUrl("/privacy"),
+  },
 };
 
 const projects = [
@@ -15,8 +22,16 @@ const projects = [
     name: "Aether New Tab",
     icon: "✦",
     description: "Chrome Extension — Beautiful new tab experience",
-    updated: "April 2025",
+    updated: "April 2026",
     color: "from-color-1 to-color-5",
+  },
+  {
+    id: "namaztime",
+    name: "Uyghur Prayer Times",
+    icon: "◷",
+    description: "Chrome Extension — Uyghur prayer times and notifications",
+    updated: "April 2026",
+    color: "from-emerald-400 to-cyan-500",
   },
 ];
 
@@ -95,14 +110,14 @@ export default function PrivacyHub() {
                 <Link
                   key={project.id}
                   href={`/privacy/${project.id}`}
-                  className="group block relative rounded-2xl border border-n-6 bg-n-7/50 backdrop-blur-sm p-6 transition-all duration-300 hover:border-color-1/30 hover:bg-n-7"
+                  className="group relative block rounded-2xl border border-n-6 bg-n-7/50 p-4 backdrop-blur-sm transition-all duration-300 hover:border-color-1/30 hover:bg-n-7 sm:p-6"
                 >
                   {/* Hover Glow */}
                   <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-color-1/5 to-color-5/5 opacity-0 group-hover:opacity-100 transition-opacity" />
 
-                  <div className="relative flex items-center gap-5">
+                  <div className="relative flex items-center gap-3 sm:gap-5">
                     {/* Icon */}
-                    <div className={`flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br ${project.color} flex items-center justify-center text-2xl shadow-lg`}>
+                    <div className={`flex h-12 w-12 flex-shrink-0 rounded-xl sm:h-14 sm:w-14 bg-gradient-to-br ${project.color} flex items-center justify-center text-2xl shadow-lg`}>
                       {project.icon}
                     </div>
 

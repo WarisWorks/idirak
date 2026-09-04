@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Idirak
+
+The main Next.js site for [idirak.com](https://www.idirak.com), including its bilingual Uyghur and English experience and project directory.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and run the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Weekly Newsletter
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The Stay Updated form posts to `POST /api/newsletter/subscribe`. The handler creates or restores a [Resend Contact](https://resend.com/docs/api-reference/contacts/create-contact) and adds it to the configured segment.
 
-## Learn More
+`netlify/functions/send-weekly-newsletter.ts` runs every Monday at `00:00 UTC` (`09:00` Japan time). It rotates through six bilingual editions that introduce Idirak tools, articles, and games. Broadcast names include the ISO week, and the function checks recent broadcasts before sending so a retry does not send the same edition twice.
 
-To learn more about Next.js, take a look at the following resources:
+### Resend setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Verify the sending domain in Resend.
+2. Create a Segment named `Idirak Weekly`.
+3. Optionally create a public Topic for the weekly newsletter.
+4. Copy `.env.example` to `.env.local` for local development and fill in the values.
+5. Add the same variables in Netlify under **Project configuration > Environment variables**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Required variables:
 
-## Deploy on Vercel
+```text
+RESEND_API_KEY
+RESEND_NEWSLETTER_SEGMENT_ID
+NEWSLETTER_FROM
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Optional variables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+RESEND_NEWSLETTER_TOPIC_ID
+NEWSLETTER_REPLY_TO
+```
+
+Every broadcast includes Resend's managed unsubscribe URL in both the HTML and plain-text versions.
+
+## Verification
+
+```bash
+npm test
+npm run typecheck
+npm run build
+```
+
+Production deploys use Netlify and `@netlify/plugin-nextjs`; configuration lives in `netlify.toml`.

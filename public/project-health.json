@@ -1,0 +1,630 @@
+{
+  "checkedAt": "2026-08-27T13:19:21.596Z",
+  "total": 88,
+  "healthy": 88,
+  "projects": {
+    "ai": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/ai.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "aiocr": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/aiocr.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "anatomy": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/anatomy.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "arzu": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/arzu.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "asr": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/asr.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "atlas-ai": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/atlas-ai.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "batur": {
+      "ok": true,
+      "status": 200,
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shot": "/shots/batur.jpg"
+    },
+    "bazar": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/bazar.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "betim": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/betim.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "bilik": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/bilik.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "capturedWhileLoading": true
+    },
+    "boyash": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/boyash.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "budget-manager": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/budget-manager.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "bulbulbagh": {
+      "ok": true,
+      "status": 200,
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shot": "/shots/bulbulbagh.jpg"
+    },
+    "calendar": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/calendar.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "characters": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/characters.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "chat": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/chat.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "children": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/children.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "crypto": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/crypto.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "danishmen-ai": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/danishmen-ai.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "capturedWhileLoading": true
+    },
+    "depter": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/depter.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "design": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/design.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "dictionaries": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/dictionaries.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "doors": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/doors.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "capturedWhileLoading": true
+    },
+    "dunyarim": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/dunyarim.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "elipbe": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/elipbe.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "english": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/english.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "fairy-tale-treasury": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/fairy-tale-treasury.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "fashion": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/fashion.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "generate": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/generate.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "greeting-cards": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/greeting-cards.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "hashtag-generator": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/hashtag-generator.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "hekimet": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/hekimet.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "heroes": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/heroes.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "imla": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/imla.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "isim": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/isim.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "islam": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/islam.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "kelgusi": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/kelgusi.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "kitaphumar": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/kitaphumar.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "konupka": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/konupka.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "makanim": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/makanim.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "map": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/map.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "meydan": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/meydan.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "mimar": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/mimar.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "capturedWhileLoading": true
+    },
+    "model": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/model.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "motor-game": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/motor-game.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "munber": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/munber.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "neqish": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/neqish.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "note": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/note.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "capturedWhileLoading": true
+    },
+    "ocr": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/ocr.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "ogen": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/ogen.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "capturedWhileLoading": true
+    },
+    "oghuzai": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/oghuzai.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "capturedWhileLoading": true
+    },
+    "oyun": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/oyun.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "palwan": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/palwan.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "planit": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/planit.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "programmer": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/programmer.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "qolay": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/qolay.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "qr": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/qr.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "ramizan": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/ramizan.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "resimger": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/resimger.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "retim": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/retim.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "riwayet": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/riwayet.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "science-hub": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/science-hub.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "search": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/search.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "seeds": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/seeds.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "sizma": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/sizma.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "speed": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/speed.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "stay-healthy": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/stay-healthy.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "tap": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/tap.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "teglik": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/teglik.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "tegsiz": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/tegsiz.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "terjime": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/terjime.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "tilim": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/tilim.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "tokyoli": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/tokyoli.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "tts": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/tts.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "ulan-ai": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/ulan-ai.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "uyghur-cuisine": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/uyghur-cuisine.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "uyghur-scholar": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/uyghur-scholar.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "voice": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/voice.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "weten": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/weten.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "widget": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/widget.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "word-chain-game": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/word-chain-game.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "world-clock": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/world-clock.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "write": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/write.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "writers": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/writers.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "yardem": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/yardem.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "yilan": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/yilan.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "zaman": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/zaman.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "zerre": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/zerre.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    }
+  }
+}

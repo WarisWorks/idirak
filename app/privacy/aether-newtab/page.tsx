@@ -256,7 +256,7 @@ export default function AetherNewTabPrivacy() {
       `}</style>
 
       {/* Header */}
-      <header className="border-b border-white/8 bg-[#111120] py-6 text-center">
+      <header className="border-b border-white/8 bg-[#111120] px-4 py-5 text-center sm:py-6">
         <Link href="/privacy" className="inline-block">
           <div className="text-xl font-semibold tracking-tight">
             ✦ Aether <span className="text-violet-400">New Tab</span>
@@ -271,8 +271,9 @@ export default function AetherNewTabPrivacy() {
           {(Object.keys(langLabels) as Lang[]).map((l) => (
             <button
               key={l}
+              type="button"
               onClick={() => setLang(l)}
-              className={`rounded-full border px-4 py-1.5 text-sm transition-all ${
+              className={`min-h-11 rounded-full border px-4 py-2 text-sm transition-all ${
                 lang === l
                   ? "border-violet-400 bg-violet-400/10 text-violet-400"
                   : "border-white/10 text-white/50 hover:border-violet-400/50 hover:text-white"
@@ -286,13 +287,13 @@ export default function AetherNewTabPrivacy() {
 
       {/* Main Content */}
       <main
-        className={`mx-auto max-w-3xl px-6 py-14 ${lang === "jp" ? "font-jp" : ""}`}
+        className={`mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 ${lang === "jp" ? "font-jp" : ""}`}
       >
-        <h1 className="mb-2 text-3xl font-semibold">{c.title}</h1>
+        <h1 className="mb-2 text-2xl font-semibold sm:text-3xl">{c.title}</h1>
         <p className="mb-12 text-sm text-white/50">{c.updated}</p>
 
         {/* Short Version Card */}
-        <div className="mb-10 rounded-2xl border border-white/8 bg-[#111120] p-6">
+        <div className="mb-10 rounded-2xl border border-white/8 bg-[#111120] p-4 sm:p-6">
           <div className="mb-2 text-2xl">🔒</div>
           <h2 className="mb-2 font-medium">{c.shortTitle}</h2>
           <p className="text-sm leading-relaxed text-white/60">{c.shortBody}</p>
@@ -333,10 +334,13 @@ export default function AetherNewTabPrivacy() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/8 py-8 text-center text-sm text-white/40">
+      <footer className="border-t border-white/8 px-4 py-8 text-center text-sm leading-7 text-white/40">
         <p>
           © 2025 Aether New Tab · Built by{" "}
-          <Link href="/" className="text-violet-400 hover:underline">
+          <Link
+            href={lang === "ug" ? "/ug" : "/en"}
+            className="text-violet-400 hover:underline"
+          >
             idirak.com
           </Link>{" "}
           ·{" "}

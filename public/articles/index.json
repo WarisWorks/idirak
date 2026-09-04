@@ -1,7 +1,6 @@
 [
   {
     "id": "ai-encyclopedia",
-    "file": "ai-encyclopedia.html",
     "title": {
       "uy": "AI دۇنياسى — تولۇق ئۇيغۇرچە قامۇس",
       "en": "AI World — Complete Uyghur Encyclopedia"
@@ -15,11 +14,11 @@
       "en": "AI"
     },
     "icon": "brain",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-encyclopedia-art.webp"
   },
   {
     "id": "aws",
-    "file": "aws.html",
     "title": {
       "uy": "AWS — ئامازون بۈيۈك سان ھىسابلاش مۇلازىمىتى",
       "en": "AWS — Amazon Web Services"
@@ -38,7 +37,6 @@
   },
   {
     "id": "azure",
-    "file": "azure.html",
     "title": {
       "uy": "Microsoft Azure — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Microsoft Azure — Complete Guide"
@@ -52,11 +50,11 @@
       "en": "Technology"
     },
     "icon": "cloud",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "huggingface",
-    "file": "huggingface.html",
     "title": {
       "uy": "Hugging Face — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Hugging Face — Complete Guide"
@@ -75,7 +73,6 @@
   },
   {
     "id": "anthropic-claude",
-    "file": "anthropic-claude.html",
     "title": {
       "uy": "Anthropic & Claude — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Anthropic & Claude — Complete Guide"
@@ -94,7 +91,6 @@
   },
   {
     "id": "openai-chatgpt",
-    "file": "openai-chatgpt.html",
     "title": {
       "uy": "OpenAI & ChatGPT — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "OpenAI & ChatGPT — Complete Guide"
@@ -113,7 +109,6 @@
   },
   {
     "id": "rag-ai-algorithms",
-    "file": "rag-ai-algorithms.html",
     "title": {
       "uy": "RAG & AI ئالگورىزملىرى — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "RAG & AI Algorithms — Complete Guide"
@@ -127,11 +122,11 @@
       "en": "AI"
     },
     "icon": "cpu",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/rag-vector-art.webp"
   },
   {
     "id": "langchain",
-    "file": "langchain.html",
     "title": {
       "uy": "LangChain — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "LangChain — Complete Guide"
@@ -145,11 +140,11 @@
       "en": "AI"
     },
     "icon": "code",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-agents-art.webp"
   },
   {
     "id": "ollama-local-llm",
-    "file": "ollama-local-llm.html",
     "title": {
       "uy": "Ollama & يەرلىك LLM — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Ollama & Local LLM — Complete Guide"
@@ -168,7 +163,6 @@
   },
   {
     "id": "python-ai",
-    "file": "python-ai.html",
     "title": {
       "uy": "Python AI كودلاش — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Python AI Coding — Complete Guide"
@@ -182,11 +176,11 @@
       "en": "AI"
     },
     "icon": "code",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/model-tuning-art.webp"
   },
   {
     "id": "prompt-engineering",
-    "file": "prompt-engineering.html",
     "title": {
       "uy": "Prompt Engineering — ئۇيغۇرچە قوللانما",
       "en": "Prompt Engineering — Complete Guide"
@@ -200,11 +194,11 @@
       "en": "AI"
     },
     "icon": "zap",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/model-tuning-art.webp"
   },
   {
     "id": "gcp",
-    "file": "gcp.html",
     "title": {
       "uy": "Google Cloud Platform — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Google Cloud Platform — Complete Guide"
@@ -223,7 +217,6 @@
   },
   {
     "id": "fastapi-langchain",
-    "file": "fastapi-langchain.html",
     "title": {
       "uy": "FastAPI + LangChain — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "FastAPI + LangChain — Complete Guide"
@@ -237,11 +230,11 @@
       "en": "AI"
     },
     "icon": "code",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "hosting-platforms",
-    "file": "hosting-platforms.html",
     "title": {
       "uy": "Hosting & Deploy سۇپىلىرى — ئۇيغۇرچە يىلنامە",
       "en": "Hosting & Deploy Platforms — Complete Guide"
@@ -255,11 +248,11 @@
       "en": "Technology"
     },
     "icon": "cloud",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "ai-agents",
-    "file": "ai-agents.html",
     "title": {
       "uy": "AI Agents — قانداق قۇرۇش ۋە باشقۇرۇش",
       "en": "AI Agents — Build and Operate Guide"
@@ -273,11 +266,11 @@
       "en": "AI"
     },
     "icon": "brain",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-agents-art.webp"
   },
   {
     "id": "vllm-high-speed-inference",
-    "file": "vllm-high-speed-inference.html",
     "title": {
       "uy": "vLLM & High-Speed Inference — ئۇيغۇرچە",
       "en": "vLLM & High-Speed Inference — Complete Guide"
@@ -291,11 +284,11 @@
       "en": "AI"
     },
     "icon": "cpu",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "fine-tuning",
-    "file": "fine-tuning.html",
     "title": {
       "uy": "Fine-tuning — ئۇيغۇرچە قوللانما",
       "en": "Fine-tuning — Complete Guide"
@@ -309,11 +302,11 @@
       "en": "AI"
     },
     "icon": "zap",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/model-tuning-art.webp"
   },
   {
     "id": "vector-database",
-    "file": "vector-database.html",
     "title": {
       "uy": "Vector Database — Pinecone, Weaviate, Qdrant, Chroma",
       "en": "Vector Database — Complete Guide"
@@ -327,11 +320,11 @@
       "en": "AI"
     },
     "icon": "database",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/rag-vector-art.webp"
   },
   {
     "id": "fine-tuning-vs-rag",
-    "file": "fine-tuning-vs-rag.html",
     "title": {
       "uy": "Fine-tuning vs RAG — قاچان قايسىنى تاللاش؟",
       "en": "Fine-tuning vs RAG — Decision Guide"
@@ -345,11 +338,11 @@
       "en": "AI"
     },
     "icon": "brain",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/rag-vector-art.webp"
   },
   {
     "id": "docker-containers",
-    "file": "docker-containers.html",
     "title": {
       "uy": "Docker & Containers — ئۇيغۇرچە تولۇق قوللانما",
       "en": "Docker & Containers — Complete Guide"
@@ -363,11 +356,11 @@
       "en": "Technology"
     },
     "icon": "cloud",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/cloud-deploy-art.webp"
   },
   {
     "id": "vibe-coding",
-    "file": "vibe-coding.html",
     "title": {
       "uy": "Vibe Coding — ئۇيغۇرچە تولۇق يىلنامە",
       "en": "Vibe Coding — Complete Guide"
@@ -386,14 +379,13 @@
   },
   {
     "id": "mcp-model-context-protocol",
-    "file": "mcp-model-context-protocol.html",
     "title": {
       "uy": "MCP — Model Context Protocol ئۇيغۇرچە قوللانما",
       "en": "MCP — Model Context Protocol Guide"
     },
     "description": {
-      "uy": "AI مودېللىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتقا ئۇلاش ئۆلچىمى ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to MCP for connecting AI to external tools and data sources"
+      "uy": "MCP نىڭ تارىخى، قۇرۇلمىسى، server قۇرۇش ۋە ئىشلىتىش ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to MCP — history, architecture, building servers, and usage"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -405,7 +397,6 @@
   },
   {
     "id": "google-gemini",
-    "file": "google-gemini.html",
     "title": {
       "uy": "Google Gemini — ئۇيغۇرچە تولۇق قوللانما",
       "en": "Google Gemini — Complete Guide"
@@ -424,7 +415,6 @@
   },
   {
     "id": "open-source-llms",
-    "file": "open-source-llms.html",
     "title": {
       "uy": "ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama",
       "en": "Open Source LLMs — DeepSeek, Qwen, Llama Guide"
@@ -443,7 +433,6 @@
   },
   {
     "id": "ai-safety-alignment",
-    "file": "ai-safety-alignment.html",
     "title": {
       "uy": "AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما",
       "en": "AI Safety & Alignment — Complete Guide"
@@ -457,11 +446,11 @@
       "en": "AI"
     },
     "icon": "shield",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ai-safety-search-art.webp"
   },
   {
     "id": "perplexity-ai",
-    "file": "perplexity-ai.html",
     "title": {
       "uy": "Perplexity AI — ئەقلىي ئىزدەش ماتورى",
       "en": "Perplexity AI — Intelligent Search Engine"
@@ -480,7 +469,6 @@
   },
   {
     "id": "grok-xai",
-    "file": "grok-xai.html",
     "title": {
       "uy": "Grok & xAI — ئېلون ماسكنىڭ AI سى",
       "en": "Grok & xAI — Elon Musk's AI"
@@ -499,7 +487,6 @@
   },
   {
     "id": "ai-search-engines",
-    "file": "ai-search-engines.html",
     "title": {
       "uy": "AI ئىزدەش ماتورلىرى — يېڭى دەۋر",
       "en": "AI Search Engines — The New Era"
@@ -513,6 +500,169 @@
       "en": "AI"
     },
     "icon": "globe",
-    "date": "2026-05"
+    "date": "2026-05",
+    "image": "/articles/images/ai-safety-search-art.webp"
+  },
+  {
+    "id": "vpn-virtual-private-network",
+    "title": {
+      "uy": "VPN — Virtual Private Network ئۇيغۇرچە قوللانما",
+      "en": "VPN — Virtual Private Network Complete Guide"
+    },
+    "description": {
+      "uy": "VPN نېمە، قانداق ئىشلەيدۇ، تۈرلىرى، ئىشلىتىش، بىخەتەرلىك ۋە privacy ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to VPN - what it is, how it works, types, usage, security and privacy"
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "shield",
+    "date": "2026-06",
+    "image": "/articles/images/ai-safety-search-art.webp"
+  },
+  {
+    "id": "object-detection",
+    "title": {
+      "uy": "Object Detection — ئۇيغۇرچە تولۇق قوللانما",
+      "en": "Object Detection — Complete Guide"
+    },
+    "description": {
+      "uy": "Bounding box، IoU، anchor، NMS ۋە mAP قاتارلىق object detection ئاساسلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-06",
+    "image": "/articles/images/model-tuning-art.webp"
+  },
+  {
+    "id": "detection-models-yolo",
+    "title": {
+      "uy": "Detection Models — YOLO، R-CNN، SSD",
+      "en": "Detection Models — YOLO, R-CNN, SSD Guide"
+    },
+    "description": {
+      "uy": "YOLO (v5، v8، v11)، Faster R-CNN، SSD، RetinaNet ۋە DETR مودېللىرىنىڭ سېلىشتۇرمىسى ۋە تاللاش قوللانمىسى",
+      "en": "Comparison and selection guide for YOLO (v5, v8, v11), Faster R-CNN, SSD, RetinaNet, and DETR detection models"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-06",
+    "image": "/articles/images/model-tuning-art.webp"
+  },
+  {
+    "id": "openai-gpt-6-astra",
+    "title": {
+      "uy": "GPT-6 Astra — OpenAI نىڭ يېڭى ئەۋلاد مودېللىرى",
+      "en": "GPT-6 Astra — OpenAI's New Model Generation"
+    },
+    "description": {
+      "uy": "GPT-6 Astra، GPT-5.6 Sol، Terra ۋە Luna مودېللىرىنىڭ ئىقتىدارى، باھاسى ۋە ئۆلچەم نەتىجىلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to GPT-6 Astra, GPT-5.6 Sol, Terra and Luna — capabilities, pricing and benchmarks"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/openai.svg",
+    "date": "2026-09",
+    "keywords": [
+      "GPT-6 Astra",
+      "GPT-6 Astra نېمە",
+      "GPT-6 ئۇيغۇرچە",
+      "GPT-6 Astra باھاسى",
+      "GPT-5.6 Sol",
+      "GPT-5.6 Terra",
+      "GPT-5.6 Luna",
+      "GPT-5.6 ئۇيغۇرچە",
+      "OpenAI يېڭى مودېل",
+      "OpenAI ئۇيغۇرچە",
+      "ChatGPT يېڭى مودېل",
+      "سۈنئىي ئىدراك مودېلى",
+      "AGI نېمە",
+      "GPT-6 Astra Uyghur",
+      "GPT-6 Astra pricing",
+      "GPT-6 Astra benchmarks",
+      "GPT-5.6 Sol vs Terra vs Luna",
+      "OpenAI models Uyghur guide"
+    ]
+  },
+  {
+    "id": "claude-fable-mythos-5-1",
+    "title": {
+      "uy": "Claude Fable 5.1 ۋە Mythos 5.1 — Anthropic نىڭ يېڭى مودېللىرى",
+      "en": "Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models"
+    },
+    "description": {
+      "uy": "Claude Fable 5.1، Mythos 5.1 ۋە Fable 5 نىڭ ئىقتىدارى، باھاسى، effort دەرىجىلىرى ۋە ئۆلچەم نەتىجىلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to Claude Fable 5.1, Mythos 5.1 and Fable 5 — capabilities, pricing, effort levels and benchmarks"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/claude-color.svg",
+    "date": "2026-09",
+    "keywords": [
+      "Claude Fable 5.1",
+      "Claude Fable 5.1 نېمە",
+      "Claude ئۇيغۇرچە",
+      "Claude Mythos 5.1",
+      "Claude Fable 5",
+      "Claude Opus 5",
+      "Anthropic يېڭى مودېل",
+      "Anthropic ئۇيغۇرچە",
+      "Claude باھاسى",
+      "Claude effort دەرىجىسى",
+      "Claude سۇ بەلگىسى",
+      "Claude watermark ئۇيغۇرچە",
+      "Claude Fable 5.1 Uyghur",
+      "Claude Fable 5.1 pricing",
+      "Claude Fable vs Mythos",
+      "Anthropic models Uyghur guide"
+    ]
+  },
+  {
+    "id": "ai-models-2026-comparison",
+    "title": {
+      "uy": "2026-يىلىدىكى ئالدىنقى AI مودېللىرى — تولۇق سېلىشتۇرما",
+      "en": "Frontier AI Models of 2026 — Full Comparison"
+    },
+    "description": {
+      "uy": "GPT-6 Astra، Claude Fable 5.1، Opus 5 ۋە Gemini 3.8 Flash نىڭ ئۆلچەم نەتىجىسى، باھاسى ۋە context كۆزنىكى بىر جەدۋەلدە",
+      "en": "GPT-6 Astra, Claude Fable 5.1, Opus 5 and Gemini 3.8 Flash compared on benchmarks, pricing and context windows"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "image": "/articles/images/model-tuning-art.webp",
+    "date": "2026-09",
+    "keywords": [
+      "AI مودېل سېلىشتۇرما",
+      "ئەڭ ياخشى AI مودېلى",
+      "قايسى AI ياخشى",
+      "GPT-6 Astra بىلەن Claude Fable 5.1",
+      "AI مودېل باھاسى",
+      "كودلاش ئۈچۈن AI",
+      "AI benchmark ئۇيغۇرچە",
+      "2026 AI مودېللىرى",
+      "Gemini 3.8 Flash",
+      "Claude Opus 5 سېلىشتۇرما",
+      "AI model comparison Uyghur",
+      "GPT-6 Astra vs Claude Fable 5.1",
+      "best AI model for coding 2026",
+      "LLM pricing comparison 2026"
+    ]
   }
 ]

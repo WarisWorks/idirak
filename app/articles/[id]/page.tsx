@@ -8,17 +8,20 @@ import {
   serializeJsonLd,
   AUTHOR_NAME,
   AUTHOR_URL,
-  SITE_URL,
+  DEFAULT_HOMEPAGE_URL,
 } from "@/lib/seo";
 import ArticleView from "./ArticleView";
+import { articleContent } from "@/lib/articles/content";
+import { articleFaq } from "@/lib/articles/faq";
 
 interface ArticleData {
   id: string;
-  file: string;
   title: { uy: string; en: string };
   description: { uy: string; en: string };
   category: { uy: string; en: string };
   icon: string;
+  image?: string;
+  keywords?: string[];
   date: string;
 }
 
@@ -28,21 +31,34 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
+function resolveArticle(rawId: string) {
+  const id = decodeURIComponent(rawId).replace(/\.html$/, "");
+  return articles.find((article) => article.id === id);
+}
+
 export function generateStaticParams() {
   return articles.map((a) => ({ id: a.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const article = articles.find((a) => a.id === id);
+  const { id: rawId } = await params;
+  const article = resolveArticle(rawId);
   if (!article) return {};
 
-  const title = `${article.title.en} | Idirak`;
-  const description = article.description.en;
-  const url = absoluteUrl(`/articles/${id}`);
+  // The body of every article is Uyghur, so the Uyghur title and description
+  // lead: that is the text a Uyghur reader's query has to match. The English
+  // half follows so the article stays findable in English too.
+  const title = `${article.title.uy} | ${article.title.en} | Idirak`;
+  const description = `${article.description.uy} ${article.description.en}`;
+  const url = absoluteUrl(`/articles/${article.id}`);
+  const articleImage = article.image
+    ? absoluteUrl(article.image)
+    : absoluteUrl("/og-image.png");
 
-  // Generate keywords from article data
+  // Per-article keywords from the index come first; the derived ones below are
+  // the floor every article gets.
   const keywords = [
+    ...(article.keywords ?? []),
     article.title.en,
     article.title.uy,
     article.category.en,
@@ -51,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "ئىدراك",
     "Uyghur AI",
     "ئۇيغۇرچە AI",
-  ];
+  ].filter((keyword, index, all) => all.indexOf(keyword) === index);
 
   return {
     title,
@@ -60,11 +76,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
     alternates: {
       canonical: url,
-      languages: {
-        ug: url,
-        en: `${SITE_URL}/en/articles/${id}`,
-        "x-default": url,
-      },
     },
     robots: {
       index: true,
@@ -89,7 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       section: article.category.en,
       images: [
         {
-          url: "https://idirak.com/og-image.png",
+          url: articleImage,
           width: 1200,
           height: 630,
           alt: article.title.en,
@@ -98,17 +109,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
+      site: "@uyghurai",
+      creator: "@uyghurai",
       title,
       description,
-      images: ["https://idirak.com/og-image.png"],
+      images: [articleImage],
     },
   };
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const { id } = await params;
-  const article = articles.find((a) => a.id === id);
+  const { id: rawId } = await params;
+  const article = resolveArticle(rawId);
   if (!article) return notFound();
+  const articleImage = article.image
+    ? absoluteUrl(article.image)
+    : absoluteUrl("/og-image.png");
 
   const related = articles
     .filter(
@@ -116,17 +132,20 @@ export default async function ArticlePage({ params }: Props) {
     )
     .slice(0, 3);
 
+  const faq = articleFaq[article.id] ?? [];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title.en,
     alternateName: article.title.uy,
     description: article.description.en,
-    url: absoluteUrl(`/articles/${id}`),
+    url: absoluteUrl(`/articles/${article.id}`),
     inLanguage: "ug",
     datePublished: `${article.date}-01`,
     dateModified: `${article.date}-01`,
     articleSection: article.category.en,
+    keywords: article.keywords ?? undefined,
     author: [
       {
         "@type": "Person",
@@ -136,20 +155,24 @@ export default async function ArticlePage({ params }: Props) {
       {
         "@type": "Organization",
         name: "Idirak",
-        url: SITE_URL,
+        url: DEFAULT_HOMEPAGE_URL,
       },
     ],
     publisher: {
       "@type": "Organization",
       name: "Idirak",
-      url: SITE_URL,
+      url: DEFAULT_HOMEPAGE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/og-image.png`,
+        url: absoluteUrl("/og-image.png"),
       },
     },
-    image: [`${SITE_URL}/og-image.png`],
-    isPartOf: { "@type": "WebSite", name: "Idirak", url: SITE_URL },
+    image: [articleImage],
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Idirak",
+      url: DEFAULT_HOMEPAGE_URL,
+    },
   };
 
   const breadcrumbLd = {
@@ -160,22 +183,41 @@ export default async function ArticlePage({ params }: Props) {
         "@type": "ListItem",
         position: 1,
         name: "Idirak",
-        item: SITE_URL,
+        item: DEFAULT_HOMEPAGE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Articles",
-        item: `${SITE_URL}/articles`,
+        item: absoluteUrl("/articles"),
       },
       {
         "@type": "ListItem",
         position: 3,
         name: article.title.en,
-        item: absoluteUrl(`/articles/${id}`),
+        item: absoluteUrl(`/articles/${article.id}`),
       },
     ],
   };
+
+  // Emitted from the same source the page renders the FAQ from, so the markup
+  // can never claim a question the reader cannot see on the page.
+  const faqLd = faq.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        inLanguage: "ug",
+        url: absoluteUrl(`/articles/${article.id}`),
+        mainEntity: faq.map((entry) => ({
+          "@type": "Question",
+          name: entry.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: entry.answer,
+          },
+        })),
+      }
+    : null;
 
   return (
     <>
@@ -187,10 +229,21 @@ export default async function ArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
       />
+      {faqLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
+        />
+      ) : null}
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
         <main>
-          <ArticleView article={article} related={related} />
+          <ArticleView
+            article={article}
+            related={related}
+            blocks={articleContent[article.id] ?? []}
+            faq={faq}
+          />
         </main>
         <Footer />
       </div>

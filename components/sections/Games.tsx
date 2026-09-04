@@ -1,154 +1,217 @@
 "use client";
 
-import { useMemo } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import {
+  Gamepad2,
+  Languages,
+  Play,
+  Sparkles,
+  Trophy,
+  Zap,
+} from "lucide-react";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
-import { Gamepad2, Trophy, Zap } from "lucide-react";
+import styles from "./Games.module.css";
 
-const gameTools = tools.filter((t) => t.category.key === "games");
+const gameTools = tools
+  .filter((tool) => tool.category.key === "games")
+  .sort((a, b) => Number(b.id === 63) - Number(a.id === 63));
 
-const gradients: Record<number, string> = {
-  8: "from-blue-500 to-cyan-500",
-  17: "from-purple-500 to-pink-500",
-  42: "from-orange-500 to-red-500",
-  45: "from-green-500 to-emerald-500",
-  58: "from-amber-500 to-yellow-500",
-  63: "from-violet-500 to-indigo-500",
+const gameThemes: Record<
+  number,
+  { start: string; end: string; rgb: string }
+> = {
+  8: { start: "#2563eb", end: "#22d3ee", rgb: "34 211 238" },
+  17: { start: "#7c3aed", end: "#ec4899", rgb: "236 72 153" },
+  42: { start: "#f97316", end: "#ef4444", rgb: "249 115 22" },
+  45: { start: "#059669", end: "#84cc16", rgb: "52 211 153" },
+  58: { start: "#d97706", end: "#facc15", rgb: "250 204 21" },
+  63: { start: "#7c3aed", end: "#4f46e5", rgb: "139 92 246" },
+  76: { start: "#0f766e", end: "#facc15", rgb: "45 212 191" },
+  77: { start: "#dc2626", end: "#f43f5e", rgb: "244 63 94" },
 };
+
+const defaultTheme = {
+  start: "#7c3aed",
+  end: "#36d8ff",
+  rgb: "124 92 255",
+};
+
+const gamesCopy = {
+  uy: {
+    eyebrow: "ئويناش · ئۆگىنىش · ئۇلىنىش",
+    title: "ئۇيغۇرچە ئويۇنلار",
+    text: "دوستلار ۋە ئائىلە ئارىسىدا ئانا تىلىڭىزنى مەشىق قىلىڭ",
+    play: "ئويناش",
+    badge: "ئويۇن",
+    games: "ئويۇن",
+    new: "يېڭى",
+    free: "ھەقسىز ئويناش",
+    uyghurFirst: "ئۇيغۇرچە مەزمۇن",
+    ready: "ئويناشقا تەييار",
+    featured: "تەۋسىيەلىك ئويۇن",
+    newTab: "يېڭى بەتكۈچتە ئېچىلىدۇ",
+  },
+  en: {
+    eyebrow: "Play · Learn · Connect",
+    title: "Uyghur Games",
+    text: "Practice your mother tongue with friends and family",
+    play: "Play now",
+    badge: "Game",
+    games: "games",
+    new: "New",
+    free: "Free to play",
+    uyghurFirst: "Uyghur-first",
+    ready: "Ready to play",
+    featured: "Featured game",
+    newTab: "opens in a new tab",
+  },
+} as const;
 
 const Games: React.FC = () => {
   const { language } = useLanguage();
-
-  const copy = useMemo(
-    () =>
-      ({
-        uy: {
-          title: "ئۇيغۇرچە ئويۇنلار",
-          text: "دوستلار ۋە ئائىلە ئارىسىدا ئانا تىلىڭىزنى مەشىق قىلىڭ",
-          play: "ئويناش",
-          hub: "بارلىق ئويۇنلارنى كۆرۈش",
-          badge: "ئويۇن",
-          new: "يېڭى",
-        },
-        en: {
-          title: "Uyghur Games",
-          text: "Practice your mother tongue with friends and family",
-          play: "Play",
-          hub: "View all games",
-          badge: "Game",
-          new: "New",
-        },
-      })[language] || {
-        title: "ئۇيغۇرچە ئويۇنلار",
-        text: "دوستلار ۋە ئائىلە ئارىسىدا ئانا تىلىڭىزنى مەشىق قىلىڭ",
-        play: "ئويناش",
-        hub: "بارلىق ئويۇنلارنى كۆرۈش",
-        badge: "ئويۇن",
-        new: "يېڭى",
-      },
-    [language]
-  );
-
+  const copy = gamesCopy[language];
   const dir = language === "uy" ? "rtl" : "ltr";
 
   return (
-    <Section id="games">
-      <div className="container" dir={dir}>
+    <Section id="games" className={styles.section}>
+      <div aria-hidden="true" className={`v2-neural-grid ${styles.gridTexture}`} />
+      <div aria-hidden="true" className={`${styles.aurora} ${styles.auroraOne}`} />
+      <div aria-hidden="true" className={`${styles.aurora} ${styles.auroraTwo}`} />
+
+      <div className="container relative z-1">
         <Heading
+          className={styles.heading}
+          tag={copy.eyebrow}
           title={
-            <span className="inline-flex items-center gap-3">
-              <Gamepad2 className="w-8 h-8 text-color-1" />
+            <span className={styles.headingTitle}>
+              <span className={styles.headingIcon} aria-hidden="true">
+                <Gamepad2 />
+              </span>
               <span>{copy.title}</span>
             </span>
           }
           text={copy.text}
         />
 
-        {/* Stats bar */}
-        <div className="flex flex-wrap justify-center gap-6 mb-10">
-          <div className="flex items-center gap-2 px-4 py-2 bg-n-7/50 border border-n-1/10 rounded-full text-sm text-n-3">
-            <Trophy className="w-4 h-4 text-amber-400" />
-            <span>{gameTools.length} {copy.badge}s</span>
+        <div className={styles.stats} aria-label={copy.title}>
+          <div className={styles.stat}>
+            <span className={`${styles.statIcon} ${styles.trophyIcon}`}>
+              <Trophy aria-hidden="true" />
+            </span>
+            <span dir={dir}>
+              <strong>{gameTools.length}</strong>
+              <small>{copy.games}</small>
+            </span>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 bg-n-7/50 border border-n-1/10 rounded-full text-sm text-n-3">
-            <Zap className="w-4 h-4 text-color-1" />
-            <span>{language === "uy" ? "ھەقسىز ئويناش" : "Free to play"}</span>
+          <span className={styles.statDivider} aria-hidden="true" />
+          <div className={styles.stat}>
+            <span className={`${styles.statIcon} ${styles.zapIcon}`}>
+              <Zap aria-hidden="true" />
+            </span>
+            <span dir={dir}>
+              <strong>100%</strong>
+              <small>{copy.free}</small>
+            </span>
+          </div>
+          <span className={styles.statDivider} aria-hidden="true" />
+          <div className={styles.stat}>
+            <span className={`${styles.statIcon} ${styles.languageIcon}`}>
+              <Languages aria-hidden="true" />
+            </span>
+            <span dir={dir}>
+              <strong>ئۇيغۇرچە</strong>
+              <small>{copy.uyghurFirst}</small>
+            </span>
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {gameTools.map((game) => {
-            const gradient = gradients[game.id] ?? "from-color-1 to-color-2";
-            const initial = (language === "uy" ? game.name.uy : game.name.en).slice(0, 1);
+        <div className={styles.gameGrid}>
+          {gameTools.map((game, index) => {
+            const theme = gameThemes[game.id] ?? defaultTheme;
+            const Icon = game.icon;
+            const style = {
+              "--game-start": theme.start,
+              "--game-end": theme.end,
+              "--game-rgb": theme.rgb,
+            } as CSSProperties;
+
             return (
               <Link
                 key={game.id}
-                href={`/tools/${game.id}`}
-                className="group relative flex flex-col p-6 bg-n-7/50 border border-n-1/10 rounded-2xl hover:border-color-1/50 transition-all duration-300 hover:shadow-lg hover:shadow-color-1/5"
+                href={game.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.gameCard} ${game.id === 63 ? styles.featuredCard : ""}`}
+                style={style}
+                aria-label={`${copy.play}: ${game.name[language]} (${copy.newTab})`}
               >
-                {/* Hover glow */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-color-1/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className={styles.preview}>
+                  <div aria-hidden="true" className={styles.pixelGrid} />
+                  <div aria-hidden="true" className={styles.orbit} />
+                  <div aria-hidden="true" className={styles.previewGlow} />
 
-                {/* Badge row */}
-                <div className="relative flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-n-6 border border-n-1/10 text-n-3">
-                    <Gamepad2 className="w-3 h-3" />
-                    {copy.badge}
-                  </span>
+                  {game.id === 63 && (
+                    <div className={styles.featureWordmark} aria-hidden="true">
+                      <span>IDIRAK</span>
+                      <strong>GAMEVERSE</strong>
+                    </div>
+                  )}
+
+                  <div className={styles.previewTopline}>
+                    <span className={styles.gameBadge} dir={dir}>
+                      <Gamepad2 aria-hidden="true" />
+                      {copy.badge}
+                    </span>
+                    <bdi className={styles.gameNumber}>
+                      GAME {String(index + 1).padStart(2, "0")}
+                    </bdi>
+                  </div>
+
                   {game.isNew && (
-                    <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-color-1/20 text-color-1 border border-color-1/30">
+                    <span className={styles.newBadge} dir={dir}>
+                      <Sparkles aria-hidden="true" />
                       {copy.new}
                     </span>
                   )}
+
+                  <div className={styles.gameIcon} aria-hidden="true">
+                    <span className={styles.iconRings} />
+                    <Icon />
+                  </div>
+
+                  <div className={styles.readySignal} dir={dir}>
+                    <span aria-hidden="true" />
+                    {copy.ready}
+                  </div>
                 </div>
 
-                {/* Icon */}
-                <div
-                  className={`relative w-14 h-14 mb-4 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center shadow-lg text-white text-xl font-bold select-none`}
-                >
-                  {initial}
-                </div>
+                <div className={styles.cardBody} dir={dir}>
+                  {game.id === 63 && (
+                    <span className={styles.featuredKicker}>
+                      <Sparkles aria-hidden="true" />
+                      {copy.featured}
+                    </span>
+                  )}
+                  <h3>{game.name[language]}</h3>
+                  <p>{game.description[language]}</p>
 
-                {/* Content */}
-                <h3 className="relative text-xl font-semibold text-n-1 mb-2 group-hover:text-color-1 transition-colors">
-                  {game.name[language]}
-                </h3>
-                <p className="relative text-sm text-n-3 leading-relaxed mb-4 flex-grow">
-                  {game.description[language]}
-                </p>
-
-                {/* CTA */}
-                <div className="relative flex items-center gap-2 text-sm font-medium text-color-1 group-hover:gap-3 transition-all">
-                  <span>{copy.play}</span>
-                  <svg
-                    className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
+                  <div className={styles.cardFooter}>
+                    <span className={styles.languageChip}>UG · EN</span>
+                    <span className={styles.playButton}>
+                      <Play aria-hidden="true" />
+                      {copy.play}
+                    </span>
+                  </div>
                 </div>
               </Link>
             );
           })}
         </div>
 
-        {/* Hub link */}
-        <div className="mt-10 flex justify-center">
-          <a
-            href="https://oyun.idirak.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-3 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-violet-500/20"
-          >
-            <Gamepad2 className="w-5 h-5" />
-            {copy.hub}
-          </a>
-        </div>
       </div>
     </Section>
   );

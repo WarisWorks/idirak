@@ -6,6 +6,7 @@ import {
   Bot,
   Brain,
   Braces,
+  CalendarDays,
   Coffee,
   CheckSquare,
   ChefHat,
@@ -17,22 +18,31 @@ import {
   Grid2x2,
   HandHelping,
   Heart,
+  Home,
   ImageIcon,
   Keyboard,
   Landmark,
+  MapPin,
   MoonStar,
   LinkIcon,
   Layout,
   Palette,
   PenTool,
   ScanHeart,
+  ScanText,
   Scissors,
+  ScrollText,
+  ShoppingBag,
   Sparkles,
+  SpellCheck,
+  Sprout,
   Sword,
   Volume2,
   FileText,
+  Zap,
   LucideIcon,
 } from "lucide-react";
+import { SOCIAL_PROFILES } from "./seo";
 
 // Types
 export type Language = "uy" | "en";
@@ -118,12 +128,6 @@ export const recording03 = "/assets/recording-03.svg";
 export const searchMd = "/assets/search-md.svg";
 export const sliders04 = "/assets/sliders-04.svg";
 
-export const discord = "/assets/collaboration/discord.png";
-export const framer = "/assets/collaboration/framer.png";
-export const photoshop = "/assets/collaboration/photoshop.png";
-export const protopie = "/assets/collaboration/protopie.png";
-export const raindrop = "/assets/collaboration/raindrop.png";
-
 export const notification2 = "/assets/notification/image-2.png";
 export const notification3 = "/assets/notification/image-3.png";
 export const notification4 = "/assets/notification/image-4.png";
@@ -153,13 +157,12 @@ export const brainwaveSymbol = "/assets/brainwave-symbol.svg";
 export const lines = "/assets/pricing/lines.svg";
 export const stars = "/assets/pricing/stars.svg";
 export const smallSphere = "/assets/4-small.png";
-export const grid = "/assets/grid.png";
 export const check = "/assets/check.svg";
-export const check2 = "/assets/check-02.svg";
 export const loading = "/assets/loading.png";
 export const notification1 = "/assets/notification/image-1.png";
 export const service1 = "/assets/services/service-1.png";
-export const service2 = "/assets/services/service-2.png";
+export const serviceBefore = "/assets/services/before.png";
+export const serviceAfter = "/assets/services/after.png";
 export const service3 = "/assets/services/service-3.mp4";
 export const heroBackground = "/assets/hero/hero-background.png";
 export const robot = "/assets/hero/robot.jpg";
@@ -170,7 +173,7 @@ export const navigation: Record<Language, NavItem[]> = {
   uy: [
     { id: "0", title: "ئىقتىدارلىرى", url: "#features" },
     { id: "1", title: "بىرلەشتۈرۈش", url: "#integrations" },
-    { id: "6", title: "ئۇلىنىش", url: "#projects" },
+    { id: "6", title: "قوراللار", url: "#projects" },
     { id: "2", title: "قوللانما", url: "#how-to-use" },
     { id: "3", title: "ئىشلىتىش", url: "#roadmap" },
     { id: "8", title: "ماقالىلەر", url: "/articles" },
@@ -179,7 +182,7 @@ export const navigation: Record<Language, NavItem[]> = {
   en: [
     { id: "0", title: "Features", url: "#features" },
     { id: "1", title: "Integrations", url: "#integrations" },
-    { id: "6", title: "Projects", url: "#projects" },
+    { id: "6", title: "Tools", url: "#projects" },
     { id: "2", title: "How It Works", url: "#how-to-use" },
     { id: "3", title: "Roadmap", url: "#roadmap" },
     { id: "8", title: "Articles", url: "/articles" },
@@ -352,6 +355,7 @@ export const roadmap: Record<Language, RoadmapItem[]> = {
         { title: "تېپىڭ", url: "https://tap.idirak.com/" },
         { title: "رېتىم", url: "https://retim.idirak.com/" },
         { title: "يىلان", url: "https://yilan.idirak.com/" },
+        { title: "مەيدان سوقۇش ئويۇنى", url: "https://meydan.idirak.com/" },
       ],
     },
     {
@@ -397,6 +401,7 @@ export const roadmap: Record<Language, RoadmapItem[]> = {
         { title: "Heads Up!", url: "https://tap.idirak.com/" },
         { title: "Image Game", url: "https://retim.idirak.com/" },
         { title: "Snake", url: "https://yilan.idirak.com/" },
+        { title: "Meydan Battle Game", url: "https://meydan.idirak.com/" },
       ],
     },
     {
@@ -420,30 +425,22 @@ export const roadmap: Record<Language, RoadmapItem[]> = {
 
 // Collaboration
 export const collabText: Record<Language, string> = {
-  uy: "ئىدراكلاشقان ۋە بىخەتەرلىكى كۈچلۈك دىتال بىلەن ھەر ساھەدىكى سۇپىلار بىلەن بىمالال بىرلەشتۈرۈپ ئىشلىتەلەيسىز،سىزنىڭ ئەڭ ياخشى خىزمەت ياردەمچىڭىز بولالايدۇ .",
-  en: "Seamlessly integrate with platforms in any industry through secure intelligent software—your most reliable teammate.",
+  uy: "خاتىرە، AI OCR، تېكىستنى ئاۋازغا ئايلاندۇرۇش، ياردەمچى ئاگېنت قۇرغۇچ ۋە AI پاراڭ — ھەممىسى ئوخشاش ئۇيغۇرچە تىل مۇھەررىكى ئۈستىگە قۇرۇلغان، شۇڭا بىر قورالدا ئۆگەنگىنىڭىز باشقىلىرىدا بىكار كەتمەيدۇ.",
+  en: "Notes, AI OCR, text-to-speech, the Yardem agent builder, and AI chat all run on the same Uyghur-language engine — what you learn in one tool carries over to the rest.",
 };
 
 export const collabContent: Record<Language, { id: string; title: string; text?: string }[]> = {
   uy: [
-    { id: "0", title: "قولاي بىرىكتۈرۈش", text: collabText.uy },
-    { id: "1", title: "ئىدراكلاشقان" },
-    { id: "2", title: "بىخەتەرلىكى كۈچلۈك" },
+    { id: "0", title: "بىر مۇھەررىك، بەش قورال", text: collabText.uy },
+    { id: "1", title: "ئۇيغۇرچىگە ئالاھىدە مۆلچەرلەنگەن" },
+    { id: "2", title: "توختىماي كېڭىيىۋاتىدۇ" },
   ],
   en: [
-    { id: "0", title: "Easy Integration", text: collabText.en },
-    { id: "1", title: "Smart" },
-    { id: "2", title: "Secure" },
+    { id: "0", title: "One engine, five tools", text: collabText.en },
+    { id: "1", title: "Purpose-built for Uyghur" },
+    { id: "2", title: "Always expanding" },
   ],
 };
-
-export const collabApps = [
-  { id: "0", title: "Discord", icon: discord, width: 48, height: 40 },
-  { id: "1", title: "Photoshop", icon: photoshop, width: 46, height: 46 },
-  { id: "2", title: "Protopie", icon: protopie, width: 46, height: 46 },
-  { id: "3", title: "Framer", icon: framer, width: 38, height: 46 },
-  { id: "4", title: "Raindrop", icon: raindrop, width: 50, height: 44 },
-];
 
 // Integrations
 export const integrations: Record<Language, Integration[]> = {
@@ -539,13 +536,94 @@ export const integrations: Record<Language, Integration[]> = {
 
 // Social links
 export const socials: Social[] = [
-  { id: "0", title: "Twitter", iconUrl: twitter, url: "https://twitter.com/uyghurai" },
-  { id: "1", title: "Instagram", iconUrl: instagram, url: "https://www.instagram.com/uyghurai" },
-  { id: "2", title: "Ko-fi", icon: Coffee, url: "https://ko-fi.com/uyghurAI" },
+  { id: "0", title: "X", iconUrl: twitter, url: SOCIAL_PROFILES.x },
+  { id: "1", title: "Instagram", iconUrl: instagram, url: SOCIAL_PROFILES.instagram },
+  { id: "2", title: "Ko-fi", icon: Coffee, url: SOCIAL_PROFILES.koFi },
 ];
 
-// Tools - Full list (51 tools)
+// Tools - Full list
 export const tools: Tool[] = [
+  {
+    id: 75,
+    name: { uy: "خەرىتە", en: "Map" },
+    description: { uy: "ئۇيغۇر ماكان خەرىتىسى ۋە ئىزدەش سۇپىسى", en: "Uyghur location map and exploration platform." },
+    url: "https://map.idirak.com/",
+    icon: MapPin,
+    category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
+    isNew: true,
+  },
+  {
+    id: 74,
+    name: { uy: "ئىشىك", en: "Doors" },
+    description: { uy: "ئىشىك لايىھە ۋە تاللاش سۇپىسى", en: "Door design and selection platform." },
+    url: "https://doors.idirak.com/",
+    icon: Home,
+    category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
+    isNew: true,
+  },
+  {
+    id: 73,
+    name: { uy: "مودا", en: "Fashion" },
+    description: { uy: "ئۇيغۇر كىيىم-كېچەك ۋە مودا سۇپىسى", en: "Uyghur fashion and clothing platform." },
+    url: "https://fashion.idirak.com/",
+    icon: ShoppingBag,
+    category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
+    isNew: true,
+  },
+  {
+    id: 72,
+    name: { uy: "ئېلىپبە", en: "Elipbe" },
+    description: { uy: "ئۇيغۇر ئېلىپبەسىنى ئۆگىنىش ۋە مەشىق قىلىش سۇپىسى", en: "Uyghur alphabet learning and practice platform." },
+    url: "https://elipbe.idirak.com/",
+    icon: Keyboard,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 71,
+    name: { uy: "ياردەمچى ئورلاشتۇرغۇچ", en: "Yardem" },
+    description: { uy: "AI ئاگېنت ئىش ئېقىمى قۇرۇش ۋە ئورلاشتۇرۇش سۇپىسى. ئاگېنتلارنى سۆرەپ قويۇش ئارقىلىق بىرلەشتۈرۈڭ.", en: "Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks." },
+    url: "https://yardem.idirak.com/",
+    icon: Bot,
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
+    isNew: true,
+  },
+  {
+    id: 70,
+    name: { uy: "سۈنئىي ئەقىل مودېلى", en: "AI Model" },
+    description: { uy: "ئۇيغۇرچە سۈنئىي ئەقىل مودېللىرىنى سىناپ بېقىڭ ۋە ئۆزىڭىزنىڭ ئىشلىتىشىگە ماسلاشتۇرۇڭ.", en: "Explore and interact with Uyghur AI models." },
+    url: "https://model.idirak.com/",
+    icon: Brain,
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
+    isNew: true,
+  },
+  {
+    id: 69,
+    name: { uy: "ئۇيغۇرچە كالېندار", en: "Uyghur Calendar" },
+    description: { uy: "ئۇيغۇرچە كالېندار ئارقىلىق پىلانلىرىڭىزنى باشقۇرۇڭ. ئاي، ھەپتە، كۈن كۆرۈنۈشلىرى بار.", en: "Manage your schedule with the Uyghur calendar. Includes month, week and day views." },
+    url: "https://calendar.idirak.com/",
+    icon: CalendarDays,
+    category: { key: "productivity", label: { uy: "ئىشلەتكۈچلۈك", en: "Productivity" } },
+    isNew: true,
+  },
+  {
+    id: 68,
+    name: { uy: "OCR - تېكىست ئاجرىتىش", en: "AI OCR" },
+    description: { uy: "سۈنئىي ئەقىل ئارقىلىق رەسىم ۋە PDF دىن تېكىست ئاجرىتىش. 18 دىن ئارتۇق تىلنى قوللايدۇ.", en: "Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur." },
+    url: "https://aiocr.idirak.com/",
+    icon: ScanText,
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
+    isNew: true,
+  },
+  {
+    id: 67,
+    name: { uy: "ماكانىم", en: "Makanim" },
+    description: { uy: "ئەقلىي ئۆي سىستېمىسى - ھاۋا، بىخەتەرلىك، يورۇقلۇق ۋە ئېنېرگىيە باشقۇرۇش", en: "Smart home system - climate, security, lighting & energy management." },
+    url: "https://makanim.idirak.com/",
+    icon: Home,
+    category: { key: "smarthome", label: { uy: "ئەقلىي ئۆي", en: "Smart Home" } },
+    isNew: true,
+  },
   {
     id: 47,
     name: { uy: "ئىسلام", en: "Islam" },
@@ -591,9 +669,10 @@ export const tools: Tool[] = [
     id: 4,
     name: { uy: "پىلانىتلار تور بېتى", en: "Planets Explorer" },
     description: { uy: "پىلانىتلار ھەققىدە مەلۇمات بېتى", en: "Discover information about planets." },
-    url: "https://planit.tilim.net/",
+    url: "https://planit.idirak.com/",
     icon: CheckSquare,
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
+    isNew: true,
   },
   {
     id: 5,
@@ -1086,7 +1165,7 @@ export const tools: Tool[] = [
   {
     id: 65,
     name: { uy: "قەھرىمانلار", en: "Heroes" },
-    description: { uy: "ئۇيغۇر قەھرىمانلىرى ۋە تارىخىي شەخسلەر", en: "Uyghur heroes and historical figures." },
+    description: { uy: "ئويغانغان زىمىن تور ئويۇنى تەشۋىقات بېتى", en: "Awakened Land online game promotional page." },
     url: "https://heroes.idirak.com/",
     icon: Sword,
     category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
@@ -1101,5 +1180,160 @@ export const tools: Tool[] = [
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
     isNew: true,
   },
+  {
+    id: 76,
+    name: { uy: "مەيدان سوقۇش ئويۇنى", en: "Meydan Battle Game" },
+    description: {
+      uy: "ئۈچ قەۋەتلىك يىپەك شەھەرچىسىدىكى رەڭ مۇسابىقىسى",
+      en: "A colorful battle in a three-level Silk City.",
+    },
+    url: "https://meydan.idirak.com/",
+    icon: Sword,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
+    isNew: true,
+  },
+  {
+    id: 77,
+    name: { uy: "موتور ئويۇنى", en: "Motor Game" },
+    description: {
+      uy: "قىزىقارلىق موتور مۇسابىقە ئويۇنى",
+      en: "An exciting motor racing game.",
+    },
+    url: "https://motor-game.idirak.com/",
+    icon: Gauge,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
+    isNew: true,
+  },
+  {
+    id: 78,
+    name: { uy: "ئاناتومىيە دەرىسخانىسى", en: "Anatomy Studio" },
+    description: {
+      uy: "يۈرەك، مېڭە، ئۆپكە قاتارلىق ئەزالارنىڭ تەپسىلىي 3D ئۈلگىلىرى ئارقىلىق ئاناتومىيەنى رەسسامدەك ئۆگىنىڭ.",
+      en: "Learn anatomy like an artist with detailed, interactive 3D models of the heart, brain, lungs, and more.",
+    },
+    url: "https://anatomy.idirak.com/",
+    icon: ScanHeart,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 79,
+    name: { uy: "بۈلبۈلباغ", en: "Bulbulbagh" },
+    description: {
+      uy: "قەشقەردىن ئىلھاملانغان قولدا سىزىلغان 3D ئۇيغۇر ۋاھە شەھىرىنى ئارىلاڭ، ھەقىقىي ئۇيغۇرچە سۆزلەرنى ئۆگىنىڭ ۋە ئىدراك مۇنارىغا چىقىڭ.",
+      en: "Explore a hand-painted 3D Uyghur oasis town inspired by Kashgar, learn real Uyghur words, and climb the Idirak Tower.",
+    },
+    url: "https://bulbulbagh.idirak.com/",
+    icon: MapPin,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
+    isNew: true,
+  },
+  {
+    id: 80,
+    name: { uy: "توك يولى", en: "Circuitz" },
+    description: {
+      uy: "ئېلېكتر توك تىزمىسىنى قول بىلەن سىزىپ، ئويناپ تۇرۇپ ئۆگىنىدىغان ئۆز-ئارا تەسىرلىشىدىغان لابوراتورىيە.",
+      en: "An interactive circuit-drawing lab that teaches electrical circuits by playing, in Uyghur.",
+    },
+    url: "https://tokyoli.idirak.com/",
+    icon: Zap,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 81,
+    name: { uy: "بېتىم", en: "Betim" },
+    description: {
+      uy: "سۈنئىي ئەقىل بىلەن نەچچە سېكۇنتتا سۈپەتلىك ئۇيغۇرچە تور بەتلىرىنى قۇرۇڭ، جانلىق كۆرۈڭ ۋە تەييار قېلىپلاردىن باشلاڭ.",
+      en: "Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.",
+    },
+    url: "https://betim.idirak.com/",
+    icon: Layout,
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
+    isNew: true,
+  },
+  {
+    id: 82,
+    name: { uy: "ئۇيغۇر سىزما دەپتىرى", en: "Uyghur Coloring Book" },
+    description: {
+      uy: "قەشقەردىن تەڭرىتاغقىچە سوزۇلغان 25 سۇلۇق بوياق سىزمىسى ئارقىلىق ئۇيغۇر مەدەنىيىتى، تارىخى، شەھەرلىرى ۋە ھۈنەرلىرىنى بايقاڭ.",
+      en: "Discover Uyghur culture, history, cities, and crafts through 25 line-art illustrations stretching from Kashgar to the Tianshan.",
+    },
+    url: "https://sizma.idirak.com/",
+    icon: Palette,
+    category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
+    isNew: true,
+  },
+  {
+    id: 83,
+    name: { uy: "مېمار", en: "Mimar" },
+    description: {
+      uy: "ئۇيغۇر مېمارچىلىقىنىڭ ئۈچ ئۆلچەملىك ئاتلىسى. سەككىز ئىمارەتنى ئايلاندۇرۇپ كۆرۈڭ، ھەر بىر بۆلىكىنى ئوقۇڭ.",
+      en: "A 3D atlas of Uyghur architecture — rotate eight buildings and read about each part.",
+    },
+    url: "https://mimar.idirak.com/",
+    icon: Landmark,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 84,
+    name: { uy: "چىن تۆمۈر باتۇر", en: "Chin Tömür Batur" },
+    description: {
+      uy: "ئۇيغۇر رىۋايىتىدىكى قەھرىمان چىن تۆمۈر باتۇر ۋە ئۇنىڭ ئېتى بىلەن ئۇيغۇر بىناكارلىقىدىن ئىلھاملانغان رەڭدار بوستان ھويلىسىدا قىزىقارلىق ئۈچ ئۆلچەملىك سەپەرگە چىقىڭ.",
+      en: "Join the legendary Uyghur hero Chin Tömür Batur and his horse on an exciting 3D journey through a colorful garden courtyard inspired by Uyghur architecture.",
+    },
+    url: "https://batur.idirak.com/",
+    icon: Sword,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
+    isNew: true,
+  },
+  {
+    id: 85,
+    name: { uy: "ئىملا", en: "Imla" },
+    description: {
+      uy: "ئۇيغۇرچە تېكىستتىكى ئىملا خاتالىرىنى تېز ۋە بىخەتەر تەكشۈرۈڭ.",
+      en: "Quickly and safely check spelling errors in Uyghur text.",
+    },
+    url: "https://imla.idirak.com/",
+    icon: SpellCheck,
+    category: { key: "language", label: { uy: "تىل", en: "Language" } },
+    isNew: true,
+  },
+  {
+    id: 86,
+    name: { uy: "قۇتادغۇبىلىك", en: "Qutadghu Bilig" },
+    description: {
+      uy: "قۇتادغۇبىلىكتىن ئېلىنغان دانالىق بايتلىرىنى پادىشاھلىق خەت-چېكىت ئارخىۋى شەكلىدە ئوقۇپ سەيلە قىلىڭ.",
+      en: "Explore verses of wisdom from the classic 11th-century Qutadghu Bilig, presented as an interactive royal letter archive.",
+    },
+    url: "https://bilik.idirak.com/",
+    icon: ScrollText,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 87,
+    name: { uy: "ئۇيغۇرچە ئىسىملار لۇغىتى", en: "Uyghur Names Dictionary" },
+    description: {
+      uy: "7132 ئۇيغۇرچە ئىسىمنىڭ مەنىسى، باشقا شەكىللىرى ۋە كېلىپ چىقىشىنى ئىزدەڭ.",
+      en: "Search 7,132 Uyghur names and explore their meanings, variants, and origins.",
+    },
+    url: "https://isim.idirak.com/",
+    icon: BookMarked,
+    category: { key: "language", label: { uy: "تىل", en: "Language" } },
+    isNew: true,
+  },
+  {
+    id: 88,
+    name: { uy: "ئۇرۇق ئاتلىسى", en: "Seed Atlas" },
+    description: {
+      uy: "سەككىز ئاساسىي زىرائەتنىڭ ئۇرۇق قۇرۇلۇشى، ساقلاش توقۇلمىسى، تۆرەلمىسى، بىخلىنىشى ۋە جۇغراپىيەسىنى 3D شەكىلدە ئۆگىنىڭ.",
+      en: "Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.",
+    },
+    url: "https://seeds.idirak.com/",
+    icon: Sprout,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
 ];
-
