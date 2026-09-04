@@ -556,5 +556,59 @@
     "icon": "brain",
     "date": "2026-06",
     "image": "/articles/images/model-tuning-art.webp"
+  },
+  {
+    "id": "openai-gpt-6-astra",
+    "title": {
+      "uy": "GPT-6 Astra — OpenAI نىڭ يېڭى ئەۋلاد مودېللىرى",
+      "en": "GPT-6 Astra — OpenAI's New Model Generation"
+    },
+    "description": {
+      "uy": "GPT-6 Astra، GPT-5.6 Sol، Terra ۋە Luna مودېللىرىنىڭ ئىقتىدارى، باھاسى ۋە ئۆلچەم نەتىجىلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to GPT-6 Astra, GPT-5.6 Sol, Terra and Luna — capabilities, pricing and benchmarks"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/openai.svg",
+    "date": "2026-09"
+  },
+  {
+    "id": "claude-fable-mythos-5-1",
+    "title": {
+      "uy": "Claude Fable 5.1 ۋە Mythos 5.1 — Anthropic نىڭ يېڭى مودېللىرى",
+      "en": "Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models"
+    },
+    "description": {
+      "uy": "Claude Fable 5.1، Mythos 5.1 ۋە Fable 5 نىڭ ئىقتىدارى، باھاسى، effort دەرىجىلىرى ۋە ئۆلچەم نەتىجىلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
+      "en": "Complete Uyghur guide to Claude Fable 5.1, Mythos 5.1 and Fable 5 — capabilities, pricing, effort levels and benchmarks"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/claude-color.svg",
+    "date": "2026-09"
+  },
+  {
+    "id": "ai-models-2026-comparison",
+    "title": {
+      "uy": "2026-يىلىدىكى ئالدىنقى AI مودېللىرى — تولۇق سېلىشتۇرما",
+      "en": "Frontier AI Models of 2026 — Full Comparison"
+    },
+    "description": {
+      "uy": "GPT-6 Astra، Claude Fable 5.1، Opus 5 ۋە Gemini 3.8 Flash نىڭ ئۆلچەم نەتىجىسى، باھاسى ۋە context كۆزنىكى بىر جەدۋەلدە",
+      "en": "GPT-6 Astra, Claude Fable 5.1, Opus 5 and Gemini 3.8 Flash compared on benchmarks, pricing and context windows"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "image": "/articles/images/model-tuning-art.webp",
+    "date": "2026-09"
   }
 ]
