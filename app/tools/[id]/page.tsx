@@ -4,8 +4,25 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
 import { getCategoryLabel } from "@/lib/categories";
-import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
+import {
+  DEFAULT_HOMEPAGE_URL,
+  absoluteUrl,
+  faqPageJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
+import { toolGuides } from "@/lib/tools/content";
+import { articleIdsForTool } from "@/lib/tools/related";
+import articleIndex from "@/public/articles/index.json";
 import ToolView from "./ToolView";
+
+interface ArticleLinkData {
+  id: string;
+  title: { uy: string; en: string };
+  description: { uy: string; en: string };
+  category: { uy: string; en: string };
+}
+
+const articles = articleIndex as ArticleLinkData[];
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -20,13 +37,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tool = tools.find((t) => String(t.id) === id);
   if (!tool) return {};
 
-  const title = `${tool.name.en} — ${tool.name.uy} | Idirak`;
-  const description = `${tool.description.en} ${tool.description.uy}`;
+  const guide = toolGuides[tool.id];
+
+  // Uyghur leads, matching the article pages: the reader these pages are for
+  // types their query in Uyghur, and a match late in the string is worth less
+  // than a match at the front. English stays so the page keeps its English
+  // reach. The URL is untouched — only the text of the tags changes.
+  // The root layout's title template already appends " | Idirak", and this
+  // segment has no layout of its own to stop it, so the brand must NOT be
+  // repeated here — doing so rendered "… | Idirak | Idirak" on all 88 pages.
+  // og:title and twitter:title are not templated, so they carry it explicitly.
+  const title = `${tool.name.uy} — ${tool.name.en}`;
+  const socialTitle = `${title} | Idirak`;
+  const description = guide
+    ? `${guide.what} ${tool.description.en}`
+    : `${tool.description.uy} ${tool.description.en}`;
   const url = absoluteUrl(`/tools/${id}`);
+  const categoryLabel = getCategoryLabel(tool.category.key, tool.category.label);
+
+  const keywords = [
+    ...(guide?.keywords ?? []),
+    tool.name.uy,
+    tool.name.en,
+    categoryLabel.uy,
+    categoryLabel.en,
+    "Idirak",
+    "ئىدراك",
+    "Uyghur AI",
+    "ئۇيغۇرچە AI",
+  ].filter((keyword, index, all) => all.indexOf(keyword) === index);
 
   return {
     title,
     description,
+    keywords,
     alternates: { canonical: url },
     robots: {
       index: true,
@@ -38,15 +82,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // twitter:image alike, and naming images here would override it and send
     // every project back to the one shared file.
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url,
       siteName: "Idirak",
       type: "website",
+      locale: "ug_CN",
+      alternateLocale: ["en_US"],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      site: "@uyghurai",
+      creator: "@uyghurai",
+      title: socialTitle,
       description,
     },
   };
@@ -88,6 +136,14 @@ export default async function ToolPage({ params }: Props) {
     .map(serialize);
 
   const toolData = serialize(tool);
+  const guide = toolGuides[tool.id] ?? null;
+  const faq = guide?.faq ?? [];
+
+  // Resolved here rather than in the client component so the links are in the
+  // server-rendered HTML, which is the only version a crawler reads.
+  const relatedArticles = articleIdsForTool(tool.id)
+    .map((articleId) => articles.find((entry) => entry.id === articleId))
+    .filter((entry): entry is ArticleLinkData => Boolean(entry));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -99,6 +155,8 @@ export default async function ToolPage({ params }: Props) {
     applicationCategory: getCategoryLabel(tool.category.key, tool.category.label)
       .en,
     operatingSystem: "Web",
+    inLanguage: ["ug", "en"],
+    keywords: guide?.keywords ? [...guide.keywords] : undefined,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     isPartOf: {
       "@type": "WebSite",
@@ -137,20 +195,35 @@ export default async function ToolPage({ params }: Props) {
     ],
   };
 
+  // Only tools whose guide carries FAQ entries publish FAQ markup, and those are
+  // exactly the tools whose page renders them.
+  const faqLd = faqPageJsonLd(absoluteUrl(`/tools/${id}`), faq);
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
       />
+      {faqLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
+        />
+      ) : null}
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
         <main>
-          <ToolView tool={toolData} related={related} />
+          <ToolView
+            tool={toolData}
+            related={related}
+            guide={guide}
+            relatedArticles={relatedArticles}
+          />
         </main>
         <Footer />
       </div>

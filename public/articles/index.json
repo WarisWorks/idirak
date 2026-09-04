@@ -664,5 +664,147 @@
       "best AI model for coding 2026",
       "LLM pricing comparison 2026"
     ]
+  },
+  {
+    "id": "uyghur-ai-glossary",
+    "title": {
+      "uy": "ئۇيغۇرچە AI ئاتالغۇلار لۇغىتى",
+      "en": "Uyghur AI Terminology Glossary"
+    },
+    "description": {
+      "uy": "سۈنئىي ئىدراك ئاتالغۇلىرىنىڭ ئىنگلىزچىسى، ئۇيغۇرچە قارشىلىقى ۋە چۈشەندۈرۈشى — 70 تىن ئارتۇق ئاتالغۇ بىر لۇغەتتە",
+      "en": "70+ AI terms with their English form, recommended Uyghur equivalent and a plain explanation"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "book",
+    "keywords": [
+      "AI ئاتالغۇلىرى",
+      "ئۇيغۇرچە AI لۇغەت",
+      "LLM نېمە",
+      "token نېمە",
+      "embedding ئۇيغۇرچە",
+      "سۈنئىي ئىدراك ئاتالغۇ",
+      "AI atalghuliri",
+      "Uyghur AI glossary",
+      "AI terms in Uyghur",
+      "machine learning terms Uyghur"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "speech-ai-asr-tts",
+    "title": {
+      "uy": "ئاۋاز AI — ASR ۋە TTS تولۇق قوللانما",
+      "en": "Speech AI — Complete Guide to ASR and TTS"
+    },
+    "description": {
+      "uy": "ئاۋاز تونۇش (ASR) ۋە ئاۋاز ھاسىللاش (TTS) قانداق ئىشلەيدۇ، ئۇيغۇرچە ئۈچۈن قىيىنچىلىقى نېمە ۋە نەتىجىنى قانداق ياخشىلاش",
+      "en": "How speech recognition and speech synthesis work, why Uyghur is hard, and how to improve results"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "zap",
+    "keywords": [
+      "ئاۋاز تونۇش",
+      "ئاۋازنى تېكىستكە",
+      "تېكىستنى ئاۋازغا",
+      "ASR ئۇيغۇرچە",
+      "TTS ئۇيغۇرچە",
+      "Whisper ئۇيغۇرچە",
+      "awaz tonush",
+      "Uyghur speech recognition",
+      "Uyghur text to speech",
+      "Uyghur ASR TTS"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "ocr-text-recognition",
+    "title": {
+      "uy": "OCR ۋە تېكىست تونۇش — ئەرەب يېزىقىدىكى ئالاھىدىلىك",
+      "en": "OCR and Text Recognition — The Arabic-Script Challenge"
+    },
+    "description": {
+      "uy": "OCR قانداق ئىشلەيدۇ، ئۇيغۇر يېزىقىنى تونۇش نېمە ئۈچۈن قىيىن ۋە سكان سۈپىتىنى قانداق ياخشىلاش",
+      "en": "How OCR works, why Uyghur Arabic script is hard to recognise, and how to get cleaner scans"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "smartphone",
+    "keywords": [
+      "OCR نېمە",
+      "ئۇيغۇرچە OCR",
+      "رەسىمدىن تېكىست",
+      "PDF دىن تېكىست",
+      "تېكىست تونۇش",
+      "OCR néme",
+      "Uyghur OCR",
+      "Arabic script OCR",
+      "extract Uyghur text"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "uyghur-nlp-low-resource",
+    "title": {
+      "uy": "ئۇيغۇر تىلى ۋە AI — تۆۋەن مەنبەلىك تىل مەسىلىسى",
+      "en": "Uyghur and AI — The Low-Resource Language Problem"
+    },
+    "description": {
+      "uy": "AI نېمە ئۈچۈن ئۇيغۇرچىدە ئاجىز ئىشلەيدۇ: بەلگىگە ئايرىش، يېزىق، ئىملا ۋە ئۆلچەم مەسىلىسى ھەم قىلغىلى بولىدىغان ئىشلار",
+      "en": "Why AI performs worse in Uyghur — tokenization, script, spelling and evaluation — and what can be done"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "keywords": [
+      "ئۇيغۇرچە AI نېمە ئۈچۈن ئاجىز",
+      "تۆۋەن مەنبەلىك تىل",
+      "ئۇيغۇرچە تەرجىمە خاتالىقى",
+      "tokenization ئۇيغۇرچە",
+      "Uyghur NLP",
+      "low-resource language AI",
+      "Uyghur tokenization",
+      "Uyghur language technology"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "ai-image-video-generation",
+    "title": {
+      "uy": "AI بىلەن رەسىم ۋە سىن ھاسىللاش",
+      "en": "AI Image and Video Generation"
+    },
+    "description": {
+      "uy": "تارقىلىش مودېلى قانداق ئىشلەيدۇ، Veo، Kling، Midjourney قاتارلىق مودېللار ۋە ياخشى تەلەپ يېزىش ئۇسۇلى",
+      "en": "How diffusion models work, the current image and video models, and how to write prompts that land"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "keywords": [
+      "AI رەسىم ھاسىللاش",
+      "AI سىن ھاسىللاش",
+      "Midjourney ئۇيغۇرچە",
+      "Veo 3.1",
+      "Kling 3.0",
+      "prompt يېزىش",
+      "AI resim hasillash",
+      "AI image generation Uyghur",
+      "AI video generation 2026",
+      "diffusion model Uyghur"
+    ],
+    "date": "2026-09"
   }
 ]
