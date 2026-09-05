@@ -23,6 +23,7 @@ const navigation = {
   uy: [
     { title: "خىزمەت بوشلۇقى", url: "/workspace" },
     { title: "مەھسۇلاتلار", url: "#products" },
+    { title: "ئاساسلىق تۈرلەر", url: "#integrations" },
     { title: "مودېللار", url: "#models" },
     { title: "ئاچقۇچىلار", url: "#ecosystem" },
     { title: "تەتقىقات", url: "#research" },
@@ -32,6 +33,7 @@ const navigation = {
   en: [
     { title: "Workspace", url: "/workspace" },
     { title: "Products", url: "#products" },
+    { title: "Core projects", url: "#integrations" },
     { title: "Models", url: "#models" },
     { title: "Developers", url: "#ecosystem" },
     { title: "Research", url: "#research" },

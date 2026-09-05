@@ -283,7 +283,7 @@ export default function LocalizedHomePage({
           <Roadmap />
           <div id="community">
             <Testimonials />
-            <Newsletter />
+            <Newsletter projectCount={tools.length} />
           </div>
         </main>
 

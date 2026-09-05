@@ -1,0 +1,187 @@
+.section {
+  --card-accent: var(--accent-violet);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+  isolation: isolate;
+}
+
+.connections { display: none; }
+.toolPosition { position: relative; z-index: 2; min-width: 0; }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 11.25rem;
+  overflow: hidden;
+  border: 1px solid rgb(var(--n-1) / 0.1);
+  border-radius: 1.2rem;
+  background: linear-gradient(145deg, rgb(var(--n-7) / 0.98), rgb(var(--n-8) / 0.96));
+  padding: 1.1rem;
+  box-shadow: 0 20px 55px rgb(0 0 0 / 0.1);
+  transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--card-accent) / 0.4), transparent);
+  content: "";
+}
+
+.cardSpotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgb(var(--card-accent) / 0.08), transparent 75%);
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.cardPulse {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(var(--accent-violet) / 0.55);
+  border-radius: inherit;
+  background: radial-gradient(120px 90px at var(--arrival-x) 50%, rgb(var(--accent-violet) / 0.18), transparent 75%);
+  box-shadow: inset 0 0 18px rgb(var(--accent-violet) / 0.07);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid rgb(var(--accent-violet));
+  outline-offset: 4px;
+  border-color: rgb(var(--card-accent) / 0.4);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgb(var(--card-accent) / 0.36);
+    box-shadow: 0 20px 50px rgb(var(--card-accent) / 0.1);
+  }
+  .card:hover .cardSpotlight { opacity: 1; }
+}
+
+.icon {
+  display: inline-flex;
+  width: 2.6rem;
+  height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgb(var(--accent-violet) / 0.25);
+  border-radius: 0.8rem;
+  color: rgb(var(--accent-violet));
+  background: rgb(var(--accent-violet) / 0.1);
+  box-shadow: 0 0 18px rgb(var(--accent-violet) / 0.08);
+}
+
+.cardLink { color: rgb(var(--accent-violet)); }
+
+.coreShell {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+.core {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(var(--n-1) / 0.12);
+  border-radius: 1.8rem;
+  padding: 2rem;
+  background: linear-gradient(145deg, rgb(var(--n-7) / 0.98), rgb(var(--n-8) / 0.97));
+  text-align: center;
+  box-shadow: 0 32px 90px rgb(0 0 0 / 0.15);
+  transition: border-color 400ms ease, box-shadow 400ms ease;
+}
+
+.coreWash {
+  position: absolute;
+  inset: -18%;
+  background: radial-gradient(ellipse at 50% 42%, rgb(var(--accent-violet) / 0.2), rgb(var(--accent-violet) / 0.08) 38%, rgb(54 216 255 / 0.045) 58%, transparent 74%);
+  animation: breathe 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.brain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  margin-inline: auto;
+  border: 1px solid rgb(var(--accent-violet) / 0.3);
+  border-radius: 50%;
+  color: rgb(var(--accent-violet));
+  background: linear-gradient(135deg, rgb(var(--accent-violet) / 0.12), rgb(var(--n-8)) 55%, rgb(54 216 255 / 0.06));
+  box-shadow: 0 0 36px rgb(var(--accent-violet) / 0.14);
+}
+
+.connectionCount {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: rgb(var(--n-4));
+}
+
+.core .coreButton { margin-top: 1.5rem; }
+
+.stage[data-active="true"] .core {
+  border-color: rgb(var(--accent-violet) / 0.28);
+  box-shadow: 0 32px 90px rgb(0 0 0 / 0.15), 0 0 35px rgb(var(--accent-violet) / 0.06);
+}
+
+.mobileLink {
+  grid-column: 1 / -1;
+  width: 1px;
+  height: 2rem;
+  margin: -0.5rem auto;
+  background: linear-gradient(rgb(var(--accent-violet) / 0.35), transparent);
+}
+
+@media (min-width: 640px) {
+  .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1280px) {
+  .stage { display: block; min-height: 63rem; margin-top: 4rem; }
+  .connections { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .coreShell { position: absolute; top: 50%; left: 50%; width: 22rem; transform: translate(-50%, -50%); }
+  .toolPosition { position: absolute; top: calc(var(--row) * 25%); width: 20rem; }
+  .toolPosition[data-side="left"] { left: 0; }
+  .toolPosition[data-side="right"] { right: 0; }
+  .toolPosition[data-side="left"][data-inset="true"] { left: 0.75rem; }
+  .toolPosition[data-side="right"][data-inset="true"] { right: 0.75rem; }
+  .mobileLink { display: none; }
+}
+
+.stage[data-running="false"] .coreWash { animation-play-state: paused; }
+.stage[data-running="false"] .cardPulse { display: none; }
+
+@media (max-width: 1279px) {
+  .cardPulse { display: none; }
+}
+
+@keyframes breathe {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation: none !important; transition: none !important; }
+  .card:hover { transform: none; }
+  .cardSpotlight, .cardPulse { display: none; }
+}

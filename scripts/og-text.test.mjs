@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { loadTypeScript } from "./lib/load-typescript.mjs";
 
-import {
+const {
   baseDirection,
   containsArabicScript,
   orderForSatori,
   uyghurNameFontSize,
-} from "../lib/og-text.ts";
+} = await loadTypeScript(new URL("../lib/og-text.ts", import.meta.url));
 
 test("a single Uyghur word is unchanged", () => {
   assert.equal(orderForSatori("خەرىتە"), "خەرىتە");

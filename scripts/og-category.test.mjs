@@ -3,16 +3,19 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { orderForSatori, uyghurNameFontSize } from "../lib/og-text.ts";
-import {
-  OG_CARD_DESIGN_VERSION,
-  ogCardVersion,
-} from "../lib/og-card-version.ts";
+import { loadTypeScript } from "./lib/load-typescript.mjs";
 import { readProjectCatalogue } from "./lib/project-data.mjs";
 import {
   fingerprintCardDesign,
   readRecordedDesignVersion,
 } from "./lib/og-card-fingerprint.mjs";
+
+const { orderForSatori, uyghurNameFontSize } = await loadTypeScript(
+  new URL("../lib/og-text.ts", import.meta.url),
+);
+const { OG_CARD_DESIGN_VERSION, ogCardVersion } = await loadTypeScript(
+  new URL("../lib/og-card-version.ts", import.meta.url),
+);
 
 /**
  * Category cards are derived from the same registry as the project cards, so

@@ -59,14 +59,20 @@ const canonicalArticleRedirects = articleIndex.flatMap(({ id }) => {
   ];
 });
 
+// Keep indexed directory links working when a project's hostname changes.
+const legacyToolSlugs: Partial<Record<number, readonly string[]>> = {
+  15: ["uyghur-scholar"],
+};
+
 const canonicalToolRedirects = projectRegistry.flatMap(
   ({ id, slug, directoryPath }) => {
     const destination = canonicalUrl(directoryPath);
-    const slugPaths = [
-      `/tools/${slug}`,
-      `/projects/${slug}`,
-      `/tool/${slug}`,
-    ] as const;
+    const slugs = new Set([slug, ...(legacyToolSlugs[id] ?? [])]);
+    const slugPaths = [...slugs].flatMap((projectSlug) => [
+      `/tools/${projectSlug}`,
+      `/projects/${projectSlug}`,
+      `/tool/${projectSlug}`,
+    ]);
 
     return [
       ...slugPaths.flatMap((source) => [

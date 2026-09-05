@@ -4,6 +4,7 @@ import {
   NewsletterConfigurationError,
   type NewsletterConfig,
 } from "@/lib/newsletter/config";
+import { getNewsletterWelcomeEmail } from "@/lib/newsletter/welcome-content";
 
 export const runtime = "nodejs";
 
@@ -15,6 +16,11 @@ const ALLOWED_PRODUCTION_ORIGINS = new Set([
 
 type ResendOperation = {
   error: ErrorResponse | null;
+};
+
+type SubscriptionResult = {
+  contactId: string;
+  shouldSendWelcome: boolean;
 };
 
 function jsonResponse(
@@ -85,12 +91,13 @@ async function subscribeContact(
   resend: Resend,
   config: NewsletterConfig,
   email: string
-) {
+): Promise<SubscriptionResult> {
   const existing = await resend.contacts.get({ email });
 
   if (existing.data) {
+    const shouldSendWelcome = existing.data.unsubscribed;
     await refreshExistingContact(resend, config, existing.data.id);
-    return;
+    return { contactId: existing.data.id, shouldSendWelcome };
   }
 
   if (existing.error?.statusCode !== 404) {
@@ -109,7 +116,7 @@ async function subscribeContact(
   });
 
   if (!created.error) {
-    return;
+    return { contactId: created.data.id, shouldSendWelcome: true };
   }
 
   // Two simultaneous submissions can both miss the first lookup. Re-check so
@@ -117,10 +124,33 @@ async function subscribeContact(
   const racedContact = await resend.contacts.get({ email });
   if (racedContact.data) {
     await refreshExistingContact(resend, config, racedContact.data.id);
-    return;
+    return { contactId: racedContact.data.id, shouldSendWelcome: false };
   }
 
   throwProviderError("Create contact", created.error);
+}
+
+async function sendWelcomeEmail(
+  resend: Resend,
+  config: NewsletterConfig,
+  email: string,
+  contactId: string,
+) {
+  const welcome = getNewsletterWelcomeEmail();
+  const sent = await resend.emails.send(
+    {
+      from: config.from,
+      to: email,
+      subject: welcome.subject,
+      html: welcome.html,
+      text: welcome.text,
+      ...(config.replyTo ? { replyTo: config.replyTo } : {}),
+      ...(config.topicId ? { topicId: config.topicId } : {}),
+    },
+    { idempotencyKey: `newsletter-welcome/${contactId}` },
+  );
+
+  assertProviderSuccess("Send welcome email", sent);
 }
 
 function hasAllowedOrigin(request: Request) {
@@ -173,7 +203,23 @@ export async function POST(request: Request) {
   try {
     const config = getNewsletterConfig();
     const resend = new Resend(config.apiKey);
-    await subscribeContact(resend, config, email);
+    const subscription = await subscribeContact(resend, config, email);
+
+    if (subscription.shouldSendWelcome) {
+      try {
+        await sendWelcomeEmail(
+          resend,
+          config,
+          email,
+          subscription.contactId,
+        );
+      } catch (error) {
+        // The contact is already subscribed, so a welcome-email outage should
+        // not make the form claim that the subscription itself failed.
+        console.error("Newsletter welcome email failed", error);
+      }
+    }
+
     return jsonResponse({ ok: true });
   } catch (error) {
     if (error instanceof NewsletterConfigurationError) {
