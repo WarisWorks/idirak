@@ -1,100 +1,54 @@
 "use client";
 
-import { ArrowUpRight, Network, RadioTower } from "lucide-react";
-import Heading from "@/components/ui/Heading";
-import Section from "@/components/ui/Section";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import PricingList from "./PricingList";
 import styles from "./Pricing.module.css";
 
-const pricingCopy = {
+const sectionCopy = {
   uy: {
-    tag: "قوراللىرىڭىز بىلەن بىللە ئىشلىتىڭ",
-    title: "خاتىرە، تەگسىز ۋە تەگلىكلەرگە ئۇلىنىدۇ",
-    text: "ئىدراك قوراللىرى ئارىسىدا تېز يۆتكىلىپ، خاتىرە، رەسىم ۋە ئىجادىي خىزمەتلىرىڭىزنى بىر يەردىن باشقۇرۇڭ.",
-    system: "ئۇلىنىش كونترول مەركىزى",
-    online: "ھەممىسى ئاكتىپ",
-    routes: "3 ئۇلىنىش لىنىيەسى تەييار",
-    link: "بارلىق قوراللارنى كۆرۈڭ",
-    ports: ["خاتىرە", "تەگسىز", "تەگلىك"],
+    tag: "ئاساسلىق تۈرلەر",
+    title: "ئۇيغۇرچە ئىشلىرىڭىزنى مۇشۇ يەردىن باشلاڭ.",
+    text: "ھۆججەتتىن تېكىست ئېلىڭ، يازمىنى ئاۋازغا ئايلاندۇرۇڭ، تور بەت ياكى AI ئىش ئېقىمى قۇرۇڭ.",
+    footer: "كېيىنكى ئىدىيەڭىز ئۈچۈن مۇۋاپىق قورالنى تېپىڭ.",
+    all: "بارلىق قوراللارنى كۆرۈش",
   },
   en: {
-    tag: "Works with your tools",
-    title: "Connect to Memory, Borderless, Wallpapers and more",
-    text: "Move quickly between Idirak tools and manage notes, images, and creative work from one connected system.",
-    system: "Integration control bus",
-    online: "All systems active",
-    routes: "3 connection routes ready",
-    link: "Explore all tools",
-    ports: ["Memory", "Borderless", "Wallpapers"],
+    tag: "Core projects",
+    title: "Start here. Make more in Uyghur.",
+    text: "Read documents, give words a voice, build a website, or create an AI workflow. Four ways to put Idirak to work.",
+    footer: "Find the right tool for your next idea.",
+    all: "Explore all tools",
   },
 } as const;
 
-const Pricing: React.FC = () => {
-  const { language } = useLanguage();
-  const copy = pricingCopy[language];
-  const dir = language === "uy" ? "rtl" : "ltr";
+export default function Pricing() {
+  const { language, dir } = useLanguage();
+  const copy = sectionCopy[language];
 
   return (
-    <Section className={styles.section} id="integrations">
-      <div className={styles.blocks} aria-hidden="true">
-        <span className={styles.cyanBlock} />
-        <span className={styles.magentaBlock} />
-        <span className={styles.orangeBlock} />
-      </div>
-
-      <div className="container relative z-2">
-        <div className={styles.bus}>
-          <div className={styles.busIdentity}>
-            <span className={styles.busIcon} aria-hidden="true">
-              <Network />
-            </span>
-            <span dir={dir}>
-              <small dir="ltr">IDIRAK / LINK OS</small>
-              <strong>{copy.system}</strong>
-            </span>
-          </div>
-
-          <div className={styles.ports} aria-hidden="true">
-            {copy.ports.map((port, index) => (
-              <span key={port} className={styles.port} data-port={index} dir={dir}>
-                <i />
-                {port}
-              </span>
-            ))}
-          </div>
-
-          <div className={styles.busStatus} dir={dir}>
-            <bdi>03</bdi>
-            <span>
-              <i aria-hidden="true" />
-              {copy.online}
-            </span>
-          </div>
-        </div>
-
-        <Heading
-          className={styles.heading}
-          tag={copy.tag}
-          title={copy.title}
-          text={copy.text}
-        />
+    <section id="integrations" className={styles.section} dir={dir} aria-labelledby="core-projects-title">
+      <div className="v2-atlas-field" aria-hidden="true" />
+      <div className="container relative z-10">
+        <header className={styles.heading}>
+          <span className="v2-eyebrow">
+            <Sparkles aria-hidden="true" className="h-4 w-4" />
+            {copy.tag}
+          </span>
+          <h2 id="core-projects-title" className="v2-section-title mx-auto mt-6">{copy.title}</h2>
+          <p className="v2-section-copy mx-auto mt-5">{copy.text}</p>
+        </header>
 
         <PricingList />
 
-        <div className={styles.footerBar}>
-          <span dir={dir}>
-            <RadioTower aria-hidden="true" />
-            {copy.routes}
-          </span>
-          <a href="#projects" dir={dir}>
-            {copy.link}
-            <ArrowUpRight aria-hidden="true" />
+        <div className={styles.footer}>
+          <p>{copy.footer}</p>
+          <a href="#projects" className="v2-secondary-button">
+            {copy.all}
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </a>
         </div>
       </div>
-    </Section>
+    </section>
   );
-};
-
-export default Pricing;
+}

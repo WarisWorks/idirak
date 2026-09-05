@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { ArrowUpRight, Brain, Grid2x2, Sparkles } from "lucide-react";
 import BilingualBlobNameLoop from "@/components/ui/BilingualBlobNameLoop";
 import { useLanguage } from "@/lib/i18n/context";
@@ -44,10 +44,8 @@ const featuredIds = [28, 27, 49, 50, 52, 31, 85, 63];
 const featured = featuredIds
   .map((id) => tools.find((tool) => tool.id === id))
   .filter((tool): tool is ToolItem => Boolean(tool));
-const accents = ["167 139 250", "54 216 255", "52 211 153"];
-
 function moveSpotlight(event: PointerEvent<HTMLAnchorElement>) {
-  if (event.pointerType !== "mouse") return;
+  if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const card = event.currentTarget;
   const bounds = card.getBoundingClientRect();
   card.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
@@ -72,7 +70,6 @@ function ToolCard({
       target="_blank"
       rel="noopener noreferrer"
       className={`${styles.card} group`}
-      style={{ "--card-accent": accents[index % accents.length] } as CSSProperties}
       onPointerEnter={(event) => { if (event.pointerType === "mouse") onHover(index); }}
       onPointerMove={moveSpotlight}
       onPointerLeave={() => onHover(null)}
@@ -80,6 +77,7 @@ function ToolCard({
       onBlur={() => onFocus(null)}
     >
       <span aria-hidden="true" className={styles.cardSpotlight} />
+      <span aria-hidden="true" data-arrival-pulse className={styles.cardPulse} />
       <div className="relative flex items-start justify-between gap-3">
         <span className={styles.icon}>
           <Icon aria-hidden="true" className="h-5 w-5" />
@@ -110,42 +108,23 @@ function Core({ language, count }: { language: "uy" | "en"; count: number }) {
   const content = copy[language];
   return (
     <div className={styles.coreShell}>
-      <div aria-hidden="true" className={styles.energyField}>
-        <span className={styles.aura} />
-        <span className={`${styles.orbit} ${styles.orbitOne}`} />
-        <span className={`${styles.orbit} ${styles.orbitTwo}`} />
-        <span className={`${styles.orbit} ${styles.orbitThree}`} />
-        <span className={styles.ripple} />
-        <span className={`${styles.ripple} ${styles.rippleDelayed}`} />
-      </div>
       <div className={styles.core}>
         <div aria-hidden="true" className={styles.coreWash} />
         <div className="relative z-10">
-          <div className={styles.reactor}>
-            <span aria-hidden="true" className={styles.reactorOrbit} />
-            <span aria-hidden="true" className={styles.reactorOrbitInner} />
-            <span className={styles.brain}>
-              <Brain aria-hidden="true" className="h-9 w-9" />
-            </span>
-          </div>
+          <span className={styles.brain}>
+            <Brain aria-hidden="true" className="h-9 w-9" />
+          </span>
           <span className="v2-concept-badge mt-5 inline-flex">{content.core}</span>
           <BilingualBlobNameLoop />
           <p className="mx-auto mt-4 max-w-[17rem] text-sm leading-6 text-n-3">
             {content.coreCopy}
           </p>
           <p className={styles.connectionCount}>
-            <span aria-hidden="true" className={styles.statusDot} />
             <span>{count} {content.connected}</span>
           </p>
-          <div aria-hidden="true" className={styles.equalizer}>
-            {Array.from({ length: 17 }, (_, index) => (
-              <span key={index} style={{ "--bar-delay": `${index * -0.17}s`, "--bar-height": `${8 + ((index * 7) % 17)}px` } as CSSProperties} />
-            ))}
-          </div>
           <Link href="#projects" className={`v2-primary-button ${styles.coreButton}`}>
             <Grid2x2 aria-hidden="true" className="h-4 w-4" />
             {content.all}
-            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -162,12 +141,34 @@ export default function AIEcosystem() {
   const [running, setRunning] = useState(false);
   const activeIndex = hoveredIndex ?? focusedIndex;
 
+  const pulseCard = useCallback((index: number) => {
+    if (!running || document.hidden) return;
+    const pulse = stageRef.current?.querySelector<HTMLElement>(
+      `[data-connection-index="${index}"] [data-arrival-pulse]`,
+    );
+    if (!pulse) return;
+    pulse.getAnimations().forEach((animation) => animation.cancel());
+    pulse.animate(
+      [{ opacity: 0 }, { opacity: 0.65, offset: 0.22 }, { opacity: 0 }],
+      { duration: 700, easing: "ease-out" },
+    );
+  }, [running]);
+
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
-    const update = () => setRunning(inView && !document.hidden && !reducedMotion.matches);
+    const stopPulses = () => {
+      stage.querySelectorAll("[data-arrival-pulse]").forEach((pulse) => {
+        pulse.getAnimations().forEach((animation) => animation.cancel());
+      });
+    };
+    const update = () => {
+      const shouldRun = inView && !document.hidden && !reducedMotion.matches;
+      setRunning(shouldRun);
+      if (!shouldRun) stopPulses();
+    };
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       update();
@@ -176,6 +177,7 @@ export default function AIEcosystem() {
     reducedMotion.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
     return () => {
+      stopPulses();
       observer.disconnect();
       reducedMotion.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
@@ -196,12 +198,12 @@ export default function AIEcosystem() {
         </header>
         <div ref={stageRef} className={styles.stage} data-running={running} data-active={activeIndex !== null}>
           <div className={styles.connections}>
-            <EcosystemConnections activeIndex={activeIndex} running={running} />
+            <EcosystemConnections activeIndex={activeIndex} running={running} stageRef={stageRef} onArrival={pulseCard} />
           </div>
           <Core language={language} count={featured.length} />
           <div aria-hidden="true" className={styles.mobileLink} />
           {featured.map((tool, index) => (
-            <div key={tool.id} className={styles.toolPosition} data-side={index < 4 ? "left" : "right"} style={{ "--row": index % 4 } as CSSProperties}>
+            <div key={tool.id} className={styles.toolPosition} data-connection-index={index} data-side={index < 4 ? "left" : "right"} data-inset={index % 4 === 1 || index % 4 === 2} style={{ "--row": index % 4, "--arrival-x": index < 4 ? "100%" : "0%" } as CSSProperties}>
               <ToolCard
                 tool={tool}
                 language={language}

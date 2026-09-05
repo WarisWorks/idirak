@@ -445,44 +445,6 @@
   opacity: 0.7;
 }
 
-/* Trace effect for roadmap title */
-@keyframes roadmapTrace {
-  0% {
-    background-position: -80% 0;
-    text-shadow: 0 0 10px rgba(109, 220, 255, 0.25);
-  }
-  50% {
-    background-position: 120% 0;
-    text-shadow: 0 0 16px rgba(127, 96, 249, 0.35);
-  }
-  100% {
-    background-position: -80% 0;
-    text-shadow: 0 0 10px rgba(109, 220, 255, 0.25);
-  }
-}
-
-.roadmap-title-trace {
-  position: relative;
-  display: inline-block;
-  color: inherit;
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.12));
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: roadmapTrace 5s ease-in-out infinite;
-}
-
-.roadmap-title-trace::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.25rem;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(127, 96, 249, 0.45), rgba(109, 220, 255, 0.45));
-  opacity: 0.7;
-}
-
 /* Soft pulse for hero title */
 @keyframes heroTitlePulse {
   0% {

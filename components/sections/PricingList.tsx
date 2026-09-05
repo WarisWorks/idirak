@@ -1,105 +1,112 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, PlugZap } from "lucide-react";
-import { integrations } from "@/lib/constants";
+import { ArrowUpRight } from "lucide-react";
+import { getProjectShot } from "@/lib/project-health";
+import { projectRegistry } from "@/lib/project-registry";
 import { useLanguage } from "@/lib/i18n/context";
 import styles from "./Pricing.module.css";
 
-const integrationThemes = [
-  { accent: "#18d7ff", rgb: "24 215 255", ink: "#041216" },
-  { accent: "#ff4d8d", rgb: "255 77 141", ink: "#180710" },
-  { accent: "#ff9d2e", rgb: "255 157 46", ink: "#171006" },
-] as const;
+// Curated entry points; names, icons, and destinations come from the registry.
+const coreProjects = [
+  {
+    id: 68,
+    purpose: { uy: "ھۆججەتلەر", en: "Documents" },
+    description: {
+      uy: "رەسىم ۋە PDF دىن ئۇيغۇرچە تېكىستنى ئاجرىتىڭ. قايتا يېزىشنىڭ ھاجىتى يوق.",
+      en: "Turn images and PDFs into editable text, including Uyghur. Skip the retyping.",
+    },
+  },
+  {
+    id: 52,
+    purpose: { uy: "ئاۋاز", en: "Speech" },
+    description: {
+      uy: "ئۇيغۇرچە يازمىلىرىڭىزنى سۈنئىي ئىدراك ئارقىلىق تەبىئىي ئاۋازغا ئايلاندۇرۇڭ.",
+      en: "Give your Uyghur writing a voice. Turn text into natural speech with AI.",
+    },
+  },
+  {
+    id: 81,
+    purpose: { uy: "تور بەت قۇرۇش", en: "Websites" },
+    description: {
+      uy: "AI ۋە تەييار قېلىپلار بىلەن ئۇيغۇرچە تور بەت قۇرۇپ، نەتىجىسىنى جانلىق كۆرۈڭ.",
+      en: "Bring a Uyghur website to life with AI, ready-made templates, and live previews.",
+    },
+  },
+  {
+    id: 71,
+    purpose: { uy: "AI ئىش ئېقىمى", en: "AI workflows" },
+    description: {
+      uy: "AI ئاگېنتلىرىنى سۆرەپ قويۇپ، ئۆزئارا ئۇلاڭ ۋە ئۆزىڭىزنىڭ ئىش ئېقىمىنى قۇرۇڭ.",
+      en: "Arrange and connect AI agents to build a workflow for the tasks you want to automate.",
+    },
+  },
+].map((entry) => {
+  const project = projectRegistry.find((project) => project.id === entry.id);
+  if (!project) throw new Error(`Missing core project: ${entry.id}`);
+  return { ...entry, project };
+});
 
 const listCopy = {
-  uy: {
-    module: "ئۇلاش بۆلىكى",
-    connected: "ئۇلانغان",
-    newTab: "يېڭى بەتكۈچتە ئېچىلىدۇ",
-  },
-  en: {
-    module: "Connection module",
-    connected: "Connected",
-    newTab: "opens in a new tab",
-  },
+  uy: { open: "تۈرنى ئېچىش", newTab: "يېڭى بەتكۈچتە ئېچىلىدۇ" },
+  en: { open: "Open project", newTab: "opens in a new tab" },
 } as const;
 
-const PricingList: React.FC = () => {
+export default function PricingList() {
   const { language } = useLanguage();
-  const plans = integrations[language];
   const copy = listCopy[language];
-  const dir = language === "uy" ? "rtl" : "ltr";
 
   return (
     <div className={styles.cardGrid}>
-      {plans.map((item, index) => {
-        const theme = integrationThemes[index] ?? integrationThemes[0];
-        const style = {
-          "--integration-accent": theme.accent,
-          "--integration-rgb": theme.rgb,
-          "--integration-ink": theme.ink,
-        } as CSSProperties;
+      {coreProjects.map(({ project, purpose, description }) => {
+        const Icon = project.icon;
+        const shot = getProjectShot(project.slug);
 
         return (
-          <article key={item.id} className={styles.card} style={style}>
-            <div className={styles.moduleBar}>
-              <span className={styles.moduleId}>
-                <PlugZap aria-hidden="true" />
-                <span dir={dir}>{copy.module}</span>
-              </span>
-              <bdi>MOD / {String(index + 1).padStart(2, "0")}</bdi>
+          <a
+            key={project.id}
+            href={project.canonicalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.card}
+            aria-label={`${copy.open}: ${project.name[language]} (${copy.newTab})`}
+          >
+            <div className={styles.preview} aria-hidden="true">
+              <div className={styles.browserFrame}>
+                <div className={styles.browserBar} dir="ltr">
+                  <span className={styles.browserDots}><i /><i /><i /></span>
+                  <span>{new URL(project.canonicalUrl).hostname}</span>
+                </div>
+                {shot ? (
+                  <Image
+                    src={shot}
+                    alt=""
+                    width={640}
+                    height={400}
+                    sizes="(min-width: 1280px) 280px, (min-width: 640px) 45vw, 90vw"
+                    className={styles.screenshot}
+                  />
+                ) : (
+                  <div className={styles.previewFallback}><Icon /></div>
+                )}
+              </div>
             </div>
 
-            <div className={styles.iconStage}>
-              <span className={styles.iconOffset} aria-hidden="true" />
-              {item.icon && (
-                <Image
-                  src={item.icon}
-                  width={item.iconSize || 80}
-                  height={item.iconSize || 80}
-                  alt=""
-                  className={styles.productIcon}
-                />
-              )}
-              <span className={styles.connectedBadge} dir={dir}>
-                <i />
-                {copy.connected}
-              </span>
-            </div>
-
-            <div className={styles.cardContent} dir={dir}>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-
-              <ul>
-                {item.features.map((feature) => (
-                  <li key={feature}>
-                    <span aria-hidden="true">
-                      <Check />
-                    </span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href={item.ctaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.cardCta}
-                aria-label={`${item.ctaLabel} (${copy.newTab})`}
-              >
-                {item.ctaLabel}
+            <div className={styles.cardBody}>
+              <div className={styles.cardMeta}>
+                <span className={styles.icon}><Icon aria-hidden="true" /></span>
+                <span className={styles.purpose}>{purpose[language]}</span>
+              </div>
+              <h3>{project.name[language]}</h3>
+              <p>{description[language]}</p>
+              <span className={styles.cardCta}>
+                {copy.open}
                 <ArrowUpRight aria-hidden="true" />
-              </a>
+              </span>
             </div>
-          </article>
+          </a>
         );
       })}
     </div>
   );
-};
-
-export default PricingList;
+}

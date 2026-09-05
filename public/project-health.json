@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-08-27T13:19:21.596Z",
-  "total": 88,
-  "healthy": 88,
+  "checkedAt": "2026-09-05T07:46:08.183Z",
+  "total": 89,
+  "healthy": 89,
   "projects": {
     "ai": {
       "ok": true,
@@ -406,6 +406,13 @@
       "ok": true,
       "status": 200,
       "shot": "/shots/qr.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "race": {
+      "ok": true,
+      "status": null,
+      "shot": "/shots/race.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },

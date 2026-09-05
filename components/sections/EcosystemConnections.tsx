@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
 import styles from "./EcosystemConnections.module.css";
 
 const routes = [
@@ -32,57 +32,66 @@ function getServerMotionAllowed() {
   return false;
 }
 
-function Comet({
+function Particle({
   path,
   index,
-  phase,
-  tailId,
+  onArrival,
 }: {
   path: string;
   index: number;
-  phase: number;
-  tailId: string;
+  onArrival: (index: number) => void;
 }) {
-  const duration = 3.6 + (index % 3) * 0.45;
-  const begin = -index * 0.47 - (phase * duration) / 2;
-  const reverse = index % 2 === 1;
+  const motionRef = useRef<SVGAnimateMotionElement>(null);
+  const duration = 6.5 + (index % 3) * 0.6;
+  const begin = -index * 0.83;
+
+  useEffect(() => {
+    const motion = motionRef.current;
+    if (!motion) return;
+    const arrive = () => onArrival(index);
+    // The loop boundary is when the dot touches the receiving card.
+    motion.addEventListener("repeatEvent", arrive);
+    return () => motion.removeEventListener("repeatEvent", arrive);
+  }, [index, onArrival]);
 
   return (
-    <g className={styles.comet}>
-      <path d="M-38 0Q-13-2.8 0-1.8L3 0 0 1.8Q-13 2.8-38 0Z" fill={`url(#${tailId})`} />
-      <ellipse className={styles.cometAura} cx="-1" rx="10" ry="6" />
-      <circle className={styles.cometGlow} r="4.5" />
-      <circle className={styles.cometHead} r="1.8" />
+    <circle className={styles.particle} r="3.4">
       <animateMotion
+        ref={motionRef}
         path={path}
         dur={`${duration}s`}
         begin={`${begin}s`}
         repeatCount="indefinite"
-        rotate={reverse ? "auto-reverse" : "auto"}
-        keyPoints={reverse ? "1;0" : "0;1"}
+        keyPoints="0;1"
         keyTimes="0;1"
         calcMode="linear"
       />
       <animate
         attributeName="opacity"
-        values="0;1;1;0"
-        keyTimes="0;0.08;0.9;1"
+        values="0;0.9;0.9"
+        keyTimes="0;0.08;1"
         dur={`${duration}s`}
         begin={`${begin}s`}
         repeatCount="indefinite"
       />
-    </g>
+    </circle>
   );
 }
 
 export default function EcosystemConnections({
   activeIndex,
   running,
+  stageRef,
+  onArrival,
 }: {
   activeIndex: number | null;
   running: boolean;
+  stageRef: RefObject<HTMLDivElement | null>;
+  onArrival: (index: number) => void;
 }) {
   const id = useId().replace(/:/g, "");
+  const mapRef = useRef<SVGSVGElement>(null);
+  const [measuredRoutes, setMeasuredRoutes] = useState(routes);
   const motionAllowed = useSyncExternalStore(
     subscribeMotionAllowed,
     getMotionAllowed,
@@ -90,17 +99,45 @@ export default function EcosystemConnections({
   );
   const animate = running && motionAllowed;
 
+  useEffect(() => {
+    const map = mapRef.current;
+    const stage = stageRef.current;
+    if (!map || !stage) return;
+    // Measure wrappers so hovering a card never moves its connection target.
+    const cards = [...stage.querySelectorAll<HTMLElement>("[data-connection-index]")];
+    const observer = new ResizeObserver(() => {
+      const bounds = map.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const next = routes.map((fallback, index) => {
+        const card = cards[index]?.getBoundingClientRect();
+        if (!card) return fallback;
+        const x = Number((((index < 4 ? card.right : card.left) - bounds.left) / bounds.width * 1200).toFixed(2));
+        const y = Number(((card.top + card.height / 2 - bounds.top) / bounds.height * 840).toFixed(2));
+        return {
+          x,
+          y,
+          path: `M600 420C${600 + (x - 600) * 0.38} ${420 + (y - 420) * 0.4} ${600 + (x - 600) * 0.6} ${y} ${x} ${y}`,
+        };
+      });
+      setMeasuredRoutes((previous) => next.every((route, index) => route.path === previous[index].path) ? previous : next);
+    });
+    observer.observe(map);
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [stageRef]);
+
   return (
     <svg
+      ref={mapRef}
       aria-hidden="true"
       focusable="false"
-      className={`${styles.map} ${animate ? styles.running : ""}`}
+      className={styles.map}
       viewBox="0 0 1200 840"
       preserveAspectRatio="none"
       data-has-active={activeIndex !== null}
     >
       <defs>
-        {routes.map((route, index) => (
+        {measuredRoutes.map((route, index) => (
           <linearGradient
             key={`route-${index}`}
             id={`${id}-route-${index}`}
@@ -115,24 +152,9 @@ export default function EcosystemConnections({
             <stop offset="100%" stopColor={colors[index]} stopOpacity="0.62" />
           </linearGradient>
         ))}
-        {colors.map((color, index) => (
-          <linearGradient
-            key={`tail-${index}`}
-            id={`${id}-tail-${index}`}
-            gradientUnits="userSpaceOnUse"
-            x1="-38"
-            y1="0"
-            x2="3"
-            y2="0"
-          >
-            <stop offset="0%" stopColor={color} stopOpacity="0" />
-            <stop offset="60%" stopColor={color} stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#FFFFFF" />
-          </linearGradient>
-        ))}
       </defs>
 
-      {routes.map((route, index) => (
+      {measuredRoutes.map((route, index) => (
         <g
           key={index}
           className={styles.route}
@@ -140,27 +162,16 @@ export default function EcosystemConnections({
           style={
             {
               "--route-color": colors[index],
-              "--route-delay": `${index * -0.48}s`,
             } as CSSProperties
           }
         >
-          <g fill="none" stroke={`url(#${id}-route-${index})`}>
-            <path className={styles.cableAura} d={route.path} />
-            <path className={styles.cableGlow} d={route.path} />
-            <path className={styles.cable} d={route.path} />
-            <path className={styles.current} d={route.path} pathLength="100" />
-          </g>
-          <g className={styles.endpoint} transform={`translate(${route.x} ${route.y})`}>
-            <circle className={styles.endpointOuter} r="10" />
-            <circle className={styles.endpointInner} r="5" />
-            <circle className={styles.endpointDot} r="2.2" />
-          </g>
-          {animate && (
-            <g className={styles.packets}>
-              <Comet path={route.path} index={index} phase={0} tailId={`${id}-tail-${index}`} />
-              <Comet path={route.path} index={index} phase={1} tailId={`${id}-tail-${index}`} />
-            </g>
-          )}
+          <path
+            className={styles.connection}
+            d={route.path}
+            fill="none"
+            stroke={`url(#${id}-route-${index})`}
+          />
+          {animate && <Particle path={route.path} index={index} onArrival={onArrival} />}
         </g>
       ))}
     </svg>
