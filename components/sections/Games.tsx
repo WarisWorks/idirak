@@ -1,12 +1,14 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import Link from "next/link";
 import {
   Gamepad2,
   Languages,
+  MousePointer2,
   Play,
   Sparkles,
+  Star,
   Trophy,
   Zap,
 } from "lucide-react";
@@ -14,6 +16,7 @@ import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
+import ArcadeDiorama from "./ArcadeDiorama";
 import styles from "./Games.module.css";
 
 const gameTools = tools
@@ -29,9 +32,11 @@ const gameThemes: Record<
   42: { start: "#f97316", end: "#ef4444", rgb: "249 115 22" },
   45: { start: "#059669", end: "#84cc16", rgb: "52 211 153" },
   58: { start: "#d97706", end: "#facc15", rgb: "250 204 21" },
-  63: { start: "#7c3aed", end: "#4f46e5", rgb: "139 92 246" },
+  63: { start: "#7c3aed", end: "#a78bfa", rgb: "139 92 246" },
   76: { start: "#0f766e", end: "#facc15", rgb: "45 212 191" },
   77: { start: "#dc2626", end: "#f43f5e", rgb: "244 63 94" },
+  79: { start: "#059669", end: "#5eead4", rgb: "45 212 191" },
+  84: { start: "#7c3aed", end: "#fbbf24", rgb: "192 132 252" },
 };
 
 const defaultTheme = {
@@ -54,6 +59,7 @@ const gamesCopy = {
     ready: "ئويناشقا تەييار",
     featured: "تەۋسىيەلىك ئويۇن",
     newTab: "يېڭى بەتكۈچتە ئېچىلىدۇ",
+    explore: "چاشقىنەكنى يۆتكەپ كۆرۈڭ",
   },
   en: {
     eyebrow: "Play · Learn · Connect",
@@ -68,13 +74,74 @@ const gamesCopy = {
     ready: "Ready to play",
     featured: "Featured game",
     newTab: "opens in a new tab",
+    explore: "Move your cursor to explore",
   },
 } as const;
+
+function moveScene(event: PointerEvent<HTMLAnchorElement>) {
+  if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+  const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+  card.style.setProperty("--scene-x", x.toFixed(3));
+  card.style.setProperty("--scene-y", y.toFixed(3));
+}
+
+function resetScene(event: PointerEvent<HTMLAnchorElement>) {
+  event.currentTarget.style.setProperty("--scene-x", "0");
+  event.currentTarget.style.setProperty("--scene-y", "0");
+}
+
+function PopOutPieces({ index }: { index: number }) {
+  return (
+    <div className={styles.miniWorld} aria-hidden="true" style={{ "--float-delay": `${index * -0.43}s` } as CSSProperties}>
+      <span className={styles.miniPlatform} />
+      <span className={styles.coinAnchor}>
+        <span className={styles.collectibleCoin}><Star /></span>
+      </span>
+      <span className={styles.cubeAnchor}>
+        <span className={styles.voxelCube}>
+          <i className={styles.cubeFront} />
+          <i className={styles.cubeSide} />
+          <i className={styles.cubeTop} />
+        </span>
+      </span>
+      <span className={styles.keycapAnchor}>
+        <span className={styles.floatingKeycap}><Zap /></span>
+      </span>
+      <span className={`${styles.pixelSpark} ${styles.sparkOne}`} />
+      <span className={`${styles.pixelSpark} ${styles.sparkTwo}`} />
+    </div>
+  );
+}
 
 const Games: React.FC = () => {
   const { language } = useLanguage();
   const copy = gamesCopy[language];
   const dir = language === "uy" ? "rtl" : "ltr";
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    const element = contentRef.current;
+    if (!element) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const update = () => setRunning(visible && !document.hidden && !reducedMotion.matches);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }, { rootMargin: "100px" });
+    observer.observe(element);
+    reducedMotion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
 
   return (
     <Section id="games" className={styles.section}>
@@ -82,7 +149,7 @@ const Games: React.FC = () => {
       <div aria-hidden="true" className={`${styles.aurora} ${styles.auroraOne}`} />
       <div aria-hidden="true" className={`${styles.aurora} ${styles.auroraTwo}`} />
 
-      <div className="container relative z-1">
+      <div ref={contentRef} className="container relative z-1" style={{ "--games-motion": running ? "running" : "paused" } as CSSProperties}>
         <Heading
           className={styles.heading}
           tag={copy.eyebrow}
@@ -147,19 +214,16 @@ const Games: React.FC = () => {
                 rel="noopener noreferrer"
                 className={`${styles.gameCard} ${game.id === 63 ? styles.featuredCard : ""}`}
                 style={style}
+                onPointerMove={moveScene}
+                onPointerLeave={resetScene}
+                onPointerCancel={resetScene}
                 aria-label={`${copy.play}: ${game.name[language]} (${copy.newTab})`}
               >
                 <div className={styles.preview}>
                   <div aria-hidden="true" className={styles.pixelGrid} />
-                  <div aria-hidden="true" className={styles.orbit} />
                   <div aria-hidden="true" className={styles.previewGlow} />
 
-                  {game.id === 63 && (
-                    <div className={styles.featureWordmark} aria-hidden="true">
-                      <span>IDIRAK</span>
-                      <strong>GAMEVERSE</strong>
-                    </div>
-                  )}
+                  {game.id === 63 ? <ArcadeDiorama /> : <PopOutPieces index={index} />}
 
                   <div className={styles.previewTopline}>
                     <span className={styles.gameBadge} dir={dir}>
@@ -178,10 +242,12 @@ const Games: React.FC = () => {
                     </span>
                   )}
 
-                  <div className={styles.gameIcon} aria-hidden="true">
-                    <span className={styles.iconRings} />
-                    <Icon />
-                  </div>
+                  {game.id !== 63 && (
+                    <div className={styles.gameIcon} aria-hidden="true">
+                      <span className={styles.iconRings} />
+                      <Icon />
+                    </div>
+                  )}
 
                   <div className={styles.readySignal} dir={dir}>
                     <span aria-hidden="true" />
@@ -198,6 +264,13 @@ const Games: React.FC = () => {
                   )}
                   <h3>{game.name[language]}</h3>
                   <p>{game.description[language]}</p>
+
+                  {game.id === 63 && (
+                    <span className={styles.exploreHint}>
+                      <MousePointer2 aria-hidden="true" />
+                      {copy.explore}
+                    </span>
+                  )}
 
                   <div className={styles.cardFooter}>
                     <span className={styles.languageChip}>UG · EN</span>

@@ -1,0 +1,154 @@
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.route {
+  color: var(--route-color);
+  opacity: 0.86;
+  transition: opacity 280ms ease;
+}
+
+.map[data-has-active="true"] .route {
+  opacity: 0.28;
+}
+
+.map .route[data-active="true"] {
+  opacity: 1;
+}
+
+.cableAura,
+.cableGlow,
+.cable,
+.current {
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 280ms ease, stroke-width 280ms ease;
+}
+
+.cableAura {
+  stroke-width: 14;
+  opacity: 0.025;
+}
+
+.cableGlow {
+  stroke-width: 5;
+  opacity: 0.075;
+}
+
+.cable {
+  stroke-width: 1.15;
+  opacity: 0.5;
+}
+
+.current {
+  stroke-width: 1.8;
+  stroke-dasharray: 0.7 12.5;
+  opacity: 0.8;
+}
+
+.running .current {
+  animation: currentFlow 9s linear infinite;
+  animation-delay: var(--route-delay);
+}
+
+.route[data-active="true"] .cableAura {
+  stroke-width: 20;
+  opacity: 0.075;
+}
+
+.route[data-active="true"] .cableGlow {
+  stroke-width: 7;
+  opacity: 0.22;
+}
+
+.route[data-active="true"] .cable {
+  stroke-width: 1.8;
+  opacity: 0.98;
+}
+
+.route[data-active="true"] .current {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+.endpointOuter {
+  fill: currentColor;
+  fill-opacity: 0.06;
+  stroke: currentColor;
+  stroke-width: 0.8;
+  stroke-opacity: 0.35;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.endpointInner {
+  fill: currentColor;
+  fill-opacity: 0.15;
+  stroke: currentColor;
+  stroke-width: 0.8;
+  stroke-opacity: 0.75;
+}
+
+.endpointDot {
+  fill: #eafcff;
+}
+
+.running .endpointOuter {
+  animation: endpointPulse 3.4s ease-out infinite;
+  animation-delay: var(--route-delay);
+}
+
+.cometAura {
+  fill: currentColor;
+  opacity: 0.12;
+}
+
+.cometGlow {
+  fill: currentColor;
+  opacity: 0.42;
+}
+
+.cometHead {
+  fill: #fff;
+}
+
+@keyframes currentFlow {
+  to {
+    stroke-dashoffset: -52.8;
+  }
+}
+
+@keyframes endpointPulse {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.8);
+  }
+  45% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route,
+  .cableAura,
+  .cableGlow,
+  .cable,
+  .current {
+    transition: none;
+  }
+
+  .running .current,
+  .running .endpointOuter {
+    animation: none;
+  }
+
+  .packets {
+    display: none;
+  }
+}

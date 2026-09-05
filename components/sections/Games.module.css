@@ -171,16 +171,19 @@
   position: relative;
   z-index: 2;
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .gameCard {
+  --scene-x: 0;
+  --scene-y: 0;
+  --scene-lift: 0;
   position: relative;
   display: grid;
   min-width: 0;
   min-height: 22rem;
   grid-template-rows: 11.5rem minmax(0, 1fr);
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid rgb(var(--n-1) / 0.1);
   border-radius: 1.5rem;
   background: linear-gradient(145deg, rgb(var(--n-7) / 0.92), rgb(var(--n-8) / 0.86));
@@ -216,6 +219,7 @@
 }
 
 .gameCard:focus-visible {
+  --scene-lift: 1;
   border-color: rgb(var(--game-rgb) / 0.72);
   outline: 3px solid rgb(var(--game-rgb) / 0.2);
   outline-offset: 3px;
@@ -224,7 +228,9 @@
 .preview {
   position: relative;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
+  border-radius: 1.5rem 1.5rem 0 0;
+  perspective: 700px;
   border-bottom: 1px solid rgb(var(--n-1) / 0.08);
   background:
     radial-gradient(circle at 50% 62%, rgb(var(--game-rgb) / 0.24), transparent 42%),
@@ -234,18 +240,20 @@
 
 .preview::after {
   position: absolute;
-  inset: -40% -120%;
+  inset: 0;
   z-index: 6;
   background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.13) 49%, transparent 56%);
   content: "";
-  transform: translateX(-35%);
-  transition: transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 350ms ease;
   pointer-events: none;
 }
 
 .pixelGrid {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background-image:
     linear-gradient(rgb(var(--game-rgb) / 0.065) 1px, transparent 1px),
     linear-gradient(90deg, rgb(var(--game-rgb) / 0.065) 1px, transparent 1px),
@@ -269,40 +277,6 @@
   background: rgb(var(--game-rgb) / 0.19);
   filter: blur(34px);
   transform: translate(-50%, -50%);
-}
-
-.orbit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8.5rem;
-  height: 8.5rem;
-  border: 1px solid rgb(var(--game-rgb) / 0.22);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(-14deg);
-}
-
-.orbit::before,
-.orbit::after {
-  position: absolute;
-  border-radius: 50%;
-  content: "";
-}
-
-.orbit::before {
-  inset: 0.7rem -1rem;
-  border-block: 1px solid rgb(var(--game-rgb) / 0.17);
-  transform: rotate(38deg);
-}
-
-.orbit::after {
-  top: 0.7rem;
-  right: 0.7rem;
-  width: 0.4rem;
-  height: 0.4rem;
-  background: var(--game-end);
-  box-shadow: 0 0 15px rgb(var(--game-rgb) / 0.8);
-  animation: gameSignal 2.8s ease-in-out infinite;
 }
 
 .previewTopline {
@@ -386,10 +360,11 @@
     rgb(var(--n-8));
   color: white;
   box-shadow:
+    0 7px 0 color-mix(in srgb, var(--game-start) 30%, #0b1026),
     0 20px 45px rgb(0 0 0 / 0.25),
     0 0 35px rgb(var(--game-rgb) / 0.18),
     inset 0 1px rgb(255 255 255 / 0.15);
-  transform: translate(-50%, -48%) rotate(-3deg);
+  transform: translate3d(calc(-50% + var(--scene-x) * 9px), calc(-48% + var(--scene-y) * 6px - var(--scene-lift) * 12px), 35px) rotateX(9deg) rotateY(-12deg) rotate(-5deg);
   transition:
     transform 300ms ease,
     box-shadow 300ms ease;
@@ -439,6 +414,7 @@
   min-width: 0;
   flex-direction: column;
   padding: 1.2rem;
+  border-radius: 0 0 1.5rem 1.5rem;
 }
 
 .cardBody h3 {
@@ -504,23 +480,7 @@
 
 .featuredCard {
   min-height: 28rem;
-  grid-template-rows: minmax(16rem, 1.25fr) minmax(0, 0.75fr);
-}
-
-.featuredCard .gameIcon {
-  width: 6rem;
-  height: 6rem;
-  border-radius: 1.8rem;
-}
-
-.featuredCard .gameIcon > svg {
-  width: 2.7rem;
-  height: 2.7rem;
-}
-
-.featuredCard .orbit {
-  width: 12rem;
-  height: 12rem;
+  grid-template-rows: 18rem minmax(0, 1fr);
 }
 
 .featuredCard .previewGlow {
@@ -538,9 +498,33 @@
   -webkit-line-clamp: 3;
 }
 
-.featureWordmark,
 .featuredKicker {
-  display: none;
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+  color: #c4b5fd;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.featuredKicker svg { width: 0.8rem; height: 0.8rem; }
+
+.exploreHint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  color: rgb(var(--n-4));
+  font-size: 0.64rem;
+  line-height: 1.6;
+}
+
+.exploreHint svg { width: 0.85rem; height: 0.85rem; flex-shrink: 0; }
+
+@media (hover: none), (pointer: coarse) {
+  .exploreHint { display: none; }
 }
 
 @media (min-width: 640px) {
@@ -556,7 +540,7 @@
 @media (min-width: 1024px) {
   .gameGrid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-rows: minmax(21rem, auto);
+    grid-auto-rows: minmax(22rem, auto);
   }
 
   .gameCard {
@@ -565,11 +549,29 @@
   }
 
   .featuredCard {
-    min-height: 0;
+    min-height: 22rem;
     grid-column: span 8;
-    grid-row: span 2;
-    grid-template-rows: minmax(22rem, 1.25fr) minmax(0, 0.75fr);
+    grid-row: span 1;
+    grid-template-columns: minmax(0, 1.2fr) minmax(17rem, 0.8fr);
+    grid-template-rows: 1fr;
+    direction: ltr;
   }
+
+  .featuredCard .preview {
+    border-bottom: 0;
+    border-right: 1px solid rgb(var(--n-1) / 0.08);
+    border-radius: 1.5rem 0 0 1.5rem;
+  }
+
+  .featuredCard .cardBody {
+    justify-content: center;
+    padding: 1.75rem 1.5rem;
+    border-radius: 0 1.5rem 1.5rem 0;
+  }
+
+  .featuredCard .cardFooter { margin-top: 1.5rem; }
+
+  .gameCard:nth-child(n + 3) { grid-column: span 3; }
 }
 
 @media (max-width: 639px) {
@@ -610,21 +612,8 @@
     border-radius: 1.25rem;
   }
 
-  .featuredCard .gameIcon {
-    width: 4.75rem;
-    height: 4.75rem;
-    border-radius: 1.45rem;
-  }
-
-  .featuredCard .gameIcon > svg {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  .featuredCard .orbit {
-    width: 8.5rem;
-    height: 8.5rem;
-  }
+  .featuredCard { grid-template-rows: 15.5rem minmax(0, 1fr); }
+  .preview { border-radius: 1.25rem 1.25rem 0 0; }
 
   .featuredCard .cardBody h3 {
     font-size: 1.15rem;
@@ -633,7 +622,9 @@
 
 @media (hover: hover) and (pointer: fine) {
   .gameCard:hover {
-    transform: translateY(-6px);
+    --scene-lift: 1;
+    z-index: 3;
+    transform: perspective(1100px) translateY(-6px) rotateX(calc(var(--scene-y) * -3deg)) rotateY(calc(var(--scene-x) * 4deg));
     border-color: rgb(var(--game-rgb) / 0.46);
     box-shadow:
       0 34px 90px rgb(var(--game-rgb) / 0.12),
@@ -642,15 +633,16 @@
   }
 
   .gameCard:hover .preview::after {
-    transform: translateX(55%);
+    opacity: 1;
   }
 
   .gameCard:hover .gameIcon {
     box-shadow:
+      0 10px 0 color-mix(in srgb, var(--game-start) 30%, #0b1026),
       0 24px 55px rgb(0 0 0 / 0.28),
       0 0 48px rgb(var(--game-rgb) / 0.28),
       inset 0 1px rgb(255 255 255 / 0.18);
-    transform: translate(-50%, -52%) rotate(3deg) scale(1.04);
+    transform: translate3d(calc(-50% + var(--scene-x) * 12px), calc(-48% + var(--scene-y) * 8px - 14px), 60px) rotateX(3deg) rotateY(8deg) rotate(3deg);
   }
 
   .gameCard:hover .cardBody h3 {
@@ -772,15 +764,6 @@
   opacity: 0.95;
 }
 
-:global(html:not(.dark)) .orbit {
-  border-width: 2px;
-  border-color: rgb(var(--game-rgb) / 0.62);
-}
-
-:global(html:not(.dark)) .orbit::before {
-  border-color: rgb(var(--game-rgb) / 0.42);
-}
-
 :global(html:not(.dark)) .previewGlow {
   background: rgb(var(--game-rgb) / 0.44);
   filter: blur(38px);
@@ -851,38 +834,6 @@
   outline-offset: 4px;
 }
 
-:global(html:not(.dark)) .featureWordmark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  display: flex;
-  width: max-content;
-  flex-direction: column;
-  align-items: center;
-  direction: ltr;
-  font-family: var(--font-code);
-  line-height: 0.82;
-  transform: translate(-50%, -50%) rotate(-6deg);
-}
-
-:global(html:not(.dark)) .featureWordmark span {
-  margin-bottom: 0.55rem;
-  color: rgb(255 255 255 / 0.72);
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.62em;
-  text-indent: 0.62em;
-}
-
-:global(html:not(.dark)) .featureWordmark strong {
-  color: transparent;
-  font-size: clamp(2.6rem, 5vw, 5.5rem);
-  font-weight: 900;
-  letter-spacing: -0.08em;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 0.25);
-}
-
 :global(html:not(.dark)) .featuredKicker {
   display: inline-flex;
   width: fit-content;
@@ -910,7 +861,7 @@
     box-shadow:
       12px 12px 0 var(--game-end),
       0 24px 48px rgb(15 23 42 / 0.16) !important;
-    transform: translate(-4px, -4px);
+    transform: perspective(1100px) translate(-4px, -4px) rotateX(calc(var(--scene-y) * -3deg)) rotateY(calc(var(--scene-x) * 4deg));
   }
 
   :global(html:not(.dark)) .gameCard:hover .gameIcon {
@@ -932,7 +883,7 @@
 @media (min-width: 640px) and (max-width: 1023px) {
   :global(html:not(.dark)) .featuredCard {
     min-height: 24rem;
-    grid-template-rows: 12rem minmax(0, 1fr);
+    grid-template-rows: 18rem minmax(0, 1fr);
   }
 }
 
@@ -941,7 +892,7 @@
     min-height: 21rem;
     grid-column: span 8;
     grid-row: span 1;
-    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(17rem, 0.8fr);
     grid-template-rows: 1fr;
     direction: ltr;
   }
@@ -960,22 +911,140 @@
   }
 }
 
-@keyframes gameSignal {
-  0%,
-  100% {
-    opacity: 0.5;
-    transform: scale(0.75);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.18);
-  }
+.miniWorld {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--scene-y) * -6deg)) rotateY(calc(var(--scene-x) * 8deg));
+  transition: transform 300ms ease;
+  pointer-events: none;
+}
+
+.miniPlatform {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  width: 8rem;
+  height: 3.2rem;
+  border: 1px solid rgb(var(--game-rgb) / 0.42);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(var(--game-rgb) / 0.3), rgb(var(--game-rgb) / 0.04) 68%);
+  box-shadow: 0 6px 0 rgb(var(--game-rgb) / 0.07), 0 15px 25px rgb(0 0 0 / 0.18);
+  transform: translateX(-50%) rotateX(48deg);
+}
+
+.coinAnchor,
+.cubeAnchor,
+.keycapAnchor {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.coinAnchor {
+  top: 33%;
+  left: 17%;
+  transform: translate3d(calc(var(--scene-x) * -12px), calc(var(--scene-lift) * -15px), 45px);
+}
+
+.collectibleCoin {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 2px solid #ffe999;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff1a8, #fbbf24 45%, #d78a08);
+  color: #a55b05;
+  box-shadow: 3px 4px 0 #9a520b, 4px 6px 0 #643417, 0 12px 18px rgb(0 0 0 / 0.22);
+  animation: coinFloat 4.5s ease-in-out infinite;
+  animation-delay: var(--float-delay);
+  animation-play-state: var(--games-motion, paused);
+}
+
+.collectibleCoin svg { width: 1rem; height: 1rem; fill: #db8f0d; stroke-width: 1.5; }
+
+.cubeAnchor {
+  top: 31%;
+  right: 18%;
+  transform: translate3d(calc(var(--scene-x) * 16px), calc(var(--scene-lift) * -18px), 55px);
+}
+
+.voxelCube {
+  position: relative;
+  display: block;
+  width: 1.6rem;
+  height: 1.6rem;
+  transform-style: preserve-3d;
+  animation: cubeFloat 5.5s ease-in-out infinite;
+  animation-delay: var(--float-delay);
+  animation-play-state: var(--games-motion, paused);
+}
+
+.voxelCube i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 3px;
+  backface-visibility: hidden;
+}
+
+.cubeFront { background: var(--game-start); transform: translateZ(0.8rem); }
+.cubeSide { background: color-mix(in srgb, var(--game-start), #080d25 40%); transform: rotateY(90deg) translateZ(0.8rem); }
+.cubeTop { background: var(--game-end); transform: rotateX(90deg) translateZ(0.8rem); }
+
+.keycapAnchor {
+  right: 13%;
+  bottom: 27%;
+  transform: translate3d(calc(var(--scene-x) * 20px), calc(var(--scene-lift) * -10px), 70px);
+}
+
+.floatingKeycap {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 0.5rem;
+  background: linear-gradient(140deg, #b5f4ff, #22d3ee);
+  color: #07526b;
+  box-shadow: 0 5px 0 #14798e, 0 8px 0 #083b52, 0 14px 18px rgb(0 0 0 / 0.2);
+  animation: keycapFloat 4s ease-in-out infinite;
+  animation-delay: var(--float-delay);
+  animation-play-state: var(--games-motion, paused);
+}
+
+.floatingKeycap svg { width: 0.9rem; height: 0.9rem; fill: currentColor; }
+
+.pixelSpark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--game-end);
+  box-shadow: 0 0 12px rgb(var(--game-rgb) / 0.7);
+}
+
+.sparkOne { bottom: 24%; left: 25%; transform: rotate(20deg); }
+.sparkTwo { top: 24%; right: 36%; transform: rotate(45deg); }
+
+@keyframes coinFloat {
+  0%, 100% { transform: translateY(0) rotate(-20deg) rotateY(-20deg); }
+  50% { transform: translateY(-9px) rotate(-8deg) rotateY(18deg); }
+}
+
+@keyframes cubeFloat {
+  0%, 100% { transform: translateY(0) rotateX(-22deg) rotateY(-35deg) rotateZ(8deg); }
+  50% { transform: translateY(-8px) rotateX(-32deg) rotateY(-48deg) rotateZ(-6deg); }
+}
+
+@keyframes keycapFloat {
+  0%, 100% { transform: translateY(0) rotate(14deg); }
+  50% { transform: translateY(-7px) rotate(24deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit::after {
-    animation: none;
-  }
 
   .gameCard,
   .preview::after,
@@ -984,4 +1053,13 @@
   .playButton {
     transition: none;
   }
+
+  .collectibleCoin, .voxelCube, .floatingKeycap { animation: none; }
+  .collectibleCoin { transform: rotate(-15deg); }
+  .voxelCube { transform: rotateX(-22deg) rotateY(-35deg) rotateZ(8deg); }
+  .floatingKeycap { transform: rotate(14deg); }
+  .miniWorld, .coinAnchor, .cubeAnchor, .keycapAnchor { transform: none; transition: none; }
+  .gameCard:hover, :global(html:not(.dark)) .gameCard:hover { --scene-lift: 0; transform: none; }
+  .gameCard:hover .gameIcon { transform: translate(-50%, -48%) rotate(-5deg); }
+  .exploreHint { display: none; }
 }
