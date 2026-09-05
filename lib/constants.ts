@@ -1336,4 +1336,16 @@ export const tools: Tool[] = [
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
     isNew: true,
   },
+  {
+    id: 89,
+    name: { uy: "ماشىنا مۇسابىقىسى", en: "Car Race" },
+    description: {
+      uy: "تېز سۈرئەتلىك ماشىنا مۇسابىقە ئويۇنى",
+      en: "Fast-paced car racing game.",
+    },
+    url: "https://race.idirak.com/",
+    icon: Flag,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
+    isNew: true,
+  },
 ];
