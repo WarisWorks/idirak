@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "generate:llms": "node scripts/generate-llms-txt.mjs",
     "check:llms": "node scripts/generate-llms-txt.mjs --check",
-    "prebuild": "npm run validate:seo && npm run check:llms",
+    "check:og-version": "node scripts/check-og-card-version.mjs",
+    "prebuild": "npm run validate:seo && npm run check:llms && npm run check:og-version",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

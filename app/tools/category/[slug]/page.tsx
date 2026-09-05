@@ -6,11 +6,14 @@ import Footer from "@/components/layout/Footer";
 import CategoryProjectGrid from "@/components/sections/CategoryProjectGrid";
 import {
   categoryRegistry,
+  categoryToolCount,
   describeCategory,
+  describeCategoryCard,
   getCategory,
   getCategoryProjects,
   CATEGORY_BASE_PATH,
 } from "@/lib/categories";
+import { ogCardVersion } from "@/lib/og-card-version";
 import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
 
 interface Props {
@@ -30,6 +33,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `${describeCategory(category, "en")} ${describeCategory(category, "uy")}`;
   const url = absoluteUrl(category.path);
 
+  /*
+    The picture itself comes from opengraph-image.tsx in this directory, which
+    is prerendered per category at this exact path. It is named here rather
+    than left to the file convention because the convention can only carry one
+    `alt` string for the whole route, which would describe all 22 cards
+    identically; pointing at the same route by hand keeps the image and gives
+    each category alt text of its own.
+
+    Naming it also means supplying the version Next would otherwise append.
+    Crawlers keep images by URL, so without it a shared link would go on
+    showing the old card after a label, a count, or the design changed.
+  */
+  const version = ogCardVersion([
+    category.label.uy,
+    category.label.en,
+    // The rendered phrase, not the bare number: the card draws this exact
+    // string, so rewording it changes the picture even when the count has not
+    // moved, and the URL has to move with it.
+    categoryToolCount(category),
+  ]);
+  const image = {
+    url: `${url}/opengraph-image?${version}`,
+    width: 1200,
+    height: 630,
+    type: "image/png",
+    alt: describeCategoryCard(category),
+  };
+
   return {
     title,
     description,
@@ -45,20 +76,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       siteName: "Idirak",
       type: "website",
-      images: [
-        {
-          url: absoluteUrl("/og-image.svg"),
-          width: 1200,
-          height: 630,
-          alt: `${category.label.en} tools on Idirak`,
-        },
-      ],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl("/og-image.svg")],
+      images: [image],
     },
   };
 }

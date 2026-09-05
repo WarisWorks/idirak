@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink, ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, ArrowLeft, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import Section from "@/components/ui/Section";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import type { ToolGuide } from "@/lib/tools/content";
 
 type SerializableTool = {
   id: number;
@@ -13,6 +14,13 @@ type SerializableTool = {
   url: string;
   category: { key: string; label: { uy: string; en: string } };
   isNew?: boolean;
+};
+
+type RelatedArticle = {
+  id: string;
+  title: { uy: string; en: string };
+  description: { uy: string; en: string };
+  category: { uy: string; en: string };
 };
 
 const categoryGradients: Record<string, string> = {
@@ -42,9 +50,13 @@ const categoryGradients: Record<string, string> = {
 export default function ToolView({
   tool,
   related,
+  guide = null,
+  relatedArticles = [],
 }: {
   tool: SerializableTool;
   related: SerializableTool[];
+  guide?: ToolGuide | null;
+  relatedArticles?: RelatedArticle[];
 }) {
   const { language, dir } = useLanguage();
   const gradient = categoryGradients[tool.category.key] ?? "from-color-1 to-color-5";
@@ -58,7 +70,22 @@ export default function ToolView({
     related: language === "uy" ? "مۇناسىۋەتلىك قوراللار" : "Related Tools",
     urlLabel: language === "uy" ? "ئادرېس" : "URL",
     newBadge: language === "uy" ? "يېڭى" : "New",
+    what: language === "uy" ? "بۇ قورال نېمە؟" : "What is this tool?",
+    why: language === "uy" ? "نېمە ئۈچۈن ئىشلىتىلىدۇ؟" : "What is it used for?",
+    how: language === "uy" ? "قانداق ئىشلىتىلىدۇ؟" : "How is it used?",
+    who: language === "uy" ? "كىمگە ماس كېلىدۇ؟" : "Who is it for?",
+    faq: language === "uy" ? "كۆپ سورىلىدىغان سوئاللار" : "Frequently asked questions",
+    articles: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
   };
+
+  const guideSections = guide
+    ? [
+        { title: copy.what, body: guide.what },
+        { title: copy.why, body: guide.why },
+        { title: copy.how, body: guide.how },
+        { title: copy.who, body: guide.who },
+      ]
+    : [];
 
   return (
     <Section customPaddings="py-12 lg:py-20">
@@ -171,6 +198,73 @@ export default function ToolView({
             </div>
           </div>
         </ScrollReveal>
+
+        {/* Guide — sits below the hero so the tool itself stays the first action */}
+        {guideSections.length > 0 && (
+          <ScrollReveal delay={100}>
+            <div className="mt-14 grid gap-5 sm:grid-cols-2">
+              {guideSections.map((section) => (
+                <div
+                  key={section.title}
+                  className="rounded-2xl border border-n-1/10 bg-n-7/40 p-6"
+                >
+                  <h2 className="text-lg font-bold text-n-1">{section.title}</h2>
+                  <p className="mt-3 leading-8 text-n-3">{section.body}</p>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
+        )}
+
+        {/* FAQ */}
+        {guide?.faq?.length ? (
+          <ScrollReveal delay={110}>
+            <div className="mt-14">
+              <h2 className="mb-6 text-xl font-bold text-n-1">{copy.faq}</h2>
+              <dl className="space-y-4">
+                {guide.faq.map((entry) => (
+                  <div
+                    key={entry.question}
+                    className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4"
+                  >
+                    <dt className="font-semibold text-n-1">{entry.question}</dt>
+                    <dd className="mt-2 leading-8 text-n-3">{entry.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </ScrollReveal>
+        ) : null}
+
+        {/* Related articles — the anchor is the article's own title, so the link
+            text says what the reader will get. */}
+        {relatedArticles.length > 0 && (
+          <ScrollReveal delay={115}>
+            <div className="mt-14">
+              <h2 className="mb-6 text-xl font-bold text-n-1">{copy.articles}</h2>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {relatedArticles.map((article) => (
+                  <Link
+                    key={article.id}
+                    href={`/articles/${article.id}`}
+                    className="group block rounded-2xl border border-n-1/10 bg-n-7/40 p-5 transition-colors hover:border-color-1"
+                  >
+                    <span className="text-xs text-n-4">
+                      {article.category[language]}
+                    </span>
+                    <p className="mt-3 font-semibold leading-7 text-n-1 transition-colors group-hover:text-color-1">
+                      {article.title[language]}
+                    </p>
+                    <p className="mt-2 line-clamp-2 text-sm text-n-4">
+                      {article.description[language]}
+                    </p>
+                    <ArrowRight className="mt-4 h-4 w-4 text-color-1 rtl:rotate-180" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        )}
 
         {/* Related tools */}
         {related.length > 0 && (

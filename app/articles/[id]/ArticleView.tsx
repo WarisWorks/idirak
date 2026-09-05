@@ -3,12 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft, BookOpen, Brain, Calendar, Cloud, Code, Cpu, Database,
-  Globe, Shield, Smartphone, Zap, type LucideIcon,
+  ArrowLeft, ArrowRight, BookOpen, Brain, Calendar, Cloud, Code, Cpu, Database,
+  Globe, Shield, Smartphone, Wrench, Zap, type LucideIcon,
 } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/lib/i18n/context";
 import type { ArticleBlock } from "@/lib/articles/content";
+import type { ArticleFaqEntry } from "@/lib/articles/faq";
+
+interface RelatedTool {
+  id: number;
+  name: { uy: string; en: string };
+  description: { uy: string; en: string };
+}
 
 interface ArticleData {
   id: string;
@@ -84,10 +91,14 @@ export default function ArticleView({
   article,
   related,
   blocks,
+  faq = [],
+  relatedTools = [],
 }: {
   article: ArticleData;
   related: ArticleData[];
   blocks: ArticleBlock[];
+  faq?: ArticleFaqEntry[];
+  relatedTools?: RelatedTool[];
 }) {
   const { language, dir } = useLanguage();
   const Icon = iconMap[article.icon] ?? Cloud;
@@ -95,6 +106,8 @@ export default function ArticleView({
     back: language === "uy" ? "ماقالىلەر" : "Articles",
     related: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
     empty: language === "uy" ? "بۇ ماقالە تەييارلىنىۋاتىدۇ." : "This article is being prepared.",
+    faq: language === "uy" ? "كۆپ سورىلىدىغان سوئاللار" : "Frequently asked questions",
+    tools: language === "uy" ? "بۇ ماقالىگە مۇناسىۋەتلىك قوراللار" : "Tools related to this article",
   };
 
   return (
@@ -132,6 +145,50 @@ export default function ArticleView({
       <section className="container py-10 sm:py-16" aria-label="Article content">
         {blocks.length ? <ArticleBody blocks={blocks} /> : <p className="text-center text-n-3">{copy.empty}</p>}
       </section>
+
+      {faq.length > 0 && (
+        <section className="container pb-12 sm:pb-16" aria-label="Frequently asked questions">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl">{copy.faq}</h2>
+            <dl className="mt-6 space-y-4">
+              {faq.map((entry) => (
+                <div key={entry.question} className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4">
+                  <dt className="text-lg font-semibold text-n-1">{entry.question}</dt>
+                  <dd className="mt-2 text-base leading-8 text-n-3">{entry.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {relatedTools.length > 0 && (
+        <section className="container pb-12 sm:pb-16" aria-label="Related tools">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl">{copy.tools}</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {relatedTools.map((tool) => (
+                <Link
+                  key={tool.id}
+                  href={`/tools/${tool.id}`}
+                  className="group flex gap-4 rounded-2xl border border-n-1/10 bg-n-7/40 p-5 transition hover:-translate-y-1 hover:border-color-1/40"
+                >
+                  <Wrench className="mt-1 h-5 w-5 shrink-0 text-color-1" />
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-n-1 transition-colors group-hover:text-color-1">
+                      {tool.name[language]}
+                    </span>
+                    <span className="mt-1 block line-clamp-2 text-sm leading-6 text-n-4">
+                      {tool.description[language]}
+                    </span>
+                  </span>
+                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 self-start text-n-4 rtl:rotate-180" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <aside className="border-t border-n-1/10 bg-n-8/60">

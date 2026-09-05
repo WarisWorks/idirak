@@ -11,8 +11,8 @@ const WEEK = 7 * 24 * 60 * 60 * 1000;
 const projects = readProjectCatalogue();
 const epoch = new Date(NEWSLETTER_PROJECT_EPOCH);
 
-test("newsletter catalogue contains all 88 projects", () => {
-  assert.equal(projects.length, 88);
+test("newsletter catalogue contains all 89 projects", () => {
+  assert.equal(projects.length, 89);
 });
 
 test("the launch week starts with the first catalogue project", () => {
@@ -28,7 +28,7 @@ test("every date in one UTC week selects the same project", () => {
   }
 });
 
-test("88 Mondays introduce every project once before the rotation repeats", () => {
+test("each Monday introduces the next project before the rotation repeats", () => {
   const indexes = Array.from({ length: projects.length }, (_, week) =>
     getWeeklyProjectIndex(
       new Date(epoch.getTime() + week * WEEK),

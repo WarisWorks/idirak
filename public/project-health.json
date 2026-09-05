@@ -535,17 +535,17 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "uyghur": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/uyghur.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
     "uyghur-cuisine": {
       "ok": true,
       "status": 200,
       "shot": "/shots/uyghur-cuisine.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
-    },
-    "uyghur-scholar": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/uyghur-scholar.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },

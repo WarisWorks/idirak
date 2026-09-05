@@ -138,6 +138,23 @@ function validateArticles() {
         report(`Article ${id} is missing description.${locale}`);
       }
     }
+
+    // Keywords are optional, but a malformed or duplicated list silently
+    // weakens the very tag it is there to strengthen.
+    if (article.keywords !== undefined) {
+      if (
+        !Array.isArray(article.keywords) ||
+        article.keywords.some(
+          (keyword) => typeof keyword !== "string" || !keyword.trim(),
+        )
+      ) {
+        report(`Article ${id} has a malformed keywords list`);
+      } else if (
+        new Set(article.keywords).size !== article.keywords.length
+      ) {
+        report(`Article ${id} has duplicate keywords`);
+      }
+    }
   }
 
   const contentSource = read("lib/articles/content.ts");
@@ -151,7 +168,61 @@ function validateArticles() {
     if (!ids.has(id)) report(`Article content ${id} has no index entry`);
   }
 
+  // FAQ entries become FAQPage structured data, so an entry pointing at an
+  // article that no longer exists would publish schema for a dead URL.
+  const faqSource = read("lib/articles/faq.ts");
+  const faqIds = [...faqSource.matchAll(/^  "([^"]+)": \[$/gm)].map(
+    (match) => match[1],
+  );
+  for (const id of faqIds) {
+    if (!ids.has(id)) report(`Article FAQ ${id} has no index entry`);
+  }
+
+  validateToolLinks(ids);
+
   return articles;
+}
+
+/**
+ * The tool/article mapping and the tool guides are hand-maintained, and a stale
+ * key in either one is invisible at runtime: a bad article id silently drops a
+ * link, a bad tool id silently drops a whole page's copy. Both are checked
+ * against the registries they point into.
+ */
+function validateToolLinks(articleIds) {
+  const toolSource = read("lib/constants.ts");
+  const toolIds = new Set(
+    [...toolSource.matchAll(/^    id: (\d+),$/gm)].map((match) =>
+      Number(match[1]),
+    ),
+  );
+
+  if (toolIds.size === 0) {
+    report("Could not read any tool ids from lib/constants.ts");
+    return;
+  }
+
+  const relatedSource = read("lib/tools/related.ts");
+  for (const [, rawId, rawList] of relatedSource.matchAll(
+    /^    (\d+): (\[[^\]]*\]),$/gms,
+  )) {
+    const toolId = Number(rawId);
+    if (!toolIds.has(toolId)) {
+      report(`Tool link ${toolId} is not a tool in lib/constants.ts`);
+    }
+    for (const [, articleId] of rawList.matchAll(/"([^"]+)"/g)) {
+      if (!articleIds.has(articleId)) {
+        report(`Tool ${toolId} links to unknown article ${articleId}`);
+      }
+    }
+  }
+
+  const guideSource = read("lib/tools/content.ts");
+  for (const [, rawId] of guideSource.matchAll(/^  (\d+): \{$/gm)) {
+    if (!toolIds.has(Number(rawId))) {
+      report(`Tool guide ${rawId} is not a tool in lib/constants.ts`);
+    }
+  }
 }
 
 function validateCanonicalConfiguration() {

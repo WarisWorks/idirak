@@ -758,7 +758,7 @@ export const tools: Tool[] = [
     id: 15,
     name: { uy: "ئۇيغۇر ئالىم", en: "Uyghur Scholar" },
     description: { uy: "تەتقىقات ئۈچۈن ئۇيغۇرچە تور بەت", en: "Research hub for Uyghur studies." },
-    url: "https://uyghur.netlify.app/",
+    url: "https://uyghur.idirak.com/",
     icon: BookOpen,
     category: { key: "research", label: { uy: "تەتقىقات", en: "Research" } },
   },
@@ -1334,6 +1334,18 @@ export const tools: Tool[] = [
     url: "https://seeds.idirak.com/",
     icon: Sprout,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 89,
+    name: { uy: "ماشىنا مۇسابىقىسى", en: "Car Race" },
+    description: {
+      uy: "تېز سۈرئەتلىك ماشىنا مۇسابىقە ئويۇنى",
+      en: "Fast-paced car racing game.",
+    },
+    url: "https://race.idirak.com/",
+    icon: Flag,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
 ];

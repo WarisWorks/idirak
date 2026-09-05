@@ -138,6 +138,25 @@ export function getCategoryLabel(key: string, fallback: CategoryLabel) {
   return getCategory(key)?.label ?? fallback;
 }
 
+/**
+ * How many tools the category holds, as a phrase. "1 tool" reads wrong, and
+ * the social card and its alt text have to agree on the wording.
+ */
+export function categoryToolCount(category: CategoryRecord) {
+  return `${category.count} ${category.count === 1 ? "tool" : "tools"}`;
+}
+
+/**
+ * Alt text for a category's social card, describing what the picture actually
+ * shows: the Uyghur name, the English name, and the size of the group. Built
+ * from the same record the card draws from, so the two cannot drift, and
+ * distinct per category — one shared string across all of them tells a screen
+ * reader working through a feed of shared links nothing at all.
+ */
+export function describeCategoryCard(category: CategoryRecord) {
+  return `${category.label.uy} — ${category.label.en} tools on Idirak, ${categoryToolCount(category)}`;
+}
+
 /** Fallback description used wherever a category has no hand-written intro. */
 export function describeCategory(
   category: CategoryRecord,

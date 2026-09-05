@@ -344,6 +344,62 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-orange-400/20 bg-orange-400/10 text-orange-200",
     glow: "linear-gradient(135deg, rgba(249, 115, 22, 0.18), transparent 50%)",
   },
+  "openai-gpt-6-astra": {
+    badgeClass: "border-emerald-300/25 bg-emerald-300/10 text-emerald-100",
+    iconClass: "from-emerald-300 to-sky-400",
+    lineClass: "from-emerald-300 via-sky-400 to-indigo-300",
+    chipClass: "border-emerald-300/20 bg-emerald-300/10 text-emerald-100",
+    glow: "linear-gradient(135deg, rgba(16, 185, 129, 0.18), transparent 50%)",
+  },
+  "claude-fable-mythos-5-1": {
+    badgeClass: "border-orange-300/25 bg-orange-300/10 text-orange-100",
+    iconClass: "from-orange-300 to-teal-300",
+    lineClass: "from-orange-300 via-amber-300 to-teal-300",
+    chipClass: "border-orange-300/20 bg-orange-300/10 text-orange-100",
+    glow: "linear-gradient(135deg, rgba(217, 119, 87, 0.18), transparent 50%)",
+  },
+  "uyghur-ai-glossary": {
+    badgeClass: "border-amber-300/25 bg-amber-300/10 text-amber-100",
+    iconClass: "from-amber-300 to-orange-400",
+    lineClass: "from-amber-300 via-orange-300 to-rose-300",
+    chipClass: "border-amber-300/20 bg-amber-300/10 text-amber-100",
+    glow: "linear-gradient(135deg, rgba(251, 191, 36, 0.18), transparent 50%)",
+  },
+  "speech-ai-asr-tts": {
+    badgeClass: "border-cyan-400/25 bg-cyan-400/10 text-cyan-100",
+    iconClass: "from-cyan-300 to-emerald-400",
+    lineClass: "from-cyan-300 via-teal-300 to-emerald-300",
+    chipClass: "border-cyan-400/20 bg-cyan-400/10 text-cyan-100",
+    glow: "linear-gradient(135deg, rgba(34, 211, 238, 0.18), transparent 50%)",
+  },
+  "ocr-text-recognition": {
+    badgeClass: "border-lime-400/25 bg-lime-400/10 text-lime-200",
+    iconClass: "from-lime-300 to-emerald-400",
+    lineClass: "from-lime-300 via-emerald-400 to-teal-300",
+    chipClass: "border-lime-400/20 bg-lime-400/10 text-lime-200",
+    glow: "linear-gradient(135deg, rgba(163, 230, 53, 0.18), transparent 50%)",
+  },
+  "uyghur-nlp-low-resource": {
+    badgeClass: "border-teal-300/25 bg-teal-300/10 text-teal-100",
+    iconClass: "from-teal-300 to-sky-400",
+    lineClass: "from-teal-300 via-sky-400 to-indigo-300",
+    chipClass: "border-teal-300/20 bg-teal-300/10 text-teal-100",
+    glow: "linear-gradient(135deg, rgba(45, 212, 191, 0.18), transparent 50%)",
+  },
+  "ai-image-video-generation": {
+    badgeClass: "border-fuchsia-400/25 bg-fuchsia-400/10 text-fuchsia-200",
+    iconClass: "from-fuchsia-400 to-rose-400",
+    lineClass: "from-fuchsia-400 via-rose-400 to-amber-300",
+    chipClass: "border-fuchsia-400/20 bg-fuchsia-400/10 text-fuchsia-200",
+    glow: "linear-gradient(135deg, rgba(232, 121, 249, 0.18), transparent 50%)",
+  },
+  "ai-models-2026-comparison": {
+    badgeClass: "border-violet-400/25 bg-violet-400/10 text-violet-200",
+    iconClass: "from-violet-400 to-cyan-400",
+    lineClass: "from-violet-400 via-fuchsia-400 to-cyan-300",
+    chipClass: "border-violet-400/20 bg-violet-400/10 text-violet-200",
+    glow: "linear-gradient(135deg, rgba(139, 92, 246, 0.18), transparent 50%)",
+  },
 };
 
 function ArticleArt({

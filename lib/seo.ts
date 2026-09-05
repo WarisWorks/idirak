@@ -102,3 +102,35 @@ export function localizedHomeUrl(locale: "en" | "ug") {
 export function serializeJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/**
+ * Builds a FAQPage node for a page that already renders these questions.
+ *
+ * Articles and tool pages both publish FAQ markup, and both must publish it the
+ * same way, so the shape lives here rather than being written out twice. Callers
+ * pass only what the reader can see on the page: FAQ structured data that is not
+ * visible on the page is a rich-result violation, not a shortcut.
+ *
+ * Returns null for an empty list so a caller can render it conditionally.
+ */
+export function faqPageJsonLd(
+  url: string,
+  entries: readonly { question: string; answer: string }[],
+) {
+  if (!entries.length) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "ug",
+    url,
+    mainEntity: entries.map((entry) => ({
+      "@type": "Question",
+      name: entry.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: entry.answer,
+      },
+    })),
+  };
+}
