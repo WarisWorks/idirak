@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   Coffee,
   Globe2,
@@ -9,6 +10,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { DEFAULT_HOMEPAGE_URL, SOCIAL_PROFILES } from "@/lib/seo";
+import { CONTENT_USE_ANCHOR } from "@/lib/content-license";
+import { useLanguage } from "@/lib/i18n/context";
 
 type FooterLink = {
   label: string;
@@ -44,14 +47,37 @@ const footerLinks: FooterLink[] = [
   },
 ];
 
+/**
+ * The icon row is deliberately label-free, so these are the only text links in
+ * the footer: the terms and the privacy hub are otherwise unreachable from the
+ * site's navigation.
+ */
+const legalLinks = [
+  {
+    href: `/what-is-idirak#${CONTENT_USE_ANCHOR}`,
+    label: { uy: "مەزمۇن ئىشلىتىش", en: "Content use" },
+  },
+  {
+    href: "/privacy",
+    label: { uy: "مەخپىيەتلىك", en: "Privacy" },
+  },
+  {
+    href: "/what-is-idirak",
+    label: { uy: "ئىدراك نېمە؟", en: "What is Idirak" },
+  },
+] as const;
+
 export default function Footer() {
+  const { language, dir } = useLanguage();
+  const isUy = language === "uy";
+
   return (
     <footer className="v2-footer relative overflow-hidden border-t border-n-1/10">
       <div aria-hidden="true" className="v2-footer-atlas opacity-50" />
-      <nav
-        className="container relative flex min-h-32 items-center justify-center py-10"
-        aria-label="Social links"
-      >
+      {/* Extra bottom padding on small screens keeps the link row clear of the
+          fixed back-to-top button, which sits in the bottom-right corner. */}
+      <div className="container relative flex min-h-32 flex-col items-center justify-center gap-7 pb-24 pt-10 sm:pb-10">
+      <nav aria-label="Social links">
         <ul className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           {footerLinks.map(({ label, href, icon: Icon }) => (
             <li key={href}>
@@ -73,6 +99,31 @@ export default function Footer() {
           ))}
         </ul>
       </nav>
+
+      <nav
+        dir={dir}
+        aria-label={isUy ? "قانۇنىي ئۇلانمىلار" : "Site information"}
+        className={isUy ? "font-uyghur" : undefined}
+      >
+        <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-n-4">
+          {legalLinks.map((link, index) => (
+            <li key={link.href} className="flex items-center gap-3">
+              {index > 0 && (
+                <span aria-hidden="true" className="text-n-1/20">
+                  ·
+                </span>
+              )}
+              <Link
+                href={link.href}
+                className="rounded transition-colors hover:text-n-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-color-1 focus-visible:ring-offset-4 focus-visible:ring-offset-n-8"
+              >
+                {link.label[language]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      </div>
     </footer>
   );
 }

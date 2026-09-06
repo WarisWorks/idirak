@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
 import { absoluteUrl } from "@/lib/seo";
 import { projectUrl } from "@/lib/project-registry";
+import ContentLicense from "@/components/sections/ContentLicense";
 
 export const metadata: Metadata = {
   title: "سۈنئىي ئىدراك | Uyghur Artificial Intelligence - Idirak",
@@ -164,6 +165,8 @@ export default function SuniyIdrakPage() {
               </a>
             </div>
           </section>
+
+          <ContentLicense defaultTab="uy" />
 
           <nav className="p-8 bg-n-7 rounded-2xl" dir="ltr">
             <h2 className="h4 mb-6">
