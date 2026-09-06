@@ -283,6 +283,8 @@ Idirak was created by Waris Ruzi (https://warisruzi.com), a full-stack developer
 - Attribution example: Image / 3D model by Idirak — https://www.idirak.com/. Modified from the original.
 - Requires prior written permission (uyghur@nate.com): commercial use, resale, redistribution of complete asset collections, and removal of Idirak branding.
 - Third-party assets and AI-assisted material inside a resource may carry separate terms; Idirak can only license what it owns or has the right to license.
+- Languages: the terms are published in both English and Uyghur on the terms page. The Uyghur text is a translation for readers; where the two differ, the English version governs.
+- Uyghur summary: مەزمۇن ئىشلىتىش ۋە مەنبە كۆرسىتىش — ھەقسىز ئىشلىتىش ئاپتورلۇق ھوقۇقىدىن ئازاد بولغانلىقنى بىلدۈرمەيدۇ. شەخسىي، مائارىپ ۋە سودا مەقسىتىدە بولمىغان ئىشلىتىشكە بولىدۇ، لېكىن Idirak نىڭ نامىنى كۆرسىتىش ۋە مەنبەگە ئۇلانما بېرىش شەرت.
 
 ## Crawling Preference
 
