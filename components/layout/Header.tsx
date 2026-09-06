@@ -9,7 +9,6 @@ import {
   ArrowUpRight,
   Bot,
   Command,
-  FlaskConical,
   Menu,
   Search,
   Sparkles,
@@ -19,8 +18,6 @@ import { useLanguage } from "@/lib/i18n/context";
 import GlobalSearch, { openGlobalSearch } from "@/components/ui/GlobalSearch";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { projectUrl } from "@/lib/project-registry";
-
-const IDIRAK_LAB_URL = "https://huggingface.co/spaces/UyghurAI/idirak-lab";
 
 const navigation = {
   uy: [
@@ -196,16 +193,6 @@ export default function Header() {
             )}
 
             <Link
-              href={IDIRAK_LAB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="v2-secondary-button v2-desktop-header-control"
-            >
-              <FlaskConical aria-hidden="true" className="h-4 w-4" />
-              <span>{language === "uy" ? "ئىدراك تەجرىبىخانىسى" : "IDIRAK Lab"}</span>
-            </Link>
-
-            <Link
               href={projectUrl("zaman")}
               target="_blank"
               rel="noopener noreferrer"
@@ -265,16 +252,6 @@ export default function Header() {
           </nav>
 
           <div className="v2-mobile-actions mt-auto grid grid-cols-2 gap-2 border-t border-n-1/10 pt-4 sm:pt-5">
-            <Link
-              href={IDIRAK_LAB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-              className="v2-primary-button v2-mobile-action col-span-2"
-            >
-              <FlaskConical aria-hidden="true" className="h-4 w-4" />
-              {language === "uy" ? "ئىدراك تەجرىبىخانىسى" : "IDIRAK Lab"}
-            </Link>
             <Link
               href={projectUrl("yardem")}
               target="_blank"
