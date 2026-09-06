@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BadgeCheck, Copyright, Layers, Quote, ShieldAlert } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
@@ -40,6 +41,45 @@ const faqItems = [
     answer:
       "No. Idirak at idirak.com is the official Uyghur AI platform described on this website and should be treated as a separate brand from other similarly named domains or organizations.",
   },
+  {
+    question: "Can I reuse Idirak images, 3D models, and content for free?",
+    answer:
+      "Yes, for personal, educational, and non-commercial use. Free access does not make the content copyright-free: unless a resource states otherwise, original Idirak material is released under CC BY-NC 4.0, so you must credit Idirak, link back to www.idirak.com or the original resource, note any changes you made, and avoid implying endorsement. Commercial use, resale, redistribution of complete asset collections, and removal of Idirak branding require prior written permission.",
+  },
+];
+
+const CONTENT_LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/";
+const PERMISSION_EMAIL = "uyghur@nate.com";
+const contentUseUrl = `${pageUrl}#content-use`;
+
+const usageConditions = [
+  {
+    title: `Credit ${SITE_NAME}`,
+    detail: "Name Idirak as the author of the original material.",
+  },
+  {
+    title: "Link back to the source",
+    detail: "Point to www.idirak.com or to the page the resource came from.",
+  },
+  {
+    title: "Say what you changed",
+    detail: "Clearly indicate if you modified the original material.",
+  },
+  {
+    title: "Do not imply endorsement",
+    detail: `Never suggest that ${SITE_NAME} officially endorses or sponsors your project.`,
+  },
+  {
+    title: "Follow the resource's own license",
+    detail: "Any license shown with a specific resource takes precedence over this page.",
+  },
+];
+
+const permissionRequired = [
+  "Commercial use of any kind",
+  "Resale of assets, on their own or inside a paid product",
+  "Redistribution of complete asset collections or archives",
+  `Removal or alteration of ${SITE_NAME} branding and watermarks`,
 ];
 
 const aboutPageJsonLd = {
@@ -58,6 +98,8 @@ const aboutPageJsonLd = {
   mainEntity: {
     "@id": ORGANIZATION_ID,
   },
+  license: CONTENT_LICENSE_URL,
+  usageInfo: contentUseUrl,
 };
 
 const faqPageJsonLd = {
@@ -141,7 +183,10 @@ export default function WhatIsIdirakPage() {
       <Header />
 
       <main>
-        <article className="container py-20">
+        {/* This page is written in English; keep it LTR even when the site
+            chrome is in Uyghur RTL mode, or the English punctuation and the
+            licensing terms below render in the wrong reading order. */}
+        <article className="container py-20" dir="ltr" lang="en">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutPageJsonLd) }}
@@ -295,6 +340,151 @@ export default function WhatIsIdirakPage() {
                   <p className="text-n-3 text-sm">{tool.description.en}</p>
                 </a>
               ))}
+            </div>
+          </section>
+
+          <section id="content-use" className="mb-20 scroll-mt-28">
+            <header className="mb-10">
+              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-n-6 bg-n-7/50 px-4 py-2 text-sm text-n-3 backdrop-blur-sm">
+                <Copyright className="h-4 w-4 text-color-1" aria-hidden="true" />
+                Licensing
+              </span>
+              <h2 className="h3">
+                <span className="block">Content Use and Attribution</span>
+                <span
+                  dir="rtl"
+                  lang="ug"
+                  className="mt-3 block text-left font-uyghur text-xl leading-loose text-n-3"
+                >
+                  مەزمۇن ئىشلىتىش ۋە مەنبە كۆرسىتىش
+                </span>
+              </h2>
+            </header>
+
+            <p className="body-2 mb-4 max-w-3xl text-n-2">
+              Many {SITE_NAME} projects and resources are available free of charge.
+              However,{" "}
+              <strong className="text-n-1">
+                free access does not mean the content is copyright-free or in the
+                public domain
+              </strong>
+              .
+            </p>
+            <p className="body-2 mb-10 max-w-3xl text-n-3">
+              Unless otherwise stated, you may share or adapt original {SITE_NAME}{" "}
+              images, 3D models, written content, and other resources for personal,
+              educational, and non-commercial projects.
+            </p>
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-n-6 bg-n-7/50 p-6">
+                <h3 className="h6 mb-5 flex items-center gap-3 text-n-1">
+                  <BadgeCheck
+                    className="h-5 w-5 flex-shrink-0 text-color-1"
+                    aria-hidden="true"
+                  />
+                  You may use it, provided that you
+                </h3>
+                <ul className="space-y-4">
+                  {usageConditions.map((condition) => (
+                    <li key={condition.title} className="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-color-1"
+                      />
+                      <span>
+                        <span className="block font-semibold text-n-1">
+                          {condition.title}
+                        </span>
+                        <span className="block text-sm text-n-4">
+                          {condition.detail}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-n-6 bg-n-7/50 p-6">
+                <h3 className="h6 mb-5 flex items-center gap-3 text-n-1">
+                  <ShieldAlert
+                    className="h-5 w-5 flex-shrink-0 text-color-1"
+                    aria-hidden="true"
+                  />
+                  Requires prior written permission
+                </h3>
+                <ul className="space-y-3 text-n-2">
+                  {permissionRequired.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-n-4"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-sm text-n-4">
+                  Ask first — write to{" "}
+                  <a
+                    href={`mailto:${PERMISSION_EMAIL}`}
+                    className="text-color-1 hover:underline"
+                  >
+                    {PERMISSION_EMAIL}
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-n-6 bg-n-7/50 p-6">
+                <h3 className="h6 mb-4 flex items-center gap-3 text-n-1">
+                  <Quote
+                    className="h-5 w-5 flex-shrink-0 text-color-1"
+                    aria-hidden="true"
+                  />
+                  Attribution example
+                </h3>
+                <p className="rounded-xl border border-n-6 bg-n-8 p-4 font-code text-sm leading-relaxed text-n-2">
+                  Image / 3D model by {SITE_NAME} —{" "}
+                  <a
+                    href={DEFAULT_HOMEPAGE_URL}
+                    className="text-color-1 hover:underline"
+                  >
+                    www.idirak.com
+                  </a>
+                  . Modified from the original.
+                </p>
+                <p className="mt-4 text-sm text-n-4">
+                  Original {SITE_NAME} content is released under{" "}
+                  <a
+                    href={CONTENT_LICENSE_URL}
+                    rel="license noopener noreferrer"
+                    target="_blank"
+                    className="text-color-1 hover:underline"
+                  >
+                    CC BY-NC 4.0
+                  </a>{" "}
+                  unless a different license is shown with the resource.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-n-6 bg-n-7/50 p-6">
+                <h3 className="h6 mb-4 flex items-center gap-3 text-n-1">
+                  <Layers
+                    className="h-5 w-5 flex-shrink-0 text-color-1"
+                    aria-hidden="true"
+                  />
+                  Third-party and AI-assisted material
+                </h3>
+                <p className="text-n-3">
+                  Some materials include third-party assets or content produced with
+                  external platforms and AI services. Those parts may carry their own
+                  separate terms and licenses. {SITE_NAME} can only grant permission for
+                  content it owns or has the right to license.
+                </p>
+              </div>
             </div>
           </section>
 
