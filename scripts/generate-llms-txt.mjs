@@ -52,6 +52,16 @@ const EDITORIAL = {
   ],
   creator:
     "Idirak was created by Waris Ruzi (https://warisruzi.com), a full-stack developer and AI specialist focused on Uyghur language technology and preservation.",
+  licensing: [
+    `- Terms page: ${SITE}/what-is-idirak#content-use`,
+    "- Default license for original Idirak content: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), unless a different license is shown with the resource.",
+    "- Free to access does not mean copyright-free or public domain.",
+    "- Permitted with attribution: personal, educational, and non-commercial sharing or adaptation of original Idirak images, 3D models, and written content.",
+    "- Required when reusing: credit Idirak, link to https://www.idirak.com/ or the original resource, state any modifications, and do not imply endorsement by Idirak.",
+    "- Attribution example: Image / 3D model by Idirak — https://www.idirak.com/. Modified from the original.",
+    "- Requires prior written permission (uyghur@nate.com): commercial use, resale, redistribution of complete asset collections, and removal of Idirak branding.",
+    "- Third-party assets and AI-assisted material inside a resource may carry separate terms; Idirak can only license what it owns or has the right to license.",
+  ],
   crawling: [
     "- Search indexing: allowed",
     "- AI answer grounding / retrieval: allowed",
@@ -183,6 +193,8 @@ export function buildLlmsTxt() {
       ([key, url]) => `- ${SOCIAL_LABELS[key] ?? key}: ${url}`,
     ),
   );
+
+  section("Content Use & Attribution", EDITORIAL.licensing);
 
   section("Crawling Preference", EDITORIAL.crawling);
 
