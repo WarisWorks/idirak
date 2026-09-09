@@ -18,7 +18,6 @@
     rgb(2 6 23 / 0.04) 0 2px 4px,
     rgb(2 6 23 / 0.06) 0 8px 20px,
     rgb(2 6 23 / 0.08) 0 20px 50px;
-  transform: translate3d(0, 0, 0.01px);
   transition:
     border-color 220ms ease,
     box-shadow 220ms ease,
@@ -170,12 +169,18 @@
   border-radius: inherit;
 }
 
-@media (hover: none) {
-  .border-glow-card::before {
-    opacity: 0.28;
-    mask-image: none;
+/* Touch screens need no pointer glow or dedicated compositing layer per card. */
+@media (max-width: 767px), (hover: none), (pointer: coarse) {
+  .border-glow-card,
+  .border-glow-card:hover,
+  .border-glow-card:focus-within,
+  .dark .border-glow-card {
+    isolation: auto;
+    box-shadow: none;
+    transform: none;
   }
 
+  .border-glow-card::before,
   .border-glow-card::after,
   .border-glow-card > .edge-light {
     display: none;

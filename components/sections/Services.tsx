@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   Bot,
@@ -12,9 +11,9 @@ import {
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import Generating from "@/components/ui/Generating";
+import ViewportVideo from "@/components/ui/ViewportVideo";
 import {
   PhotoChatMessage,
-  VideoBar,
   VideoChatMessage,
 } from "@/components/design/Services";
 import { useLanguage } from "@/lib/i18n/context";
@@ -84,48 +83,9 @@ const servicesCopy = {
 
 const Services: React.FC = () => {
   const { language } = useLanguage();
-  const videoRef = useRef<HTMLVideoElement>(null);
   const copy = servicesCopy[language];
   const services = brainwaveServices[language];
   const dir = language === "uy" ? "rtl" : "ltr";
-
-  useEffect(() => {
-    const video = videoRef.current;
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const syncVideoPlayback = () => {
-      if (!video) return;
-
-      if (motionQuery.matches) {
-        video.pause();
-        video.currentTime = 0;
-        return;
-      }
-
-      video.play().catch(() => {
-        // Autoplay was prevented, so the video remains on its first frame.
-      });
-    };
-
-    syncVideoPlayback();
-    motionQuery.addEventListener("change", syncVideoPlayback);
-
-    let wasMobile = window.innerWidth < 768;
-    const handleResize = () => {
-      const isMobile = window.innerWidth < 768;
-      if (isMobile !== wasMobile && video && !motionQuery.matches) {
-        video.currentTime = 0;
-        video.play().catch(() => {});
-        wasMobile = isMobile;
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      motionQuery.removeEventListener("change", syncVideoPlayback);
-    };
-  }, []);
 
   return (
     <Section className={styles.section} id="how-to-use">
@@ -303,24 +263,23 @@ const Services: React.FC = () => {
               </div>
 
               <div className={styles.videoShell}>
-                <video
-                  ref={videoRef}
+                <ViewportVideo
                   className="h-full w-full object-cover"
                   src={`${service3}?v=3`}
+                  poster="/assets/services/service-3-poster.jpg"
                   width={520}
                   height={400}
-                  autoPlay
                   loop
                   muted
                   playsInline
-                  preload="metadata"
                   disablePictureInPicture
                   disableRemotePlayback
                   aria-label={copy.videoAlt}
                 />
                 <span aria-hidden="true" className={styles.videoScan} />
-                <VideoChatMessage />
-                <VideoBar />
+                <div className="pointer-events-none">
+                  <VideoChatMessage />
+                </div>
               </div>
             </article>
           </div>
