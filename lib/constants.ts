@@ -10,6 +10,7 @@ import {
   Coffee,
   CheckSquare,
   ChefHat,
+  Disc3,
   Flag,
   Gamepad2,
   Gauge,
@@ -1358,6 +1359,18 @@ export const tools: Tool[] = [
     url: "https://kidsbook.idirak.com/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 91,
+    name: { uy: "مۇقام پىلاستىنكا قويغۇچ", en: "Winil (Muqam)" },
+    description: {
+      uy: "ئۆزئارا تەسىرلىشىدىغان ئۈچ ئۆلچەملىك پىلاستىنكا قويغۇچتا ئۇيغۇر مۇزىكىلىرىنى ئاڭلاڭ.",
+      en: "Listen to Uyghur music with an interactive 3D vinyl record player.",
+    },
+    url: "https://winil.vercel.app/",
+    icon: Disc3,
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
     isNew: true,
   },
 ];
