@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
+import ViewportVideo from "@/components/ui/ViewportVideo";
 import { useLanguage } from "@/lib/i18n/context";
 
 const AIVideos: React.FC = () => {
@@ -70,19 +71,18 @@ const AIVideos: React.FC = () => {
               >
                 <h4 className="h5 mb-4 text-center">{video.title}</h4>
                 <div className="relative h-[20rem] bg-n-8 rounded-xl overflow-hidden mb-4">
-                  <video
+                  <ViewportVideo
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     src={video.src}
+                    poster={video.src.replace(/\.mp4$/, "-poster.jpg")}
                     width={400}
                     height={300}
-                    autoPlay
                     loop
                     muted
                     playsInline
-                    controls
                     aria-label={video.title}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-n-8/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-n-8/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </div>
               </div>
             ))}

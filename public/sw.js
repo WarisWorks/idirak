@@ -1,4 +1,4 @@
-const CACHE_NAME = 'idirak-v3';
+const CACHE_NAME = 'idirak-v4';
 const urlsToCache = [
   '/ug',
   '/en',
@@ -41,43 +41,50 @@ self.addEventListener('fetch', (event) => {
   if (
     event.request.method !== 'GET' ||
     !['http:', 'https:'].includes(requestUrl.protocol) ||
-    requestUrl.origin !== self.location.origin
+    requestUrl.origin !== self.location.origin ||
+    // Let the browser stream media/ranges directly. Cloning and caching a
+    // whole video can buffer it in memory, even when playback has stopped.
+    ['video', 'audio'].includes(event.request.destination) ||
+    /\.(mp4|webm|mov|m4v|mp3|m4a|aac|ogg|wav)$/i.test(requestUrl.pathname) ||
+    event.request.headers.has('range') ||
+    requestUrl.pathname.startsWith('/api/') ||
+    requestUrl.searchParams.has('_rsc') ||
+    event.request.headers.has('rsc')
   ) {
     return;
   }
 
-  event.respondWith(
-    (async () => {
-      try {
-        const response = await fetch(event.request);
+  const networkResponse = fetch(event.request);
 
-        // Do not let a cache write failure turn a successful network request
-        // into a failed fetch response.
-        if (response.status === 200 && response.type !== 'opaque') {
-          try {
-            const cache = await caches.open(CACHE_NAME);
-            await cache.put(event.request, response.clone());
-          } catch {
-            // Storage can be unavailable or full; the network response is valid.
-          }
-        }
-
-        return response;
-      } catch {
-        const cachedResponse = await caches.match(event.request);
-
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-
-        return new Response('Offline', {
-          status: 503,
-          statusText: 'Service Unavailable',
-          headers: {
-            'Content-Type': 'text/plain; charset=utf-8',
-          },
-        });
+  // Consume both branches concurrently; never hold the page's response until
+  // the cache has finished reading the entire body.
+  event.waitUntil(
+    networkResponse.then(async (response) => {
+      if (response.status === 200 && response.type !== 'opaque') {
+        const copy = response.clone();
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(event.request, copy);
       }
-    })()
+    }).catch(() => {
+      // Storage can be unavailable or full; the network response is valid.
+    })
+  );
+
+  event.respondWith(
+    networkResponse.catch(async () => {
+      const cachedResponse = await caches.match(event.request);
+
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+
+      return new Response('Offline', {
+        status: 503,
+        statusText: 'Service Unavailable',
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+        },
+      });
+    })
   );
 });

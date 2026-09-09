@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -19,6 +19,7 @@ import ProjectGrid from "@/components/sections/ProjectGrid";
 const ALL_CATEGORIES = "ALL";
 const CATEGORY_PARAM = "c";
 const QUERY_PARAM = "q";
+const PAGE_SIZE = 12;
 
 /**
  * Filter state lives in the URL so a filtered view can be linked and shared.
@@ -44,6 +45,10 @@ const copy = {
     clear: "سۈزگۈچنى تازىلاش",
     shortcut: "تېز ئىزدەش",
     categoryPage: "بۇ تۈرنىڭ تولۇق بېتىنى كۆرۈش",
+    previous: "ئالدىنقى",
+    next: "كېيىنكى",
+    pages: "قورال بەتلىرى",
+    page: "بەت",
   },
   en: {
     eyebrow: "Product directory",
@@ -59,11 +64,17 @@ const copy = {
     clear: "Clear filters",
     shortcut: "Quick search",
     categoryPage: "View this category page",
+    previous: "Previous",
+    next: "Next",
+    pages: "Tool pages",
+    page: "Page",
   },
 };
 
 export default function Projects() {
   const searchParams = useSearchParams();
+  const [page, setPage] = useState(1);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(
     () => searchParams.get(QUERY_PARAM) ?? "",
   );
@@ -96,6 +107,7 @@ export default function Projects() {
   const applyCategory = useCallback(
     (category: string) => {
       setActiveCategory(category);
+      setPage(1);
       syncLocation(category, query);
     },
     [query, syncLocation],
@@ -104,6 +116,7 @@ export default function Projects() {
   const applyQuery = useCallback(
     (search: string) => {
       setQuery(search);
+      setPage(1);
       syncLocation(activeCategory, search);
     },
     [activeCategory, syncLocation],
@@ -149,8 +162,18 @@ export default function Projects() {
     });
   }, [activeCategory, query]);
 
+  const pageCount = Math.max(1, Math.ceil(filteredTools.length / PAGE_SIZE));
+  const visibleTools = filteredTools.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  const changePage = (nextPage: number) => {
+    setPage(nextPage);
+    resultsRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    resultsRef.current?.focus({ preventScroll: true });
+  };
+
   const clear = () => {
     setQuery("");
+    setPage(1);
     setActiveCategory(ALL_CATEGORIES);
     syncLocation(ALL_CATEGORIES, "");
   };
@@ -261,9 +284,41 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="mt-6">
-          <ProjectGrid projects={filteredTools} />
+        <div
+          id="tool-directory-results"
+          ref={resultsRef}
+          tabIndex={-1}
+          className="mt-6 scroll-mt-28 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1"
+          aria-label={`${content.results}: ${filteredTools.length}, ${content.page} ${page} / ${pageCount}`}
+        >
+          <ProjectGrid projects={visibleTools} />
         </div>
+
+        {pageCount > 1 && (
+          <nav className="mt-8 flex items-center justify-center gap-4" aria-label={content.pages}>
+            <button
+              type="button"
+              disabled={page === 1}
+              aria-controls="tool-directory-results"
+              onClick={() => changePage(page - 1)}
+              className="v2-secondary-button disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {content.previous}
+            </button>
+            <span className="text-sm text-n-3" role="status" aria-live="polite" aria-atomic="true">
+              {content.page} <bdi>{page} / {pageCount}</bdi>
+            </span>
+            <button
+              type="button"
+              disabled={page === pageCount}
+              aria-controls="tool-directory-results"
+              onClick={() => changePage(page + 1)}
+              className="v2-secondary-button disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {content.next}
+            </button>
+          </nav>
+        )}
 
         {filteredTools.length === 0 && (
           <div className="mt-6 rounded-3xl border border-dashed border-n-1/15 bg-n-7/40 px-6 py-16 text-center">

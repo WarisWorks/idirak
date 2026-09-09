@@ -15,6 +15,8 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - `lib/constants.ts` holds the tools catalogue, including stable IDs and bilingual copy.
 - `lib/project-registry.ts` derives and validates canonical project records; `lib/categories.ts` derives category listings.
 - `components/sections/Projects.tsx` filters the catalogue and renders the shared `ProjectGrid` cards.
+- The homepage directory renders 12 cards per page; search and category filters still cover the entire catalogue and reset pagination.
+- `ViewportVideo` and `lib/viewport-video.ts` load previews only in view, release media buffers offscreen, and limit autoplay to desktop pointers without reduced-motion preferences. Mobile previews use posters and native playback controls.
 - Tool previews use committed 640 × 400 JPEGs in `public/shots/`, referenced by healthy entries in `public/project-health.json` through `lib/project-health.ts`.
 - Resend handles newsletter subscriptions and broadcasts.
 
@@ -23,8 +25,10 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - Preserve existing tool IDs and bilingual Uyghur/English content, including RTL support.
 - Regenerate `public/llms.txt` with `npm run generate:llms` after catalogue changes.
 - Read relevant bundled documentation in `node_modules/next/dist/docs/` before changing Next.js behavior.
+- Avoid forced compositing and pointer-glow layers on mobile cards. The service worker bypasses video/audio, byte ranges, APIs, and RSC requests; cache writes must not delay network responses.
 
 ## Deployment and Validation
 - Deployment configuration exists for Vercel and Netlify; `vercel.json` defines the newsletter cron schedule.
 - See `README.md` and `.env.example` for newsletter configuration. Keep secrets out of source control.
 - Existing checks include `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build`; prebuild validates SEO, catalogue freshness, and social card versioning.
+- `npm run build -- --webpack` completed successfully on 2026-09-10. The default Turbopack build previously stalled locally; five existing full-lint errors are tracked in `PROGRESS.md`.

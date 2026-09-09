@@ -188,7 +188,7 @@ export default function BorderGlow({
     if (
       !animated ||
       !card ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px), (hover: none), (pointer: coarse)").matches
     ) {
       return;
     }

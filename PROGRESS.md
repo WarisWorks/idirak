@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The shared catalogue contains 90 tools, including Kidsbook with its bilingual copy and website preview. A desktop/mobile UI and function review is recorded in `UI_UX_REVIEW.md`. All 120 tests, TypeScript, and prebuild checks pass. Full lint reports five existing errors, and a production build remains unverified after stalling during compilation. The live site still has 89 tools.
+The shared catalogue contains 90 tools, including Kidsbook with its bilingual copy and website preview; that update is merged into main through PR #71. Mobile scrolling crash mitigations now bound the directory to 12 cards, release offscreen videos, simplify mobile glow effects, and avoid caching media streams. All 127 tests, TypeScript, targeted lint, and a production build using Webpack pass. Five existing full-lint errors remain. The mobile fix still needs production deployment and confirmation on the affected iPhone.
 
 ## Completed
 - Added Kidsbook (`https://kidsbook.idirak.com/`) as tool ID 90 using the existing catalogue and card design.
@@ -9,21 +9,24 @@ The shared catalogue contains 90 tools, including Kidsbook with its bilingual co
 - Created `PROJECT.md` and this progress journal for future sessions.
 - Added the Kidsbook website screenshot and registered it in the shared preview manifest.
 - Reviewed the local and live main site, tested core directory/workspace interactions, and documented eight prioritized findings with screenshots.
+- Reduced the homepage's video and card rendering costs; added regression coverage for offscreen cleanup, fast scrolling, streaming cache behavior, and cache migration.
+- Verified English/Uyghur pagination, filtering, previews, mobile playback, and desktop autoplay; completed and served a production build locally.
 
 ## In Progress
 - None for this request.
 
 ## Remaining / TODO
-- Deploy the changes through the project's normal release workflow.
+- Deploy the mobile scrolling fix through the project's normal release workflow, then retest the reported crash on the user's iPhone.
 - Fix the broken directory anchors, inactive hero controls, and search/menu keyboard behavior identified in `UI_UX_REVIEW.md`.
-- Resolve the five full-lint errors and complete a clean production build.
+- Resolve the five full-lint errors and investigate the previous default Turbopack build stall; Webpack builds now complete.
 
 ## Known Issues
 - Three prominent “all tools” links target missing `#projects`; the directory uses `#products`.
 - Hero audio/image controls are inactive; global search advertises Enter activation and article search without implementing them.
 - Search focus can leave the dialog, and the mobile menu does not close with Escape.
 - The directory appears far below promotional sections; full desktop navigation is hidden below 1536 pixels.
-- Full lint fails with five existing errors. The attempted production build stalled; no completed build result is available.
+- Full lint fails with five existing errors. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. Build warnings include inferred workspace root, 1009 redirects, and a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
+- The reported iPhone Chrome crash is consistent with memory pressure, but its exact cause is unconfirmed without device crash logs or a device retest. The user supplied version `26.6.1`; the iPhone model remains unknown.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
@@ -31,11 +34,14 @@ The shared catalogue contains 90 tools, including Kidsbook with its bilingual co
 - Reused the Education category, `BookOpen` icon, and new-tool badge.
 - Derived the description from the public Kidsbook page's metadata, which identifies it as Uyghur illustrated stories.
 - The shared registry supplies the new entry to the directory, search, category pages, tool detail route, sitemap, and newsletter catalogue.
+- Use bounded pagination instead of accumulating all cards during scrolling. Preserve preview screenshots and search across the full catalogue.
+- Native video controls remain available on mobile/reduced-motion devices. Removing `src` and calling `load()` releases offscreen media; pausing alone is insufficient. Process the last batched visibility entry and ignore callbacks after cleanup.
+- Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Fix the broken directory links and inactive hero controls.
-2. Improve keyboard access and tool discovery using `UI_UX_REVIEW.md`.
-3. Resolve lint, verify a clean production build, and deploy with the Kidsbook update.
+1. Deploy the mobile fix, reload the site, and repeatedly scroll through videos and tool pages on the affected iPhone.
+2. Fix the broken directory links, inactive hero controls, and keyboard issues in `UI_UX_REVIEW.md`.
+3. Resolve the remaining lint errors and default Turbopack build issue.
 
 ## Session History
 
@@ -152,3 +158,48 @@ Commit and push the Kidsbook addition, preview, and review documentation at the 
 
 **Next**
 - Verify the remote branch matches the commit, then follow the normal review/release workflow.
+
+### 2026-09-10 — Mobile scrolling crash
+
+**Goal**
+Investigate iPhone Chrome repeatedly displaying “Can't open this page” while scrolling through the tools directory, and reduce the site's resource use.
+
+**Completed**
+- Identified seven autoplaying videos without offscreen cleanup, 90 simultaneously rendered tool cards with forced 3D/glow layers, and a service worker that awaited a full response cache write before returning video responses.
+- Added a shared viewport-managed video component with small posters (about 203 KB combined), native controls, no mobile/reduced-motion autoplay, and media release when offscreen or hidden.
+- Handled batched fast-scroll visibility changes and late callbacks after cleanup; regression tests cover these lifecycle cases.
+- Limited the homepage directory to 12 cards per page, with bilingual navigation, focus management, immediate scrolling, and filter/search reset to page one.
+- Removed forced 3D card transforms and disabled glow layers/shadows on mobile and coarse pointers.
+- Bumped the service-worker cache to v4, excluded media/range/API/RSC requests, and made ordinary cache writes independent of network response delivery.
+- Verified all 127 tests, TypeScript, targeted lint, prebuild checks, and a production build with Webpack. Full lint still reports the same five pre-existing errors.
+- Tested all eight English directory pages (12 cards on pages 1–7, six on page 8), 19 Education results across two pages, Kidsbook search/preview, empty/clear states, and Uyghur pagination.
+- Verified native mobile video play, offscreen release after fast scrolling, desktop viewport autoplay, and no horizontal overflow at 390 × 844. Also served the production build locally and checked Uyghur pagination with all seven videos unloaded in the tools section.
+- Saved a production-build mobile screenshot in `docs/reviews/2026-09-10/mobile-directory.png`.
+- Fetched GitHub and fast-forwarded to main commit `87f7184`, preserving the latest content-use/footer changes alongside this fix. Main already contains the earlier Kidsbook work via PR #71.
+
+**Files Changed**
+- `components/sections/Projects.tsx`
+- `components/sections/AIVideos.tsx`
+- `components/sections/Services.tsx`
+- `components/ui/ViewportVideo.tsx`
+- `components/ui/BorderGlow.tsx`
+- `components/ui/BorderGlow.css`
+- `lib/viewport-video.ts`
+- `public/sw.js`
+- `public/assets/ai-v/v-1-poster.jpg` through `v-6-poster.jpg`
+- `public/assets/services/service-3-poster.jpg`
+- `scripts/viewport-video.test.mjs`
+- `scripts/service-worker.test.mjs`
+- `docs/reviews/2026-09-10/mobile-directory.png`
+- `PROJECT.md`
+- `PROGRESS.md`
+
+**Important Notes**
+- Memory pressure is the working diagnosis, not a confirmed device crash cause. Chrome viewport testing does not reproduce an iPhone's WebKit process or memory limit. The user reported version `26.6.1` without a model.
+- [WebKit's layer guidance](https://webkit.org/blog/8262/visualizing-layers-in-web-inspector/) describes the memory cost of extra compositing layers. [MDN's response cloning guidance](https://developer.mozilla.org/en-US/docs/Web/API/Response/clone) explains buffering when cloned response consumers run at different speeds.
+- Source changes are intended for `origin/claude/project-screenshots-initial`; pushing this branch does not itself confirm deployment to `idirak.com`.
+- The normal build command still uses Turbopack. The verified build command is `npm run build -- --webpack`; no build configuration or dependencies were changed.
+- Existing browser-extension hydration/message-channel errors appeared during browser checks. They are separate from the native iPhone crash report.
+
+**Next**
+- Deploy this fix and reload the affected mobile browser so both the page and service worker update. Scroll down/up repeatedly, visit later tool pages, and try one video before returning to the tools. If the crash persists, collect the iPhone model and device crash diagnostics.
