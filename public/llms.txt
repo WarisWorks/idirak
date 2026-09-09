@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 90 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 91 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -28,9 +28,9 @@
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
 - [Design](https://www.idirak.com/tools/category/design): 6 tools
 - [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
+- [Culture](https://www.idirak.com/tools/category/culture): 3 tools
 - [Language](https://www.idirak.com/tools/category/language): 3 tools
 - [Utility](https://www.idirak.com/tools/category/utility): 3 tools
-- [Culture](https://www.idirak.com/tools/category/culture): 2 tools
 - [Faith](https://www.idirak.com/tools/category/faith): 2 tools
 - [Hero](https://www.idirak.com/tools/category/hero): 2 tools
 - [Intelligence](https://www.idirak.com/tools/category/intelligence): 2 tools
@@ -45,7 +45,7 @@
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
 - [Technology](https://www.idirak.com/tools/category/technology): 1 tool
 
-## All Tools (90)
+## All Tools (91)
 
 ### Education
 
@@ -129,6 +129,12 @@
 - [Paint](https://boyash.idirak.com/) (بوياش) — Image painting platform.
 - [Uyghur Coloring Book](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 25 line-art illustrations stretching from Kashgar to the Tianshan.
 
+### Culture
+
+- [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — Search Uyghur cultural knowledge.
+- [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
+- [Winil (Muqam)](https://winil.vercel.app/) (مۇقام پىلاستىنكا قويغۇچ) — Listen to Uyghur music with an interactive 3D vinyl record player.
+
 ### Language
 
 - [Translation Hub](https://terjime.idirak.com/) (تەرجىمە تىللار) — Translate across all languages.
@@ -140,11 +146,6 @@
 - [Planets Explorer](https://planit.idirak.com/) (پىلانىتلار تور بېتى) — Discover information about planets.
 - [Memory](https://note.idirak.com/) (خاتىرە) — Memory and plan writing platform.
 - [Simple Notes](https://write.idirak.com/) (ئاددى خاتىرە) — Simple and fast note-taking platform.
-
-### Culture
-
-- [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — Search Uyghur cultural knowledge.
-- [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
 
 ### Faith
 

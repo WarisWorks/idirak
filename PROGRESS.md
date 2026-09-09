@@ -1,10 +1,11 @@
 # Project Progress
 
 ## Current Status
-The shared catalogue contains 90 tools, including Kidsbook with its bilingual copy and website preview; that update is merged into main through PR #71. Mobile scrolling crash mitigations now bound the directory to 12 cards, release offscreen videos, simplify mobile glow effects, and avoid caching media streams. All 127 tests, TypeScript, targeted lint, and a production build using Webpack pass. Five existing full-lint errors remain. The mobile fix still needs production deployment and confirmation on the affected iPhone.
+The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. Winil still needs release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. All 127 tests, TypeScript, targeted lint, and a production build using Webpack pass. Five existing full-lint errors remain.
 
 ## Completed
 - Added Kidsbook (`https://kidsbook.idirak.com/`) as tool ID 90 using the existing catalogue and card design.
+- Added Winil (Muqam) (`https://winil.vercel.app/`) as tool ID 91 in Culture, with a static screenshot and bilingual music-player description.
 - Regenerated the public catalogue and updated the newsletter test's expected project count.
 - Created `PROJECT.md` and this progress journal for future sessions.
 - Added the Kidsbook website screenshot and registered it in the shared preview manifest.
@@ -16,7 +17,8 @@ The shared catalogue contains 90 tools, including Kidsbook with its bilingual co
 - None for this request.
 
 ## Remaining / TODO
-- Deploy the mobile scrolling fix through the project's normal release workflow, then retest the reported crash on the user's iPhone.
+- Release the Winil listing and preview through the project's normal workflow.
+- Retest the now-deployed mobile scrolling fix on the user's iPhone.
 - Fix the broken directory anchors, inactive hero controls, and search/menu keyboard behavior identified in `UI_UX_REVIEW.md`.
 - Resolve the five full-lint errors and investigate the previous default Turbopack build stall; Webpack builds now complete.
 
@@ -39,7 +41,7 @@ The shared catalogue contains 90 tools, including Kidsbook with its bilingual co
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Deploy the mobile fix, reload the site, and repeatedly scroll through videos and tool pages on the affected iPhone.
+1. Release Winil and verify its live listing; retest scrolling through videos and tool pages on the affected iPhone.
 2. Fix the broken directory links, inactive hero controls, and keyboard issues in `UI_UX_REVIEW.md`.
 3. Resolve the remaining lint errors and default Turbopack build issue.
 
@@ -203,3 +205,33 @@ Investigate iPhone Chrome repeatedly displaying “Can't open this page” while
 
 **Next**
 - Deploy this fix and reload the affected mobile browser so both the page and service worker update. Scroll down/up repeatedly, visit later tool pages, and try one video before returning to the tools. If the crash persists, collect the iPhone model and device crash diagnostics.
+
+### 2026-09-10 — Winil music player
+
+**Goal**
+Add `https://winil.vercel.app/` to the tools directory with the established website-preview treatment.
+
+**Completed**
+- Inspected the public site, which is branded Muqam and provides a 3D vinyl player for Uyghur music; confirmed HTTP 200 and the rendered player.
+- Appended tool ID 91 as `Winil (Muqam)` / `مۇقام پىلاستىنكا قويغۇچ`, using the existing Culture category, a record icon, and a new-tool badge.
+- Captured a static 640 × 400 JPEG (18,473 bytes) and registered `winil-muqam` in the preview manifest without changing existing entries.
+- Regenerated the public catalogue for 91 tools and three Culture entries; updated the newsletter count assertion.
+- Verified all 127 tests, TypeScript, targeted lint, prebuild, `git diff --check`, and `npm run build -- --webpack`.
+- Served the production build locally and verified English/Uyghur search, the loaded preview, the correct external link opening in a new tab, and no horizontal overflow at 390 × 844.
+- Fast-forwarded to main commit `dc540be` (PR #72). Separately confirmed the earlier mobile fix is present in production: 12 rendered directory cards, zero autoplay video attributes, and service-worker cache v4.
+
+**Files Changed**
+- `lib/constants.ts`
+- `public/project-health.json`
+- `public/shots/winil-muqam.jpg`
+- `public/llms.txt`
+- `scripts/newsletter-rotation.test.mjs`
+- `PROGRESS.md`
+
+**Important Notes**
+- The English name includes both the supplied Winil hostname and the site's Muqam branding so either name is searchable. The registry derives slug `winil-muqam` and detail route `/tools/91`.
+- The main directory uses a static thumbnail; the external 3D application opens separately through the existing card link.
+- Push destination remains `origin/claude/project-screenshots-initial`. Winil is not yet confirmed in production; the earlier mobile fix still needs confirmation on the affected iPhone.
+
+**Next**
+- Merge/release the Winil listing and confirm it on the live site.
