@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 89 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 90 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -22,7 +22,7 @@
 
 ## Categories
 
-- [Education](https://www.idirak.com/tools/category/education): 18 tools
+- [Education](https://www.idirak.com/tools/category/education): 19 tools
 - [AI](https://www.idirak.com/tools/category/ai): 15 tools
 - [Games](https://www.idirak.com/tools/category/games): 11 tools
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
@@ -45,7 +45,7 @@
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
 - [Technology](https://www.idirak.com/tools/category/technology): 1 tool
 
-## All Tools (89)
+## All Tools (90)
 
 ### Education
 
@@ -67,6 +67,7 @@
 - [Mimar](https://mimar.idirak.com/) (مېمار) — A 3D atlas of Uyghur architecture — rotate eight buildings and read about each part.
 - [Qutadghu Bilig](https://bilik.idirak.com/) (قۇتادغۇبىلىك) — Explore verses of wisdom from the classic 11th-century Qutadghu Bilig, presented as an interactive royal letter archive.
 - [Seed Atlas](https://seeds.idirak.com/) (ئۇرۇق ئاتلىسى) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.
+- [Kidsbook](https://kidsbook.idirak.com/) (بالىلار كىتابلىرى) — Read illustrated stories in Uyghur for children.
 
 ### AI
 

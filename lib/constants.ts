@@ -1348,4 +1348,16 @@ export const tools: Tool[] = [
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
+  {
+    id: 90,
+    name: { uy: "بالىلار كىتابلىرى", en: "Kidsbook" },
+    description: {
+      uy: "بالىلار ئۈچۈن ئۇيغۇرچە رەسىملىك ھېكايىلەرنى ئوقۇڭ.",
+      en: "Read illustrated stories in Uyghur for children.",
+    },
+    url: "https://kidsbook.idirak.com/",
+    icon: BookOpen,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
 ];
