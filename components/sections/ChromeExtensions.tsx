@@ -4,7 +4,6 @@ import type { CSSProperties } from "react";
 import {
   ArrowUpRight,
   BookOpen,
-  Camera,
   CheckSquare,
   Chrome,
   Clock,
@@ -88,13 +87,13 @@ const extensions: Extension[] = [
   },
   {
     id: 6,
-    name: { uy: "Screenshot X", en: "Screenshot X" },
+    name: { uy: "YOMI — ياپونچە ئوقۇغۇچ", en: "YOMI — Japanese Reader" },
     description: {
-      uy: "تور بەتلەرنى ئېكران رەسىمى تارتىش ۋە تەھرىرلەش قورالى.",
-      en: "Powerful screenshot capture and editing tool for web pages.",
+      uy: "تاللانغان ياپونچە تېكىستنى فۇرىگانا بىلەن ئوقۇڭ، كانا ياكى روماجىغا ئايلاندۇرۇڭ. تورسىزمۇ ئىشلەيدۇ.",
+      en: "Read selected Japanese with furigana and convert it to Kana or Romaji. Works offline.",
     },
-    url: "https://chromewebstore.google.com/detail/screenshot-x/cjbaphcjfeckacojflplcdpddaalnndg",
-    icon: Camera,
+    url: "https://chromewebstore.google.com/detail/kajdnjfigiecphionlefgkbmanmfnpfb",
+    icon: Languages,
     theme: { start: "#6366f1", end: "#8b5cf6", rgb: "99 102 241" },
   },
   {
