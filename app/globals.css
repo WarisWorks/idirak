@@ -844,14 +844,19 @@ main > div[id] {
     url("/assets/v2/atlas-grid.svg");
   opacity: 0;
   backdrop-filter: blur(28px);
+  /* Visibility flips at the end of the fade out, but immediately on the way in,
+     so the menu can take focus as soon as it opens. */
   transition:
-    visibility 240ms,
-    opacity 240ms ease;
+    opacity 240ms ease,
+    visibility 0s linear 240ms;
 }
 
 .v2-mobile-nav-open {
   visibility: visible;
   opacity: 1;
+  transition:
+    opacity 240ms ease,
+    visibility 0s;
 }
 
 .v2-mobile-nav-link {
@@ -932,8 +937,15 @@ main > div[id] {
   color: rgb(var(--n-2));
   transition: background-color 160ms ease;
 }
-.v2-search-result:hover {
+.v2-search-result:hover,
+.v2-search-result-active {
   background: rgb(var(--n-1) / 0.055);
+}
+/* The keyboard highlight has to read as selected without focus styling, since
+   focus stays in the search field while the arrow keys move through results. */
+.v2-search-result-active {
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-violet) / 0.35);
+  color: rgb(var(--n-1));
 }
 .v2-search-result-icon {
   display: flex;
