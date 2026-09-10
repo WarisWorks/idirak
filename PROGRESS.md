@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. All 127 tests, TypeScript, targeted lint, and prebuild checks pass for the extension update; a production build using Webpack passed in the preceding Winil session. Five existing full-lint errors remain.
+The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. The directory pager now scales with the viewport — 12 cards over eight pages on phones, 24 over four on desktops — and offers numbered pages plus a shareable `p` parameter. All 134 tests, TypeScript, targeted lint, prebuild checks, and a Webpack production build pass. Five existing full-lint errors remain.
 
 ## Completed
 - Replaced Screenshot X with YOMI — Japanese Reader in the Chrome extensions section, including bilingual copy, a language icon, and the verified Chrome Web Store link.
@@ -13,6 +13,7 @@ The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Mu
 - Reviewed the local and live main site, tested core directory/workspace interactions, and documented eight prioritized findings with screenshots.
 - Reduced the homepage's video and card rendering costs; added regression coverage for offscreen cleanup, fast scrolling, streaming cache behavior, and cache migration.
 - Verified English/Uyghur pagination, filtering, previews, mobile playback, and desktop autoplay; completed and served a production build locally.
+- Made the directory page size responsive, added numbered pagination with a URL page parameter, and covered the paging helpers with tests.
 
 ## In Progress
 - None for this request.
@@ -260,3 +261,31 @@ Remove Screenshot X from the Chrome extensions section and replace it with the e
 
 **Next**
 - Release the extension update through the normal workflow and verify both language versions on the live site.
+
+### 2026-09-10 — Responsive directory pagination
+
+**Goal**
+Reconsider the eight-page directory that the mobile memory fix introduced, keeping the card count bounded on phones without making desktop readers click through eight pages.
+
+**Completed**
+- Extracted the paging maths into `lib/directory-pagination.ts`: page count, page clamping, and the collapsed number list with `"gap"` markers.
+- Made the page size follow the viewport through `useSyncExternalStore` — 12 cards below 1024 pixels, 24 at or above it — so the server and first client render agree and a rotation re-renders.
+- Added numbered page buttons beside previous/next, an `aria-current` page marker, a screen-reader-only live page status, and a `p` search parameter so a page survives a reload and can be shared.
+- Laid the pager out as a grid: numbers on their own row with previous/next beneath on narrow screens, a single centred row from 640 pixels up, and scoped away the under-480-pixel full-width button rule.
+- Added seven paging tests (134 total), and verified TypeScript, targeted lint, prebuild checks, and a Webpack production build.
+- Checked `/en` and `/ug` at 390 × 844 and 1440 × 900: 12 cards over eight pages on mobile, 24 over four on desktop, correct right-to-left pager order, no horizontal overflow, and screenshots in `docs/reviews/2026-09-10/`.
+
+**Files Changed**
+- `lib/directory-pagination.ts`
+- `components/sections/Projects.tsx`
+- `app/globals.css`
+- `scripts/directory-pagination.test.mjs`
+- `docs/reviews/2026-09-10/directory-pagination-{mobile,mobile-uy,desktop}.png`
+- `PROGRESS.md`
+
+**Important Notes**
+- The mobile page size is unchanged, so the memory ceiling behind the reported iPhone crash still holds; only desktops, which have the headroom and the four-column grid, mount more cards.
+- A shared `?p=` link resolves to a different slice on a phone than on a desktop because the page size differs by viewport.
+
+**Next**
+- Release through the normal workflow, then confirm the pager and the earlier scrolling fix on the affected iPhone.
