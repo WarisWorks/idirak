@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
+import { bindFocusTrap } from "@/lib/focus-trap";
 import GlobalSearch, { openGlobalSearch } from "@/components/ui/GlobalSearch";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { projectUrl } from "@/lib/project-registry";
@@ -45,6 +46,9 @@ const navigation = {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
   const { language, toggleLanguage, dir } = useLanguage();
   const pathname = usePathname();
   const isLocalizedHomePage = pathname === "/en" || pathname === "/ug";
@@ -71,6 +75,21 @@ export default function Header() {
     const frame = window.requestAnimationFrame(() => setMenuOpen(false));
     return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
+
+  /**
+   * The open menu covers the page, so Tab stays inside it — the trigger doubles
+   * as the close button and joins the cycle — and Escape closes it, handing
+   * focus back to that trigger.
+   */
+  useEffect(() => {
+    if (!menuOpen) return;
+    return bindFocusTrap({
+      containers: [menuTriggerRef.current, menuRef.current],
+      initialFocus: firstMenuLinkRef.current,
+      returnFocus: menuTriggerRef.current,
+      onEscape: () => setMenuOpen(false),
+    });
+  }, [menuOpen]);
 
   const hrefFor = (url: string) => {
     if (url.startsWith("#") && !isHomePage) return `${localeHomePath}${url}`;
@@ -203,6 +222,7 @@ export default function Header() {
             </Link>
 
             <button
+              ref={menuTriggerRef}
               type="button"
               onClick={() => setMenuOpen((value) => !value)}
               className="v2-icon-button v2-header-action v2-header-menu-trigger"
@@ -221,6 +241,7 @@ export default function Header() {
       </header>
 
       <div
+        ref={menuRef}
         id="v2-mobile-navigation"
         className={`v2-mobile-nav ${menuOpen ? "v2-mobile-nav-open" : ""}`}
         aria-hidden={!menuOpen}
@@ -235,6 +256,7 @@ export default function Header() {
             {items.map((item, index) => (
               <Link
                 key={item.url}
+                ref={index === 0 ? firstMenuLinkRef : undefined}
                 href={hrefFor(item.url)}
                 onClick={closeMenu}
                 className="v2-mobile-nav-link"

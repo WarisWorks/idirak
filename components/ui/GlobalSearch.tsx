@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -14,6 +20,7 @@ import {
 } from "lucide-react";
 import { tools } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
+import { bindFocusTrap } from "@/lib/focus-trap";
 
 const pages = [
   {
@@ -43,22 +50,44 @@ export function openGlobalSearch() {
   window.dispatchEvent(new CustomEvent("idirak:open-search"));
 }
 
+const RESULTS_ID = "global-search-results";
+const optionId = (index: number) => `global-search-option-${index}`;
+
 export default function GlobalSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const optionRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const { language, dir } = useLanguage();
   const localeHomePath = language === "uy" ? "/ug" : "/en";
+
+  const openSearch = () => {
+    setOpen(true);
+    setActiveIndex(0);
+  };
+
+  const close = () => {
+    setOpen(false);
+    setQuery("");
+    setActiveIndex(0);
+  };
+
+  // The highlight belongs to the current result list, so a new query restarts it.
+  const search = (value: string) => {
+    setQuery(value);
+    setActiveIndex(0);
+  };
 
   useEffect(() => {
     const handleKeyboard = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen(true);
+        openSearch();
       }
-      if (event.key === "Escape") setOpen(false);
     };
-    const handleOpen = () => setOpen(true);
+    const handleOpen = () => openSearch();
 
     window.addEventListener("keydown", handleKeyboard);
     window.addEventListener("idirak:open-search", handleOpen);
@@ -68,12 +97,20 @@ export default function GlobalSearch() {
     };
   }, []);
 
+  /**
+   * The dialog covers the page, so Tab stays inside it and Escape closes it,
+   * returning focus to whatever opened it — the header trigger or the page.
+   */
   useEffect(() => {
     if (!open) return;
-    const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
     document.body.style.overflow = "hidden";
+    const release = bindFocusTrap({
+      containers: [dialogRef.current],
+      initialFocus: inputRef.current,
+      onEscape: () => close(),
+    });
     return () => {
-      window.cancelAnimationFrame(frame);
+      release();
       document.body.style.overflow = "";
     };
   }, [open]);
@@ -108,9 +145,45 @@ export default function GlobalSearch() {
     );
   }, [normalizedQuery]);
 
-  const close = () => {
-    setOpen(false);
-    setQuery("");
+  const resultCount = matchingPages.length + matchingTools.length;
+  const activeOption = Math.min(activeIndex, Math.max(resultCount - 1, 0));
+
+  useEffect(() => {
+    if (!open) return;
+    optionRefs.current[activeOption]?.scrollIntoView({ block: "nearest" });
+  }, [activeOption, open]);
+
+  /**
+   * Arrow keys move a highlight through the flattened result list and Enter
+   * activates it, which is what the dialog's footer promises. Activating the
+   * anchor itself keeps each result's own behavior: pages navigate in place,
+   * tools open in a new tab.
+   */
+  const handleResultKeys = (event: ReactKeyboardEvent<HTMLElement>) => {
+    if (resultCount === 0) return;
+
+    const step = (delta: number) => {
+      event.preventDefault();
+      setActiveIndex((index) => {
+        const current = Math.min(index, resultCount - 1);
+        return (current + delta + resultCount) % resultCount;
+      });
+    };
+
+    if (event.key === "ArrowDown") return step(1);
+    if (event.key === "ArrowUp") return step(-1);
+    if (event.key === "Home") {
+      event.preventDefault();
+      return setActiveIndex(0);
+    }
+    if (event.key === "End") {
+      event.preventDefault();
+      return setActiveIndex(resultCount - 1);
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      optionRefs.current[activeOption]?.click();
+    }
   };
 
   if (!open) return null;
@@ -124,11 +197,13 @@ export default function GlobalSearch() {
       }}
     >
       <section
+        ref={dialogRef}
         className="v2-search-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="global-search-title"
         dir={dir}
+        onKeyDown={handleResultKeys}
       >
         <h2 id="global-search-title" className="sr-only">
           {language === "uy" ? "ئىدراكتىن ئىزدەش" : "Search Idirak"}
@@ -145,7 +220,13 @@ export default function GlobalSearch() {
             ref={inputRef}
             id="idirak-global-search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => search(event.target.value)}
+            role="combobox"
+            aria-expanded={resultCount > 0}
+            aria-controls={RESULTS_ID}
+            aria-activedescendant={
+              resultCount > 0 ? optionId(activeOption) : undefined
+            }
             placeholder={
               language === "uy"
                 ? "قورال، ماقالە ياكى بەت ئىزدەڭ..."
@@ -164,25 +245,39 @@ export default function GlobalSearch() {
           </button>
         </div>
 
-        <div className="v2-search-results no-scrollbar">
+        <div
+          id={RESULTS_ID}
+          role="listbox"
+          aria-label={language === "uy" ? "ئىزدەش نەتىجىسى" : "Search results"}
+          className="v2-search-results no-scrollbar"
+        >
           {matchingPages.length > 0 && (
-            <div>
-              <p className="v2-search-label">
+            <div role="group" aria-labelledby="global-search-pages-label">
+              <p id="global-search-pages-label" className="v2-search-label">
                 {language === "uy" ? "بەتلەر" : "Pages"}
               </p>
               <div className="grid gap-1 sm:grid-cols-2">
-                {matchingPages.map((page) => {
+                {matchingPages.map((page, index) => {
                   const Icon = page.icon;
+                  const active = index === activeOption;
                   return (
                     <Link
                       key={page.href}
+                      ref={(element) => {
+                        optionRefs.current[index] = element;
+                      }}
+                      id={optionId(index)}
+                      role="option"
+                      aria-selected={active}
+                      tabIndex={-1}
                       href={
                         page.href.startsWith("#")
                           ? `${localeHomePath}${page.href}`
                           : page.href
                       }
                       onClick={close}
-                      className="v2-search-result"
+                      onPointerMove={() => setActiveIndex(index)}
+                      className={`v2-search-result ${active ? "v2-search-result-active" : ""}`}
                     >
                       <span className="v2-search-result-icon">
                         <Icon aria-hidden="true" className="h-4 w-4" />
@@ -195,8 +290,8 @@ export default function GlobalSearch() {
             </div>
           )}
 
-          <div className="mt-6">
-            <p className="v2-search-label">
+          <div className="mt-6" role="group" aria-labelledby="global-search-tools-label">
+            <p id="global-search-tools-label" className="v2-search-label">
               {normalizedQuery
                 ? language === "uy"
                   ? "قوراللار"
@@ -206,16 +301,26 @@ export default function GlobalSearch() {
                   : "New tools"}
             </p>
             <div className="grid gap-1">
-              {matchingTools.map((tool) => {
+              {matchingTools.map((tool, position) => {
                 const Icon = tool.icon;
+                const index = matchingPages.length + position;
+                const active = index === activeOption;
                 return (
                   <a
                     key={tool.id}
+                    ref={(element) => {
+                      optionRefs.current[index] = element;
+                    }}
+                    id={optionId(index)}
+                    role="option"
+                    aria-selected={active}
+                    tabIndex={-1}
                     href={tool.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={close}
-                    className="v2-search-result group"
+                    onPointerMove={() => setActiveIndex(index)}
+                    className={`v2-search-result group ${active ? "v2-search-result-active" : ""}`}
                   >
                     <span className="v2-search-result-icon">
                       <Icon aria-hidden="true" className="h-4 w-4" />

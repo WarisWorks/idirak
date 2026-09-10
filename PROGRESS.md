@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. The directory pager now scales with the viewport — 12 cards over eight pages on phones, 24 over four on desktops — and offers numbered pages plus a shareable `p` parameter; it is merged through PR #76 and confirmed on the user's iPhone. The five `#projects` links that pointed at no element now target `#products`, guarded by an anchor test. All 137 tests, TypeScript, targeted lint, and prebuild checks pass. Five existing full-lint errors remain.
+The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. The directory pager now scales with the viewport — 12 cards over eight pages on phones, 24 over four on desktops — and offers numbered pages plus a shareable `p` parameter; it is merged through PR #76 and confirmed on the user's iPhone. The five `#projects` links that pointed at no element now target `#products`, guarded by an anchor test, and PR #77 is merged. The global search dialog and the mobile menu now trap Tab, close on Escape, and return focus to their trigger; search results answer the arrow keys and Enter as the dialog's footer promises. All 146 tests, TypeScript, targeted lint, prebuild checks, and a Webpack production build pass. Five existing full-lint errors remain.
 
 ## Completed
 - Replaced Screenshot X with YOMI — Japanese Reader in the Chrome extensions section, including bilingual copy, a language icon, and the verified Chrome Web Store link.
@@ -15,18 +15,19 @@ The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Mu
 - Verified English/Uyghur pagination, filtering, previews, mobile playback, and desktop autoplay; completed and served a production build locally.
 - Made the directory page size responsive, added numbered pagination with a URL page parameter, and covered the paging helpers with tests.
 - Pointed every in-page tool-directory link at `#products` and added a test that fails on any anchor without a matching element.
+- Added a shared focus trap for the search dialog and mobile menu, with arrow-key and Enter selection in search results.
 
 ## In Progress
 - None for this request.
 
 ## Remaining / TODO
 - Release the Winil listing/preview and YOMI extension update through the project's normal workflow.
-- Fix the inactive hero controls and search/menu keyboard behavior identified in `UI_UX_REVIEW.md`.
+- Connect or relabel the inactive hero controls, and index articles in global search (`UI_UX_REVIEW.md` findings 2 and 7).
+- Consider raising the directory above the promotional sections and exposing navigation below 1536 pixels (`UI_UX_REVIEW.md` findings 5 and 6).
 - Resolve the five full-lint errors and investigate the previous default Turbopack build stall; Webpack builds now complete.
 
 ## Known Issues
-- Hero audio/image controls are inactive; global search advertises Enter activation and article search without implementing them.
-- Search focus can leave the dialog, and the mobile menu does not close with Escape.
+- Hero audio/image controls are inactive; global search still advertises article search without indexing articles.
 - The directory appears far below promotional sections; full desktop navigation is hidden below 1536 pixels.
 - Full lint fails with five existing errors. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. Build warnings include inferred workspace root, 1009 redirects, and a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
 - The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
@@ -315,3 +316,35 @@ Repair the “all tools” links that pointed at `#projects`, an id no page defi
 
 **Next**
 - Release through the normal workflow and confirm the “all tools” buttons on the live site.
+
+### 2026-09-10 — Overlay keyboard access
+
+**Goal**
+Address the review's keyboard findings: the search dialog let Tab reach the page behind it and ignored the Enter activation its own footer advertises, and the mobile menu could not be closed with Escape.
+
+**Completed**
+- Added `lib/focus-trap.ts`, shared by both overlays: it cycles Tab through the live contents of the elements it is given, honours `tabindex="-1"` opt-outs, reports Escape, and restores focus to the opener on release.
+- Search now moves a highlight through the flattened result list with the arrow keys, Home, and End, and Enter activates the highlighted anchor, so pages navigate in place and tools still open in a new tab. The list is exposed as a listbox with `aria-activedescendant`, and the highlight resets whenever the query changes.
+- The mobile menu takes focus on its first link, keeps Tab inside itself and its trigger, and Escape closes it and returns focus to that trigger.
+- Repaired the menu's visibility transition, which flipped halfway through the fade and left the panel unfocusable at the moment it opened.
+- Pointed the Collaboration section's "Browse all tools" button at `#products`, the last link from the review's first finding.
+- Added nine focus-trap tests (146 total) and verified TypeScript, targeted lint, prebuild checks, and a Webpack production build.
+- Drove both overlays in a browser: arrow keys and Enter, Tab containment, Escape, and focus return all behave, on desktop and at phone width. Screenshots in `docs/reviews/2026-09-10/`.
+
+**Files Changed**
+- `lib/focus-trap.ts`
+- `components/ui/GlobalSearch.tsx`
+- `components/layout/Header.tsx`
+- `components/sections/Collaboration.tsx`
+- `app/globals.css`
+- `scripts/focus-trap.test.mjs`
+- `docs/reviews/2026-09-10/{search-keyboard-selection,mobile-menu-focus}.png`
+- `PROGRESS.md`
+
+**Important Notes**
+- The highlight is tracked with `aria-activedescendant` rather than by moving focus, so typing continues to work while the arrow keys walk the results.
+- Enter clicks the highlighted anchor rather than routing by hand, which keeps each result's own behavior — including opening a tool in a new tab from a real key press, so the browser does not treat it as a popup.
+- The review's remaining findings (hero controls, article indexing, directory placement, navigation breakpoints) are untouched here; the first two are product decisions.
+
+**Next**
+- Release through the normal workflow, then decide what the hero's audio and image controls should do.
