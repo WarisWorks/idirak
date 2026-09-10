@@ -29,6 +29,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 
 ## Deployment and Validation
 - Deployment configuration exists for Vercel and Netlify; `vercel.json` defines the newsletter cron schedule.
+- GitHub merges into `main` trigger Vercel production deployments for the linked `idirak` project. Verify the deployment status for the merge commit and check both `https://www.idirak.com/en` and `/ug` after release.
 - See `README.md` and `.env.example` for newsletter configuration. Keep secrets out of source control.
 - Existing checks include `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build`; prebuild validates SEO, catalogue freshness, and social card versioning.
 - `npm run build -- --webpack` completed successfully on 2026-09-10. The default Turbopack build previously stalled locally; five existing full-lint errors are tracked in `PROGRESS.md`.

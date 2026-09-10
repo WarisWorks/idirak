@@ -1,10 +1,11 @@
 # Project Progress
 
 ## Current Status
-The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. All 127 tests, TypeScript, targeted lint, and prebuild checks pass for the extension update; a production build using Webpack passed in the preceding Winil session. Five existing full-lint errors remain.
+The shared catalogue contains 91 tools, including Kidsbook and the Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil is released through PR #73; the YOMI update is merged through PR #74 and deployed successfully to Vercel production at commit `72a5f7d`. Both live language pages were verified to show YOMI and omit Screenshot X. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. All 127 tests, TypeScript, targeted lint, and prebuild checks pass for the extension update; Vercel preview and production builds also passed. Five existing full-lint errors remain.
 
 ## Completed
 - Replaced Screenshot X with YOMI — Japanese Reader in the Chrome extensions section, including bilingual copy, a language icon, and the verified Chrome Web Store link.
+- Pushed and merged the YOMI update through PR #74, confirmed Vercel production success, and checked both live language pages and the previously released Winil detail page.
 - Added Kidsbook (`https://kidsbook.idirak.com/`) as tool ID 90 using the existing catalogue and card design.
 - Added Winil (Muqam) (`https://winil.vercel.app/`) as tool ID 91 in Culture, with a static screenshot and bilingual music-player description.
 - Regenerated the public catalogue and updated the newsletter test's expected project count.
@@ -18,7 +19,6 @@ The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Mu
 - None for this request.
 
 ## Remaining / TODO
-- Release the Winil listing/preview and YOMI extension update through the project's normal workflow.
 - Retest the now-deployed mobile scrolling fix on the user's iPhone.
 - Fix the broken directory anchors, inactive hero controls, and search/menu keyboard behavior identified in `UI_UX_REVIEW.md`.
 - Resolve the five full-lint errors and investigate the previous default Turbopack build stall; Webpack builds now complete.
@@ -42,7 +42,7 @@ The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Mu
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Release Winil and the YOMI extension update and verify their live listings; retest scrolling through videos and tool pages on the affected iPhone.
+1. Retest scrolling through videos and tool pages on the affected iPhone.
 2. Fix the broken directory links, inactive hero controls, and keyboard issues in `UI_UX_REVIEW.md`.
 3. Resolve the remaining lint errors and default Turbopack build issue.
 
@@ -260,3 +260,30 @@ Remove Screenshot X from the Chrome extensions section and replace it with the e
 
 **Next**
 - Release the extension update through the normal workflow and verify both language versions on the live site.
+
+### 2026-09-10 — Publish YOMI to GitHub and Vercel
+
+**Goal**
+Push the extension update to GitHub and deploy it to Vercel production at the user's request.
+
+**Completed**
+- Fetched GitHub and fast-forwarded to `main`; the earlier Winil change was already merged through PR #73 and had a successful production deployment.
+- Committed the YOMI update as `2ea775d` and pushed `origin/claude/project-screenshots-initial`.
+- Created [PR #74](https://github.com/WarisWorks/idirak/pull/74), waited for successful Vercel, Netlify, and GitGuardian checks, and merged it into `main` as `72a5f7d`.
+- Confirmed the Vercel production deployment for that exact merge commit completed successfully: [deployment](https://idirak-mwmb7kcjb-warisworks-projects.vercel.app).
+- Verified `https://www.idirak.com/en` and `/ug` show eight extension cards, the localized YOMI title and description, and the correct accessible store link; neither page contains Screenshot X or its old store ID.
+- Confirmed the live `/tools/91` page contains Winil and its external URL.
+- Documented the existing GitHub-to-Vercel production workflow in `PROJECT.md`.
+
+**Files Changed**
+- `components/sections/ChromeExtensions.tsx` (released through PR #74)
+- `PROGRESS.md`
+- `PROJECT.md`
+
+**Important Notes**
+- The source change is deployed on `main`. The subsequent release-journal update is saved on the persistent `claude/project-screenshots-initial` branch.
+- The prior 127 tests, TypeScript, targeted lint, and prebuild checks passed; remote preview/production builds provide release validation. Existing full-lint findings and iPhone retesting remain outstanding.
+- No deployment configuration, environment variables, or secrets were changed.
+
+**Next**
+- Retest mobile scrolling on the affected iPhone, then address the existing UI/UX review findings.
