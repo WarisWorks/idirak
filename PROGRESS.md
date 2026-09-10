@@ -1,9 +1,10 @@
 # Project Progress
 
 ## Current Status
-The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. Winil still needs release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. All 127 tests, TypeScript, targeted lint, and a production build using Webpack pass. Five existing full-lint errors remain.
+The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. All 127 tests, TypeScript, targeted lint, and prebuild checks pass for the extension update; a production build using Webpack passed in the preceding Winil session. Five existing full-lint errors remain.
 
 ## Completed
+- Replaced Screenshot X with YOMI — Japanese Reader in the Chrome extensions section, including bilingual copy, a language icon, and the verified Chrome Web Store link.
 - Added Kidsbook (`https://kidsbook.idirak.com/`) as tool ID 90 using the existing catalogue and card design.
 - Added Winil (Muqam) (`https://winil.vercel.app/`) as tool ID 91 in Culture, with a static screenshot and bilingual music-player description.
 - Regenerated the public catalogue and updated the newsletter test's expected project count.
@@ -17,7 +18,7 @@ The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Mu
 - None for this request.
 
 ## Remaining / TODO
-- Release the Winil listing and preview through the project's normal workflow.
+- Release the Winil listing/preview and YOMI extension update through the project's normal workflow.
 - Retest the now-deployed mobile scrolling fix on the user's iPhone.
 - Fix the broken directory anchors, inactive hero controls, and search/menu keyboard behavior identified in `UI_UX_REVIEW.md`.
 - Resolve the five full-lint errors and investigate the previous default Turbopack build stall; Webpack builds now complete.
@@ -41,7 +42,7 @@ The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Mu
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Release Winil and verify its live listing; retest scrolling through videos and tool pages on the affected iPhone.
+1. Release Winil and the YOMI extension update and verify their live listings; retest scrolling through videos and tool pages on the affected iPhone.
 2. Fix the broken directory links, inactive hero controls, and keyboard issues in `UI_UX_REVIEW.md`.
 3. Resolve the remaining lint errors and default Turbopack build issue.
 
@@ -235,3 +236,27 @@ Add `https://winil.vercel.app/` to the tools directory with the established webs
 
 **Next**
 - Merge/release the Winil listing and confirm it on the live site.
+
+### 2026-09-10 — YOMI Chrome extension
+
+**Goal**
+Remove Screenshot X from the Chrome extensions section and replace it with the extension at the supplied Chrome Web Store link.
+
+**Completed**
+- Verified the official store listing identifies extension `kajdnjfigiecphionlefgkbmanmfnpfb` as YOMI — Japanese Reader, with local furigana, Kana/Romaji conversion, and offline support.
+- Replaced extension card 6 with YOMI, added English and Uyghur names/descriptions, and replaced the camera icon with the existing Languages icon.
+- Used the supplied store URL without its sharing query parameter; retained the eight-card layout, styling, and accessible external-link behavior.
+- Verified all 127 tests, TypeScript, targeted ESLint, prebuild validation, and `git diff --check`.
+- Checked local server-rendered `/en` and `/ug` pages: both return HTTP 200 with eight extension cards, localized YOMI content and store links, and no Screenshot X listing or old extension URL.
+
+**Files Changed**
+- `components/sections/ChromeExtensions.tsx`
+- `PROGRESS.md`
+
+**Important Notes**
+- Chrome extension entries live in the section component, separately from the main 91-tool catalogue; no catalogue or generated `llms.txt` changes were needed.
+- No deployment was performed. This content update did not rerun a full production build or full-project lint; existing lint/build notes remain above.
+- Source: [YOMI — Japanese Reader on Chrome Web Store](https://chromewebstore.google.com/detail/kajdnjfigiecphionlefgkbmanmfnpfb).
+
+**Next**
+- Release the extension update through the normal workflow and verify both language versions on the live site.
