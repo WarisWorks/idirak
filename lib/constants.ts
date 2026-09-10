@@ -174,7 +174,7 @@ export const navigation: Record<Language, NavItem[]> = {
   uy: [
     { id: "0", title: "ئىقتىدارلىرى", url: "#features" },
     { id: "1", title: "ئاساسلىق تۈرلەر", url: "#integrations" },
-    { id: "6", title: "قوراللار", url: "#projects" },
+    { id: "6", title: "قوراللار", url: "#products" },
     { id: "2", title: "قوللانما", url: "#how-to-use" },
     { id: "3", title: "ئىشلىتىش", url: "#roadmap" },
     { id: "8", title: "ماقالىلەر", url: "/articles" },
@@ -183,7 +183,7 @@ export const navigation: Record<Language, NavItem[]> = {
   en: [
     { id: "0", title: "Features", url: "#features" },
     { id: "1", title: "Core projects", url: "#integrations" },
-    { id: "6", title: "Tools", url: "#projects" },
+    { id: "6", title: "Tools", url: "#products" },
     { id: "2", title: "How It Works", url: "#how-to-use" },
     { id: "3", title: "Get started", url: "#roadmap" },
     { id: "8", title: "Articles", url: "/articles" },

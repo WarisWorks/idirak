@@ -61,7 +61,7 @@ export default function ToolView({
   const { language, dir } = useLanguage();
   const gradient = categoryGradients[tool.category.key] ?? "from-color-1 to-color-5";
   const initial = (tool.name.en[0] ?? "T").toUpperCase();
-  const localizedProjectsHref = `${language === "uy" ? "/ug" : "/en"}#projects`;
+  const localizedDirectoryHref = `${language === "uy" ? "/ug" : "/en"}#products`;
 
   const copy = {
     back: language === "uy" ? "ھەممە قوراللار" : "All Tools",
@@ -159,7 +159,7 @@ export default function ToolView({
                     <ExternalLink className="h-4 w-4" />
                   </a>
                   <Link
-                    href={localizedProjectsHref}
+                    href={localizedDirectoryHref}
                     className="inline-flex items-center gap-2 rounded-xl border border-n-1/10 px-7 py-3.5 text-sm font-semibold text-n-1 transition-colors hover:border-n-1/30"
                   >
                     <ArrowLeft className="h-4 w-4" />

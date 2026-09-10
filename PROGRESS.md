@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. The directory pager now scales with the viewport — 12 cards over eight pages on phones, 24 over four on desktops — and offers numbered pages plus a shareable `p` parameter. All 134 tests, TypeScript, targeted lint, prebuild checks, and a Webpack production build pass. Five existing full-lint errors remain.
+The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. The directory pager now scales with the viewport — 12 cards over eight pages on phones, 24 over four on desktops — and offers numbered pages plus a shareable `p` parameter; it is merged through PR #76 and confirmed on the user's iPhone. The five `#projects` links that pointed at no element now target `#products`, guarded by an anchor test. All 137 tests, TypeScript, targeted lint, and prebuild checks pass. Five existing full-lint errors remain.
 
 ## Completed
 - Replaced Screenshot X with YOMI — Japanese Reader in the Chrome extensions section, including bilingual copy, a language icon, and the verified Chrome Web Store link.
@@ -14,23 +14,22 @@ The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Mu
 - Reduced the homepage's video and card rendering costs; added regression coverage for offscreen cleanup, fast scrolling, streaming cache behavior, and cache migration.
 - Verified English/Uyghur pagination, filtering, previews, mobile playback, and desktop autoplay; completed and served a production build locally.
 - Made the directory page size responsive, added numbered pagination with a URL page parameter, and covered the paging helpers with tests.
+- Pointed every in-page tool-directory link at `#products` and added a test that fails on any anchor without a matching element.
 
 ## In Progress
 - None for this request.
 
 ## Remaining / TODO
 - Release the Winil listing/preview and YOMI extension update through the project's normal workflow.
-- Retest the now-deployed mobile scrolling fix on the user's iPhone.
-- Fix the broken directory anchors, inactive hero controls, and search/menu keyboard behavior identified in `UI_UX_REVIEW.md`.
+- Fix the inactive hero controls and search/menu keyboard behavior identified in `UI_UX_REVIEW.md`.
 - Resolve the five full-lint errors and investigate the previous default Turbopack build stall; Webpack builds now complete.
 
 ## Known Issues
-- Three prominent “all tools” links target missing `#projects`; the directory uses `#products`.
 - Hero audio/image controls are inactive; global search advertises Enter activation and article search without implementing them.
 - Search focus can leave the dialog, and the mobile menu does not close with Escape.
 - The directory appears far below promotional sections; full desktop navigation is hidden below 1536 pixels.
 - Full lint fails with five existing errors. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. Build warnings include inferred workspace root, 1009 redirects, and a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
-- The reported iPhone Chrome crash is consistent with memory pressure, but its exact cause is unconfirmed without device crash logs or a device retest. The user supplied version `26.6.1`; the iPhone model remains unknown.
+- The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
@@ -289,3 +288,30 @@ Reconsider the eight-page directory that the mobile memory fix introduced, keepi
 
 **Next**
 - Release through the normal workflow, then confirm the pager and the earlier scrolling fix on the affected iPhone.
+
+### 2026-09-10 — Tool directory anchors
+
+**Goal**
+Repair the “all tools” links that pointed at `#projects`, an id no page defines, after the responsive pager shipped in PR #76.
+
+**Completed**
+- Retargeted all five references to `#products`: the CTAs in `AIEcosystem`, `Benefits`, and `Pricing`, the tool detail page's “All Tools” link, and the stale `navigation` constant.
+- Added `scripts/page-anchors.test.mjs`, which pairs every in-page anchor with an element that carries the id, covering plain attributes, interpolated locale prefixes, and nav `url` fields while ignoring JSON-LD `@id` fragments. Confirmed it fails when `#projects` is reintroduced.
+- Verified 137 tests, TypeScript, targeted lint, and prebuild checks.
+- Drove the three visible homepage CTAs and the tool page's back link in a browser: each lands with the directory at the top of the viewport.
+
+**Files Changed**
+- `components/sections/AIEcosystem.tsx`
+- `components/sections/Benefits.tsx`
+- `components/sections/Pricing.tsx`
+- `app/tools/[id]/ToolView.tsx`
+- `lib/constants.ts`
+- `scripts/page-anchors.test.mjs`
+- `PROGRESS.md`
+
+**Important Notes**
+- The header navigation was never broken: `components/layout/Header.tsx` carries its own list and already used `#products`. The `navigation` export in `lib/constants.ts` is not imported anywhere; it was corrected rather than removed, since deleting a public constant is a wider change than this fix.
+- `scripts/check-links.mjs` only follows outbound URLs over the network, so the new test is where in-page anchors are guarded.
+
+**Next**
+- Release through the normal workflow and confirm the “all tools” buttons on the live site.

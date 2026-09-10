@@ -148,7 +148,7 @@ export default function Benefits() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <a href="#projects" className="v2-secondary-button px-5 py-3">
+          <a href="#products" className="v2-secondary-button px-5 py-3">
             {content.all}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </a>
