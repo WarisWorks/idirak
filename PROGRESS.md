@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. The directory pager now scales with the viewport — 12 cards over eight pages on phones, 24 over four on desktops — and offers numbered pages plus a shareable `p` parameter; it is merged through PR #76 and confirmed on the user's iPhone. The five `#projects` links that pointed at no element now target `#products`, guarded by an anchor test, and PR #77 is merged. The global search dialog and the mobile menu now trap Tab, close on Escape, and return focus to their trigger; search results answer the arrow keys and Enter as the dialog's footer promises. All 146 tests, TypeScript, targeted lint, prebuild checks, and a Webpack production build pass. Five existing full-lint errors remain.
+The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil and the YOMI extension update still need release through the normal workflow. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. The directory pager now scales with the viewport — 12 cards over eight pages on phones, 24 over four on desktops — and offers numbered pages plus a shareable `p` parameter; it is merged through PR #76 and confirmed on the user's iPhone. The five `#projects` links that pointed at no element now target `#products`, guarded by an anchor test, and PR #77 is merged. The global search dialog and the mobile menu now trap Tab, close on Escape, and return focus to their trigger; search results answer the arrow keys and Enter as the dialog's footer promises, merged through PR #78. Tool 90 now points at `aynuri.idirak.com`, which also moved its directory slug, thumbnail, and catalogue entry. All 146 tests, TypeScript, targeted lint, and prebuild checks pass. Five existing full-lint errors remain.
 
 ## Completed
 - Replaced Screenshot X with YOMI — Japanese Reader in the Chrome extensions section, including bilingual copy, a language icon, and the verified Chrome Web Store link.
@@ -16,6 +16,7 @@ The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Mu
 - Made the directory page size responsive, added numbered pagination with a URL page parameter, and covered the paging helpers with tests.
 - Pointed every in-page tool-directory link at `#products` and added a test that fails on any anchor without a matching element.
 - Added a shared focus trap for the search dialog and mobile menu, with arrow-key and Enter selection in search results.
+- Repointed tool 90 from `kidsbook.idirak.com` to `aynuri.idirak.com`, carrying its slug, thumbnail, health entry, and generated catalogue across.
 
 ## In Progress
 - None for this request.
@@ -348,3 +349,29 @@ Address the review's keyboard findings: the search dialog let Tab reach the page
 
 **Next**
 - Release through the normal workflow, then decide what the hero's audio and image controls should do.
+
+### 2026-09-11 — Kidsbook moves to aynuri.idirak.com
+
+**Goal**
+Point the catalogue's Kidsbook entry at its new address, `https://aynuri.idirak.com/`.
+
+**Completed**
+- Changed the tool's URL in `lib/constants.ts`. The registry derives a project's slug from its subdomain, so the directory slug moved from `kidsbook` to `aynuri` on its own, along with the category pages, search, and sitemap entries that read it.
+- Renamed the thumbnail to `public/shots/aynuri.jpg` and moved the health manifest entry to the `aynuri` key, keeping the file's sorted order.
+- Regenerated `public/llms.txt`; SEO validation still reports 91 projects with unique canonical URLs.
+- Verified 146 tests, TypeScript, and prebuild checks, then checked the running site: the directory card and the `/tools/90` page both link to the new address and show the thumbnail, `/shots/kidsbook.jpg` is gone, and no `kidsbook` slug remains in the sitemap.
+
+**Files Changed**
+- `lib/constants.ts`
+- `public/project-health.json`
+- `public/shots/aynuri.jpg` (renamed from `kidsbook.jpg`)
+- `public/llms.txt`
+- `PROGRESS.md`
+
+**Important Notes**
+- The display name is unchanged — English "Kidsbook" and Uyghur "بالىلار كىتابلىرى" — because only the address was requested. If the product is renamed to Aynuri, that is a one-line change in the same entry.
+- The thumbnail is the capture taken from the old address. If the site looks different now, refresh it with `npm run shots -- --only aynuri` once the new address is live.
+- Anyone following an old `kidsbook.idirak.com` link relies on a redirect at the DNS/host level; nothing in this repository serves that subdomain.
+
+**Next**
+- Release through the normal workflow, then confirm the card opens the new address on the live site.
