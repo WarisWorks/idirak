@@ -1356,7 +1356,7 @@ export const tools: Tool[] = [
       uy: "بالىلار ئۈچۈن ئۇيغۇرچە رەسىملىك ھېكايىلەرنى ئوقۇڭ.",
       en: "Read illustrated stories in Uyghur for children.",
     },
-    url: "https://kidsbook.idirak.com/",
+    url: "https://aynuri.idirak.com/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
     isNew: true,
