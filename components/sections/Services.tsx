@@ -272,8 +272,6 @@ const Services: React.FC = () => {
                   loop
                   muted
                   playsInline
-                  disablePictureInPicture
-                  disableRemotePlayback
                   aria-label={copy.videoAlt}
                 />
                 <span aria-hidden="true" className={styles.videoScan} />

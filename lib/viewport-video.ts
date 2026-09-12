@@ -24,7 +24,7 @@ export function bindViewportVideo(video: HTMLVideoElement, src: string) {
     if (!video.hasAttribute("src")) video.src = src;
     if (autoplay.matches) {
       void video.play().catch(() => {
-        // Native controls remain available when autoplay is denied.
+        // The poster stays in place when autoplay is denied.
       });
     } else {
       video.pause();
@@ -32,7 +32,7 @@ export function bindViewportVideo(video: HTMLVideoElement, src: string) {
   };
 
   if (!("IntersectionObserver" in window)) {
-    // Older browsers still offer manual playback with preload="none".
+    // Older browsers load the source once and rely on the loop attribute.
     video.src = src;
     return release;
   }
