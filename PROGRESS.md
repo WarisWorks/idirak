@@ -40,7 +40,7 @@ The shared catalogue contains 91 tools, including Kidsbook and the new Winil (Mu
 - Derived the description from the public Kidsbook page's metadata, which identifies it as Uyghur illustrated stories.
 - The shared registry supplies the new entry to the directory, search, category pages, tool detail route, sitemap, and newsletter catalogue.
 - Use bounded pagination instead of accumulating all cards during scrolling. Preserve preview screenshots and search across the full catalogue.
-- Native video controls remain available on mobile/reduced-motion devices. Removing `src` and calling `load()` releases offscreen media; pausing alone is insufficient. Process the last batched visibility entry and ignore callbacks after cleanup.
+- Previews expose no native controls; mobile/reduced-motion devices hold the poster frame. Removing `src` and calling `load()` releases offscreen media; pausing alone is insufficient. Process the last batched visibility entry and ignore callbacks after cleanup.
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
