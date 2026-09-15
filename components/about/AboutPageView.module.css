@@ -1,0 +1,565 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(var(--n-1) / 0.08);
+  padding: clamp(4.5rem, 9vw, 8.5rem) 0 clamp(5rem, 10vw, 9rem);
+}
+
+.heroGlow {
+  position: absolute;
+  z-index: -1;
+  top: 2%;
+  inset-inline-end: -10%;
+  width: min(48rem, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--accent-violet) / 0.14), transparent 66%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
+.heroCopy {
+  max-width: 45rem;
+}
+
+.heroTitle {
+  margin-top: 1.8rem;
+  max-width: 51rem;
+  color: rgb(var(--n-1));
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+
+[dir="rtl"] .heroTitle {
+  letter-spacing: 0;
+  line-height: 1.23;
+}
+
+.heroLead {
+  margin-top: 2rem;
+  max-width: 43rem;
+  color: rgb(var(--n-2));
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  line-height: 1.75;
+}
+
+.heroDetail {
+  margin-top: 1rem;
+  max-width: 42rem;
+  color: rgb(var(--n-3));
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.intersectionPanel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(var(--n-1) / 0.12);
+  border-radius: 1.8rem;
+  background: linear-gradient(145deg, rgb(var(--n-7) / 0.95), rgb(var(--n-8) / 0.82));
+  padding: 1rem;
+  box-shadow: 0 35px 100px rgb(0 0 0 / 0.14), inset 0 1px rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(20px);
+}
+
+.intersectionPanel::before {
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--accent-violet) / 0.7), transparent);
+  content: "";
+}
+
+.panelTopline {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-bottom: 1px solid rgb(var(--n-1) / 0.09);
+  padding: 0.3rem 0.25rem 0.9rem;
+  color: rgb(var(--n-3));
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.statusDot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: rgb(var(--accent-emerald));
+  box-shadow: 0 0 12px rgb(var(--accent-emerald) / 0.7);
+}
+
+.panelCode {
+  margin-inline-start: auto;
+  color: rgb(var(--n-4));
+}
+
+.intersectionGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  padding-top: 1rem;
+}
+
+.intersectionItem {
+  display: flex;
+  min-height: 7.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+  border: 1px solid rgb(var(--n-1) / 0.09);
+  border-radius: 1rem;
+  background: rgb(var(--n-8) / 0.58);
+  padding: 1rem;
+  color: rgb(var(--n-2));
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: transform 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.intersectionItem:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--accent-violet) / 0.3);
+  color: rgb(var(--accent-violet));
+}
+
+.intersectionIcon {
+  display: flex;
+  width: 2.55rem;
+  height: 2.55rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--accent-violet) / 0.22);
+  border-radius: 0.8rem;
+  background: rgb(var(--accent-violet) / 0.09);
+  color: rgb(var(--accent-violet));
+}
+
+.intersectionIcon[data-index="2"],
+.intersectionIcon[data-index="5"] { color: rgb(var(--accent-gold)); border-color: rgb(var(--accent-gold) / 0.25); background: rgb(var(--accent-gold) / 0.08); }
+.intersectionIcon[data-index="3"],
+.intersectionIcon[data-index="6"] { color: rgb(var(--accent-emerald)); border-color: rgb(var(--accent-emerald) / 0.24); background: rgb(var(--accent-emerald) / 0.08); }
+
+.panelOrbit {
+  position: absolute;
+  inset: auto -14rem -16rem auto;
+  width: 30rem;
+  height: 30rem;
+  border: 1px solid rgb(var(--accent-violet) / 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.panelOrbit span {
+  position: absolute;
+  inset: 15%;
+  border: 1px solid rgb(var(--accent-violet) / 0.09);
+  border-radius: inherit;
+}
+
+.panelOrbit span:nth-child(2) { inset: 30%; }
+.panelOrbit span:nth-child(3) { inset: 45%; background: rgb(var(--accent-violet) / 0.06); }
+
+.section {
+  position: relative;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+}
+
+.section + .section {
+  border-top: 1px solid rgb(var(--n-1) / 0.08);
+}
+
+.tintedSection {
+  isolation: isolate;
+  overflow: hidden;
+  background: rgb(var(--n-7) / 0.34);
+}
+
+.missionGrid {
+  display: grid;
+  gap: 3rem;
+}
+
+.missionBody {
+  max-width: 40rem;
+}
+
+.missionBody > p {
+  color: rgb(var(--n-3));
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  line-height: 1.9;
+}
+
+.highlightList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 2rem;
+}
+
+.highlightList li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgb(var(--n-1) / 0.1);
+  border-radius: 999px;
+  background: rgb(var(--n-7) / 0.72);
+  padding: 0.45rem 0.68rem;
+  color: rgb(var(--n-2));
+  font-size: 0.72rem;
+}
+
+.highlightList svg { color: rgb(var(--accent-emerald)); }
+
+.buildGrid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+
+.buildCard {
+  --card-accent: var(--accent-violet);
+  position: relative;
+  min-height: 18rem;
+  overflow: hidden;
+  border: 1px solid rgb(var(--n-1) / 0.1);
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, rgb(var(--n-7) / 0.94), rgb(var(--n-8) / 0.9));
+  padding: 1.5rem;
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.buildCard::after {
+  position: absolute;
+  inset: auto -30% -60% 20%;
+  height: 75%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--card-accent) / 0.11), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+.buildCard[data-accent="blue"], .principlesList li[data-accent="blue"] { --card-accent: var(--accent-blue); }
+.buildCard[data-accent="coral"], .principlesList li[data-accent="coral"] { --card-accent: var(--accent-coral); }
+.buildCard[data-accent="gold"], .principlesList li[data-accent="gold"] { --card-accent: var(--accent-gold); }
+.buildCard[data-accent="emerald"], .principlesList li[data-accent="emerald"] { --card-accent: var(--accent-emerald); }
+
+.buildCard:hover {
+  transform: translateY(-4px);
+  border-color: rgb(var(--card-accent) / 0.32);
+  box-shadow: 0 24px 70px rgb(var(--card-accent) / 0.08);
+}
+
+.cardIndex {
+  position: absolute;
+  top: 1.3rem;
+  inset-inline-end: 1.4rem;
+  color: rgb(var(--n-4));
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+}
+
+.featureIcon, .principleIcon {
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--card-accent) / 0.24);
+  border-radius: 0.95rem;
+  background: rgb(var(--card-accent) / 0.09);
+  color: rgb(var(--card-accent));
+}
+
+.buildCard h3 {
+  position: relative;
+  z-index: 1;
+  margin-top: 3.4rem;
+  color: rgb(var(--n-1));
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.buildCard p {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.8rem;
+  color: rgb(var(--n-3));
+  font-size: 0.87rem;
+  line-height: 1.75;
+}
+
+.ecosystemIntro {
+  display: grid;
+  align-items: end;
+  gap: 2rem;
+}
+
+.ecosystemMark {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgb(var(--n-4));
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+}
+
+.ecosystemMark span:nth-child(2) {
+  display: flex;
+  width: 4.5rem;
+  height: 4.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--accent-violet) / 0.25);
+  border-radius: 50%;
+  background: rgb(var(--accent-violet) / 0.08);
+  color: rgb(var(--accent-violet));
+  font-size: 1.75rem;
+}
+
+.projectHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  border-bottom: 1px solid rgb(var(--n-1) / 0.1);
+  padding-bottom: 0.9rem;
+}
+
+.projectHeader p {
+  color: rgb(var(--n-2));
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.projectHeader a, .projectLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgb(var(--accent-violet));
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.projectGrid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.projectCard {
+  display: flex;
+  min-height: 15rem;
+  flex-direction: column;
+  border: 1px solid rgb(var(--n-1) / 0.09);
+  border-radius: 1.2rem;
+  background: rgb(var(--n-7) / 0.66);
+  padding: 1.2rem;
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.projectCard:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--accent-violet) / 0.3);
+  background: rgb(var(--n-7) / 0.92);
+}
+
+.projectCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.projectCard h3 {
+  margin-top: 1.4rem;
+  color: rgb(var(--n-1));
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.projectCard > p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  color: rgb(var(--n-3));
+  font-size: 0.8rem;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.projectLink { margin-top: auto; padding-top: 1.2rem; font-size: 0.7rem; }
+
+.principlesSection { background: rgb(var(--n-7) / 0.22); }
+
+.principlesList {
+  margin-top: 3.5rem;
+  border-top: 1px solid rgb(var(--n-1) / 0.1);
+}
+
+.principlesList li {
+  --card-accent: var(--accent-violet);
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  border-bottom: 1px solid rgb(var(--n-1) / 0.1);
+  padding: 1.5rem 0;
+}
+
+.principleNumber {
+  padding-top: 0.85rem;
+  color: rgb(var(--n-4));
+  font-family: var(--font-code);
+  font-size: 0.64rem;
+}
+
+.principleIcon { width: 2.7rem; height: 2.7rem; border-radius: 0.85rem; }
+
+.principlesList h3 {
+  color: rgb(var(--n-1));
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.principlesList p {
+  margin-top: 0.4rem;
+  max-width: 45rem;
+  color: rgb(var(--n-3));
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.supportSection {
+  padding: clamp(4rem, 8vw, 7rem) 0;
+}
+
+.supportCard {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 1.6rem;
+  overflow: hidden;
+  border: 1px solid rgb(var(--n-1) / 0.12);
+  border-radius: 1.75rem;
+  background: linear-gradient(135deg, rgb(var(--n-7) / 0.94), rgb(var(--n-8) / 0.88));
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 0.11);
+}
+
+.supportGlow {
+  position: absolute;
+  inset: -70% auto auto -15%;
+  width: 35rem;
+  height: 35rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--accent-violet) / 0.15), transparent 68%);
+  pointer-events: none;
+}
+
+.supportIcon {
+  position: relative;
+  display: flex;
+  width: 4.25rem;
+  height: 4.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--accent-coral) / 0.25);
+  border-radius: 1.25rem;
+  background: rgb(var(--accent-coral) / 0.09);
+  color: rgb(var(--accent-coral));
+}
+
+.supportCopy { position: relative; }
+
+.supportCopy h2 {
+  margin-top: 1.2rem;
+  max-width: 40rem;
+  color: rgb(var(--n-1));
+  font-size: clamp(1.7rem, 3.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+[dir="rtl"] .supportCopy h2 { letter-spacing: 0; line-height: 1.35; }
+
+.supportCopy p {
+  margin-top: 1rem;
+  max-width: 46rem;
+  color: rgb(var(--n-3));
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.supportAction {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.supportAction span {
+  color: rgb(var(--n-4));
+  font-size: 0.68rem;
+}
+
+@media (min-width: 640px) {
+  .intersectionGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .buildGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .buildCard:last-child { grid-column: 1 / -1; min-height: 14rem; }
+  .projectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .principlesList li { grid-template-columns: 3rem 3rem minmax(0, 1fr); gap: 1.5rem; padding: 1.8rem 0; }
+}
+
+@media (min-width: 1024px) {
+  .heroGrid { grid-template-columns: minmax(0, 1.15fr) minmax(26rem, 0.85fr); }
+  .missionGrid { grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.8fr); align-items: start; }
+  .buildGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .buildCard { grid-column: span 2; }
+  .buildCard:nth-child(4), .buildCard:last-child { grid-column: span 3; }
+  .buildCard:last-child { min-height: 18rem; }
+  .ecosystemIntro { grid-template-columns: minmax(0, 1fr) auto; }
+  .projectGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .principlesList li { grid-template-columns: 4rem 3rem minmax(0, 1fr); align-items: center; }
+  .principlesList li > div { display: grid; grid-template-columns: minmax(12rem, 0.42fr) minmax(0, 1fr); align-items: start; gap: 3rem; }
+  .principlesList p { margin-top: 0; }
+  .supportCard { grid-template-columns: auto minmax(0, 1fr) auto; gap: 2.2rem; }
+  .supportAction { align-items: center; }
+}
+
+@media (max-width: 419px) {
+  .intersectionGrid { grid-template-columns: 1fr; }
+  .intersectionItem { min-height: 6rem; }
+  .projectHeader { align-items: flex-start; flex-direction: column; }
+  .principlesList li { grid-template-columns: auto minmax(0, 1fr); }
+  .principleNumber { display: none; }
+  .supportAction a { width: 100%; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .intersectionItem:hover, .buildCard:hover, .projectCard:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intersectionItem, .buildCard, .projectCard { transition: none; }
+}

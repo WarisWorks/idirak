@@ -5,6 +5,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 
 ## Core Features
 - Bilingual homepage with a searchable, filterable tools directory.
+- Bilingual About page presenting Idirak's mission, ecosystem, principles, and independent support model.
 - Tool detail pages and category landing pages.
 - Articles, a workspace, and a weekly project newsletter.
 - Canonical URLs, sitemaps, social preview cards, and a generated `llms.txt` catalogue.
@@ -18,6 +19,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - The homepage directory renders 12 cards per page; search and category filters still cover the entire catalogue and reset pagination.
 - `ViewportVideo` and `lib/viewport-video.ts` load previews only in view, release media buffers offscreen, and limit autoplay to desktop pointers without reduced-motion preferences. Mobile previews use posters and native playback controls.
 - Tool previews use committed 640 × 400 JPEGs in `public/shots/`, referenced by healthy entries in `public/project-health.json` through `lib/project-health.ts`.
+- `app/about/page.tsx` provides About-page metadata and structured data; `components/about/AboutPageView.tsx` follows the shared client-side language context and derives selected ecosystem cards from the canonical project registry.
 - Resend handles newsletter subscriptions and broadcasts.
 
 ## Technical Decisions and Constraints

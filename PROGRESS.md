@@ -1,9 +1,11 @@
 # Project Progress
 
 ## Current Status
-The shared catalogue contains 91 tools, including Kidsbook and the Winil (Muqam) music player with bilingual copy and website previews. The separate eight-card Chrome extensions section now includes YOMI — Japanese Reader in place of Screenshot X, with English and Uyghur copy. Winil is released through PR #73; the YOMI update is merged through PR #74 and deployed successfully to Vercel production at commit `72a5f7d`. Both live language pages were verified to show YOMI and omit Screenshot X. The mobile scrolling fix is merged into main through PR #72, and the live site now serves 12 tool cards, no video autoplay attributes, and service-worker cache v4. Confirmation on the affected iPhone remains outstanding. All 127 tests, TypeScript, targeted lint, and prebuild checks pass for the extension update; Vercel preview and production builds also passed. Five existing full-lint errors remain.
+The site now includes a polished bilingual `/about` page covering Idirak's mission, work areas, catalogue-backed ecosystem, principles, and independent Ko-fi support model. The page is discoverable from the footer and sitemap, follows the V2 light/dark design system, and is responsive in LTR and RTL. The shared catalogue remains at 91 tools. All 131 tests, TypeScript, targeted lint, prebuild checks, and a production Webpack build pass. Five existing full-lint errors remain outside the About-page changes.
 
 ## Completed
+- Created the professional bilingual About page at `/about`, including SEO metadata, AboutPage structured data, responsive RTL/LTR layouts, and an optional support section wired to the shared Ko-fi URL.
+- Added About to the footer and sitemap, and added regression tests for catalogue-backed cards and the single existing floating Ko-fi widget.
 - Replaced Screenshot X with YOMI — Japanese Reader in the Chrome extensions section, including bilingual copy, a language icon, and the verified Chrome Web Store link.
 - Pushed and merged the YOMI update through PR #74, confirmed Vercel production success, and checked both live language pages and the previously released Winil detail page.
 - Added Kidsbook (`https://kidsbook.idirak.com/`) as tool ID 90 using the existing catalogue and card design.
@@ -33,6 +35,8 @@ The shared catalogue contains 91 tools, including Kidsbook and the Winil (Muqam)
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- Kept `/about` as the requested canonical route and followed the existing client-side language context used by non-locale routes; selected ecosystem cards read names, descriptions, categories, icons, and URLs from `projectRegistry`.
+- Reused `SOCIAL_PROFILES.koFi` for the inline CTA and left the root-layout `BmcWidget` unchanged, so the page complements rather than duplicates the floating support control.
 - Appended the entry to preserve existing IDs and catalogue/newsletter order.
 - Reused the Education category, `BookOpen` icon, and new-tool badge.
 - Derived the description from the public Kidsbook page's metadata, which identifies it as Uyghur illustrated stories.
@@ -42,8 +46,8 @@ The shared catalogue contains 91 tools, including Kidsbook and the Winil (Muqam)
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Retest scrolling through videos and tool pages on the affected iPhone.
-2. Fix the broken directory links, inactive hero controls, and keyboard issues in `UI_UX_REVIEW.md`.
+1. Review and release the new About page through the normal GitHub/Vercel workflow.
+2. Retest scrolling through videos and tool pages on the affected iPhone.
 3. Resolve the remaining lint errors and default Turbopack build issue.
 
 ## Session History
@@ -287,3 +291,36 @@ Push the extension update to GitHub and deploy it to Vercel production at the us
 
 **Next**
 - Retest mobile scrolling on the affected iPhone, then address the existing UI/UX review findings.
+
+### 2026-09-15 — Professional About page
+
+**Goal**
+Create a polished, production-ready `/about` page explaining Idirak's mission, products, principles, and independent support model.
+
+**Completed**
+- Built a bilingual English/Uyghur About page using the existing language context, V2 theme tokens, shared header/footer, and restrained responsive visual styling.
+- Added mission, work-area, ecosystem, principles, and optional Ko-fi support sections without describing Idirak as a non-profit or registered organization.
+- Derived the six selected product cards from `projectRegistry` and reused `SOCIAL_PROFILES.koFi` for the support CTA.
+- Added AboutPage and breadcrumb structured data, canonical/social metadata, a sitemap entry, and a bilingual footer link.
+- Added regression coverage for shared Ko-fi configuration, the single global floating widget, catalogue-backed cards, and route discoverability.
+- Visually checked desktop, 768 px tablet, and 390 px mobile layouts; verified English LTR, Uyghur RTL, light/dark themes, no horizontal overflow, and a functioning floating Ko-fi panel.
+- Verified all 131 tests, TypeScript, targeted lint, prebuild validation, and a production Webpack build.
+
+**Files Changed**
+- `app/about/page.tsx`
+- `components/about/AboutPageView.tsx`
+- `components/about/AboutPageView.module.css`
+- `components/layout/Footer.tsx`
+- `app/sitemap.ts`
+- `scripts/about-page.test.mjs`
+- `PROJECT.md`
+- `PROGRESS.md`
+
+**Important Notes**
+- The inline support CTA complements the existing root-layout Ko-fi widget; no second widget or payment system was added.
+- Full-project lint still reports the same five pre-existing errors in `components/design/Hero.tsx`, `components/ui/ThemeToggle.tsx`, and `components/ui/ZoomTextTunnel.tsx`; targeted lint for changed TypeScript files passes.
+- Browser console noise came from the connected Chrome extension and matches the existing documented hydration/message-channel behavior, not the About-page implementation.
+- No deployment was performed.
+
+**Next**
+- Review the page copy and visuals, then release through the normal GitHub/Vercel workflow.

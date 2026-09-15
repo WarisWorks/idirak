@@ -42,6 +42,11 @@ const mainPages: MetadataRoute.Sitemap = [
     priority: 0.9,
   },
   {
+    url: siteUrl("/about"),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
     url: siteUrl("/what-is-idirak"),
     changeFrequency: "monthly",
     priority: 0.9,

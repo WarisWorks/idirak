@@ -54,6 +54,10 @@ const footerLinks: FooterLink[] = [
  */
 const legalLinks = [
   {
+    href: "/about",
+    label: { uy: "بىز ھەققىدە", en: "About" },
+  },
+  {
     href: `/what-is-idirak#${CONTENT_USE_ANCHOR}`,
     label: { uy: "مەزمۇن ئىشلىتىش", en: "Content use" },
   },
