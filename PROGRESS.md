@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The site now includes a polished bilingual `/about` page covering Idirak's mission, work areas, catalogue-backed ecosystem, principles, and independent Ko-fi support model. It is discoverable from the footer and sitemap, follows the V2 light/dark design system, and is responsive in LTR and RTL. The shared catalogue contains 91 tools; tool 90 now points at `aynuri.idirak.com`. The responsive directory pager, repaired `#products` anchors, accessible search dialog, and keyboard-friendly mobile menu from main are preserved. All 150 merged tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
+The polished bilingual `/about` page is pushed to `origin/main` through merge commit `9a74c76`. It covers Idirak's mission, work areas, catalogue-backed ecosystem, principles, and independent Ko-fi support model; it is discoverable from the footer and sitemap, follows the V2 light/dark design system, and is responsive in LTR and RTL. The latest main-branch pagination, navigation/search accessibility, preview, and Aynuri updates are preserved. All 150 merged tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
 
 ## Completed
 - Created the professional bilingual About page at `/about`, including SEO metadata, AboutPage structured data, responsive RTL/LTR layouts, and an optional support section wired to the shared Ko-fi URL.
@@ -48,7 +48,7 @@ The site now includes a polished bilingual `/about` page covering Idirak's missi
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Push the new About page to `main` and verify the production deployment.
+1. Verify the automatic production deployment for the new About page.
 2. Connect or relabel the inactive hero controls and add articles to global search.
 3. Resolve the remaining lint errors and default Turbopack build issue.
 
@@ -421,6 +421,7 @@ Create a polished, production-ready `/about` page explaining Idirak's mission, p
 - Visually checked desktop, 768 px tablet, and 390 px mobile layouts; verified English LTR, Uyghur RTL, light/dark themes, no horizontal overflow, and a functioning floating Ko-fi panel.
 - Verified all 131 tests, TypeScript, targeted lint, prebuild validation, and a production Webpack build before synchronizing with the latest `main`.
 - Merged the latest `origin/main` and revalidated all 150 combined tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build.
+- Pushed the merged implementation directly to `origin/main` as `9a74c76` and verified the remote branch pointed to that commit.
 
 **Files Changed**
 - `app/about/page.tsx`
@@ -439,4 +440,4 @@ Create a polished, production-ready `/about` page explaining Idirak's mission, p
 - The latest `origin/main` was merged before release, preserving its responsive pagination, navigation/search accessibility, preview, and Aynuri updates.
 
 **Next**
-- Push the merge to `main` and verify the production deployment.
+- Verify the automatic production deployment and check the live `/about` page.
