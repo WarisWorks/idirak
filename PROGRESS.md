@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The site now includes a polished bilingual `/about` page covering Idirak's mission, work areas, catalogue-backed ecosystem, principles, and independent Ko-fi support model. The page is discoverable from the footer and sitemap, follows the V2 light/dark design system, and is responsive in LTR and RTL. The shared catalogue remains at 91 tools. All 131 tests, TypeScript, targeted lint, prebuild checks, and a production Webpack build pass. Five existing full-lint errors remain outside the About-page changes.
+The site now includes a polished bilingual `/about` page covering Idirak's mission, work areas, catalogue-backed ecosystem, principles, and independent Ko-fi support model. It is discoverable from the footer and sitemap, follows the V2 light/dark design system, and is responsive in LTR and RTL. The shared catalogue contains 91 tools; tool 90 now points at `aynuri.idirak.com`. The responsive directory pager, repaired `#products` anchors, accessible search dialog, and keyboard-friendly mobile menu from main are preserved. All 150 merged tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
 
 ## Completed
 - Created the professional bilingual About page at `/about`, including SEO metadata, AboutPage structured data, responsive RTL/LTR layouts, and an optional support section wired to the shared Ko-fi URL.
@@ -16,22 +16,24 @@ The site now includes a polished bilingual `/about` page covering Idirak's missi
 - Reviewed the local and live main site, tested core directory/workspace interactions, and documented eight prioritized findings with screenshots.
 - Reduced the homepage's video and card rendering costs; added regression coverage for offscreen cleanup, fast scrolling, streaming cache behavior, and cache migration.
 - Verified English/Uyghur pagination, filtering, previews, mobile playback, and desktop autoplay; completed and served a production build locally.
+- Made the directory page size responsive, added numbered pagination with a URL page parameter, and covered the paging helpers with tests.
+- Pointed every in-page tool-directory link at `#products` and added a test that fails on any anchor without a matching element.
+- Added a shared focus trap for the search dialog and mobile menu, with arrow-key and Enter selection in search results.
+- Repointed tool 90 from `kidsbook.idirak.com` to `aynuri.idirak.com`, carrying its slug, thumbnail, health entry, and generated catalogue across.
 
 ## In Progress
 - None for this request.
 
 ## Remaining / TODO
-- Retest the now-deployed mobile scrolling fix on the user's iPhone.
-- Fix the broken directory anchors, inactive hero controls, and search/menu keyboard behavior identified in `UI_UX_REVIEW.md`.
+- Connect or relabel the inactive hero controls, and index articles in global search (`UI_UX_REVIEW.md` findings 2 and 7).
+- Consider raising the directory above the promotional sections and exposing navigation below 1536 pixels (`UI_UX_REVIEW.md` findings 5 and 6).
 - Resolve the five full-lint errors and investigate the previous default Turbopack build stall; Webpack builds now complete.
 
 ## Known Issues
-- Three prominent “all tools” links target missing `#projects`; the directory uses `#products`.
-- Hero audio/image controls are inactive; global search advertises Enter activation and article search without implementing them.
-- Search focus can leave the dialog, and the mobile menu does not close with Escape.
+- Hero audio/image controls are inactive; global search still advertises article search without indexing articles.
 - The directory appears far below promotional sections; full desktop navigation is hidden below 1536 pixels.
 - Full lint fails with five existing errors. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. Build warnings include inferred workspace root, 1009 redirects, and a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
-- The reported iPhone Chrome crash is consistent with memory pressure, but its exact cause is unconfirmed without device crash logs or a device retest. The user supplied version `26.6.1`; the iPhone model remains unknown.
+- The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
@@ -42,12 +44,12 @@ The site now includes a polished bilingual `/about` page covering Idirak's missi
 - Derived the description from the public Kidsbook page's metadata, which identifies it as Uyghur illustrated stories.
 - The shared registry supplies the new entry to the directory, search, category pages, tool detail route, sitemap, and newsletter catalogue.
 - Use bounded pagination instead of accumulating all cards during scrolling. Preserve preview screenshots and search across the full catalogue.
-- Native video controls remain available on mobile/reduced-motion devices. Removing `src` and calling `load()` releases offscreen media; pausing alone is insufficient. Process the last batched visibility entry and ignore callbacks after cleanup.
+- Previews expose no native controls; mobile/reduced-motion devices hold the poster frame. Removing `src` and calling `load()` releases offscreen media; pausing alone is insufficient. Process the last batched visibility entry and ignore callbacks after cleanup.
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Review and release the new About page through the normal GitHub/Vercel workflow.
-2. Retest scrolling through videos and tool pages on the affected iPhone.
+1. Push the new About page to `main` and verify the production deployment.
+2. Connect or relabel the inactive hero controls and add articles to global search.
 3. Resolve the remaining lint errors and default Turbopack build issue.
 
 ## Session History
@@ -292,6 +294,119 @@ Push the extension update to GitHub and deploy it to Vercel production at the us
 **Next**
 - Retest mobile scrolling on the affected iPhone, then address the existing UI/UX review findings.
 
+### 2026-09-10 — Responsive directory pagination
+
+**Goal**
+Reconsider the eight-page directory that the mobile memory fix introduced, keeping the card count bounded on phones without making desktop readers click through eight pages.
+
+**Completed**
+- Extracted the paging maths into `lib/directory-pagination.ts`: page count, page clamping, and the collapsed number list with `"gap"` markers.
+- Made the page size follow the viewport through `useSyncExternalStore` — 12 cards below 1024 pixels, 24 at or above it — so the server and first client render agree and a rotation re-renders.
+- Added numbered page buttons beside previous/next, an `aria-current` page marker, a screen-reader-only live page status, and a `p` search parameter so a page survives a reload and can be shared.
+- Laid the pager out as a grid: numbers on their own row with previous/next beneath on narrow screens, a single centred row from 640 pixels up, and scoped away the under-480-pixel full-width button rule.
+- Added seven paging tests (134 total), and verified TypeScript, targeted lint, prebuild checks, and a Webpack production build.
+- Checked `/en` and `/ug` at 390 × 844 and 1440 × 900: 12 cards over eight pages on mobile, 24 over four on desktop, correct right-to-left pager order, no horizontal overflow, and screenshots in `docs/reviews/2026-09-10/`.
+
+**Files Changed**
+- `lib/directory-pagination.ts`
+- `components/sections/Projects.tsx`
+- `app/globals.css`
+- `scripts/directory-pagination.test.mjs`
+- `docs/reviews/2026-09-10/directory-pagination-{mobile,mobile-uy,desktop}.png`
+- `PROGRESS.md`
+
+**Important Notes**
+- The mobile page size is unchanged, so the memory ceiling behind the reported iPhone crash still holds; only desktops, which have the headroom and the four-column grid, mount more cards.
+- A shared `?p=` link resolves to a different slice on a phone than on a desktop because the page size differs by viewport.
+
+**Next**
+- Release through the normal workflow, then confirm the pager and the earlier scrolling fix on the affected iPhone.
+
+### 2026-09-10 — Tool directory anchors
+
+**Goal**
+Repair the “all tools” links that pointed at `#projects`, an id no page defines, after the responsive pager shipped in PR #76.
+
+**Completed**
+- Retargeted all five references to `#products`: the CTAs in `AIEcosystem`, `Benefits`, and `Pricing`, the tool detail page's “All Tools” link, and the stale `navigation` constant.
+- Added `scripts/page-anchors.test.mjs`, which pairs every in-page anchor with an element that carries the id, covering plain attributes, interpolated locale prefixes, and nav `url` fields while ignoring JSON-LD `@id` fragments. Confirmed it fails when `#projects` is reintroduced.
+- Verified 137 tests, TypeScript, targeted lint, and prebuild checks.
+- Drove the three visible homepage CTAs and the tool page's back link in a browser: each lands with the directory at the top of the viewport.
+
+**Files Changed**
+- `components/sections/AIEcosystem.tsx`
+- `components/sections/Benefits.tsx`
+- `components/sections/Pricing.tsx`
+- `app/tools/[id]/ToolView.tsx`
+- `lib/constants.ts`
+- `scripts/page-anchors.test.mjs`
+- `PROGRESS.md`
+
+**Important Notes**
+- The header navigation was never broken: `components/layout/Header.tsx` carries its own list and already used `#products`. The `navigation` export in `lib/constants.ts` is not imported anywhere; it was corrected rather than removed, since deleting a public constant is a wider change than this fix.
+- `scripts/check-links.mjs` only follows outbound URLs over the network, so the new test is where in-page anchors are guarded.
+
+**Next**
+- Release through the normal workflow and confirm the “all tools” buttons on the live site.
+
+### 2026-09-10 — Overlay keyboard access
+
+**Goal**
+Address the review's keyboard findings: the search dialog let Tab reach the page behind it and ignored the Enter activation its own footer advertises, and the mobile menu could not be closed with Escape.
+
+**Completed**
+- Added `lib/focus-trap.ts`, shared by both overlays: it cycles Tab through the live contents of the elements it is given, honours `tabindex="-1"` opt-outs, reports Escape, and restores focus to the opener on release.
+- Search now moves a highlight through the flattened result list with the arrow keys, Home, and End, and Enter activates the highlighted anchor, so pages navigate in place and tools still open in a new tab. The list is exposed as a listbox with `aria-activedescendant`, and the highlight resets whenever the query changes.
+- The mobile menu takes focus on its first link, keeps Tab inside itself and its trigger, and Escape closes it and returns focus to that trigger.
+- Repaired the menu's visibility transition, which flipped halfway through the fade and left the panel unfocusable at the moment it opened.
+- Pointed the Collaboration section's "Browse all tools" button at `#products`, the last link from the review's first finding.
+- Added nine focus-trap tests (146 total) and verified TypeScript, targeted lint, prebuild checks, and a Webpack production build.
+- Drove both overlays in a browser: arrow keys and Enter, Tab containment, Escape, and focus return all behave, on desktop and at phone width. Screenshots in `docs/reviews/2026-09-10/`.
+
+**Files Changed**
+- `lib/focus-trap.ts`
+- `components/ui/GlobalSearch.tsx`
+- `components/layout/Header.tsx`
+- `components/sections/Collaboration.tsx`
+- `app/globals.css`
+- `scripts/focus-trap.test.mjs`
+- `docs/reviews/2026-09-10/{search-keyboard-selection,mobile-menu-focus}.png`
+- `PROGRESS.md`
+
+**Important Notes**
+- The highlight is tracked with `aria-activedescendant` rather than by moving focus, so typing continues to work while the arrow keys walk the results.
+- Enter clicks the highlighted anchor rather than routing by hand, which keeps each result's own behavior — including opening a tool in a new tab from a real key press, so the browser does not treat it as a popup.
+- The review's remaining findings (hero controls, article indexing, directory placement, navigation breakpoints) are untouched here; the first two are product decisions.
+
+**Next**
+- Release through the normal workflow, then decide what the hero's audio and image controls should do.
+
+### 2026-09-11 — Kidsbook moves to aynuri.idirak.com
+
+**Goal**
+Point the catalogue's Kidsbook entry at its new address, `https://aynuri.idirak.com/`.
+
+**Completed**
+- Changed the tool's URL in `lib/constants.ts`. The registry derives a project's slug from its subdomain, so the directory slug moved from `kidsbook` to `aynuri` on its own, along with the category pages, search, and sitemap entries that read it.
+- Renamed the thumbnail to `public/shots/aynuri.jpg` and moved the health manifest entry to the `aynuri` key, keeping the file's sorted order.
+- Regenerated `public/llms.txt`; SEO validation still reports 91 projects with unique canonical URLs.
+- Verified 146 tests, TypeScript, and prebuild checks, then checked the running site: the directory card and the `/tools/90` page both link to the new address and show the thumbnail, `/shots/kidsbook.jpg` is gone, and no `kidsbook` slug remains in the sitemap.
+
+**Files Changed**
+- `lib/constants.ts`
+- `public/project-health.json`
+- `public/shots/aynuri.jpg` (renamed from `kidsbook.jpg`)
+- `public/llms.txt`
+- `PROGRESS.md`
+
+**Important Notes**
+- The display name is unchanged — English "Kidsbook" and Uyghur "بالىلار كىتابلىرى" — because only the address was requested. If the product is renamed to Aynuri, that is a one-line change in the same entry.
+- The thumbnail is the capture taken from the old address. If the site looks different now, refresh it with `npm run shots -- --only aynuri` once the new address is live.
+- Anyone following an old `kidsbook.idirak.com` link relies on a redirect at the DNS/host level; nothing in this repository serves that subdomain.
+
+**Next**
+- Release through the normal workflow, then confirm the card opens the new address on the live site.
+
 ### 2026-09-15 — Professional About page
 
 **Goal**
@@ -304,7 +419,8 @@ Create a polished, production-ready `/about` page explaining Idirak's mission, p
 - Added AboutPage and breadcrumb structured data, canonical/social metadata, a sitemap entry, and a bilingual footer link.
 - Added regression coverage for shared Ko-fi configuration, the single global floating widget, catalogue-backed cards, and route discoverability.
 - Visually checked desktop, 768 px tablet, and 390 px mobile layouts; verified English LTR, Uyghur RTL, light/dark themes, no horizontal overflow, and a functioning floating Ko-fi panel.
-- Verified all 131 tests, TypeScript, targeted lint, prebuild validation, and a production Webpack build.
+- Verified all 131 tests, TypeScript, targeted lint, prebuild validation, and a production Webpack build before synchronizing with the latest `main`.
+- Merged the latest `origin/main` and revalidated all 150 combined tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build.
 
 **Files Changed**
 - `app/about/page.tsx`
@@ -320,7 +436,7 @@ Create a polished, production-ready `/about` page explaining Idirak's mission, p
 - The inline support CTA complements the existing root-layout Ko-fi widget; no second widget or payment system was added.
 - Full-project lint still reports the same five pre-existing errors in `components/design/Hero.tsx`, `components/ui/ThemeToggle.tsx`, and `components/ui/ZoomTextTunnel.tsx`; targeted lint for changed TypeScript files passes.
 - Browser console noise came from the connected Chrome extension and matches the existing documented hydration/message-channel behavior, not the About-page implementation.
-- No deployment was performed.
+- The latest `origin/main` was merged before release, preserving its responsive pagination, navigation/search accessibility, preview, and Aynuri updates.
 
 **Next**
-- Review the page copy and visuals, then release through the normal GitHub/Vercel workflow.
+- Push the merge to `main` and verify the production deployment.

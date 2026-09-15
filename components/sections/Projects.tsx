@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -12,6 +18,14 @@ import {
   X,
 } from "lucide-react";
 import { projectRegistry } from "@/lib/project-registry";
+import {
+  buildPageItems,
+  clampPage,
+  getPageCount,
+  DESKTOP_PAGE_QUERY,
+  DESKTOP_PAGE_SIZE,
+  MOBILE_PAGE_SIZE,
+} from "@/lib/directory-pagination";
 import { categoryRegistry, getCategory } from "@/lib/categories";
 import { useLanguage } from "@/lib/i18n/context";
 import ProjectGrid from "@/components/sections/ProjectGrid";
@@ -19,7 +33,33 @@ import ProjectGrid from "@/components/sections/ProjectGrid";
 const ALL_CATEGORIES = "ALL";
 const CATEGORY_PARAM = "c";
 const QUERY_PARAM = "q";
-const PAGE_SIZE = 12;
+const PAGE_PARAM = "p";
+
+/**
+ * The page size follows the viewport rather than the grid: a phone keeps the
+ * small page that bounds its memory use, a desktop takes twice as many cards so
+ * the catalogue spans a few pages instead of a long "Next" chain. Reading it
+ * through `useSyncExternalStore` keeps the server and the first client render on
+ * the mobile size, so hydration matches, and re-renders when the viewport
+ * crosses the breakpoint.
+ */
+function subscribeToDesktopQuery(onChange: () => void) {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const query = window.matchMedia(DESKTOP_PAGE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function readPageSize() {
+  if (typeof window === "undefined" || !window.matchMedia) return MOBILE_PAGE_SIZE;
+  return window.matchMedia(DESKTOP_PAGE_QUERY).matches
+    ? DESKTOP_PAGE_SIZE
+    : MOBILE_PAGE_SIZE;
+}
+
+function readServerPageSize() {
+  return MOBILE_PAGE_SIZE;
+}
 
 /**
  * Filter state lives in the URL so a filtered view can be linked and shared.
@@ -73,7 +113,15 @@ const copy = {
 
 export default function Projects() {
   const searchParams = useSearchParams();
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(() => {
+    const requested = Number.parseInt(searchParams.get(PAGE_PARAM) ?? "", 10);
+    return Number.isFinite(requested) ? Math.max(requested, 1) : 1;
+  });
+  const pageSize = useSyncExternalStore(
+    subscribeToDesktopQuery,
+    readPageSize,
+    readServerPageSize,
+  );
   const resultsRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(
     () => searchParams.get(QUERY_PARAM) ?? "",
@@ -85,30 +133,36 @@ export default function Projects() {
   const { language, dir } = useLanguage();
   const content = copy[language];
 
-  const syncLocation = useCallback((category: string, search: string) => {
-    if (typeof window === "undefined") return;
+  const syncLocation = useCallback(
+    (category: string, search: string, nextPage: number) => {
+      if (typeof window === "undefined") return;
 
-    const params = new URLSearchParams(window.location.search);
+      const params = new URLSearchParams(window.location.search);
 
-    if (category === ALL_CATEGORIES) params.delete(CATEGORY_PARAM);
-    else params.set(CATEGORY_PARAM, category);
+      if (category === ALL_CATEGORIES) params.delete(CATEGORY_PARAM);
+      else params.set(CATEGORY_PARAM, category);
 
-    if (search.trim()) params.set(QUERY_PARAM, search);
-    else params.delete(QUERY_PARAM);
+      if (search.trim()) params.set(QUERY_PARAM, search);
+      else params.delete(QUERY_PARAM);
 
-    const search_ = params.toString();
-    window.history.replaceState(
-      window.history.state,
-      "",
-      `${window.location.pathname}${search_ ? `?${search_}` : ""}${window.location.hash}`,
-    );
-  }, []);
+      if (nextPage > 1) params.set(PAGE_PARAM, String(nextPage));
+      else params.delete(PAGE_PARAM);
+
+      const search_ = params.toString();
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${search_ ? `?${search_}` : ""}${window.location.hash}`,
+      );
+    },
+    [],
+  );
 
   const applyCategory = useCallback(
     (category: string) => {
       setActiveCategory(category);
       setPage(1);
-      syncLocation(category, query);
+      syncLocation(category, query, 1);
     },
     [query, syncLocation],
   );
@@ -117,7 +171,7 @@ export default function Projects() {
     (search: string) => {
       setQuery(search);
       setPage(1);
-      syncLocation(activeCategory, search);
+      syncLocation(activeCategory, search, 1);
     },
     [activeCategory, syncLocation],
   );
@@ -162,11 +216,23 @@ export default function Projects() {
     });
   }, [activeCategory, query]);
 
-  const pageCount = Math.max(1, Math.ceil(filteredTools.length / PAGE_SIZE));
-  const visibleTools = filteredTools.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const pageCount = getPageCount(filteredTools.length, pageSize);
+  // The page size follows the viewport, so a page seeded from the URL — or one
+  // held across a rotation — can fall past the end of the list.
+  const currentPage = clampPage(page, pageCount);
+  const visibleTools = filteredTools.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize,
+  );
+  const pageItems = useMemo(
+    () => buildPageItems(currentPage, pageCount),
+    [currentPage, pageCount],
+  );
 
   const changePage = (nextPage: number) => {
-    setPage(nextPage);
+    const target = clampPage(nextPage, pageCount);
+    setPage(target);
+    syncLocation(activeCategory, query, target);
     resultsRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
     resultsRef.current?.focus({ preventScroll: true });
   };
@@ -175,7 +241,7 @@ export default function Projects() {
     setQuery("");
     setPage(1);
     setActiveCategory(ALL_CATEGORIES);
-    syncLocation(ALL_CATEGORIES, "");
+    syncLocation(ALL_CATEGORIES, "", 1);
   };
 
   return (
@@ -289,34 +355,63 @@ export default function Projects() {
           ref={resultsRef}
           tabIndex={-1}
           className="mt-6 scroll-mt-28 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1"
-          aria-label={`${content.results}: ${filteredTools.length}, ${content.page} ${page} / ${pageCount}`}
+          aria-label={`${content.results}: ${filteredTools.length}, ${content.page} ${currentPage} / ${pageCount}`}
         >
           <ProjectGrid projects={visibleTools} />
         </div>
 
         {pageCount > 1 && (
-          <nav className="mt-8 flex items-center justify-center gap-4" aria-label={content.pages}>
+          <nav
+            className="v2-pager mt-8"
+            aria-label={content.pages}
+          >
             <button
               type="button"
-              disabled={page === 1}
+              disabled={currentPage === 1}
               aria-controls="tool-directory-results"
-              onClick={() => changePage(page - 1)}
-              className="v2-secondary-button disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={() => changePage(currentPage - 1)}
+              className="v2-pager-prev v2-secondary-button disabled:cursor-not-allowed disabled:opacity-40"
             >
               {content.previous}
             </button>
-            <span className="text-sm text-n-3" role="status" aria-live="polite" aria-atomic="true">
-              {content.page} <bdi>{page} / {pageCount}</bdi>
-            </span>
+            <ol className="v2-pager-pages flex flex-wrap items-center justify-center gap-1.5">
+              {pageItems.map((item, index) =>
+                item === "gap" ? (
+                  <li
+                    key={`gap-${index}`}
+                    aria-hidden="true"
+                    className="px-0.5 text-sm text-n-4"
+                  >
+                    …
+                  </li>
+                ) : (
+                  <li key={item}>
+                    <button
+                      type="button"
+                      aria-controls="tool-directory-results"
+                      aria-current={item === currentPage ? "page" : undefined}
+                      aria-label={`${content.page} ${item}`}
+                      onClick={() => changePage(item)}
+                      className={`v2-page-chip ${item === currentPage ? "v2-page-chip-active" : ""}`}
+                    >
+                      <bdi>{item}</bdi>
+                    </button>
+                  </li>
+                ),
+              )}
+            </ol>
             <button
               type="button"
-              disabled={page === pageCount}
+              disabled={currentPage === pageCount}
               aria-controls="tool-directory-results"
-              onClick={() => changePage(page + 1)}
-              className="v2-secondary-button disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={() => changePage(currentPage + 1)}
+              className="v2-pager-next v2-secondary-button disabled:cursor-not-allowed disabled:opacity-40"
             >
               {content.next}
             </button>
+            <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+              {content.page} <bdi>{currentPage} / {pageCount}</bdi>
+            </p>
           </nav>
         )}
 

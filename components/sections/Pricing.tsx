@@ -43,7 +43,7 @@ export default function Pricing() {
 
         <div className={styles.footer}>
           <p>{copy.footer}</p>
-          <a href="#projects" className="v2-secondary-button">
+          <a href="#products" className="v2-secondary-button">
             {copy.all}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </a>

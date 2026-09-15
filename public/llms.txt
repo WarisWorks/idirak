@@ -67,7 +67,7 @@
 - [Mimar](https://mimar.idirak.com/) (مېمار) — A 3D atlas of Uyghur architecture — rotate eight buildings and read about each part.
 - [Qutadghu Bilig](https://bilik.idirak.com/) (قۇتادغۇبىلىك) — Explore verses of wisdom from the classic 11th-century Qutadghu Bilig, presented as an interactive royal letter archive.
 - [Seed Atlas](https://seeds.idirak.com/) (ئۇرۇق ئاتلىسى) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.
-- [Kidsbook](https://kidsbook.idirak.com/) (بالىلار كىتابلىرى) — Read illustrated stories in Uyghur for children.
+- [Kidsbook](https://aynuri.idirak.com/) (بالىلار كىتابلىرى) — Read illustrated stories in Uyghur for children.
 
 ### AI
 

@@ -119,7 +119,7 @@ const Collaboration: React.FC = () => {
               </li>
             ))}
           </ul>
-          <Button href="#features">{copy.button}</Button>
+          <Button href="#products">{copy.button}</Button>
         </div>
         <div className="mt-2 min-w-0 lg:ms-auto lg:w-full xl:max-w-[38rem]">
           <p className="body-2 mx-auto mb-10 max-w-[30rem] text-n-4 md:mb-14 lg:mb-20">

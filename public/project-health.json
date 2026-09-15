@@ -45,6 +45,13 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "aynuri": {
+      "ok": true,
+      "status": null,
+      "shot": "/shots/aynuri.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
     "batur": {
       "ok": true,
       "status": 200,
@@ -262,13 +269,6 @@
       "ok": true,
       "status": 200,
       "shot": "/shots/kelgusi.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
-    },
-    "kidsbook": {
-      "ok": true,
-      "status": null,
-      "shot": "/shots/kidsbook.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },

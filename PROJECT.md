@@ -17,7 +17,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - `lib/project-registry.ts` derives and validates canonical project records; `lib/categories.ts` derives category listings.
 - `components/sections/Projects.tsx` filters the catalogue and renders the shared `ProjectGrid` cards.
 - The homepage directory renders 12 cards per page; search and category filters still cover the entire catalogue and reset pagination.
-- `ViewportVideo` and `lib/viewport-video.ts` load previews only in view, release media buffers offscreen, and limit autoplay to desktop pointers without reduced-motion preferences. Mobile previews use posters and native playback controls.
+- `ViewportVideo` and `lib/viewport-video.ts` load previews only in view, release media buffers offscreen, and limit autoplay to desktop pointers without reduced-motion preferences. Previews are decorative loops with no native control chrome; mobile and reduced-motion devices show the poster instead.
 - Tool previews use committed 640 × 400 JPEGs in `public/shots/`, referenced by healthy entries in `public/project-health.json` through `lib/project-health.ts`.
 - `app/about/page.tsx` provides About-page metadata and structured data; `components/about/AboutPageView.tsx` follows the shared client-side language context and derives selected ecosystem cards from the canonical project registry.
 - Resend handles newsletter subscriptions and broadcasts.

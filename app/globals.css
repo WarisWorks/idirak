@@ -844,14 +844,19 @@ main > div[id] {
     url("/assets/v2/atlas-grid.svg");
   opacity: 0;
   backdrop-filter: blur(28px);
+  /* Visibility flips at the end of the fade out, but immediately on the way in,
+     so the menu can take focus as soon as it opens. */
   transition:
-    visibility 240ms,
-    opacity 240ms ease;
+    opacity 240ms ease,
+    visibility 0s linear 240ms;
 }
 
 .v2-mobile-nav-open {
   visibility: visible;
   opacity: 1;
+  transition:
+    opacity 240ms ease,
+    visibility 0s;
 }
 
 .v2-mobile-nav-link {
@@ -932,8 +937,15 @@ main > div[id] {
   color: rgb(var(--n-2));
   transition: background-color 160ms ease;
 }
-.v2-search-result:hover {
+.v2-search-result:hover,
+.v2-search-result-active {
   background: rgb(var(--n-1) / 0.055);
+}
+/* The keyboard highlight has to read as selected without focus styling, since
+   focus stays in the search field while the arrow keys move through results. */
+.v2-search-result-active {
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-violet) / 0.35);
+  color: rgb(var(--n-1));
 }
 .v2-search-result-icon {
   display: flex;
@@ -1378,6 +1390,61 @@ main > div[id] {
   background: rgb(var(--accent-violet) / 0.12);
   color: rgb(var(--accent-violet));
 }
+/*
+ * Narrow screens keep the page numbers on their own row with previous/next
+ * side by side beneath them; from the small breakpoint up the three sit on a
+ * single centred row.
+ */
+.v2-pager {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.v2-pager-pages {
+  grid-row: 1;
+  grid-column: 1 / -1;
+}
+.v2-pager-prev {
+  grid-row: 2;
+  grid-column: 1;
+}
+.v2-pager-next {
+  grid-row: 2;
+  grid-column: 2;
+}
+@media (min-width: 640px) {
+  .v2-pager {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+.v2-page-chip {
+  display: inline-flex;
+  min-width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--n-1) / 0.1);
+  border-radius: 0.75rem;
+  background: rgb(var(--n-7) / 0.58);
+  padding: 0 0.55rem;
+  color: rgb(var(--n-3));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: 180ms ease;
+}
+.v2-page-chip:hover {
+  border-color: rgb(var(--accent-violet) / 0.25);
+  color: rgb(var(--n-1));
+}
+.v2-page-chip-active {
+  border-color: rgb(var(--accent-violet) / 0.35);
+  background: rgb(var(--accent-violet) / 0.12);
+  color: rgb(var(--accent-violet));
+}
 .v2-tool-card {
   position: relative;
   display: flex;
@@ -1639,7 +1706,8 @@ blockquote,
 .v2-icon-button,
 .v2-search-trigger,
 .v2-language-button,
-.v2-filter-chip {
+.v2-filter-chip,
+.v2-page-chip {
   min-height: 2.75rem;
   touch-action: manipulation;
 }
@@ -1707,6 +1775,12 @@ blockquote,
   .v2-primary-button,
   .v2-secondary-button {
     width: 100%;
+  }
+
+  /* The pager's previous/next sit beside the page numbers, so they keep their
+     intrinsic width instead of taking the full-width call-to-action treatment. */
+  .v2-pager .v2-secondary-button {
+    width: auto;
   }
 
   .v2-search-footer > span:first-child {
