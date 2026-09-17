@@ -133,7 +133,7 @@
 
 - [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — Search Uyghur cultural knowledge.
 - [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
-- [Winil (Muqam)](https://winil.vercel.app/) (مۇقام پىلاستىنكا قويغۇچ) — Listen to Uyghur music with an interactive 3D vinyl record player.
+- [Winil (Muqam)](https://muqam.idirak.com/) (مۇقام پىلاستىنكا قويغۇچ) — Listen to Uyghur music with an interactive 3D vinyl record player.
 
 ### Language
 

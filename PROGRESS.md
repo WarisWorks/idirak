@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The polished bilingual `/about` page is released on `origin/main` and live at `https://www.idirak.com/about`. It covers Idirak's mission, work areas, catalogue-backed ecosystem, principles, and independent Ko-fi support model; it is discoverable from the footer and sitemap, follows the V2 light/dark design system, and is responsive in LTR and RTL. The latest main-branch pagination, navigation/search accessibility, preview, and Aynuri updates are preserved. All 150 merged tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
+Tool 91, the Muqam vinyl player, now points at `https://muqam.idirak.com/` instead of the previous `winil.vercel.app` address. The registry derives the project slug from the subdomain, so the directory card, Culture category page, search entry, `/tools/91` detail route, sitemap, and newsletter catalogue all follow the move, and the committed preview screenshot was renamed to match. The released About page and the earlier pagination, navigation/search accessibility, preview, and Aynuri updates are preserved. All 150 tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
 
 ## Completed
 - Created the professional bilingual About page at `/about`, including SEO metadata, AboutPage structured data, responsive RTL/LTR layouts, and an optional support section wired to the shared Ko-fi URL.
@@ -20,6 +20,7 @@ The polished bilingual `/about` page is released on `origin/main` and live at `h
 - Pointed every in-page tool-directory link at `#products` and added a test that fails on any anchor without a matching element.
 - Added a shared focus trap for the search dialog and mobile menu, with arrow-key and Enter selection in search results.
 - Repointed tool 90 from `kidsbook.idirak.com` to `aynuri.idirak.com`, carrying its slug, thumbnail, health entry, and generated catalogue across.
+- Repointed tool 91 from `winil.vercel.app` to `muqam.idirak.com`, carrying its slug, preview screenshot, health entry, and generated catalogue across.
 
 ## In Progress
 - None for this request.
@@ -442,3 +443,31 @@ Create a polished, production-ready `/about` page explaining Idirak's mission, p
 
 **Next**
 - Continue with the remaining UI/UX review items when requested.
+
+### 2026-09-17 — Muqam moves to muqam.idirak.com
+
+**Goal**
+Serve the Muqam vinyl player from `https://muqam.idirak.com/` in the tools section, with its preview screenshot.
+
+**Completed**
+- Confirmed the catalogue already listed this application as tool 91, `Winil (Muqam)`, on the temporary `winil.vercel.app` address, so the request was a host move rather than a second listing.
+- Repointed tool 91 to `https://muqam.idirak.com/`, which changes its deployment from external to subdomain and its derived slug from `winil-muqam` to `muqam`.
+- Renamed `public/shots/winil-muqam.jpg` to `public/shots/muqam.jpg` and moved the matching health-manifest entry so the card keeps its preview under the new slug.
+- Regenerated `public/llms.txt`; the catalogue still holds 91 projects and three Culture entries, so no count assertion changed.
+- Verified all 150 tests, TypeScript, targeted lint, prebuild checks, `git diff --check`, and `npm run build -- --webpack`.
+- Served the production build locally and confirmed the Culture card links to `https://muqam.idirak.com/` with `/shots/muqam.jpg` returning HTTP 200, and that `/tools/91` carries the new link with no horizontal overflow at 390 x 844.
+
+**Files Changed**
+- `lib/constants.ts`
+- `public/project-health.json`
+- `public/shots/muqam.jpg` (renamed from `public/shots/winil-muqam.jpg`)
+- `public/llms.txt`
+- `PROGRESS.md`
+
+**Important Notes**
+- This session's egress policy blocks every external host, including `muqam.idirak.com`, so the new address could not be requested and no fresh screenshot could be captured. The existing capture is of the same Muqam application and was carried over; its health entry records `status: null` rather than an unverified 200, following the Aynuri precedent.
+- The display name stays `Winil (Muqam)` / `مۇقام پىلاستىنكا قويغۇچ`, keeping both names searchable and the detail-page title stable, as the Kidsbook move did.
+- Anyone following an old `winil.vercel.app` link relies on a redirect at the host level; nothing in this repository serves that address.
+
+**Next**
+- Confirm the card opens the new address on the live site once the production deployment finishes, and refresh the screenshot with `npm run shots` from an environment that can reach the subdomain.

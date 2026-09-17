@@ -1368,7 +1368,7 @@ export const tools: Tool[] = [
       uy: "ئۆزئارا تەسىرلىشىدىغان ئۈچ ئۆلچەملىك پىلاستىنكا قويغۇچتا ئۇيغۇر مۇزىكىلىرىنى ئاڭلاڭ.",
       en: "Listen to Uyghur music with an interactive 3D vinyl record player.",
     },
-    url: "https://winil.vercel.app/",
+    url: "https://muqam.idirak.com/",
     icon: Disc3,
     category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
     isNew: true,

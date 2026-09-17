@@ -336,6 +336,13 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "muqam": {
+      "ok": true,
+      "status": null,
+      "shot": "/shots/muqam.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
     "neqish": {
       "ok": true,
       "status": 200,
@@ -581,13 +588,6 @@
       "ok": true,
       "status": 200,
       "shot": "/shots/widget.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
-    },
-    "winil-muqam": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/winil-muqam.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
