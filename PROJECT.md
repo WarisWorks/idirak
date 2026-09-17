@@ -6,7 +6,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 ## Core Features
 - Bilingual homepage with a searchable, filterable tools directory.
 - Bilingual About page presenting Idirak's mission, ecosystem, principles, and independent support model.
-- Tool detail pages and category landing pages.
+- A `/tools` index that lists the whole catalogue on one page, plus tool detail pages and category landing pages.
 - Articles, a workspace, and a weekly project newsletter.
 - Canonical URLs, sitemaps, social preview cards, and a generated `llms.txt` catalogue.
 
@@ -16,6 +16,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - `lib/constants.ts` holds the tools catalogue, including stable IDs and bilingual copy.
 - `lib/project-registry.ts` derives and validates canonical project records; `lib/categories.ts` derives category listings.
 - `components/sections/Projects.tsx` filters the catalogue and renders the shared `ProjectGrid` cards.
+- `app/tools/page.tsx` renders every project grouped by category with no pager, so the full catalogue is reachable from one URL; `lib/categories.ts` owns `TOOLS_INDEX_PATH`, which `CATEGORY_BASE_PATH` is derived from.
 - The homepage directory renders 12 cards per page; search and category filters still cover the entire catalogue and reset pagination.
 - `ViewportVideo` and `lib/viewport-video.ts` load previews only in view, release media buffers offscreen, and limit autoplay to desktop pointers without reduced-motion preferences. Previews are decorative loops with no native control chrome; mobile and reduced-motion devices show the poster instead.
 - Tool previews use committed 640 × 400 JPEGs in `public/shots/`, referenced by healthy entries in `public/project-health.json` through `lib/project-health.ts`.
@@ -26,6 +27,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - Extend the shared catalogue when adding a tool so directory, category, search, and metadata consumers stay consistent.
 - Preserve existing tool IDs and bilingual Uyghur/English content, including RTL support.
 - Regenerate `public/llms.txt` with `npm run generate:llms` after catalogue changes.
+- Bilingual pages that print both languages at once must set `dir` on the inline runs that mix scripts, not on block containers: blocks keep the reader's direction so the layout matches the rest of the site, while an English phrase with digits still reads in order.
 - Read relevant bundled documentation in `node_modules/next/dist/docs/` before changing Next.js behavior.
 - Avoid forced compositing and pointer-glow layers on mobile cards. The service worker bypasses video/audio, byte ranges, APIs, and RSC requests; cache writes must not delay network responses.
 

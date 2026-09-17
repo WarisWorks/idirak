@@ -6,6 +6,7 @@ import {
   categoryRegistry,
   describeCategory,
   CATEGORY_BASE_PATH,
+  TOOLS_INDEX_PATH,
 } from "@/lib/categories";
 import { projectRegistry } from "@/lib/project-registry";
 import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
@@ -84,6 +85,13 @@ export default function CategoryIndexPage() {
             <span className="block text-n-3">تۈرلەر بويىچە كۆرۈش</span>
           </h1>
           <p className="mt-5 max-w-2xl text-n-3">{DESCRIPTION}</p>
+
+          <Link
+            href={TOOLS_INDEX_PATH}
+            className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-color-1 hover:underline"
+          >
+            Or see every tool on one page
+          </Link>
 
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {categoryRegistry.map((category) => (

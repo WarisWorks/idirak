@@ -20,7 +20,9 @@ export interface CategoryRecord {
   intro?: CategoryLabel;
 }
 
-export const CATEGORY_BASE_PATH = "/tools/category";
+/** The directory index listing every tool on a single page. */
+export const TOOLS_INDEX_PATH = "/tools";
+export const CATEGORY_BASE_PATH = `${TOOLS_INDEX_PATH}/category`;
 
 /**
  * A category's label is stored per tool, so the same key can carry conflicting

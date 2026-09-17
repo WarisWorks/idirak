@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
 import articleIndex from "@/public/articles/index.json";
 import { projectRegistry } from "@/lib/project-registry";
-import { categoryRegistry, CATEGORY_BASE_PATH } from "@/lib/categories";
+import {
+  categoryRegistry,
+  CATEGORY_BASE_PATH,
+  TOOLS_INDEX_PATH,
+} from "@/lib/categories";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 
 interface ArticleSitemapData {
@@ -80,6 +84,11 @@ const mainPages: MetadataRoute.Sitemap = [
     url: siteUrl("/articles"),
     changeFrequency: "weekly",
     priority: 0.8,
+  },
+  {
+    url: siteUrl(TOOLS_INDEX_PATH),
+    changeFrequency: "weekly",
+    priority: 0.9,
   },
   {
     url: siteUrl(CATEGORY_BASE_PATH),

@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The Culture category now holds four tools. The 3D vinyl player is tool 91, renamed `كىلاسسىك قويغۇچ` / `Classic Player` and served from its own subdomain `https://kuy.idirak.com/`; the Twelve Muqam site is a separate new tool 92, `12 مۇقام تورى` / `12 Muqam`, at `https://muqam.idirak.com/`. The released About page and the earlier pagination, navigation/search accessibility, preview, and Aynuri updates are preserved. All 150 tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
+`https://www.idirak.com/tools` is a new page that lists the whole catalogue on one screen, grouped into its 22 categories with a jump-to-category nav, replacing the four-page trip through the homepage pager for anyone who just wants every link. The Culture entries from earlier today — tool 91 `كىلاسسىك قويغۇچ` on `kuy.idirak.com` and tool 92 `12 مۇقام تورى` on `muqam.idirak.com` — are unchanged. All 157 tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
 
 ## Completed
 - Created the professional bilingual About page at `/about`, including SEO metadata, AboutPage structured data, responsive RTL/LTR layouts, and an optional support section wired to the shared Ko-fi URL.
@@ -22,6 +22,7 @@ The Culture category now holds four tools. The 3D vinyl player is tool 91, renam
 - Repointed tool 90 from `kidsbook.idirak.com` to `aynuri.idirak.com`, carrying its slug, thumbnail, health entry, and generated catalogue across.
 - Renamed tool 91 to `كىلاسسىك قويغۇچ` / `Classic Player` and moved it to `kuy.idirak.com`, carrying its preview screenshot and health entry to the new slug.
 - Added the separate Twelve Muqam site (`https://muqam.idirak.com/`) as tool 92 in Culture, with bilingual copy and a music icon.
+- Built the `/tools` catalogue index: every project on one page, grouped by category, with SEO metadata, CollectionPage and breadcrumb structured data, a sitemap entry, and links from the homepage directory, the footer, and the category index.
 
 ## In Progress
 - None for this request.
@@ -474,3 +475,38 @@ Add `https://muqam.idirak.com/` to the tools section as its own listing with a p
 
 **Next**
 - Confirm both cards open the right site once the production deployment finishes, and capture the Twelve Muqam preview.
+
+### 2026-09-17 — The /tools catalogue index
+
+**Goal**
+Put every website link on a single `https://www.idirak.com/tools` page, instead of paging through the homepage directory.
+
+**Completed**
+- Found that `/tools` served a 404: the app had `/tools/[id]` and `/tools/category` but no index segment of its own.
+- Added `app/tools/page.tsx`, a server component that renders all 92 projects grouped into the 22 registry categories, each section carrying its count and a link to its category page, with a jump-to-category nav above.
+- Gave the page canonical, robots, Open Graph and Twitter metadata, plus `CollectionPage` structured data whose `ItemList` names all 92 tools and a `BreadcrumbList`.
+- Moved the route into `lib/categories.ts` as `TOOLS_INDEX_PATH` and derived `CATEGORY_BASE_PATH` from it, so the two paths cannot drift.
+- Linked the page from the homepage directory ("See all on one page" / "ھەممىسىنى بىر بەتتە كۆرۈش"), the footer, the category index, and the sitemap.
+- Added `scripts/tools-index.test.mjs`: seven checks covering the server-component metadata, registry-derived sections, the absence of a pager, the jump-nav/section-id pairing, derived counts, reachability, and the shared path constant.
+- Verified all 157 tests, TypeScript, targeted lint, prebuild checks, `git diff --check`, and `npm run build -- --webpack`.
+- Served the production build and confirmed 92 unique outbound links, 22 sections, 22 jump chips, no broken anchors, no duplicate ids, `ItemList` of 92, and no horizontal overflow at 1440 x 1050 or 390 x 844, in both Uyghur and English.
+
+**Files Changed**
+- `app/tools/page.tsx` (new)
+- `scripts/tools-index.test.mjs` (new)
+- `lib/categories.ts`
+- `app/sitemap.ts`
+- `app/tools/category/page.tsx`
+- `components/sections/Projects.tsx`
+- `components/layout/Footer.tsx`
+- `PROJECT.md`
+- `PROGRESS.md`
+
+**Important Notes**
+- The homepage pager is unchanged. It bounds how many cards a phone holds while scrolling; this page is the unpaged alternative, and it is safe because the card previews are `next/image` thumbnails that stay lazy — 91 of the 92 cards carry one and every one of them loads on demand — and `BorderGlow` drops its per-card compositing layer on touch screens.
+- The first draft printed both languages inside containers that inherited the reader's direction, which reordered the English runs: "19 tools" rendered as "tools 19". Only inline elements carry `dir` now, so the layout still follows the reader's language while each mixed run reads in order. The same artifact is visible on the existing category pages and was left alone.
+- Tool 92 still has no preview screenshot, so its card shows its icon.
+
+**Next**
+- Capture the Twelve Muqam preview with `npm run shots -- --only muqam,kuy` from an unrestricted machine.
+- Consider linking `/tools` from the main navigation, not only the footer and the directory.

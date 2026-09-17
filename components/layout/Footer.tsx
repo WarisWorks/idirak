@@ -54,6 +54,10 @@ const footerLinks: FooterLink[] = [
  */
 const legalLinks = [
   {
+    href: "/tools",
+    label: { uy: "بارلىق قوراللار", en: "All tools" },
+  },
+  {
     href: "/about",
     label: { uy: "بىز ھەققىدە", en: "About" },
   },

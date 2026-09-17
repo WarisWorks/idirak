@@ -26,7 +26,11 @@ import {
   DESKTOP_PAGE_SIZE,
   MOBILE_PAGE_SIZE,
 } from "@/lib/directory-pagination";
-import { categoryRegistry, getCategory } from "@/lib/categories";
+import {
+  categoryRegistry,
+  getCategory,
+  TOOLS_INDEX_PATH,
+} from "@/lib/categories";
 import { useLanguage } from "@/lib/i18n/context";
 import ProjectGrid from "@/components/sections/ProjectGrid";
 
@@ -85,6 +89,7 @@ const copy = {
     clear: "سۈزگۈچنى تازىلاش",
     shortcut: "تېز ئىزدەش",
     categoryPage: "بۇ تۈرنىڭ تولۇق بېتىنى كۆرۈش",
+    allTools: "ھەممىسىنى بىر بەتتە كۆرۈش",
     previous: "ئالدىنقى",
     next: "كېيىنكى",
     pages: "قورال بەتلىرى",
@@ -104,6 +109,7 @@ const copy = {
     clear: "Clear filters",
     shortcut: "Quick search",
     categoryPage: "View this category page",
+    allTools: "See all on one page",
     previous: "Previous",
     next: "Next",
     pages: "Tool pages",
@@ -329,6 +335,13 @@ export default function Projects() {
             {content.results}
           </p>
           <div className="flex items-center gap-4">
+            <Link
+              href={TOOLS_INDEX_PATH}
+              className="flex items-center gap-1 text-xs font-medium text-color-1 hover:underline"
+            >
+              {content.allTools}
+              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+            </Link>
             {activeCategoryPath && (
               <Link
                 href={activeCategoryPath}
