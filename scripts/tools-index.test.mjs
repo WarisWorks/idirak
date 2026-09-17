@@ -27,6 +27,22 @@ test("the tools index is a server component so its metadata is emitted", () => {
   assert.match(page, /alternates: \{ canonical: PAGE_URL \}/);
 });
 
+test("the hero constellation is decorative, not announced", () => {
+  // Its labels and the count it shows are already text elsewhere on the page,
+  // so a screen reader repeating the orbit would only add noise.
+  assert.match(page, /aria-hidden="true" className="relative hidden lg:block"/);
+  assert.match(page, /styles\.constellation/);
+});
+
+test("the hero costs no JavaScript", () => {
+  // The whole figure is CSS in toolsHero.module.css. Anything reaching for a
+  // hook or an effect here would turn the page into a client component and
+  // drop its metadata.
+  for (const clientOnly of ["useState", "useEffect", "useRef", "requestAnimationFrame"]) {
+    assert.doesNotMatch(page, new RegExp(clientOnly), `${clientOnly} would force a client component`);
+  }
+});
+
 test("the tools index lists every category from the registry", () => {
   assert.match(page, /categoryRegistry\.map\(\(category\) => \(/);
   assert.match(page, /<CategoryProjectGrid slug=\{category\.slug\}/);

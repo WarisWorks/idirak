@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-`https://www.idirak.com/tools` is a new page that lists the whole catalogue on one screen, grouped into its 22 categories with a jump-to-category nav, replacing the four-page trip through the homepage pager for anyone who just wants every link. The Culture entries from earlier today — tool 91 `كىلاسسىك قويغۇچ` on `kuy.idirak.com` and tool 92 `12 مۇقام تورى` on `muqam.idirak.com` — are unchanged. All 157 tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
+`https://www.idirak.com/tools` lists the whole catalogue on one page, now behind an AI-styled hero: the neural lattice with a beam sweeping across it, drifting auroras, the animated gradient headline, a live index readout, and an orbiting constellation of category names around a glowing core. It is all CSS, so the page is still a server component with no client JavaScript. The Culture entries from earlier today — tool 91 `كىلاسسىك قويغۇچ` on `kuy.idirak.com` and tool 92 `12 مۇقام تورى` on `muqam.idirak.com` — are unchanged. All 159 tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
 
 ## Completed
 - Created the professional bilingual About page at `/about`, including SEO metadata, AboutPage structured data, responsive RTL/LTR layouts, and an optional support section wired to the shared Ko-fi URL.
@@ -23,6 +23,7 @@
 - Renamed tool 91 to `كىلاسسىك قويغۇچ` / `Classic Player` and moved it to `kuy.idirak.com`, carrying its preview screenshot and health entry to the new slug.
 - Added the separate Twelve Muqam site (`https://muqam.idirak.com/`) as tool 92 in Culture, with bilingual copy and a music icon.
 - Built the `/tools` catalogue index: every project on one page, grouped by category, with SEO metadata, CollectionPage and breadcrumb structured data, a sitemap entry, and links from the homepage directory, the footer, and the category index.
+- Replaced the `/tools` hero with a full-bleed AI treatment: scanning neural lattice, auroras, gradient headline, live index readout, and a counter-rotating category constellation around a glowing core, drawn entirely in CSS.
 
 ## In Progress
 - None for this request.
@@ -506,6 +507,38 @@ Put every website link on a single `https://www.idirak.com/tools` page, instead 
 - The homepage pager is unchanged. It bounds how many cards a phone holds while scrolling; this page is the unpaged alternative, and it is safe because the card previews are `next/image` thumbnails that stay lazy — 91 of the 92 cards carry one and every one of them loads on demand — and `BorderGlow` drops its per-card compositing layer on touch screens.
 - The first draft printed both languages inside containers that inherited the reader's direction, which reordered the English runs: "19 tools" rendered as "tools 19". Only inline elements carry `dir` now, so the layout still follows the reader's language while each mixed run reads in order. The same artifact is visible on the existing category pages and was left alone.
 - Tool 92 still has no preview screenshot, so its card shows its icon.
+
+**Next**
+- Capture the Twelve Muqam preview with `npm run shots -- --only muqam,kuy` from an unrestricted machine.
+- Consider linking `/tools` from the main navigation, not only the footer and the directory.
+
+### 2026-09-17 — An AI hero for /tools
+
+**Goal**
+Replace the plain `/tools` header with something that looks like the AI platform it indexes.
+
+**Completed**
+- Made the hero full-bleed and layered the site's own AI vocabulary behind it: `v2-neural-grid`, both `v2-aurora` blooms, and `v2-atlas-band`, plus a new beam that sweeps across the lattice.
+- Put the headline on `v2-gradient-text`, added a pulsing "92 tools indexed" badge, and closed the column with a terminal readout, `$ idirak index --all --categories=22`, and a blinking caret.
+- Built a constellation for the right column: two counter-rotating orbits carrying real category names around a core that shows the catalogue count inside a turning conic ring.
+- Added `app/tools/toolsHero.module.css`; every effect is CSS, so the page is still a server component, keeps its metadata, and ships no client JavaScript for the hero.
+- Fixed two bidi faults found in the rendered page: `19 tools` reordered to `tools 19`, and the headline's `All tools,` lost its comma to the front under RTL. Only inline runs carry `dir` now, and each English headline line is wrapped in `bdi`.
+- Added two regression checks, bringing `scripts/tools-index.test.mjs` to nine: the constellation stays `aria-hidden`, and the page never reaches for a client-only hook.
+- Verified all 159 tests, TypeScript, targeted lint, prebuild checks, `git diff --check`, and `npm run build -- --webpack`.
+- Checked the rendered hero at 1440, 1024, 768 and 390 pixels, in light and dark, in both languages: no horizontal overflow anywhere, and hero heights of 770, 770, 651 and 773 pixels.
+
+**Files Changed**
+- `app/tools/toolsHero.module.css` (new)
+- `app/tools/page.tsx`
+- `scripts/tools-index.test.mjs`
+- `PROGRESS.md`
+
+**Important Notes**
+- The constellation is decorative and marked `aria-hidden`: its category names and the count it displays are already text in the stat list, the jump chips and the section headings.
+- Every node is the same size on purpose. Scaling nodes by tool count would read as a chart, and a ring of differently sized circles is a poor one; the real counts are text.
+- The constellation renders at `lg` and above. Stacked under the copy it pushed the catalogue a full screen down, and reaching the list is what this page is for. Below `lg` the hero keeps the lattice, beam, auroras and gradient headline.
+- The global `prefers-reduced-motion` rule in `globals.css` already disables every animation, so the new keyframes need no guard of their own.
+- The repository has no Prettier config; `app/tools/page.tsx` was formatted with Prettier's defaults, which match the existing files.
 
 **Next**
 - Capture the Twelve Muqam preview with `npm run shots -- --only muqam,kuy` from an unrestricted machine.
