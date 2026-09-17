@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-Tool 91, the Muqam vinyl player, now points at `https://muqam.idirak.com/` instead of the previous `winil.vercel.app` address. The registry derives the project slug from the subdomain, so the directory card, Culture category page, search entry, `/tools/91` detail route, sitemap, and newsletter catalogue all follow the move, and the committed preview screenshot was renamed to match. The released About page and the earlier pagination, navigation/search accessibility, preview, and Aynuri updates are preserved. All 150 tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
+The Culture category now holds four tools. The 3D vinyl player is tool 91, renamed `كىلاسسىك قويغۇچ` / `Classic Player` and served from its own subdomain `https://kuy.idirak.com/`; the Twelve Muqam site is a separate new tool 92, `12 مۇقام تورى` / `12 Muqam`, at `https://muqam.idirak.com/`. The released About page and the earlier pagination, navigation/search accessibility, preview, and Aynuri updates are preserved. All 150 tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
 
 ## Completed
 - Created the professional bilingual About page at `/about`, including SEO metadata, AboutPage structured data, responsive RTL/LTR layouts, and an optional support section wired to the shared Ko-fi URL.
@@ -20,7 +20,8 @@ Tool 91, the Muqam vinyl player, now points at `https://muqam.idirak.com/` inste
 - Pointed every in-page tool-directory link at `#products` and added a test that fails on any anchor without a matching element.
 - Added a shared focus trap for the search dialog and mobile menu, with arrow-key and Enter selection in search results.
 - Repointed tool 90 from `kidsbook.idirak.com` to `aynuri.idirak.com`, carrying its slug, thumbnail, health entry, and generated catalogue across.
-- Repointed tool 91 from `winil.vercel.app` to `muqam.idirak.com`, carrying its slug, preview screenshot, health entry, and generated catalogue across.
+- Renamed tool 91 to `كىلاسسىك قويغۇچ` / `Classic Player` and moved it to `kuy.idirak.com`, carrying its preview screenshot and health entry to the new slug.
+- Added the separate Twelve Muqam site (`https://muqam.idirak.com/`) as tool 92 in Culture, with bilingual copy and a music icon.
 
 ## In Progress
 - None for this request.
@@ -444,30 +445,32 @@ Create a polished, production-ready `/about` page explaining Idirak's mission, p
 **Next**
 - Continue with the remaining UI/UX review items when requested.
 
-### 2026-09-17 — Muqam moves to muqam.idirak.com
+### 2026-09-17 — Twelve Muqam site and the Classic Player
 
 **Goal**
-Serve the Muqam vinyl player from `https://muqam.idirak.com/` in the tools section, with its preview screenshot.
+Add `https://muqam.idirak.com/` to the tools section as its own listing with a preview, and give the existing 3D vinyl player its new name and subdomain.
 
 **Completed**
-- Confirmed the catalogue already listed this application as tool 91, `Winil (Muqam)`, on the temporary `winil.vercel.app` address, so the request was a host move rather than a second listing.
-- Repointed tool 91 to `https://muqam.idirak.com/`, which changes its deployment from external to subdomain and its derived slug from `winil-muqam` to `muqam`.
-- Renamed `public/shots/winil-muqam.jpg` to `public/shots/muqam.jpg` and moved the matching health-manifest entry so the card keeps its preview under the new slug.
-- Regenerated `public/llms.txt`; the catalogue still holds 91 projects and three Culture entries, so no count assertion changed.
+- Added tool 92, `12 مۇقام تورى` / `12 Muqam`, in the Culture category with a `Music4` icon, bilingual copy, and the new-tool badge. Its slug derives from the `muqam` subdomain.
+- Renamed tool 91 from `Winil (Muqam)` to `كىلاسسىك قويغۇچ` / `Classic Player` and moved it from `winil.vercel.app` to `kuy.idirak.com`, so its slug now derives from the `kuy` subdomain.
+- Renamed `public/shots/winil-muqam.jpg` to `public/shots/kuy.jpg` and moved its health-manifest entry, so the vinyl-player capture stays with the player.
+- Regenerated `public/llms.txt` for 92 projects and four Culture entries, and updated the newsletter catalogue-count assertion from 91 to 92.
 - Verified all 150 tests, TypeScript, targeted lint, prebuild checks, `git diff --check`, and `npm run build -- --webpack`.
-- Served the production build locally and confirmed the Culture card links to `https://muqam.idirak.com/` with `/shots/muqam.jpg` returning HTTP 200, and that `/tools/91` carries the new link with no horizontal overflow at 390 x 844.
+- Served the production build locally and confirmed the Culture page lists four cards: `Classic Player` linking to `https://kuy.idirak.com/` with its preview, and `12 مۇقام تورى` linking to `https://muqam.idirak.com/`. `/tools/92` renders with no horizontal overflow at 390 x 844.
 
 **Files Changed**
 - `lib/constants.ts`
 - `public/project-health.json`
-- `public/shots/muqam.jpg` (renamed from `public/shots/winil-muqam.jpg`)
+- `public/shots/kuy.jpg` (renamed from `public/shots/winil-muqam.jpg`)
 - `public/llms.txt`
+- `scripts/newsletter-rotation.test.mjs`
 - `PROGRESS.md`
 
 **Important Notes**
-- This session's egress policy blocks every external host, including `muqam.idirak.com`, so the new address could not be requested and no fresh screenshot could be captured. The existing capture is of the same Muqam application and was carried over; its health entry records `status: null` rather than an unverified 200, following the Aynuri precedent.
-- The display name stays `Winil (Muqam)` / `مۇقام پىلاستىنكا قويغۇچ`, keeping both names searchable and the detail-page title stable, as the Kidsbook move did.
-- Anyone following an old `winil.vercel.app` link relies on a redirect at the host level; nothing in this repository serves that address.
+- Tool 92 ships without a preview screenshot and falls back to its icon. This session's egress policy blocks every external host, so neither `muqam.idirak.com` nor `kuy.idirak.com` could be requested and no capture was possible. Run `npm run shots -- --only muqam,kuy` from an unrestricted machine to add it.
+- Tool 91's health entry keeps `ok: true` so the existing capture still renders, and records `status: null` because the new `kuy.idirak.com` host could not be verified from here.
+- Tool 92's description is written from the name alone, as the site could not be read. Confirm or replace it.
+- An earlier commit in this session, `fbacdd6`, wrongly treated the two sites as one and repointed tool 91 at `muqam.idirak.com`. This change corrects that.
 
 **Next**
-- Confirm the card opens the new address on the live site once the production deployment finishes, and refresh the screenshot with `npm run shots` from an environment that can reach the subdomain.
+- Confirm both cards open the right site once the production deployment finishes, and capture the Twelve Muqam preview.

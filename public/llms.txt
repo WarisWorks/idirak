@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 91 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 92 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -28,7 +28,7 @@
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
 - [Design](https://www.idirak.com/tools/category/design): 6 tools
 - [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
-- [Culture](https://www.idirak.com/tools/category/culture): 3 tools
+- [Culture](https://www.idirak.com/tools/category/culture): 4 tools
 - [Language](https://www.idirak.com/tools/category/language): 3 tools
 - [Utility](https://www.idirak.com/tools/category/utility): 3 tools
 - [Faith](https://www.idirak.com/tools/category/faith): 2 tools
@@ -45,7 +45,7 @@
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
 - [Technology](https://www.idirak.com/tools/category/technology): 1 tool
 
-## All Tools (91)
+## All Tools (92)
 
 ### Education
 
@@ -133,7 +133,8 @@
 
 - [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — Search Uyghur cultural knowledge.
 - [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
-- [Winil (Muqam)](https://muqam.idirak.com/) (مۇقام پىلاستىنكا قويغۇچ) — Listen to Uyghur music with an interactive 3D vinyl record player.
+- [Classic Player](https://kuy.idirak.com/) (كىلاسسىك قويغۇچ) — Listen to Uyghur music with an interactive 3D vinyl record player.
+- [12 Muqam](https://muqam.idirak.com/) (12 مۇقام تورى) — A site dedicated to the Uyghur Twelve Muqam.
 
 ### Language
 
