@@ -343,6 +343,13 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "muqam": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/muqam.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
     "neqish": {
       "ok": true,
       "status": 200,

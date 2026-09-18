@@ -23,7 +23,7 @@ import { projectUrl } from "@/lib/project-registry";
 const navigation = {
   uy: [
     { title: "خىزمەت بوشلۇقى", url: "/workspace" },
-    { title: "مەھسۇلاتلار", url: "#products" },
+    { title: "قوراللار", url: "#products" },
     { title: "ئاساسلىق تۈرلەر", url: "#integrations" },
     { title: "مودېللار", url: "#models" },
     { title: "ئاچقۇچىلار", url: "#ecosystem" },

@@ -1,9 +1,11 @@
 # Project Progress
 
 ## Current Status
-`https://www.idirak.com/tools` lists the whole catalogue on one page, now behind an AI-styled hero: the neural lattice with a beam sweeping across it, drifting auroras, the animated gradient headline, a live index readout, and an orbiting constellation of category names around a glowing core. It is all CSS, so the page is still a server component with no client JavaScript. The Culture entries from earlier today — tool 91 `كىلاسسىك قويغۇچ` on `kuy.idirak.com` and tool 92 `12 مۇقام تورى` on `muqam.idirak.com` — are unchanged. All 159 tests, TypeScript, targeted lint, prebuild checks, and the production Webpack build pass. Five existing full-lint errors remain outside these changes.
+The supplied previews are installed for tool 92 `12 مۇقام تورى` on `muqam.idirak.com` and the existing Risale/Uyghur Cuisine entry on `risale.netlify.app`; Classic Player remains a separate tool on `kuy.idirak.com`. The `/tools` AI hero and 92-project catalogue are otherwise unchanged. All 159 tests, TypeScript, and prebuild checks pass; the preview updates have not yet been deployed. Five existing full-lint errors remain outside these changes.
 
 ## Completed
+- Replaced the Risale/Uyghur Cuisine thumbnail with the supplied site image while retaining its existing catalogue URL and `uyghur-cuisine` preview slug.
+- Added the supplied Twelve Muqam image to tool 92 without changing the separate Classic Player entry.
 - Created the professional bilingual About page at `/about`, including SEO metadata, AboutPage structured data, responsive RTL/LTR layouts, and an optional support section wired to the shared Ko-fi URL.
 - Added About to the footer and sitemap, and added regression tests for catalogue-backed cards and the single existing floating Ko-fi widget.
 - Replaced Screenshot X with YOMI — Japanese Reader in the Chrome extensions section, including bilingual copy, a language icon, and the verified Chrome Web Store link.
@@ -41,6 +43,8 @@
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- Preserved the latest catalogue split: tool 91 is Classic Player at `kuy.idirak.com`, while the supplied Muqam screenshot belongs to tool 92 and the `muqam` preview key.
+- Kept Risale's existing `uyghur-cuisine` slug and fitted the supplied wide screenshot into 640 × 400 with narrow background-matched padding so none of the page content was cropped.
 - Kept `/about` as the requested canonical route and followed the existing client-side language context used by non-locale routes; selected ecosystem cards read names, descriptions, categories, icons, and URLs from `projectRegistry`.
 - Reused `SOCIAL_PROFILES.koFi` for the inline CTA and left the root-layout `BmcWidget` unchanged, so the page complements rather than duplicates the floating support control.
 - Appended the entry to preserve existing IDs and catalogue/newsletter order.
@@ -52,9 +56,9 @@
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Connect or relabel the inactive hero controls and add articles to global search.
-2. Resolve the remaining lint errors and default Turbopack build issue.
-3. Consider moving the directory higher on the homepage and exposing desktop navigation below 1536 pixels.
+1. Release the Muqam and Risale preview updates through the normal workflow and confirm both live cards.
+2. Connect or relabel the inactive hero controls and add articles to global search.
+3. Resolve the remaining lint errors and default Turbopack build issue.
 
 ## Session History
 
@@ -543,3 +547,47 @@ Replace the plain `/tools` header with something that looks like the AI platform
 **Next**
 - Capture the Twelve Muqam preview with `npm run shots -- --only muqam,kuy` from an unrestricted machine.
 - Consider linking `/tools` from the main navigation, not only the footer and the directory.
+
+### 2026-09-18 — Twelve Muqam preview
+
+**Goal**
+Use the supplied image as the preview for `muqam.idirak.com`.
+
+**Completed**
+- Installed the supplied screenshot as a top-aligned 640 × 400 JPEG for tool 92 and added the healthy `muqam` preview-manifest entry.
+- Preserved the newer catalogue structure: tool 91 remains Classic Player on `kuy.idirak.com`, and tool 92 remains 12 Muqam on `muqam.idirak.com`.
+- Resolved the stale stash overlap from the earlier one-entry catalogue state without reverting the newer `/tools` work.
+- Verified all 159 tests, TypeScript, prebuild checks, JPEG dimensions/format, manifest ordering, and `git diff --check`.
+
+**Files Changed**
+- `public/project-health.json`
+- `public/shots/muqam.jpg`
+- `PROGRESS.md`
+
+**Important Notes**
+- No catalogue name, description, URL, or generated catalogue change was needed after preserving the current tool split.
+- No deployment was performed.
+
+**Next**
+- Release through the normal workflow and confirm the Twelve Muqam card image on the live site.
+
+### 2026-09-18 — Risale preview
+
+**Goal**
+Use the supplied image as the preview for `https://risale.netlify.app/`.
+
+**Completed**
+- Replaced the existing Uyghur Cuisine thumbnail with the supplied Risale screenshot.
+- Preserved the full screenshot inside the standard 640 × 400 JPEG frame with narrow background-matched padding.
+- Kept the existing healthy `uyghur-cuisine` manifest entry and Risale catalogue URL unchanged.
+- Verified all 159 tests, TypeScript, prebuild checks, JPEG dimensions/format, manifest mapping, and `git diff --check`.
+
+**Files Changed**
+- `public/shots/uyghur-cuisine.jpg`
+- `PROGRESS.md`
+
+**Important Notes**
+- No deployment was performed.
+
+**Next**
+- Release through the normal workflow and verify the Risale card image on the live site.
