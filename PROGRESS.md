@@ -1,9 +1,12 @@
 # Project Progress
 
 ## Current Status
-The supplied previews are installed for tool 92 `12 مۇقام تورى` on `muqam.idirak.com` and the existing Risale/Uyghur Cuisine entry on `risale.netlify.app`; Classic Player remains a separate tool on `kuy.idirak.com`. The `/tools` AI hero and 92-project catalogue are otherwise unchanged. All 159 tests, TypeScript, and prebuild checks pass; the preview updates have not yet been deployed. Five existing full-lint errors remain outside these changes.
+Welspit is registered as tool 93, `چۈشۈش` / `Descent`, and appears through the shared catalogue in the Tools directory, Games category, and homepage Uyghur Games section with an optimized preview. The supplied previews remain installed for tool 92 `12 مۇقام تورى` on `muqam.idirak.com` and the existing Risale/Uyghur Cuisine entry on `risale.netlify.app`; Classic Player remains separate on `kuy.idirak.com`. All 159 tests, TypeScript, targeted lint, prebuild checks, and the Webpack production build pass; the latest changes have not yet been deployed. Five existing full-lint errors remain outside these changes.
 
 ## Completed
+- Converted the supplied 4442 × 2248 Welspit PNG into a centered 640 × 400, 60 KB JPEG preview and registered it in the health manifest.
+- Added Welspit (`https://welspit.idirak.com/`) as game tool ID 93 with bilingual copy, a mountain icon, and a blue/cyan game-card theme.
+- Regenerated the public 93-tool catalogue and updated the newsletter catalogue-count assertion.
 - Replaced the Risale/Uyghur Cuisine thumbnail with the supplied site image while retaining its existing catalogue URL and `uyghur-cuisine` preview slug.
 - Added the supplied Twelve Muqam image to tool 92 without changing the separate Classic Player entry.
 - Created the professional bilingual About page at `/about`, including SEO metadata, AboutPage structured data, responsive RTL/LTR layouts, and an optional support section wired to the shared Ko-fi URL.
@@ -43,6 +46,8 @@ The supplied previews are installed for tool 92 `12 مۇقام تورى` on `muq
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- Added Welspit only to the canonical `tools` array because the Tools directory, Games category, homepage Uyghur Games section, search, workspace, sitemap metadata, and newsletter catalogue all derive from it.
+- Used the linked page's title, `چۈشۈش — تەڭرى تاغ قىيا مۇسابىقىسى`, as the source for the bilingual `Descent` name and Tianshan cliff-racing description; its supplied image is center-cropped to the shared 16:10 preview ratio so the title and both riders remain visible.
 - Preserved the latest catalogue split: tool 91 is Classic Player at `kuy.idirak.com`, while the supplied Muqam screenshot belongs to tool 92 and the `muqam` preview key.
 - Kept Risale's existing `uyghur-cuisine` slug and fitted the supplied wide screenshot into 640 × 400 with narrow background-matched padding so none of the page content was cropped.
 - Kept `/about` as the requested canonical route and followed the existing client-side language context used by non-locale routes; selected ecosystem cards read names, descriptions, categories, icons, and URLs from `projectRegistry`.
@@ -56,7 +61,7 @@ The supplied previews are installed for tool 92 `12 مۇقام تورى` on `muq
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Release the Muqam and Risale preview updates through the normal workflow and confirm both live cards.
+1. Release the Welspit catalogue entry plus the Muqam and Risale preview updates through the normal workflow and confirm the live cards.
 2. Connect or relabel the inactive hero controls and add articles to global search.
 3. Resolve the remaining lint errors and default Turbopack build issue.
 
@@ -591,3 +596,53 @@ Use the supplied image as the preview for `https://risale.netlify.app/`.
 
 **Next**
 - Release through the normal workflow and verify the Risale card image on the live site.
+
+### 2026-09-19 — Welspit game catalogue entry
+
+**Goal**
+Add `https://welspit.idirak.com/` to both the Tools catalogue and the homepage Uyghur Games section.
+
+**Completed**
+- Inspected the linked page and used its Uyghur title to register tool 93 as `چۈشۈش` / `Descent`.
+- Added bilingual Tianshan cliff-racing copy, a mountain icon, the Games category, and a blue/cyan game-card theme.
+- Regenerated `public/llms.txt` for 93 projects and 12 Games entries, and updated the newsletter catalogue-count assertion.
+- Verified all 159 tests, TypeScript, targeted ESLint, prebuild checks, `git diff --check`, and the Webpack production build.
+
+**Files Changed**
+- `lib/constants.ts`
+- `components/sections/Games.tsx`
+- `scripts/newsletter-rotation.test.mjs`
+- `public/llms.txt`
+- `PROGRESS.md`
+
+**Important Notes**
+- The Tools directory, Games category, homepage Games section, search, workspace, metadata, and newsletter all consume the shared catalogue, so no duplicate card implementation was needed.
+- Tool 93 currently falls back to its mountain icon because no preview screenshot was captured.
+- No deployment was performed.
+
+**Next**
+- Release the catalogue update through the normal workflow and confirm Welspit in the live Tools and Uyghur Games sections.
+
+### 2026-09-19 — Welspit preview optimization
+
+**Goal**
+Use the supplied `chushush.png` as Welspit's preview while keeping the shipped image small.
+
+**Completed**
+- Visually checked the supplied 4442 × 2248, 5.1 MB PNG.
+- Center-cropped it to the catalogue's 16:10 ratio and exported a 640 × 400 JPEG at about 60 KB, preserving the game title and both cyclists.
+- Added the `welspit` preview entry and corrected the health-manifest totals to 93 entries.
+- Verified all 159 tests, TypeScript, prebuild checks, JPEG dimensions and size, manifest mapping/counts, and `git diff --check`.
+
+**Files Changed**
+- `public/shots/welspit.jpg` (new)
+- `public/project-health.json`
+- `PROGRESS.md`
+
+**Important Notes**
+- The optimized JPEG is roughly 98.8% smaller than the supplied PNG.
+- The original PNG was moved to `/private/tmp/idirak-chushush-original.png` after conversion and is not part of the project.
+- No deployment was performed.
+
+**Next**
+- Release through the normal workflow and verify the Welspit preview on the live Tools card.

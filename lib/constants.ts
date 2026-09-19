@@ -24,6 +24,7 @@ import {
   Keyboard,
   Landmark,
   MapPin,
+  Mountain,
   MoonStar,
   Music4,
   LinkIcon,
@@ -1384,6 +1385,18 @@ export const tools: Tool[] = [
     url: "https://muqam.idirak.com/",
     icon: Music4,
     category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
+    isNew: true,
+  },
+  {
+    id: 93,
+    name: { uy: "چۈشۈش", en: "Descent" },
+    description: {
+      uy: "تەڭرى تاغدىكى قىيالاردا ئۆتكۈزۈلىدىغان تېز سۈرئەتلىك مۇسابىقە ئويۇنى.",
+      en: "Race down the cliffs of the Tianshan in a fast-paced Uyghur game.",
+    },
+    url: "https://welspit.idirak.com/",
+    icon: Mountain,
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
 ];

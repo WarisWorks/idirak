@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-09-09T15:47:33.290Z",
-  "total": 91,
-  "healthy": 91,
+  "total": 93,
+  "healthy": 93,
   "projects": {
     "ai": {
       "ok": true,
@@ -581,6 +581,13 @@
       "ok": true,
       "status": 200,
       "shot": "/shots/voice.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "welspit": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/welspit.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },

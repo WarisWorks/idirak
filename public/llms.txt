@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 92 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 93 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -24,7 +24,7 @@
 
 - [Education](https://www.idirak.com/tools/category/education): 19 tools
 - [AI](https://www.idirak.com/tools/category/ai): 15 tools
-- [Games](https://www.idirak.com/tools/category/games): 11 tools
+- [Games](https://www.idirak.com/tools/category/games): 12 tools
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
 - [Design](https://www.idirak.com/tools/category/design): 6 tools
 - [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
@@ -45,7 +45,7 @@
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
 - [Technology](https://www.idirak.com/tools/category/technology): 1 tool
 
-## All Tools (92)
+## All Tools (93)
 
 ### Education
 
@@ -100,6 +100,7 @@
 - [Bulbulbagh](https://bulbulbagh.idirak.com/) (بۈلبۈلباغ) — Explore a hand-painted 3D Uyghur oasis town inspired by Kashgar, learn real Uyghur words, and climb the Idirak Tower.
 - [Chin Tömür Batur](https://batur.idirak.com/) (چىن تۆمۈر باتۇر) — Join the legendary Uyghur hero Chin Tömür Batur and his horse on an exciting 3D journey through a colorful garden courtyard inspired by Uyghur architecture.
 - [Car Race](https://race.idirak.com/) (ماشىنا مۇسابىقىسى) — Fast-paced car racing game.
+- [Descent](https://welspit.idirak.com/) (چۈشۈش) — Race down the cliffs of the Tianshan in a fast-paced Uyghur game.
 
 ### Tools
 
