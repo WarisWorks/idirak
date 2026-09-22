@@ -1,9 +1,11 @@
 # Project Progress
 
 ## Current Status
-Welspit is registered as tool 93, `چۈشۈش` / `Descent`, and appears through the shared catalogue in the Tools directory, Games category, and homepage Uyghur Games section with an optimized preview. The supplied previews remain installed for tool 92 `12 مۇقام تورى` on `muqam.idirak.com` and the existing Risale/Uyghur Cuisine entry on `risale.netlify.app`; Classic Player remains separate on `kuy.idirak.com`. All 159 tests, TypeScript, targeted lint, prebuild checks, and the Webpack production build pass; the latest changes have not yet been deployed. Five existing full-lint errors remain outside these changes.
+Mergen is registered as tool 94, `بىخەتەر قايتىش ھەرىكىتى` / `Operation Safe Return`, and appears through the shared catalogue in the homepage Uyghur Games section, Tools directory, and Games category. The catalogue now contains 94 projects and 13 games. Existing Welspit, Muqam, Risale, and Classic Player entries remain intact. All 159 tests, TypeScript, targeted lint, and prebuild checks pass; the English/Uyghur Games links and tool-detail page were verified on the local development server. This session has not deployed the Mergen changes. Five existing full-lint errors remain outside these changes.
 
 ## Completed
+- Added Mergen (`https://mergen.idirak.com/`) as game tool ID 94 with its verified bilingual title, first-person 3D game description, crosshair icon, and green game-card theme.
+- Regenerated the 94-project catalogue and updated the newsletter catalogue-count assertion; verified 13 Games cards and the Mergen destination on both local language pages.
 - Converted the supplied 4442 × 2248 Welspit PNG into a centered 640 × 400, 60 KB JPEG preview and registered it in the health manifest.
 - Added Welspit (`https://welspit.idirak.com/`) as game tool ID 93 with bilingual copy, a mountain icon, and a blue/cyan game-card theme.
 - Regenerated the public 93-tool catalogue and updated the newsletter catalogue-count assertion.
@@ -46,6 +48,7 @@ Welspit is registered as tool 93, `چۈشۈش` / `Descent`, and appears through 
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- Registered Mergen in the canonical `tools` array so all existing catalogue consumers inherit the new game. Omitted decorative title quotation marks to keep its Uyghur name within the existing social-card layout's verified 24-character limit.
 - Added Welspit only to the canonical `tools` array because the Tools directory, Games category, homepage Uyghur Games section, search, workspace, sitemap metadata, and newsletter catalogue all derive from it.
 - Used the linked page's title, `چۈشۈش — تەڭرى تاغ قىيا مۇسابىقىسى`, as the source for the bilingual `Descent` name and Tianshan cliff-racing description; its supplied image is center-cropped to the shared 16:10 preview ratio so the title and both riders remain visible.
 - Preserved the latest catalogue split: tool 91 is Classic Player at `kuy.idirak.com`, while the supplied Muqam screenshot belongs to tool 92 and the `muqam` preview key.
@@ -61,7 +64,7 @@ Welspit is registered as tool 93, `چۈشۈش` / `Descent`, and appears through 
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Release the Welspit catalogue entry plus the Muqam and Risale preview updates through the normal workflow and confirm the live cards.
+1. Release the Mergen catalogue update through the normal workflow and confirm the live Games cards in both languages.
 2. Connect or relabel the inactive hero controls and add articles to global search.
 3. Resolve the remaining lint errors and default Turbopack build issue.
 
@@ -646,3 +649,31 @@ Use the supplied `chushush.png` as Welspit's preview while keeping the shipped i
 
 **Next**
 - Release through the normal workflow and verify the Welspit preview on the live Tools card.
+
+### 2026-09-22 — Mergen game catalogue entry
+
+**Goal**
+Add `https://mergen.idirak.com/` to the Games section.
+
+**Completed**
+- Inspected the existing catalogue and Games component, then read the linked game's public HTML to verify its Uyghur title and first-person military-base gameplay description.
+- Added tool 94 as `بىخەتەر قايتىش ھەرىكىتى` / `Operation Safe Return`, with bilingual copy, a crosshair icon, the Games category, a new badge, and a green game-card theme.
+- Regenerated `public/llms.txt` for 94 projects and 13 games, and updated the newsletter catalogue-count assertion.
+- Verified all 159 tests, TypeScript, targeted ESLint, prebuild checks, and the locally rendered English/Uyghur Games sections and tool-detail metadata/link.
+- Independently reviewed the catalogue diff and checked safe new-tab attributes on both rendered game links.
+
+**Files Changed**
+- `lib/constants.ts`
+- `components/sections/Games.tsx`
+- `scripts/newsletter-rotation.test.mjs`
+- `public/llms.txt`
+- `PROGRESS.md`
+
+**Important Notes**
+- The first test run caught a 25-character Uyghur title. Removing the source title's decorative quotation marks preserves the name and fits the existing verified social-card limit; the full suite then passed.
+- The shared catalogue supplies the Games section, Tools directory, categories, search, workspace, metadata, and newsletter without duplicate card logic.
+- No screenshot was added; the directory uses the existing icon fallback.
+- No production build or deployment was performed in this session.
+
+**Next**
+- Release through the normal workflow and confirm Mergen in the live Games section in both languages.
