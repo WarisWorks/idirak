@@ -1,11 +1,15 @@
 # Project Progress
 
 ## Current Status
+The Bing verification meta tag from commit `d5f9099` is live on `/`, `/ug` and `/en`. The signed-in Bing property already had access to the site; the canonical `https://www.idirak.com/sitemap.xml` was re-submitted on September 27, 2026 and now shows Processing. The live sitemap has 168 URLs; Bing still displays 165 from its September 25 crawl. Submission does not confirm indexing of the latest pages.
+
 The pre-push cleanup is complete: 69 unused images, two unused videos, 12 unreachable components and 11 legacy public source/style files were removed. The public directory is 26,032,433 bytes (24.83 MiB / 32.2%) smaller; all 97 tool previews and catalogue records are preserved. Unused dependencies and stale constants were removed, and a prebuild asset check now validates 171 local URLs. The 168 tests, full lint, TypeScript, production build, 174-file HTTP asset check and rendered SEO audit pass.
 
-The current local changes improve tool discovery, search, game guidance and mobile rendering. The directory follows the hero; real shortcuts and article search work; compact laptop navigation is exposed; four game guides are bilingual with matching FAQ schema. Initial mobile-width script bytes fell about 16% in a local production comparison. All 168 tests, full lint, TypeScript, SEO/prebuild checks and the Webpack build pass. These changes are not yet pushed or deployed. The previous 97-project/16-game release remains live, and the accepted September 27 Google indexing requests for `/tools/95`–`97` are still pending; no new Search Console action was taken in this session.
+The discovery, search, game-guide and mobile-rendering improvements were committed in `f9cc3dc`, followed by the bilingual AI hub in `be8b992`. The directory follows the hero; real shortcuts and article search work; compact laptop navigation is exposed; four game guides are bilingual with matching FAQ schema. Initial mobile-width script bytes fell about 16% in a local production comparison. Review of the hub release passed all 170 tests, full lint, TypeScript, SEO/prebuild checks, the Webpack build and local rendered-page audit. The latest Bing tag is deployed; a complete live hub-release audit and real-phone check remain recommended. No new Google Search Console action was taken during the Bing work; the last observed September 27 requests for `/tools/95`–`97` were pending.
 
 ## Completed
+- Created `LINKS-LIST.MD` with the main website and all 97 catalogue URLs, English/Uyghur names, and the current directory order; checked completeness and URL uniqueness against the source catalogue.
+- Confirmed the deployed Bing meta verification code and authenticated property access; re-submitted the canonical sitemap and observed its September 27 Submitted / Processing status.
 - Rebuilt the Uyghur AI keyword pages as one bilingual hub: `/uyghur-ai` (English) and `/suniy-idrak` (Uyghur) with reciprocal hreflang, sub-60-character titles, share images, and CollectionPage/Breadcrumb/FAQ JSON-LD backed by the visible FAQ. Replaced the Uyghur page's arbitrary first six catalogue entries (Map, Doors, Fashion…) and the English page's unfiltered 97-tool list with 15 AI tools grouped by capability, linked to their detail pages, plus eight Uyghur AI articles. Fixed the English page's duplicated `| Idirak | Idirak` title.
 - Declared the correct `<html lang dir>` on the two single-language hub pages for cookieless crawlers without changing the visitor's language preference; the header language button opens the translation there.
 - Linked the hub from the homepage FAQ, the AI category page and AI articles; removed the 55-phrase site-wide `keywords` meta tag; broadened the Organization `knowsAbout`; added the Uyghur hub to `llms.txt` and sitemap language alternates. Added hub assertions to `check:seo-pages` and two route-table tests (170 tests pass).
@@ -63,7 +67,7 @@ The current local changes improve tool discovery, search, game guidance and mobi
 - None for this request.
 
 ## Remaining / TODO
-- Push/deploy the current improvements, verify both live languages, and measure on a real phone.
+- Verify the complete live hub release in both languages and measure on a real phone; monitor Bing's refreshed sitemap processing.
 - Verify and expand more tool guides, including English translations for the older Uyghur-only entries.
 - Investigate the previous default Turbopack build stall and remaining build warnings separately; Webpack builds complete.
 
@@ -98,7 +102,7 @@ The current local changes improve tool discovery, search, game guidance and mobi
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Deploy the current changes and verify `/en`, `/ug`, article search and the four updated game guides.
+1. Verify the deployed `/en`, `/ug`, bilingual AI hub, article search and four updated game guides; check Bing's sitemap after processing completes.
 2. Check a real phone and field performance; continue verified guides based on Search Console queries.
 3. Monitor the September 27 indexing requests and investigate the existing build warnings/Turbopack issue separately.
 
@@ -966,3 +970,45 @@ Remove unused images and clean obsolete code before the user pushes the project.
 
 **Next**
 Push the reviewed changes and let Vercel deploy; check the live homepage, search, game pages and previews afterward.
+
+### 2026-09-27 — Bing verification and sitemap submission
+
+**Goal**
+Confirm the supplied Bing verification code is deployed and submit the canonical sitemap.
+
+**Completed**
+- Found the correct `msvalidate.01` value already committed in `app/layout.tsx` as `d5f9099`; no application edit was needed.
+- Verified HTTP 200 responses and the matching meta tag on the redirected root, `/ug` and `/en`.
+- Verified the live XML sitemap returns HTTP 200 and contains 168 URLs.
+- Opened the signed-in Bing property, which already exposed reports and the existing sitemap. No new ownership verification prompt was required.
+- Re-submitted only `https://www.idirak.com/sitemap.xml`; its row changed from Discovered to Submitted on September 27, 2026, with status Processing.
+
+**Files Changed**
+- `PROGRESS.md`, `SEO-OPTIMIZATION.md` — current verification and submission status.
+
+**Important Notes**
+- Bing's displayed 165 URLs and September 25 last-crawl date describe the prior crawl, not the current 168-URL sitemap. Processing and indexing remain pending.
+- Preserved the existing `public/BingSiteAuth.xml` verification file; the supplied account's meta tag is independently present and live.
+- No application code, ownership permissions, other sitemap entries, or Search Console settings were changed. No build was needed for documentation-only updates.
+- Browser evidence was saved outside the repository at `/private/tmp/idirak-bing-sitemap-2026-09-27.jpg`.
+
+**Next**
+Check Bing's processing result and URL discovery after its next crawl; avoid repeated submissions while this request is processing.
+
+### 2026-09-27 — Website links list
+
+**Goal**
+Put all catalogue website links into `LINKS-LIST.MD`.
+
+**Completed**
+- Created a numbered Markdown table of all 97 website URLs with English and Uyghur names, preserving homepage directory order, plus the main Idirak link.
+- Used the existing catalogue reader and verified the saved URLs exactly match the complete source list without duplicates.
+
+**Files Changed**
+- `LINKS-LIST.MD`, `PROGRESS.md`.
+
+**Important Notes**
+- This is a documentation snapshot, not a change to the website's order or catalogue. No application build was needed.
+
+**Next**
+Keep the list synchronized when catalogue URLs, names or ordering change.
