@@ -7,7 +7,6 @@ import {
   Brain,
   Braces,
   CalendarDays,
-  Coffee,
   Crosshair,
   CheckSquare,
   ChefHat,
@@ -46,18 +45,11 @@ import {
   Volume2,
   FileText,
   Zap,
-  LucideIcon,
+  type LucideIcon,
 } from "lucide-react";
-import { SOCIAL_PROFILES } from "./seo";
 
 // Types
 export type Language = "uy" | "en";
-
-export interface NavItem {
-  id: string;
-  title: string;
-  url: string;
-}
 
 export interface Benefit {
   id: string;
@@ -65,33 +57,7 @@ export interface Benefit {
   text: string;
   backgroundUrl: string;
   iconUrl: string;
-  imageUrl: string;
   url: string;
-  light?: boolean;
-}
-
-export interface RoadmapItem {
-  id: string;
-  title: string;
-  text: string;
-  date: string;
-  status: "done" | "progress";
-  videoUrl?: string;
-  imageUrl?: string;
-  colorful?: boolean;
-  links?: { title: string; url: string }[];
-  games?: { title: string; url: string }[];
-}
-
-export interface Integration {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  iconSize: number;
-  ctaLabel: string;
-  ctaUrl: string;
-  features: string[];
 }
 
 export interface Tool {
@@ -107,98 +73,31 @@ export interface Tool {
   isNew?: boolean;
 }
 
-export interface Social {
-  id: string;
-  title: string;
-  iconUrl?: string;
-  icon?: LucideIcon;
-  url: string;
-}
-
 // Assets paths
-export const benefitIcon1 = "/assets/benefits/icon-1.svg";
-export const benefitIcon2 = "/assets/benefits/icon-2.svg";
-export const benefitIcon3 = "/assets/benefits/icon-3.svg";
-export const benefitIcon4 = "/assets/benefits/icon-4.svg";
-export const benefitIcon5 = "/assets/benefits/icon-5.svg";
-export const benefitIcon6 = "/assets/benefits/icon-6.svg";
-export const benefitImage2 = "/assets/benefits/image-2.png";
+const benefitIcon1 = "/assets/benefits/icon-1.svg";
+const benefitIcon2 = "/assets/benefits/icon-2.svg";
+const benefitIcon3 = "/assets/benefits/icon-3.svg";
+const benefitIcon4 = "/assets/benefits/icon-4.svg";
+const benefitIcon5 = "/assets/benefits/icon-5.svg";
+const benefitIcon6 = "/assets/benefits/icon-6.svg";
 
-export const chromecast = "/assets/chrome-cast.svg";
-export const disc02 = "/assets/disc-02.svg";
-export const file02 = "/assets/file-02.svg";
-export const homeSmile = "/assets/home-smile.svg";
-export const plusSquare = "/assets/plus-square.svg";
-export const recording01 = "/assets/recording-01.svg";
-export const recording03 = "/assets/recording-03.svg";
-export const searchMd = "/assets/search-md.svg";
-export const sliders04 = "/assets/sliders-04.svg";
-
-export const notification2 = "/assets/notification/image-2.png";
-export const notification3 = "/assets/notification/image-3.png";
-export const notification4 = "/assets/notification/image-4.png";
-
-export const roadmapVideo1 = "/assets/roadmap/video-1.mp4";
-export const roadmap2 = "/assets/roadmap/image-2.png";
-export const roadmap3 = "/assets/roadmap/image-3.png";
-export const roadmap4 = "/assets/roadmap/image-4.png";
-
-export const yourlogo = "/assets/yourlogo.png";
-export const mylogo1 = "/assets/mylogo1.png";
-export const mylogo2 = "/assets/mylogo2.png";
-export const mylogo3 = "/assets/mylogo3.png";
-export const mylogo4 = "/assets/mylogo4.png";
-
-export const twitter = "/assets/socials/twitter.svg";
-export const instagram = "/assets/socials/instagram.svg";
-export const telegram = "/assets/socials/telegram.svg";
+const chromecast = "/assets/chrome-cast.svg";
+const disc02 = "/assets/disc-02.svg";
+const recording01 = "/assets/recording-01.svg";
+const recording03 = "/assets/recording-03.svg";
+const sliders04 = "/assets/sliders-04.svg";
 
 // Additional assets for design components
 export const curve1 = "/assets/collaboration/curve-1.svg";
 export const curve2 = "/assets/collaboration/curve-2.svg";
-export const gradient = "/assets/gradient.png";
-export const play = "/assets/play.svg";
 export const brainwaveWhiteSymbol = "/assets/brainwave-symbol-white.svg";
 export const brainwaveSymbol = "/assets/brainwave-symbol.svg";
-export const lines = "/assets/pricing/lines.svg";
-export const stars = "/assets/pricing/stars.svg";
-export const smallSphere = "/assets/4-small.png";
 export const check = "/assets/check.svg";
 export const loading = "/assets/loading.png";
-export const notification1 = "/assets/notification/image-1.png";
 export const service1 = "/assets/services/service-1.png";
 export const serviceBefore = "/assets/services/before.png";
 export const serviceAfter = "/assets/services/after.png";
 export const service3 = "/assets/services/service-3.mp4";
-export const heroBackground = "/assets/hero/hero-background.png";
-export const robot = "/assets/hero/robot.jpg";
-export const heroCurve = "/assets/hero/curve.png";
-
-// Navigation
-export const navigation: Record<Language, NavItem[]> = {
-  uy: [
-    { id: "0", title: "ئىقتىدارلىرى", url: "#features" },
-    { id: "1", title: "ئاساسلىق تۈرلەر", url: "#integrations" },
-    { id: "6", title: "قوراللار", url: "#products" },
-    { id: "2", title: "قوللانما", url: "#how-to-use" },
-    { id: "3", title: "ئىشلىتىش", url: "#roadmap" },
-    { id: "8", title: "ماقالىلەر", url: "/articles" },
-    { id: "7", title: "ئىدراك ھەققىدە", url: "/what-is-idirak" },
-  ],
-  en: [
-    { id: "0", title: "Features", url: "#features" },
-    { id: "1", title: "Core projects", url: "#integrations" },
-    { id: "6", title: "Tools", url: "#products" },
-    { id: "2", title: "How It Works", url: "#how-to-use" },
-    { id: "3", title: "Get started", url: "#roadmap" },
-    { id: "8", title: "Articles", url: "/articles" },
-    { id: "7", title: "About", url: "/what-is-idirak" },
-  ],
-};
-
-export const heroIcons = [homeSmile, file02, searchMd, plusSquare];
-export const notificationImages = [notification4, notification3, notification2];
-export const companyLogos = [yourlogo, mylogo1, mylogo2, mylogo3, mylogo4];
 
 export const brainwaveServices: Record<Language, string[]> = {
   uy: ["رەسىم ھاسىللاش", "رەسىم سۈزۈكلەشتۈرۈش", "رەسىم بىرىكتۈرۈش"],
@@ -222,7 +121,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "ئىشلەتكۈچىلەر نۇرغۇن مەنبەلەردىن ئىزدىمەيلا  سوئالىغا تېز جاۋاب تاپالايدۇ.",
       backgroundUrl: "/assets/benefits/card-1.svg",
       iconUrl: benefitIcon1,
-      imageUrl: benefitImage2,
       url: "https://search.idirak.com/",
     },
     {
@@ -231,8 +129,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "رەسىمدىن ئۇيغۇرچە، ئەرەبچە، ئىنگلىزچە تېكىستنى ئاپتوماتىك تونۇش ۋە ئېلىش قورالى",
       backgroundUrl: "/assets/benefits/card-2.svg",
       iconUrl: benefitIcon2,
-      imageUrl: benefitImage2,
-      light: true,
       url: "https://ocr.idirak.com/",
     },
     {
@@ -241,7 +137,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "4خىل تىلدا ئۇيغۇرچە ئۆگىنەلەيسىز",
       backgroundUrl: "/assets/benefits/card-3.svg",
       iconUrl: benefitIcon3,
-      imageUrl: benefitImage2,
       url: "https://ogen.idirak.com/",
     },
     {
@@ -250,8 +145,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "ھەرخىل پروگرامما تىلى ۋە AI ھەققىدە بىلىم ئېلىڭ",
       backgroundUrl: "/assets/benefits/card-4.svg",
       iconUrl: benefitIcon4,
-      imageUrl: benefitImage2,
-      light: true,
       url: "https://programmer.idirak.com/",
     },
     {
@@ -260,7 +153,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "رەسىملەرنى بوياش ۋە رەڭ بېرىش سۇپىسى",
       backgroundUrl: "/assets/benefits/card-5.svg",
       iconUrl: benefitIcon5,
-      imageUrl: benefitImage2,
       url: "https://boyash.idirak.com/",
     },
     {
@@ -269,7 +161,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "ئۇيغۇرچە سۈنئىي ئىدراك بىلەن پاراڭلىشىش سۇپىسى",
       backgroundUrl: "/assets/benefits/card-6.svg",
       iconUrl: benefitIcon6,
-      imageUrl: benefitImage2,
       url: "https://chat.idirak.com/",
     },
   ],
@@ -280,7 +171,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "Get answers instantly without digging through countless sources.",
       backgroundUrl: "/assets/benefits/card-1.svg",
       iconUrl: benefitIcon1,
-      imageUrl: benefitImage2,
       url: "https://search.idirak.com/",
     },
     {
@@ -289,8 +179,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "Extract Uyghur, Arabic, and English text from images automatically with AI-powered recognition.",
       backgroundUrl: "/assets/benefits/card-2.svg",
       iconUrl: benefitIcon2,
-      imageUrl: benefitImage2,
-      light: true,
       url: "https://ocr.idirak.com/",
     },
     {
@@ -299,7 +187,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "Learn Uyghur in 4 different languages.",
       backgroundUrl: "/assets/benefits/card-3.svg",
       iconUrl: benefitIcon3,
-      imageUrl: benefitImage2,
       url: "https://ogen.idirak.com/",
     },
     {
@@ -308,8 +195,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "Discover various programming languages and AI topics.",
       backgroundUrl: "/assets/benefits/card-4.svg",
       iconUrl: benefitIcon4,
-      imageUrl: benefitImage2,
-      light: true,
       url: "https://programmer.idirak.com/",
     },
     {
@@ -318,7 +203,6 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "Image painting and coloring platform.",
       backgroundUrl: "/assets/benefits/card-5.svg",
       iconUrl: benefitIcon5,
-      imageUrl: benefitImage2,
       url: "https://boyash.idirak.com/",
     },
     {
@@ -327,104 +211,7 @@ export const benefits: Record<Language, Benefit[]> = {
       text: "Chat with artificial intelligence in Uyghur language.",
       backgroundUrl: "/assets/benefits/card-6.svg",
       iconUrl: benefitIcon6,
-      imageUrl: benefitImage2,
       url: "https://chat.idirak.com/",
-    },
-  ],
-};
-
-// Roadmap
-export const roadmap: Record<Language, RoadmapItem[]> = {
-  uy: [
-    {
-      id: "0",
-      title: "ئاۋازنى تېكىستقا ئايلاندۇرۇش",
-      text: "ئۇيغۇرچە سۆزلىگەنلىرىڭىزنى ئاپتوماتىك تېكىستقا ئايلاندۇرىدۇ. يېزىش ئۈچۈن ۋاقىت كەتمەيدۇ، پەقەت سۆزلەڭ — سىستېما سىز ئۈچۈن يازىدۇ.",
-      date: "ماي 2026",
-      status: "done",
-      videoUrl: roadmapVideo1,
-      colorful: true,
-      links: [
-        { title: "ئاۋازنى تېكىستقا", url: "https://voice.idirak.com/" },
-        { title: "2ئاۋازنى تېكىستقا", url: "https://asr.idirak.com/" },
-        { title: "تېكىستنى ئاۋازغا", url: "https://tts.idirak.com/" },
-      ],
-    },
-    {
-      id: "1",
-      title: "ئويۇن ئويناش",
-      text: "مەۋھۇم ئويۇن ئويناش ۋە پاراڭبوت بىلەن ماسلىشىپ ئويۇنلارنى بىرگە ئويناش سىزنى ئويۇن ئىچىدىكى ھەقىقى پىرسوناژغا ئايلاندۇرىدۇ",
-      date: "ئاپرىل 2026",
-      status: "progress",
-      imageUrl: roadmap2,
-      games: [
-        { title: "تېپىڭ", url: "https://tap.idirak.com/" },
-        { title: "رېتىم", url: "https://retim.idirak.com/" },
-        { title: "يىلان", url: "https://yilan.idirak.com/" },
-        { title: "مەيدان سوقۇش ئويۇنى", url: "https://meydan.idirak.com/" },
-      ],
-    },
-    {
-      id: "2",
-      title: "پاراڭبوتنى خاسلاشتۇرۇش",
-      text: "ئىشلەتكۈچىلەرنىڭ پاراڭلىشىشنىڭ تاشقى قىياپىتى ۋە ھەرىكىتىنى خاسلاشتۇرۇپ ، ئۇلار بىلەن ئارىلىشىشنى تېخىمۇ قىزىقارلىق  قىلىدۇ.",
-      date: "ئىيۇن 2026",
-      status: "done",
-      imageUrl: roadmap3,
-    },
-    {
-      id: "3",
-      title: "API بىلەن بىرلەشتۈرۈش",
-      text: "ھەر قايسى سۇپىلارغا چەكلىمىسىز ئۇلىغىلى بولىدۇ،ھەمدە خىزمىتىىڭىزگە تېخىمۇ قولايلىق يەتكۈزىدۇ",
-      date: "ئاۋغۇست 2026",
-      status: "progress",
-      imageUrl: roadmap4,
-    },
-  ],
-  en: [
-    {
-      id: "0",
-      title: "Speech to Text",
-      text: "Convert your Uyghur speech to text automatically. No typing needed — just speak, and the system writes for you.",
-      date: "May 2026",
-      status: "done",
-      videoUrl: roadmapVideo1,
-      colorful: true,
-      links: [
-        { title: "Try it", url: "https://voice.idirak.com/" },
-        { title: "Try it", url: "https://asr.idirak.com/" },
-        { title: "Text to Speech", url: "https://tts.idirak.com/" },
-      ],
-    },
-    {
-      id: "1",
-      title: "Game Mode",
-      text: "Co-play immersive games with the assistant acting as an in-world character for you.",
-      date: "April 2026",
-      status: "progress",
-      imageUrl: roadmap2,
-      games: [
-        { title: "Heads Up!", url: "https://tap.idirak.com/" },
-        { title: "Image Game", url: "https://retim.idirak.com/" },
-        { title: "Snake", url: "https://yilan.idirak.com/" },
-        { title: "Meydan Battle Game", url: "https://meydan.idirak.com/" },
-      ],
-    },
-    {
-      id: "2",
-      title: "Custom Personas",
-      text: "Personalise avatars and behaviours so every chat feels engaging and on-brand.",
-      date: "June 2026",
-      status: "done",
-      imageUrl: roadmap3,
-    },
-    {
-      id: "3",
-      title: "API Integrations",
-      text: "Unlimited integrations across platforms that streamline your services effortlessly.",
-      date: "August 2026",
-      status: "progress",
-      imageUrl: roadmap4,
     },
   ],
 };
@@ -447,105 +234,6 @@ export const collabContent: Record<Language, { id: string; title: string; text?:
     { id: "2", title: "Always expanding" },
   ],
 };
-
-// Integrations
-export const integrations: Record<Language, Integration[]> = {
-  uy: [
-    {
-      id: "0",
-      title: "خاتىرە ئۇلىنىشى",
-      description: "خاتىرە ۋە پىلان يېزىش سۇپىسى ئارقىلىق مەھىم ئۇچۇرلىرىڭىزنى ساقلاڭ ۋە ئىدارە قىلىڭ.",
-      icon: "/icon/note.png",
-      iconSize: 80,
-      ctaLabel: "ھازىرلا باشلاڭ",
-      ctaUrl: "https://note.idirak.com/",
-      features: [
-        "خاتىرە ۋە ئىدىيەلەرنى تىز يېزىش",
-        "ئېھتىياجىڭىز بويىچە تەشكىللەش",
-        "ھەر ۋاقىت ھەر يەردە زىيارەت قىلىش",
-      ],
-    },
-    {
-      id: "1",
-      title: "تەگسىز ئۇلىنىشى",
-      description: "رەسىمنى تەگسىز قىلىش قورالى ئارقىلىق رەسىملىرىڭىزنىڭ ئارقا كۆرۈنۈشىنى ئېلىپ تاشلاڭ.",
-      icon: "/icon/tegsiz.png",
-      iconSize: 80,
-      ctaLabel: "رەسىم تەگسىز قىلىش",
-      ctaUrl: "https://tegsiz.idirak.com/",
-      features: [
-        "ئاسان ۋە تېز ئىشلىتىلىش",
-        "يۇقىرى سۈپەتلىك نەتىجە",
-        "ھەرخىل فورماتنى قوللاش",
-      ],
-    },
-    {
-      id: "2",
-      title: "تەگلىكلەر ئۇلىنىشى",
-      description: "ئۈستەل سۈرىتى توپلىمى ۋە يۈكلەش سۇپىسى ئارقىلىق چىرايلىق تەگلىكلەر تېپىڭ.",
-      icon: "/icon/teglik.png",
-      iconSize: 80,
-      ctaLabel: "تەگلىك يۈكلەش",
-      ctaUrl: "https://teglik.idirak.com/",
-      features: [
-        "يۇقىرى ھالدىكى تەگلىك توپلىمى",
-        "ھەرخىل تېما ۋە ئۇسلۇب",
-        "ئاسان يۈكلەش ۋە ئىشلىتىش",
-      ],
-    },
-  ],
-  en: [
-    {
-      id: "0",
-      title: "Memory Integration",
-      description: "Save and manage your important notes and plans through our memory and planning platform.",
-      icon: "/icon/note.png",
-      iconSize: 80,
-      ctaLabel: "Start Now",
-      ctaUrl: "https://note.idirak.com/",
-      features: [
-        "Quick note-taking for memories and ideas",
-        "Organize according to your needs",
-        "Access anywhere, anytime",
-      ],
-    },
-    {
-      id: "1",
-      title: "Borderless Integration",
-      description: "Remove image backgrounds instantly with our powerful background removal tool.",
-      icon: "/icon/tegsiz.png",
-      iconSize: 80,
-      ctaLabel: "Remove Background",
-      ctaUrl: "https://tegsiz.idirak.com/",
-      features: [
-        "Easy and fast to use",
-        "High-quality results",
-        "Support for various formats",
-      ],
-    },
-    {
-      id: "2",
-      title: "Wallpaper Integration",
-      description: "Discover and download beautiful wallpapers from our curated collection.",
-      icon: "/icon/teglik.png",
-      iconSize: 80,
-      ctaLabel: "Browse Wallpapers",
-      ctaUrl: "https://teglik.idirak.com/",
-      features: [
-        "High-quality wallpaper collection",
-        "Various themes and styles",
-        "Easy download and use",
-      ],
-    },
-  ],
-};
-
-// Social links
-export const socials: Social[] = [
-  { id: "0", title: "X", iconUrl: twitter, url: SOCIAL_PROFILES.x },
-  { id: "1", title: "Instagram", iconUrl: instagram, url: SOCIAL_PROFILES.instagram },
-  { id: "2", title: "Ko-fi", icon: Coffee, url: SOCIAL_PROFILES.koFi },
-];
 
 // Tools - Full list
 export const tools: Tool[] = [
@@ -1430,8 +1118,8 @@ export const tools: Tool[] = [
     id: 96,
     name: { uy: "سىياھ دولقۇنى", en: "Ink Wave" },
     description: {
-      uy: "تۆت ئۇيغۇرچە مەيدان ۋە ئالتە پېرسوناژ بىلەن رەڭدار تۆتكە تۆت سىياھ جېڭىگە قاتنىشىپ، زېمىنغا ئىگە بولۇڭ.",
-      en: "Claim territory in Seyah Purkush, a colorful 4-on-4 ink battle with four Uyghur arenas and six characters.",
+      uy: "سىياھ دولقۇنىدا ئالتەگە ئالتە رەڭدار زېمىن جېڭىگە قاتنىشىڭ، قورالىڭىزنى تاللاڭ ۋە مەيداننى گۇرۇپپىڭىزنىڭ رەڭگىگە بوياڭ.",
+      en: "Claim territory in Seyah Purkush, a colorful 6-on-6 ink battle. Choose your loadout and paint the arena in your team's color.",
     },
     url: "https://seyah-purkush.idirak.com/",
     icon: SprayCan,

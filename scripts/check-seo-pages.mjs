@@ -24,18 +24,18 @@ function tags(html, name) {
   return [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "g"))].map(([tag]) => attributes(tag));
 }
 
-async function request(path) {
+async function request(path, language) {
   const response = await fetch(new URL(path, base), {
     redirect: "error",
     signal: AbortSignal.timeout(60_000),
-    headers: { "User-Agent": "Idirak-SEO-Check/1.0" },
+    headers: { "User-Agent": "Idirak-SEO-Check/1.0", ...(language ? { Cookie: `lang=${language}` } : {}) },
   });
   assert.equal(response.status, 200, `${path}: expected HTTP 200`);
   return response;
 }
 
-async function page(path) {
-  const html = await (await request(path)).text();
+async function page(path, language) {
+  const html = await (await request(path, language)).text();
   const canonical = tags(html, "link").filter((tag) => tag.rel === "canonical");
   assert.deepEqual(canonical.map((tag) => tag.href), [`${origin}${path}`], `${path}: canonical URL`);
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "");
@@ -115,6 +115,21 @@ for (const id of [7, 79, 94, 95, 96, 97]) {
     assert.ok(tags(result.html, "img").some((image) => image.src === shot && image.alt), `${path}: schema screenshot must also be visible`);
     const image = await request(shot);
     assert.match(image.headers.get("content-type"), /^image\//);
+  }
+}
+
+for (const id of [79, 95, 96, 97]) {
+  for (const language of ["uy", "en"]) {
+    const result = await page(`/tools/${id}`, language);
+    const faqs = result.jsonLd.filter((node) => node["@type"] === "FAQPage");
+    assert.equal(faqs.length, 1, `tool ${id}: exactly one FAQ schema`);
+    assert.equal(faqs[0].inLanguage, language === "uy" ? "ug" : "en");
+    const visibleText = decode(result.html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+    for (const entry of faqs[0].mainEntity) {
+      assert.ok(visibleText.includes(entry.name), `tool ${id} ${language}: visible FAQ question`);
+      assert.ok(visibleText.includes(entry.acceptedAnswer.text), `tool ${id} ${language}: visible FAQ answer`);
+    }
+    assert.match(result.html, /<ol\b/, `tool ${id}: numbered starting instructions`);
   }
 }
 

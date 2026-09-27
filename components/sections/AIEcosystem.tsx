@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { ArrowUpRight, Brain, Grid2x2, Sparkles } from "lucide-react";
-import BilingualBlobNameLoop from "@/components/ui/BilingualBlobNameLoop";
+import VisibleNameLoop from "@/components/ui/VisibleNameLoop";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
 import EcosystemConnections from "./EcosystemConnections";
@@ -115,7 +115,7 @@ function Core({ language, count }: { language: "uy" | "en"; count: number }) {
             <Brain aria-hidden="true" className="h-9 w-9" />
           </span>
           <span className="v2-concept-badge mt-5 inline-flex">{content.core}</span>
-          <BilingualBlobNameLoop />
+          <VisibleNameLoop />
           <p className="mx-auto mt-4 max-w-[17rem] text-sm leading-6 text-n-3">
             {content.coreCopy}
           </p>

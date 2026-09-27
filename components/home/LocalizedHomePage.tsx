@@ -177,6 +177,7 @@ export default function LocalizedHomePage({
 
         <main>
           <Hero />
+          <Projects />
           <AIEcosystem />
           <Benefits />
           <AIModels />
@@ -186,7 +187,6 @@ export default function LocalizedHomePage({
           <div id="research">
             <AIVideos />
           </div>
-          <Projects />
           <Games />
           <ChromeExtensions />
           <Pricing />

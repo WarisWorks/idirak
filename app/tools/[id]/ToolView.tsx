@@ -8,6 +8,7 @@ import Section from "@/components/ui/Section";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import type { ToolGuide } from "@/lib/tools/content";
 import { CATEGORY_BASE_PATH, TOOLS_INDEX_PATH } from "@/lib/categories";
+import { absoluteUrl, faqPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
 type SerializableTool = {
   id: number;
@@ -82,17 +83,22 @@ export default function ToolView({
     articles: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
   };
 
-  const guideSections = guide
+  const guideContent = language === "en" && guide?.en ? guide.en : guide;
+  const guideLanguage = language === "en" && guide?.en ? "en" : "ug";
+  const guideDirection = guideLanguage === "en" ? "ltr" : "rtl";
+  const faqLd = faqPageJsonLd(absoluteUrl(`/tools/${tool.id}`), guideContent?.faq ?? [], guideLanguage);
+  const guideSections = guideContent
     ? [
-        { title: copy.what, body: guide.what },
-        { title: copy.why, body: guide.why },
-        { title: copy.how, body: guide.how },
-        { title: copy.who, body: guide.who },
+        { title: copy.what, body: guideContent.what },
+        { title: copy.why, body: guideContent.why },
+        { title: copy.how, body: guideContent.how },
+        { title: copy.who, body: guideContent.who },
       ]
     : [];
 
   return (
     <Section customPaddings="py-12 lg:py-20">
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }} />}
       <div className="container" dir={dir}>
         {/* Breadcrumb */}
         <ScrollReveal>
@@ -227,20 +233,37 @@ export default function ToolView({
                   className="rounded-2xl border border-n-1/10 bg-n-7/40 p-6"
                 >
                   <h2 className="text-lg font-bold text-n-1">{section.title}</h2>
-                  <p className="mt-3 leading-8 text-n-3">{section.body}</p>
+                  <p lang={guideLanguage} dir={guideDirection} className="mt-3 leading-8 text-n-3">{section.body}</p>
                 </div>
               ))}
             </div>
           </ScrollReveal>
         )}
 
-        {/* FAQ */}
-        {guide?.faq?.length ? (
+        {guideContent?.steps?.length ? (
+          <ScrollReveal delay={105}>
+            <section className="mt-8 rounded-2xl border border-color-1/20 bg-color-1/5 p-6 sm:p-8">
+              <h2 className="text-xl font-bold text-n-1">{language === "uy" ? "باشلاش قەدەملىرى" : "Getting started"}</h2>
+              <ol lang={guideLanguage} dir={guideDirection} className="mt-5 list-decimal space-y-3 ps-6 leading-8 text-n-3">
+                {guideContent.steps.map((step) => <li key={step} className="ps-2">{step}</li>)}
+              </ol>
+              {guideContent.example && (
+                <div className="mt-6 border-t border-n-1/10 pt-5">
+                  <h3 className="font-semibold text-n-1">{language === "uy" ? "سىناپ بېقىڭ" : "Try this"}</h3>
+                  <p lang={guideLanguage} dir={guideDirection} className="mt-2 leading-8 text-n-3">{guideContent.example}</p>
+                </div>
+              )}
+            </section>
+          </ScrollReveal>
+        ) : null}
+
+        {/* FAQ content and schema share the same selected translation. */}
+        {guideContent?.faq?.length ? (
           <ScrollReveal delay={110}>
             <div className="mt-14">
               <h2 className="mb-6 text-xl font-bold text-n-1">{copy.faq}</h2>
-              <dl className="space-y-4">
-                {guide.faq.map((entry) => (
+              <dl lang={guideLanguage} dir={guideDirection} className="space-y-4">
+                {guideContent.faq.map((entry) => (
                   <div
                     key={entry.question}
                     className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4"

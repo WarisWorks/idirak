@@ -50,8 +50,14 @@ Every broadcast includes Resend's managed unsubscribe URL in both the HTML and p
 ```bash
 npm test
 npm run typecheck
+npm run lint
+npm run check:assets
 npm run build
 ```
+
+The build also checks local asset references in source, CSS, metadata and JSON
+manifests, including the video posters whose filenames are generated at runtime.
+It reports missing files without automatically deleting unreferenced assets.
 
 With a local server running, verify rendered SEO metadata, crawlable directory
 links, visible FAQ content, robots rules, and the sitemap:

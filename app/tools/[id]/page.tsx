@@ -9,7 +9,6 @@ import { getProjectShot } from "@/lib/project-health";
 import {
   DEFAULT_HOMEPAGE_URL,
   absoluteUrl,
-  faqPageJsonLd,
   serializeJsonLd,
 } from "@/lib/seo";
 import { toolGuides } from "@/lib/tools/content";
@@ -143,7 +142,6 @@ export default async function ToolPage({ params }: Props) {
   const directoryUrl = absoluteUrl(`/tools/${id}`);
   const categoryLabel = getCategoryLabel(tool.category.key, tool.category.label);
   const guide = toolGuides[tool.id] ?? null;
-  const faq = guide?.faq ?? [];
 
   // Resolved here rather than in the client component so the links are in the
   // server-rendered HTML, which is the only version a crawler reads.
@@ -210,10 +208,6 @@ export default async function ToolPage({ params }: Props) {
     ],
   };
 
-  // Only tools whose guide carries FAQ entries publish FAQ markup, and those are
-  // exactly the tools whose page renders them.
-  const faqLd = faqPageJsonLd(absoluteUrl(`/tools/${id}`), faq);
-
   return (
     <>
       <script
@@ -224,12 +218,6 @@ export default async function ToolPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
       />
-      {faqLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
-        />
-      ) : null}
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
         <main>

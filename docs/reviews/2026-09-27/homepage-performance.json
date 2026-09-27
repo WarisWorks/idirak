@@ -1,0 +1,32 @@
+{
+  "method": "Local production builds through the same temporary audit proxy; desktop Chrome at 390x844; no CPU or network throttling; one sample each; initial load before interaction. Decoded script bytes include the same audit probe. This is not Lighthouse or field Core Web Vitals.",
+  "baselineCommit": "253da0c",
+  "before": {
+    "lcpMs": 2960,
+    "cls": 0,
+    "longTasksMs": 2251,
+    "viewport": "390x844",
+    "fcpMs": 2960,
+    "ttfbMs": 642,
+    "domReadyMs": 2843,
+    "scriptCount": 13,
+    "scriptDecodedBytes": 877505,
+    "imageCount": 1,
+    "imageDecodedBytes": 4512,
+    "directoryTop": 18791
+  },
+  "after": {
+    "lcpMs": 1832,
+    "cls": 0,
+    "longTasksMs": 905,
+    "viewport": "390x844",
+    "fcpMs": 1832,
+    "ttfbMs": 847,
+    "domReadyMs": 1937,
+    "scriptCount": 13,
+    "scriptDecodedBytes": 736267,
+    "imageCount": 1,
+    "imageDecodedBytes": 35286,
+    "directoryTop": 1311
+  }
+}

@@ -21,6 +21,9 @@ import {
 import { tools } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";
+import { searchContent } from "@/lib/search-content";
+
+type SearchArticle = (typeof import("@/public/articles/index.json"))[number];
 
 const pages = [
   {
@@ -57,6 +60,8 @@ export default function GlobalSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const [articles, setArticles] = useState<SearchArticle[] | null>(null);
+  const [articleLoadError, setArticleLoadError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const optionRefs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -66,6 +71,7 @@ export default function GlobalSearch() {
   const openSearch = () => {
     setOpen(true);
     setActiveIndex(0);
+    setArticleLoadError(false);
   };
 
   const close = () => {
@@ -97,6 +103,17 @@ export default function GlobalSearch() {
     };
   }, []);
 
+  // The article catalogue is fetched only when search is opened, not on every
+  // homepage visit. Never pull full article bodies into the search bundle.
+  useEffect(() => {
+    if (!open || articles) return;
+    let active = true;
+    import("@/public/articles/index.json")
+      .then((module) => { if (active) setArticles(module.default); })
+      .catch(() => { if (active) setArticleLoadError(true); });
+    return () => { active = false; };
+  }, [open, articles]);
+
   /**
    * The dialog covers the page, so Tab stays inside it and Escape closes it,
    * returning focus to whatever opened it — the header trigger or the page.
@@ -118,25 +135,21 @@ export default function GlobalSearch() {
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const matchingTools = useMemo(() => {
     const list = normalizedQuery
-      ? tools.filter((tool) => {
-          const searchable = [
-            tool.name.uy,
-            tool.name.en,
-            tool.description.uy,
-            tool.description.en,
-            tool.category.label.uy,
-            tool.category.label.en,
-          ]
-            .join(" ")
-            .toLocaleLowerCase();
-          return searchable.includes(normalizedQuery);
-        })
+      ? searchContent(tools, normalizedQuery, (tool) => ({
+          titles: [tool.name.uy, tool.name.en],
+          details: [tool.description.uy, tool.description.en, tool.category.label.uy, tool.category.label.en],
+        }))
       : tools
           .filter((tool) => tool.isNew)
           .slice(-8)
           .reverse();
     return list.slice(0, 10);
   }, [normalizedQuery]);
+
+  const matchingArticles = useMemo(() => searchContent(articles ?? [], normalizedQuery, (article) => ({
+    titles: [article.title.uy, article.title.en],
+    details: [article.id.replaceAll("-", " "), article.description.uy, article.description.en, article.category.uy, article.category.en],
+  }), 8), [articles, normalizedQuery]);
 
   const matchingPages = useMemo(() => {
     if (!normalizedQuery) return pages;
@@ -145,7 +158,7 @@ export default function GlobalSearch() {
     );
   }, [normalizedQuery]);
 
-  const resultCount = matchingPages.length + matchingTools.length;
+  const resultCount = matchingPages.length + matchingTools.length + matchingArticles.length;
   const activeOption = Math.min(activeIndex, Math.max(resultCount - 1, 0));
 
   useEffect(() => {
@@ -160,7 +173,8 @@ export default function GlobalSearch() {
    * tools open in a new tab.
    */
   const handleResultKeys = (event: ReactKeyboardEvent<HTMLElement>) => {
-    if (resultCount === 0) return;
+    // Buttons and links keep their native keyboard activation (including Close).
+    if (event.target !== inputRef.current || event.nativeEvent.isComposing || resultCount === 0) return;
 
     const step = (delta: number) => {
       event.preventDefault();
@@ -239,7 +253,7 @@ export default function GlobalSearch() {
             type="button"
             onClick={close}
             className="v2-icon-button"
-            aria-label="Close search"
+            aria-label={language === "uy" ? "ئىزدەشنى تاقاش" : "Close search"}
           >
             <X aria-hidden="true" className="h-4 w-4" />
           </button>
@@ -290,7 +304,7 @@ export default function GlobalSearch() {
             </div>
           )}
 
-          <div className="mt-6" role="group" aria-labelledby="global-search-tools-label">
+          {matchingTools.length > 0 && <div className="mt-6" role="group" aria-labelledby="global-search-tools-label">
             <p id="global-search-tools-label" className="v2-search-label">
               {normalizedQuery
                 ? language === "uy"
@@ -343,16 +357,48 @@ export default function GlobalSearch() {
                   </a>
                 );
               })}
-              {matchingTools.length === 0 && (
-                <p className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-10 text-center text-sm text-n-3">
-                  {language === "uy"
-                    ? "ماس كېلىدىغان نەتىجە تېپىلمىدى."
-                    : "No matching results found."}
-                </p>
-              )}
             </div>
-          </div>
+          </div>}
+
+          {matchingArticles.length > 0 && (
+            <div className="mt-6" role="group" aria-labelledby="global-search-articles-label">
+              <p id="global-search-articles-label" className="v2-search-label">
+                {language === "uy" ? "ماقالىلەر" : "Articles"}
+              </p>
+              <div className="grid gap-1">
+                {matchingArticles.map((article, position) => {
+                  const index = matchingPages.length + matchingTools.length + position;
+                  const active = index === activeOption;
+                  return (
+                    <Link key={article.id} href={`/articles/${article.id}`} prefetch={false}
+                      ref={(element) => { optionRefs.current[index] = element; }}
+                      id={optionId(index)} role="option" aria-selected={active} tabIndex={-1}
+                      onClick={close} onPointerMove={() => setActiveIndex(index)}
+                      className={`v2-search-result ${active ? "v2-search-result-active" : ""}`}>
+                      <span className="v2-search-result-icon"><BookOpen aria-hidden="true" className="h-4 w-4" /></span>
+                      <span className="min-w-0 flex-1">
+                        <strong className="block truncate font-medium text-n-1">{article.title[language]}</strong>
+                        <span className="block truncate text-xs text-n-3">{article.description[language]}</span>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          {resultCount === 0 && (articles || articleLoadError) && (
+            <p className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-10 text-center text-sm text-n-3" role="status">
+              {language === "uy" ? "ماس كېلىدىغان نەتىجە تېپىلمىدى." : "No matching results found."}
+            </p>
+          )}
         </div>
+
+        {!articles && <p className="px-5 py-3 text-sm text-n-3" role="status">
+          {articleLoadError ? <>
+            {language === "uy" ? "ماقالە ئىزدەشنى يۈكلىگىلى بولمىدى. " : "Article search couldn't load. "}
+            <Link href="/articles" onClick={close} className="text-color-1 underline">{language === "uy" ? "ماقالىلەرنى كۆرۈش" : "Browse articles"}</Link>
+          </> : language === "uy" ? "ماقالىلەر يۈكلىنىۋاتىدۇ…" : "Loading articles…"}
+        </p>}
 
         <footer className="v2-search-footer">
           <span>

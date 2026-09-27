@@ -1,9 +1,20 @@
 # Project Progress
 
 ## Current Status
-The user pushed commit `804cdeb` (`new links and SEO`) and deployed it to Vercel. The live catalogue now contains 97 projects and 16 games, including Seyah, Seyah Purkush, and Ziyaret. All five updated previews match their local files, including the versioned Bulbulbagh replacement. The production SEO audit passes for both languages, 97 internal detail links, all 22 categories, representative tool/article metadata, robots, and the 168-URL sitemap. Google's live URL Inspection test confirms `/tools/95` is available, can be indexed, and has one valid breadcrumb item; Google's stored index still reports that new URL as unknown. Search Console's existing `www` property still shows the September 25 sitemap read (165 discovered pages) and September 21 indexing report (148 indexed pages). All 163 local tests, TypeScript, targeted ESLint, prebuild checks, and the Webpack build passed before release. Five previously recorded full-lint errors remain outside this work.
+The pre-push cleanup is complete: 69 unused images, two unused videos, 12 unreachable components and 11 legacy public source/style files were removed. The public directory is 26,032,433 bytes (24.83 MiB / 32.2%) smaller; all 97 tool previews and catalogue records are preserved. Unused dependencies and stale constants were removed, and a prebuild asset check now validates 171 local URLs. The 168 tests, full lint, TypeScript, production build, 174-file HTTP asset check and rendered SEO audit pass.
+
+The current local changes improve tool discovery, search, game guidance and mobile rendering. The directory follows the hero; real shortcuts and article search work; compact laptop navigation is exposed; four game guides are bilingual with matching FAQ schema. Initial mobile-width script bytes fell about 16% in a local production comparison. All 168 tests, full lint, TypeScript, SEO/prebuild checks and the Webpack build pass. These changes are not yet pushed or deployed. The previous 97-project/16-game release remains live, and the accepted September 27 Google indexing requests for `/tools/95`–`97` are still pending; no new Search Console action was taken in this session.
 
 ## Completed
+- Completed the requested pre-push cleanup of unused media, unreachable components, obsolete template data and unused dependencies; see `docs/reviews/2026-09-27/cleanup.md`.
+- Added `check:assets` to prebuild, covering source/CSS/manifest references and generated video posters; verified that missing files fail the check.
+- Verified every retained public file against the local production server and confirmed the catalogue is unchanged.
+- Moved the directory after the hero, replaced inactive hero controls with real shortcuts/search, and exposed compact laptop navigation with Games.
+- Added bilingual article search with lazy metadata loading, ranked multiword matching, loading/error/empty states, and native keyboard Close behavior.
+- Added verified bilingual guides, steps, examples and language-matched FAQ schema for tools 79, 95, 96 and 97. Corrected Ink Wave to 6-on-6.
+- Deferred the ecosystem animation and replaced the featured text animation with native Web Animations; pause both outside visible desktop use. Fixed theme synchronization and all five full-lint errors.
+- Prevented the floating Support widget from covering mobile navigation and search controls.
+- Recorded production-build mobile-width measurements and validation in `docs/reviews/2026-09-27/discovery-guides-performance.md`.
 - Distinguished submitted directory URLs from the standalone app homepages: Google already indexes Bulbulbagh, while the actual Seyah, Seyah Purkush, and Ziyaret roots remain unknown to Google. Inspected these through the verified Domain property without additional submissions.
 - Submitted indexing requests for `https://www.idirak.com/tools/95`, `/tools/96`, and `/tools/97` on September 27 at the user's explicit request. Google confirmed each URL was added to its priority crawl queue; indexing remains pending.
 - Rechecked production after the user's push/deployment: the full SEO audit now passes, all five previews match their approved files, and Google's live test confirms the new `/tools/95` page is indexable with valid breadcrumbs.
@@ -49,18 +60,21 @@ The user pushed commit `804cdeb` (`new links and SEO`) and deployed it to Vercel
 - None for this request.
 
 ## Remaining / TODO
-- Connect or relabel the inactive hero controls, and index articles in global search (`UI_UX_REVIEW.md` findings 2 and 7).
-- Consider raising the directory above the promotional sections and exposing navigation below 1536 pixels (`UI_UX_REVIEW.md` findings 5 and 6).
-- Resolve the five full-lint errors and investigate the previous default Turbopack build stall; Webpack builds now complete.
+- Push/deploy the current improvements, verify both live languages, and measure on a real phone.
+- Verify and expand more tool guides, including English translations for the older Uyghur-only entries.
+- Investigate the previous default Turbopack build stall and remaining build warnings separately; Webpack builds complete.
 
 ## Known Issues
-- Hero audio/image controls are inactive; global search still advertises article search without indexing articles.
-- The directory appears far below promotional sections; full desktop navigation is hidden below 1536 pixels.
-- Full lint has five previously recorded errors. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1058 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
+- Full lint now passes. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1058 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
 - The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- Delete assets only after checking module reachability, CSS/data/metadata references and generated filenames. Keep PWA/verification files and the complete active screenshot manifest. Asset validation reports missing files but does not automatically prune files.
+- Preserve the full promotional content after the directory; use direct shortcuts instead of a nonfunctional hero demo.
+- Load article metadata only on search open. Keep full article bodies out of the search bundle.
+- Render translated tool FAQ content and JSON-LD together in ToolView so client-side language changes remain consistent.
+- Use visibility, page visibility, desktop width and reduced-motion preferences to gate decorative loops; avoid downloading the Framer Motion name animation on initial/mobile load.
 - Share FAQ copy between visible content and JSON-LD, derive counts from the catalogue, and keep complete collection schemas on the unpaginated index/category pages.
 - Use ordinary internal links for tool discovery without prefetching all detail routes. Match screenshot and breadcrumb schema to the visible detail page.
 - Apply one crawler policy to public pages and rendering assets, excluding APIs. Omit article modification dates until the content source records real updates.
@@ -81,9 +95,9 @@ The user pushed commit `804cdeb` (`new links and SEO`) and deployed it to Vercel
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Monitor indexing of `/tools/95`, `/tools/96`, and `/tools/97` and the registered sitemap after the accepted September 27 crawl requests; do not resubmit the same URLs repeatedly.
-2. Review the remaining discovered/crawled exclusions and real query data to prioritize content work.
-3. Address the existing hero/search findings, full-lint errors, and default Turbopack build issue.
+1. Deploy the current changes and verify `/en`, `/ug`, article search and the four updated game guides.
+2. Check a real phone and field performance; continue verified guides based on Search Console queries.
+3. Monitor the September 27 indexing requests and investigate the existing build warnings/Turbopack issue separately.
 
 ## Session History
 
@@ -888,3 +902,64 @@ Explain whether older sites need manual indexing requests and check representati
 
 **Next**
 - Live-test the three unknown application homepages before requesting indexing; inspect other sites individually and maintain their discovery links/sitemaps.
+
+### 2026-09-27 — Discovery, guides, search and performance
+
+**Goal**
+Implement the improvements recommended after the site rating: easier discovery, useful tool guidance, working controls/article search, and measured mobile performance work.
+
+**Completed**
+- Raised the directory directly below the hero, wired six useful shortcuts and search, added Games navigation, and exposed compact navigation at laptop widths.
+- Added lazy bilingual article search and five meaningful search regression tests; preserved keyboard navigation and corrected native Close activation.
+- Verified four public game sites' menus/help and added bilingual guides with starting steps, examples and two FAQs each. Corrected Ink Wave's team size from 4-on-4 to the currently displayed 6-on-6.
+- Kept FAQ schema synchronized with the visible guide language and extended the rendered-HTML audit to verify both languages.
+- Deferred the ecosystem name animation and used native animation for the featured text. Both respect viewport visibility, background tabs, mobile width and reduced motion.
+- Fixed theme-button synchronization, cleared all full-lint errors, and prevented Ko-fi's floating overlay from intercepting mobile menu/search controls.
+- Verified 168 tests, full lint, TypeScript, SEO/prebuild checks, the Webpack production build and browser interactions/layouts.
+- Measured the directory moving from 18,791px to 1,311px down the mobile-width page and initial decoded JavaScript decreasing from 877,505 to 736,267 bytes. These are local unthrottled desktop measurements, not a Lighthouse or real-phone score.
+
+**Files Changed**
+- `components/home/LocalizedHomePage.tsx`, `components/sections/Hero.tsx`, `components/layout/Header.tsx`, `app/globals.css`
+- `components/ui/GlobalSearch.tsx`, `lib/search-content.ts`, `scripts/search-content.test.mjs`
+- `components/ui/VisibleNameLoop.tsx`, `components/ui/ZoomTextTunnel.tsx`, `lib/use-visible-motion.ts`, `components/sections/AIEcosystem.tsx`
+- `components/ui/ThemeToggle.tsx`, `components/design/Hero.tsx`
+- `lib/tools/content.ts`, `app/tools/[id]/ToolView.tsx`, `app/tools/[id]/page.tsx`, `scripts/check-seo-pages.mjs`
+- `lib/constants.ts`, `public/llms.txt`
+- `PROJECT.md`, `PROGRESS.md`, `UI_UX_REVIEW.md`, `docs/reviews/2026-09-27/discovery-guides-performance.md`, measurement JSON and screenshots
+
+**Important Notes**
+- No push, deployment, email or new Google indexing request was performed. Current live behavior still depends on deploying this work.
+- Detailed performance methodology, external guide sources and limits are recorded in the review report. Temporary audit scripts were kept outside the repository.
+- Existing workspace-root/redirect/Browserslist warnings remain. The prior Turbopack stall is outside this change; Webpack succeeds.
+
+**Next**
+Deploy through the existing Vercel workflow, check live interactions in both languages, then measure on a real phone and continue content work from actual search queries.
+
+### 2026-09-27 — Pre-push cleanup
+
+**Goal**
+Remove unused images and clean obsolete code before the user pushes the project.
+
+**Completed**
+- Traced imports and asset references, including generated video poster names and the project screenshot manifest.
+- Removed 69 unused images and two unused videos, 12 unreachable components, an obsolete public asset index, nine legacy JSX files and the retired article enhancement stylesheet.
+- Removed unused template navigation/roadmap/integration/social data and asset constants, unused benefit fields, and unused Services decoration exports.
+- Removed `react-just-parallax`, `scroll-lock`, `@types/scroll-lock` and their unneeded transitive dependencies while preserving other package versions.
+- Added a missing-asset prebuild check and verified its failure behavior with temporary image/poster fixtures.
+- Preserved all 97 catalogue entries and active screenshot files. Reduced public assets from 80,847,447 to 54,815,014 bytes.
+- Passed 168 tests, full ESLint, TypeScript, all prebuild checks, the Webpack production build, the rendered SEO audit, HTTP checks for all 174 retained public files, and `git diff --check`.
+
+**Files Changed**
+- Removed unused files under `public/assets/`, `public/icons/`, `public/icon/`, the starter SVGs and `public/shots/mimar-hero.jpg`.
+- Removed unused components under `components/design/`, `components/svg/` and `components/ui/`; simplified `components/design/Services.tsx`.
+- `lib/constants.ts`, `package.json`, `package-lock.json`, `scripts/page-anchors.test.mjs`, `scripts/check-assets.mjs`
+- `README.md`, `PROJECT.md`, `PROGRESS.md`, `docs/reviews/2026-09-27/cleanup.md`
+
+**Important Notes**
+- The earlier discovery/search/guide improvements remain intact. No Git history was rewritten and no push or deployment was performed.
+- Historical progress entries mentioning removed files remain as historical records; the current import graph and source are authoritative.
+- Unused assets did not contribute to normal page downloads, so the public-directory reduction is not a page-speed measurement.
+- Existing workspace-root, redirect-count and Browserslist build warnings remain unchanged. Temporary audit fixtures were removed and test servers stopped.
+
+**Next**
+Push the reviewed changes and let Vercel deploy; check the live homepage, search, game pages and previews afterward.

@@ -85,7 +85,7 @@
 - [Descent](https://welspit.idirak.com/) (چۈشۈش) — Race down the cliffs of the Tianshan in a fast-paced Uyghur game.
 - [Operation Safe Return](https://mergen.idirak.com/) (بىخەتەر قايتىش ھەرىكىتى) — Explore a military base in Mergen, a first-person 3D game in Uyghur.
 - [Ink — Turf Battle](https://seyah.idirak.com/) (سىياھ — زېمىن توپىلىڭى) — Paint the arena, swim through your ink, and challenge the opposing team in Seyah, a 4-on-4 turf battle.
-- [Ink Wave](https://seyah-purkush.idirak.com/) (سىياھ دولقۇنى) — Claim territory in Seyah Purkush, a colorful 4-on-4 ink battle with four Uyghur arenas and six characters.
+- [Ink Wave](https://seyah-purkush.idirak.com/) (سىياھ دولقۇنى) — Claim territory in Seyah Purkush, a colorful 6-on-6 ink battle. Choose your loadout and paint the arena in your team's color.
 - [Journey to the Homeland](https://ziyaret.idirak.com/) (ۋەتەنگە ساياھەت) — Explore ancient streets, a bazaar, a Muqam courtyard, and vineyards on foot or from the air in Ziyaret.
 
 ### AI
