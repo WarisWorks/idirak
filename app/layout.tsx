@@ -68,9 +68,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "-uQIEyp5tWcJQfP1-mtc-9I1CAy6CzVjaA64ALVX0Ik",
-    // Add other verification codes after registering:
-    // yandex: "YOUR_YANDEX_CODE",
-    // other: { "msvalidate.01": "YOUR_BING_CODE" },
+    other: {
+      "msvalidate.01": "23D71756B4E53D890AC0A0A64C266375",
+    },
   },
   other: {
     "theme-color": "#0b1220",
