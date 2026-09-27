@@ -70,6 +70,11 @@ export interface Tool {
     key: string;
     label: { uy: string; en: string };
   };
+  /**
+   * Shows a "new" badge and moves the tool up the homepage directory. Keep it
+   * to additions from roughly the last month and remove it after that — on
+   * most of the catalogue it stops telling a visitor anything.
+   */
   isNew?: boolean;
 }
 
@@ -244,7 +249,6 @@ export const tools: Tool[] = [
     url: "https://map.idirak.com/",
     icon: MapPin,
     category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
-    isNew: true,
   },
   {
     id: 74,
@@ -253,7 +257,6 @@ export const tools: Tool[] = [
     url: "https://doors.idirak.com/",
     icon: Home,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
-    isNew: true,
   },
   {
     id: 73,
@@ -262,7 +265,6 @@ export const tools: Tool[] = [
     url: "https://fashion.idirak.com/",
     icon: ShoppingBag,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
-    isNew: true,
   },
   {
     id: 72,
@@ -271,7 +273,6 @@ export const tools: Tool[] = [
     url: "https://elipbe.idirak.com/",
     icon: Keyboard,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
-    isNew: true,
   },
   {
     id: 71,
@@ -280,7 +281,6 @@ export const tools: Tool[] = [
     url: "https://yardem.idirak.com/",
     icon: Bot,
     category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
-    isNew: true,
   },
   {
     id: 70,
@@ -289,7 +289,6 @@ export const tools: Tool[] = [
     url: "https://model.idirak.com/",
     icon: Brain,
     category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
-    isNew: true,
   },
   {
     id: 69,
@@ -298,7 +297,6 @@ export const tools: Tool[] = [
     url: "https://calendar.idirak.com/",
     icon: CalendarDays,
     category: { key: "productivity", label: { uy: "ئىشلەتكۈچلۈك", en: "Productivity" } },
-    isNew: true,
   },
   {
     id: 68,
@@ -307,7 +305,6 @@ export const tools: Tool[] = [
     url: "https://aiocr.idirak.com/",
     icon: ScanText,
     category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
-    isNew: true,
   },
   {
     id: 67,
@@ -316,7 +313,6 @@ export const tools: Tool[] = [
     url: "https://makanim.idirak.com/",
     icon: Home,
     category: { key: "smarthome", label: { uy: "ئەقلىي ئۆي", en: "Smart Home" } },
-    isNew: true,
   },
   {
     id: 47,
@@ -325,7 +321,6 @@ export const tools: Tool[] = [
     url: "https://islam.idirak.com/",
     icon: MoonStar,
     category: { key: "faith", label: { uy: "دىنىي", en: "Faith" } },
-    isNew: true,
   },
   {
     id: 39,
@@ -366,7 +361,6 @@ export const tools: Tool[] = [
     url: "https://planit.idirak.com/",
     icon: CheckSquare,
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
-    isNew: true,
   },
   {
     id: 5,
@@ -647,7 +641,6 @@ export const tools: Tool[] = [
     url: "https://boyash.idirak.com/",
     icon: ImageIcon,
     category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
-    isNew: true,
   },
   {
     id: 41,
@@ -656,7 +649,6 @@ export const tools: Tool[] = [
     url: "https://design.idirak.com/",
     icon: Layout,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
-    isNew: true,
   },
   {
     id: 42,
@@ -665,7 +657,6 @@ export const tools: Tool[] = [
     url: "https://retim.idirak.com/",
     icon: ImageIcon,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
-    isNew: true,
   },
   {
     id: 43,
@@ -674,7 +665,6 @@ export const tools: Tool[] = [
     url: "https://note.idirak.com/",
     icon: PenTool,
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
-    isNew: true,
   },
   {
     id: 44,
@@ -683,7 +673,6 @@ export const tools: Tool[] = [
     url: "https://tap.idirak.com/",
     icon: HandHelping,
     category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
-    isNew: true,
   },
   {
     id: 45,
@@ -692,7 +681,6 @@ export const tools: Tool[] = [
     url: "https://yilan.idirak.com/",
     icon: ImageIcon,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
-    isNew: true,
   },
   {
     id: 46,
@@ -701,7 +689,6 @@ export const tools: Tool[] = [
     url: "https://zaman.idirak.com/",
     icon: Sparkles,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
-    isNew: true,
   },
   {
     id: 48,
@@ -710,7 +697,6 @@ export const tools: Tool[] = [
     url: "https://zerre.idirak.com/",
     icon: Sparkles,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
-    isNew: true,
   },
   {
     id: 49,
@@ -719,7 +705,6 @@ export const tools: Tool[] = [
     url: "https://ocr.idirak.com/",
     icon: ImageIcon,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
-    isNew: true,
   },
   {
     id: 50,
@@ -728,7 +713,6 @@ export const tools: Tool[] = [
     url: "https://voice.idirak.com/",
     icon: Bot,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
-    isNew: true,
   },
   {
     id: 51,
@@ -737,7 +721,6 @@ export const tools: Tool[] = [
     url: "https://asr.idirak.com/",
     icon: Bot,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
-    isNew: true,
   },
   {
     id: 52,
@@ -746,7 +729,6 @@ export const tools: Tool[] = [
     url: "https://tts.idirak.com/",
     icon: Volume2,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
-    isNew: true,
   },
   {
     id: 53,
@@ -755,7 +737,6 @@ export const tools: Tool[] = [
     url: "https://speed.idirak.com/",
     icon: Gauge,
     category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
-    isNew: true,
   },
   {
     id: 54,
@@ -764,7 +745,6 @@ export const tools: Tool[] = [
     url: "https://arzu.idirak.com/",
     icon: Heart,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
-    isNew: true,
   },
   {
     id: 55,
@@ -773,7 +753,6 @@ export const tools: Tool[] = [
     url: "https://weten.idirak.com/",
     icon: Flag,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
-    isNew: true,
   },
   {
     id: 56,
@@ -782,7 +761,6 @@ export const tools: Tool[] = [
     url: "https://palwan.idirak.com/",
     icon: Sword,
     category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
-    isNew: true,
   },
   {
     id: 57,
@@ -791,7 +769,6 @@ export const tools: Tool[] = [
     url: "https://dunyarim.idirak.com/",
     icon: Palette,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
-    isNew: true,
   },
   {
     id: 58,
@@ -800,7 +777,6 @@ export const tools: Tool[] = [
     url: "https://bazar.idirak.com/",
     icon: HandHelping,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
-    isNew: true,
   },
   {
     id: 59,
@@ -809,7 +785,6 @@ export const tools: Tool[] = [
     url: "https://kelgusi.idirak.com/",
     icon: Sparkles,
     category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
-    isNew: true,
   },
   {
     id: 60,
@@ -818,7 +793,6 @@ export const tools: Tool[] = [
     url: "https://generate.idirak.com/",
     icon: Bot,
     category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
-    isNew: true,
   },
   {
     id: 61,
@@ -827,7 +801,6 @@ export const tools: Tool[] = [
     url: "https://write.idirak.com/",
     icon: FileText,
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
-    isNew: true,
   },
   {
     id: 62,
@@ -836,7 +809,6 @@ export const tools: Tool[] = [
     url: "https://writers.idirak.com/",
     icon: PenTool,
     category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
-    isNew: true,
   },
   {
     id: 63,
@@ -845,7 +817,6 @@ export const tools: Tool[] = [
     url: "https://oyun.idirak.com/",
     icon: Gamepad2,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
-    isNew: true,
   },
   {
     id: 64,
@@ -854,7 +825,6 @@ export const tools: Tool[] = [
     url: "https://english.idirak.com/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
-    isNew: true,
   },
   {
     id: 65,
@@ -863,7 +833,6 @@ export const tools: Tool[] = [
     url: "https://heroes.idirak.com/",
     icon: Sword,
     category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
-    isNew: true,
   },
   {
     id: 66,
@@ -872,7 +841,6 @@ export const tools: Tool[] = [
     url: "https://neqish.idirak.com/",
     icon: Palette,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
-    isNew: true,
   },
   {
     id: 76,
@@ -884,7 +852,6 @@ export const tools: Tool[] = [
     url: "https://meydan.idirak.com/",
     icon: Sword,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
-    isNew: true,
   },
   {
     id: 77,
@@ -896,7 +863,6 @@ export const tools: Tool[] = [
     url: "https://motor-game.idirak.com/",
     icon: Gauge,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
-    isNew: true,
   },
   {
     id: 78,
@@ -908,7 +874,6 @@ export const tools: Tool[] = [
     url: "https://anatomy.idirak.com/",
     icon: ScanHeart,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
-    isNew: true,
   },
   {
     id: 79,
@@ -920,7 +885,6 @@ export const tools: Tool[] = [
     url: "https://bulbulbagh.idirak.com/",
     icon: MapPin,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
-    isNew: true,
   },
   {
     id: 80,
@@ -932,7 +896,6 @@ export const tools: Tool[] = [
     url: "https://tokyoli.idirak.com/",
     icon: Zap,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
-    isNew: true,
   },
   {
     id: 81,
@@ -944,7 +907,6 @@ export const tools: Tool[] = [
     url: "https://betim.idirak.com/",
     icon: Layout,
     category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
-    isNew: true,
   },
   {
     id: 82,
@@ -956,7 +918,6 @@ export const tools: Tool[] = [
     url: "https://sizma.idirak.com/",
     icon: Palette,
     category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
-    isNew: true,
   },
   {
     id: 83,
@@ -968,7 +929,6 @@ export const tools: Tool[] = [
     url: "https://mimar.idirak.com/",
     icon: Landmark,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
-    isNew: true,
   },
   {
     id: 84,
@@ -980,7 +940,6 @@ export const tools: Tool[] = [
     url: "https://batur.idirak.com/",
     icon: Sword,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
-    isNew: true,
   },
   {
     id: 85,
@@ -992,7 +951,6 @@ export const tools: Tool[] = [
     url: "https://imla.idirak.com/",
     icon: SpellCheck,
     category: { key: "language", label: { uy: "تىل", en: "Language" } },
-    isNew: true,
   },
   {
     id: 86,
@@ -1004,7 +962,6 @@ export const tools: Tool[] = [
     url: "https://bilik.idirak.com/",
     icon: ScrollText,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
-    isNew: true,
   },
   {
     id: 87,
@@ -1016,7 +973,6 @@ export const tools: Tool[] = [
     url: "https://isim.idirak.com/",
     icon: BookMarked,
     category: { key: "language", label: { uy: "تىل", en: "Language" } },
-    isNew: true,
   },
   {
     id: 88,
@@ -1028,7 +984,6 @@ export const tools: Tool[] = [
     url: "https://seeds.idirak.com/",
     icon: Sprout,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
-    isNew: true,
   },
   {
     id: 89,
