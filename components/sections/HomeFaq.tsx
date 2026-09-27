@@ -6,6 +6,7 @@ import Heading from "@/components/ui/Heading";
 import { useLanguage } from "@/lib/i18n/context";
 import { getHomeFaq } from "@/lib/home-faq";
 import { CATEGORY_BASE_PATH, TOOLS_INDEX_PATH } from "@/lib/categories";
+import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 
 export default function HomeFaq({ projectCount }: { projectCount: number }) {
   const { language, dir } = useLanguage();
@@ -29,6 +30,9 @@ export default function HomeFaq({ projectCount }: { projectCount: number }) {
           <nav className="flex flex-wrap gap-x-6 gap-y-3 pt-5 text-sm font-semibold text-color-1" aria-label={language === "uy" ? "قوراللارنى بايقاش" : "Explore the directory"}>
             <Link href={TOOLS_INDEX_PATH} className="hover:underline">
               {language === "uy" ? "بارلىق قوراللار" : "Browse all tools"}
+            </Link>
+            <Link href={UYGHUR_AI_HUB_PATHS[language]} className="hover:underline">
+              {language === "uy" ? "ئۇيغۇرچە سۈنئىي ئىدراك قوراللىرى" : "Uyghur AI tools"}
             </Link>
             <Link href={`${CATEGORY_BASE_PATH}/games`} className="hover:underline">
               {language === "uy" ? "ئۇيغۇرچە ئويۇنلار" : "Explore Uyghur games"}

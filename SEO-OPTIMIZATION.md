@@ -16,6 +16,10 @@ Updated 2026-09-27. This describes the repository implementation; deployment and
 - The sitemap currently contains 168 canonical main-host URLs, including published articles, category pages, and active tool detail pages. It does not list standalone subdomain application URLs.
 - Article publication months are not reused as sitemap modification dates or `dateModified`. Add real modification dates only when the content source records them.
 - `public/llms.txt` is generated from the catalogue. It is a descriptive resource, not evidence of indexing or a ranking guarantee.
+- **Uyghur AI hub.** `/uyghur-ai` (English) and `/suniy-idrak` (Uyghur) are one page in two languages, rendered from `lib/uyghur-ai-hub.ts` by `components/uyghur-ai/UyghurAiHub.tsx`. They carry reciprocal `hreflang` (with `/suniy-idrak` as `x-default`, matching the homepage), titles under 60 characters, a share image, and `CollectionPage` + `BreadcrumbList` + `FAQPage` JSON-LD whose FAQ is the visible FAQ. Tools are grouped by capability (speech, OCR, translation and spelling, assistants, creation) and link to their `/tools/{id}` detail pages; eight Uyghur AI articles are linked from the same page.
+- **Declared language on single-language pages.** `lib/i18n/routes.ts` pins the hub pages' language. The proxy passes it as `x-idirak-page-language`, so `<html lang dir>` is correct even for a cookieless crawler (previously the English page declared `lang="ug" dir="rtl"`), while the visitor's own language preference is left alone. On these pages the header language button opens the translation and remembers the choice; each page also links to its translation in the body.
+- **Internal links to the hub** from the homepage FAQ, the AI category page, and every AI-category article with related tools.
+- **No `keywords` meta tag.** The 55-phrase site-wide list was removed from the root layout: Google ignores the tag and Bing treats stuffing as a spam signal. Keywords belong in titles, headings, visible copy and structured data.
 
 ## Verification
 
@@ -36,7 +40,8 @@ npm run check:seo-pages -- http://localhost:3001
 The rendered-page check verifies:
 
 - HTTP 200 responses, canonical URLs, descriptions, one H1, and indexable metadata.
-- English/Uyghur language alternates and FAQ answers present in the HTML body.
+- English/Uyghur language alternates and FAQ answers present in the HTML body, on both homepages and both Uyghur AI hub pages.
+- The hub pages' `<html lang>`/`dir`, their link to each other, and HTML links for every tool their structured list names.
 - Links to every catalogue detail page from `/tools` and its category.
 - Six representative tool pages, including the new games, with correct schema destinations, screenshots, and breadcrumbs.
 - A representative article, robots asset access, and unique canonical sitemap URLs.
@@ -46,7 +51,7 @@ It does not measure rankings, Core Web Vitals on real devices, or Google/Bing in
 ## After deployment
 
 1. Run `npm run check:seo-pages -- https://www.idirak.com` against the released site.
-2. Use the existing Google Search Console property to submit or verify `https://www.idirak.com/sitemap.xml`. Inspect `/tools`, `/tools/category/games`, and the new `/tools/95`, `/tools/96`, and `/tools/97` pages. Check Google's rendered HTML and selected canonical.
+2. Use the existing Google Search Console property to submit or verify `https://www.idirak.com/sitemap.xml`. Request indexing once for the rebuilt hub pages, `https://www.idirak.com/suniy-idrak` and `https://www.idirak.com/uyghur-ai`. Inspect `/tools`, `/tools/category/games`, and the new `/tools/95`, `/tools/96`, and `/tools/97` pages. Check Google's rendered HTML and selected canonical.
 3. Submit the sitemap in Bing Webmaster Tools if the site is registered there.
 4. Check a representative detail page in Google's Rich Results Test and Schema.org's validator. Structured data does not guarantee a rich result; do not add invented reviews or ratings to satisfy a validator.
 5. Review indexing, impressions, clicks, and mobile performance after the engines recrawl the release. Crawl permission alone does not prove any search or AI service has indexed the site.

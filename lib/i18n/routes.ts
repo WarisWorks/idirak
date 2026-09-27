@@ -1,0 +1,36 @@
+/**
+ * Pages written in one language only, each paired with its translation.
+ *
+ * Every other route renders in the visitor's chosen language, so `<html lang>`
+ * follows the `lang` cookie. These pages cannot: their body text is fixed, and
+ * a crawler without a cookie would otherwise be told an English page is Uyghur
+ * and right-to-left. The proxy, the root layout and the language switcher all
+ * read this one table so the declared language, the hreflang pair and the
+ * toggle's destination cannot disagree.
+ *
+ * Kept free of imports: the proxy runs on every request and must not pull the
+ * project catalogue in with it.
+ */
+export type RouteLanguage = "uy" | "en";
+
+export const UYGHUR_AI_HUB_PATHS = Object.freeze({
+  en: "/uyghur-ai",
+  uy: "/suniy-idrak",
+} as const);
+
+interface FixedLanguageRoute {
+  language: RouteLanguage;
+  /** The same page in the other language. */
+  counterpart: string;
+}
+
+const FIXED_LANGUAGE_ROUTES: ReadonlyMap<string, FixedLanguageRoute> = new Map([
+  [UYGHUR_AI_HUB_PATHS.en, { language: "en", counterpart: UYGHUR_AI_HUB_PATHS.uy }],
+  [UYGHUR_AI_HUB_PATHS.uy, { language: "uy", counterpart: UYGHUR_AI_HUB_PATHS.en }],
+]);
+
+export function fixedLanguageRoute(
+  pathname: string,
+): FixedLanguageRoute | undefined {
+  return FIXED_LANGUAGE_ROUTES.get(pathname.replace(/\/+$/, "") || "/");
+}

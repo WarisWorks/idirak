@@ -15,6 +15,7 @@ import {
 } from "@/lib/categories";
 import { ogCardVersion } from "@/lib/og-card-version";
 import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
+import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -177,6 +178,23 @@ export default async function CategoryPage({ params }: Props) {
           <p className="mt-2 max-w-2xl text-n-3" dir="rtl" lang="ug">
             {describeCategory(category, "uy")}
           </p>
+
+          {category.slug === "ai" && (
+            <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-color-1">
+              <Link href={UYGHUR_AI_HUB_PATHS.en} hrefLang="en" className="hover:underline">
+                Uyghur AI guide and FAQ
+              </Link>
+              <Link
+                href={UYGHUR_AI_HUB_PATHS.uy}
+                hrefLang="ug"
+                lang="ug"
+                dir="rtl"
+                className="hover:underline"
+              >
+                سۈنئىي ئىدراك قوللانمىسى
+              </Link>
+            </p>
+          )}
 
           <div className="mt-10">
             <CategoryProjectGrid slug={category.slug} />

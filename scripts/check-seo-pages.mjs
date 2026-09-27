@@ -87,6 +87,40 @@ for (const locale of ["en", "ug"]) {
   }
 }
 
+// The Uyghur AI hub: two single-language pages that are translations of each
+// other. Each must declare its own language even to a cookieless crawler.
+const hubPaths = { en: "/uyghur-ai", ug: "/suniy-idrak" };
+for (const [language, path] of Object.entries(hubPaths)) {
+  const result = await page(path);
+  const html = tags(result.html, "html")[0];
+  assert.equal(html.lang, language, `${path}: <html lang>`);
+  assert.equal(html.dir, language === "ug" ? "rtl" : "ltr", `${path}: <html dir>`);
+  assert.ok(!result.meta.some((tag) => tag.name === "keywords"), `${path}: keyword meta tags are ignored or penalised`);
+  assert.ok(result.meta.some((tag) => tag.property === "og:image"), `${path}: share image`);
+  const alternateLinks = tags(result.html, "link").filter((tag) => tag.rel === "alternate");
+  for (const [hreflang, target] of [["en", hubPaths.en], ["ug", hubPaths.ug], ["x-default", hubPaths.ug]]) {
+    assert.ok(alternateLinks.some((tag) => tag.hreflang === hreflang && tag.href === `${origin}${target}`), `${path}: language alternate ${hreflang}`);
+  }
+  const other = language === "en" ? hubPaths.ug : hubPaths.en;
+  assert.ok(result.links.includes(other), `${path}: visible link to its translation`);
+  const collection = result.jsonLd.find((node) => node["@type"] === "CollectionPage");
+  assert.equal(collection?.inLanguage, language);
+  const listed = collection.mainEntity.itemListElement.map((entry) => entry.url.replace(origin, ""));
+  assert.ok(listed.length > 0 && listed.every((href) => result.links.includes(href)), `${path}: listed tools must be linked in HTML`);
+  const faq = result.jsonLd.find((node) => node["@type"] === "FAQPage");
+  assert.equal(faq?.inLanguage, language);
+  const visibleText = decode(result.html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+  for (const entry of faq.mainEntity) {
+    assert.ok(visibleText.includes(entry.name), `${path}: visible FAQ question`);
+    assert.ok(visibleText.includes(entry.acceptedAnswer.text), `${path}: visible FAQ answer`);
+  }
+}
+for (const locale of ["en", "ug"]) {
+  const result = await page(`/${locale}`);
+  assert.ok(!result.meta.some((tag) => tag.name === "keywords"), `/${locale}: no site-wide keyword meta tag`);
+  assert.ok(result.links.includes(locale === "en" ? hubPaths.en : hubPaths.ug), `/${locale}: links to the Uyghur AI hub`);
+}
+
 const index = await page("/tools");
 checkToolLinks(index, projects, "/tools");
 assert.ok(index.meta.some((tag) => tag.property === "og:image" && tag.content.endsWith(".png")), "tools index needs a raster share image");
@@ -134,4 +168,4 @@ for (const id of [79, 95, 96, 97]) {
 }
 
 await page("/articles/vpn-virtual-private-network");
-console.log(`SEO pages passed: bilingual homepages, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, article metadata, robots, and sitemap (${sitemapUrls.length} URLs).`);
+console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, article metadata, robots, and sitemap (${sitemapUrls.length} URLs).`);

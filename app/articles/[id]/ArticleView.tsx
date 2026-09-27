@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/lib/i18n/context";
+import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 import type { ArticleBlock } from "@/lib/articles/content";
 import type { ArticleFaqEntry } from "@/lib/articles/faq";
 
@@ -108,6 +109,7 @@ export default function ArticleView({
     empty: language === "uy" ? "بۇ ماقالە تەييارلىنىۋاتىدۇ." : "This article is being prepared.",
     faq: language === "uy" ? "كۆپ سورىلىدىغان سوئاللار" : "Frequently asked questions",
     tools: language === "uy" ? "بۇ ماقالىگە مۇناسىۋەتلىك قوراللار" : "Tools related to this article",
+    hub: language === "uy" ? "بارلىق ئۇيغۇرچە سۈنئىي ئىدراك قوراللىرى" : "All Uyghur AI tools",
   };
 
   return (
@@ -186,6 +188,15 @@ export default function ArticleView({
                 </Link>
               ))}
             </div>
+            {article.category.en === "AI" && (
+              <Link
+                href={UYGHUR_AI_HUB_PATHS[language]}
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-color-1 hover:underline"
+              >
+                {copy.hub}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+              </Link>
+            )}
           </div>
         </section>
       )}
