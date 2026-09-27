@@ -52,7 +52,7 @@ It does not measure rankings, Core Web Vitals on real devices, or Google/Bing in
 
 1. Run `npm run check:seo-pages -- https://www.idirak.com` against the released site.
 2. Use the existing Google Search Console property to submit or verify `https://www.idirak.com/sitemap.xml`. Request indexing once for the rebuilt hub pages, `https://www.idirak.com/suniy-idrak` and `https://www.idirak.com/uyghur-ai`. Inspect `/tools`, `/tools/category/games`, and the new `/tools/95`, `/tools/96`, and `/tools/97` pages. Check Google's rendered HTML and selected canonical.
-3. Submit the sitemap in Bing Webmaster Tools if the site is registered there.
+3. Bing: the verification meta tag in `app/layout.tsx` was confirmed live on September 27, 2026. The existing canonical sitemap was re-submitted in Bing Webmaster Tools that day and shows Processing. The live sitemap contains 168 URLs; Bing's displayed 165 URLs are from its September 25 crawl. Monitor the processing result rather than repeatedly submitting it.
 4. Check a representative detail page in Google's Rich Results Test and Schema.org's validator. Structured data does not guarantee a rich result; do not add invented reviews or ratings to satisfy a validator.
 5. Review indexing, impressions, clicks, and mobile performance after the engines recrawl the release. Crawl permission alone does not prove any search or AI service has indexed the site.
 
