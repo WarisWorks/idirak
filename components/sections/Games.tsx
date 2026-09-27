@@ -16,12 +16,13 @@ import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
+import { gamesShowcaseOrder } from "@/lib/directory-order";
 import ArcadeDiorama from "./ArcadeDiorama";
 import styles from "./Games.module.css";
 
-const gameTools = tools
-  .filter((tool) => tool.category.key === "games")
-  .sort((a, b) => Number(b.id === 63) - Number(a.id === 63));
+const gameTools = gamesShowcaseOrder(
+  tools.filter((tool) => tool.category.key === "games"),
+);
 
 const gameThemes: Record<
   number,

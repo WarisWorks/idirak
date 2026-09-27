@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+PR #84's homepage ordering and ranked-search branch now includes the latest `main` documentation. The progress-journal conflict is resolved with both branches' completed items and all previous session history preserved. Review the PR checks before merging and verifying the release.
+
 The Bing verification meta tag from commit `d5f9099` is live on `/`, `/ug` and `/en`. The signed-in Bing property already had access to the site; the canonical `https://www.idirak.com/sitemap.xml` was re-submitted on September 27, 2026 and now shows Processing. The live sitemap has 168 URLs; Bing still displays 165 from its September 25 crawl. Submission does not confirm indexing of the latest pages.
 
 The pre-push cleanup is complete: 69 unused images, two unused videos, 12 unreachable components and 11 legacy public source/style files were removed. The public directory is 26,032,433 bytes (24.83 MiB / 32.2%) smaller; all 97 tool previews and catalogue records are preserved. Unused dependencies and stale constants were removed, and a prebuild asset check now validates 171 local URLs. The 168 tests, full lint, TypeScript, production build, 174-file HTTP asset check and rendered SEO audit pass.
@@ -8,6 +10,10 @@ The pre-push cleanup is complete: 69 unused images, two unused videos, 12 unreac
 The discovery, search, game-guide and mobile-rendering improvements were committed in `f9cc3dc`, followed by the bilingual AI hub in `be8b992`. The directory follows the hero; real shortcuts and article search work; compact laptop navigation is exposed; four game guides are bilingual with matching FAQ schema. Initial mobile-width script bytes fell about 16% in a local production comparison. Review of the hub release passed all 170 tests, full lint, TypeScript, SEO/prebuild checks, the Webpack build and local rendered-page audit. The latest Bing tag is deployed; a complete live hub-release audit and real-phone check remain recommended. No new Google Search Console action was taken during the Bing work; the last observed September 27 requests for `/tools/95`–`97` were pending.
 
 ## Completed
+- Resolved PR #84's `PROGRESS.md` conflict with `main`, preserving the homepage/search notes, links-list record, Bing verification status, and all previous session history.
+- Reordered the homepage: Hero → Tools directory → Core projects → AI ecosystem → Featured products → Connected tools → AI services → AI videos → Games → Chrome extensions → Statistics → Testimonials → AI model plans → Getting started → FAQ → Newsletter. The `#community` anchor now points at Testimonials.
+- The unfiltered directory now opens with 12 featured Uyghur tools (`lib/directory-order.ts`): Voice to Text, Translation Hub, OCR Scanner, Text to Speech, Imla, Names Dictionary, Elipbe, Dictionaries, Betim, AI OCR, 12 Muqam, Oyun Idirak. New additions follow, newest first, then the catalogue. Category filters keep catalogue order; directory search is ranked with the shared `searchContent` scorer, so name matches lead ("OCR" → OCR Scanner, AI OCR).
+- Limited the NEW badge to the nine tools added since August 28 (ids 89–97; 50 stale flags removed). The Games showcase now shows Oyun Idirak, then the newest games (Ziyaret, Ink Wave, Ink — Turf Battle…), then the rest. Added four ordering tests (174 pass).
 - Created `LINKS-LIST.MD` with the main website and all 97 catalogue URLs, English/Uyghur names, and the current directory order; checked completeness and URL uniqueness against the source catalogue.
 - Confirmed the deployed Bing meta verification code and authenticated property access; re-submitted the canonical sitemap and observed its September 27 Submitted / Processing status.
 - Rebuilt the Uyghur AI keyword pages as one bilingual hub: `/uyghur-ai` (English) and `/suniy-idrak` (Uyghur) with reciprocal hreflang, sub-60-character titles, share images, and CollectionPage/Breadcrumb/FAQ JSON-LD backed by the visible FAQ. Replaced the Uyghur page's arbitrary first six catalogue entries (Map, Doors, Fashion…) and the English page's unfiltered 97-tool list with 15 AI tools grouped by capability, linked to their detail pages, plus eight Uyghur AI articles. Fixed the English page's duplicated `| Idirak | Idirak` title.
@@ -1012,3 +1018,25 @@ Put all catalogue website links into `LINKS-LIST.MD`.
 
 **Next**
 Keep the list synchronized when catalogue URLs, names or ordering change.
+
+### 2026-09-27 — PR #84 progress-journal conflict resolution
+
+**Goal**
+Resolve the `PROGRESS.md` conflict blocking PR #84.
+
+**Completed**
+- Merged `main` at `3f09cc1` into the homepage/search branch at `791b48f`.
+- Combined both sets of additions under `Completed`; preserved the newer release/Bing status and every existing session-history entry.
+- Retained `main`'s `LINKS-LIST.MD` and `SEO-OPTIMIZATION.md` updates without changing application code.
+- Verified the resolved journal has no conflict markers, the Git index has no unmerged files, both histories remain intact, and `git diff --cached --check` passes.
+
+**Files Changed**
+- `PROGRESS.md` — combined progress records and this session entry.
+- `LINKS-LIST.MD`, `SEO-OPTIMIZATION.md` — existing documentation updates brought in from `main`.
+
+**Important Notes**
+- This resolution changes documentation only; application tests and the production build were not rerun.
+- Preserve both branches with a merge commit; do not rewrite the PR's existing commit history.
+
+**Next**
+Review PR #84's checks, then merge through the normal release workflow and verify the live English/Uyghur pages.

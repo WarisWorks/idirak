@@ -32,9 +32,12 @@ import {
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
 import { useLanguage } from "@/lib/i18n/context";
+import { featuredDirectoryOrder } from "@/lib/directory-order";
+import { searchContent } from "@/lib/search-content";
 import ProjectGrid from "@/components/sections/ProjectGrid";
 
 const ALL_CATEGORIES = "ALL";
+const featuredProjects = featuredDirectoryOrder(projectRegistry);
 const CATEGORY_PARAM = "c";
 const QUERY_PARAM = "q";
 const PAGE_PARAM = "p";
@@ -200,26 +203,28 @@ export default function Projects() {
     [activeCategory],
   );
 
+  // Unfiltered: featured tools first. A category keeps the catalogue order.
+  // A search ranks name matches above description matches.
   const filteredTools = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
-    return projectRegistry.filter((tool) => {
-      const categoryMatch =
-        activeCategory === ALL_CATEGORIES ||
-        tool.category.key === activeCategory;
-      if (!categoryMatch) return false;
-      if (!normalized) return true;
-      return [
-        tool.name.uy,
-        tool.name.en,
-        tool.description.uy,
-        tool.description.en,
-        tool.category.label.uy,
-        tool.category.label.en,
-      ]
-        .join(" ")
-        .toLocaleLowerCase()
-        .includes(normalized);
-    });
+    const scope =
+      activeCategory === ALL_CATEGORIES
+        ? featuredProjects
+        : projectRegistry.filter((tool) => tool.category.key === activeCategory);
+    if (!query.trim()) return scope;
+    return searchContent(
+      scope,
+      query,
+      (tool) => ({
+        titles: [tool.name.uy, tool.name.en],
+        details: [
+          tool.description.uy,
+          tool.description.en,
+          tool.category.label.uy,
+          tool.category.label.en,
+        ],
+      }),
+      scope.length,
+    );
   }, [activeCategory, query]);
 
   const pageCount = getPageCount(filteredTools.length, pageSize);

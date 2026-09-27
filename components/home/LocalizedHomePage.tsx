@@ -186,12 +186,13 @@ export default function LocalizedHomePage({
         <Header />
 
         <main>
+          {/* Tools first, then the flagship projects and what the AI tools
+              do, then proof, then what comes next. */}
           <Hero />
           <Projects />
+          <Pricing />
           <AIEcosystem />
           <Benefits />
-          <AIModels />
-          <Stats />
           <Collaboration />
           <Services />
           <div id="research">
@@ -199,13 +200,14 @@ export default function LocalizedHomePage({
           </div>
           <Games />
           <ChromeExtensions />
-          <Pricing />
-          <Roadmap />
-          <HomeFaq projectCount={tools.length} />
+          <Stats />
           <div id="community">
             <Testimonials />
-            <Newsletter projectCount={tools.length} />
           </div>
+          <AIModels />
+          <Roadmap />
+          <HomeFaq projectCount={tools.length} />
+          <Newsletter projectCount={tools.length} />
         </main>
 
         <Footer />
