@@ -75,7 +75,8 @@ const MAIN_PAGES = [
   ["Uyghur homepage", "/ug", "Main Uyghur landing page with all tools and features"],
   ["English homepage", "/en", "English landing page with all tools and features"],
   ["What is Idirak", "/what-is-idirak", "About the platform and its mission"],
-  ["Uyghur AI", "/uyghur-ai", "Comprehensive Uyghur AI tools collection"],
+  ["Uyghur AI", "/uyghur-ai", "English guide to Uyghur AI: speech, OCR, translation and assistant tools grouped by capability, Uyghur AI articles and FAQ"],
+  ["سۈنئىي ئىدراك (Uyghur AI in Uyghur)", "/suniy-idrak", "The same Uyghur AI guide written in Uyghur"],
   ["Articles", "/articles", "Technical articles and educational content in Uyghur"],
   ["Tool categories", "/tools/category", "Every tool grouped by category"],
 ];

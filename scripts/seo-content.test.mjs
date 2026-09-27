@@ -4,6 +4,7 @@ import { loadTypeScript } from "./lib/load-typescript.mjs";
 
 const { getHomeFaq } = await loadTypeScript(new URL("../lib/home-faq.ts", import.meta.url));
 const { faqPageJsonLd, serializeJsonLd } = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
+const { fixedLanguageRoute, UYGHUR_AI_HUB_PATHS } = await loadTypeScript(new URL("../lib/i18n/routes.ts", import.meta.url));
 
 test("homepage FAQ schema preserves the visible answers and language", () => {
   for (const [language, locale] of [["uy", "ug"], ["en", "en"]]) {
@@ -35,4 +36,20 @@ test("JSON-LD escapes script boundaries while preserving content", () => {
   const serialized = serializeJsonLd(content);
   assert.ok(!serialized.includes("<"));
   assert.deepEqual(JSON.parse(serialized), content);
+});
+
+test("the Uyghur AI hub pages are a reciprocal language pair", () => {
+  const english = fixedLanguageRoute(UYGHUR_AI_HUB_PATHS.en);
+  const uyghur = fixedLanguageRoute(UYGHUR_AI_HUB_PATHS.uy);
+  assert.equal(english.language, "en");
+  assert.equal(uyghur.language, "uy");
+  assert.equal(english.counterpart, UYGHUR_AI_HUB_PATHS.uy);
+  assert.equal(uyghur.counterpart, UYGHUR_AI_HUB_PATHS.en);
+  assert.deepEqual(fixedLanguageRoute("/uyghur-ai/"), english, "a trailing slash is the same page");
+});
+
+test("pages that follow the visitor's language are not pinned", () => {
+  for (const path of ["/", "/ug", "/en", "/tools", "/what-is-idirak", "/uyghur-ai-extra", "/articles/uyghur-ai-glossary"]) {
+    assert.equal(fixedLanguageRoute(path), undefined, path);
+  }
 });

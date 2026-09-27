@@ -58,7 +58,17 @@ const organizationJsonLd = {
     url: absoluteUrl("/og-image.png"),
   },
   image: [absoluteUrl("/og-image.png")],
-  knowsAbout: ["Uyghur AI", "translation", "voice recognition", "OCR", "AI tools"],
+  knowsAbout: [
+    "Uyghur AI",
+    "سۈنئىي ئىدراك",
+    "Artificial intelligence",
+    "Uyghur language",
+    "Natural language processing",
+    "Speech recognition",
+    "Text-to-speech",
+    "Optical character recognition",
+    "Machine translation",
+  ],
   sameAs: SITE_SOCIALS,
 };
 
