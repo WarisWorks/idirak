@@ -16,59 +16,6 @@ export const SITE_DESCRIPTION =
   "Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, offering chat, translation, voice recognition, OCR, education, and AI tools for the Uyghur language community.";
 export const SITE_DISAMBIGUATION =
   "Idirak is the official Uyghur AI platform at idirak.com and is distinct from other similarly named domains, including idrak.com.";
-export const SITE_KEYWORDS = [
-  // Brand keywords
-  "Idirak",
-  "idirak.com",
-  "www.idirak.com",
-  "what is idirak",
-  "Waris Ruzi",
-  // Uyghur (Arabic script) - primary
-  "ئىدراك",
-  "سۈنئىي ئىدراك",
-  "ئۇيغۇرچە AI",
-  "ئۇيغۇر تىلى",
-  "ئۇيغۇرچە تەرجىمە",
-  "ئۇيغۇرچە ئاۋاز تونۇش",
-  "ئۇيغۇرچە OCR",
-  "ئۇيغۇرچە پاراڭ",
-  "ئۇيغۇرچە سۆزلۈك",
-  "ئۇيغۇرچە ئۆگىنىش",
-  "ئۇيغۇرچە تېكىست-ئاۋاز",
-  "ئۇيغۇر سۈنئىي ئەقىل",
-  // English - high-intent
-  "Uyghur AI",
-  "Uighur AI",
-  "Uyghur AI platform",
-  "official Idirak website",
-  "Uyghur language AI",
-  "Uyghur translator",
-  "Uyghur OCR",
-  "Uyghur text to speech",
-  "Uyghur speech recognition",
-  "Uyghur chatbot",
-  "Uyghur dictionary",
-  "Uyghur dictionary online",
-  "Uyghur learning platform",
-  "Uyghur language preservation",
-  "Uyghur language tools",
-  "East Turkestan AI",
-  "Turkic AI",
-  "Turkic AI tools",
-  "Central Asian AI",
-  "low-resource language AI",
-  // Latin Uyghur - diaspora
-  "Uyghurche AI",
-  "sun'iy idrak",
-  "Uyghurche terjime",
-  "Uyghurche awaz",
-  "Uyghurche oqush",
-  // Japanese
-  "ウイグル語AI",
-  "ウイグル翻訳",
-  "ウイグル語OCR",
-  "イドラク",
-];
 // Single source of truth for the brand's official profiles. The footer, the
 // `socials` list and the schema.org `sameAs` array all read from here so the
 // three can never drift apart on host or spelling (x.com vs twitter.com,
@@ -116,13 +63,14 @@ export function serializeJsonLd(data: unknown) {
 export function faqPageJsonLd(
   url: string,
   entries: readonly { question: string; answer: string }[],
+  language: "ug" | "en" = "ug",
 ) {
   if (!entries.length) return null;
 
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    inLanguage: "ug",
+    inLanguage: language,
     url,
     mainEntity: entries.map((entry) => ({
       "@type": "Question",

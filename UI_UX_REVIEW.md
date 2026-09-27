@@ -2,6 +2,10 @@
 
 Reviewed on 2026-09-09. The visual identity is consistent and the directory's core search works, but several prominent controls and keyboard interactions need attention before the next release.
 
+## Follow-up — 2026-09-27
+
+All eight findings have now been addressed in the local implementation. Earlier sessions fixed the anchors and modal focus handling; this session replaced the inactive hero controls, moved the directory up, exposed compact laptop navigation, indexed articles in search, and cleared full lint. The changes from this session still need deployment. See [the implementation and validation report](docs/reviews/2026-09-27/discovery-guides-performance.md). The review below is retained as the original historical evidence.
+
 ## Scope
 
 - Current local checkout at `http://localhost:3000`, including the new Kidsbook entry and preview.

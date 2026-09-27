@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ExternalLink, ArrowLeft, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import Section from "@/components/ui/Section";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import type { ToolGuide } from "@/lib/tools/content";
+import { CATEGORY_BASE_PATH, TOOLS_INDEX_PATH } from "@/lib/categories";
+import { absoluteUrl, faqPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
 type SerializableTool = {
   id: number;
@@ -52,16 +55,18 @@ export default function ToolView({
   related,
   guide = null,
   relatedArticles = [],
+  shot,
 }: {
   tool: SerializableTool;
   related: SerializableTool[];
   guide?: ToolGuide | null;
   relatedArticles?: RelatedArticle[];
+  shot?: string;
 }) {
   const { language, dir } = useLanguage();
   const gradient = categoryGradients[tool.category.key] ?? "from-color-1 to-color-5";
   const initial = (tool.name.en[0] ?? "T").toUpperCase();
-  const localizedDirectoryHref = `${language === "uy" ? "/ug" : "/en"}#products`;
+  const categoryHref = `${CATEGORY_BASE_PATH}/${tool.category.key}`;
 
   const copy = {
     back: language === "uy" ? "ھەممە قوراللار" : "All Tools",
@@ -78,21 +83,26 @@ export default function ToolView({
     articles: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
   };
 
-  const guideSections = guide
+  const guideContent = language === "en" && guide?.en ? guide.en : guide;
+  const guideLanguage = language === "en" && guide?.en ? "en" : "ug";
+  const guideDirection = guideLanguage === "en" ? "ltr" : "rtl";
+  const faqLd = faqPageJsonLd(absoluteUrl(`/tools/${tool.id}`), guideContent?.faq ?? [], guideLanguage);
+  const guideSections = guideContent
     ? [
-        { title: copy.what, body: guide.what },
-        { title: copy.why, body: guide.why },
-        { title: copy.how, body: guide.how },
-        { title: copy.who, body: guide.who },
+        { title: copy.what, body: guideContent.what },
+        { title: copy.why, body: guideContent.why },
+        { title: copy.how, body: guideContent.how },
+        { title: copy.who, body: guideContent.who },
       ]
     : [];
 
   return (
     <Section customPaddings="py-12 lg:py-20">
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }} />}
       <div className="container" dir={dir}>
         {/* Breadcrumb */}
         <ScrollReveal>
-          <nav className="mb-10 flex items-center gap-2 text-sm text-n-4">
+          <nav aria-label="Breadcrumb" className="mb-10 flex flex-wrap items-center gap-2 text-sm text-n-4">
             <Link
               href={language === "uy" ? "/ug" : "/en"}
               className="hover:text-n-1 transition-colors"
@@ -101,13 +111,17 @@ export default function ToolView({
             </Link>
             <span className="opacity-40">/</span>
             <Link
-              href={`${language === "uy" ? "/ug" : "/en"}#products`}
+              href={TOOLS_INDEX_PATH}
               className="hover:text-n-1 transition-colors"
             >
               {copy.back}
             </Link>
             <span className="opacity-40">/</span>
-            <span className="text-n-2 truncate max-w-[200px]">
+            <Link href={categoryHref} className="hover:text-n-1 transition-colors">
+              {tool.category.label[language]}
+            </Link>
+            <span className="opacity-40">/</span>
+            <span aria-current="page" className="text-n-2 truncate max-w-[200px]">
               {tool.name[language]}
             </span>
           </nav>
@@ -159,7 +173,7 @@ export default function ToolView({
                     <ExternalLink className="h-4 w-4" />
                   </a>
                   <Link
-                    href={localizedDirectoryHref}
+                    href={TOOLS_INDEX_PATH}
                     className="inline-flex items-center gap-2 rounded-xl border border-n-1/10 px-7 py-3.5 text-sm font-semibold text-n-1 transition-colors hover:border-n-1/30"
                   >
                     <ArrowLeft className="h-4 w-4" />
@@ -169,7 +183,17 @@ export default function ToolView({
               </div>
 
               {/* Right: info card */}
-              <div className="lg:w-64 shrink-0 space-y-4">
+              <div className="w-full lg:w-80 shrink-0 space-y-4">
+                {shot && (
+                  <Image
+                    src={shot}
+                    alt={language === "uy" ? `${tool.name.uy} تور بېتىنىڭ كۆرۈنۈشى` : `${tool.name.en} website preview`}
+                    width={640}
+                    height={400}
+                    sizes="(min-width: 1024px) 320px, 90vw"
+                    className="aspect-[16/10] w-full rounded-2xl border border-n-1/10 object-cover"
+                  />
+                )}
                 <div className="rounded-2xl border border-n-1/10 bg-n-8/60 p-5">
                   <p className="mb-1.5 text-[0.7rem] font-semibold uppercase tracking-widest text-n-4">
                     {copy.urlLabel}
@@ -209,20 +233,37 @@ export default function ToolView({
                   className="rounded-2xl border border-n-1/10 bg-n-7/40 p-6"
                 >
                   <h2 className="text-lg font-bold text-n-1">{section.title}</h2>
-                  <p className="mt-3 leading-8 text-n-3">{section.body}</p>
+                  <p lang={guideLanguage} dir={guideDirection} className="mt-3 leading-8 text-n-3">{section.body}</p>
                 </div>
               ))}
             </div>
           </ScrollReveal>
         )}
 
-        {/* FAQ */}
-        {guide?.faq?.length ? (
+        {guideContent?.steps?.length ? (
+          <ScrollReveal delay={105}>
+            <section className="mt-8 rounded-2xl border border-color-1/20 bg-color-1/5 p-6 sm:p-8">
+              <h2 className="text-xl font-bold text-n-1">{language === "uy" ? "باشلاش قەدەملىرى" : "Getting started"}</h2>
+              <ol lang={guideLanguage} dir={guideDirection} className="mt-5 list-decimal space-y-3 ps-6 leading-8 text-n-3">
+                {guideContent.steps.map((step) => <li key={step} className="ps-2">{step}</li>)}
+              </ol>
+              {guideContent.example && (
+                <div className="mt-6 border-t border-n-1/10 pt-5">
+                  <h3 className="font-semibold text-n-1">{language === "uy" ? "سىناپ بېقىڭ" : "Try this"}</h3>
+                  <p lang={guideLanguage} dir={guideDirection} className="mt-2 leading-8 text-n-3">{guideContent.example}</p>
+                </div>
+              )}
+            </section>
+          </ScrollReveal>
+        ) : null}
+
+        {/* FAQ content and schema share the same selected translation. */}
+        {guideContent?.faq?.length ? (
           <ScrollReveal delay={110}>
             <div className="mt-14">
               <h2 className="mb-6 text-xl font-bold text-n-1">{copy.faq}</h2>
-              <dl className="space-y-4">
-                {guide.faq.map((entry) => (
+              <dl lang={guideLanguage} dir={guideDirection} className="space-y-4">
+                {guideContent.faq.map((entry) => (
                   <div
                     key={entry.question}
                     className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4"

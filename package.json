@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "validate:seo": "node scripts/validate-seo.mjs",
+    "check:seo-pages": "node scripts/check-seo-pages.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
     "check:links": "node scripts/check-links.mjs",
     "shots": "node scripts/capture-shots.mjs",
     "test": "node --test scripts/*.test.mjs",
@@ -13,7 +15,7 @@
     "generate:llms": "node scripts/generate-llms-txt.mjs",
     "check:llms": "node scripts/generate-llms-txt.mjs --check",
     "check:og-version": "node scripts/check-og-card-version.mjs",
-    "prebuild": "npm run validate:seo && npm run check:llms && npm run check:og-version",
+    "prebuild": "npm run check:assets && npm run validate:seo && npm run check:llms && npm run check:og-version",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -25,16 +27,13 @@
     "next": "^16.2.7",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "react-just-parallax": "^3.1.16",
-    "resend": "^6.25.0",
-    "scroll-lock": "^2.1.5"
+    "resend": "^6.25.0"
   },
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.15.9",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/scroll-lock": "^2.1.3",
     "autoprefixer": "^10.4.27",
     "eslint": "^9",
     "eslint-config-next": "16.2.0",

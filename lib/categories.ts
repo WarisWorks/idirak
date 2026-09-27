@@ -41,7 +41,28 @@ const CATEGORY_LABEL_OVERRIDES: Readonly<Record<string, CategoryLabel>> =
  * copy gets written; anything missing falls back to `describeCategory` below.
  */
 const CATEGORY_INTROS: Readonly<Record<string, CategoryLabel>> = Object.freeze(
-  {},
+  {
+    ai: {
+      uy: "ئۇيغۇرچە AI پاراڭ، تەرجىمە، ئاۋاز تونۇش، تېكىستنى ئاۋازغا ئايلاندۇرۇش ۋە رەسىمدىن تېكىست ئاجرىتىش قوراللىرىنى بايقاڭ.",
+      en: "Find Uyghur AI tools for chat, translation, speech recognition, text to speech, and extracting text from images.",
+    },
+    education: {
+      uy: "بالىلار كىتابلىرى، ئۇيغۇرچە خەت بېسىش مەشىقى، ئاناتومىيە، مېمارچىلىق ۋە ئىلىم-پەن قوراللىرى ئارقىلىق ئۆگىنىڭ.",
+      en: "Learn with Uyghur children's books, typing practice, and interactive resources covering anatomy, architecture, and science.",
+    },
+    games: {
+      uy: "ئۇيغۇرچە سۆز ئويۇنلىرى، ماشىنا مۇسابىقىلىرى، رەڭلىك سىياھ جەڭلىرى ۋە ئۈچ ئۆلچەملىك سەيلە ئويۇنلىرىنى بايقاڭ.",
+      en: "Discover Uyghur word games, racing games, colorful ink battles, and 3D exploration. Read each game's details and open it in your browser.",
+    },
+    language: {
+      uy: "ئۇيغۇرچە تەرجىمە، ئىملا تەكشۈرۈش ۋە ئىسىملارنىڭ مەنىسىنى ئىزدەش قوراللىرىنى بىر جايدىن تېپىڭ.",
+      en: "Find Uyghur translation, spelling tools, and name meanings in one place.",
+    },
+    culture: {
+      uy: "ئۇيغۇر ئون ئىككى مۇقامى، مۇزىكا قويغۇچ ۋە مەدەنىيەت مەنبەلىرىنى بايقاڭ.",
+      en: "Explore the Uyghur Twelve Muqam, music players, and cultural resources from the Idirak collection.",
+    },
+  },
 );
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

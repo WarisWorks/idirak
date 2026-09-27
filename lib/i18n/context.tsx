@@ -11,6 +11,7 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { setCookie } from "cookies-next";
+import { fixedLanguageRoute } from "./routes";
 
 export type Language = "uy" | "en";
 
@@ -39,7 +40,7 @@ export function LanguageProvider({
     const locale = pathname.split("/")[1];
     if (locale === "en") return "en";
     if (locale === "ug") return "uy";
-    return null;
+    return fixedLanguageRoute(pathname)?.language ?? null;
   }, [pathname]);
   const language = routeLanguage ?? selectedLanguage;
 
@@ -58,6 +59,14 @@ export function LanguageProvider({
         path: "/",
         sameSite: "lax",
       });
+
+      // A single-language page cannot change its text, so switching opens
+      // its translation instead.
+      const fixedRoute = fixedLanguageRoute(pathname);
+      if (fixedRoute) {
+        if (lang !== fixedRoute.language) router.push(fixedRoute.counterpart);
+        return;
+      }
 
       if (routeLanguage) {
         const segments = pathname.split("/");

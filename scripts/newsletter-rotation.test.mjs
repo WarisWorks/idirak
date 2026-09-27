@@ -11,8 +11,8 @@ const WEEK = 7 * 24 * 60 * 60 * 1000;
 const projects = readProjectCatalogue();
 const epoch = new Date(NEWSLETTER_PROJECT_EPOCH);
 
-test("newsletter catalogue contains all 92 projects", () => {
-  assert.equal(projects.length, 92);
+test("newsletter catalogue contains all 97 projects", () => {
+  assert.equal(projects.length, 97);
 });
 
 test("the launch week starts with the first catalogue project", () => {

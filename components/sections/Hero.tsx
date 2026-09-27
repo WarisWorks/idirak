@@ -5,19 +5,20 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
-  AudioLines,
   Bot,
-  Braces,
+  Gamepad2,
   ImageIcon,
   Languages,
   Mic2,
   Network,
   ScanText,
+  Search,
   Sparkles,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
 import { projectUrl } from "@/lib/project-registry";
+import { openGlobalSearch } from "@/components/ui/GlobalSearch";
 
 const copy = {
   uy: {
@@ -26,16 +27,18 @@ const copy = {
     titleB: "ئۇيغۇرچە سۈنئىي ئىدراك.",
     description:
       "Idirak بولسا تەرجىمە، ئاۋاز تونۇش، OCR، مائارىپ، ئىجادىيەت ۋە كۈندىلىك ئىشلەپچىقىرىشنى بىرلەشتۈرگەن ئۇيغۇرچە AI ئېكولوگىيە سىستېمىسى.",
-    primary: "خىزمەت بوشلۇقىنى ئېچىش",
+    primary: "قورال تېپىش",
     secondary: "زامان AI نى سىناش",
-    explore: "ئېكولوگىيە سىستېمىسىنى بايقاش",
+    explore: "بارلىق قوراللارنى كۆرۈش",
     tools: "قورال ۋە مۇلازىمەت",
     languages: "ئۇيغۇرچە ئالدىن",
     access: "ھەممەيلەنگە ئېچىۋېتىلگەن",
-    panelLabel: "ئىدراك ئەقلىي مەركىزى",
-    panelTitle: "نېمە قىلماقچىسىز؟",
-    prompt: "ئۇيغۇرچە ئاۋازنى تېكىستقا ئايلاندۇرۇپ، قىسقىچە خۇلاسىلەڭ...",
-    processing: "ئۇيغۇرچە مەزمۇن تەھلىل قىلىنىۋاتىدۇ",
+    panelLabel: "قەيەردىن باشلايسىز؟",
+    panelTitle: "قىلماقچى بولغان ئىشىڭىزنى تاللاڭ",
+    search: "قورال ۋە ماقالە ئىزدەش",
+    searchHint: "نامى ياكى ئىقتىدارى بويىچە ئىزدەڭ",
+    shortcutHint: "قىسقا يولنى تاللاڭ ياكى بارلىق قوراللارنى ئىزدەڭ.",
+    quickStart: "تېز باشلاش",
   },
   en: {
     eyebrow: "The AI ecosystem built for the Uyghur language",
@@ -43,26 +46,28 @@ const copy = {
     titleB: "culture, and knowledge.",
     description:
       "Idirak brings translation, speech, OCR, education, creativity, and everyday productivity into one connected Uyghur-first AI ecosystem.",
-    primary: "Open Workspace",
+    primary: "Find a tool",
     secondary: "Try Zaman AI",
-    explore: "Discover the ecosystem",
+    explore: "Browse all tools",
     tools: "tools and services",
     languages: "Uyghur-first",
     access: "Open to everyone",
-    panelLabel: "Idirak Intelligence Center",
-    panelTitle: "What would you like to create?",
-    prompt: "Transcribe this Uyghur audio and turn it into a clear summary...",
-    processing: "Understanding Uyghur context",
+    panelLabel: "Where would you like to start?",
+    panelTitle: "Choose what you want to do",
+    search: "Search tools and articles",
+    searchHint: "Find a name, topic, or capability",
+    shortcutHint: "Choose a shortcut or search the full directory.",
+    quickStart: "Quick start",
   },
 };
 
 const capabilities = [
-  { icon: Bot, uy: "پاراڭ", en: "Chat" },
-  { icon: Languages, uy: "تەرجىمە", en: "Translate" },
-  { icon: ScanText, uy: "OCR", en: "OCR" },
-  { icon: Mic2, uy: "ئاۋاز", en: "Speech" },
-  { icon: ImageIcon, uy: "كۆرۈش", en: "Vision" },
-  { icon: Braces, uy: "كود", en: "Developer" },
+  { icon: Bot, uy: "پاراڭ", en: "Chat", href: projectUrl("zaman"), external: true },
+  { icon: Languages, uy: "تەرجىمە", en: "Translate", href: projectUrl("terjime"), external: true },
+  { icon: ScanText, uy: "رەسىمدىن تېكىست", en: "Read an image", href: projectUrl("aiocr"), external: true },
+  { icon: Mic2, uy: "ئاۋازدىن تېكىست", en: "Transcribe", href: projectUrl("voice"), external: true },
+  { icon: ImageIcon, uy: "نەقىش سىزىش", en: "Create patterns", href: projectUrl("neqish"), external: true },
+  { icon: Gamepad2, uy: "ئويۇن ئويناش", en: "Play a game", href: "/tools/category/games", external: false },
 ];
 
 export default function Hero() {
@@ -77,7 +82,7 @@ export default function Hero() {
       <div aria-hidden="true" className="v2-atlas-band" />
 
       <div className="container relative z-10">
-        <div className="grid min-h-[calc(100svh-2rem)] items-center gap-14 pb-20 pt-28 lg:grid-cols-[minmax(0,1.04fr)_minmax(25rem,0.96fr)] lg:gap-10 lg:pb-24 lg:pt-32 xl:gap-20">
+        <div className="grid items-center gap-10 pb-12 pt-24 lg:min-h-[calc(100svh-2rem)] lg:grid-cols-[minmax(0,1.04fr)_minmax(25rem,0.96fr)] lg:gap-10 lg:pb-24 lg:pt-32 xl:gap-20">
           <div className="max-w-[47rem]">
             <div className="v2-eyebrow">
               <span className="relative flex h-2 w-2">
@@ -98,10 +103,10 @@ export default function Hero() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
-                href="/workspace"
+                href="#products"
                 className="v2-primary-button h-12 px-6 sm:w-auto"
               >
-                <Network aria-hidden="true" className="h-4 w-4" />
+                <Search aria-hidden="true" className="h-4 w-4" />
                 {content.primary}
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </Link>
@@ -119,7 +124,7 @@ export default function Hero() {
             <dl className="mt-10 grid max-w-[39rem] grid-cols-3 gap-2 border-t border-n-1/10 pt-6 sm:gap-3">
               <div>
                 <dt className="text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl">
-                  {tools.length}+
+                  {tools.length}
                 </dt>
                 <dd className="mt-1 text-xs leading-5 text-n-3 sm:text-sm">
                   {content.tools}
@@ -171,14 +176,10 @@ export default function Hero() {
                       {content.panelLabel}
                     </p>
                     <p className="mt-0.5 text-[0.68rem] uppercase tracking-[0.16em] text-n-3">
-                      AI OS · V2.0
+                      {content.quickStart}
                     </p>
                   </div>
                 </div>
-                <span className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[0.68rem] font-medium text-emerald-500 dark:text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />{" "}
-                  Live
-                </span>
               </div>
 
               <div className="p-5 sm:p-7">
@@ -187,81 +188,38 @@ export default function Hero() {
                   {capabilities.map((item) => {
                     const Icon = item.icon;
                     return (
-                      <div key={item.en} className="v2-capability-tile">
+                      <Link key={item.en} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="v2-capability-tile focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1">
                         <Icon aria-hidden="true" className="h-5 w-5" />
                         <span>{item[language]}</span>
-                      </div>
+                      </Link>
                     );
                   })}
                 </div>
 
-                <div className="v2-prompt-box mt-5">
-                  <p className="min-h-[3rem] text-sm leading-6 text-n-2">
-                    {content.prompt}
-                  </p>
-                  <div className="mt-5 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        className="v2-mini-button"
-                        aria-label="Add audio"
-                      >
-                        <AudioLines className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        className="v2-mini-button"
-                        aria-label="Add image"
-                      >
-                        <ImageIcon className="h-4 w-4" />
-                      </button>
-                    </div>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-n-1 text-n-8 shadow-lg">
-                      <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex items-center gap-3 rounded-2xl border border-color-1/20 bg-color-1/5 px-4 py-3">
-                  <span className="v2-ai-loader" aria-hidden="true" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between">
-                      <p className="truncate text-xs font-medium text-n-2">
-                        {content.processing}
-                      </p>
-                      <span className="font-code text-[0.6rem] text-color-1 opacity-80 tabular-nums">
-                        {language === "uy" ? "٪٧٤" : "74%"}
-                      </span>
-                    </div>
-                    <div className="mt-2 h-1 overflow-hidden rounded-full bg-n-1/10">
-                      <div className="v2-progress-line h-full rounded-full" />
-                    </div>
-                    <div className="mt-2 flex gap-1" aria-hidden="true">
-                      {Array.from({ length: 8 }).map((_, i) => (
-                        <span
-                          key={i}
-                          className="h-0.5 flex-1 rounded-full bg-color-1/30"
-                          style={{ opacity: i < 6 ? 1 : 0.25 }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <AudioLines
-                    aria-hidden="true"
-                    className="h-4 w-4 text-color-1"
-                  />
-                </div>
+                <button
+                  type="button"
+                  onClick={openGlobalSearch}
+                  className="v2-prompt-box mt-5 flex w-full items-center gap-3 text-start transition-colors hover:border-color-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1"
+                >
+                  <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-color-1" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-n-1">{content.search}</span>
+                    <span className="mt-1 block text-xs leading-5 text-n-3">{content.searchHint}</span>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-n-3" />
+                </button>
+                <p className="mt-4 text-xs leading-5 text-n-3">{content.shortcutHint}</p>
               </div>
             </div>
 
-            <div className="v2-floating-chip -start-3 top-[18%] sm:-start-8">
+            <div className="v2-floating-chip -start-3 -bottom-5 sm:-start-8">
               <Languages
                 aria-hidden="true"
                 className="h-4 w-4 text-cyan-500 dark:text-cyan-300"
               />
               <span>RTL · Uyghur</span>
             </div>
-            <div className="v2-floating-chip -end-2 bottom-[16%] sm:-end-8">
+            <div className="v2-floating-chip -end-2 -bottom-5 sm:-end-8">
               <Mic2
                 aria-hidden="true"
                 className="h-4 w-4 text-violet-500 dark:text-violet-300"
@@ -279,7 +237,7 @@ export default function Hero() {
         </div>
 
         <Link
-          href="#ecosystem"
+          href="#products"
           className="absolute bottom-6 start-1/2 hidden -translate-x-1/2 items-center gap-3 text-xs font-medium text-n-3 transition-colors hover:text-n-1 lg:flex"
         >
           <span>{content.explore}</span>
@@ -289,4 +247,3 @@ export default function Hero() {
     </section>
   );
 }
-

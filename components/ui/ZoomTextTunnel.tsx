@@ -1,192 +1,101 @@
 "use client";
 
-import { useEffect, useRef, useMemo } from "react";
-import { useAnimate, type Transition } from "framer-motion";
+import { useEffect, useMemo, useRef, type CSSProperties } from "react";
+import { useVisibleMotion } from "@/lib/use-visible-motion";
 
-const TAGS = ["h1", "h2", "h3", "p", "div"] as const;
+const DEFAULT_TEXTS = ["EXPLORE", "CREATE", "INNOVATE", "FUTURE"];
 
 interface ZoomTextTunnelProps {
   texts?: string[];
-  font?: React.CSSProperties;
+  font?: CSSProperties;
   color?: string;
-  tag?: (typeof TAGS)[number];
+  tag?: "h1" | "h2" | "h3" | "p" | "div";
   maxScale?: number;
   hold?: number;
-  transition?: Transition;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }
 
-export default function ZoomTextTunnel(props: ZoomTextTunnelProps) {
-  const {
-    texts = ["EXPLORE", "CREATE", "INNOVATE", "FUTURE"],
-    font = {
-      fontFamily: "Inter",
-      fontWeight: 400,
-      fontSize: 120,
-      lineHeight: "1em",
-      letterSpacing: "-0.02em",
-      textAlign: "center",
-    },
-    color = "#FFFFFF",
-    tag = "h2",
-    maxScale = 35,
-    hold = 600,
-    transition = {
-      type: "tween",
-      duration: 1.2,
-      ease: [0.7, 0, 0.25, 1],
-    },
-    style,
-  } = props;
-
-  const [scope, animate] = useAnimate();
-  const slot0Ref = useRef<HTMLSpanElement>(null);
-  const slot1Ref = useRef<HTMLSpanElement>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const controlsRef = useRef<any[]>([]);
-
+export default function ZoomTextTunnel({
+  texts = DEFAULT_TEXTS,
+  font = { fontFamily: "Inter", fontWeight: 400, fontSize: 120, lineHeight: "1em", textAlign: "center" },
+  color = "#FFFFFF",
+  tag: Tag = "h2",
+  maxScale = 35,
+  hold = 600,
+  style,
+}: ZoomTextTunnelProps) {
+  const { ref, active } = useVisibleMotion();
+  const firstRef = useRef<HTMLSpanElement>(null);
+  const secondRef = useRef<HTMLSpanElement>(null);
   const safeTexts = useMemo(() => {
-    const cleaned = Array.isArray(texts)
-      ? texts.filter((t) => typeof t === "string" && t.length > 0)
-      : [];
-    return cleaned.length > 0 ? cleaned : ["ZOOM"];
+    const cleaned = texts.filter((text) => text.trim().length > 0);
+    return cleaned.length ? cleaned : ["ZOOM"];
   }, [texts]);
-
-  const clampedMaxScale = useMemo(() => {
-    const n = Number(maxScale);
-    return Number.isFinite(n) ? Math.max(1, n) : 35;
-  }, [maxScale]);
-
-  const holdMs = useMemo(() => {
-    const n = Number(hold);
-    return Number.isFinite(n) ? Math.max(0, n) : 600;
-  }, [hold]);
-
-  const longest = useMemo(
-    () => safeTexts.reduce((a, b) => (b.length > a.length ? b : a), safeTexts[0]),
-    [safeTexts]
-  );
+  const longest = safeTexts.reduce((a, b) => (b.length > a.length ? b : a));
 
   useEffect(() => {
-    const slots = [slot0Ref.current, slot1Ref.current];
-    const sel = [".slot-0", ".slot-1"];
+    const first = firstRef.current;
+    const second = secondRef.current;
+    if (!first || !second) return;
+    first.textContent = safeTexts[0];
+    first.style.opacity = "1";
+    first.style.transform = "scale(1)";
+    second.style.opacity = "0";
+    if (!active || safeTexts.length < 2 || typeof first.animate !== "function") return;
 
-    if (safeTexts.length <= 1) {
-      if (slots[0]) slots[0].textContent = safeTexts[0];
-      animate(sel[0], { scale: 1, opacity: 1 }, { duration: 0 });
-      animate(sel[1], { scale: 0.05, opacity: 0 }, { duration: 0 });
-      return;
-    }
-
+    const slots = [first, second];
+    let slot = 0;
+    let index = 0;
     let cancelled = false;
-    let active = 0;
-    let idx = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    let animations: Animation[] = [];
+    const holdMs = Number.isFinite(hold) ? Math.max(0, hold) : 600;
+    const scale = Number.isFinite(maxScale) ? Math.max(1, maxScale) : 35;
 
-    if (slots[0]) slots[0].textContent = safeTexts[0];
-    animate(sel[0], { scale: 1, opacity: 1 }, { duration: 0 });
-    animate(sel[1], { scale: 0.05, opacity: 0 }, { duration: 0 });
-
-    const wait = (ms: number) =>
-      new Promise<void>((res) => {
-        timeoutRef.current = setTimeout(res, ms);
+    const next = () => {
+      if (cancelled) return;
+      const incoming = slots[1 - slot];
+      const outgoing = slots[slot];
+      index = (index + 1) % safeTexts.length;
+      incoming.textContent = safeTexts[index];
+      const timing = { duration: 1200, easing: "cubic-bezier(0.7, 0, 0.25, 1)", fill: "forwards" as const };
+      animations = [
+        incoming.animate([{ transform: "scale(0.05)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], timing),
+        outgoing.animate([{ transform: "scale(1)", opacity: 1 }, { transform: `scale(${scale})`, opacity: 0 }], timing),
+      ];
+      void Promise.all(animations.map((animation) => animation.finished)).then(() => {
+        if (cancelled) return;
+        incoming.style.transform = "scale(1)";
+        incoming.style.opacity = "1";
+        outgoing.style.opacity = "0";
+        animations.forEach((animation) => animation.cancel());
+        animations = [];
+        slot = 1 - slot;
+        timer = setTimeout(next, holdMs);
+      }).catch(() => {
+        // Cancelling on scroll, reduced motion or unmount rejects finished.
       });
-    const settle = (c: any) => (c && c.finished ? c.finished : Promise.resolve());
-
-    const run = async () => {
-      while (!cancelled) {
-        await wait(holdMs);
-        if (cancelled) return;
-
-        const inc = 1 - active;
-        const nextIdx = (idx + 1) % safeTexts.length;
-        if (slots[inc]) slots[inc].textContent = safeTexts[nextIdx];
-
-        await settle(animate(sel[inc], { scale: 0.05, opacity: 0 }, { duration: 0 }));
-        if (cancelled) return;
-
-        const enter = animate(sel[inc], { scale: 1, opacity: 1 }, transition);
-        const exit = animate(sel[active], { scale: clampedMaxScale, opacity: 0 }, transition);
-        controlsRef.current = [enter, exit];
-
-        await settle(exit);
-        if (cancelled) return;
-
-        await settle(animate(sel[active], { scale: 0.05, opacity: 0 }, { duration: 0 }));
-        active = inc;
-        idx = nextIdx;
-      }
     };
-    run();
-
+    timer = setTimeout(next, holdMs);
     return () => {
       cancelled = true;
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      controlsRef.current.forEach((c) => c && c.stop && c.stop());
+      clearTimeout(timer);
+      animations.forEach((animation) => animation.cancel());
     };
-  }, [safeTexts, transition, clampedMaxScale, holdMs, animate]);
+  }, [active, safeTexts, maxScale, hold]);
 
-  const fontStyles = font;
-  const safeTag = (TAGS as readonly string[]).includes(tag) ? tag : "h2";
-  const Tag = safeTag as any;
-
-  const srOnly: React.CSSProperties = {
-    position: "absolute",
-    width: 1,
-    height: 1,
-    padding: 0,
-    margin: -1,
-    overflow: "hidden",
-    clip: "rect(0 0 0 0)",
-    whiteSpace: "nowrap",
-    border: 0,
-  };
-
-  const slotStyle: React.CSSProperties = {
-    position: "absolute",
-    inset: 0,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    whiteSpace: "pre",
-    color,
-    transformOrigin: "center center",
-    willChange: "transform, opacity",
-    ...fontStyles,
+  const slotStyle: CSSProperties = {
+    position: "absolute", inset: 0, display: "flex", alignItems: "center",
+    justifyContent: "center", whiteSpace: "pre", color, transformOrigin: "center",
+    ...font,
   };
 
   return (
-    <div
-      ref={scope}
-      aria-label={safeTexts.join(", ")}
-      style={{
-        position: "relative",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        overflow: "hidden",
-        minWidth: 1,
-        minHeight: 1,
-        width: "100%",
-        height: "100%",
-        ...style,
-      }}
-    >
-      <Tag style={srOnly}>{safeTexts.join(", ")}</Tag>
-
-      <span
-        aria-hidden="true"
-        style={{
-          visibility: "hidden",
-          whiteSpace: "pre",
-          color,
-          ...fontStyles,
-        }}
-      >
-        {longest}
-      </span>
-
-      <span ref={slot0Ref} className="slot-0" aria-hidden="true" style={slotStyle} />
-      <span ref={slot1Ref} className="slot-1" aria-hidden="true" style={slotStyle} />
+    <div ref={ref} style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", minWidth: 1, minHeight: 1, width: "100%", height: "100%", ...style }}>
+      <Tag className="sr-only">{safeTexts.join(", ")}</Tag>
+      <span aria-hidden="true" style={{ visibility: "hidden", whiteSpace: "pre", ...font }}>{longest}</span>
+      <span ref={firstRef} aria-hidden="true" style={slotStyle}>{safeTexts[0]}</span>
+      <span ref={secondRef} aria-hidden="true" style={{ ...slotStyle, opacity: 0 }} />
     </div>
   );
 }

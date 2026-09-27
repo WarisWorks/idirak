@@ -7,10 +7,10 @@ import {
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
+import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 
 interface ArticleSitemapData {
   id: string;
-  date: string;
 }
 
 const articles = articleIndex as ArticleSitemapData[];
@@ -24,6 +24,15 @@ const homeLanguageAlternates = {
     en: siteUrl("/en"),
     ug: siteUrl("/ug"),
     "x-default": siteUrl("/ug"),
+  },
+};
+
+// The Uyghur AI hub is one page in two languages at two URLs.
+const uyghurAiHubAlternates = {
+  languages: {
+    en: siteUrl(UYGHUR_AI_HUB_PATHS.en),
+    ug: siteUrl(UYGHUR_AI_HUB_PATHS.uy),
+    "x-default": siteUrl(UYGHUR_AI_HUB_PATHS.uy),
   },
 };
 
@@ -56,14 +65,16 @@ const mainPages: MetadataRoute.Sitemap = [
     priority: 0.9,
   },
   {
-    url: siteUrl("/suniy-idrak"),
+    url: siteUrl(UYGHUR_AI_HUB_PATHS.uy),
     changeFrequency: "monthly",
-    priority: 0.8,
+    priority: 0.9,
+    alternates: uyghurAiHubAlternates,
   },
   {
-    url: siteUrl("/uyghur-ai"),
+    url: siteUrl(UYGHUR_AI_HUB_PATHS.en),
     changeFrequency: "monthly",
-    priority: 0.8,
+    priority: 0.9,
+    alternates: uyghurAiHubAlternates,
   },
   {
     url: siteUrl("/privacy"),
@@ -107,7 +118,8 @@ const categoryPages: MetadataRoute.Sitemap = categoryRegistry.map(
 
 const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
   url: siteUrl(`/articles/${article.id}`),
-  lastModified: `${article.date}-01`,
+  // The index records a publication month, not a verified modification date.
+  // Omit lastModified until real content-update dates are available.
   changeFrequency: "monthly",
   priority: 0.7,
 }));

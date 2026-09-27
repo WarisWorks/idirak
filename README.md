@@ -50,7 +50,24 @@ Every broadcast includes Resend's managed unsubscribe URL in both the HTML and p
 ```bash
 npm test
 npm run typecheck
+npm run lint
+npm run check:assets
 npm run build
 ```
+
+The build also checks local asset references in source, CSS, metadata and JSON
+manifests, including the video posters whose filenames are generated at runtime.
+It reports missing files without automatically deleting unreferenced assets.
+
+With a local server running, verify rendered SEO metadata, crawlable directory
+links, visible FAQ content, robots rules, and the sitemap:
+
+```bash
+npm run check:seo-pages
+# Or check a production build running on a different port:
+npm run check:seo-pages -- http://localhost:3001
+```
+
+See `SEO-OPTIMIZATION.md` for the implementation and post-deployment checks.
 
 The Vercel schedule is configured in `vercel.json`. `CRON_SECRET` must be set in the Production environment before deployment so Vercel can authenticate its requests.

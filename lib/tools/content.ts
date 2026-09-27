@@ -1,23 +1,13 @@
 import type { ArticleFaqEntry } from "@/lib/articles/faq";
 
 /**
- * Hand-written Uyghur copy for the tool directory pages.
- *
- * A directory page that carries nothing but a name and a one-line description
- * is thin: it ranks for nothing and, multiplied across a catalogue, it drags the
- * whole domain down. These four short sections answer what a reader actually
- * asks before clicking through — what the tool is, why it exists, how it is
- * used, who it is for.
- *
- * Only tools this can be written honestly for get an entry. Everything here is
- * derived from what the tool genuinely does; nothing is padded to fill a
- * template, and no entry is a reworded copy of another. A tool with no entry
- * keeps its current page unchanged, which is far better than 88 pages of the
- * same sentence with the name swapped out.
+ * Useful product guidance: what a tool does, how to start, and who it suits.
+ * Add instructions only when supported by the product. English translations
+ * are optional; untranslated guides retain their Uyghur language and direction.
  *
  * Keys are validated against lib/constants.ts by scripts/validate-seo.mjs.
  */
-export interface ToolGuide {
+export interface ToolGuideContent {
   /** بۇ قورال نېمە؟ */
   what: string;
   /** نېمە ئۈچۈن ئىشلىتىلىدۇ؟ */
@@ -26,11 +16,17 @@ export interface ToolGuide {
   how: string;
   /** كىمگە ماس كېلىدۇ؟ */
   who: string;
+  steps?: readonly string[];
+  example?: string;
   /**
    * Rendered on the page and, only then, emitted as FAQPage structured data.
    * Reuses the article FAQ shape so both surfaces stay identical.
    */
   faq?: readonly ArticleFaqEntry[];
+}
+
+export interface ToolGuide extends ToolGuideContent {
+  en?: ToolGuideContent;
   /**
    * Arabic-script Uyghur, Latin-script Uyghur and English aliases for this one
    * tool. Uyghur readers search in all three scripts; a diaspora reader is as
@@ -361,6 +357,35 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur letters",
     ],
   },
+  79: {
+    what: "بۈلبۈلباغ — بازار، مەسچىت، دەرەخلەر ۋە ئېرىق بويىدىكى كوچىلارنى ئۆز ئىچىگە ئالغان ئۈچ ئۆلچەملىك ئۇيغۇر شەھەرچىسى. باش بەتتىن پىيادە سەيلە ياكى پويىز سەپىرىنى تاللىغىلى بولىدۇ.",
+    why: "كوچىلارنى ئۆزىڭىز ئايلىنىپ، شەھەرنىڭ بىناكارلىقى ۋە مۇھىتىنى تاماشا قىلالايسىز. پىيادە سەيلەدە رەسىملىك لۇغەت ۋە يول باشلىغۇچمۇ بار.",
+    how: "پىيادە سەيلەدە WASD بىلەن مېڭىڭ، مائۇس بىلەن قاراڭ، Shift بىلەن يۈگۈرۈڭ ۋە E بىلەن ئۆزئارا ھەرىكەت قىلىڭ. بۇلار كومپيۇتېرنىڭ كونۇپكا تاختىسى ۋە مائۇسى ئۈچۈن كۆرسىتىلگەن باشقۇرۇش ئۇسۇللىرى.",
+    who: "ئۇيغۇرچە كۆرۈنمە مۇھىت ۋە شەھەر مەدەنىيىتىگە قىزىقىدىغانلار، شۇنداقلا ئەركىن سەيلە قىلىشنى ياقتۇرىدىغانلار.",
+    steps: [
+      "باش بەتتىن «پىيادە سەيلە» ياكى «پويىز سەپىرى» نى تاللاڭ.",
+      "پىيادە سەيلە تاللىسىڭىز، شەھەر يۈكلەنگەندىن كېيىن «بۈلبۈلباغقا كىرىڭ» نى بېسىڭ.",
+      "N بىلەن يول باشلىغۇچنى، L بىلەن رەسىملىك لۇغەتنى ئېچىڭ. Esc مائۇسنى قويۇپ بېرىدۇ.",
+    ],
+    example: "بازار ياكى ئېرىق بويىنى سەيلە قىلىپ كۆرۈڭ، ئاندىن L ئارقىلىق رەسىملىك لۇغەتنى ئېچىڭ. دەسلەپكى كۆرۈنۈشكە قايتىش ئۈچۈن R نى بېسىڭ.",
+    faq: [
+      { question: "پىيادە سەيلە بىلەن پويىز سەپىرىنى قانداق تاللايمەن؟", answer: "بۈلبۈلباغنىڭ باش بېتىدە ئىككى ئايرىم ئۇلانما بار. پىيادە سەيلە كوچىلارنى ئەركىن ئايلىنىش ئۈچۈن، پويىز سەپىرى بولسا پويىزدا ئولتۇرۇپ شەھەر مەنزىرىسىنى كۆرۈش ئۈچۈن." },
+      { question: "مائۇسنى قانداق قويۇپ بېرىمەن؟", answer: "پىيادە سەيلە جەريانىدا Esc نى بېسىڭ. باش بەتكە قايتىش ئۇلانمىسى ئارقىلىق ساياھەت ئۇسۇلىنى قايتا تاللىغىلى بولىدۇ." },
+    ],
+    en: {
+      what: "Bulbulbagh is a 3D Uyghur town with a bazaar, mosques, trees and streets beside a water channel. Its home screen offers a walking tour and a train journey.",
+      why: "Explore the town's architecture and atmosphere at your own pace. The walking tour also includes a picture dictionary and a navigator.",
+      how: "On a computer, use WASD to walk, the mouse to look, Shift to run and E to interact. These are the keyboard and mouse controls shown by the walking tour.",
+      who: "People interested in Uyghur visual culture, virtual towns and open-ended exploration.",
+      steps: ["Choose the walking tour or train journey on the home screen.", "For the walking tour, wait for the town to load, then select the button to enter Bulbulbagh.", "Press N for the navigator or L for the picture dictionary. Press Esc to release the mouse."],
+      example: "Explore the bazaar or water channel, then open the picture dictionary with L. Press R if you want to return to the initial view.",
+      faq: [
+        { question: "How do I choose between walking and taking the train?", answer: "The Bulbulbagh home screen has two separate links. The walking tour lets you explore streets freely; the train journey lets you see the town's scenery from a train." },
+        { question: "How do I release the mouse?", answer: "Press Esc during the walking tour. Use the home link when you want to choose a different tour mode." },
+      ],
+    },
+    keywords: ["بۈلبۈلباغ", "Bulbulbagh", "Uyghur virtual town", "Uyghur walking tour"],
+  },
   81: {
     what: "بېتىم — سۈنئىي ئىدراك ئارقىلىق ئۇيغۇرچە تور بەتلىرىنى بىر نەچچە سېكۇنتتا قۇرىدىغان سۇپا. تەييار قېلىپتىن باشلاپ، نەتىجىنى جانلىق كۆرەلەيسىز.",
     why: "ئۇيغۇرچە تور بەت ياساش ئىككى توسالغۇغا يولۇقىدۇ: كود بىلىمى ۋە RTL (ئوڭدىن سولغا) تەڭشىكى. ئىككىسىنى AI ئۈستىگە ئالسا، مەزمۇنغا كۆڭۈل بۆلۈش ئىمكانىيىتى تۇغۇلىدۇ.",
@@ -412,5 +437,80 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur names meaning",
       "Uyghur baby names",
     ],
+  },
+  95: {
+    what: "سىياھ — زېمىن توپىلىڭى تۆتكە تۆت گۇرۇپپا زېمىن تالىشىدىغان رەڭلىك ئويۇن. مەيداننى گۇرۇپپىڭىزنىڭ سىياھ رەڭگىگە بويايسىز؛ مۇسابىقە ئاخىرىدا كۆپرەك زېمىنغا ئىگە بولغان گۇرۇپپا ئۇتىدۇ.",
+    why: "بۇ ئويۇندا يول ئېچىش، زېمىننى ساقلاش ۋە سىياھنى تولۇقلاش بىرلىكتە مۇھىم. ئۆز سىياھىڭىزدا ئۈزۈش سىزنى تېزلىتىدۇ، رەقىبنىڭ سىياھى بولسا ئاستىلىتىدۇ ۋە زىيان سالىدۇ.",
+    how: "كومپيۇتېردا WASD بىلەن ھەرىكەت قىلىڭ، مائۇس بىلەن نىشانلاڭ ۋە ئېتىڭ. Shift نى بېسىپ تۇرۇپ ئۆز سىياھىڭىزدا ئۈزۈڭ؛ Space سەكرەش، Tab خەرىتە، Esc ۋاقىتلىق توختىتىش ئۈچۈن.",
+    who: "زېمىن تالىشىش، رەڭلىك ھەرىكەت ئويۇنلىرى ۋە ئۇيغۇرچە ئويۇن كۆرۈنمە يۈزىگە قىزىقىدىغانلار.",
+    steps: ["باشلاش ئېكرانىنى چېكىپ باش تىزىملىككە كىرىڭ، «ئويناش ئۇسۇلى» دىن قائىدىلەرنى كۆرۈڭ.", "«ئويناش» نى تاللاپ، مەيدان ۋە ۋاقىت كۆرۈنۈشىنى تاللاڭ.", "ئالدىڭىزدىكى زېمىننى بوياڭ، ئاندىن ئۆز سىياھىڭىزدا ئۈزۈپ سىياھنى تولۇقلاڭ."],
+    example: "بازىدىن يول ئېچىش ئۈچۈن ئالدىڭىزنى بوياڭ، Shift نى بېسىپ سىياھ ئىچىدە ئىلگىرىلەڭ. تامغا چىقماقچى بولسىڭىز، ئالدى بىلەن تامنى ئۆز رەڭگىڭىزگە بوياڭ.",
+    faq: [
+      { question: "غەلىبە قانداق بەلگىلىنىدۇ؟", answer: "مۇسابىقە ئاخىرىدا مەيداننىڭ كۆپرەك قىسمىنى ئۆز رەڭگىگە بويىغان گۇرۇپپا ئۇتىدۇ. شۇڭا زېمىن بوياشنى داۋاملاشتۇرۇش مۇھىم." },
+      { question: "سىياھنى قانداق تولۇقلايمەن؟", answer: "ئۆز گۇرۇپپىڭىزنىڭ سىياھىغا كىرىپ Shift نى بېسىپ تۇرۇڭ. ئۈزۈش جەريانىدا سىياھ تولۇقلىنىدۇ؛ رەقىب سىياھىدا بۇ ئۈنۈم بولمايدۇ." },
+    ],
+    en: {
+      what: "Seyah is a colorful 4-on-4 turf battle. Paint the arena in your team's ink; the team covering more ground at the end wins.",
+      why: "Opening routes, keeping territory and refilling ink all matter. Swimming through your own ink speeds you up, while enemy ink slows you down and causes damage.",
+      how: "On a computer, move with WASD and use the mouse to aim and shoot. Hold Shift to swim in your ink. Space jumps, Tab opens the map and Esc pauses the game.",
+      who: "Players who enjoy territory-based action and want a game interface in Uyghur.",
+      steps: ["Click through the start screen and open the how-to-play menu to read the rules.", "Choose Play, then select a stage and time-of-day setting.", "Paint a route ahead, then swim through your ink to move and refill."],
+      example: "Paint a path out of your base, then hold Shift to swim along it. To climb a wall, paint it in your team's color first.",
+      faq: [
+        { question: "How is the winner decided?", answer: "The team whose ink covers more of the arena at the end wins. Keep painting territory throughout the match." },
+        { question: "How do I refill ink?", answer: "Move into your team's ink and hold Shift. Swimming in your own ink refills it; enemy ink does not provide this benefit." },
+      ],
+    },
+    keywords: ["سىياھ", "زېمىن توپىلىڭى", "Seyah", "Uyghur turf battle"],
+  },
+  96: {
+    what: "سىياھ دولقۇنى — مەيدان، قورال-جابدۇق ۋە جەڭ قائىدىسىنى تاللىغىلى بولىدىغان سىياھ جېڭى. ھازىرقى باشلاش ئېكرانىدا زېمىن جېڭى ئالتەگە ئالتە گۇرۇپپا شەكلىدە كۆرسىتىلىدۇ.",
+    why: "زېمىن جېڭىدە ئۈچ مىنۇت ئىچىدە كۆپرەك يەرنى بوياش كېرەك. «مەركەزنى ئىگىلەش» ۋە «ئاخىرقى ئەترەت» قائىدىلىرىدە غەلىبە شەرتى باشقىچە بولغاچقا، باشلاشتىن بۇرۇن قائىدىنى كۆرۈڭ.",
+    how: "WASD ياكى يۆنىلىش كونۇپكىلىرى بىلەن مېڭىڭ، مائۇس بىلەن نىشانلاپ سول چېكىش بىلەن ئېتىڭ. Shift ئۆز سىياھىڭىزدا ئۈزۈش ۋە تولۇقلاش، Space سەكرەش، Tab نەتىجە تاختىسىنى كۆرۈش ئۈچۈن.",
+    who: "ئوخشىمىغان قورال ۋە جەڭ قائىدىلىرىنى سىناشنى ياقتۇرىدىغان، ئۇيغۇرچە رەڭلىك ھەرىكەت ئويۇنى ئىزدەۋاتقانلار.",
+    steps: ["«مەيدان تاللاش» ۋە «قورال-جابدۇق» ئارقىلىق تەييارلىق قىلىڭ.", "«قائىدە» دىن جەڭ ئۇسۇلىنى تەكشۈرۈڭ، ئاندىن «باشلاش» نى بېسىڭ.", "زېمىننى بوياپ ئالاھىدە ماھارەت ئۆلچىگۈچىنى تولدۇرۇڭ؛ تولغاندا F نى بېسىڭ."],
+    example: "زېمىن جېڭىدە ئوچۇق رايوننى بوياپ، ئۆز سىياھىڭىزدا ئۈزۈپ تولۇقلاڭ. Tab نى بېسىپ تۇرۇپ ئويۇنچىلارنىڭ بوياش نومۇرىنى كۆرۈڭ.",
+    faq: [
+      { question: "سىياھ دولقۇنىدا گۇرۇپپىدا قانچە ئويۇنچى بار؟", answer: "ھازىرقى باشلاش ئېكرانىدا زېمىن جېڭى 6 گە 6 دەپ كۆرسىتىلىدۇ. بۇ ئايرىم «سىياھ — زېمىن توپىلىڭى» ئويۇنىنىڭ 4 گە 4 شەكلىدىن پەرقلىنىدۇ." },
+      { question: "زېمىن جېڭى بىلەن مەركەزنى ئىگىلەشنىڭ پەرقى نېمە؟", answer: "زېمىن جېڭىدە ئۈچ مىنۇت ئاخىرىدا كۆپرەك يەرنى بويىغان گۇرۇپپا ئۇتىدۇ. مەركەزنى ئىگىلەشتە ئوتتۇرىدىكى بەلگىلەنگەن رايوننىڭ يېرىمىدىن كۆپىنى بوياپ نومۇر يىغىسىز؛ 100 نومۇرغا بىرىنچى يەتكەن گۇرۇپپا ئۇتىدۇ." },
+    ],
+    en: {
+      what: "Ink Wave, or Seyah Purkush, is an ink battle with a choice of arena, loadout and rules. Its current start screen lists Turf War as a 6-on-6 match.",
+      why: "In Turf War, cover more ground within three minutes. The zone-control and last-squad modes have different win conditions, so check the selected rules before starting.",
+      how: "Move with WASD or the arrow keys, aim with the mouse and left-click to fire. Hold Shift to swim and refill in your own ink. Space jumps; hold Tab to see the scoreboard.",
+      who: "Players looking for colorful action in Uyghur who enjoy trying different weapons and match rules.",
+      steps: ["Use the arena and loadout menus to prepare.", "Check the rules card for your match mode, then select Start.", "Paint territory to fill the special meter. Press F when the meter is full."],
+      example: "In Turf War, paint an open area and swim through your ink to refill. Hold Tab to compare players' painting scores.",
+      faq: [
+        { question: "How many players are on each team?", answer: "The current start screen lists Turf War as 6 versus 6. This differs from the separate Seyah — Turf Battle game's 4-on-4 format." },
+        { question: "How does Turf War differ from zone control?", answer: "Turf War rewards the team covering more ground after three minutes. In zone control, paint more than half of the marked central area to earn points; the first team to reach 100 wins." },
+      ],
+    },
+    keywords: ["سىياھ دولقۇنى", "Ink Wave", "Seyah Purkush", "Uyghur ink game"],
+  },
+  97: {
+    what: "ۋەتەنگە ساياھەت — قەدىمىي شەھەر بازىرى، مۇقام ھويلىسى، بېكەت ۋە ئۈزۈمزارلارنى سەيلە قىلىدىغان ئۈچ ئۆلچەملىك مۇھىت. پىيادە ۋە ھاۋادىن سەيلە قىلىش ئىمكانىيىتى بار.",
+    why: "جايلار تىزىملىكى ئارقىلىق مەنزىرىلەر ئارىسىدا تېز يۆتكىلىپ، كوچا ۋە ھويلىلارنى ئوخشىمىغان نۇقتىدىن كۆرەلەيسىز. كۆرۈنۈش سۈپىتىنى قۇرۇلمىڭىزغا ماسلاشتۇرغىلى بولىدۇ.",
+    how: "WASD بىلەن مېڭىڭ، مائۇس بىلەن قاراڭ، Shift بىلەن يۈگۈرۈڭ، Space بىلەن سەكرەڭ. F ھاۋادىن سەيلە قىلىشنى ئالماشتۇرىدۇ، 1–9 كونۇپكىلىرى جايلارغا يۆتكەيدۇ.",
+    who: "ئۇيغۇرچە مەدەنىيەت مۇھىتىنى سەيلە قىلىشنى، بىناكارلىق ۋە مەنزىرىلەرنى تاماشا قىلىشنى ياقتۇرىدىغانلار.",
+    steps: ["مەنزىرە تەييار بولغاندا «ساياھەتنى باشلاش» نى بېسىڭ.", "بارىدىغان جاينى تىزىملىكتىن تاللاڭ ياكى 1–9 كونۇپكىلىرىنى ئىشلىتىڭ.", "F بىلەن ھاۋادىن كۆرۈپ بېقىڭ. ھەرىكەت ئاستا بولسا، كۆرۈنۈش سۈپىتىنى ئوتتۇرا ياكى تۆۋەنگە چۈشۈرۈڭ."],
+    example: "2 نى بېسىپ مۇقام ھويلىسىغا بېرىڭ، ئاندىن 5 بىلەن ئۈزۈمزار ۋە تۇرپان مۇنارىنى كۆرۈڭ. M بىلەن مۇزىكىنى ئېچىپ-تاقىغىلى بولىدۇ.",
+    faq: [
+      { question: "جايلار ئارىسىدا قانداق تېز يۆتكىلىمەن؟", answer: "بارىدىغان جاينى تاللاش تىزىملىكىنى ياكى 1–9 كونۇپكىلىرىنى ئىشلىتىڭ. تىزىملىكتە بازار، مۇقام ھويلىسى، بېكەت، ئۈزۈمزار ۋە باشقا جايلار بار." },
+      { question: "ئويۇن ئاستا ئىشلىسە نېمە قىلىمەن؟", answer: "«كۆرۈنۈش سۈپىتى» تىزىملىكىدىن ئوتتۇرا ياكى تۆۋەن سۈپەتنى تاللاڭ. بۇ تاللاشلار مەنزىرىنى سىزىش يۈكىنى ئازايتىش ئۈچۈن تەمىنلەنگەن." },
+    ],
+    en: {
+      what: "Ziyaret, Journey to the Homeland, is a 3D environment with an old-town bazaar, a Muqam courtyard, a station and vineyards. Explore on foot or from the air.",
+      why: "The destination menu lets you move between landmarks and view streets and courtyards from different angles. Graphics quality can be adjusted for your device.",
+      how: "Use WASD to walk, the mouse to look, Shift to run and Space to jump. Press F to toggle the aerial tour, or use keys 1–9 to move between destinations.",
+      who: "Visitors interested in Uyghur cultural settings, architecture and relaxed virtual exploration.",
+      steps: ["Wait for the scene to be ready, then select the start-tour button.", "Choose a destination from the menu or use keys 1–9.", "Try the aerial view with F. If movement is slow, select medium or low graphics quality."],
+      example: "Press 2 to visit the Muqam courtyard, then 5 to see the vineyards and Turpan tower. Use M to toggle the music.",
+      faq: [
+        { question: "How do I move quickly between landmarks?", answer: "Use the destination menu or keys 1–9. The menu includes the bazaar, Muqam courtyard, station, vineyards and other locations." },
+        { question: "What can I try if the scene runs slowly?", answer: "Choose medium or low in the graphics-quality menu. These options are provided to reduce the work needed to draw the scene." },
+      ],
+    },
+    keywords: ["ۋەتەنگە ساياھەت", "Ziyaret", "Journey to the Homeland", "Uyghur virtual tour"],
   },
 });

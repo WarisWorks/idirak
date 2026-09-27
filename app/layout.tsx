@@ -7,7 +7,6 @@ import {
   AUTHOR_URL,
   SITE_DESCRIPTION,
   SITE_DOMAIN,
-  SITE_KEYWORDS,
   SITE_NAME,
   SITE_TITLE,
   SITE_URL,
@@ -22,7 +21,6 @@ export const metadata: Metadata = {
     template: "%s | Idirak",
   },
   description: SITE_DESCRIPTION,
-  keywords: SITE_KEYWORDS,
   authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
   creator: AUTHOR_NAME,
   publisher: SITE_NAME,
@@ -100,11 +98,17 @@ export default async function RootLayout({
       : langCookie === "en"
         ? "en"
         : "uy";
+  // Set by the proxy only on single-language pages (lib/i18n/routes.ts).
+  const pageLanguageHeader = requestHeaders.get("x-idirak-page-language");
+  const pageLanguage: Language =
+    pageLanguageHeader === "en" || pageLanguageHeader === "uy"
+      ? pageLanguageHeader
+      : initialLanguage;
 
   return (
     <html
-      lang={initialLanguage === "uy" ? "ug" : "en"}
-      dir={initialLanguage === "uy" ? "rtl" : "ltr"}
+      lang={pageLanguage === "uy" ? "ug" : "en"}
+      dir={pageLanguage === "uy" ? "rtl" : "ltr"}
       suppressHydrationWarning
     >
       <head>

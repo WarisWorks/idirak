@@ -14,7 +14,8 @@ import {
   CATEGORY_BASE_PATH,
 } from "@/lib/categories";
 import { ogCardVersion } from "@/lib/og-card-version";
-import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
+import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
+import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -29,7 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getCategory(slug);
   if (!category) return {};
 
-  const title = `${category.label.en} Tools — ${category.label.uy} | Idirak`;
+  const categoryTitle = category.slug === "games"
+    ? "Uyghur Games"
+    : category.slug === "tools"
+      ? "Uyghur Tools"
+      : `${category.label.en} Tools`;
+  const title = `${categoryTitle} — ${category.label.uy}`;
+  const socialTitle = `${title} | Idirak`;
   const description = `${describeCategory(category, "en")} ${describeCategory(category, "uy")}`;
   const url = absoluteUrl(category.path);
 
@@ -68,10 +75,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: {
       index: true,
       follow: true,
-      googleBot: { index: true, follow: true, "max-snippet": -1 },
+      googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url,
       siteName: "Idirak",
@@ -80,7 +87,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [image],
     },
@@ -141,11 +148,11 @@ export default async function CategoryPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
       />
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
@@ -171,6 +178,23 @@ export default async function CategoryPage({ params }: Props) {
           <p className="mt-2 max-w-2xl text-n-3" dir="rtl" lang="ug">
             {describeCategory(category, "uy")}
           </p>
+
+          {category.slug === "ai" && (
+            <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-color-1">
+              <Link href={UYGHUR_AI_HUB_PATHS.en} hrefLang="en" className="hover:underline">
+                Uyghur AI guide and FAQ
+              </Link>
+              <Link
+                href={UYGHUR_AI_HUB_PATHS.uy}
+                hrefLang="ug"
+                lang="ug"
+                dir="rtl"
+                className="hover:underline"
+              >
+                سۈنئىي ئىدراك قوللانمىسى
+              </Link>
+            </p>
+          )}
 
           <div className="mt-10">
             <CategoryProjectGrid slug={category.slug} />

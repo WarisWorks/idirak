@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-09-09T15:47:33.290Z",
-  "total": 91,
-  "healthy": 91,
+  "checkedAt": "2026-09-27T04:35:18.897Z",
+  "total": 97,
+  "healthy": 97,
   "projects": {
     "ai": {
       "ok": true,
@@ -100,7 +100,7 @@
       "status": 200,
       "captureStatus": "ok",
       "shotUpdated": true,
-      "shot": "/shots/bulbulbagh.jpg"
+      "shot": "/shots/bulbulbagh.jpg?v=20260927"
     },
     "calendar": {
       "ok": true,
@@ -307,6 +307,13 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "mergen": {
+      "ok": true,
+      "status": 200,
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shot": "/shots/mergen.jpg"
+    },
     "meydan": {
       "ok": true,
       "status": 200,
@@ -340,6 +347,13 @@
       "ok": true,
       "status": 200,
       "shot": "/shots/munber.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "muqam": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/muqam.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -479,6 +493,20 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "seyah": {
+      "ok": true,
+      "status": 200,
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shot": "/shots/seyah.jpg"
+    },
+    "seyah-purkush": {
+      "ok": true,
+      "status": 200,
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shot": "/shots/seyah-purkush.jpg"
+    },
     "sizma": {
       "ok": true,
       "status": 200,
@@ -577,6 +605,13 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "welspit": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/welspit.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
     "weten": {
       "ok": true,
       "status": 200,
@@ -646,6 +681,13 @@
       "shot": "/shots/zerre.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
+    },
+    "ziyaret": {
+      "ok": true,
+      "status": 200,
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shot": "/shots/ziyaret.jpg"
     }
   }
 }

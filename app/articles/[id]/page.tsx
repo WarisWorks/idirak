@@ -154,7 +154,6 @@ export default async function ArticlePage({ params }: Props) {
     url: absoluteUrl(`/articles/${article.id}`),
     inLanguage: "ug",
     datePublished: `${article.date}-01`,
-    dateModified: `${article.date}-01`,
     articleSection: article.category.en,
     keywords: article.keywords ?? undefined,
     author: [

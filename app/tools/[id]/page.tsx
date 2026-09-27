@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { tools } from "@/lib/constants";
-import { getCategoryLabel } from "@/lib/categories";
+import { CATEGORY_BASE_PATH, TOOLS_INDEX_PATH, getCategoryLabel } from "@/lib/categories";
+import { projectRegistry } from "@/lib/project-registry";
+import { getProjectShot } from "@/lib/project-health";
 import {
   DEFAULT_HOMEPAGE_URL,
   absoluteUrl,
-  faqPageJsonLd,
   serializeJsonLd,
 } from "@/lib/seo";
 import { toolGuides } from "@/lib/tools/content";
@@ -75,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: {
       index: true,
       follow: true,
-      googleBot: { index: true, follow: true, "max-snippet": -1 },
+      googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
     },
     // `images` is deliberately omitted from both blocks: opengraph-image.tsx in
     // this directory supplies a per-project picture for og:image and
@@ -136,8 +137,11 @@ export default async function ToolPage({ params }: Props) {
     .map(serialize);
 
   const toolData = serialize(tool);
+  const project = projectRegistry.find((entry) => entry.id === tool.id);
+  const shot = project ? getProjectShot(project.slug) : undefined;
+  const directoryUrl = absoluteUrl(`/tools/${id}`);
+  const categoryLabel = getCategoryLabel(tool.category.key, tool.category.label);
   const guide = toolGuides[tool.id] ?? null;
-  const faq = guide?.faq ?? [];
 
   // Resolved here rather than in the client component so the links are in the
   // server-rendered HTML, which is the only version a crawler reads.
@@ -148,12 +152,15 @@ export default async function ToolPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": `${tool.url}#application`,
     name: tool.name.en,
     alternateName: tool.name.uy,
     description: tool.description.en,
     url: tool.url,
-    applicationCategory: getCategoryLabel(tool.category.key, tool.category.label)
-      .en,
+    mainEntityOfPage: { "@type": "WebPage", "@id": directoryUrl },
+    applicationCategory: tool.category.key === "games" ? "GameApplication" : categoryLabel.en,
+    image: shot ? absoluteUrl(shot) : undefined,
+    screenshot: shot ? absoluteUrl(shot) : undefined,
     operatingSystem: "Web",
     inLanguage: ["ug", "en"],
     keywords: guide?.keywords ? [...guide.keywords] : undefined,
@@ -184,20 +191,22 @@ export default async function ToolPage({ params }: Props) {
         "@type": "ListItem",
         position: 2,
         name: "Tools",
-        item: `${DEFAULT_HOMEPAGE_URL}#products`,
+        item: absoluteUrl(TOOLS_INDEX_PATH),
       },
       {
         "@type": "ListItem",
         position: 3,
+        name: categoryLabel.en,
+        item: absoluteUrl(`${CATEGORY_BASE_PATH}/${tool.category.key}`),
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
         name: tool.name.en,
-        item: absoluteUrl(`/tools/${id}`),
+        item: directoryUrl,
       },
     ],
   };
-
-  // Only tools whose guide carries FAQ entries publish FAQ markup, and those are
-  // exactly the tools whose page renders them.
-  const faqLd = faqPageJsonLd(absoluteUrl(`/tools/${id}`), faq);
 
   return (
     <>
@@ -209,12 +218,6 @@ export default async function ToolPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
       />
-      {faqLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
-        />
-      ) : null}
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
         <main>
@@ -223,6 +226,7 @@ export default async function ToolPage({ params }: Props) {
             related={related}
             guide={guide}
             relatedArticles={relatedArticles}
+            shot={shot}
           />
         </main>
         <Footer />

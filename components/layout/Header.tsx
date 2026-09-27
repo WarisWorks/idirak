@@ -23,7 +23,8 @@ import { projectUrl } from "@/lib/project-registry";
 const navigation = {
   uy: [
     { title: "خىزمەت بوشلۇقى", url: "/workspace" },
-    { title: "مەھسۇلاتلار", url: "#products" },
+    { title: "قوراللار", url: "#products" },
+    { title: "ئويۇنلار", url: "/tools/category/games" },
     { title: "ئاساسلىق تۈرلەر", url: "#integrations" },
     { title: "مودېللار", url: "#models" },
     { title: "ئاچقۇچىلار", url: "#ecosystem" },
@@ -33,7 +34,8 @@ const navigation = {
   ],
   en: [
     { title: "Workspace", url: "/workspace" },
-    { title: "Products", url: "#products" },
+    { title: "Tools", url: "#products" },
+    { title: "Games", url: "/tools/category/games" },
     { title: "Core projects", url: "#integrations" },
     { title: "Models", url: "#models" },
     { title: "Developers", url: "#ecosystem" },
@@ -155,7 +157,7 @@ export default function Header() {
               <Link
                 key={item.url}
                 href={hrefFor(item.url)}
-                className="v2-nav-link"
+                className={`v2-nav-link ${["/workspace", "#products", "/tools/category/games", "/articles"].includes(item.url) ? "" : "v2-nav-secondary"}`}
               >
                 {item.title}
               </Link>

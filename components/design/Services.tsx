@@ -2,23 +2,9 @@
 
 import { useMemo } from "react";
 import Image from "next/image";
-import { brainwaveWhiteSymbol, gradient, play } from "@/lib/constants";
+import { brainwaveWhiteSymbol } from "@/lib/constants";
 import ChatBubbleWing from "@/components/svg/ChatBubbleWing";
 import { useLanguage } from "@/lib/i18n/context";
-
-export const Gradient: React.FC = () => {
-  return (
-    <div className="absolute top-0 -left-[10rem] w-[56.625rem] h-[56.625rem] opacity-50 mix-blend-color-dodge pointer-events-none">
-      <Image
-        className="absolute top-1/2 left-1/2 w-[79.5625rem] max-w-[79.5625rem] h-[88.5625rem] -translate-x-1/2 -translate-y-1/2"
-        src={gradient}
-        width={1417}
-        height={1417}
-        alt="Gradient"
-      />
-    </div>
-  );
-};
 
 const photoMessages = {
   uy: "بۇ رەسىمنى سۈزۈكلەشتۈر",
@@ -93,24 +79,6 @@ export const VideoChatMessage: React.FC = () => {
         className="absolute right-full bottom-0 -scale-x-100"
         pathClassName="fill-n-6"
       />
-    </div>
-  );
-};
-
-export const VideoBar: React.FC = () => {
-  return (
-    <div className="absolute inset-x-0 bottom-0 z-[4] flex w-full items-center p-4 sm:p-6">
-      <Image
-        src={play}
-        width={24}
-        height={24}
-        alt="Play"
-        className="object-contain mr-3"
-      />
-
-      <div className="flex-1 bg-[#D9D9D9]">
-        <div className="w-1/2 h-0.5 bg-color-1"></div>
-      </div>
     </div>
   );
 };

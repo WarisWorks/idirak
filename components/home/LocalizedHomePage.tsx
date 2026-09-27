@@ -15,6 +15,8 @@ import Roadmap from "@/components/sections/Roadmap";
 import Stats from "@/components/sections/Stats";
 import Testimonials from "@/components/sections/Testimonials";
 import Newsletter from "@/components/sections/Newsletter";
+import HomeFaq from "@/components/sections/HomeFaq";
+import { getHomeFaq } from "@/lib/home-faq";
 import BackToTop from "@/components/ui/BackToTop";
 import KeyboardShortcuts from "@/components/ui/KeyboardShortcuts";
 import ServiceWorkerRegister from "@/components/ui/ServiceWorkerRegister";
@@ -34,6 +36,7 @@ import {
   SITE_WWW_URL,
   WEBSITE_ID,
   absoluteUrl,
+  faqPageJsonLd,
   localizedHomeUrl,
   serializeJsonLd,
 } from "@/lib/seo";
@@ -52,10 +55,20 @@ const organizationJsonLd = {
   identifier: [SITE_DOMAIN, SITE_WWW_URL],
   logo: {
     "@type": "ImageObject",
-    url: absoluteUrl("/og-image.svg"),
+    url: absoluteUrl("/og-image.png"),
   },
-  image: [absoluteUrl("/og-image.svg")],
-  knowsAbout: ["Uyghur AI", "translation", "voice recognition", "OCR", "AI tools"],
+  image: [absoluteUrl("/og-image.png")],
+  knowsAbout: [
+    "Uyghur AI",
+    "سۈنئىي ئىدراك",
+    "Artificial intelligence",
+    "Uyghur language",
+    "Natural language processing",
+    "Speech recognition",
+    "Text-to-speech",
+    "Optical character recognition",
+    "Machine translation",
+  ],
   sameAs: SITE_SOCIALS,
 };
 
@@ -90,97 +103,9 @@ const createWebPageJsonLd = (pageUrl: string, locale: "en" | "ug") => ({
   },
   primaryImageOfPage: {
     "@type": "ImageObject",
-    url: absoluteUrl("/og-image.svg"),
+    url: absoluteUrl("/og-image.png"),
   },
 });
-
-const createCollectionPageJsonLd = (
-  pageUrl: string,
-  locale: "en" | "ug",
-) => ({
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": `${pageUrl}#tool-collection`,
-  name: "Idirak AI Tools",
-  description: "Collection of Uyghur AI tools and services",
-  url: pageUrl,
-  inLanguage: locale,
-  isPartOf: {
-    "@id": WEBSITE_ID,
-  },
-  about: {
-    "@id": ORGANIZATION_ID,
-  },
-  mainEntity: {
-    "@type": "ItemList",
-    itemListElement: tools.slice(0, 10).map((tool, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "SoftwareApplication",
-        name: tool.name.en,
-        alternateName: tool.name.uy,
-        description: tool.description.en,
-        url: tool.url,
-        applicationCategory: tool.category.label.en,
-        operatingSystem: "Web browser",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
-      },
-    })),
-  },
-});
-
-// FAQPage schema for common questions
-const faqPageJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Idirak دېگەن نېمە؟",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Idirak (ئىدراك) بولسا ئۇيغۇرچە سۈنئىي ئىدراك پلاتفورمىسى بولۇپ، تەرجىمە، OCR، ئاۋاز تونۇش، تېكىست-ئاۋاز، سۈنئىي ئىدراك پاراڭ، رەسىم ھاسىل قىلىش قاتارلىق 60 دىن ئارتۇق ھەقسىز قورال تەمىنلەيدۇ.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is Idirak?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Idirak (ئىدراك) is the official Uyghur AI platform offering 60+ free tools including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources for the Uyghur language community.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is Idirak free to use?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, all Idirak tools are completely free to use. Our mission is to preserve and promote the Uyghur language through accessible AI technology.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What languages does Idirak support?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Idirak primarily supports Uyghur (Arabic script), with translation capabilities to/from English, Chinese, Japanese, Turkish, and many other languages.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Who created Idirak?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Idirak was created by Waris Ruzi, a full-stack developer and AI specialist dedicated to Uyghur language technology.",
-      },
-    },
-  ],
-};
 
 // Person schema for the creator
 const personJsonLd = {
@@ -217,12 +142,11 @@ export default function LocalizedHomePage({
 }) {
   const pageUrl = localizedHomeUrl(locale);
   const webPageJsonLd = createWebPageJsonLd(pageUrl, locale);
-  const collectionPageJsonLd = createCollectionPageJsonLd(pageUrl, locale);
-  const localizedFaqPageJsonLd = {
-    ...faqPageJsonLd,
-    "@id": `${pageUrl}#faq`,
-    inLanguage: locale,
-  };
+  const localizedFaqPageJsonLd = faqPageJsonLd(
+    pageUrl,
+    getHomeFaq(locale === "ug" ? "uy" : "en", tools.length),
+    locale,
+  );
   const breadcrumbJsonLd = createBreadcrumbJsonLd(pageUrl);
 
   return (
@@ -247,10 +171,6 @@ export default function LocalizedHomePage({
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionPageJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(localizedFaqPageJsonLd) }}
       />
       <script
@@ -267,6 +187,7 @@ export default function LocalizedHomePage({
 
         <main>
           <Hero />
+          <Projects />
           <AIEcosystem />
           <Benefits />
           <AIModels />
@@ -276,11 +197,11 @@ export default function LocalizedHomePage({
           <div id="research">
             <AIVideos />
           </div>
-          <Projects />
           <Games />
           <ChromeExtensions />
           <Pricing />
           <Roadmap />
+          <HomeFaq projectCount={tools.length} />
           <div id="community">
             <Testimonials />
             <Newsletter projectCount={tools.length} />

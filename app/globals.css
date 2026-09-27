@@ -894,6 +894,12 @@ main > div[id] {
   animation: v2-dialog-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Keep the third-party support overlay from covering modal controls. */
+body:has(.v2-mobile-nav-open, .v2-search-backdrop)
+  :is(.floatingchat-container-wrap, .floatingchat-container-wrap-mobi, div[id^="kofi-widget-overlay-"]) {
+  display: none !important;
+}
+
 .v2-search-input-wrap {
   display: flex;
   align-items: center;
@@ -1892,9 +1898,26 @@ blockquote,
     height: 2.5rem;
     border-radius: 0.85rem;
   }
+
+  .v2-desktop-header-control:not(.v2-header-zaman) {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2-desktop-nav {
+    display: flex !important;
+  }
+
+  .v2-nav-secondary {
+    display: none;
+  }
 }
 
 @media (min-width: 1536px) {
+  .v2-nav-secondary {
+    display: inline-flex;
+  }
   .v2-header-inner {
     height: 5rem;
   }

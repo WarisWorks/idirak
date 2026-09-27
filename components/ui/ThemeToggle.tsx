@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
@@ -18,24 +18,31 @@ function getActiveTheme(): Theme {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
+function subscribeTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+
+const getServerTheme = (): Theme => "dark";
+
 export default function ThemeToggle({
   className = "",
   showLabel = false,
   labels = { light: "Light mode", dark: "Dark mode" },
 }: ThemeToggleProps) {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  useEffect(() => {
-    setTheme(getActiveTheme());
-  }, []);
+  const theme = useSyncExternalStore(subscribeTheme, getActiveTheme, getServerTheme);
 
   const nextTheme: Theme = theme === "dark" ? "light" : "dark";
 
   const toggleTheme = () => {
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
     document.documentElement.style.colorScheme = nextTheme;
-    window.localStorage.setItem("idirak-theme", nextTheme);
-    setTheme(nextTheme);
+    try {
+      window.localStorage.setItem("idirak-theme", nextTheme);
+    } catch {
+      // The theme still works when the browser disallows persistent storage.
+    }
   };
 
   return (

@@ -9,19 +9,19 @@ import {
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
 import { projectRegistry } from "@/lib/project-registry";
-import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
+import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
 
 const TITLE = "Browse Idirak Tools by Category | ئىدراك قوراللىرى";
 const DESCRIPTION = `All ${projectRegistry.length} Idirak tools, grouped into ${categoryRegistry.length} categories — AI, language, education, design, games and more. Free for the Uyghur language community.`;
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: absoluteUrl(CATEGORY_BASE_PATH) },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-snippet": -1 },
+    googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
   },
   openGraph: {
     title: TITLE,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: absoluteUrl("/og-image.svg"),
+        url: absoluteUrl("/og-image.png"),
         width: 1200,
         height: 630,
         alt: "Idirak tool categories",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [absoluteUrl("/og-image.svg")],
+    images: [absoluteUrl("/og-image.png")],
   },
 };
 
@@ -75,7 +75,7 @@ export default function CategoryIndexPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionLd) }}
       />
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
