@@ -1,9 +1,19 @@
 # Project Progress
 
 ## Current Status
-Mergen is registered as tool 94, `بىخەتەر قايتىش ھەرىكىتى` / `Operation Safe Return`, and appears through the shared catalogue in the homepage Uyghur Games section, Tools directory, and Games category. The catalogue now contains 94 projects and 13 games. Existing Welspit, Muqam, Risale, and Classic Player entries remain intact. All 159 tests, TypeScript, targeted lint, and prebuild checks pass; the English/Uyghur Games links and tool-detail page were verified on the local development server. This session has not deployed the Mergen changes. Five existing full-lint errors remain outside these changes.
+The local catalogue contains 97 projects and 16 games, including Seyah, Seyah Purkush, and Ziyaret. Those sites and Mergen have optimized previews, and Bulbulbagh uses the supplied replacement with a versioned URL. Local SEO now includes crawlable internal Details links, clearer category metadata, visible bilingual FAQs matching their structured data, and screenshot/breadcrumb improvements on tool pages. All 163 tests, TypeScript, targeted ESLint, prebuild checks, and the Webpack production build pass. The rendered-page audit passes against the local production build for both languages, all 97 directory links, all 22 categories, representative details, and the 168-URL sitemap. A live release check on 2026-09-27 found production still serving 94 tools, a 165-URL sitemap, and the older SEO implementation; `/tools/95`–`/tools/97` return 404. The latest changes remain uncommitted locally. Search Console's existing `https://www.idirak.com/` property reports 148 indexed pages (report updated September 21) and a successful sitemap read on September 25. Five previously recorded full-lint errors remain outside this work.
 
 ## Completed
+- Checked the public release and signed-in Search Console on September 27. Confirmed the main site opens, identified the older deployed catalogue/SEO version, and verified the correct `www` property's sitemap and indexing reports; see `docs/reviews/2026-09-27/seo-release-check.md`.
+- Added crawlable internal Details links to shared directory cards while preserving external launch links; disabled detail prefetching for the full catalogue.
+- Corrected duplicate title suffixes, improved five bilingual category introductions, used PNG index share images, and allowed large search image previews.
+- Added a visible bilingual homepage FAQ backed by the same data as its JSON-LD, replacing stale hidden questions and the partial homepage collection schema.
+- Added visible tool screenshots, matching application schema, and Home → Tools → Category → Tool breadcrumbs; allowed framework asset crawling and removed unsupported article modification dates.
+- Added `check:seo-pages` to validate real rendered HTML and four SEO regression tests; verified the production build and mobile English/Uyghur interactions.
+- Replaced Bulbulbagh's preview with the supplied screenshot and added captured previews for Seyah, Seyah Purkush, Ziyaret, and Mergen. All five are 640 × 400 JPEGs, totaling about 184 KB.
+- Registered all four missing previews and reconciled the health manifest to 97 entries. Versioned Bulbulbagh's image URL after the browser retained the old immutable-cached image.
+- Added Seyah (`Ink — Turf Battle`), Seyah Purkush (`Ink Wave`), and Ziyaret (`Journey to the Homeland`) as game tools 95–97, with source-backed bilingual descriptions, icons, new badges, and game-card themes.
+- Regenerated the 97-project catalogue and updated the newsletter catalogue-count assertion; verified all three destinations and 16 Games cards on both local language homepages.
 - Added Mergen (`https://mergen.idirak.com/`) as game tool ID 94 with its verified bilingual title, first-person 3D game description, crosshair icon, and green game-card theme.
 - Regenerated the 94-project catalogue and updated the newsletter catalogue-count assertion; verified 13 Games cards and the Mergen destination on both local language pages.
 - Converted the supplied 4442 × 2248 Welspit PNG into a centered 640 × 400, 60 KB JPEG preview and registered it in the health manifest.
@@ -43,11 +53,15 @@ Mergen is registered as tool 94, `بىخەتەر قايتىش ھەرىكىتى` 
 ## Known Issues
 - Hero audio/image controls are inactive; global search still advertises article search without indexing articles.
 - The directory appears far below promotional sections; full desktop navigation is hidden below 1536 pixels.
-- Full lint fails with five existing errors. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. Build warnings include inferred workspace root, 1009 redirects, and a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
+- Full lint has five previously recorded errors. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1058 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
 - The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- Share FAQ copy between visible content and JSON-LD, derive counts from the catalogue, and keep complete collection schemas on the unpaginated index/category pages.
+- Use ordinary internal links for tool discovery without prefetching all detail routes. Match screenshot and breadcrumb schema to the visible detail page.
+- Apply one crawler policy to public pages and rendering assets, excluding APIs. Omit article modification dates until the content source records real updates.
+- Registered Seyah, Seyah Purkush, and Ziyaret in the shared Games category so they appear in both the Tools directory and homepage Games section. Used each public site's title, metadata, and visible copy for names and descriptions; kept the two ink games as distinct entries.
 - Registered Mergen in the canonical `tools` array so all existing catalogue consumers inherit the new game. Omitted decorative title quotation marks to keep its Uyghur name within the existing social-card layout's verified 24-character limit.
 - Added Welspit only to the canonical `tools` array because the Tools directory, Games category, homepage Uyghur Games section, search, workspace, sitemap metadata, and newsletter catalogue all derive from it.
 - Used the linked page's title, `چۈشۈش — تەڭرى تاغ قىيا مۇسابىقىسى`, as the source for the bilingual `Descent` name and Tianshan cliff-racing description; its supplied image is center-cropped to the shared 16:10 preview ratio so the title and both riders remain visible.
@@ -64,9 +78,9 @@ Mergen is registered as tool 94, `بىخەتەر قايتىش ھەرىكىتى` 
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Release the Mergen catalogue update through the normal workflow and confirm the live Games cards in both languages.
-2. Connect or relabel the inactive hero controls and add articles to global search.
-3. Resolve the remaining lint errors and default Turbopack build issue.
+1. Commit and release the current catalogue, previews, and SEO changes through the normal workflow; production still serves the 94-tool version. Run `npm run check:seo-pages -- https://www.idirak.com` after release.
+2. Verify the sitemap and new game detail pages in Search Console after release, then use real indexing/query data to prioritize content work.
+3. Address the existing hero/search findings, full-lint errors, and default Turbopack build issue.
 
 ## Session History
 
@@ -677,3 +691,129 @@ Add `https://mergen.idirak.com/` to the Games section.
 
 **Next**
 - Release through the normal workflow and confirm Mergen in the live Games section in both languages.
+
+### 2026-09-27 — Seyah, Seyah Purkush, and Ziyaret
+
+**Goal**
+Add `https://seyah.idirak.com/`, `https://seyah-purkush.idirak.com/`, and `https://ziyaret.idirak.com/` to both Tools and Games.
+
+**Completed**
+- Inspected the shared catalogue, registry, Games section, project documentation, and relevant bundled Next.js guide.
+- Read all three public pages to verify their Uyghur titles and gameplay descriptions.
+- Added tool 95, `سىياھ — زېمىن توپىلىڭى` / `Ink — Turf Battle`; tool 96, `سىياھ دولقۇنى` / `Ink Wave`; and tool 97, `ۋەتەنگە ساياھەت` / `Journey to the Homeland`.
+- Added bilingual descriptions, ink/spray/map icons, new badges, and purple/cyan, orange/pink, and teal/gold game-card themes.
+- Regenerated `public/llms.txt` for 97 projects and 16 games, and updated the existing newsletter count assertion.
+- Verified all 159 tests, TypeScript, targeted ESLint, prebuild checks, and `git diff --check`.
+- Checked HTTP 200 responses and correct external links on `/en`, `/ug`, `/tools`, `/tools/category/games`, and `/tools/95` through `/tools/97`; verified 16 homepage game cards in each language, unique new links in the Tools index, and safe new-tab attributes.
+
+**Files Changed**
+- `lib/constants.ts`
+- `components/sections/Games.tsx`
+- `scripts/newsletter-rotation.test.mjs`
+- `public/llms.txt`
+- `PROGRESS.md`
+
+**Important Notes**
+- All existing IDs and catalogue ordering are preserved; the registry supplies search, workspace, category pages, tool details, metadata, and newsletter entries automatically.
+- No screenshots were added; the Tools cards use the existing icon fallback.
+- The pre-existing untracked `public/shots/mimar-hero.jpg` was left untouched.
+- No full production build or deployment was performed in this session.
+
+**Next**
+- Release through the normal workflow and confirm the three new cards in the live Tools and Games sections.
+
+### 2026-09-27 — Game preview images
+
+**Goal**
+Replace Bulbulbagh's preview with the supplied image and add screenshots for the three new links; also fill Mergen's missing preview shown in the user's directory screenshot.
+
+**Completed**
+- Located and visually matched the supplied 4452 × 2274 Bulbulbagh screenshot, then cropped it to the shared 16:10 format while preserving its architecture and title.
+- Captured fully rendered title/menu screens from Seyah, Seyah Purkush, Ziyaret, and Mergen using the Browser skill.
+- Saved all five previews as optimized 640 × 400 JPEGs (about 11–57 KB each; 184 KB combined).
+- Registered the four missing screenshots in `public/project-health.json`; preserved all unrelated entries and updated the manifest totals to 97.
+- Confirmed all five external pages respond HTTP 200.
+- Verified all 159 tests, TypeScript, prebuild checks, JPEG formats/dimensions, file sizes, manifest ordering/counts, and `git diff --check`.
+- Verified the five images load at their correct card destinations and visually reviewed the local Games category page.
+
+**Files Changed**
+- `public/shots/bulbulbagh.jpg`
+- `public/shots/seyah.jpg` (new)
+- `public/shots/seyah-purkush.jpg` (new)
+- `public/shots/ziyaret.jpg` (new)
+- `public/shots/mergen.jpg` (new)
+- `public/project-health.json`
+- `PROGRESS.md`
+
+**Important Notes**
+- Static images receive one-year immutable cache headers in `next.config.ts`. Replacing Bulbulbagh's file alone left its previous screenshot visible even after a reload; `/shots/bulbulbagh.jpg?v=20260927` reliably loads the supplied replacement. Use a new version when replacing a previously cached manual preview.
+- The existing shared directory cards display these images automatically; no component or layout changes were needed.
+- The original supplied screenshot and the unrelated untracked `public/shots/mimar-hero.jpg` were left untouched.
+- No production build or deployment was performed.
+
+**Next**
+- Release the catalogue and preview images together, then confirm the updated live cards.
+
+### 2026-09-27 — SEO discovery and metadata improvements
+
+**Goal**
+Strengthen search discovery and page metadata while preserving the existing bilingual site and catalogue.
+
+**Completed**
+- Audited rendered metadata, internal links, crawler rules, sitemap dates, and structured data using the bundled Next.js documentation and official Google guidance.
+- Added internal Details links to shared directory cards. The Tools index now exposes links to all 97 detail pages in server-rendered HTML; each category exposes its corresponding entries.
+- Removed duplicate brand suffixes from directory/category titles, clarified Games/Tools titles, wrote five category introductions in both languages, and replaced index SVG share images with the existing PNG.
+- Added registered screenshots to detail pages and application schema, and aligned visible/structured breadcrumbs with the canonical Tools index and category routes.
+- Added four visible FAQ answers in each language, sharing their source with FAQPage data and deriving project counts from the catalogue. Removed the previous hidden FAQ and partial ten-item homepage collection schema.
+- Kept public rendering assets crawlable, excluded APIs consistently for crawlers, and removed fabricated article modification dates.
+- Added four meaningful SEO regression tests and a reusable rendered-page audit command; refreshed the SEO guide and project memory.
+- Passed all 163 tests, TypeScript, targeted ESLint, prebuild checks, and `git diff --check`.
+- Completed the Webpack production build (298 generated routes), then passed `check:seo-pages` against that build on localhost:3001: bilingual homepages, 97 tool links, all 22 categories, six representative tool details, article metadata, robots, and 168 unique canonical sitemap URLs.
+- Visually checked the new FAQ and tool preview, verified the mobile Details navigation, and checked the English/Uyghur mobile layout and FAQ toggle without horizontal overflow. Restored the browser viewport afterward.
+
+**Files Changed**
+- `app/robots.ts`, `app/sitemap.ts`, `app/articles/[id]/page.tsx`
+- `app/tools/page.tsx`, `app/tools/category/page.tsx`, `app/tools/category/[slug]/page.tsx`
+- `app/tools/[id]/page.tsx`, `app/tools/[id]/ToolView.tsx`
+- `components/sections/ProjectGrid.tsx`, `components/sections/HomeFaq.tsx` (new)
+- `components/home/LocalizedHomePage.tsx`
+- `lib/categories.ts`, `lib/seo.ts`, `lib/home-faq.ts` (new)
+- `scripts/check-seo-pages.mjs` (new), `scripts/seo-content.test.mjs` (new), `scripts/page-anchors.test.mjs`
+- `package.json`, `README.md`, `SEO-OPTIMIZATION.md`, `PROJECT.md`, `PROGRESS.md`
+
+**Important Notes**
+- The Tools/category pages retain their complete CollectionPage data. Shared directory cards keep direct external launches and expose a separate internal Details link with prefetching disabled.
+- FAQ structured data now describes visible content; no search ranking, rich-result eligibility, or indexing status is inferred from these changes.
+- The production audit is available as `npm run check:seo-pages -- <origin>`. The temporary production server was stopped after validation; the existing development server was left running.
+- Browser evidence: `/private/tmp/idirak-seo-faq.jpg`, `/private/tmp/idirak-seo-tool.jpg`, and `/private/tmp/idirak-seo-mobile.jpg`.
+- Existing full-lint failures remain outside this task. The successful build still reports workspace-root, redirect-count, and Browserslist warnings.
+- No deployment was performed, and the unrelated untracked `public/shots/mimar-hero.jpg` was left untouched.
+
+**Next**
+- Release through the normal workflow, run the rendered-page audit on production, and inspect the sitemap/new game pages in Search Console.
+
+### 2026-09-27 — Live release and Search Console verification
+
+**Goal**
+Check the user's reported release and existing Google Search Console property.
+
+**Completed**
+- Confirmed the public homepages, Tools index, Games category, robots, and sitemap are reachable; verified the canonical root redirects.
+- Ran the live SEO audit, which detected the old robots rules, then checked individual pages and confirmed the 94-tool release remains live. The new `/tools/95`–`/tools/97` pages return 404, the visible FAQ and internal Details links are absent, and the sitemap contains 165 URLs rather than the local 168.
+- Verified the live catalogue's old title and missing internal links independently in the browser.
+- Opened the supplied signed-in Search Console property and switched to the existing canonical `www` property. Recorded 148 indexed pages, 78 excluded pages, and the exclusion breakdown from the September 21 report.
+- Confirmed `/sitemap.xml` has Success status, was last read September 25, and contains 165 discovered pages in Search Console.
+- Saved the audit findings and corrected project status to distinguish the validated local implementation from production.
+
+**Files Changed**
+- `docs/reviews/2026-09-27/seo-release-check.md` (new)
+- `PROGRESS.md`
+
+**Important Notes**
+- The latest implementation remains uncommitted locally on `main` at HEAD `0a87511`. No release, sitemap submission, or indexing request was performed during this check.
+- Use the existing `https://www.idirak.com/` Search Console property for the main site, or the verified `idirak.com` Domain property for all hosts; the supplied non-`www` prefix has a different reporting scope.
+- Search Console's reports predate this check and do not reflect the local changes. The production discrepancy was verified directly, independently of Google's reporting delay.
+- No application source was changed; this session required live checks rather than another local test/build run.
+
+**Next**
+- Commit and release the current changes, rerun the production SEO audit, then inspect the new detail URLs in Search Console.

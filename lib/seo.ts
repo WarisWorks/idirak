@@ -116,13 +116,14 @@ export function serializeJsonLd(data: unknown) {
 export function faqPageJsonLd(
   url: string,
   entries: readonly { question: string; answer: string }[],
+  language: "ug" | "en" = "ug",
 ) {
   if (!entries.length) return null;
 
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    inLanguage: "ug",
+    inLanguage: language,
     url,
     mainEntity: entries.map((entry) => ({
       "@type": "Question",

@@ -14,7 +14,7 @@ import {
   CATEGORY_BASE_PATH,
 } from "@/lib/categories";
 import { ogCardVersion } from "@/lib/og-card-version";
-import { DEFAULT_HOMEPAGE_URL, absoluteUrl } from "@/lib/seo";
+import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -29,7 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getCategory(slug);
   if (!category) return {};
 
-  const title = `${category.label.en} Tools — ${category.label.uy} | Idirak`;
+  const categoryTitle = category.slug === "games"
+    ? "Uyghur Games"
+    : category.slug === "tools"
+      ? "Uyghur Tools"
+      : `${category.label.en} Tools`;
+  const title = `${categoryTitle} — ${category.label.uy}`;
+  const socialTitle = `${title} | Idirak`;
   const description = `${describeCategory(category, "en")} ${describeCategory(category, "uy")}`;
   const url = absoluteUrl(category.path);
 
@@ -68,10 +74,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: {
       index: true,
       follow: true,
-      googleBot: { index: true, follow: true, "max-snippet": -1 },
+      googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url,
       siteName: "Idirak",
@@ -80,7 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [image],
     },
@@ -141,11 +147,11 @@ export default async function CategoryPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
       />
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />

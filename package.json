@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "validate:seo": "node scripts/validate-seo.mjs",
+    "check:seo-pages": "node scripts/check-seo-pages.mjs",
     "check:links": "node scripts/check-links.mjs",
     "shots": "node scripts/capture-shots.mjs",
     "test": "node --test scripts/*.test.mjs",

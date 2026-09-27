@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { loadTypeScript } from "./lib/load-typescript.mjs";
+
+const { getHomeFaq } = await loadTypeScript(new URL("../lib/home-faq.ts", import.meta.url));
+const { faqPageJsonLd, serializeJsonLd } = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
+
+test("homepage FAQ schema preserves the visible answers and language", () => {
+  for (const [language, locale] of [["uy", "ug"], ["en", "en"]]) {
+    const entries = getHomeFaq(language, 97);
+    const schema = faqPageJsonLd(`https://www.idirak.com/${locale}`, entries, locale);
+    assert.equal(schema.inLanguage, locale);
+    assert.deepEqual(schema.mainEntity.map((entry) => ({
+      question: entry.name, answer: entry.acceptedAnswer.text,
+    })), entries);
+    assert.equal(new Set(entries.map((entry) => entry.question)).size, entries.length);
+  }
+});
+
+test("homepage answers use the current catalogue size", () => {
+  for (const language of ["uy", "en"]) {
+    assert.match(getHomeFaq(language, 97)[0].answer, /\b97\b/);
+    assert.match(getHomeFaq(language, 103)[0].answer, /\b103\b/);
+    assert.doesNotMatch(getHomeFaq(language, 103)[0].answer, /\b97\b|60\+/);
+  }
+});
+
+test("existing Uyghur FAQs retain their default language and empty lists emit no schema", () => {
+  assert.equal(faqPageJsonLd("https://www.idirak.com/tools/7", [{ question: "نېمە؟", answer: "جاۋاب" }]).inLanguage, "ug");
+  assert.equal(faqPageJsonLd("https://www.idirak.com/tools/95", []), null);
+});
+
+test("JSON-LD escapes script boundaries while preserving content", () => {
+  const content = { name: '</script><script>alert("test")</script>', description: "ئۇيغۇرچە & English" };
+  const serialized = serializeJsonLd(content);
+  assert.ok(!serialized.includes("<"));
+  assert.deepEqual(JSON.parse(serialized), content);
+});

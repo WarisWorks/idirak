@@ -10,7 +10,6 @@ import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 
 interface ArticleSitemapData {
   id: string;
-  date: string;
 }
 
 const articles = articleIndex as ArticleSitemapData[];
@@ -107,7 +106,8 @@ const categoryPages: MetadataRoute.Sitemap = categoryRegistry.map(
 
 const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
   url: siteUrl(`/articles/${article.id}`),
-  lastModified: `${article.date}-01`,
+  // The index records a publication month, not a verified modification date.
+  // Omit lastModified until real content-update dates are available.
   changeFrequency: "monthly",
   priority: 0.7,
 }));

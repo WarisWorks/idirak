@@ -53,4 +53,15 @@ npm run typecheck
 npm run build
 ```
 
+With a local server running, verify rendered SEO metadata, crawlable directory
+links, visible FAQ content, robots rules, and the sitemap:
+
+```bash
+npm run check:seo-pages
+# Or check a production build running on a different port:
+npm run check:seo-pages -- http://localhost:3001
+```
+
+See `SEO-OPTIMIZATION.md` for the implementation and post-deployment checks.
+
 The Vercel schedule is configured in `vercel.json`. `CRON_SECRET` must be set in the Production environment before deployment so Vercel can authenticate its requests.

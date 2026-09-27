@@ -1,273 +1,70 @@
-# SEO Optimization Guide for Idirak.com
+# Idirak SEO
 
-## ✅ Already Implemented
+Updated 2026-09-27. This describes the repository implementation; deployment and search-engine indexing must be verified separately.
 
-### 1. **Article SEO Metadata** (Completed)
-- All 29 articles have complete SEO metadata
-- Structured data (JSON-LD) for Article schema
-- Breadcrumb navigation schema
-- Open Graph tags for social sharing
-- Twitter Card metadata
-- Canonical URLs
-- Proper meta descriptions and keywords
+## Implemented
 
-### 2. **Robots.txt** (Optimized)
-- ✅ Allows all major AI bots:
-  - OpenAI (GPTBot, ChatGPT)
-  - Anthropic (ClaudeBot)
-  - Perplexity (PerplexityBot)
-  - Google (Googlebot, Google-Extended)
-  - Apple (Applebot)
-  - Cohere, ByteDance, You.com
-- ✅ Sitemap reference included
-- ✅ Content-Signal metadata for AI training
+- Canonical origin: `https://www.idirak.com`. Existing redirects preserve legacy article and tool URLs.
+- English and Uyghur homepages use reciprocal `hreflang` links, self-canonicals, and the Uyghur homepage as `x-default`.
+- `/tools` lists all 97 projects. Every shared directory card has an ordinary HTML link to its internal detail page as well as its external launch link. Detail links disable automatic prefetching to preserve directory performance.
+- All 22 category pages have unique titles without duplicate brand suffixes. AI, Education, Games, Language, and Culture have specific bilingual introductions.
+- Tool details show the registered screenshot, describe the application with JSON-LD, and link through Home → Tools → Category → Tool in visible breadcrumbs and structured data.
+- The visible bilingual homepage FAQ and FAQPage data share `lib/home-faq.ts`. Counts derive from the catalogue. The previous invisible FAQ and partial ten-item homepage collection schema were removed.
+- Complete collection lists remain on the Tools index and category pages. JSON-LD uses the shared serializer to escape script boundaries.
+- Search and other crawlers can retrieve public pages, scripts, styles, and images. `/api/` is excluded from `robots.txt`; there is no blanket `/_next/` block.
+- The Tools and category indexes use the existing PNG social image. Individual tool/category pages retain their generated social cards. Directory routes permit large Google image previews.
+- The sitemap currently contains 168 canonical main-host URLs, including published articles, category pages, and active tool detail pages. It does not list standalone subdomain application URLs.
+- Article publication months are not reused as sitemap modification dates or `dateModified`. Add real modification dates only when the content source records them.
+- `public/llms.txt` is generated from the catalogue. It is a descriptive resource, not evidence of indexing or a ranking guarantee.
 
-### 3. **Main-host Sitemap** (Auto-Generated)
-- ✅ Includes all main pages
-- ✅ Includes all published articles (including VPN)
-- ✅ Includes only canonical `www.idirak.com` URLs
-- ✅ Keeps standalone subdomains in their own host-specific sitemap scope
-- ✅ Includes reciprocal `/en` and `/ug` hreflang alternates
-- ✅ Priority and change frequency metadata
+## Verification
 
-### 4. **Image Optimization** (Completed)
-- ✅ All article images converted to WebP (62% size reduction)
-- ✅ Better page load speed = better SEO ranking
-
----
-
-## 🚀 Additional Recommendations
-
-### 1. **Submit to Search Engines**
-
-#### Google Search Console
 ```bash
-1. Go to: https://search.google.com/search-console
-2. Add an `idirak.com` Domain property
-3. Verify ownership (DNS, HTML file, or meta tag)
-4. Submit sitemap: https://www.idirak.com/sitemap.xml
-5. Request indexing for VPN article: https://www.idirak.com/articles/vpn-virtual-private-network
+npm test
+npm run typecheck
+npm run prebuild
+npm run build -- --webpack
 ```
 
-#### Bing Webmaster Tools
+With the development or production server running:
+
 ```bash
-1. Go to: https://www.bing.com/webmasters
-2. Add site: idirak.com
-3. Submit sitemap
-4. Import from Google Search Console (faster setup)
+npm run check:seo-pages
+npm run check:seo-pages -- http://localhost:3001
 ```
 
-### 2. **AI Search Engine Optimization**
+The rendered-page check verifies:
 
-#### Perplexity
-- Your site is already crawlable via PerplexityBot
-- Ensure articles have clear, factual content
-- Use structured headings (H1, H2, H3)
-- ✅ VPN article already has excellent structure
+- HTTP 200 responses, canonical URLs, descriptions, one H1, and indexable metadata.
+- English/Uyghur language alternates and FAQ answers present in the HTML body.
+- Links to every catalogue detail page from `/tools` and its category.
+- Six representative tool pages, including the new games, with correct schema destinations, screenshots, and breadcrumbs.
+- A representative article, robots asset access, and unique canonical sitemap URLs.
 
-#### ChatGPT/OpenAI
-- GPTBot is already allowed
-- Content is indexed for ChatGPT search
-- Focus on comprehensive, accurate information
-- ✅ Your articles are detailed and well-structured
+It does not measure rankings, Core Web Vitals on real devices, or Google/Bing indexing status.
 
-#### Claude (Anthropic)
-- ClaudeBot is crawling your site
-- Ensure content is accessible and well-formatted
-- ✅ Already optimized
+## After deployment
 
-### 3. **Keyword Optimization**
+1. Run `npm run check:seo-pages -- https://www.idirak.com` against the released site.
+2. Use the existing Google Search Console property to submit or verify `https://www.idirak.com/sitemap.xml`. Inspect `/tools`, `/tools/category/games`, and the new `/tools/95`, `/tools/96`, and `/tools/97` pages. Check Google's rendered HTML and selected canonical.
+3. Submit the sitemap in Bing Webmaster Tools if the site is registered there.
+4. Check a representative detail page in Google's Rich Results Test and Schema.org's validator. Structured data does not guarantee a rich result; do not add invented reviews or ratings to satisfy a validator.
+5. Review indexing, impressions, clicks, and mobile performance after the engines recrawl the release. Crawl permission alone does not prove any search or AI service has indexed the site.
 
-#### Current Keywords for VPN Article:
-```
-VPN, Virtual Private Network, بىخەتەرلىك (security),
-Privacy, Encryption, تور بىخەتەرلىكى (network security),
-WireGuard, OpenVPN, شىفىرلاش (encryption),
-ئۇيغۇرچە VPN قوللانمىسى (Uyghur VPN guide)
-```
+Standalone games and tools require their own canonical metadata and crawlable content on their respective hosts. This repository improves their discovery through Idirak; it cannot change those applications' SEO directly.
 
-#### Add Long-tail Keywords:
-- "VPN نېمە ئىكەنلىكى" (what is VPN)
-- "VPN قانداق ئىشلىتىش" (how to use VPN)
-- "ئەڭ ياخشى VPN" (best VPN)
-- "بەپۇل VPN" (free VPN)
-- "Uyghur VPN tutorial"
-- "VPN for privacy Uyghur"
+## Content priorities
 
-### 4. **Internal Linking Strategy**
+- Add useful, verified tool guides covering purpose, controls, supported devices, and limitations. Extend `lib/tools/content.ts` only when the product behavior has been checked.
+- Keep the category introductions and project descriptions accurate as products change.
+- Maintain links between relevant articles and tools through `lib/tools/related.ts`.
+- Record trustworthy article update dates at the content source before publishing modification dates.
+- Use Search Console query and landing-page data to choose future content work; do not infer rankings from metadata alone.
 
-Create relevant internal links between articles:
-- Link VPN article to cloud articles (AWS, Azure, GCP)
-- Link to security-related articles (Docker security, etc.)
-- Link from main pages to VPN article
+## References
 
-### 5. **External Backlinks**
-
-Build authority by:
-- Share articles on social media (Twitter, LinkedIn)
-- Submit to Uyghur tech communities
-- Guest post on related blogs
-- Create shareable infographics from article content
-
-### 6. **Technical SEO Enhancements**
-
-#### Add these to VPN article (if not already present):
-```html
-<!-- FAQ Schema for common VPN questions -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "VPN نېمە؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "VPN (Virtual Private Network) — ئاممىۋى تور ئۈستىدە خۇسۇسىي، بىخەتەر ۋە شىفىرلانغان ئۇلىنىش قۇرىدىغان تېخنىكا."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a VPN?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A VPN (Virtual Private Network) creates a secure, encrypted connection over a public network."
-      }
-    }
-  ]
-}
-</script>
-
-<!-- HowTo Schema for VPN setup -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Set Up a VPN",
-  "description": "Step-by-step guide to setting up and using a VPN",
-  "step": [
-    {
-      "@type": "HowToStep",
-      "name": "Choose VPN Provider",
-      "text": "Select a reliable VPN provider with no-logs policy"
-    },
-    {
-      "@type": "HowToStep",
-      "name": "Download Client",
-      "text": "Download the VPN client application for your device"
-    },
-    {
-      "@type": "HowToStep",
-      "name": "Connect to Server",
-      "text": "Open the app, select a server location, and click connect"
-    }
-  ]
-}
-</script>
-```
-
-### 7. **Performance Optimization**
-
-✅ Already done:
-- WebP images
-- Minified CSS/JS
-
-Additional optimizations:
-- Enable HTTP/2 or HTTP/3 on server
-- Use CDN for static assets (Cloudflare, etc.)
-- Lazy load images below fold
-- Preload critical resources
-
-### 8. **Content Quality Signals**
-
-Your VPN article already has:
-- ✅ Comprehensive coverage (8 sections)
-- ✅ Bilingual content (Uyghur + English)
-- ✅ Code examples
-- ✅ Tables and comparisons
-- ✅ Step-by-step tutorials
-- ✅ Security best practices
-
-### 9. **Social Meta Tags Enhancement**
-
-Add Twitter-specific features:
-```html
-<meta name="twitter:site" content="@uyghurai">
-<meta name="twitter:creator" content="@uyghurai">
-<meta name="twitter:label1" content="Reading time">
-<meta name="twitter:data1" content="15 min read">
-```
-
-### 10. **Monitor and Measure**
-
-Track SEO performance:
-- Google Search Console (organic traffic)
-- Google Analytics 4 (user behavior)
-- Bing Webmaster Tools (Bing traffic)
-- Check rankings for target keywords monthly
-
----
-
-## 📊 Current SEO Score Estimate
-
-| Metric | Status | Score |
-|--------|--------|-------|
-| **Technical SEO** | ✅ Excellent | 95/100 |
-| **On-Page SEO** | ✅ Excellent | 92/100 |
-| **Content Quality** | ✅ Excellent | 90/100 |
-| **Mobile Friendly** | ✅ Yes | 100/100 |
-| **Page Speed** | ✅ Good | 85/100 |
-| **Structured Data** | ✅ Implemented | 95/100 |
-| **Backlinks** | ⚠️ Needs work | 40/100 |
-
-**Overall SEO Health: 85/100** (Very Good)
-
----
-
-## 🎯 Priority Action Items
-
-1. **Immediate (This Week)**
-   - ✅ VPN article SEO metadata added
-   - ✅ Sitemap includes all articles
-   - ✅ Robots.txt optimized
-   - [ ] Submit sitemap to Google Search Console
-   - [ ] Submit sitemap to Bing Webmaster Tools
-
-2. **Short Term (This Month)**
-   - [ ] Add FAQ schema to VPN article
-   - [ ] Add HowTo schema to VPN article
-   - [ ] Create internal links between related articles
-   - [ ] Share VPN article on social media
-
-3. **Long Term (Next 3 Months)**
-   - [ ] Build backlinks through guest posts
-   - [ ] Create video tutorials (YouTube SEO)
-   - [ ] Translate more content to increase reach
-   - [ ] Monitor and optimize based on Search Console data
-
----
-
-## 🔍 Search Engine Discovery Status
-
-Your site is now **fully optimized** for:
-- ✅ Google Search (Googlebot)
-- ✅ ChatGPT Search (GPTBot)
-- ✅ Perplexity AI (PerplexityBot)
-- ✅ Claude Search (ClaudeBot)
-- ✅ Bing Search (Bingbot)
-- ✅ Grok (xAI) - via common crawlers
-
-**Next Step:** Submit your sitemap to search engines to speed up indexing!
-
----
-
-## 📝 Notes
-
-- Your bilingual content (Uyghur + English) is a **unique strength**
-- VPN article is comprehensive and well-structured
-- All technical SEO foundations are solid
-- Main opportunity: Build backlinks and social signals
-- Consider creating a YouTube channel for video SEO
-
-**Last Updated:** June 23, 2026
+- [Google: crawlable links and meaningful internal links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- [Google: JavaScript rendering and crawl access](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [Google: concise, descriptive title links](https://developers.google.com/search/docs/appearance/title-link)
+- [Google: structured data must represent user-visible content](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- [Google: sitemap construction and accurate modification dates](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
