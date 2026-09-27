@@ -1,9 +1,12 @@
 # Project Progress
 
 ## Current Status
-The local catalogue contains 97 projects and 16 games, including Seyah, Seyah Purkush, and Ziyaret. Those sites and Mergen have optimized previews, and Bulbulbagh uses the supplied replacement with a versioned URL. Local SEO now includes crawlable internal Details links, clearer category metadata, visible bilingual FAQs matching their structured data, and screenshot/breadcrumb improvements on tool pages. All 163 tests, TypeScript, targeted ESLint, prebuild checks, and the Webpack production build pass. The rendered-page audit passes against the local production build for both languages, all 97 directory links, all 22 categories, representative details, and the 168-URL sitemap. A live release check on 2026-09-27 found production still serving 94 tools, a 165-URL sitemap, and the older SEO implementation; `/tools/95`–`/tools/97` return 404. The latest changes remain uncommitted locally. Search Console's existing `https://www.idirak.com/` property reports 148 indexed pages (report updated September 21) and a successful sitemap read on September 25. Five previously recorded full-lint errors remain outside this work.
+The user pushed commit `804cdeb` (`new links and SEO`) and deployed it to Vercel. The live catalogue now contains 97 projects and 16 games, including Seyah, Seyah Purkush, and Ziyaret. All five updated previews match their local files, including the versioned Bulbulbagh replacement. The production SEO audit passes for both languages, 97 internal detail links, all 22 categories, representative tool/article metadata, robots, and the 168-URL sitemap. Google's live URL Inspection test confirms `/tools/95` is available, can be indexed, and has one valid breadcrumb item; Google's stored index still reports that new URL as unknown. Search Console's existing `www` property still shows the September 25 sitemap read (165 discovered pages) and September 21 indexing report (148 indexed pages). All 163 local tests, TypeScript, targeted ESLint, prebuild checks, and the Webpack build passed before release. Five previously recorded full-lint errors remain outside this work.
 
 ## Completed
+- Distinguished submitted directory URLs from the standalone app homepages: Google already indexes Bulbulbagh, while the actual Seyah, Seyah Purkush, and Ziyaret roots remain unknown to Google. Inspected these through the verified Domain property without additional submissions.
+- Submitted indexing requests for `https://www.idirak.com/tools/95`, `/tools/96`, and `/tools/97` on September 27 at the user's explicit request. Google confirmed each URL was added to its priority crawl queue; indexing remains pending.
+- Rechecked production after the user's push/deployment: the full SEO audit now passes, all five previews match their approved files, and Google's live test confirms the new `/tools/95` page is indexable with valid breadcrumbs.
 - Checked the public release and signed-in Search Console on September 27. Confirmed the main site opens, identified the older deployed catalogue/SEO version, and verified the correct `www` property's sitemap and indexing reports; see `docs/reviews/2026-09-27/seo-release-check.md`.
 - Added crawlable internal Details links to shared directory cards while preserving external launch links; disabled detail prefetching for the full catalogue.
 - Corrected duplicate title suffixes, improved five bilingual category introductions, used PNG index share images, and allowed large search image previews.
@@ -78,8 +81,8 @@ The local catalogue contains 97 projects and 16 games, including Seyah, Seyah Pu
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Commit and release the current catalogue, previews, and SEO changes through the normal workflow; production still serves the 94-tool version. Run `npm run check:seo-pages -- https://www.idirak.com` after release.
-2. Verify the sitemap and new game detail pages in Search Console after release, then use real indexing/query data to prioritize content work.
+1. Monitor indexing of `/tools/95`, `/tools/96`, and `/tools/97` and the registered sitemap after the accepted September 27 crawl requests; do not resubmit the same URLs repeatedly.
+2. Review the remaining discovered/crawled exclusions and real query data to prioritize content work.
 3. Address the existing hero/search findings, full-lint errors, and default Turbopack build issue.
 
 ## Session History
@@ -817,3 +820,71 @@ Check the user's reported release and existing Google Search Console property.
 
 **Next**
 - Commit and release the current changes, rerun the production SEO audit, then inspect the new detail URLs in Search Console.
+
+### 2026-09-27 — Deployed SEO release confirmed
+
+**Goal**
+Verify the user's push and Vercel deployment, then identify the next Google indexing step.
+
+**Completed**
+- Confirmed the working tree was clean at the user's new commit `804cdeb` (`new links and SEO`).
+- Passed the full rendered SEO audit on production: bilingual homepages, 97 internal tool links, 22 category pages, six representative detail pages, article metadata, robots, and 168 canonical sitemap URLs.
+- Compared all five deployed game/site preview files with local SHA-256 hashes; all match and return HTTP 200.
+- Inspected `/tools/95` in the canonical `www` Search Console property. The stored index reports it as unknown, while Google's live test confirms the page can be fetched and indexed, with one valid breadcrumb item.
+- Confirmed the sitemap remains registered successfully; Search Console still displays its September 25 read rather than the freshly deployed 168-URL contents.
+- Updated the release report and project status to record the resolved deployment discrepancy.
+
+**Files Changed**
+- `docs/reviews/2026-09-27/seo-release-check.md`
+- `PROGRESS.md`
+
+**Important Notes**
+- The production release is verified; another deployment is not needed for the application changes discussed here.
+- No indexing request or sitemap resubmission was made. Live-test evidence is saved at `/private/tmp/idirak-google-live-test-95.jpg`.
+- No application source changed; validation used the deployed site and Google's live inspection tool.
+
+**Next**
+- Request indexing for the three new tool-detail pages, then monitor indexing and sitemap processing as Google recrawls.
+
+### 2026-09-27 — Google indexing requests submitted
+
+**Goal**
+Submit the three new tool-detail pages for indexing on the user's behalf.
+
+**Completed**
+- Inspected `/tools/95`, `/tools/96`, and `/tools/97` in the verified `https://www.idirak.com/` Search Console property.
+- Requested indexing once per URL and waited for Google's live eligibility check.
+- Verified the `Indexing requested` confirmation for every URL, with each added to Google's priority crawl queue.
+- Saved confirmation screenshots at `/private/tmp/idirak-indexing-request-95.jpg`, `/private/tmp/idirak-indexing-request-96.jpg`, and `/private/tmp/idirak-indexing-request-97.jpg`.
+
+**Files Changed**
+- `PROGRESS.md`
+- `docs/reviews/2026-09-27/seo-release-check.md`
+
+**Important Notes**
+- The user explicitly authorized these submissions. All three requests were accepted; this confirms submission, not completed indexing.
+- No repeated submissions, sitemap changes, source edits, or deployments were made.
+
+**Next**
+- Review the three URLs' indexing status after Google processes the crawl queue.
+
+### 2026-09-27 — Standalone website indexing check
+
+**Goal**
+Explain whether older sites need manual indexing requests and check representative application homepages.
+
+**Completed**
+- Used the existing verified `idirak.com` Domain property, which covers the subdomains.
+- Confirmed `bulbulbagh.idirak.com/` is already indexed; the three new `seyah`, `seyah-purkush`, and `ziyaret` homepages are unknown to Google.
+- Clarified that the accepted requests above were for main-site directory pages, not the standalone application roots.
+
+**Files Changed**
+- `docs/reviews/2026-09-27/seo-release-check.md`
+- `PROGRESS.md`
+
+**Important Notes**
+- This was a read-only inspection of four sites, not an audit of every catalogue destination. No new indexing requests were submitted.
+- Manual requests are optional discovery aids; existing indexed sites do not need blanket resubmission. The Domain overview is still processing aggregate data.
+
+**Next**
+- Live-test the three unknown application homepages before requesting indexing; inspect other sites individually and maintain their discovery links/sitemaps.
