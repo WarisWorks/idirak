@@ -98,10 +98,16 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   27: {
-    what: "تەرجىمە تىللار — ئۇيغۇرچە بىلەن دۇنيادىكى باشقا تىللار ئارىسىدا ئىككى تەرەپلىمە تەرجىمە قىلىدىغان سۇپا.",
+    what: "تەرجىمە تىللار — ئۇيغۇرچە بىلەن ئىنگلىزچە، خەنزۇچە، ئەرەبچە، تۈركچە، رۇسچە، قازاقچە، قىرغىزچە، پارسچە، ئوردۇچە ۋە ھىندىچە ئارىسىدا ئىككى تەرەپلىمە تەرجىمە قىلىدىغان AI سۇپىسى.",
     why: "ئۇيغۇرچە — تەرجىمە سۈپىتى ئەڭ ئاجىز تىللارنىڭ بىرى، چۈنكى ماشىنا تەرجىمىسىگە كېرەكلىك قوش تىللىق سانلىق مەلۇمات ئاز. شۇڭا ئۇيغۇرچىنى ئالاھىدە قوللايدىغان قورال زۆرۈر.",
-    how: "تېكىستنى چاپلاڭ، مەنبە ۋە نىشان تىلنى تاللاڭ. ئۇزۇن ماقالىنى بىر قېتىمدا ئەمەس، ئابزاس بويىچە بۆلۈپ تەرجىمە قىلسىڭىز نەتىجە ئېنىقراق چىقىدۇ.",
+    how: "تېكىستنى يېزىڭ ياكى چاپلاڭ، ئاندىن مەنبە ۋە نىشان تىلنى تاللاڭ؛ مەنبە تىلنى ئاپتوماتىك بايقاتسىڭىزمۇ بولىدۇ. رەسىم ياكى PDF يۈكلەپ ئىچىدىكى تېكىستنى تەرجىمە قىلدۇرالايسىز، تور كۆرگۈچىڭىز قوللىسا مىكروفون بىلەن سۆزلەپ كىرگۈزەلەيسىز. ئۇزۇن ماقالىنى ئابزاس بويىچە بۆلۈپ تەرجىمە قىلسىڭىز نەتىجە ئېنىقراق چىقىدۇ.",
     who: "ھۆججەت تەرجىمە قىلىدىغانلار، چەت ئەلدىكى ئائىلىسى بىلەن ئالاقىلىشىدىغانلار، ۋە ئۇيغۇرچە مەزمۇننى باشقا تىلغا يەتكۈزمەكچى بولغانلار.",
+    steps: [
+      "تەرجىمە قىلىدىغان تېكىستنى يېزىڭ ياكى چاپلاڭ.",
+      "مەنبە تىلنى ئاپتوماتىك بايقاشقا قالدۇرۇڭ ياكى ئۆزىڭىز تاللاڭ، ئاندىن نىشان تىلنى تاللاڭ.",
+      "رەسىم ياكى PDF دىكى تېكىستنى تەرجىمە قىلماقچى بولسىڭىز، ھۆججەتنى يۈكلەڭ.",
+      "تەرجىمىنى ئوقۇپ چىقىڭ؛ مۇھىم ھۆججەت بولسا ئىنسانغا تەكشۈرتۈڭ.",
+    ],
     faq: [
       {
         question: "ئۇيغۇرچە تەرجىمە نېمە ئۈچۈن بەزىدە خاتا چىقىدۇ؟",
@@ -113,7 +119,41 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
         answer:
           "ئۇزۇن جۈملىنى قىسقا جۈملىگە بۆلۈڭ، ئاتالغۇنى ئىزاھلاپ بېرىڭ ۋە مۇھىم ھۆججەتنى چوقۇم ئىنسان تەرىپىدىن تەكشۈرتۈڭ. تەرجىمىنى قايتا ئەسلى تىلغا ئۆرۈپ سېلىشتۇرۇشمۇ خاتالىقنى تېپىشقا ياردەم بېرىدۇ.",
       },
+      {
+        question: "قايسى تىللار ئارىسىدا تەرجىمە قىلغىلى بولىدۇ؟",
+        answer:
+          "ئۇيغۇرچە، ئىنگلىزچە، خەنزۇچە، ئەرەبچە، تۈركچە، رۇسچە، قازاقچە، قىرغىزچە، پارسچە، ئوردۇچە ۋە ھىندىچە — جەمئىي 11 تىل. مەنبە تىلنى ئاپتوماتىك بايقاش تاللانمىسىمۇ بار.",
+      },
     ],
+    en: {
+      what: "Translation Hub is an AI platform for two-way translation between Uyghur and English, Chinese, Arabic, Turkish, Russian, Kazakh, Kyrgyz, Persian, Urdu and Hindi.",
+      why: "Uyghur is among the languages machine translation handles least well, because little bilingual training data exists. A tool built with Uyghur in mind fills that gap.",
+      how: "Type or paste your text, then choose the source and target languages, or let the source language be detected automatically. Upload an image or PDF to translate the text inside it, or dictate with the microphone if your browser supports it. Long articles translate more accurately paragraph by paragraph.",
+      who: "People translating documents, families keeping in touch across countries, and anyone bringing Uyghur content to readers of other languages.",
+      steps: [
+        "Type or paste the text you want to translate.",
+        "Leave the source language on automatic detection or choose it yourself, then choose the target language.",
+        "To translate text inside an image or PDF, upload the file.",
+        "Read the translation through, and have important documents checked by a person.",
+      ],
+      faq: [
+        {
+          question: "Why is Uyghur translation sometimes wrong?",
+          answer:
+            "Uyghur is a low-resource language for machine translation: far less bilingual text is available to train models than for most languages, so errors increase with specialist terms and long sentences.",
+        },
+        {
+          question: "How can I improve translation quality?",
+          answer:
+            "Split long sentences, explain specialist terms and always have important documents checked by a person. Translating the result back into the original language also helps you spot mistakes.",
+        },
+        {
+          question: "Which languages can I translate between?",
+          answer:
+            "Uyghur, English, Chinese, Arabic, Turkish, Russian, Kazakh, Kyrgyz, Persian, Urdu and Hindi — 11 languages in all, with automatic detection of the source language.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە تەرجىمە",
       "ئۇيغۇرچە تەرجىمان",
@@ -164,10 +204,16 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   49: {
-    what: "OCR سكانېر — رەسىمدىكى ئۇيغۇرچە تېكىستنى تونۇپ، كۆچۈرگىلى بولىدىغان تېكىستكە ئايلاندۇرىدىغان قورال.",
+    what: "OCR سكانېر — رەسىم ياكى PDF دىكى ئۇيغۇرچە تېكىستنى تونۇپ، كۆچۈرگىلى ۋە تەھرىرلىگىلى بولىدىغان تېكىستكە ئايلاندۇرىدىغان قورال.",
     why: "ئۇيغۇرچە كىتاب، گېزىت ۋە قوليازمىلارنىڭ زور كۆپچىلىكى رەسىم شەكلىدە ساقلانغان. ئۇلارنى تېكىستكە ئايلاندۇرمىغۇچە ئىزدىگىلى، تەھرىرلىگىلى ياكى تەرجىمە قىلغىلى بولمايدۇ — رەقەملىك ساقلاشنىڭ بىرىنچى قەدىمى مۇشۇ.",
-    how: "رەسىمنى يۈكلەڭ ۋە نەتىجىنى ساقلاڭ. ئېنىق، تۈز ۋە يورۇق رەسىم ئەڭ ياخشى نەتىجە بېرىدۇ؛ قىڭغىر ياكى غۇۋا رەسىمدە خاتالىق كۆپىيىدۇ.",
+    how: "رەسىم ياكى PDF نى سۆرەپ ئەكىرىڭ ياكى تاللاپ يۈكلەڭ. نەتىجىنى ئەرەب يېزىقىدا (UEY) ياكى لاتىن يېزىقىدا (ULY) ئالالايسىز، ئۇنى TXT ياكى ئىزدىگىلى بولىدىغان PDF قىلىپ چۈشۈرەلەيسىز. ئېنىق، تۈز ۋە يورۇق رەسىم ئەڭ ياخشى نەتىجە بېرىدۇ؛ قىڭغىر ياكى غۇۋا رەسىمدە خاتالىق كۆپىيىدۇ.",
     who: "ئۇيغۇرچە ماتېرىيالنى رەقەملەشتۈرۈۋاتقان تەتقىقاتچىلار، كۈتۈپخانىچىلار ۋە كونا كىتابلارنى ساقلاپ قالماقچى بولغانلار.",
+    steps: [
+      "رەسىم ياكى PDF ھۆججىتىنى قورالغا سۆرەپ ئەكىرىڭ ياكى تاللاپ يۈكلەڭ.",
+      "تونۇلغان تېكىستنى تەكشۈرۈپ، خاتا تونۇلغان سۆزلەرنى تۈزىتىڭ.",
+      "كېرەك بولسا چىقىرىش يېزىقىنى ئەرەب (UEY) ياكى لاتىن (ULY) قىلىپ ئالماشتۇرۇڭ.",
+      "نەتىجىنى TXT ياكى ئىزدىگىلى بولىدىغان PDF قىلىپ چۈشۈرۈڭ.",
+    ],
     faq: [
       {
         question: "OCR نېمە؟",
@@ -179,7 +225,41 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
         answer:
           "ئۇيغۇر يېزىقى ئەرەب يېزىقىغا ئاساسلانغان بولۇپ، ھەرپلەر بىر-بىرىگە ئۇلىنىپ يېزىلىدۇ ۋە بىر ھەرپنىڭ سۆز بېشى، ئوتتۇرىسى، ئاخىرىدىكى شەكلى ئوخشىمايدۇ. بۇ لاتىن يېزىقىغا سېلىشتۇرغاندا تونۇشنى خېلى مۇرەككەپلەشتۈرىدۇ.",
       },
+      {
+        question: "OCR سكانېر قايسى تىللارنى تونۇيدۇ؟",
+        answer:
+          "ئۇيغۇرچىدىن باشقا ئەرەبچە، ئىنگلىزچە، رۇسچە ۋە تۈركچە تېكىستنىمۇ تونۇيدۇ.",
+      },
     ],
+    en: {
+      what: "OCR Scanner recognizes Uyghur text in images and PDFs and turns it into text you can copy and edit.",
+      why: "Most Uyghur books, newspapers and manuscripts survive only as images. Until they become text they cannot be searched, edited or translated, so recognition is the first step of digital preservation.",
+      how: "Drag in an image or PDF, or choose one to upload. You can take the result in Arabic script (UEY) or Latin script (ULY), and download it as TXT or as a searchable PDF. Clear, straight, well-lit images give the best results; skewed or blurry ones produce more errors.",
+      who: "Researchers and librarians digitizing Uyghur material, and anyone who wants to preserve old books.",
+      steps: [
+        "Drag an image or PDF into the tool, or choose one to upload.",
+        "Check the recognized text and correct any misread words.",
+        "If needed, switch the output script between Arabic (UEY) and Latin (ULY).",
+        "Download the result as TXT or as a searchable PDF.",
+      ],
+      faq: [
+        {
+          question: "What is OCR?",
+          answer:
+            "OCR (optical character recognition) recognizes the letters in an image and turns them into text a computer can read, so the words can be searched, copied and edited.",
+        },
+        {
+          question: "Why is Uyghur OCR difficult?",
+          answer:
+            "The Uyghur script is based on Arabic script: letters join together, and a letter changes shape at the start, middle and end of a word. That makes recognition considerably harder than for Latin script.",
+        },
+        {
+          question: "Which languages does OCR Scanner recognize?",
+          answer:
+            "Besides Uyghur, it also recognizes Arabic, English, Russian and Turkish text.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە OCR",
       "رەسىمدىن تېكىست",
@@ -194,6 +274,46 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     why: "يېزىشتىن سۆزلەش تېز. يىغىن خاتىرىسى، سۆھبەت ۋە دەرس ئاۋازىنى تېكىستكە ئايلاندۇرۇش ۋاقىتنى كۆپ تېجەيدۇ، ھەمدە ئاۋاز ماتېرىيالىنى ئىزدىگىلى بولىدىغان قىلىدۇ.",
     how: "ئاۋاز ھۆججىتىنى يۈكلەڭ ياكى بىۋاسىتە سۆزلەڭ. ئارقا سەپ شاۋقۇنى ئاز، بىر ئادەم ئېنىق سۆزلىگەن ئاۋاز ئەڭ ياخشى نەتىجە بېرىدۇ.",
     who: "ژۇرنالىستلار، ئوقۇغۇچىلار، تەتقىقاتچىلار ۋە كۆپ خاتىرە يازىدىغانلار.",
+    steps: [
+      "قورالنى ئېچىپ، ئاۋاز ھۆججىتىنى يۈكلەڭ ياكى مىكروفون ئارقىلىق بىۋاسىتە سۆزلەڭ.",
+      "ئاۋاز تېكىستكە ئايلىنىپ بولغۇچە ساقلاڭ.",
+      "چىققان تېكىستنى ئوقۇپ چىقىپ، كىشى ئىسمى ۋە ئاتالغۇلارنى تەكشۈرۈڭ، ئاندىن كېرەكلىك يەرگە كۆچۈرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "ئاۋاز تونۇش (ASR) دېگەن نېمە؟",
+        answer:
+          "ئاۋاز تونۇش (Automatic Speech Recognition — ASR) سۆزلەنگەن ئاۋازنى يېزىق تېكىستكە ئايلاندۇرىدىغان سۈنئىي ئىدراك تېخنىكىسى. ئۇ يىغىن، سۆھبەت ۋە دەرس ئاۋازلىرىنى تېكىستكە ئايلاندۇرۇشقا ئىشلىتىلىدۇ.",
+      },
+      {
+        question: "تېكىستنىڭ توغرىلىقىنى قانداق ئاشۇرىمەن؟",
+        answer:
+          "جىمجىت يەردە خاتىرىلەڭ، مىكروفوننى ئاغزىڭىزغا يېقىن تۇتۇڭ ۋە ئېنىق، ئوتتۇراھال سۈرئەتتە سۆزلەڭ. بىر ۋاقىتتا بىرلا ئادەم سۆزلىگەن ئاۋاز ئەڭ ياخشى نەتىجە بېرىدۇ.",
+      },
+    ],
+    en: {
+      what: "Voice to Text automatically turns spoken Uyghur into written text.",
+      why: "Speaking is faster than typing. Turning meetings, interviews and lectures into text saves a lot of time and makes recordings searchable.",
+      how: "Upload an audio file or speak directly. Audio with little background noise and one clear speaker gives the best result.",
+      who: "Journalists, students, researchers and anyone who takes a lot of notes.",
+      steps: [
+        "Open the tool, then upload an audio file or speak into the microphone.",
+        "Wait while the audio is converted to text.",
+        "Read the result, check names and technical terms, then copy it where you need it.",
+      ],
+      faq: [
+        {
+          question: "What is speech recognition (ASR)?",
+          answer:
+            "Automatic speech recognition (ASR) is AI technology that turns spoken audio into written text. It is used to transcribe meetings, interviews and lectures.",
+        },
+        {
+          question: "How can I get a more accurate transcript?",
+          answer:
+            "Record somewhere quiet, keep the microphone close and speak clearly at a steady pace. Audio with one speaker at a time gives the best result.",
+        },
+      ],
+    },
     keywords: [
       "ئاۋازنى تېكىستقا ئايلاندۇرۇش",
       "ئۇيغۇرچە ئاۋاز تونۇش",
@@ -230,8 +350,14 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
   52: {
     what: "تېكىستنى ئاۋازغا — ئۇيغۇرچە يېزىقنى سۈنئىي ئىدراك ئارقىلىق تەبىئىي ئاڭلىنىدىغان ئاۋازغا ئايلاندۇرىدىغان قورال (TTS).",
     why: "ئوقۇشقا قىينىلىدىغانلار، كۆزى ئاجىزلار ۋە ماڭغاچ ئاڭلىماقچى بولغانلار ئۈچۈن تېكىستنى ئاۋازغا ئايلاندۇرۇش مەزمۇننى ئېچىپ بېرىدۇ. بالىلارغا كىتاب ئاڭلىتىشقىمۇ ئىشلىتىلىدۇ.",
-    how: "تېكىستنى چاپلاڭ ۋە ئاۋازنى ھاسىل قىلىڭ. تىنىش بەلگىلىرىنى توغرا قويۇش ئاۋازنىڭ تەبىئىي ئاڭلىنىشىنى سەزگۈر ياخشىلايدۇ، چۈنكى مودېل تىنىش بەلگىسىگە قاراپ توختايدۇ.",
+    how: "تېكىستنى چاپلاڭ، ئوقۇش ئۇسلۇبىنى تاللاڭ ۋە ئاۋاز ھاسىل قىلىڭ. تىنىش بەلگىلىرىنى توغرا قويۇش ئاۋازنىڭ تەبىئىي ئاڭلىنىشىنى سەزگۈر ياخشىلايدۇ، چۈنكى مودېل تىنىش بەلگىسىگە قاراپ توختايدۇ.",
     who: "كۆزى ئاجىزلار، ئاۋازلىق كىتاب ياسىغۇچىلار، ئوقۇتقۇچىلار ۋە مەزمۇن ئىشلەپچىقارغۇچىلار.",
+    steps: [
+      "ئۇيغۇرچە تېكىستنى يېزىڭ ياكى چاپلاش تاختىسىدىن چاپلاڭ.",
+      "ئوقۇش ئۇسلۇبىنى تاللاڭ.",
+      "ئاۋاز ھاسىل قىلىپ قويغۇچتا ئاڭلاڭ، كېرەك بولسا ئاۋاز ھۆججىتىنى چۈشۈرۈڭ.",
+      "ئىلگىرى ھاسىل قىلغان ئاۋازلىرىڭىز خاتىرىدە قالىدۇ؛ ئۇلارنى قايتا ئاچالايسىز، قايتا ھاسىل قىلالايسىز ياكى ئۆچۈرەلەيسىز.",
+    ],
     faq: [
       {
         question: "TTS نېمە؟",
@@ -243,7 +369,41 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
         answer:
           "تېكىستكە پەش ۋە چېكىتنى توغرا قويۇڭ، ئۇزۇن جۈملىنى بۆلۈڭ، ۋە چەت تىلدىن كىرگەن سۆزلەرنى ئۇيغۇرچە تەلەپپۇزى بويىچە يېزىپ بېقىڭ. بۇلار ئاھاڭنى سەزگۈر ياخشىلايدۇ.",
       },
+      {
+        question: "ھاسىل قىلىنغان ئاۋازنى چۈشۈرەلەمدىم؟",
+        answer:
+          "بولىدۇ. قويغۇچتىكى چۈشۈرۈش كۇنۇپكىسى ئارقىلىق ئاۋاز ھۆججىتىنى ساقلىۋالالايسىز.",
+      },
     ],
+    en: {
+      what: "Text to Speech (TTS) uses AI to turn written Uyghur into natural-sounding speech.",
+      why: "Turning text into speech opens content to people who struggle to read, people with low vision and anyone who wants to listen on the move. It is also used to read books aloud to children.",
+      how: "Paste your text, choose a reading style and generate the audio. Correct punctuation makes the voice sound noticeably more natural, because the model pauses at punctuation marks.",
+      who: "People with low vision, audiobook makers, teachers and content creators.",
+      steps: [
+        "Type Uyghur text or paste it from the clipboard.",
+        "Choose a reading style.",
+        "Generate the audio, listen in the player and download the audio file if you need it.",
+        "Audio you generated earlier stays in your history, where you can reopen, regenerate or delete it.",
+      ],
+      faq: [
+        {
+          question: "What is TTS?",
+          answer:
+            "TTS (text to speech) turns written text into speech that sounds like a human voice. Current AI models can also make intonation and pauses sound natural.",
+        },
+        {
+          question: "What if the Uyghur voice does not sound natural?",
+          answer:
+            "Put commas and full stops in the right places, split long sentences, and try writing loanwords the way they are pronounced in Uyghur. These noticeably improve the intonation.",
+        },
+        {
+          question: "Can I download the generated audio?",
+          answer:
+            "Yes. Use the download button in the player to save the audio file.",
+        },
+      ],
+    },
     keywords: [
       "تېكىستنى ئاۋازغا",
       "ئۇيغۇرچە ئاۋاز ھاسىللاش",
@@ -251,6 +411,72 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghurche tékist awazgha",
       "Uyghur text to speech",
       "Uyghur TTS",
+    ],
+  },
+  63: {
+    what: "ئويۇن ئىدراك — ئۇيغۇر بالىلىرى ئۈچۈن ياسالغان ئويناپ ئۆگىنىش سۇپىسى. ھەرپ، سۆز، ھېكايە، مەدەنىيەت ۋە سان ئۆگىتىدىغان يۈزلىگەن ئويۇن بىر يەرگە توپلانغان.",
+    why: "بالىلار ئويۇن ئارقىلىق تېز ۋە خۇشال ئۆگىنىدۇ. قىسقا، رەڭدار پائالىيەتلەر ئۇيغۇرچە ھەرپ ۋە سۆزلەرنى كۈندىلىك ئادەتكە ئايلاندۇرىدۇ؛ يۇلتۇز، مۇكاپات ۋە كۈنلۈك داۋاملىشىش خاتىرىسى بالىلارنى قايتا كېلىشكە ئىلھاملاندۇرىدۇ.",
+    how: "ئويۇنلار بۆلىكىدە ئويۇنلارنى تۈرى بويىچە كۆرۈڭ ياكى نامى بويىچە ئىزدەڭ. سۆزلۈك بۆلىكىدە سۆزلەرنىڭ ئۇيغۇرچە، ئىنگلىزچە، ياپونچە ۋە تۈركچىسىنى كۆرەلەيسىز؛ ھېكايە، مەدەنىيەت مۇزېيى ۋە كۈنلۈك خىرىس بۆلەكلىرىمۇ بار.",
+    who: "بالىلار، ئۇيغۇرچە ئۆگىنىۋاتقان ئائىلىلەر ۋە ئويۇن ئارقىلىق دەرس ئۆتمەكچى بولغان ئوقۇتقۇچىلار.",
+    steps: [
+      "ئويۇنلار بۆلىكىنى ئېچىپ، تۈر ياكى ئىزدەش ئارقىلىق بىر ئويۇن تاللاڭ.",
+      "ئويۇننى ئويناڭ؛ ئەڭ يۇقىرى نومۇرىڭىز ۋە يۇلتۇزلىرىڭىز تور كۆرگۈچىڭىزدە ساقلىنىدۇ.",
+      "كۈنلۈك خىرىستا شۇ كۈننىڭ سۆزى، ئىبارىسى ۋە ئويۇنىنى تاماملاڭ.",
+      "ئىلگىرىلەش تاختىسىدىن يۇلتۇز، مۇكاپات ۋە كۈنلۈك داۋاملىشىش خاتىرىڭىزنى كۆرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "ئويۇن ئىدراكتا قانداق ئويۇنلار بار؟",
+        answer:
+          "ھەرپ، سۆز، ئىبارە، سان، ئەستە ساقلاش، رىتىم ۋە مەدەنىيەتكە ئائىت ئۆگىنىش ئويۇنلىرىدىن باشقا، بوياش، ئىملا، ھەرپ يېزىش، سۆز ئىزدەش، باشقاتىش ۋە ھەرىكەت ئويۇنلىرىمۇ بار.",
+      },
+      {
+        question: "قايسى تىللاردا ئىشلىتىشكە بولىدۇ؟",
+        answer:
+          "كۆرۈنمە يۈزى ئۇيغۇرچە، ئىنگلىزچە، تۈركچە ۋە ياپونچە. سۆزلۈكتىكى ھەر بىر سۆزنىڭ ئۇيغۇرچىسى، ئوقۇلۇشى ۋە ئىنگلىزچە، ياپونچە، تۈركچە تەرجىمىسى بار.",
+      },
+      {
+        question: "بالامنىڭ ئىلگىرىلىشى ساقلىنامدۇ؟",
+        answer:
+          "ساقلىنىدۇ. نومۇر، يۇلتۇز، مۇكاپات ۋە كۈنلۈك داۋاملىشىش خاتىرىسى شۇ تور كۆرگۈچنىڭ ئۆزىدە ساقلىنىدۇ. باشقا ئۈسكۈنە ياكى باشقا تور كۆرگۈچتە ئاچسىڭىز، ئىلگىرىلەش ئايرىم ھېسابلىنىدۇ.",
+      },
+    ],
+    en: {
+      what: "Oyun Idirak is a play-and-learn platform for Uyghur children, with hundreds of games for letters, words, stories, culture and numbers in one place.",
+      why: "Children learn quickly and happily through play. Short, colourful activities make Uyghur letters and words part of daily life, and stars, rewards and a daily streak encourage children to come back.",
+      how: "Browse games by category in the games section, or search by name. The vocabulary section shows each word in Uyghur, English, Japanese and Turkish, and there are also stories, a culture museum and a daily challenge.",
+      who: "Children, families learning Uyghur, and teachers who want to teach through games.",
+      steps: [
+        "Open the games section and pick a game by category or search.",
+        "Play; your best scores and stars are saved in your browser.",
+        "Complete the daily challenge's word, phrase and game of the day.",
+        "See your stars, rewards and daily streak on the progress dashboard.",
+      ],
+      faq: [
+        {
+          question: "What kinds of games are on Oyun Idirak?",
+          answer:
+            "Besides learning games for letters, words, phrases, numbers, memory, rhythm and culture, there are colouring, spelling, letter-tracing, word-search, puzzle and action games.",
+        },
+        {
+          question: "Which languages can I use?",
+          answer:
+            "The interface is available in Uyghur, English, Turkish and Japanese. Every vocabulary word has its Uyghur form, pronunciation, and English, Japanese and Turkish translations.",
+        },
+        {
+          question: "Is my child's progress saved?",
+          answer:
+            "Yes. Scores, stars, rewards and the daily streak are saved in that browser. Opening the site on another device or browser starts separate progress.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە ئويۇنلار",
+      "بالىلار ئويۇنى",
+      "ئويناپ ئۆگىنىش",
+      "Uyghurche oyunlar",
+      "Uyghur games for kids",
+      "learn Uyghur with games",
     ],
   },
   64: {
@@ -271,6 +497,12 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     why: "PDF نىڭ كۆپىنچىسى ئەمەلىيەتتە رەسىم — ئىچىدىكى تېكىستنى ئىزدىگىلىمۇ، كۆچۈرگىلىمۇ بولمايدۇ. كۆپ تىللىق OCR بىر ھۆججەتتە ئۇيغۇرچە بىلەن باشقا تىل ئارىلاش كەلگەندىمۇ ئىشلەيدۇ.",
     how: "رەسىم ياكى PDF نى يۈكلەڭ، تىلنى تاللاڭ ۋە ئاجرىتىلغان تېكىستنى كۆچۈرۈڭ. كۆپ بەتلىك PDF نى بىر قېتىمدا بېرەلەيسىز.",
     who: "ھۆججەت ئارخىپلايدىغان ئىشخانىلار، تەتقىقاتچىلار، ئوقۇغۇچىلار ۋە كۆپ تىللىق ماتېرىيال بىلەن ئىشلەيدىغانلار.",
+    steps: [
+      "رەسىم ياكى PDF ھۆججىتىنى سۆرەپ ئەكىرىڭ ياكى چېكىپ يۈكلەڭ (20 MB غىچە).",
+      "تىلنى ئاپتوماتىك بايقاشقا قالدۇرۇڭ ياكى ئۆزىڭىز تاللاڭ.",
+      "تېكىست ئاجرىتىش كۇنۇپكىسىنى بېسىڭ.",
+      "نەتىجىنى تەھرىرلەڭ، كۆچۈرۈڭ، چۈشۈرۈڭ ياكى ھەمبەھىرلەڭ؛ بۇرۇنقى نەتىجىلەرنى تارىخ بېتىدىن تاپالايسىز.",
+    ],
     faq: [
       {
         question: "PDF دىن ئۇيغۇرچە تېكىستنى قانداق ئالىمەن؟",
@@ -288,6 +520,35 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
           "18 دىن ئارتۇق تىلنى قوللايدۇ ۋە ئۇيغۇرچە شۇنىڭ ئىچىدە. بۇ ئۇيغۇرچە بىلەن باشقا تىل ئارىلاش كەلگەن ھۆججەتلەرنى بىر تەرەپ قىلىشقا قولايلىق.",
       },
     ],
+    en: {
+      what: "AI OCR extracts text from images and PDF files using AI. It supports more than 18 languages, including Uyghur.",
+      why: "Most PDFs are really images, so the text inside cannot be searched or copied. Multilingual OCR also works when Uyghur and another language appear in the same document.",
+      how: "Upload an image or PDF, choose the language and copy the extracted text. You can submit a multi-page PDF in one go.",
+      who: "Offices archiving documents, researchers, students and anyone working with multilingual material.",
+      steps: [
+        "Drag an image or PDF into the tool, or click to upload one (up to 20 MB).",
+        "Leave the language on automatic detection or choose it yourself.",
+        "Press the button to extract the text.",
+        "Edit, copy, download or share the result; earlier results are on the History page.",
+      ],
+      faq: [
+        {
+          question: "How do I get Uyghur text out of a PDF?",
+          answer:
+            "Upload the PDF to the OCR tool and choose Uyghur as the language. If the PDF already contains real text, you can simply copy it; a scanned, image-only PDF needs OCR.",
+        },
+        {
+          question: "How can I make OCR results more accurate?",
+          answer:
+            "Scan at high resolution (around 300 DPI), keep the page straight, light it evenly and avoid shadows. Skewed and blurry images are the biggest cause of errors.",
+        },
+        {
+          question: "How many languages does it support?",
+          answer:
+            "It supports more than 18 languages, including Uyghur. That makes it convenient for documents that mix Uyghur with another language.",
+        },
+      ],
+    },
     keywords: [
       "PDF دىن تېكىست ئاجرىتىش",
       "ئۇيغۇرچە OCR",
@@ -338,17 +599,52 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   72: {
-    what: "ئېلىپبە — ئۇيغۇر ئېلىپبەسىنى تونۇش ۋە يېزىشنى مەشىق قىلىش سۇپىسى.",
+    what: "ئېلىپبە — ئۇيغۇر ئېلىپبەسىدىكى 32 ھەرپنى رەسىم، تەلەپپۇز ئاۋازى، مىسال سۆز ۋە ھەرپ شەكىللىرى ئارقىلىق ئۆگىتىدىغان سۇپا.",
     why: "ئۇيغۇر يېزىقى ئەرەب يېزىقىغا ئاساسلانغان بولۇپ، ھەرپلەر ئۇلىنىپ يېزىلىدۇ ۋە بىر ھەرپنىڭ ئورنىغا قاراپ شەكلى ئۆزگىرىدۇ. بۇنى مەشىقسىز ئۆزلەشتۈرۈش تەس، شۇڭا ئېلىپبە — ئوقۇش ۋە يېزىشنىڭ بىرىنچى قەدىمى.",
-    how: "ھەرپلەرنى تەرتىپ بويىچە تونۇڭ، ئاندىن ئۇلارنىڭ سۆز بېشى، ئوتتۇرىسى ۋە ئاخىرىدىكى شەكلىنى مەشىق قىلىڭ. بىر كۈندە بىر نەچچە ھەرپ يېتەرلىك.",
-    who: "بالىلار، ئۇيغۇرچە ئوقۇشنى يېڭىدىن باشلىغانلار ۋە چەت ئەلدە ئۆسكەن ئۇيغۇر ئائىلىلىرىنىڭ پەرزەنتلىرى.",
+    how: "ھەرپ كارتىسىنى ئۆرۈپ، ھەرپنىڭ سۆزدىكى ئورنىغا قاراپ ئۆزگىرىدىغان شەكىللىرىنى كۆرۈڭ ۋە تەلەپپۇزىنى ئاڭلاڭ. سوزۇق ۋە ئۈزۈك تاۋۇشلارنى ئايرىم كۆرەلەيسىز. بىر كۈندە بىر نەچچە ھەرپ يېتەرلىك.",
+    who: "بالىلار، ئۇيغۇرچە ئوقۇشنى يېڭىدىن باشلىغانلار، ئاتا-ئانىلار، ئوقۇتقۇچىلار ۋە چەت ئەلدە ئۆسكەن ئۇيغۇر ئائىلىلىرىنىڭ پەرزەنتلىرى.",
+    steps: [
+      "ھەرپلەر بېتىنى ئېچىپ، ئېلىپبەدىكى 32 ھەرپنى كۆرۈڭ.",
+      "سوزۇق ياكى ئۈزۈك تاۋۇش سۈزگۈچىنى تاللاڭ، ياكى ئىختىيارىي بىر ھەرپ تاللىتىڭ.",
+      "كارتىنى ئۆرۈپ ھەرپنىڭ شەكىللىرىنى كۆرۈڭ ۋە تەلەپپۇزىنى ئاڭلاڭ.",
+      "ھەرپنىڭ ئايرىم بېتىنى ئېچىپ، ئۇنى قايتا-قايتا ئاڭلاپ تەكرارلاڭ.",
+    ],
     faq: [
       {
         question: "ئۇيغۇر ئېلىپبەسىدە قانچە ھەرپ بار؟",
         answer:
           "ھازىر ئىشلىتىلىۋاتقان ئەرەب يېزىقىغا ئاساسلانغان ئۇيغۇر ئېلىپبەسىدە 32 ھەرپ بار — 8 سوزۇق تاۋۇش ۋە 24 ئۈزۈك تاۋۇش. ھەر بىر تاۋۇشنىڭ ئۆز ھەرپى بولغاچقا، يېزىلىشى بىلەن ئوقۇلۇشى بىردەك.",
       },
+      {
+        question: "ئۇيغۇر ھەرپلىرىنىڭ نەچچە خىل شەكلى بار؟",
+        answer:
+          "كۆپ ھەرپنىڭ سۆزدىكى ئورنىغا قاراپ تۆت خىل شەكلى بار: يالغۇز، سۆز بېشى، سۆز ئوتتۇرىسى ۋە سۆز ئاخىرى. بەزى ھەرپلەر كەينىدىكى ھەرپكە ئۇلانمايدۇ، شۇڭا ئۇلارنىڭ شەكلى ئازراق بولىدۇ.",
+      },
     ],
+    en: {
+      what: "Elipbe teaches the 32 letters of the Uyghur alphabet through illustrations, pronunciation recordings, example words and letter forms.",
+      why: "Uyghur script is based on Arabic script: letters join, and a letter changes shape depending on its position. That is hard to master without practice, so the alphabet is the first step to reading and writing.",
+      how: "Flip a letter card to see how the letter changes shape with its position in a word, and listen to its pronunciation. You can view vowels and consonants separately. A few letters a day are enough.",
+      who: "Children, beginners learning to read Uyghur, parents, teachers, and children of Uyghur families growing up abroad.",
+      steps: [
+        "Open the letters page to see all 32 letters of the alphabet.",
+        "Choose the vowel or consonant filter, or let the site pick a random letter.",
+        "Flip a card to see the letter's forms and hear its pronunciation.",
+        "Open the letter's own page and listen to it again as you practise.",
+      ],
+      faq: [
+        {
+          question: "How many letters are in the Uyghur alphabet?",
+          answer:
+            "The Arabic-based Uyghur alphabet in use today has 32 letters: 8 vowels and 24 consonants. Each sound has its own letter, so words are read the way they are written.",
+        },
+        {
+          question: "How many forms does a Uyghur letter have?",
+          answer:
+            "Most letters have four forms depending on their position: isolated, initial, medial and final. Some letters do not join to the letter after them, so they have fewer forms.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇر ئېلىپبەسى",
       "ئۇيغۇرچە ھەرپ ئۆگىنىش",
@@ -389,8 +685,50 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
   81: {
     what: "بېتىم — سۈنئىي ئىدراك ئارقىلىق ئۇيغۇرچە تور بەتلىرىنى بىر نەچچە سېكۇنتتا قۇرىدىغان سۇپا. تەييار قېلىپتىن باشلاپ، نەتىجىنى جانلىق كۆرەلەيسىز.",
     why: "ئۇيغۇرچە تور بەت ياساش ئىككى توسالغۇغا يولۇقىدۇ: كود بىلىمى ۋە RTL (ئوڭدىن سولغا) تەڭشىكى. ئىككىسىنى AI ئۈستىگە ئالسا، مەزمۇنغا كۆڭۈل بۆلۈش ئىمكانىيىتى تۇغۇلىدۇ.",
-    how: "نېمە خىل بەت كېرەكلىكىنى ئۇيغۇرچە يېزىپ بېرىڭ ياكى تەييار قېلىپتىن تاللاڭ، ئاندىن جانلىق كۆرۈنۈشتە تەھرىرلەڭ.",
+    how: "قانداق بەت كېرەكلىكىنى ئۇيغۇرچە ياكى لاتىن ھەرپلىرى بىلەن يېزىڭ، بېتىم ئەڭ ماس قېلىپنى تاپىدۇ؛ ياكى 15 تەييار قېلىپتىن بىرىنى تاللاڭ. ماركا نامى، رەڭ، خەت نۇسخىسى ۋە قاراڭغۇ-يورۇق ئۇسلۇبنى ئۆزگەرتىپ، بەتتىكى تېكىستنى بىۋاسىتە تەھرىرلەڭ.",
     who: "كىچىك سودىگەرلەر، ئوقۇتقۇچىلار، تەشكىلاتلار ۋە شەخسىي بەت ياسىماقچى بولغانلار.",
+    steps: [
+      "باش بەتتە قانداق بەت كېرەكلىكىنى يېزىڭ ياكى 15 تەييار قېلىپتىن بىرىنى تاللاڭ.",
+      "قېلىپنى كومپيۇتېر ۋە تېلېفون كۆرۈنۈشىدە جانلىق كۆرۈڭ.",
+      "ماركا نامى، رەڭ، خەت نۇسخىسى (ALKATIP Basma ياكى UKIJ Tuz) ۋە قاراڭغۇ-يورۇق ئۇسلۇبنى تەڭشەڭ؛ تەھرىرلەش ھالىتىدە بەتنى چېكىپ تېكىستنى ئۆزگەرتىڭ.",
+      "تەييار بولغان بەتنى بىرلا HTML ھۆججىتى قىلىپ چۈشۈرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "بېتىمدا قانداق قېلىپلار بار؟",
+        answer:
+          "15 تولۇق قېلىپ بار: باشقۇرۇش تاختىسى، SaaS تونۇشتۇرۇش بېتى، تور دۇكىنى، ئەسەرلەر توپلىمى، بلوگ، قەھۋەخانا تىزىملىكى، AI پاراڭ، ئالدىن بۇيرۇتۇش، قوللانما، توي تەكلىپنامىسى، جەمئىيەت تەشكىلاتى، مەكتەپ سىنىپى، خەۋەر، ئۆگىنىش كارتىلىرى ۋە سودا مۇندەرىجىسى. ھەممىسى ئوڭدىن سولغا يېزىلىدىغان ئۇيغۇرچە بەت.",
+      },
+      {
+        question: "ياسىغان بېتىمنى قانداق ئىشلىتىمەن؟",
+        answer:
+          "بەتنى بىرلا HTML ھۆججىتى قىلىپ چۈشۈرىسىز. ئۇنىڭغا قۇرۇش باسقۇچى ياكى قوشۇمچە ھۆججەت كەتمەيدۇ؛ بۇ ھۆججەتنى خالىغان تور بەت مۇلازىمىتىگە يۈكلىسىڭىزلا بولىدۇ.",
+      },
+    ],
+    en: {
+      what: "Betim builds quality Uyghur web pages in seconds. Start from a ready-made template and see the result live.",
+      why: "Making a Uyghur website runs into two obstacles: coding knowledge and right-to-left (RTL) layout. When the tool takes care of both, you can focus on the content.",
+      how: "Describe the page you need in Uyghur or Latin letters and Betim finds the closest template, or pick one of 15 ready-made templates. Change the brand name, colour, font and light or dark theme, and edit the text directly on the page.",
+      who: "Small businesses, teachers, organizations and anyone who wants a personal page.",
+      steps: [
+        "On the home page, describe the page you need or choose one of 15 ready-made templates.",
+        "Preview the template live in desktop and mobile views.",
+        "Adjust the brand name, colour, font (ALKATIP Basma or UKIJ Tuz) and light or dark theme; in edit mode, click the page to change its text.",
+        "Download the finished page as a single HTML file.",
+      ],
+      faq: [
+        {
+          question: "What templates does Betim offer?",
+          answer:
+            "There are 15 complete templates: dashboard, SaaS landing page, online store, portfolio, blog, cafe menu, AI chat, booking, documentation, wedding invitation, community organization, school class, news, flashcards and business directory. All are right-to-left Uyghur pages.",
+        },
+        {
+          question: "How do I use the page I made?",
+          answer:
+            "You download the page as a single HTML file. It needs no build step or extra files; upload that file to any web host.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە تور بەت ياساش",
       "AI بىلەن بەت قۇرۇش",
@@ -400,10 +738,62 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   85: {
-    what: "ئىملا — ئۇيغۇرچە تېكىستتىكى ئىملا خاتالىقلىرىنى تېز تەكشۈرۈپ بېرىدىغان قورال.",
+    what: "ئىملا — ئۇيغۇرچە تېكىستتىكى ئىملا خاتالىقلىرىنى تېز تەكشۈرۈپ، توغرا شەكلىنى تەۋسىيە قىلىدىغان قورال.",
     why: "ئۇيغۇرچە يېزىقتا ھەرپ شەكلى ۋە ئۇلىنىش سەۋەبىدىن كۆزگە چېلىقمايدىغان خاتالىق كۆپ بولىدۇ. ئاپتوماتىك تەكشۈرۈش رەسمىي ھۆججەت ۋە ئېلان قىلىنىدىغان مەزمۇندا ئالاھىدە ئەسقاتىدۇ.",
-    how: "تېكىستنى چاپلاڭ ۋە تەكشۈرۈڭ. تەكلىپ قىلىنغان تۈزىتىشنى بىردىن كۆرۈپ چىقىڭ — ئالاھىدە ئاتالغۇ ۋە كىشى ئىسمى خاتا دەپ بەلگە قىلىنىشى مۇمكىن.",
+    how: "تېكىستنى چاپلاڭ ياكى TXT، RTF، DOCX ھۆججىتىنى ئېچىڭ. خاتا سۆزلەرنىڭ ئاستىغا سىزىق سىزىلىدۇ ۋە ھەر بىرىگە بەشكىچە تۈزىتىش تەۋسىيە قىلىنىدۇ. تەۋسىيەلەرنى بىردىن كۆرۈپ چىقىڭ — ئالاھىدە ئاتالغۇ ۋە كىشى ئىسمى خاتا دەپ بەلگە قىلىنىشى مۇمكىن.",
     who: "يازغۇچىلار، ئوقۇتقۇچىلار، تەرجىمانلار ۋە ئۇيغۇرچە مەزمۇن ئېلان قىلىدىغانلار.",
+    steps: [
+      "تېكىستنى تەھرىرلىگۈچكە چاپلاڭ ياكى TXT، RTF، DOCX ھۆججىتىنى ئېچىڭ.",
+      "ئاستىغا سىزىق سىزىلغان سۆزنى چېكىپ، تەۋسىيە قىلىنغان تۈزىتىشلەرنى كۆرۈڭ.",
+      "توغرا شەكلىنى تاللاڭ؛ سۆز ئەسلىدە توغرا بولسا ئۇنى شەخسىي لۇغىتىڭىزگە قوشۇڭ.",
+      "تۈزىتىلگەن تېكىستنى كۆچۈرۈڭ ياكى TXT، RTF، DOCX قىلىپ چۈشۈرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "ئىملا قانچىلىك سۆزنى تونۇيدۇ؟",
+        answer:
+          "ئىملا 441 مىڭدىن ئارتۇق سۆزلۈك ئۇيغۇرچە سۆز ئامبىرىغا تايىنىدۇ؛ سۆز ئامبىرى ۋە تۈزىتىش سانلىق مەلۇماتى UyghurEdit++ تىن ئېلىنغان. ئامبىردا يوق، ئەمما قوشۇمچە قوشۇلۇپ توغرا ياسالغان سۆزلەرنىمۇ تونۇشقا تىرىشىدۇ.",
+      },
+      {
+        question: "ئۇيغۇرچە كونۇپكام يوق، قانداق يازىمەن؟",
+        answer:
+          "لاتىن ھەرپلىرى (ULY) بىلەن يازسىڭىز، ئىملا ئۇنى ئۇيغۇرچە ئەرەب يېزىقىغا ئايلاندۇرىدۇ. ئېكراندىكى ئۇيغۇرچە كونۇپكا تاختىسىنىمۇ ئىشلىتەلەيسىز.",
+      },
+      {
+        question: "تورسىز ئىشلىتەلەمدىم؟",
+        answer:
+          "بولىدۇ. ئىملانى ئەپ (PWA) سۈپىتىدە قاچىلىسىڭىز، تورسىز ھالەتتىمۇ تەكشۈرەلەيدۇ؛ بۇ ھالەتتە تېكىستىڭىز تور كۆرگۈچتىن سىرتقا چىقمايدۇ.",
+      },
+    ],
+    en: {
+      what: "Imla quickly checks Uyghur text for spelling mistakes and suggests the correct form.",
+      why: "Because of letter shapes and joining, written Uyghur hides mistakes that are easy to miss. Automatic checking is especially useful for official documents and anything you publish.",
+      how: "Paste your text or open a TXT, RTF or DOCX file. Misspelled words are underlined, with up to five suggested corrections each. Review the suggestions one by one — specialist terms and personal names may be flagged by mistake.",
+      who: "Writers, teachers, translators and anyone publishing Uyghur content.",
+      steps: [
+        "Paste text into the editor, or open a TXT, RTF or DOCX file.",
+        "Click an underlined word to see the suggested corrections.",
+        "Choose the correct form; if the word was right all along, add it to your personal dictionary.",
+        "Copy the corrected text, or download it as TXT, RTF or DOCX.",
+      ],
+      faq: [
+        {
+          question: "How many words does Imla know?",
+          answer:
+            "Imla relies on a Uyghur dictionary of more than 441,000 words; the word list and correction data come from UyghurEdit++. It also tries to accept correctly formed words that are not in the list, such as a known stem with suffixes.",
+        },
+        {
+          question: "I have no Uyghur keyboard. How can I type?",
+          answer:
+            "Type in Latin letters (ULY) and Imla converts them to Uyghur Arabic script. You can also use the on-screen Uyghur keyboard.",
+        },
+        {
+          question: "Can I use it offline?",
+          answer:
+            "Yes. Install Imla as an app (PWA) and it can check text offline; in offline mode your text never leaves the browser.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە ئىملا تەكشۈرۈش",
       "ئىملا خاتالىقى",
@@ -415,8 +805,13 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
   87: {
     what: "ئۇيغۇرچە ئىسىملار لۇغىتى — 7132 ئۇيغۇرچە ئىسىمنىڭ مەنىسى، باشقا يېزىلىش شەكىللىرى ۋە كېلىپ چىقىشىنى ئىزدەيدىغان لۇغەت.",
     why: "بالىغا ئىسىم قويۇش — مەنە، تەلەپپۇز ۋە كېلىپ چىقىشنى بىللە ئويلىشىدىغان ئىش. ئىسىملارنىڭ مەنىسى تارقاق مەنبەلەردە بولغاچقا، بىر يەرگە توپلانغان لۇغەت ھەقىقىي ئېھتىياج.",
-    how: "ئىسىمنى ياكى مەنە بىلەن مۇناسىۋەتلىك سۆزنى ئىزدەڭ. ئوخشاش ئىسىمنىڭ ئوخشىمىغان يېزىلىش شەكلىنى سېلىشتۇرۇپ كۆرەلەيسىز.",
+    how: "ئىسىمنى ئۇيغۇرچە ياكى لاتىن يېزىقىدا (ULY) ئىزدەڭ؛ جىنسى، كېلىپ چىقىشى ۋە باش ھەرپى بويىچە سۈزەلەيسىز. ھەر بىر ئىسىمنىڭ ئايرىم بېتىدە مەنىسى، باشقا يېزىلىش شەكىللىرى ۋە لاتىنچە يېزىلىشى كۆرسىتىلىدۇ.",
     who: "يېڭى ئاتا-ئانىلار، ئىسىم تەتقىقاتىغا قىزىققانلار ۋە ئۇيغۇر مەدەنىيىتىنى ئۆگىنىۋاتقانلار.",
+    steps: [
+      "ئىزدەش رامكىسىغا ئىسىمنى ئۇيغۇرچە ياكى لاتىن ھەرپلىرى بىلەن يېزىڭ.",
+      "نەتىجىنى جىنسى، كېلىپ چىقىشى ياكى باش ھەرپى بويىچە سۈزۈڭ.",
+      "ئىسىمنى چېكىپ، ئۇنىڭ مەنىسى، باشقا شەكىللىرى ۋە كېلىپ چىقىشىنى كۆرۈڭ.",
+    ],
     faq: [
       {
         question: "ئۇيغۇرچە ئىسىمنىڭ مەنىسىنى قانداق بىلىمەن؟",
@@ -428,7 +823,40 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
         answer:
           "7132 ئىسىم بار. ھەر بىرى ئۈچۈن مەنىسى، باشقا شەكىللىرى ۋە كېلىپ چىقىشى خاتىرىلەنگەن.",
       },
+      {
+        question: "ئىسىمنى لاتىن ھەرپلىرى بىلەن ئىزدىيەلەمدىم؟",
+        answer:
+          "ئىزدىيەلەيسىز. ھەر بىر ئىسىمنىڭ ئۇيغۇر لاتىن يېزىقى (ULY) دىكى شەكلى بار؛ ULY نىڭ ئالاھىدە بەلگىلىرىنى يازسىڭىزمۇ، يازمىسىڭىزمۇ تاپىدۇ.",
+      },
     ],
+    en: {
+      what: "The Uyghur Names Dictionary lets you search 7,132 Uyghur names for their meanings, alternative spellings and origins.",
+      why: "Naming a child means weighing meaning, pronunciation and origin together. Name meanings are scattered across many sources, so one searchable dictionary meets a real need.",
+      how: "Search for a name in Uyghur or Latin script (ULY), and filter by gender, origin and first letter. Each name's own page shows its meaning, alternative spellings and Latin spelling.",
+      who: "New parents, people interested in names, and anyone learning about Uyghur culture.",
+      steps: [
+        "Type a name into the search box in Uyghur or Latin letters.",
+        "Filter the results by gender, origin or first letter.",
+        "Open a name to see its meaning, alternative forms and origin.",
+      ],
+      faq: [
+        {
+          question: "How do I find the meaning of a Uyghur name?",
+          answer:
+            "Search for the name in the dictionary; its meaning, alternative spellings and origin are shown together. Most Uyghur names come from Turkic, Persian and Arabic.",
+        },
+        {
+          question: "How many names does the dictionary contain?",
+          answer:
+            "It contains 7,132 names, each recorded with its meaning, alternative forms and origin.",
+        },
+        {
+          question: "Can I search for names in Latin letters?",
+          answer:
+            "Yes. Every name has a Uyghur Latin (ULY) spelling, and search finds it whether or not you type the ULY accent marks.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە ئىسىملار",
       "ئىسىم مەنىسى",
@@ -436,6 +864,83 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghurche isimlar",
       "Uyghur names meaning",
       "Uyghur baby names",
+    ],
+  },
+  92: {
+    what: "12 مۇقام — ئۇيغۇر ئون ئىككى مۇقامىنى رەسىم، چالغۇ ۋە تارىخ ئارقىلىق تونۇشتۇرىدىغان سەنئەت تور بېتى. ئۇيغۇرچە، ئىنگلىزچە ۋە ياپونچە ئوقۇغىلى بولىدۇ.",
+    why: "مۇقام ئۇيغۇرلارنىڭ مەدەنىي تۇرمۇشىدا ناخشا، ساز، شېئىر ۋە ئۇسسۇلنى بىرلەشتۈرگەن سەنئەت بولۇپ، UNESCO تەرىپىدىن غەيرىي ماددىي مەدەنىيەت مىراسى دەپ ئېتىراپ قىلىنغان. بۇ بەت ئون ئىككى مۇقامنى رەسىمدىكى سازەندىلەر ۋە چالغۇلار ئارقىلىق چۈشىنىشلىك تونۇشتۇرىدۇ.",
+    how: "ساتار، دۇتار، راۋاپ، داپ، قالۇن ۋە چاڭ كارتىلىرىنى ئېچىپ، ھەر بىر چالغۇنىڭ تونۇشتۇرۇشىنى ئوقۇڭ. ئون ئىككى مۇقام بۆلىكىدىن بىر مۇقامنى تاللىسىڭىز، ئۇنىڭ ئۇيغۇرچە نامى ۋە مەنىسى كۆرسىتىلىدۇ. ئاۋاز كۇنۇپكىسىنى باسسىڭىز، مۇقامدىن ئىلھاملانغان ئەسلى چالغۇ مۇزىكىسى قويۇلىدۇ.",
+    who: "ئۇيغۇر مۇزىكىسى ۋە مەدەنىيىتىگە قىزىققانلار، ئوقۇغۇچىلار، ئوقۇتقۇچىلار ۋە مۇقامنى بالىلىرىغا تونۇشتۇرماقچى بولغان ئائىلىلەر.",
+    steps: [
+      "بەتنىڭ ئۈستىدىكى تىل تاللىغۇچتىن ئۇيغۇرچە، ئىنگلىزچە ياكى ياپونچىنى تاللاڭ.",
+      "ئالتە چالغۇنىڭ كارتىسىنى ئېچىپ، ھەر بىرىنىڭ تونۇشتۇرۇشىنى ئوقۇڭ.",
+      "مىراس بۆلىكىدىكى رەسىمنى ئېچىپ، نومۇرلانغان سەككىز تەپسىلاتنى چوڭايتىپ كۆرۈڭ.",
+      "ئون ئىككى مۇقام بۆلىكىدىن بىر مۇقامنى تاللاپ، ئۇنىڭ نامى ۋە مەنىسى بىلەن تونۇشۇڭ.",
+    ],
+    faq: [
+      {
+        question: "ئون ئىككى مۇقام دېگەن نېمە؟",
+        answer:
+          "ئون ئىككى مۇقام — ئون ئىككى چوڭ يۈرۈشلۈك ئەسەردىن تەركىب تاپقان ئۇيغۇر مۇقاملىرى توپلىمى. ھەر بىر مۇقام ئادەتتە چوڭ نەغمە، داستان ۋە مەشرەپتىن ئىبارەت ئۈچ چوڭ بۆلەكتىن تۈزۈلىدۇ. ئۇ دولان، تۇرپان ۋە قۇمۇل مۇقاملىرى بىلەن بىرگە ئۇيغۇر مۇقام ئەنئەنىسىنىڭ بىر قىسمى.",
+      },
+      {
+        question: "بەتتە قايسى چالغۇلار تونۇشتۇرۇلغان؟",
+        answer:
+          "ساتار، دۇتار، راۋاپ، داپ، قالۇن ۋە چاڭ — جەمئىي ئالتە چالغۇ. ھەر بىرىنىڭ كارتىسىدا تونۇشتۇرۇشى ۋە ئۇنى رەسىمدىن تونۇش ئۇسۇلى بار.",
+      },
+      {
+        question: "بەتتىكى مۇزىكا ئون ئىككى مۇقامنىڭ ئۈن خاتىرىسىمۇ؟",
+        answer:
+          "ياق. ئاۋاز كۇنۇپكىسىنى باسقاندىلا ئاڭلىنىدىغان بۇ مۇزىكا ساتار، دۇتار، راۋاپ، داپ، قالۇن ۋە چاڭ ئاۋازىنى كومپيۇتېردا ياساپ چىقارغان، مۇقامدىن ئىلھاملانغان ئەسلى ئەسەر. ئۇ ئون ئىككى مۇقامنىڭ ئۈن خاتىرىسى ياكى نوتىسى ئەمەس.",
+      },
+      {
+        question: "ئاماننىساخان كىم؟",
+        answer:
+          "ئاماننىساخان (تەخمىنەن 1526–1560) — 16-ئەسىردىكى يەكەن خانلىقىدا ياشىغان شائىرە ۋە مۇزىكانت. ئۇ ئون ئىككى مۇقامنى توپلاش، رەتلەش ۋە ساقلاپ قېلىشقا تۆھپە قوشقان شەخس دەپ قارىلىدۇ.",
+      },
+    ],
+    en: {
+      what: "12 Muqam is an art website that introduces the Uyghur Twelve Muqam through painting, instruments and history. It can be read in Uyghur, English and Japanese.",
+      why: "Muqam combines song, instrumental music, poetry and dance in Uyghur cultural life, and UNESCO recognizes it as intangible cultural heritage. The site introduces the Twelve Muqam through the musicians and instruments in an ensemble painting.",
+      how: "Open the cards for the satar, dutar, rawap, dap, qalun and chang to read about each instrument. Choose a suite in the Twelve Muqam section to see its Uyghur name and meaning. Press the sound button to play an original, Muqam-inspired instrumental score.",
+      who: "Anyone interested in Uyghur music and culture, students, teachers, and families who want to introduce Muqam to their children.",
+      steps: [
+        "Choose Uyghur, English or Japanese from the language selector at the top of the page.",
+        "Open the cards for the six instruments and read about each one.",
+        "Open the painting in the heritage section and zoom into its eight numbered details.",
+        "Choose a suite in the Twelve Muqam section to learn its name and meaning.",
+      ],
+      faq: [
+        {
+          question: "What is the Twelve Muqam?",
+          answer:
+            "The Twelve Muqam is a collection of twelve extended Uyghur suites. Each suite is usually described in three broad sections: Chong Naghma, Dastan and Meshrep. Alongside the Dolan, Turpan and Hami muqams, it is part of the Uyghur muqam tradition.",
+        },
+        {
+          question: "Which instruments does the site introduce?",
+          answer:
+            "Six: the satar, dutar, rawap, dap, qalun and chang. Each card describes the instrument and how to recognize it in the painting.",
+        },
+        {
+          question: "Is the music a recording of the Twelve Muqam?",
+          answer:
+            "No. The music, which plays only after you press the sound button, is an original Muqam-inspired piece synthesized from satar, dutar, rawap, dap, qalun and chang sounds. It is not a recording or transcription of the Twelve Muqam.",
+        },
+        {
+          question: "Who was Amannisa Khan?",
+          answer:
+            "Amannisa Khan (c. 1526–1560) was a poet and musician of sixteenth-century Yarkand. She is traditionally credited with helping collect, organize and preserve the Twelve Muqam.",
+        },
+      ],
+    },
+    keywords: [
+      "ئون ئىككى مۇقام",
+      "ئۇيغۇر مۇقامى",
+      "مۇقام",
+      "On ikki muqam",
+      "Twelve Muqam",
+      "Uyghur Muqam",
+      "Uyghur music instruments",
     ],
   },
   95: {

@@ -60,7 +60,7 @@ Standalone games and tools require their own canonical metadata and crawlable co
 
 ## Content priorities
 
-- Add useful, verified tool guides covering purpose, controls, supported devices, and limitations. Extend `lib/tools/content.ts` only when the product behavior has been checked.
+- Add useful, verified tool guides covering purpose, controls, supported devices, and limitations. Extend `lib/tools/content.ts` only when the product behavior has been checked. The 12 featured directory tools (except Dictionaries, pending review) now have bilingual guides with steps and FAQ checked against each tool's source repository; the remaining ~70 tool pages are still thin and are the next content priority.
 - Keep the category introductions and project descriptions accurate as products change.
 - Maintain links between relevant articles and tools through `lib/tools/related.ts`.
 - Record trustworthy article update dates at the content source before publishing modification dates.
