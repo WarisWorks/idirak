@@ -40,7 +40,8 @@ async function page(path, language) {
   assert.deepEqual(canonical.map((tag) => tag.href), [`${origin}${path}`], `${path}: canonical URL`);
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "");
   assert.ok(title.trim(), `${path}: missing title`);
-  assert.doesNotMatch(title, /Idirak\s*\|\s*Idirak/, `${path}: repeated brand suffix`);
+  // "Oyun Idirak | Idirak" is a tool name plus the brand; "… | Idirak | Idirak" is the bug.
+  assert.doesNotMatch(title, /(?:^|\|)\s*Idirak\s*\|\s*Idirak/, `${path}: repeated brand suffix`);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `${path}: expected one H1`);
   const meta = tags(html, "meta");
   assert.ok(meta.some((tag) => tag.name === "description" && tag.content?.trim()), `${path}: missing description`);
@@ -152,7 +153,8 @@ for (const id of [7, 79, 94, 95, 96, 97]) {
   }
 }
 
-for (const id of [79, 95, 96, 97]) {
+// Every tool with a bilingual guide: the featured directory tools and the games.
+for (const id of [27, 49, 50, 52, 63, 68, 72, 79, 81, 85, 87, 92, 95, 96, 97]) {
   for (const language of ["uy", "en"]) {
     const result = await page(`/tools/${id}`, language);
     const faqs = result.jsonLd.filter((node) => node["@type"] === "FAQPage");
@@ -168,4 +170,4 @@ for (const id of [79, 95, 96, 97]) {
 }
 
 await page("/articles/vpn-virtual-private-network");
-console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, article metadata, robots, and sitemap (${sitemapUrls.length} URLs).`);
+console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, 15 bilingual tool guides, article metadata, robots, and sitemap (${sitemapUrls.length} URLs).`);
