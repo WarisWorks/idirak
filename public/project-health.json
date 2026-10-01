@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-09-27T04:35:18.897Z",
-  "total": 97,
-  "healthy": 97,
+  "total": 98,
+  "healthy": 98,
   "projects": {
     "ai": {
       "ok": true,
@@ -434,6 +434,13 @@
       "ok": true,
       "status": 200,
       "shot": "/shots/qr.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "quran": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/quran.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
