@@ -1,10 +1,10 @@
 # Idirak Website Links
 
-Updated: 2026-09-27.
+Updated: 2026-10-01.
 
 Main website: [Idirak](https://www.idirak.com/)
 
-All 97 websites from the tools catalogue, including games, in their current homepage directory order. English and Uyghur names come from the catalogue.
+All 98 websites from the tools catalogue, including games, in their current homepage directory order. English and Uyghur names come from the catalogue.
 
 | # | English name | Uyghur name | URL |
 | --- | --- | --- | --- |
@@ -105,5 +105,6 @@ All 97 websites from the tools catalogue, including games, in their current home
 | 95 | Ink — Turf Battle | سىياھ — زېمىن توپىلىڭى | <https://seyah.idirak.com/> |
 | 96 | Ink Wave | سىياھ دولقۇنى | <https://seyah-purkush.idirak.com/> |
 | 97 | Journey to the Homeland | ۋەتەنگە ساياھەت | <https://ziyaret.idirak.com/> |
+| 98 | Iman Noor Quran | ئىمان نۇرى · قۇرئان | <https://quran.idirak.com/> |
 
 Source: `lib/constants.ts`, read with `scripts/lib/project-data.mjs`. This is a snapshot; update it when catalogue links or their order change.
