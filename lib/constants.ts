@@ -1093,4 +1093,16 @@ export const tools: Tool[] = [
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
     isNew: true,
   },
+  {
+    id: 98,
+    name: { uy: "ئىمان نۇرى · قۇرئان", en: "Iman Noor Quran" },
+    description: {
+      uy: "ئۇيغۇرچە تەرجىمە، تەفسىر ۋە تەلاۋەت بىلەن مۇسھەفتەك قۇرئان ئوقۇش؛ تورسىز ئوقۇش ۋە يادلاش قوراللىرى بىلەن.",
+      en: "Read the Quran like a printed Mushaf with Uyghur translation, tafsir, and recitation, plus offline reading and memorization tools.",
+    },
+    url: "https://quran.idirak.com/",
+    icon: BookOpen,
+    category: { key: "faith", label: { uy: "دىنىي", en: "Faith" } },
+    isNew: true,
+  },
 ];
