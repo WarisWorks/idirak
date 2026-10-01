@@ -8,6 +8,7 @@ import Collaboration from "@/components/sections/Collaboration";
 import Services from "@/components/sections/Services";
 import AIVideos from "@/components/sections/AIVideos";
 import Projects from "@/components/sections/Projects";
+import LearningPath from "@/components/sections/LearningPath";
 import Games from "@/components/sections/Games";
 import ChromeExtensions from "@/components/sections/ChromeExtensions";
 import Pricing from "@/components/sections/Pricing";
@@ -186,10 +187,12 @@ export default function LocalizedHomePage({
         <Header />
 
         <main>
-          {/* Tools first, then the flagship projects and what the AI tools
-              do, then proof, then what comes next. */}
+          {/* Tools first, then the family learning path, then the flagship
+              projects and what the AI tools do, then proof, then what comes
+              next. */}
           <Hero />
           <Projects />
+          <LearningPath />
           <Pricing />
           <AIEcosystem />
           <Benefits />

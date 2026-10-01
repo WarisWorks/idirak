@@ -25,6 +25,7 @@ const navigation = {
     { title: "خىزمەت بوشلۇقى", url: "/workspace" },
     { title: "قوراللار", url: "#products" },
     { title: "ئويۇنلار", url: "/tools/category/games" },
+    { title: "ئائىلە ئۆگىنىشى", url: "#learn" },
     { title: "ئاساسلىق تۈرلەر", url: "#integrations" },
     { title: "مودېللار", url: "#models" },
     { title: "ئاچقۇچىلار", url: "#ecosystem" },
@@ -36,6 +37,7 @@ const navigation = {
     { title: "Workspace", url: "/workspace" },
     { title: "Tools", url: "#products" },
     { title: "Games", url: "/tools/category/games" },
+    { title: "Family learning", url: "#learn" },
     { title: "Core projects", url: "#integrations" },
     { title: "Models", url: "#models" },
     { title: "Developers", url: "#ecosystem" },
@@ -157,7 +159,7 @@ export default function Header() {
               <Link
                 key={item.url}
                 href={hrefFor(item.url)}
-                className={`v2-nav-link ${["/workspace", "#products", "/tools/category/games", "/articles"].includes(item.url) ? "" : "v2-nav-secondary"}`}
+                className={`v2-nav-link ${["/workspace", "#products", "/tools/category/games", "#learn", "/articles"].includes(item.url) ? "" : "v2-nav-secondary"}`}
               >
                 {item.title}
               </Link>

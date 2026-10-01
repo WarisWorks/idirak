@@ -1042,3 +1042,26 @@ Resolve the `PROGRESS.md` conflict blocking PR #84.
 
 **Next**
 Review PR #84's checks, then merge through the normal release workflow and verify the live English/Uyghur pages.
+
+### 2026-10-01 — Family learning path
+
+**Goal**
+Help Uyghur families find the tools that teach the language, in order, and share them with other families.
+
+**Completed**
+- Added a "Learn as a family" homepage section after the directory: Oyun Idirak (4+) → Trace & Write (5+) → Learn Uyghur (7+, taught through Turkish, English, Japanese or Uyghur) → AI Chat (12+), each with its screenshot, age, stage copy, launch link and crawlable Details link.
+- AI Chat shows an "Opens in December" badge until 2026-12-01; the badge renders only on the client, so a stale build never shows it after launch.
+- Parents' tip plus Share (Web Share API, clipboard fallback), WhatsApp and Telegram links to `/ug#learn` or `/en#learn`.
+- Keep-going chips: Elipbe, Fairy Tale Treasury, Children, Imla and Iman Noor Quran.
+- Primary header link "Family learning" / "ئائىلە ئۆگىنىشى" to `#learn`. An ikat-coloured stripe tops the section.
+- `scripts/learning-path.test.mjs` checks stage ids against the catalogue, age order, bilingual copy, the opening-date rule, share URLs, and the section anchor.
+
+**Files Changed**
+- `lib/learning-path.ts`, `components/sections/LearningPath.tsx`, `components/home/LocalizedHomePage.tsx`, `components/layout/Header.tsx`, `app/globals.css`, `scripts/learning-path.test.mjs`, `PROJECT.md`, `PROGRESS.md`.
+
+**Verification**
+- `npm test` (180 pass), `npm run typecheck`, ESLint, prebuild checks and the Webpack production build pass.
+- Playwright renders at 1440/1280 desktop (Uyghur RTL dark, English light) and 390 mobile show no horizontal overflow; the header fits at 1024. axe reports no violations in `#learn` across both languages, both themes and three widths.
+
+**Next**
+Add matching links inside the tools themselves (Trace & Write's last lesson → Learn Uyghur → AI Chat), and remove the opening badge copy after AI Chat launches.
