@@ -36,11 +36,138 @@ export interface ToolGuide extends ToolGuideContent {
 }
 
 export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
+  5: {
+    what: "ئىزلاپ يېزىش — بالىلار ئۈچۈن ھەقسىز، بېسىپ چىقارغىلى بولىدىغان ئۇيغۇرچە خەت مەشىق قەغەزلىرى. ھەرپ، ھەرپ شەكلى، سان، سۆز ياكى ئۆزىڭىز يازغان تېكىستتىن A4 مەشىق بېتى ياساپ، PDF قىلىپ چۈشۈرەلەيسىز.",
+    why: "ھەرپنى قولدا قايتا-قايتا يېزىش ئۇنىڭ شەكلىنى ئېسىدە قالدۇرۇشنىڭ ئەڭ ياخشى يولى. ئۇيغۇرچە مەشىق قەغىزى تېپىش تەس بولغاچقا، ئۆيدە ياكى سىنىپتا بېسىپ ئىشلەتكىلى بولىدىغان قەغەز ئاتا-ئانا ۋە ئوقۇتقۇچىلارنىڭ ۋاقتىنى تېجەيدۇ.",
+    how: "ھەرپ، ھەرپنىڭ تۆت شەكلى (يالغۇز، سۆز بېشى، سۆز ئوتتۇرىسى، سۆز ئاخىرى)، سان، ماقال-تەمسىل ياكى ئۆز تېكىستىڭىزنى تاللاڭ؛ بەت A4 قىلىپ تىزىلىدۇ ۋە PDF قىلىپ چۈشۈرۈلىدۇ. ئوقۇتقۇچىلار پۈتۈن ئېلىپبە كىتابى، سىنىپ توپلىمى ۋە كارتىلارنى بىراقلا چىقىرالايدۇ؛ ئېكراندا ئىزلاپ يېزىش، ماسلاشتۇرۇش ۋە سىناق ئويۇنلىرىمۇ بار.",
+    who: "ئۇيغۇرچە خەت ئۆگىنىۋاتقان بالىلار، ئاتا-ئانىلار ۋە ئۇيغۇر تىلى ئوقۇتقۇچىلىرى.",
+    steps: [
+      "مەشىق تۈرىنى تاللاڭ: ھەرپ، ھەرپ شەكىللىرى، سان، سۆز ياكى ئەركىن تېكىست.",
+      "ھەرپ ياكى تېكىستنى تاللاپ، بەتنى ئالدىن كۆرۈڭ.",
+      "بەتنى PDF قىلىپ چۈشۈرۈپ، A4 قەغەزگە بېسىڭ.",
+      "بالا ئالدى بىلەن نۇقتىلىق سىزىقلارنى ئىزلاپ يازسۇن، ئاندىن ئۆزى مۇستەقىل يازسۇن.",
+    ],
+    faq: [
+      {
+        question: "مەشىق قەغەزلىرى ھەقسىزمۇ؟",
+        answer:
+          "ھەقسىز. بەتنى PDF قىلىپ چۈشۈرۈپ، ئۆيدە ياكى سىنىپتا بېسىپ ئىشلىتەلەيسىز.",
+      },
+      {
+        question: "قانداق مەشىق قەغەزلىرى بار؟",
+        answer:
+          "ھەرپ ئىزلاش، ھەرپنىڭ تۆت شەكلى، سان ۋە ئۇنىڭ ئۇيغۇرچە يېزىلىشى بىلەن بويايدىغان ساناش قۇرى، ماقال-تەمسىل ۋە جۈملە كۆچۈرۈش، ئەركىن تېكىست، رەڭلىك دەپتەر قېلىپلىرى، ھەمدە ئوقۇتقۇچىلار ئۈچۈن پۈتۈن ئېلىپبە كىتابى، سىنىپ توپلىمى ۋە كارتىلار.",
+      },
+    ],
+    en: {
+      what: "Trace & Write offers free, printable Uyghur handwriting worksheets for children. Make an A4 practice sheet from a letter, a letter form, a number, a word or your own text, and download it as a PDF.",
+      why: "Writing a letter by hand again and again is the best way to remember its shape. Uyghur practice sheets are hard to find, so printable pages save parents and teachers time at home and in class.",
+      how: "Choose a letter, its four forms (isolated, initial, medial and final), a number, a proverb or your own text; the page is laid out on A4 and downloads as a PDF. Teachers can export a whole-alphabet book, class sets and flashcards at once, and there are on-screen tracing, matching and quiz activities too.",
+      who: "Children learning to write Uyghur, parents and Uyghur language teachers.",
+      steps: [
+        "Choose a sheet type: letters, letter forms, numbers, words or free text.",
+        "Pick the letter or text and preview the page.",
+        "Download the page as a PDF and print it on A4 paper.",
+        "Let the child trace the dotted lines first, then write independently.",
+      ],
+      faq: [
+        {
+          question: "Are the worksheets free?",
+          answer:
+            "Yes. Download the page as a PDF and print it for use at home or in class.",
+        },
+        {
+          question: "What kinds of worksheets are there?",
+          answer:
+            "Letter tracing, the four letter forms, numbers with their Uyghur word and a counting strip to colour, proverb and sentence copywork, free text, coloured notebook templates, and for teachers a whole-alphabet book, class sets and flashcards.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە خەت مەشىقى",
+      "ھەرپ ئىزلاپ يېزىش",
+      "Uyghur handwriting worksheets",
+      "Uyghur tracing sheets",
+      "printable Uyghur alphabet",
+    ],
+  },
+  6: {
+    what: "ھېكىمەت خەزىنىسى — 2501 ئۇيغۇر ماقال-تەمسىلى، «قۇتادغۇبىلىك» تىن ئۈزۈندىلەر، مەسەل ۋە يۇمۇرلار توپلانغان رەقەملىك ئارخىپ. ئەرەب، لاتىن (ULY) ۋە كىرىل يېزىقىدا ئوقۇغىلى بولىدۇ.",
+    why: "ماقال-تەمسىللەر ئەۋلادتىن ئەۋلادقا ئېغىزچە يەتكۈزۈلۈپ كەلگەن ئەقىل-پاراسەت. ئۇلارنى بىر يەرگە توپلاپ، ئىزدىگىلى ۋە ئورتاقلاشقىلى بولىدىغان قىلىش تىلنى ساقلاشقا ۋە ياشلارغا يەتكۈزۈشكە ياردەم بېرىدۇ.",
+    how: "ماقاللارنى ھەرپ تەرتىپى ياكى تېما بويىچە كۆرۈڭ، ياكى ئۈچ يېزىقتا ۋە مەنىسى بويىچە ئىزدەڭ. ھەر بىر ماقالنىڭ ئايرىم بېتى، ئوخشاش ماقاللىرى ۋە ئورتاقلىشىش كارتىسى بار. ماقال تولۇقلاش ئويۇنى ئارقىلىق ئەستە ساقلاپ، «قۇتادغۇبىلىك» نى بىر بېيىتتىن ئوقۇيالايسىز.",
+    who: "ئۇيغۇر تىلى ۋە ئەدەبىياتىغا قىزىققانلار، ئوقۇتقۇچىلار، ئوقۇغۇچىلار ۋە بالىلىرىغا مەسەل ئوقۇپ بەرمەكچى بولغان ئاتا-ئانىلار.",
+    steps: [
+      "ماقال-تەمسىللەر بېتىدە ھەرپ ياكى تېما تاللاڭ، ياكى ئىزدەش رامكىسىغا سۆز يېزىڭ.",
+      "ماقالنى ئېچىپ، ئۇنىڭ لاتىن ۋە كىرىل يېزىقىدىكى شەكلى ۋە ئوخشاش ماقاللارنى كۆرۈڭ.",
+      "ياقتۇرغان ماقالنى ئورتاقلىشىش كارتىسى قىلىپ تارقىتىڭ ياكى توپلىمىڭىزغا قوشۇڭ.",
+      "ئۆگىنىش بۆلىكىدىكى ماقال تولۇقلاش ئويۇنى بىلەن ئەستە ساقلاڭ.",
+    ],
+    faq: [
+      {
+        question: "توپلامدا قانچە ماقال بار؟",
+        answer:
+          "2501 ئۇيغۇر ماقال-تەمسىلى بار. ئۇنىڭدىن باشقا «قۇتادغۇبىلىك» تىن ئۈزۈندىلەر، بالىلار ئۈچۈن مەسەللەر ۋە يۇمۇرلارمۇ بار.",
+      },
+      {
+        question: "ماقاللارنى لاتىن ياكى كىرىل يېزىقىدا ئوقۇيالامدىم؟",
+        answer:
+          "ئوقۇيالايسىز. يېزىق ئالماشتۇرغۇچ پۈتۈن تېكىستنى ئەرەب، لاتىن (ULY) ۋە كىرىل يېزىقى ئارىسىدا ئالماشتۇرىدۇ.",
+      },
+      {
+        question: "يېڭى ماقال قوشۇپ بېرەلەمدىم؟",
+        answer:
+          "بولىدۇ. تۆھپە قوشۇش بېتىدە مەنبەسى بىلەن يېڭى ماقال، رايونلۇق شەكلى ياكى تۈزىتىش يوللىيالايسىز؛ قايتىلانغانلىرى ئايرىپ چىقىلىدۇ.",
+      },
+    ],
+    en: {
+      what: "Wisdom Treasury is a digital archive of 2,501 Uyghur proverbs, excerpts from the Kutadgu Bilig, fables and humour, readable in Arabic, Latin (ULY) and Cyrillic script.",
+      why: "Proverbs are wisdom passed down by word of mouth for generations. Gathering them in one searchable, shareable place helps preserve the language and pass it on to young people.",
+      how: "Browse proverbs alphabetically or by theme, or search in any of the three scripts or by meaning. Every proverb has its own page, related proverbs and a share card. Memorize them with the complete-the-proverb game, and read the Kutadgu Bilig one verse at a time.",
+      who: "Anyone interested in Uyghur language and literature, teachers, students, and parents who want to read fables to their children.",
+      steps: [
+        "On the proverbs page, choose a letter or theme, or type a word into the search box.",
+        "Open a proverb to see its Latin and Cyrillic forms and related proverbs.",
+        "Share a favourite proverb as a card, or add it to your collection.",
+        "Memorize proverbs with the complete-the-proverb game in the learning section.",
+      ],
+      faq: [
+        {
+          question: "How many proverbs are in the collection?",
+          answer:
+            "There are 2,501 Uyghur proverbs, plus excerpts from the Kutadgu Bilig, fables for children and humour.",
+        },
+        {
+          question: "Can I read the proverbs in Latin or Cyrillic script?",
+          answer:
+            "Yes. The script switcher changes all the text between Arabic, Latin (ULY) and Cyrillic script.",
+        },
+        {
+          question: "Can I contribute a new proverb?",
+          answer:
+            "Yes. On the contribute page you can submit a new proverb, a regional variant or a correction with its source; duplicates are detected.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر ماقال-تەمسىللىرى",
+      "قۇتادغۇبىلىك",
+      "ھېكىمەت",
+      "Uyghur proverbs",
+      "Kutadgu Bilig",
+      "Uyghur sayings",
+    ],
+  },
   7: {
     what: "كونۇپكا — ئۇيغۇرچە خەت بېسىشنى مەشىق قىلىدىغان قول كۆندۈرۈش قورالى. ئۇيغۇر ھەرپلىرىنىڭ كونۇپكا تاختىسىدىكى ئورنىنى ئەستە ساقلاش ۋە بېسىش تېزلىكىنى ئاشۇرۇشقا مۆلجەللەنگەن.",
     why: "ئۇيغۇرچە يېزىشنى كومپيۇتېردا ئۆگىنىۋاتقانلارنىڭ ئەڭ چوڭ توسالغۇسى — ھەرپ ئورنىنى بىلمەسلىك. مەشىق ئارقىلىق قولنىڭ ئۆزى ھەرپ ئورنىنى ئەستە تۇتىدۇ، شۇنىڭ بىلەن يېزىش تېزلىكى بىر نەچچە ھەسسە ئاشىدۇ.",
     how: "قورالنى ئېچىپ مەشىق تېكىستىنى تاللاڭ ۋە ئېكراندا كۆرۈنگەن ھەرپلەرنى بېسىڭ. خاتالىق ۋە تېزلىك دەرھال كۆرسىتىلىدۇ، شۇڭا قايسى ھەرپتە قىينىلىۋاتقىنىڭىزنى كۆرەلەيسىز.",
     who: "ئۇيغۇرچە يېزىشنى يېڭىدىن ئۆگىنىۋاتقان ئوقۇغۇچىلار، خەت بېسىش تېزلىكىنى ئاشۇرماقچى بولغان خىزمەتچىلەر ۋە چەت ئەلدە تۇغۇلۇپ ئۇيغۇرچە كونۇپكىغا كۆنمىگەنلەر.",
+    steps: [
+      "دەرسلەر ئىچىدىن بىرىنى تاللاڭ — ئۇيغۇر شەھەرلىرى، ئائىلە ئاتالغۇلىرى ۋە شېئىر قاتارلىق تېمىلار بار.",
+      "ئېكراندىكى سۆز ۋە ئىبارىلەرنى بېسىڭ؛ توغرا-خاتالىقى دەرھال كۆرسىتىلىدۇ.",
+      "دەرس تۈگىگەندە مىنۇتىغا سۆز سانى (WPM)، توغرىلىق نىسبىتى ۋە خاتالىق سانىنى كۆرۈڭ.",
+      "كۈنلۈك خەت بېسىش مۇسابىقىسىغا قاتنىشىپ مەشىقنى داۋاملاشتۇرۇڭ.",
+    ],
     faq: [
       {
         question: "ئۇيغۇرچە خەت بېسىشنى قانداق ئۆگىنىمەن؟",
@@ -52,7 +179,41 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
         answer:
           "Windows، macOS، Android ۋە iOS نىڭ ھەممىسىدە سىستېما تەڭشىكىدىكى تىل ياكى كونۇپكا بۆلۈمىدىن ئۇيغۇرچە (ئەرەب يېزىقى) كونۇپكىسىنى قوشقىلى بولىدۇ. قوشۇلغاندىن كېيىن تىللار ئارىسىدا ئالماشتۇرۇپ ئىشلىتىسىز.",
       },
+      {
+        question: "بېسىش تېزلىكىم قانداق ئۆلچىنىدۇ؟",
+        answer:
+          "ھەر بىر دەرستىن كېيىن مىنۇتىغا بېسىلغان سۆز سانى (WPM)، توغرىلىق نىسبىتى ۋە خاتالىق سانى كۆرسىتىلىدۇ. ئاۋۋال توغرىلىقنى ئاشۇرۇڭ، تېزلىك ئارقىدىن كېلىدۇ.",
+      },
     ],
+    en: {
+      what: "KeyDrill is a typing trainer for Uyghur. It helps you memorize where each Uyghur letter sits on the keyboard and build typing speed.",
+      why: "The biggest obstacle for people learning to write Uyghur on a computer is not knowing where the letters are. Practice teaches your hands the layout, so typing gets several times faster.",
+      how: "Open the tool, choose a practice text and type the letters shown on screen. Errors and speed appear immediately, so you can see which letters slow you down.",
+      who: "Students new to typing Uyghur, office workers who want to type faster, and people raised abroad who are not used to a Uyghur keyboard.",
+      steps: [
+        "Choose a lesson — topics include Uyghur cities, family terms and poetry.",
+        "Type the words and phrases on screen; each keystroke is marked right or wrong at once.",
+        "When the lesson ends, see your words per minute (WPM), accuracy and error count.",
+        "Keep practising with the daily typing challenge.",
+      ],
+      faq: [
+        {
+          question: "How do I learn to type in Uyghur?",
+          answer:
+            "Ten to fifteen minutes of practice a day works best. First get used to resting your hands on the home row, then practise typing without looking at the keys. Aim for accuracy before speed.",
+        },
+        {
+          question: "How do I add a Uyghur keyboard?",
+          answer:
+            "Windows, macOS, Android and iOS all let you add a Uyghur (Arabic script) keyboard in the language or keyboard section of the system settings. Once added, you switch between languages.",
+        },
+        {
+          question: "How is my typing speed measured?",
+          answer:
+            "After each lesson you see your words per minute (WPM), accuracy and error count. Improve accuracy first; speed follows.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە خەت بېسىش",
       "ئۇيغۇرچە كونۇپكا",
@@ -67,6 +228,22 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     why: "كۆپىنچە چوڭ تىل مودېللىرى ئىنگلىزچە ۋە خەنزۇچە سانلىق مەلۇماتقا تايىنىپ تەربىيەلەنگەن؛ تۈركىي تىللار ئۇلاردا ئاز ئورۇن ئالىدۇ. تۈركىي تىللارغا مەخسۇس قارىتىلغان ياردەمچى بۇ بوشلۇقنى تولدۇرىدۇ.",
     how: "قورالنى ئېچىپ سوئالىڭىزنى ئۆز تىلىڭىزدا يېزىڭ. ئۇزۇن تېكىستنى خۇلاسىلەش، تەرجىمە قىلىش ياكى شېۋە پەرقىنى چۈشەندۈرۈش قاتارلىق ۋەزىپىلەرنى تاپشۇرالايسىز.",
     who: "تۈركىي تىللار ئارىسىدا ئىشلەيدىغان تەرجىمانلار، تەتقىقاتچىلار، ۋە ئۇيغۇرچە جاۋاب ئالماقچى بولغان ئادەتتىكى ئىشلەتكۈچىلەر.",
+    steps: [
+      "قورالنى ئېچىپ، سوئالىڭىزنى ئۆز تىلىڭىزدا يېزىڭ.",
+      "ئۇزۇن تېكىستنى خۇلاسىلەش، تەرجىمە قىلىش ياكى شېۋە پەرقىنى چۈشەندۈرۈش قاتارلىق ۋەزىپىلەرنى تاپشۇرۇڭ.",
+      "مۇھىم جاۋابلارنى باشقا مەنبە بىلەن سېلىشتۇرۇپ تەكشۈرۈڭ.",
+    ],
+    en: {
+      what: "Oghuz AI is an AI assistant that converses in Turkic languages. Besides Uyghur, it understands other Turkic languages and dialects.",
+      why: "Most large language models are trained mainly on English and Chinese data, and Turkic languages are a small part of it. An assistant focused on Turkic languages fills that gap.",
+      how: "Open the tool and write your question in your own language. You can ask it to summarize long text, translate, or explain differences between dialects.",
+      who: "Translators working across Turkic languages, researchers, and everyday users who want answers in Uyghur.",
+      steps: [
+        "Open the tool and write your question in your own language.",
+        "Ask it to summarize long text, translate, or explain dialect differences.",
+        "Check important answers against another source.",
+      ],
+    },
     keywords: [
       "تۈركىي تىل AI",
       "ئۇيغۇرچە سۈنئىي ئىدراك",
@@ -81,6 +258,11 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     why: "ئۇيغۇرچە سوئالنى Google غا يازغاندا نەتىجىنىڭ كۆپىنچىسى باشقا تىلدا چىقىدۇ ياكى پۈتۈنلەي چىقمايدۇ. ئۇيغۇرچىنى مەركەز قىلغان ئىزدەش بۇ مەسىلىنى ھەل قىلىشقا ئۇرۇنىدۇ.",
     how: "سوئالىڭىزنى تولۇق جۈملە قىلىپ يېزىڭ — «ئۇيغۇر تىلىنىڭ تارىخى قانداق؟» دېگەندەك. قىسقا ئاچقۇچلۇق سۆزدىن كۆرە تولۇق سوئال ياخشىراق نەتىجە بېرىدۇ.",
     who: "ئۇيغۇرچە مەنبە ئىزدەۋاتقان ئوقۇغۇچىلار، ئوقۇتقۇچىلار ۋە تەتقىقاتچىلار.",
+    steps: [
+      "سوئالىڭىزنى قىسقا ئاچقۇچلۇق سۆز ئەمەس، تولۇق جۈملە قىلىپ يېزىڭ.",
+      "خۇلاسىلەنگەن جاۋابنى ئوقۇڭ.",
+      "مۇھىم ئۇچۇرنى ئەسلى مەنبە بىلەن سېلىشتۇرۇپ تەكشۈرۈڭ.",
+    ],
     faq: [
       {
         question: "AI ئىزدەش بىلەن ئادەتتىكى ئىزدەشنىڭ پەرقى نېمە؟",
@@ -88,6 +270,24 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
           "ئادەتتىكى ئىزدەش ماتورى سىزگە ئۇلانما تىزىملىكى بېرىدۇ ۋە ئوقۇشنى ئۆزىڭىزگە قالدۇرىدۇ. AI ئىزدەش بىر نەچچە مەنبەنى ئوقۇپ، خۇلاسىلەنگەن جاۋابنى بىۋاسىتە يازىدۇ. تېزرەك، ئەمما جاۋابنى مەنبە بىلەن سېلىشتۇرۇپ تەكشۈرۈش زۆرۈر.",
       },
     ],
+    en: {
+      what: "Idirak search is an AI search platform that answers questions in Uyghur directly. Unlike an ordinary search engine, it gives a summarized answer instead of a list of links.",
+      why: "When you type a Uyghur question into Google, most results come back in other languages or not at all. A search built around Uyghur tries to solve that.",
+      how: "Write your question as a full sentence — for example, “What is the history of the Uyghur language?” A full question gives better results than a few keywords.",
+      who: "Students, teachers and researchers looking for Uyghur sources.",
+      steps: [
+        "Write your question as a full sentence rather than a few keywords.",
+        "Read the summarized answer.",
+        "Check important information against the original source.",
+      ],
+      faq: [
+        {
+          question: "How is AI search different from ordinary search?",
+          answer:
+            "An ordinary search engine gives you a list of links and leaves the reading to you. AI search reads several sources and writes a summarized answer directly. It is faster, but you still need to check the answer against the sources.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە ئىزدەش",
       "AI ئىزدەش",
@@ -163,6 +363,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur translation online",
     ],
   },
+  28: {
+    what: "AI پاراڭ — ئۇيغۇر تىلى ۋە مەدەنىيىتىنى ئۆگىنىش ئۈچۈن ياسالغان سۈنئىي ئىدراك سۆھبەت سۇپىسى. ئوقۇتقۇچى، تارىخچى، ئاشپەز، شائىر ۋە دوختۇر قاتارلىق 12 AI خاراكتېر بىلەن ئۇيغۇرچە سۆزلىشەلەيسىز. ھازىرچە سىناق باسقۇچىدا.",
+    why: "تىل ئۆگىنىشتە ئەڭ قىيىن ئىش — سۆزلىشىپ مەشىق قىلىدىغان ئادەم تېپىش. ئۇيغۇرچە جاۋاب بېرىدىغان خاراكتېرلار ھەر ۋاقىت سۆزلىشىش، سۆزلۈك ۋە گرامماتىكا مەشىقى قىلىش پۇرسىتى بېرىدۇ.",
+    how: "بىر خاراكتېرنى تاللاپ، ئۇيغۇرچە يېزىشقا باشلاڭ ياكى ئۇنىڭ تەييار باشلاش تېمىلىرىدىن بىرىنى تاللاڭ. ئوقۇتقۇچى خاراكتېرى دەرسنى ئۆگىنىش نىشانى، ئاددىي چۈشەندۈرۈش، تىرىك مىسال، سىزنىڭ نۆۋىتىڭىز ۋە ئىللىق تۈزىتىش تەرتىپىدە ئۆتىدۇ.",
+    who: "ئۇيغۇرچە سۆزلىشىشنى مەشىق قىلماقچى بولغانلار، چەت ئەلدە ئۆسكەن ياشلار ۋە ئۇيغۇر مەدەنىيىتى ھەققىدە سوئال سورىماقچى بولغانلار.",
+    steps: [
+      "12 خاراكتېرنىڭ ئىچىدىن ئۆزىڭىزگە ماس بىرىنى تاللاڭ — مەسىلەن، دەرس ئۈچۈن ئوقۇتقۇچى، تاماق ئۈچۈن ئاشپەز.",
+      "تەييار باشلاش تېمىسىنى تاللاڭ ياكى ئۆز سوئالىڭىزنى ئۇيغۇرچە يېزىڭ.",
+      "جاۋابتىكى تۈزىتىش ۋە مىساللارغا ئاساسەن قايتا يېزىپ مەشىق قىلىڭ.",
+    ],
+    faq: [
+      {
+        question: "AI پاراڭدا قانداق خاراكتېرلار بار؟",
+        answer:
+          "ئوقۇتقۇچى، تارىخچى، ئالىم، دوست، يول باشلىغۇچى، كىچىك دوست، چاقچاقچى، نازۇك، دوختۇر، ئاشپەز، شائىر ۋە سودىگەر — جەمئىي 12 خاراكتېر. ھەر بىرىنىڭ ئۆز خاراكتېرى ۋە ئۆگىتىش ئۇسلۇبى بار.",
+      },
+      {
+        question: "AI پاراڭنى ھازىر ئىشلىتەلەمدىم؟",
+        answer:
+          "AI پاراڭ ھازىرچە سىناق باسقۇچىدا، ئاممىۋى سۆھبەت تېخى ئېچىلمىدى. ئېچىلغاندا ئىدراك بېتىدە ئۇقتۇرۇش قىلىنىدۇ.",
+      },
+    ],
+    en: {
+      what: "AI Chat is an AI conversation platform for learning Uyghur language and culture. You can talk in Uyghur with 12 AI characters, including a teacher, historian, chef, poet and doctor. It is currently in testing.",
+      why: "The hardest part of learning a language is finding someone to practise with. Characters that reply in Uyghur offer conversation, vocabulary and grammar practice at any time.",
+      how: "Choose a character and start writing in Uyghur, or pick one of its ready-made starting topics. The teacher character runs each lesson as a learning goal, a simple explanation, a live example, your turn, and gentle correction.",
+      who: "People who want to practise speaking Uyghur, young people growing up abroad, and anyone with questions about Uyghur culture.",
+      steps: [
+        "Choose one of the 12 characters — for example, the teacher for lessons or the chef for food.",
+        "Pick a ready-made starting topic or write your own question in Uyghur.",
+        "Practise by rewriting your message using the corrections and examples in the reply.",
+      ],
+      faq: [
+        {
+          question: "Which characters does AI Chat have?",
+          answer:
+            "Twelve: teacher, historian, scientist, friend, guide, little friend, joker, Nazuk, doctor, chef, poet and merchant. Each has its own personality and teaching style.",
+        },
+        {
+          question: "Can I use AI Chat now?",
+          answer:
+            "AI Chat is still in testing and public chat has not opened yet. Its opening will be announced on Idirak.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە AI پاراڭ",
+      "ئۇيغۇرچە سۆزلىشىش مەشىقى",
+      "Uyghurche AI parang",
+      "Uyghur AI chat",
+      "Uyghur conversation practice",
+      "learn Uyghur with AI",
+    ],
+  },
   31: {
     what: "ئۇيغۇر تىلى ئۆگىنىش — باشقا تىلنى بىلىدىغانلارغا ئۇيغۇر تىلىنى ئۆگىتىدىغان سۇپا. ئۆگىنىش ئۆزى بىلىدىغان تىل ئارقىلىق ئېلىپ بېرىلىدۇ.",
     why: "چەت ئەلدە ئۆسكەن ئۇيغۇر بالىلىرىنىڭ كۆپىنچىسى ئۆز ئانا تىلىنى ئىككىنچى تىل سۈپىتىدە ئۆگىنىدۇ. ئۇلارغا ئۇيغۇرچىنى ئۇيغۇرچە چۈشەندۈرۈش ئەمەس، ئۇلار بىلىدىغان تىل ئارقىلىق چۈشەندۈرۈش كېرەك.",
@@ -201,6 +455,116 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghurche sözlük",
       "Uyghur dictionary",
       "Uyghur dictionary online",
+    ],
+  },
+  37: {
+    what: "كىتابخۇمار — ئۇيغۇر ئەدەبىياتى ئۈچۈن ياسالغان ئوقۇش مەركىزى. تاللانغان كىتابلار، رەت تىزىملىكى، ھەپتىنىڭ كىتابى ۋە كىتابلاردىن نەقىللەر ئارقىلىق يېڭى كىتاب تاپالايسىز.",
+    why: "ئۇيغۇرچە كىتابلار ھەققىدىكى ئۇچۇر تارقاق، نېمە ئوقۇشنى تاللاش تەس. كىتابلارنى بىر يەرگە توپلاپ، ئوقۇرمەنلەرنىڭ پائالىيىتىنى كۆرسىتىش ئوقۇشقا بولغان قىزىقىشنى ئاشۇرىدۇ.",
+    how: "باش بەتتىكى تاللانغان كىتاب توپلاملىرى ۋە رەت تىزىملىكىنى كۆرۈڭ، ھەپتىنىڭ كىتابى ۋە نەقىللەر بۆلىكىدىن ئىلھام ئېلىڭ. ئوقۇرمەنلەرنىڭ ئوقۇۋاتقان كىتابلىرى ۋە ئوقۇش ئىستاتىستىكىسىمۇ كۆرسىتىلىدۇ.",
+    who: "ئۇيغۇرچە كىتاب ئوقۇشنى ياخشى كۆرىدىغانلار، يېڭى كىتاب ئىزدەۋاتقانلار ۋە ئۇيغۇر ئەدەبىياتىغا قىزىققانلار.",
+    steps: [
+      "باش بەتتىكى تاللانغان كىتابلار ۋە رەت تىزىملىكىنى كۆرۈڭ.",
+      "ھەپتىنىڭ كىتابى ۋە كىتابلاردىن ئېلىنغان نەقىللەرنى ئوقۇڭ.",
+      "قىزىققان كىتابنىڭ بېتىنى ئېچىپ، تەپسىلاتىنى كۆرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "كىتابخۇماردا نېمىلەر بار؟",
+        answer:
+          "تاللانغان كىتاب توپلاملىرى، رەت تىزىملىكى، ھەپتىنىڭ كىتابى، كىتابلاردىن نەقىللەر ۋە ئوقۇرمەنلەرنىڭ ئوقۇش ئىستاتىستىكىسى بار.",
+      },
+    ],
+    en: {
+      what: "Kitaphumar is a reading hub for Uyghur literature. Discover new books through curated collections, rankings, a Book of the Week and quotes from books.",
+      why: "Information about Uyghur books is scattered and it is hard to choose what to read. Bringing books together and showing what readers are doing makes reading more inviting.",
+      how: "Browse the curated collections and rankings on the home page, and find inspiration in the Book of the Week and quotes sections. What readers are currently reading and their reading statistics are shown too.",
+      who: "People who love reading in Uyghur, readers looking for new books, and anyone interested in Uyghur literature.",
+      steps: [
+        "Browse the curated books and rankings on the home page.",
+        "Read the Book of the Week and quotes taken from books.",
+        "Open the page of a book that interests you to see its details.",
+      ],
+      faq: [
+        {
+          question: "What is on Kitaphumar?",
+          answer:
+            "Curated book collections, rankings, a Book of the Week, quotes from books and readers' reading statistics.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە كىتاب",
+      "ئۇيغۇر ئەدەبىياتى",
+      "كىتابخۇمار",
+      "Uyghur books",
+      "Uyghur literature",
+      "Kitaphumar",
+    ],
+  },
+  46: {
+    what: "زامان ئىدراك — ئۇيغۇرچە AI قوراللىرى ۋە AI ھەققىدىكى ئۇيغۇرچە ماقالىلەر توپلانغان تور بېكەت. سۆھبەت، يېزىقچىلىق، تەرجىمە، رەسىم ھاسىللاش، رەسىم چوڭايتىش، گرامماتىكا، خەت سەنئىتى ۋە لوگو قوراللىرى بار.",
+    why: "AI قوراللىرىنىڭ كۆپىنچىسى ئىنگلىزچە كۆرۈنمە يۈز ۋە ئىنگلىزچە يېتەكچىلىك بىلەن كېلىدۇ. زامان ئىدراك بۇ قوراللارنى ئۇيغۇرچە كۆرۈنمە يۈزدە بىر يەرگە توپلاپ، AI نىڭ تۇرمۇش ۋە خىزمەتكە كۆرسىتىدىغان تەسىرىنى ئۇيغۇرچە ماقالىلەر ئارقىلىق چۈشەندۈرىدۇ.",
+    how: "AI قوراللىرى بېتىدىن بىر قورالنى تاللاڭ: سۆھبەت، يازغۇچ (ماقالە، شېئىر، ھېكايە، خەت)، تەرجىمە، رەسىم، چوڭايتىش، گرامماتىكا، خەت سەنئىتى ياكى لوگو. ھەر بىر قورالنى چەكلىك قېتىم ھەقسىز ئىشلىتەلەيسىز؛ قالغان سان بەتتە كۆرسىتىلىدۇ، ئەزالىق پىلانلىرىمۇ بار.",
+    who: "ئۇيغۇرچە AI قوراللىرىنى سىناپ كۆرمەكچى بولغانلار، مەزمۇن ئىشلەپچىقارغۇچىلار ۋە AI نىڭ تەرەققىياتىنى ئۇيغۇرچە ئوقۇماقچى بولغانلار.",
+    steps: [
+      "AI قوراللىرى بېتىنى ئېچىپ، ئېھتىياجىڭىزغا ماس قورالنى تاللاڭ.",
+      "تەلىپىڭىزنى يېزىڭ؛ رەسىم قورالىدا ئۇيغۇر كارتون، ئەنئەنىۋى ئۈلگە، ياغ رەسىم ياكى سۇ رەڭ قاتارلىق ئۇسلۇبلارنى تاللىيالايسىز.",
+      "ھەقسىز ئىشلىتىش سانى تۈگىسە، تىزىملىتىپ ئەزالىق پىلانلىرىنى كۆرۈڭ.",
+      "بلوگ بۆلىكىدە AI ھەققىدىكى ئۇيغۇرچە ماقالىلەرنى ئوقۇڭ.",
+    ],
+    faq: [
+      {
+        question: "زامان ئىدراكتا قانداق AI قوراللىرى بار؟",
+        answer:
+          "سۆھبەت، يازغۇچ (ماقالە، شېئىر، ھېكايە ۋە خەت يېزىش)، تەرجىمە، رەسىم ھاسىللاش، رەسىم چوڭايتىش، گرامماتىكا تەكشۈرۈش، خەت سەنئىتى ۋە لوگو قوراللىرى بار.",
+      },
+      {
+        question: "تەرجىمە قورالى قايسى تىللارنى قوللايدۇ؟",
+        answer:
+          "ئۇيغۇرچە، ئىنگلىزچە، خەنزۇچە، ئەرەبچە ۋە تۈركچە.",
+      },
+      {
+        question: "زامان ئىدراك ھەقسىزمۇ؟",
+        answer:
+          "ھەر بىر قورالنى چەكلىك قېتىم ھەقسىز ئىشلىتەلەيسىز ۋە قالغان سان بەتتە كۆرۈنىدۇ. تېخىمۇ كۆپ ئىشلىتىش ئۈچۈن ئەزالىق پىلانلىرى بار.",
+      },
+    ],
+    en: {
+      what: "Zaman Idrak brings together Uyghur-language AI tools and Uyghur articles about AI. It offers chat, writing, translation, image generation, image upscaling, grammar, calligraphy and logo tools.",
+      why: "Most AI tools come with an English interface and English guidance. Zaman Idrak gathers these tools behind a Uyghur interface and explains, in Uyghur articles, how AI is changing life and work.",
+      how: "Choose a tool on the AI tools page: chat, writer (articles, poems, stories, letters), translation, image, upscale, grammar, calligraphy or logo. Each tool can be used free a limited number of times; the page shows how many remain, and membership plans are available.",
+      who: "People who want to try AI tools in Uyghur, content creators, and readers who want to follow AI developments in Uyghur.",
+      steps: [
+        "Open the AI tools page and choose the tool you need.",
+        "Write your request; the image tool lets you choose styles such as Uyghur cartoon, traditional pattern, oil painting or watercolour.",
+        "When your free uses run out, sign up and look at the membership plans.",
+        "Read Uyghur articles about AI in the blog.",
+      ],
+      faq: [
+        {
+          question: "Which AI tools does Zaman Idrak offer?",
+          answer:
+            "Chat, a writer (articles, poems, stories and letters), translation, image generation, image upscaling, grammar checking, calligraphy and logo tools.",
+        },
+        {
+          question: "Which languages does the translation tool support?",
+          answer:
+            "Uyghur, English, Chinese, Arabic and Turkish.",
+        },
+        {
+          question: "Is Zaman Idrak free?",
+          answer:
+            "Each tool can be used free a limited number of times, and the remaining count is shown on the page. Membership plans offer more use.",
+        },
+      ],
+    },
+    keywords: [
+      "زامان ئىدراك",
+      "ئۇيغۇرچە AI قوراللىرى",
+      "ئۇيغۇرچە AI رەسىم",
+      "Zaman Idrak",
+      "Uyghur AI tools",
+      "Uyghur AI image generator",
     ],
   },
   49: {
@@ -327,6 +691,11 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     why: "ئاۋاز تونۇش — ئاۋازلىق ياردەمچى، ئاپتوماتىك خەت چۈشۈرۈش ۋە ئاۋاز ئارخىپىنى ئىزدەشنىڭ ئاساسى. ئۇيغۇرچە ئۈچۈن بۇ خىل سىستېما ئاز، شۇڭا ئۆز تىلىمىزغا مەخسۇس قۇرۇلغىنى قىممەتلىك.",
     how: "ئاۋاز ھۆججىتىنى بېرىڭ، سىستېما ئۇنى تېكىستكە ئايلاندۇرۇپ قايتۇرىدۇ. ئېنىق ئېيتىلغان، شاۋقۇنى ئاز ئاۋازدا توغرىلىق سەزگۈر يۇقىرى بولىدۇ.",
     who: "ئاۋاز بىلەن مۇناسىۋەتلىك ئەپ ياسايدىغان پروگراممېرلار، تىل تەتقىقاتچىلىرى ۋە ئاۋاز ئارخىپى بار تەشكىلاتلار.",
+    steps: [
+      "ئېنىق ئېيتىلغان، شاۋقۇنى ئاز ئاۋاز ھۆججىتىنى تەييارلاڭ.",
+      "ئاۋاز ھۆججىتىنى بېرىڭ؛ سىستېما ئۇنى تېكىستكە ئايلاندۇرۇپ قايتۇرىدۇ.",
+      "چىققان تېكىستتىكى ئىسىم ۋە ئاتالغۇلارنى تەكشۈرۈڭ.",
+    ],
     faq: [
       {
         question: "ASR نېمە؟",
@@ -339,6 +708,29 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
           "ئاۋاز سۈپىتى، ئارقا سەپ شاۋقۇنى، شېۋە پەرقى ۋە مودېلنىڭ قانچىلىك ئۇيغۇرچە ئاۋاز بىلەن تەربىيەلەنگەنلىكىگە باغلىق. تۆۋەن مەنبەلىك تىللاردا مودېلنى ئۆز سانلىق مەلۇماتىڭىز بىلەن قايتا تەڭشەش (fine-tuning) نەتىجىنى سەزگۈر ياخشىلايدۇ.",
       },
     ],
+    en: {
+      what: "ASR Voice Recognition is an AI-based automatic speech recognition system — the technical layer that turns audio into text first.",
+      why: "Speech recognition is the basis of voice assistants, automatic transcription and searchable audio archives. Few such systems exist for Uyghur, so one built specifically for the language is valuable.",
+      how: "Provide an audio file and the system returns it as text. Accuracy is noticeably higher for clearly spoken audio with little noise.",
+      who: "Developers building voice apps, language researchers, and organizations with audio archives.",
+      steps: [
+        "Prepare a clearly spoken audio file with little background noise.",
+        "Provide the audio file; the system returns it as text.",
+        "Check names and technical terms in the resulting text.",
+      ],
+      faq: [
+        {
+          question: "What is ASR?",
+          answer:
+            "ASR (automatic speech recognition) is technology that automatically turns human speech into written text. It is the basis of voice assistants, automatic transcription and voice search.",
+        },
+        {
+          question: "What does the accuracy of Uyghur speech recognition depend on?",
+          answer:
+            "It depends on audio quality, background noise, dialect differences and how much Uyghur speech the model was trained on. For low-resource languages, fine-tuning the model on your own data noticeably improves results.",
+        },
+      ],
+    },
     keywords: [
       "ASR ئۇيغۇرچە",
       "ئاۋاز تونۇش سىستېمىسى",
@@ -559,17 +951,50 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   70: {
-    what: "سۈنئىي ئەقىل مودېلى — ئۇيغۇرچە سۈنئىي ئىدراك مودېللىرىنى سىناپ كۆرۈش ۋە ئۆز ئېھتىياجىڭىزغا ماسلاشتۇرۇش سۇپىسى.",
-    why: "مودېلنى تاللاشتىن بۇرۇن ئۆز ۋەزىپەڭىزدە سىناپ كۆرۈش — ئۆلچەم نەتىجىسىگە قاراپ تاللاشتىن ئىشەنچلىك. ئۇيغۇرچە ئۈچۈن بولسا بۇ تېخىمۇ مۇھىم، چۈنكى ئومۇمىي ئۆلچەملەر ئۇيغۇرچە ئىقتىدارنى ئەكس ئەتتۈرمەيدۇ.",
-    how: "مودېلنى تاللاڭ، ئۆز سوئالىڭىزنى بېرىڭ ۋە نەتىجىنى سېلىشتۇرۇڭ. بىر خىل سوئالنى بىر نەچچە مودېلغا بېرىپ سېلىشتۇرۇش ئەڭ ئۈنۈملۈك ئۇسۇل.",
+    what: "سۈنئىي ئەقىل مودېلى — ئۇيغۇرچىنى ئاساس قىلغان UyghurAI مودېل ئائىلىسىنى تونۇشتۇرىدىغان تور بېكەت. تەكلىماكان، مەشرەپ، ئەتلەس، لوپنۇر، كرورەن، تارىم، مۇقام ۋە دوپپا قاتارلىق سەككىز مودېلنىڭ مەقسىتى، ئىقتىدار يۆنىلىشى ۋە يول خەرىتىسى بايان قىلىنىدۇ.",
+    why: "ئومۇمىي AI مودېللىرى ئۇيغۇرچىدا ئاجىز، چۈنكى ئۇلارنىڭ تەربىيەلىنىش سانلىق مەلۇماتىدا ئۇيغۇرچە ئاز. ئۇيغۇرچىنى ئاساس قىلىپ لايىھەلەنگەن مودېل ئائىلىسى پاراڭ، ئاگېنت، لايىھە، رەسىم، خەت ۋە ئاۋاز قاتارلىق ساھەلەردە بۇ بوشلۇقنى تولدۇرۇشنى مەقسەت قىلىدۇ.",
+    how: "مودېللار بېتىدىن ھەر بىر مودېلنىڭ مەقسىتى ۋە يول خەرىتىسىنى ئوقۇڭ، كۆرسەتمە بەتلىرىدە ئۇلارنىڭ قانداق ئىشلەيدىغانلىقىنى كۆرۈڭ. بۇ مودېللار تېخى ئاممىغا ئېلان قىلىنمىغان؛ ئالدىن سىناشقا قاتناشماقچى بولسىڭىز كۈتۈش تىزىملىكىگە تىزىملىتىڭ.",
     who: "AI ئەپ ياسايدىغان پروگراممېرلار، تىل تېخنىكىسى تەتقىقاتچىلىرى ۋە قايسى مودېلنى ئىشلىتىشنى قارار قىلماقچى بولغان تەشكىلاتلار.",
+    steps: [
+      "مودېللار بېتىنى ئېچىپ، سەككىز مودېلنىڭ قايسى ساھەگە قارىتىلغانلىقىنى كۆرۈڭ.",
+      "ئۆزىڭىزگە مۇناسىۋەتلىك مودېلنىڭ ئايرىم بېتىدىن ئۇنىڭ يول خەرىتىسىنى ئوقۇڭ.",
+      "ئالدىن سىناش ئىمكانىيىتىگە ئېرىشمەكچى بولسىڭىز، كۈتۈش تىزىملىكىگە تىزىملىتىڭ.",
+    ],
     faq: [
       {
         question: "ئۇيغۇرچە ئۈچۈن قايسى مودېل ياخشى؟",
         answer:
           "بىرلا جاۋاب يوق. ئومۇمىي ئۆلچەملەر (benchmark) ئۇيغۇرچە ئىقتىدارنى ئۆلچىمەيدۇ، شۇڭا ئۆز ۋەزىپىڭىزدىن 20-50 مىسال ئېلىپ بىر نەچچە مودېلنى ئۆزىڭىز سېلىشتۇرۇش ئەڭ توغرا ئۇسۇل.",
       },
+      {
+        question: "UyghurAI مودېللىرىنى ھازىر ئىشلىتەلەمدىم؟",
+        answer:
+          "ياق. تەكلىماكان، مەشرەپ، ئەتلەس، لوپنۇر، كرورەن، تارىم، مۇقام ۋە دوپپا تېخى ئېلان قىلىنمىغان پىلانلانغان مودېللار. تور بېكەتتىكى بەتلەر ئۇلارنىڭ يۆنىلىشىنى چۈشەندۈرىدۇ؛ ئالدىن سىناشقا قاتنىشىش ئۈچۈن كۈتۈش تىزىملىكى بار.",
+      },
     ],
+    en: {
+      what: "AI Model is the website for the UyghurAI model family, a set of Uyghur-first models. It describes the purpose, intended capabilities and roadmap of eight models: Taklimakan, Meshrep, Atlas, Lopnur, Kiroran, Tarim, Muqam and Doppa.",
+      why: "General-purpose AI models are weak in Uyghur because their training data contains little Uyghur. A Uyghur-first model family aims to close that gap across chat, agents, design, images, script and voice.",
+      how: "Read each model's purpose and roadmap on the models page, and see how they are meant to work on the demo pages. The models have not been released to the public yet; join the waitlist if you want early access.",
+      who: "Developers building AI apps, language-technology researchers, and organizations deciding which model to use.",
+      steps: [
+        "Open the models page to see which area each of the eight models targets.",
+        "Read the roadmap on the page of the model that matters to you.",
+        "Join the waitlist if you want early access.",
+      ],
+      faq: [
+        {
+          question: "Which model is best for Uyghur?",
+          answer:
+            "There is no single answer. General benchmarks do not measure Uyghur ability, so the most reliable method is to take 20–50 examples from your own task and compare several models yourself.",
+        },
+        {
+          question: "Can I use the UyghurAI models now?",
+          answer:
+            "No. Taklimakan, Meshrep, Atlas, Lopnur, Kiroran, Tarim, Muqam and Doppa are planned models that have not been released. The site explains their direction, and there is a waitlist for early access.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە AI مودېل",
       "مودېل سىناش",
@@ -581,15 +1006,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
   71: {
     what: "ياردەمچى ئورلاشتۇرغۇچ — سۈنئىي ئىدراك ئاگېنتلىرىنى سۆرەپ قويۇش ئارقىلىق ئۆز-ئارا ئۇلاپ، ئىش ئېقىمى قۇرىدىغان كۆرۈنمە سۇپا.",
     why: "بىر AI مودېلىغا بىر سوئال بېرىش ئاددىي؛ ئەمما كۆپ باسقۇچلۇق خىزمەتنى — ئۇچۇر يىغىش، تەھلىل قىلىش، دوكلات يېزىش — ئاپتوماتلاشتۇرۇش ئۈچۈن ئاگېنتلارنى ئۇلاش كېرەك. كود يازماي تۇرۇپ بۇنى قۇرالايدىغان بولۇش توسالغۇنى تۆۋەنلىتىدۇ.",
-    how: "ئاگېنتلارنى تاختىغا سۆرەڭ، ئۇلارنى چىزىق بىلەن ئۇلاڭ ۋە ھەر بىرىنىڭ ۋەزىپىسىنى بەلگىلەڭ. ئېقىمنى كىچىكتىن باشلاپ سىناڭ، ئاندىن باسقۇچ قوشۇڭ.",
+    how: "ئاگېنت ئامبىرىدىن تەتقىقاتچى، ئانالىزچى، يازغۇچى، كودلىغۇچى، تەكشۈرگۈچى ياكى خۇلاسىلىگۈچى ئاگېنتنى تاختىغا سۆرەڭ ۋە ئۇلارنى چىزىق بىلەن ئۇلاڭ. شەرتلىك تارماق ۋە ئادەم تەستىقى دەرۋازىسى قوشالايسىز. ئەقلىي ئېقىم قۇرغۇچقا نىشانىڭىزنى يازسىڭىز، ئۇ سىزگە بىر ئېقىم قۇرۇپ بېرىدۇ.",
     who: "خىزمىتىنى ئاپتوماتلاشتۇرماقچى بولغان كىچىك سودىگەرلەر، مەزمۇن ئىشلەپچىقارغۇچىلار ۋە AI ئېقىمى قۇرۇۋاتقان پروگراممېرلار.",
+    steps: [
+      "«ئەقلىي ئېقىم قۇرغۇچ» نى ئېچىپ نىشانىڭىزنى يېزىڭ، ياكى ئاگېنت ئامبىرىدىن ئاگېنتلارنى تاختىغا سۆرەڭ.",
+      "ئاگېنتلارنى باشلاش ۋە ئاخىرلىشىش تۈگۈنلىرى ئارىسىدا چىزىق بىلەن ئۇلاڭ؛ كېرەك بولسا شەرتلىك تارماق ياكى تەستىق دەرۋازىسى قوشۇڭ.",
+      "«خىزمەت ئېقىمىنى ئىجرا قىلىش» نى بېسىپ ۋەزىپىنى كىرگۈزۈڭ، ئاندىن ئىجرا ۋاقىت جەدۋىلىدىن ھەر بىر باسقۇچنى كۆزىتىڭ.",
+      "ئېقىم ياخشى ئىشلىسە ئۇنى ساقلاڭ؛ دىئاگنوستىكا بۆلىكى خاتالىقلارنى كۆرسىتىپ بېرىدۇ.",
+    ],
     faq: [
       {
         question: "AI ئاگېنت نېمە؟",
         answer:
           "AI ئاگېنت — پەقەت جاۋاب يازىدىغان ئەمەس، بەلكى قورال ئىشلىتىپ ۋەزىپىنى ئۆزى ئورۇنلايدىغان سىستېما. ئۇ پىلان تۈزىدۇ، قەدەم-قەدەم ئىجرا قىلىدۇ ۋە نەتىجىنى تەكشۈرۈپ ئۆزىنى تۈزىتىدۇ.",
       },
+      {
+        question: "ياردەمچى ئورلاشتۇرغۇچتا قانداق ئاگېنتلار بار؟",
+        answer:
+          "تەتقىقاتچى، ئانالىزچى، يازغۇچى، كودلىغۇچى، تەكشۈرگۈچى ۋە خۇلاسىلىگۈچى ئاگېنتلار بار. ئۇلارنى باشلاش، ئاخىرلىشىش، شەرت ۋە تەستىق دەرۋازىسى تۈگۈنلىرى بىلەن بىرلەشتۈرۈپ ئېقىم قۇرىسىز.",
+      },
+      {
+        question: "ئېقىم ئىجرا بولۇۋاتقاندا ئادەم ئارىلىشالامدۇ؟",
+        answer:
+          "ئارىلىشالايدۇ. ئېقىمغا تەستىق دەرۋازىسى قويسىڭىز، ئىجرا شۇ يەرگە كەلگەندە توختاپ، سىزنىڭ تەستىقىڭىزنى ساقلايدۇ.",
+      },
     ],
+    en: {
+      what: "Yardem is a visual platform for building workflows by dragging AI agents onto a canvas and connecting them.",
+      why: "Asking one AI model one question is simple, but automating multi-step work — gathering information, analysing it, writing a report — means connecting agents. Being able to build that without writing code lowers the barrier.",
+      how: "Drag researcher, analyst, writer, coder, reviewer or summarizer agents from the agent library onto the canvas and connect them with lines. You can add conditional branches and human approval gates. Describe your goal in the smart flow builder and it drafts a workflow for you.",
+      who: "Small businesses, content creators and developers who want to automate their work with AI.",
+      steps: [
+        "Open the smart flow builder and describe your goal, or drag agents from the agent library onto the canvas.",
+        "Connect the agents between the start and end nodes; add a conditional branch or an approval gate if needed.",
+        "Press Run workflow, enter the task, and follow each step on the execution timeline.",
+        "Save the workflow once it works; the diagnostics panel points out problems.",
+      ],
+      faq: [
+        {
+          question: "What is an AI agent?",
+          answer:
+            "An AI agent is a system that does more than write an answer: it uses tools to carry out a task itself. It makes a plan, works step by step, and checks and corrects its own results.",
+        },
+        {
+          question: "Which agents does Yardem offer?",
+          answer:
+            "Researcher, analyst, writer, coder, reviewer and summarizer agents. You combine them with start, end, condition and approval-gate nodes to build a workflow.",
+        },
+        {
+          question: "Can a person step in while a workflow runs?",
+          answer:
+            "Yes. Put an approval gate in the workflow and the run pauses there until you approve it.",
+        },
+      ],
+    },
     keywords: [
       "AI ئاگېنت",
       "ئىش ئېقىمى ئاپتوماتلاشتۇرۇش",
@@ -653,6 +1123,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur letters",
     ],
   },
+  78: {
+    what: "ئاناتومىيە دەرىسخانىسى — پۈتۈنلەي ئۇيغۇرچە ئىنسان ئاتلاسى ۋە ئۈچ ئۆلچەملىك ئەزا ئۇستاخانىسى. پۈتۈن بەدەن (2234 بۆلەك)، باش-بويۇن (643 بۆلەك) ۋە ئايال تەتقىقات ئۈلگىسىنى 15 ئەزا سىستېمىسى بويىچە كۆرگىلى بولىدۇ.",
+    why: "ئاناتومىيە ماتېرىياللىرىنىڭ كۆپىنچىسى ئىنگلىزچە ياكى خەنزۇچە. بەدەن قۇرۇلمىسىنى ئانا تىلدا ۋە ئۈچ ئۆلچەملىك ھالەتتە ئايلاندۇرۇپ كۆرۈش چۈشىنىشنى ئاسانلاشتۇرىدۇ.",
+    how: "ئاتلاستا ئەزا سىستېمىلىرىنى ئېچىپ، قۇرۇلما ئىزدەڭ ۋە ھەر بىر بۆلەكنى ئايرىپ كۆرۈڭ. ئەزا ئۇستاخانىسىدا يۈرەك، مېڭە، ئۆپكە، جىگەر، بۆرەك، كۆز، ئۈچەي، ئۈسەك ۋە تېرىنى سۆرەپ ئايلاندۇرۇڭ، بەلگە نۇقتىلىرىنى چېكىپ ھەر بىر قۇرۇلما ھەققىدە ئوقۇڭ.",
+    who: "تېببىي ئوقۇغۇچىلار، بىئولوگىيە ئوقۇتقۇچىلىرى، ئوتتۇرا مەكتەپ ئوقۇغۇچىلىرى ۋە ئىنسان بەدىنىگە قىزىققانلار.",
+    steps: [
+      "ئاتلاستا پۈتۈن بەدەن، باش-بويۇن ياكى ئايال ئۈلگىسىنى تاللاڭ.",
+      "ئەزا سىستېمىسىنى ئېچىپ، قۇرۇلما ئىزدەڭ ياكى بىر بۆلەكنى ئايرىپ كۆرۈڭ.",
+      "ئەزا ئۇستاخانىسىغا ئۆتۈپ، ئەزانى ئايلاندۇرۇڭ، چوڭايتىڭ ۋە بەلگە نۇقتىلىرىنى چېكىڭ.",
+      "ئۆگىنىش كارتىلىرىدىن ئەزانىڭ ئىقتىدارى، مىكروسكوپ كۆرۈنۈشى ۋە كلىنىكىلىق خاتىرىلىرىنى ئوقۇڭ.",
+    ],
+    faq: [
+      {
+        question: "قايسى ئەزالارنى ئۈچ ئۆلچەملىك كۆرگىلى بولىدۇ؟",
+        answer:
+          "يۈرەك، مېڭە، ئۆپكە، جىگەر، بۆرەك، كۆز، ئۈچەي، ئۈسەك ۋە تېرە — جەمئىي توققۇز ئەزا. ھەر بىرىنىڭ بەلگە نۇقتىلىرى ۋە ئۆگىنىش كارتىلىرى بار.",
+      },
+      {
+        question: "ئاتلاستا قانچە بۆلەك بار؟",
+        answer:
+          "پۈتۈن بەدەن ئۈلگىسىدە 2234، باش-بويۇن ئۈلگىسىدە 643 بۆلەك بار؛ ئۇلار 15 ئەزا سىستېمىسىغا ئايرىلغان.",
+      },
+    ],
+    en: {
+      what: "Anatomy Studio is a human atlas and 3D organ workshop entirely in Uyghur. Explore the full body (2,234 parts), the head and neck (643 parts) and a female study model across 15 organ systems.",
+      why: "Most anatomy material is in English or Chinese. Studying the body's structure in your own language, and turning it around in 3D, makes it easier to understand.",
+      how: "In the atlas, open organ systems, search for structures and isolate any part. In the organ workshop, drag to rotate the heart, brain, lungs, liver, kidney, eye, intestine, stomach and skin, and click markers to read about each structure.",
+      who: "Medical students, biology teachers, secondary-school students and anyone curious about the human body.",
+      steps: [
+        "In the atlas, choose the full body, head and neck, or the female model.",
+        "Open an organ system, search for a structure or isolate a part.",
+        "Switch to the organ workshop to rotate and zoom an organ and click its markers.",
+        "Read each organ's function, microscope view and clinical notes on its study cards.",
+      ],
+      faq: [
+        {
+          question: "Which organs can I view in 3D?",
+          answer:
+            "Nine: the heart, brain, lungs, liver, kidney, eye, intestine, stomach and skin. Each has markers and study cards.",
+        },
+        {
+          question: "How many parts does the atlas contain?",
+          answer:
+            "The full-body model has 2,234 parts and the head-and-neck model 643, grouped into 15 organ systems.",
+        },
+      ],
+    },
+    keywords: [
+      "ئاناتومىيە",
+      "ئىنسان بەدىنى",
+      "ئۇيغۇرچە ئاناتومىيە",
+      "Uyghur anatomy",
+      "3D human anatomy Uyghur",
+    ],
+  },
   79: {
     what: "بۈلبۈلباغ — بازار، مەسچىت، دەرەخلەر ۋە ئېرىق بويىدىكى كوچىلارنى ئۆز ئىچىگە ئالغان ئۈچ ئۆلچەملىك ئۇيغۇر شەھەرچىسى. باش بەتتىن پىيادە سەيلە ياكى پويىز سەپىرىنى تاللىغىلى بولىدۇ.",
     why: "كوچىلارنى ئۆزىڭىز ئايلىنىپ، شەھەرنىڭ بىناكارلىقى ۋە مۇھىتىنى تاماشا قىلالايسىز. پىيادە سەيلەدە رەسىملىك لۇغەت ۋە يول باشلىغۇچمۇ بار.",
@@ -681,6 +1206,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       ],
     },
     keywords: ["بۈلبۈلباغ", "Bulbulbagh", "Uyghur virtual town", "Uyghur walking tour"],
+  },
+  80: {
+    what: "توك يولى (Circuitz) — ئوقۇغۇچىلار ئۈچۈن ئۇيغۇرچە توك تىزمىسى لابوراتورىيەسى. ئېلېمېنتلارنى ئۇلاپ، تىزمىنىڭ ھەر بىر نۇقتىسىدىكى كۈچلەنمە ۋە ھەر بىر تارماقتىكى توكنى جانلىق كۆرەلەيسىز.",
+    why: "توك، كۈچلەنمە، قارشىلىق ۋە قۇۋۋەت ئابستراكت چۈشەنچىلەر. ئۇلارنى ئويناپ تۇرۇپ، ئۆلچەپ كۆرۈش ئارقىلىق ئۆگىنىش دەرسلىكتىكى فورمۇلىنى جانلىق تەجرىبىگە ئايلاندۇرىدۇ.",
+    how: "تاختىغا باتارېيە، لامپا، قارشىلىق، تەڭشىلىشچان قارشىلىق، كوندېنساتور، ئاچقۇچ، LED، ساقلىغۇچ، توك ئۆلچىگۈچ ۋە كۈچلەنمە ئۆلچىگۈچ قويۇپ سىم بىلەن ئۇلاڭ. ھەر بىر ئېلېمېنتنىڭ توكى، كۈچلەنمىسى ۋە قۇۋۋىتى ئۆلچەم تاختىسىدا كۆرۈنىدۇ، ئوسسىللوگراف ئۇلارنىڭ ۋاقىتقا قاراپ ئۆزگىرىشىنى سىزىدۇ.",
+    who: "فىزىكا ئۆگىنىۋاتقان ئوقۇغۇچىلار، ئوقۇتقۇچىلار ۋە ئېلېكترونىكىغا قىزىققان ھەر قانداق ئادەم.",
+    steps: [
+      "10 قەدەملىك دەرسنىڭ بىرىنچىسىدىن باشلاڭ؛ دەرس نىشانى جانلىق تىزمىدا ئاپتوماتىك تەكشۈرۈلىدۇ.",
+      "ئېلېمېنتلارنى تاختىغا قويۇپ، سىم بىلەن ئۇلاڭ.",
+      "ئۆلچەم تاختىسى ۋە ئوسسىللوگرافتا توك ۋە كۈچلەنمىنى كۆزىتىڭ.",
+      "تىزمىنى ساقلاڭ ياكى JSON ھۆججىتى قىلىپ چىقىرىڭ.",
+    ],
+    faq: [
+      {
+        question: "توك يولى قايسى تىللاردا بار؟",
+        answer:
+          "ئۇيغۇرچە، ئىنگلىزچە، ياپونچە ۋە تۈركچە؛ بىر چېكىشتىلا ئالماشتۇرغىلى بولىدۇ.",
+      },
+      {
+        question: "دەرس ۋە ئۈلگە تىزمىلار بارمۇ؟",
+        answer:
+          "بار. 10 قەدەملىك دەرس بار، ھەر بىر دەرسنىڭ نىشانى جانلىق تىزمىدا ئاپتوماتىك تەكشۈرۈلىدۇ. كۈچلەنمە بۆلگۈچ ۋە قىسقا تۇتىشىش كۆرسەتمىسى قاتارلىق 10 تەييار ئۈلگە تىزمىمۇ بار.",
+      },
+    ],
+    en: {
+      what: "Circuitz is a Uyghur-first circuit lab for students. Connect components and watch every node voltage and branch current update live.",
+      why: "Current, voltage, resistance and power are abstract ideas. Learning them by playing and measuring turns textbook formulas into hands-on experiments.",
+      how: "Place a battery, bulb, resistor, potentiometer, capacitor, switch, LED, fuse, ammeter or voltmeter on the board and wire them up. The measurement panel shows each component's current, voltage and power, and the oscilloscope traces how they change over time.",
+      who: "Students learning physics, teachers, and anyone curious about electronics.",
+      steps: [
+        "Start with the first of the 10 guided lessons; each lesson's goal is checked against the live circuit.",
+        "Place components on the board and connect them with wires.",
+        "Watch current and voltage on the measurement panel and oscilloscope.",
+        "Save the circuit, or export it as a JSON file.",
+      ],
+      faq: [
+        {
+          question: "Which languages is Circuitz available in?",
+          answer:
+            "Uyghur, English, Japanese and Turkish, one click apart.",
+        },
+        {
+          question: "Are there lessons and example circuits?",
+          answer:
+            "Yes. There are 10 guided lessons whose goals are checked automatically against the live circuit, and 10 preset circuits, including a voltage divider and a short-circuit demo.",
+        },
+      ],
+    },
+    keywords: [
+      "توك تىزمىسى",
+      "ئۇيغۇرچە فىزىكا",
+      "Circuitz",
+      "circuit simulator Uyghur",
+      "Uyghur physics lab",
+    ],
   },
   81: {
     what: "بېتىم — سۈنئىي ئىدراك ئارقىلىق ئۇيغۇرچە تور بەتلىرىنى بىر نەچچە سېكۇنتتا قۇرىدىغان سۇپا. تەييار قېلىپتىن باشلاپ، نەتىجىنى جانلىق كۆرەلەيسىز.",
@@ -866,6 +1446,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur baby names",
     ],
   },
+  88: {
+    what: "ئۇرۇق ئاتلىسى — بۇغداي، شال، قوناق، پۇرچاق، سېرىق پۇرچاق، نۇقۇت، پاختا ۋە ئاپتاپپەرەستىن ئىبارەت سەككىز ئاساسلىق زىرائەتنىڭ ئۇرۇقىنى ئۈچ ئۆلچەملىك ھالەتتە كۆرسىتىدىغان زىرائەت ئىلمى ئاتلىسى. ئۇيغۇرچە ۋە ئىنگلىزچە ئوقۇغىلى بولىدۇ.",
+    why: "ئۇرۇقنىڭ ئىچكى قۇرۇلمىسىنى ۋە ئۈنۈپ چىقىشىنى كۆز بىلەن كۆرۈش تەس. ھەر بىر ئۇرۇقنى ئۈچ ئۆلچەملىك ئۈلگىدە ئايلاندۇرۇپ، قۇرۇلمىلىرىنى بەلگە ئارقىلىق ئۆگىنىش بىئولوگىيە ۋە يېزا ئىگىلىك دەرسىنى جانلاندۇرىدۇ.",
+    how: "ئۇرۇق كۈتۈپخانىسىدىن بىر ئۇرۇقنى تاللاپ، ئۇنىڭ پۈتۈن، كېسىلگەن ياكى ئۈنۈۋاتقان ھالىتىنى ئېچىڭ. ئۈلگىنى ئايلاندۇرۇپ چوڭايتىڭ، بەلگىلەرنى چېكىپ قۇرۇلمىلارنى ئوقۇڭ؛ ئاندىن دەرس ۋە سىناق ئارقىلىق ئۆگەنگەنلىرىڭىزنى تەكشۈرۈڭ. ئىككى ئۇرۇقنى ھەقىقىي ئۆلچىمىدە يانمۇيان قويۇپ سېلىشتۇرالايسىز.",
+    who: "بىئولوگىيە ۋە يېزا ئىگىلىك ئوقۇغۇچىلىرى، ئوقۇتقۇچىلار ۋە ئۆسۈملۈككە قىزىققانلار.",
+    steps: [
+      "ئۇرۇق كۈتۈپخانىسىدىن بىر ئۇرۇقنى تاللاڭ.",
+      "پۈتۈن، كېسىلگەن ياكى ئۈنۈۋاتقان ھالەتنىڭ بىرىنى تاللاڭ.",
+      "ئۈلگىنى ئايلاندۇرۇپ چوڭايتىڭ، بەلگىنى چېكىپ قۇرۇلمىنىڭ چۈشەندۈرۈشىنى ئوقۇڭ.",
+      "دەرسنى ئوقۇپ، سىناق بىلەن ئۆزىڭىزنى تەكشۈرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "ئاتلاستا قايسى زىرائەتلەر بار؟",
+        answer:
+          "بۇغداي، شال، قوناق، پۇرچاق، سېرىق پۇرچاق، نۇقۇت، پاختا ۋە ئاپتاپپەرەس — جەمئىي سەككىز زىرائەت. ھەر بىرىنىڭ ئۈچ خىل ئۈچ ئۆلچەملىك ئۈلگىسى بار.",
+      },
+      {
+        question: "تورسىز ئىشلىتەلەمدىم؟",
+        answer:
+          "بولىدۇ. پۈتۈن ئاتلاسنى ئۈسكۈنىڭىزگە ساقلىۋېلىپ، تور يوق ۋاقىتتىمۇ ئىشلىتەلەيسىز.",
+      },
+    ],
+    en: {
+      what: "Seed Atlas is a crop-science atlas showing the seeds of eight staple crops in 3D: wheat, rice, maize, bean, soybean, pea, cotton and sunflower. It reads in Uyghur and English.",
+      why: "A seed's inner structure and germination are hard to see with the naked eye. Turning each seed around in a 3D model and learning its structures through markers brings biology and agriculture lessons to life.",
+      how: "Choose a seed in the seed library and open its whole, sectioned or germinating state. Rotate and zoom the model, click markers to read about each structure, then check what you learned with a lesson and quiz. You can also set two seeds side by side at true scale.",
+      who: "Biology and agriculture students, teachers, and anyone interested in plants.",
+      steps: [
+        "Choose a seed from the seed library.",
+        "Pick its whole, sectioned or germinating state.",
+        "Rotate and zoom the model, and click a marker to read about a structure.",
+        "Read the lesson, then test yourself with the quiz.",
+      ],
+      faq: [
+        {
+          question: "Which crops are in the atlas?",
+          answer:
+            "Eight: wheat, rice, maize, bean, soybean, pea, cotton and sunflower. Each has three 3D models.",
+        },
+        {
+          question: "Can I use it offline?",
+          answer:
+            "Yes. You can save the whole atlas to your device and use it without an internet connection.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇرۇق ئاتلىسى",
+      "زىرائەت ئىلمى",
+      "Seed Atlas",
+      "3D seed anatomy",
+      "crop science Uyghur",
+    ],
+  },
   92: {
     what: "12 مۇقام — ئۇيغۇر ئون ئىككى مۇقامىنى رەسىم، چالغۇ ۋە تارىخ ئارقىلىق تونۇشتۇرىدىغان سەنئەت تور بېتى. ئۇيغۇرچە، ئىنگلىزچە ۋە ياپونچە ئوقۇغىلى بولىدۇ.",
     why: "مۇقام ئۇيغۇرلارنىڭ مەدەنىي تۇرمۇشىدا ناخشا، ساز، شېئىر ۋە ئۇسسۇلنى بىرلەشتۈرگەن سەنئەت بولۇپ، UNESCO تەرىپىدىن غەيرىي ماددىي مەدەنىيەت مىراسى دەپ ئېتىراپ قىلىنغان. بۇ بەت ئون ئىككى مۇقامنى رەسىمدىكى سازەندىلەر ۋە چالغۇلار ئارقىلىق چۈشىنىشلىك تونۇشتۇرىدۇ.",
@@ -1017,5 +1652,71 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       ],
     },
     keywords: ["ۋەتەنگە ساياھەت", "Ziyaret", "Journey to the Homeland", "Uyghur virtual tour"],
+  },
+  98: {
+    what: "ئىمان نۇرى — قۇرئاننى ئوقۇش، ئاڭلاش ۋە تەپەككۇر قىلىش ئۈچۈن ياسالغان رەقەملىك مۇسھەپ. ئۇيغۇرچە تەرجىمە، قىرائەت، تەپسىر ۋە ئوقۇش قوراللىرى بار؛ كۆرۈنمە يۈزى ئۇيغۇرچە.",
+    why: "ئۇيغۇرچە ئوقۇيدىغانلار ئۈچۈن ئىشەنچلىك قۇرئان تېكىستى، ئۇيغۇرچە تەرجىمە ۋە توغرا ئەرەب يېزىقى بىر يەردە بولۇشى مۇھىم. ئىمان نۇرى قۇرئان تېكىستى، تەرجىمە ۋە قىرائەتنى Quran Foundation (Quran.com) دىن ئالىدۇ؛ ئۆزى ھېچقانداق تېكىست ھاسىل قىلمايدۇ.",
+    how: "سۈرە، پارە، بەت ياكى ئايەت بويىچە ئىزدەڭ. ئايەتنى چېكىپ تەرجىمىسى، تەپسىرى ۋە قىرائىتىنى ئېچىڭ؛ قارىنى تاللاپ ئاڭلىسىڭىز، ئوقۇلۇۋاتقان ئايەت گەۋدىلەندۈرۈلىدۇ. ئۇيغۇرچە تەرجىمىنى ئەرەب، لاتىن (ULY) ياكى كىرىل يېزىقىدا ئوقۇيالايسىز.",
+    who: "قۇرئاننى ئۇيغۇرچە تەرجىمىسى بىلەن ئوقۇماقچى بولغانلار، كۈندىلىك ئوقۇش نىشانى قويماقچى بولغانلار ۋە قىرائەت ئاڭلاپ ئۆگىنىدىغانلار.",
+    steps: [
+      "سۈرە، پارە ياكى بەت تاللاپ ئوقۇشنى باشلاڭ.",
+      "ئايەتنى چېكىپ، ئۇيغۇرچە تەرجىمىسى ۋە تەپسىرىنى كۆرۈڭ.",
+      "قارىنى تاللاپ قىرائەتنى ئاڭلاڭ؛ ئوقۇلۇۋاتقان ئايەت گەۋدىلەنگەن ھالدا كۆرۈنىدۇ.",
+      "خەتكۈچ قويۇڭ ياكى كۈندىلىك نىشان بەلگىلەڭ، ئوقۇشنى كېيىن داۋاملاشتۇرالايسىز.",
+    ],
+    faq: [
+      {
+        question: "قۇرئان تېكىستى ۋە تەرجىمىسى قەيەردىن ئېلىنغان؟",
+        answer:
+          "قۇرئان تېكىستى، تەرجىمىلەر ۋە قىرائەت ۋاقتى Quran Foundation (Quran.com) دىن ئېلىنىدۇ. ئىمان نۇرى ھېچقانداق قۇرئان تېكىستى ياكى تەرجىمە ھاسىل قىلمايدۇ.",
+      },
+      {
+        question: "ئۇيغۇرچە تەرجىمىنى لاتىن يېزىقىدا ئوقۇيالامدىم؟",
+        answer:
+          "ئوقۇيالايسىز. ئۇيغۇرچە تەرجىمىنى ئەرەب، لاتىن (ULY) ياكى كىرىل يېزىقىدا كۆرسىتىشكە بولىدۇ. بۇ ئالماشتۇرۇش پەقەت ئۇيغۇرچە تەرجىمىگە قوللىنىلىدۇ، قۇرئان تېكىستىگە تەگمەيدۇ.",
+      },
+      {
+        question: "تورسىز ئوقۇيالامدىم؟",
+        answer:
+          "بولىدۇ. پۈتۈن قۇرئاننى ساقلاش ئىقتىدارى ئارقىلىق 30 پارىنىڭ ھەممىسىنى ئۈسكۈنىڭىزگە ساقلىۋالالايسىز.",
+      },
+    ],
+    en: {
+      what: "Iman Noor is a digital Mushaf for reading, listening to and reflecting on the Quran. It has a Uyghur translation, recitation, tafsir and reading tools, with a Uyghur interface.",
+      why: "Uyghur readers need reliable Quran text, a Uyghur translation and correct Arabic script in one place. Iman Noor takes the Quran text, translations and recitation from the Quran Foundation (Quran.com) and generates no text of its own.",
+      how: "Navigate by surah, juz, page or ayah. Tap an ayah to open its translation, tafsir and recitation; choose a reciter and the ayah being recited is highlighted. You can read the Uyghur translation in Arabic, Latin (ULY) or Cyrillic script.",
+      who: "Readers who want the Quran with a Uyghur translation, people setting a daily reading goal, and those who learn by listening to recitation.",
+      steps: [
+        "Choose a surah, juz or page to start reading.",
+        "Tap an ayah to see its Uyghur translation and tafsir.",
+        "Choose a reciter and listen; the ayah being recited is highlighted.",
+        "Add a bookmark or set a daily goal, and continue reading later.",
+      ],
+      faq: [
+        {
+          question: "Where do the Quran text and translations come from?",
+          answer:
+            "The Quran text, translations and recitation timings come from the Quran Foundation (Quran.com). Iman Noor does not generate any Quran text or translation.",
+        },
+        {
+          question: "Can I read the Uyghur translation in Latin script?",
+          answer:
+            "Yes. The Uyghur translation can be shown in Arabic, Latin (ULY) or Cyrillic script. The conversion applies only to the Uyghur translation, never to the Quran text.",
+        },
+        {
+          question: "Can I read offline?",
+          answer:
+            "Yes. Save the whole Quran to store all 30 juz on your device.",
+        },
+      ],
+    },
+    keywords: [
+      "قۇرئان ئۇيغۇرچە",
+      "ئۇيغۇرچە قۇرئان تەرجىمىسى",
+      "ئىمان نۇرى",
+      "Uyghur Quran",
+      "Quran Uyghur translation",
+      "Iman Noor",
+    ],
   },
 });

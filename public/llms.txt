@@ -94,7 +94,7 @@
 ### AI
 
 - [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
-- [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — Explore and interact with Uyghur AI models.
+- [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — The Uyghur-first UyghurAI model family and its roadmap.
 - [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
 - [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI assistant for Turkish dialects.
 - [Idirak](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — Uyghur AI portal.

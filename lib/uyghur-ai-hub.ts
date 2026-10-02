@@ -64,8 +64,8 @@ const HUB_GROUPS: readonly {
     key: "assistants",
     title: { uy: "AI ياردەمچى ۋە ئىزدەش", en: "AI assistants and search" },
     summary: {
-      uy: "ئۇيغۇرچە سوئال سوراڭ، ئىزدەڭ ۋە AI مودېللىرىنى سىناڭ.",
-      en: "Ask questions, search, and try AI models in Uyghur.",
+      uy: "ئۇيغۇرچە سوئال سوراڭ، ئىزدەڭ ۋە ئۇيغۇرچە AI مودېللىرى بىلەن تونۇشۇڭ.",
+      en: "Ask questions and search in Uyghur, and meet the Uyghur AI models.",
     },
     toolIds: [12, 28, 70, 10, 46],
   },

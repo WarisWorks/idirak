@@ -285,7 +285,7 @@ export const tools: Tool[] = [
   {
     id: 70,
     name: { uy: "سۈنئىي ئەقىل مودېلى", en: "AI Model" },
-    description: { uy: "ئۇيغۇرچە سۈنئىي ئەقىل مودېللىرىنى سىناپ بېقىڭ ۋە ئۆزىڭىزنىڭ ئىشلىتىشىگە ماسلاشتۇرۇڭ.", en: "Explore and interact with Uyghur AI models." },
+    description: { uy: "ئۇيغۇرچىنى ئاساس قىلغان UyghurAI مودېل ئائىلىسى ۋە ئۇنىڭ يول خەرىتىسى.", en: "The Uyghur-first UyghurAI model family and its roadmap." },
     url: "https://model.idirak.com/",
     icon: Brain,
     category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
