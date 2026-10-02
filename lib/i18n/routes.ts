@@ -18,6 +18,11 @@ export const UYGHUR_AI_HUB_PATHS = Object.freeze({
   uy: "/suniy-idrak",
 } as const);
 
+export const LEARN_HUB_PATHS = Object.freeze({
+  en: "/learn-uyghur",
+  uy: "/uyghurche-oginish",
+} as const);
+
 interface FixedLanguageRoute {
   language: RouteLanguage;
   /** The same page in the other language. */
@@ -27,6 +32,8 @@ interface FixedLanguageRoute {
 const FIXED_LANGUAGE_ROUTES: ReadonlyMap<string, FixedLanguageRoute> = new Map([
   [UYGHUR_AI_HUB_PATHS.en, { language: "en", counterpart: UYGHUR_AI_HUB_PATHS.uy }],
   [UYGHUR_AI_HUB_PATHS.uy, { language: "uy", counterpart: UYGHUR_AI_HUB_PATHS.en }],
+  [LEARN_HUB_PATHS.en, { language: "en", counterpart: LEARN_HUB_PATHS.uy }],
+  [LEARN_HUB_PATHS.uy, { language: "uy", counterpart: LEARN_HUB_PATHS.en }],
 ]);
 
 export function fixedLanguageRoute(

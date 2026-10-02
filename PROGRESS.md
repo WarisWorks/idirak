@@ -1065,3 +1065,28 @@ Help Uyghur families find the tools that teach the language, in order, and share
 
 **Next**
 Add matching links inside the tools themselves (Trace & Write's last lesson → Learn Uyghur → AI Chat), and remove the opening badge copy after AI Chat launches.
+
+### 2026-10-02 — Start-here picker, learning hub, installable app, chat launch
+
+**Goal**
+Make Idirak easier to start with for every kind of Uyghur visitor, easier to find in search, installable on phones, and ready for the AI Chat launch.
+
+**Completed**
+- Hero "who are you?" picker: Quick start (original tiles), Parents, Students, Writers, Faith and Learning Uyghur, each with six catalogue tools, a one-line hint and a "see more" link; remembered per browser.
+- Learning hub pair `/learn-uyghur` and `/uyghurche-oginish`: four-step path with screenshots and ages, tools grouped by age and need, parent tips, five-question FAQ with matching FAQPage JSON-LD, CollectionPage/ItemList and breadcrumb data, hreflang pair, sitemap and `llms.txt` entries. The homepage learning section links to it.
+- PWA: PNG icons (192, 512, maskable 512, Apple touch 180) rendered from the brand symbol, manifest `id`/`scope`/shortcuts (learning path, tools, games, faith), unlocked orientation, and an install button in the mobile menu and footer with iOS instructions.
+- AI Chat launch: `lib/announcements.ts` shows a homepage banner from 2026-12-01 to 2026-12-31 and puts a launch spotlight in the 2026-W50 newsletter (Monday 7 December). Every weekly newsletter now links the family learning path.
+- Tool 64 (Uyghur English) is for Uyghur speakers learning English, so it is not listed on Uyghur-learning surfaces.
+
+**Files Changed**
+- New: `lib/start-here.ts`, `lib/learn-hub.ts`, `lib/announcements.ts`, `components/learn/LearnHub.tsx`, `components/ui/InstallAppButton.tsx`, `components/ui/AnnouncementBar.tsx`, `app/learn-uyghur/page.tsx`, `app/uyghurche-oginish/page.tsx`, `public/app-icons/*`, `scripts/start-here.test.mjs`, `scripts/announcements.test.mjs`.
+- Updated: `components/sections/Hero.tsx`, `components/sections/LearningPath.tsx`, `components/layout/Header.tsx`, `components/layout/Footer.tsx`, `lib/i18n/routes.ts`, `lib/newsletter/weekly-content.ts`, `app/sitemap.ts`, `app/layout.tsx`, `app/globals.css`, `public/manifest.json`, `public/llms.txt`, `scripts/generate-llms-txt.mjs`, `scripts/check-seo-pages.mjs`, `scripts/seo-content.test.mjs`, `PROJECT.md`, `PROGRESS.md`.
+
+**Verification**
+- `npm test` (189 pass), typecheck, ESLint, prebuild checks and the Webpack production build pass. `check:seo-pages` against the local production server passes, including both hub pairs and 171 sitemap URLs.
+- Playwright and axe: hero with personas (Uyghur dark, English light, 390px), hero with the launch banner under a mocked 2 December date, and both learning pages at desktop and 390px show no violations and no horizontal overflow; `<html lang/dir>` is correct on each learning page. The iOS install hint appears on an iPhone user agent.
+- Rendered the 2026-W50 newsletter (launch subject and spotlight above the weekly project) and a normal week (unchanged subject, new learning-path link).
+
+**Next**
+- Cross-link the learning sites themselves (Depter, oyun, ogen, chat) — their repositories need to be attached to a session.
+- After AI Chat launches, update its catalogue description (currently "internal testing") and remove the opening badge copy.

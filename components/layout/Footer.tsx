@@ -12,6 +12,7 @@ import {
 import { DEFAULT_HOMEPAGE_URL, SOCIAL_PROFILES } from "@/lib/seo";
 import { CONTENT_USE_ANCHOR } from "@/lib/content-license";
 import { useLanguage } from "@/lib/i18n/context";
+import InstallAppButton from "@/components/ui/InstallAppButton";
 
 type FooterLink = {
   label: string;
@@ -107,6 +108,8 @@ export default function Footer() {
           ))}
         </ul>
       </nav>
+
+      <InstallAppButton className="w-full max-w-xs" />
 
       <nav
         dir={dir}

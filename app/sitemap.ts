@@ -7,7 +7,7 @@ import {
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
-import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
+import { LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 
 interface ArticleSitemapData {
   id: string;
@@ -33,6 +33,15 @@ const uyghurAiHubAlternates = {
     en: siteUrl(UYGHUR_AI_HUB_PATHS.en),
     ug: siteUrl(UYGHUR_AI_HUB_PATHS.uy),
     "x-default": siteUrl(UYGHUR_AI_HUB_PATHS.uy),
+  },
+};
+
+// The learning hub is also one page in two languages at two URLs.
+const learnHubAlternates = {
+  languages: {
+    en: siteUrl(LEARN_HUB_PATHS.en),
+    ug: siteUrl(LEARN_HUB_PATHS.uy),
+    "x-default": siteUrl(LEARN_HUB_PATHS.uy),
   },
 };
 
@@ -75,6 +84,18 @@ const mainPages: MetadataRoute.Sitemap = [
     changeFrequency: "monthly",
     priority: 0.9,
     alternates: uyghurAiHubAlternates,
+  },
+  {
+    url: siteUrl(LEARN_HUB_PATHS.uy),
+    changeFrequency: "monthly",
+    priority: 0.9,
+    alternates: learnHubAlternates,
+  },
+  {
+    url: siteUrl(LEARN_HUB_PATHS.en),
+    changeFrequency: "monthly",
+    priority: 0.9,
+    alternates: learnHubAlternates,
   },
   {
     url: siteUrl("/privacy"),
