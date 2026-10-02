@@ -91,7 +91,9 @@ for (const locale of ["en", "ug"]) {
 // The Uyghur AI hub: two single-language pages that are translations of each
 // other. Each must declare its own language even to a cookieless crawler.
 const hubPaths = { en: "/uyghur-ai", ug: "/suniy-idrak" };
-for (const [language, path] of Object.entries(hubPaths)) {
+const learnPaths = { en: "/learn-uyghur", ug: "/uyghurche-oginish" };
+for (const pair of [hubPaths, learnPaths])
+for (const [language, path] of Object.entries(pair)) {
   const result = await page(path);
   const html = tags(result.html, "html")[0];
   assert.equal(html.lang, language, `${path}: <html lang>`);
@@ -99,10 +101,10 @@ for (const [language, path] of Object.entries(hubPaths)) {
   assert.ok(!result.meta.some((tag) => tag.name === "keywords"), `${path}: keyword meta tags are ignored or penalised`);
   assert.ok(result.meta.some((tag) => tag.property === "og:image"), `${path}: share image`);
   const alternateLinks = tags(result.html, "link").filter((tag) => tag.rel === "alternate");
-  for (const [hreflang, target] of [["en", hubPaths.en], ["ug", hubPaths.ug], ["x-default", hubPaths.ug]]) {
+  for (const [hreflang, target] of [["en", pair.en], ["ug", pair.ug], ["x-default", pair.ug]]) {
     assert.ok(alternateLinks.some((tag) => tag.hreflang === hreflang && tag.href === `${origin}${target}`), `${path}: language alternate ${hreflang}`);
   }
-  const other = language === "en" ? hubPaths.ug : hubPaths.en;
+  const other = language === "en" ? pair.ug : pair.en;
   assert.ok(result.links.includes(other), `${path}: visible link to its translation`);
   const collection = result.jsonLd.find((node) => node["@type"] === "CollectionPage");
   assert.equal(collection?.inLanguage, language);
@@ -120,6 +122,7 @@ for (const locale of ["en", "ug"]) {
   const result = await page(`/${locale}`);
   assert.ok(!result.meta.some((tag) => tag.name === "keywords"), `/${locale}: no site-wide keyword meta tag`);
   assert.ok(result.links.includes(locale === "en" ? hubPaths.en : hubPaths.ug), `/${locale}: links to the Uyghur AI hub`);
+  assert.ok(result.links.includes(locale === "en" ? learnPaths.en : learnPaths.ug), `/${locale}: links to the learning hub`);
 }
 
 const index = await page("/tools");

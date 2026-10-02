@@ -18,6 +18,7 @@ import { useLanguage } from "@/lib/i18n/context";
 import { projectRegistry, type ProjectRecord } from "@/lib/project-registry";
 import { getProjectShot } from "@/lib/project-health";
 import { SITE_URL } from "@/lib/seo";
+import { LEARN_HUB_PATHS } from "@/lib/i18n/routes";
 import {
   KEEP_GOING_TOOL_IDS,
   LEARNING_STAGES,
@@ -46,6 +47,7 @@ const copy = {
     whatsapp: "WhatsApp",
     telegram: "Telegram",
     keepGoing: "يولنى داۋاملاشتۇرۇڭ",
+    guide: "تولۇق قوللانما: ئۇيغۇرچە ئۆگىنىش",
   },
   en: {
     eyebrow: "Learn as a family",
@@ -65,6 +67,7 @@ const copy = {
     whatsapp: "WhatsApp",
     telegram: "Telegram",
     keepGoing: "Keep going",
+    guide: "Full guide: Learn Uyghur",
   },
 };
 
@@ -227,6 +230,13 @@ export default function LearningPath() {
             {content.title}
           </h2>
           <p className="v2-section-copy mx-auto mt-5">{content.description}</p>
+          <Link
+            href={LEARN_HUB_PATHS[language]}
+            className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-color-1 hover:underline"
+          >
+            {content.guide}
+            <ArrowRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
+          </Link>
         </header>
 
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-8">

@@ -2507,3 +2507,61 @@ html.dark .v2-path-stage {
   border-color: rgb(var(--accent-violet) / 0.35);
   color: rgb(var(--n-1));
 }
+
+/* Hero "who are you?" persona chips. */
+.v2-persona-chip {
+  min-height: 2.25rem;
+  border: 1px solid rgb(var(--n-1) / 0.1);
+  border-radius: 999px;
+  background: rgb(var(--n-8) / 0.5);
+  padding: 0.35rem 0.8rem;
+  color: rgb(var(--n-3));
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.v2-persona-chip:hover {
+  border-color: rgb(var(--accent-violet) / 0.3);
+  color: rgb(var(--n-1));
+}
+
+.v2-persona-chip:focus-visible {
+  outline: 2px solid rgb(var(--accent-violet));
+  outline-offset: 2px;
+}
+
+.v2-persona-chip[aria-pressed="true"] {
+  border-color: rgb(var(--accent-violet) / 0.55);
+  background: rgb(var(--accent-violet) / 0.14);
+  color: rgb(var(--n-1));
+}
+
+/* Dated launch announcement above the hero title. */
+.v2-announcement {
+  display: flex;
+  max-width: 47rem;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgb(var(--accent-gold) / 0.35);
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    rgb(var(--accent-gold) / 0.12),
+    rgb(var(--n-7) / 0.6)
+  );
+  padding: 0.7rem 1rem;
+  color: rgb(var(--accent-gold));
+  font-size: 0.82rem;
+  line-height: 1.5;
+  transition: border-color 180ms ease;
+}
+
+.v2-announcement:hover,
+.v2-announcement:focus-visible {
+  border-color: rgb(var(--accent-gold) / 0.65);
+}

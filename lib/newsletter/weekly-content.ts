@@ -4,6 +4,7 @@ import {
   type ProjectRecord,
 } from "../project-registry";
 import { SITE_URL } from "../seo";
+import { newsletterAnnouncement, type Announcement } from "../announcements";
 import {
   getIsoWeekKey,
   getWeeklyProjectIndex,
@@ -40,11 +41,50 @@ function renderProjectImage(project: ProjectRecord) {
     </tr>`;
 }
 
+const FAMILY_PATH_URL = `${SITE_URL}/ug#learn`;
+
+/** A launch or event that week, shown above the weekly project. */
+function renderSpotlightHtml(announcement: Announcement | undefined) {
+  if (!announcement) return "";
+  const project = projectRegistry.find((entry) => entry.id === announcement.toolId);
+  if (!project) return "";
+
+  return `
+            <tr>
+              <td style="padding:24px 0 0;">
+                <a href="${escapeHtml(project.canonicalUrl)}" style="display:block;padding:18px 20px;border:1px solid #6b5420;border-radius:10px;background:#1a1609;text-decoration:none;">
+                  <div dir="rtl" style="font-size:18px;line-height:1.6;font-weight:800;color:#f2b84b;">${escapeHtml(announcement.title.uy)}</div>
+                  <div style="margin-top:2px;font-size:15px;line-height:1.5;font-weight:700;color:#f2b84b;">${escapeHtml(announcement.title.en)}</div>
+                  <p dir="rtl" style="margin:10px 0 0;font-size:15px;line-height:1.8;color:#e2e3e9;">${escapeHtml(announcement.text.uy)}</p>
+                  <p style="margin:6px 0 0;font-size:14px;line-height:1.6;color:#b7bac8;">${escapeHtml(announcement.text.en)}</p>
+                  <div style="margin-top:12px;font-size:14px;font-weight:700;color:#f2b84b;">${escapeHtml(announcement.cta.uy)} · ${escapeHtml(announcement.cta.en)} →</div>
+                </a>
+              </td>
+            </tr>`;
+}
+
+function renderSpotlightText(announcement: Announcement | undefined) {
+  if (!announcement) return "";
+  const project = projectRegistry.find((entry) => entry.id === announcement.toolId);
+  if (!project) return "";
+
+  return `${announcement.title.uy}
+${announcement.title.en}
+${announcement.text.uy}
+${announcement.text.en}
+${project.canonicalUrl}
+
+---
+
+`;
+}
+
 function renderHtml(
   project: ProjectRecord,
   position: number,
   total: number,
   year: number,
+  announcement?: Announcement,
 ) {
   const projectUrl = escapeHtml(project.canonicalUrl);
   const projectNameUy = escapeHtml(project.name.uy);
@@ -73,6 +113,7 @@ function renderHtml(
                 <div style="margin-top:6px;font-size:12px;line-height:1.5;color:#85899b;">WEEKLY PROJECT · ھەپتىلىك تۈر تونۇشتۇرۇش</div>
               </td>
             </tr>
+            ${renderSpotlightHtml(announcement)}
             <tr>
               <td style="padding:28px 0 18px;">
                 <div dir="rtl" style="font-size:12px;line-height:1.6;font-weight:700;color:#7ee0d6;">${total} تۈرنىڭ ${position}-سى · ${categoryUy}</div>
@@ -98,6 +139,7 @@ function renderHtml(
                 <p dir="rtl" style="margin:0;font-size:14px;line-height:1.8;color:#9fa3b5;">كېلەر دۈشەنبە كۈنى يەنە بىر ئىدراك تۈرىنى تونۇشتۇرىمىز.</p>
                 <p style="margin:4px 0 0;font-size:14px;line-height:1.6;color:#85899b;">Next Monday, we'll introduce another Idirak project.</p>
                 <p style="margin:16px 0 0;"><a href="${SITE_URL}/workspace" style="color:#7ee0d6;text-decoration:underline;">بارلىق ${total} تۈرنى كۆرۈڭ · Explore all ${total} projects</a></p>
+                <p style="margin:10px 0 0;"><a href="${FAMILY_PATH_URL}" style="color:#f2b84b;text-decoration:underline;">ئائىلە ئۆگىنىش يولى · Family learning path</a></p>
               </td>
             </tr>
             <tr>
@@ -120,10 +162,11 @@ function renderText(
   project: ProjectRecord,
   position: number,
   total: number,
+  announcement?: Announcement,
 ) {
   return `IDIRAK ئىدراك WEEKLY PROJECT
 
-${total} تۈرنىڭ ${position}-سى | PROJECT ${position} OF ${total}
+${renderSpotlightText(announcement)}${total} تۈرنىڭ ${position}-سى | PROJECT ${position} OF ${total}
 ${project.category.label.uy} | ${project.category.label.en}
 
 ${project.name.uy}
@@ -141,6 +184,9 @@ Next Monday, we'll introduce another Idirak project.
 بارلىق ${total} تۈرنى كۆرۈڭ | Explore all ${total} projects
 ${SITE_URL}/workspace
 
+ئائىلە ئۆگىنىش يولى | Family learning path
+${FAMILY_PATH_URL}
+
 سىز idirak.com دا مۇشتەرى بولغانلىقىڭىز ئۈچۈن بۇ خەتنى تاپشۇرۇۋالدىڭىز. ھەر دۈشەنبە كۈنى بىر خەت.
 You received this because you subscribed at idirak.com. One email every Monday.
 
@@ -154,13 +200,18 @@ export function getWeeklyNewsletter(date = new Date()) {
   const project = projectRegistry[projectIndex];
   const weekKey = getIsoWeekKey(date);
   const position = projectIndex + 1;
+  const announcement = newsletterAnnouncement(weekKey);
 
   return {
     name: `idirak-weekly-${weekKey}`,
-    subject: `${project.name.uy} بىلەن تونۇشۇڭ | Meet ${project.name.en}`,
-    previewText: `Project ${position} of ${total}: ${project.description.en}`,
-    html: renderHtml(project, position, total, date.getUTCFullYear()),
-    text: renderText(project, position, total),
+    subject: announcement
+      ? `${announcement.title.uy} | ${announcement.title.en}`
+      : `${project.name.uy} بىلەن تونۇشۇڭ | Meet ${project.name.en}`,
+    previewText: announcement
+      ? announcement.text.en
+      : `Project ${position} of ${total}: ${project.description.en}`,
+    html: renderHtml(project, position, total, date.getUTCFullYear(), announcement),
+    text: renderText(project, position, total, announcement),
     projectId: project.id,
     projectSlug: project.slug,
     projectPosition: position,

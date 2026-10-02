@@ -18,6 +18,7 @@ import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";
 import GlobalSearch, { openGlobalSearch } from "@/components/ui/GlobalSearch";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import InstallAppButton from "@/components/ui/InstallAppButton";
 import { projectUrl } from "@/lib/project-registry";
 
 const navigation = {
@@ -298,6 +299,7 @@ export default function Header() {
               <Sparkles aria-hidden="true" className="h-4 w-4" />
               {language === "uy" ? "زامان" : "Zaman"}
             </Link>
+            <InstallAppButton className="col-span-2" />
             {isLocalizedHomePage ? (
               <Link
                 href={alternateLocalePath}

@@ -1,24 +1,67 @@
 {
+  "id": "/ug",
   "name": "Idirak - Uyghur AI Platform",
   "short_name": "Idirak",
   "description": "The leading Uyghur AI platform offering translation, voice recognition, image generation, and comprehensive AI tools.",
   "start_url": "/ug",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0E0C15",
   "theme_color": "#AC6AFF",
-  "orientation": "portrait-primary",
   "icons": [
+    {
+      "src": "/app-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "/assets/brainwave-symbol.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ئائىلە ئۆگىنىش يولى",
+      "short_name": "ئۆگىنىش",
+      "description": "Family learning path: play, write, learn, talk",
+      "url": "/ug#learn",
+      "icons": [{ "src": "/app-icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "src": "/assets/brainwave-symbol.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
+      "name": "بارلىق قوراللار",
+      "short_name": "قوراللار",
+      "description": "All Idirak tools",
+      "url": "/ug#products",
+      "icons": [{ "src": "/app-icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "ئويۇنلار",
+      "short_name": "ئويۇنلار",
+      "description": "Uyghur games",
+      "url": "/tools/category/games",
+      "icons": [{ "src": "/app-icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "ئېتىقاد",
+      "short_name": "ئېتىقاد",
+      "description": "Quran, Islam and Ramadan tools",
+      "url": "/tools/category/faith",
+      "icons": [{ "src": "/app-icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ],
   "categories": ["productivity", "utilities", "education"],

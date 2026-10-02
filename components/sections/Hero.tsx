@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -17,8 +17,15 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
-import { projectUrl } from "@/lib/project-registry";
+import { projectRegistry, projectUrl } from "@/lib/project-registry";
+import {
+  PERSONAS,
+  PERSONA_STORAGE_KEY,
+  QUICK_PERSONA_ID,
+  findPersona,
+} from "@/lib/start-here";
 import { openGlobalSearch } from "@/components/ui/GlobalSearch";
+import AnnouncementBar from "@/components/ui/AnnouncementBar";
 
 const copy = {
   uy: {
@@ -39,6 +46,7 @@ const copy = {
     searchHint: "نامى ياكى ئىقتىدارى بويىچە ئىزدەڭ",
     shortcutHint: "قىسقا يولنى تاللاڭ ياكى بارلىق قوراللارنى ئىزدەڭ.",
     quickStart: "تېز باشلاش",
+    whoAreYou: "سىز كىم؟ ئۆزىڭىزگە ماس قوراللارنى كۆرۈڭ",
   },
   en: {
     eyebrow: "The AI ecosystem built for the Uyghur language",
@@ -58,6 +66,7 @@ const copy = {
     searchHint: "Find a name, topic, or capability",
     shortcutHint: "Choose a shortcut or search the full directory.",
     quickStart: "Quick start",
+    whoAreYou: "Who are you? See the tools that fit you",
   },
 };
 
@@ -70,9 +79,60 @@ const capabilities = [
   { icon: Gamepad2, uy: "ئويۇن ئويناش", en: "Play a game", href: "/tools/category/games", external: false },
 ];
 
+const projectsById = new Map(projectRegistry.map((project) => [project.id, project]));
+
+// The chosen persona is remembered per browser. Storage can be unavailable
+// (private windows, blocked site data), so the choice also lives in memory.
+const personaListeners = new Set<() => void>();
+let memoryPersona: string | null = null;
+
+function subscribePersona(listener: () => void) {
+  personaListeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    personaListeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function readPersona() {
+  if (memoryPersona) return memoryPersona;
+  try {
+    return window.localStorage.getItem(PERSONA_STORAGE_KEY) ?? QUICK_PERSONA_ID;
+  } catch {
+    return QUICK_PERSONA_ID;
+  }
+}
+
+const readServerPersona = () => QUICK_PERSONA_ID;
+
+function choosePersona(id: string) {
+  memoryPersona = id;
+  try {
+    window.localStorage.setItem(PERSONA_STORAGE_KEY, id);
+  } catch {
+    // The in-memory choice still applies for this visit.
+  }
+  personaListeners.forEach((listener) => listener());
+}
+
 export default function Hero() {
   const { language, dir } = useLanguage();
   const content = useMemo(() => copy[language], [language]);
+  const personaId = useSyncExternalStore(subscribePersona, readPersona, readServerPersona);
+  const persona = findPersona(personaId);
+  const personaTiles = persona
+    ? persona.tiles.flatMap((tile) => {
+        const project = projectsById.get(tile.toolId);
+        return project
+          ? [{ key: `${persona.id}-${tile.toolId}`, icon: project.icon, label: tile.label[language], href: project.canonicalUrl, external: true }]
+          : [];
+      })
+    : capabilities.map((item) => ({ key: item.en, icon: item.icon, label: item[language], href: item.href, external: item.external }));
+  const personaChoices = [
+    { id: QUICK_PERSONA_ID, label: content.quickStart },
+    ...PERSONAS.map((item) => ({ id: item.id, label: item.label[language] })),
+  ];
 
   return (
     <section id="hero" className="v2-hero" dir={dir}>
@@ -84,6 +144,7 @@ export default function Hero() {
       <div className="container relative z-10">
         <div className="grid items-center gap-10 pb-12 pt-24 lg:min-h-[calc(100svh-2rem)] lg:grid-cols-[minmax(0,1.04fr)_minmax(25rem,0.96fr)] lg:gap-10 lg:pb-24 lg:pt-32 xl:gap-20">
           <div className="max-w-[47rem]">
+            <AnnouncementBar />
             <div className="v2-eyebrow">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
@@ -183,18 +244,47 @@ export default function Hero() {
               </div>
 
               <div className="p-5 sm:p-7">
-                <p className="v2-kicker">{content.panelTitle}</p>
-                <div className="mt-5 grid grid-cols-3 gap-2">
-                  {capabilities.map((item) => {
+                <p id="hero-persona-label" className="v2-kicker">{content.whoAreYou}</p>
+                <div
+                  role="group"
+                  aria-labelledby="hero-persona-label"
+                  className="mt-3 flex flex-wrap gap-1.5"
+                >
+                  {personaChoices.map((choice) => (
+                    <button
+                      key={choice.id}
+                      type="button"
+                      aria-pressed={choice.id === (persona?.id ?? QUICK_PERSONA_ID)}
+                      onClick={() => choosePersona(choice.id)}
+                      className="v2-persona-chip"
+                    >
+                      {choice.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-3 min-h-10 text-xs leading-5 text-n-3" aria-live="polite">
+                  {persona ? persona.hint[language] : content.panelTitle}
+                </p>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  {personaTiles.map((item) => {
                     const Icon = item.icon;
                     return (
-                      <Link key={item.en} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="v2-capability-tile focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1">
+                      <Link key={item.key} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="v2-capability-tile focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1">
                         <Icon aria-hidden="true" className="h-5 w-5" />
-                        <span>{item[language]}</span>
+                        <span>{item.label}</span>
                       </Link>
                     );
                   })}
                 </div>
+                {persona ? (
+                  <Link
+                    href={persona.more.href}
+                    className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-color-1 hover:underline"
+                  >
+                    {persona.more.label[language]}
+                    <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 rtl:-scale-x-100" />
+                  </Link>
+                ) : null}
 
                 <button
                   type="button"

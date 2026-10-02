@@ -18,6 +18,8 @@
 - [What is Idirak](https://www.idirak.com/what-is-idirak): About the platform and its mission
 - [Uyghur AI](https://www.idirak.com/uyghur-ai): English guide to Uyghur AI: speech, OCR, translation and assistant tools grouped by capability, Uyghur AI articles and FAQ
 - [سۈنئىي ئىدراك (Uyghur AI in Uyghur)](https://www.idirak.com/suniy-idrak): The same Uyghur AI guide written in Uyghur
+- [Learn Uyghur](https://www.idirak.com/learn-uyghur): English guide for families and learners: a four-step path from games to conversation, learning tools by age, parent tips and FAQ
+- [ئۇيغۇرچە ئۆگىنىش (Learn Uyghur in Uyghur)](https://www.idirak.com/uyghurche-oginish): The same learning guide written in Uyghur
 - [Articles](https://www.idirak.com/articles): Technical articles and educational content in Uyghur
 - [Tool categories](https://www.idirak.com/tools/category): Every tool grouped by category
 
