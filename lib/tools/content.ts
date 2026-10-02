@@ -67,6 +67,22 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     why: "كۆپىنچە چوڭ تىل مودېللىرى ئىنگلىزچە ۋە خەنزۇچە سانلىق مەلۇماتقا تايىنىپ تەربىيەلەنگەن؛ تۈركىي تىللار ئۇلاردا ئاز ئورۇن ئالىدۇ. تۈركىي تىللارغا مەخسۇس قارىتىلغان ياردەمچى بۇ بوشلۇقنى تولدۇرىدۇ.",
     how: "قورالنى ئېچىپ سوئالىڭىزنى ئۆز تىلىڭىزدا يېزىڭ. ئۇزۇن تېكىستنى خۇلاسىلەش، تەرجىمە قىلىش ياكى شېۋە پەرقىنى چۈشەندۈرۈش قاتارلىق ۋەزىپىلەرنى تاپشۇرالايسىز.",
     who: "تۈركىي تىللار ئارىسىدا ئىشلەيدىغان تەرجىمانلار، تەتقىقاتچىلار، ۋە ئۇيغۇرچە جاۋاب ئالماقچى بولغان ئادەتتىكى ئىشلەتكۈچىلەر.",
+    steps: [
+      "قورالنى ئېچىپ، سوئالىڭىزنى ئۆز تىلىڭىزدا يېزىڭ.",
+      "ئۇزۇن تېكىستنى خۇلاسىلەش، تەرجىمە قىلىش ياكى شېۋە پەرقىنى چۈشەندۈرۈش قاتارلىق ۋەزىپىلەرنى تاپشۇرۇڭ.",
+      "مۇھىم جاۋابلارنى باشقا مەنبە بىلەن سېلىشتۇرۇپ تەكشۈرۈڭ.",
+    ],
+    en: {
+      what: "Oghuz AI is an AI assistant that converses in Turkic languages. Besides Uyghur, it understands other Turkic languages and dialects.",
+      why: "Most large language models are trained mainly on English and Chinese data, and Turkic languages are a small part of it. An assistant focused on Turkic languages fills that gap.",
+      how: "Open the tool and write your question in your own language. You can ask it to summarize long text, translate, or explain differences between dialects.",
+      who: "Translators working across Turkic languages, researchers, and everyday users who want answers in Uyghur.",
+      steps: [
+        "Open the tool and write your question in your own language.",
+        "Ask it to summarize long text, translate, or explain dialect differences.",
+        "Check important answers against another source.",
+      ],
+    },
     keywords: [
       "تۈركىي تىل AI",
       "ئۇيغۇرچە سۈنئىي ئىدراك",
@@ -81,6 +97,11 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     why: "ئۇيغۇرچە سوئالنى Google غا يازغاندا نەتىجىنىڭ كۆپىنچىسى باشقا تىلدا چىقىدۇ ياكى پۈتۈنلەي چىقمايدۇ. ئۇيغۇرچىنى مەركەز قىلغان ئىزدەش بۇ مەسىلىنى ھەل قىلىشقا ئۇرۇنىدۇ.",
     how: "سوئالىڭىزنى تولۇق جۈملە قىلىپ يېزىڭ — «ئۇيغۇر تىلىنىڭ تارىخى قانداق؟» دېگەندەك. قىسقا ئاچقۇچلۇق سۆزدىن كۆرە تولۇق سوئال ياخشىراق نەتىجە بېرىدۇ.",
     who: "ئۇيغۇرچە مەنبە ئىزدەۋاتقان ئوقۇغۇچىلار، ئوقۇتقۇچىلار ۋە تەتقىقاتچىلار.",
+    steps: [
+      "سوئالىڭىزنى قىسقا ئاچقۇچلۇق سۆز ئەمەس، تولۇق جۈملە قىلىپ يېزىڭ.",
+      "خۇلاسىلەنگەن جاۋابنى ئوقۇڭ.",
+      "مۇھىم ئۇچۇرنى ئەسلى مەنبە بىلەن سېلىشتۇرۇپ تەكشۈرۈڭ.",
+    ],
     faq: [
       {
         question: "AI ئىزدەش بىلەن ئادەتتىكى ئىزدەشنىڭ پەرقى نېمە؟",
@@ -88,6 +109,24 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
           "ئادەتتىكى ئىزدەش ماتورى سىزگە ئۇلانما تىزىملىكى بېرىدۇ ۋە ئوقۇشنى ئۆزىڭىزگە قالدۇرىدۇ. AI ئىزدەش بىر نەچچە مەنبەنى ئوقۇپ، خۇلاسىلەنگەن جاۋابنى بىۋاسىتە يازىدۇ. تېزرەك، ئەمما جاۋابنى مەنبە بىلەن سېلىشتۇرۇپ تەكشۈرۈش زۆرۈر.",
       },
     ],
+    en: {
+      what: "Idirak search is an AI search platform that answers questions in Uyghur directly. Unlike an ordinary search engine, it gives a summarized answer instead of a list of links.",
+      why: "When you type a Uyghur question into Google, most results come back in other languages or not at all. A search built around Uyghur tries to solve that.",
+      how: "Write your question as a full sentence — for example, “What is the history of the Uyghur language?” A full question gives better results than a few keywords.",
+      who: "Students, teachers and researchers looking for Uyghur sources.",
+      steps: [
+        "Write your question as a full sentence rather than a few keywords.",
+        "Read the summarized answer.",
+        "Check important information against the original source.",
+      ],
+      faq: [
+        {
+          question: "How is AI search different from ordinary search?",
+          answer:
+            "An ordinary search engine gives you a list of links and leaves the reading to you. AI search reads several sources and writes a summarized answer directly. It is faster, but you still need to check the answer against the sources.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە ئىزدەش",
       "AI ئىزدەش",
@@ -163,6 +202,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur translation online",
     ],
   },
+  28: {
+    what: "AI پاراڭ — ئۇيغۇر تىلى ۋە مەدەنىيىتىنى ئۆگىنىش ئۈچۈن ياسالغان سۈنئىي ئىدراك سۆھبەت سۇپىسى. ئوقۇتقۇچى، تارىخچى، ئاشپەز، شائىر ۋە دوختۇر قاتارلىق 12 AI خاراكتېر بىلەن ئۇيغۇرچە سۆزلىشەلەيسىز. ھازىرچە سىناق باسقۇچىدا.",
+    why: "تىل ئۆگىنىشتە ئەڭ قىيىن ئىش — سۆزلىشىپ مەشىق قىلىدىغان ئادەم تېپىش. ئۇيغۇرچە جاۋاب بېرىدىغان خاراكتېرلار ھەر ۋاقىت سۆزلىشىش، سۆزلۈك ۋە گرامماتىكا مەشىقى قىلىش پۇرسىتى بېرىدۇ.",
+    how: "بىر خاراكتېرنى تاللاپ، ئۇيغۇرچە يېزىشقا باشلاڭ ياكى ئۇنىڭ تەييار باشلاش تېمىلىرىدىن بىرىنى تاللاڭ. ئوقۇتقۇچى خاراكتېرى دەرسنى ئۆگىنىش نىشانى، ئاددىي چۈشەندۈرۈش، تىرىك مىسال، سىزنىڭ نۆۋىتىڭىز ۋە ئىللىق تۈزىتىش تەرتىپىدە ئۆتىدۇ.",
+    who: "ئۇيغۇرچە سۆزلىشىشنى مەشىق قىلماقچى بولغانلار، چەت ئەلدە ئۆسكەن ياشلار ۋە ئۇيغۇر مەدەنىيىتى ھەققىدە سوئال سورىماقچى بولغانلار.",
+    steps: [
+      "12 خاراكتېرنىڭ ئىچىدىن ئۆزىڭىزگە ماس بىرىنى تاللاڭ — مەسىلەن، دەرس ئۈچۈن ئوقۇتقۇچى، تاماق ئۈچۈن ئاشپەز.",
+      "تەييار باشلاش تېمىسىنى تاللاڭ ياكى ئۆز سوئالىڭىزنى ئۇيغۇرچە يېزىڭ.",
+      "جاۋابتىكى تۈزىتىش ۋە مىساللارغا ئاساسەن قايتا يېزىپ مەشىق قىلىڭ.",
+    ],
+    faq: [
+      {
+        question: "AI پاراڭدا قانداق خاراكتېرلار بار؟",
+        answer:
+          "ئوقۇتقۇچى، تارىخچى، ئالىم، دوست، يول باشلىغۇچى، كىچىك دوست، چاقچاقچى، نازۇك، دوختۇر، ئاشپەز، شائىر ۋە سودىگەر — جەمئىي 12 خاراكتېر. ھەر بىرىنىڭ ئۆز خاراكتېرى ۋە ئۆگىتىش ئۇسلۇبى بار.",
+      },
+      {
+        question: "AI پاراڭنى ھازىر ئىشلىتەلەمدىم؟",
+        answer:
+          "AI پاراڭ ھازىرچە سىناق باسقۇچىدا، ئاممىۋى سۆھبەت تېخى ئېچىلمىدى. ئېچىلغاندا ئىدراك بېتىدە ئۇقتۇرۇش قىلىنىدۇ.",
+      },
+    ],
+    en: {
+      what: "AI Chat is an AI conversation platform for learning Uyghur language and culture. You can talk in Uyghur with 12 AI characters, including a teacher, historian, chef, poet and doctor. It is currently in testing.",
+      why: "The hardest part of learning a language is finding someone to practise with. Characters that reply in Uyghur offer conversation, vocabulary and grammar practice at any time.",
+      how: "Choose a character and start writing in Uyghur, or pick one of its ready-made starting topics. The teacher character runs each lesson as a learning goal, a simple explanation, a live example, your turn, and gentle correction.",
+      who: "People who want to practise speaking Uyghur, young people growing up abroad, and anyone with questions about Uyghur culture.",
+      steps: [
+        "Choose one of the 12 characters — for example, the teacher for lessons or the chef for food.",
+        "Pick a ready-made starting topic or write your own question in Uyghur.",
+        "Practise by rewriting your message using the corrections and examples in the reply.",
+      ],
+      faq: [
+        {
+          question: "Which characters does AI Chat have?",
+          answer:
+            "Twelve: teacher, historian, scientist, friend, guide, little friend, joker, Nazuk, doctor, chef, poet and merchant. Each has its own personality and teaching style.",
+        },
+        {
+          question: "Can I use AI Chat now?",
+          answer:
+            "AI Chat is still in testing and public chat has not opened yet. Its opening will be announced on Idirak.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە AI پاراڭ",
+      "ئۇيغۇرچە سۆزلىشىش مەشىقى",
+      "Uyghurche AI parang",
+      "Uyghur AI chat",
+      "Uyghur conversation practice",
+      "learn Uyghur with AI",
+    ],
+  },
   31: {
     what: "ئۇيغۇر تىلى ئۆگىنىش — باشقا تىلنى بىلىدىغانلارغا ئۇيغۇر تىلىنى ئۆگىتىدىغان سۇپا. ئۆگىنىش ئۆزى بىلىدىغان تىل ئارقىلىق ئېلىپ بېرىلىدۇ.",
     why: "چەت ئەلدە ئۆسكەن ئۇيغۇر بالىلىرىنىڭ كۆپىنچىسى ئۆز ئانا تىلىنى ئىككىنچى تىل سۈپىتىدە ئۆگىنىدۇ. ئۇلارغا ئۇيغۇرچىنى ئۇيغۇرچە چۈشەندۈرۈش ئەمەس، ئۇلار بىلىدىغان تىل ئارقىلىق چۈشەندۈرۈش كېرەك.",
@@ -201,6 +294,72 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghurche sözlük",
       "Uyghur dictionary",
       "Uyghur dictionary online",
+    ],
+  },
+  46: {
+    what: "زامان ئىدراك — ئۇيغۇرچە AI قوراللىرى ۋە AI ھەققىدىكى ئۇيغۇرچە ماقالىلەر توپلانغان تور بېكەت. سۆھبەت، يېزىقچىلىق، تەرجىمە، رەسىم ھاسىللاش، رەسىم چوڭايتىش، گرامماتىكا، خەت سەنئىتى ۋە لوگو قوراللىرى بار.",
+    why: "AI قوراللىرىنىڭ كۆپىنچىسى ئىنگلىزچە كۆرۈنمە يۈز ۋە ئىنگلىزچە يېتەكچىلىك بىلەن كېلىدۇ. زامان ئىدراك بۇ قوراللارنى ئۇيغۇرچە كۆرۈنمە يۈزدە بىر يەرگە توپلاپ، AI نىڭ تۇرمۇش ۋە خىزمەتكە كۆرسىتىدىغان تەسىرىنى ئۇيغۇرچە ماقالىلەر ئارقىلىق چۈشەندۈرىدۇ.",
+    how: "AI قوراللىرى بېتىدىن بىر قورالنى تاللاڭ: سۆھبەت، يازغۇچ (ماقالە، شېئىر، ھېكايە، خەت)، تەرجىمە، رەسىم، چوڭايتىش، گرامماتىكا، خەت سەنئىتى ياكى لوگو. ھەر بىر قورالنى چەكلىك قېتىم ھەقسىز ئىشلىتەلەيسىز؛ قالغان سان بەتتە كۆرسىتىلىدۇ، ئەزالىق پىلانلىرىمۇ بار.",
+    who: "ئۇيغۇرچە AI قوراللىرىنى سىناپ كۆرمەكچى بولغانلار، مەزمۇن ئىشلەپچىقارغۇچىلار ۋە AI نىڭ تەرەققىياتىنى ئۇيغۇرچە ئوقۇماقچى بولغانلار.",
+    steps: [
+      "AI قوراللىرى بېتىنى ئېچىپ، ئېھتىياجىڭىزغا ماس قورالنى تاللاڭ.",
+      "تەلىپىڭىزنى يېزىڭ؛ رەسىم قورالىدا ئۇيغۇر كارتون، ئەنئەنىۋى ئۈلگە، ياغ رەسىم ياكى سۇ رەڭ قاتارلىق ئۇسلۇبلارنى تاللىيالايسىز.",
+      "ھەقسىز ئىشلىتىش سانى تۈگىسە، تىزىملىتىپ ئەزالىق پىلانلىرىنى كۆرۈڭ.",
+      "بلوگ بۆلىكىدە AI ھەققىدىكى ئۇيغۇرچە ماقالىلەرنى ئوقۇڭ.",
+    ],
+    faq: [
+      {
+        question: "زامان ئىدراكتا قانداق AI قوراللىرى بار؟",
+        answer:
+          "سۆھبەت، يازغۇچ (ماقالە، شېئىر، ھېكايە ۋە خەت يېزىش)، تەرجىمە، رەسىم ھاسىللاش، رەسىم چوڭايتىش، گرامماتىكا تەكشۈرۈش، خەت سەنئىتى ۋە لوگو قوراللىرى بار.",
+      },
+      {
+        question: "تەرجىمە قورالى قايسى تىللارنى قوللايدۇ؟",
+        answer:
+          "ئۇيغۇرچە، ئىنگلىزچە، خەنزۇچە، ئەرەبچە ۋە تۈركچە.",
+      },
+      {
+        question: "زامان ئىدراك ھەقسىزمۇ؟",
+        answer:
+          "ھەر بىر قورالنى چەكلىك قېتىم ھەقسىز ئىشلىتەلەيسىز ۋە قالغان سان بەتتە كۆرۈنىدۇ. تېخىمۇ كۆپ ئىشلىتىش ئۈچۈن ئەزالىق پىلانلىرى بار.",
+      },
+    ],
+    en: {
+      what: "Zaman Idrak brings together Uyghur-language AI tools and Uyghur articles about AI. It offers chat, writing, translation, image generation, image upscaling, grammar, calligraphy and logo tools.",
+      why: "Most AI tools come with an English interface and English guidance. Zaman Idrak gathers these tools behind a Uyghur interface and explains, in Uyghur articles, how AI is changing life and work.",
+      how: "Choose a tool on the AI tools page: chat, writer (articles, poems, stories, letters), translation, image, upscale, grammar, calligraphy or logo. Each tool can be used free a limited number of times; the page shows how many remain, and membership plans are available.",
+      who: "People who want to try AI tools in Uyghur, content creators, and readers who want to follow AI developments in Uyghur.",
+      steps: [
+        "Open the AI tools page and choose the tool you need.",
+        "Write your request; the image tool lets you choose styles such as Uyghur cartoon, traditional pattern, oil painting or watercolour.",
+        "When your free uses run out, sign up and look at the membership plans.",
+        "Read Uyghur articles about AI in the blog.",
+      ],
+      faq: [
+        {
+          question: "Which AI tools does Zaman Idrak offer?",
+          answer:
+            "Chat, a writer (articles, poems, stories and letters), translation, image generation, image upscaling, grammar checking, calligraphy and logo tools.",
+        },
+        {
+          question: "Which languages does the translation tool support?",
+          answer:
+            "Uyghur, English, Chinese, Arabic and Turkish.",
+        },
+        {
+          question: "Is Zaman Idrak free?",
+          answer:
+            "Each tool can be used free a limited number of times, and the remaining count is shown on the page. Membership plans offer more use.",
+        },
+      ],
+    },
+    keywords: [
+      "زامان ئىدراك",
+      "ئۇيغۇرچە AI قوراللىرى",
+      "ئۇيغۇرچە AI رەسىم",
+      "Zaman Idrak",
+      "Uyghur AI tools",
+      "Uyghur AI image generator",
     ],
   },
   49: {
@@ -327,6 +486,11 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     why: "ئاۋاز تونۇش — ئاۋازلىق ياردەمچى، ئاپتوماتىك خەت چۈشۈرۈش ۋە ئاۋاز ئارخىپىنى ئىزدەشنىڭ ئاساسى. ئۇيغۇرچە ئۈچۈن بۇ خىل سىستېما ئاز، شۇڭا ئۆز تىلىمىزغا مەخسۇس قۇرۇلغىنى قىممەتلىك.",
     how: "ئاۋاز ھۆججىتىنى بېرىڭ، سىستېما ئۇنى تېكىستكە ئايلاندۇرۇپ قايتۇرىدۇ. ئېنىق ئېيتىلغان، شاۋقۇنى ئاز ئاۋازدا توغرىلىق سەزگۈر يۇقىرى بولىدۇ.",
     who: "ئاۋاز بىلەن مۇناسىۋەتلىك ئەپ ياسايدىغان پروگراممېرلار، تىل تەتقىقاتچىلىرى ۋە ئاۋاز ئارخىپى بار تەشكىلاتلار.",
+    steps: [
+      "ئېنىق ئېيتىلغان، شاۋقۇنى ئاز ئاۋاز ھۆججىتىنى تەييارلاڭ.",
+      "ئاۋاز ھۆججىتىنى بېرىڭ؛ سىستېما ئۇنى تېكىستكە ئايلاندۇرۇپ قايتۇرىدۇ.",
+      "چىققان تېكىستتىكى ئىسىم ۋە ئاتالغۇلارنى تەكشۈرۈڭ.",
+    ],
     faq: [
       {
         question: "ASR نېمە؟",
@@ -339,6 +503,29 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
           "ئاۋاز سۈپىتى، ئارقا سەپ شاۋقۇنى، شېۋە پەرقى ۋە مودېلنىڭ قانچىلىك ئۇيغۇرچە ئاۋاز بىلەن تەربىيەلەنگەنلىكىگە باغلىق. تۆۋەن مەنبەلىك تىللاردا مودېلنى ئۆز سانلىق مەلۇماتىڭىز بىلەن قايتا تەڭشەش (fine-tuning) نەتىجىنى سەزگۈر ياخشىلايدۇ.",
       },
     ],
+    en: {
+      what: "ASR Voice Recognition is an AI-based automatic speech recognition system — the technical layer that turns audio into text first.",
+      why: "Speech recognition is the basis of voice assistants, automatic transcription and searchable audio archives. Few such systems exist for Uyghur, so one built specifically for the language is valuable.",
+      how: "Provide an audio file and the system returns it as text. Accuracy is noticeably higher for clearly spoken audio with little noise.",
+      who: "Developers building voice apps, language researchers, and organizations with audio archives.",
+      steps: [
+        "Prepare a clearly spoken audio file with little background noise.",
+        "Provide the audio file; the system returns it as text.",
+        "Check names and technical terms in the resulting text.",
+      ],
+      faq: [
+        {
+          question: "What is ASR?",
+          answer:
+            "ASR (automatic speech recognition) is technology that automatically turns human speech into written text. It is the basis of voice assistants, automatic transcription and voice search.",
+        },
+        {
+          question: "What does the accuracy of Uyghur speech recognition depend on?",
+          answer:
+            "It depends on audio quality, background noise, dialect differences and how much Uyghur speech the model was trained on. For low-resource languages, fine-tuning the model on your own data noticeably improves results.",
+        },
+      ],
+    },
     keywords: [
       "ASR ئۇيغۇرچە",
       "ئاۋاز تونۇش سىستېمىسى",
@@ -559,17 +746,50 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   70: {
-    what: "سۈنئىي ئەقىل مودېلى — ئۇيغۇرچە سۈنئىي ئىدراك مودېللىرىنى سىناپ كۆرۈش ۋە ئۆز ئېھتىياجىڭىزغا ماسلاشتۇرۇش سۇپىسى.",
-    why: "مودېلنى تاللاشتىن بۇرۇن ئۆز ۋەزىپەڭىزدە سىناپ كۆرۈش — ئۆلچەم نەتىجىسىگە قاراپ تاللاشتىن ئىشەنچلىك. ئۇيغۇرچە ئۈچۈن بولسا بۇ تېخىمۇ مۇھىم، چۈنكى ئومۇمىي ئۆلچەملەر ئۇيغۇرچە ئىقتىدارنى ئەكس ئەتتۈرمەيدۇ.",
-    how: "مودېلنى تاللاڭ، ئۆز سوئالىڭىزنى بېرىڭ ۋە نەتىجىنى سېلىشتۇرۇڭ. بىر خىل سوئالنى بىر نەچچە مودېلغا بېرىپ سېلىشتۇرۇش ئەڭ ئۈنۈملۈك ئۇسۇل.",
+    what: "سۈنئىي ئەقىل مودېلى — ئۇيغۇرچىنى ئاساس قىلغان UyghurAI مودېل ئائىلىسىنى تونۇشتۇرىدىغان تور بېكەت. تەكلىماكان، مەشرەپ، ئەتلەس، لوپنۇر، كرورەن، تارىم، مۇقام ۋە دوپپا قاتارلىق سەككىز مودېلنىڭ مەقسىتى، ئىقتىدار يۆنىلىشى ۋە يول خەرىتىسى بايان قىلىنىدۇ.",
+    why: "ئومۇمىي AI مودېللىرى ئۇيغۇرچىدا ئاجىز، چۈنكى ئۇلارنىڭ تەربىيەلىنىش سانلىق مەلۇماتىدا ئۇيغۇرچە ئاز. ئۇيغۇرچىنى ئاساس قىلىپ لايىھەلەنگەن مودېل ئائىلىسى پاراڭ، ئاگېنت، لايىھە، رەسىم، خەت ۋە ئاۋاز قاتارلىق ساھەلەردە بۇ بوشلۇقنى تولدۇرۇشنى مەقسەت قىلىدۇ.",
+    how: "مودېللار بېتىدىن ھەر بىر مودېلنىڭ مەقسىتى ۋە يول خەرىتىسىنى ئوقۇڭ، كۆرسەتمە بەتلىرىدە ئۇلارنىڭ قانداق ئىشلەيدىغانلىقىنى كۆرۈڭ. بۇ مودېللار تېخى ئاممىغا ئېلان قىلىنمىغان؛ ئالدىن سىناشقا قاتناشماقچى بولسىڭىز كۈتۈش تىزىملىكىگە تىزىملىتىڭ.",
     who: "AI ئەپ ياسايدىغان پروگراممېرلار، تىل تېخنىكىسى تەتقىقاتچىلىرى ۋە قايسى مودېلنى ئىشلىتىشنى قارار قىلماقچى بولغان تەشكىلاتلار.",
+    steps: [
+      "مودېللار بېتىنى ئېچىپ، سەككىز مودېلنىڭ قايسى ساھەگە قارىتىلغانلىقىنى كۆرۈڭ.",
+      "ئۆزىڭىزگە مۇناسىۋەتلىك مودېلنىڭ ئايرىم بېتىدىن ئۇنىڭ يول خەرىتىسىنى ئوقۇڭ.",
+      "ئالدىن سىناش ئىمكانىيىتىگە ئېرىشمەكچى بولسىڭىز، كۈتۈش تىزىملىكىگە تىزىملىتىڭ.",
+    ],
     faq: [
       {
         question: "ئۇيغۇرچە ئۈچۈن قايسى مودېل ياخشى؟",
         answer:
           "بىرلا جاۋاب يوق. ئومۇمىي ئۆلچەملەر (benchmark) ئۇيغۇرچە ئىقتىدارنى ئۆلچىمەيدۇ، شۇڭا ئۆز ۋەزىپىڭىزدىن 20-50 مىسال ئېلىپ بىر نەچچە مودېلنى ئۆزىڭىز سېلىشتۇرۇش ئەڭ توغرا ئۇسۇل.",
       },
+      {
+        question: "UyghurAI مودېللىرىنى ھازىر ئىشلىتەلەمدىم؟",
+        answer:
+          "ياق. تەكلىماكان، مەشرەپ، ئەتلەس، لوپنۇر، كرورەن، تارىم، مۇقام ۋە دوپپا تېخى ئېلان قىلىنمىغان پىلانلانغان مودېللار. تور بېكەتتىكى بەتلەر ئۇلارنىڭ يۆنىلىشىنى چۈشەندۈرىدۇ؛ ئالدىن سىناشقا قاتنىشىش ئۈچۈن كۈتۈش تىزىملىكى بار.",
+      },
     ],
+    en: {
+      what: "AI Model is the website for the UyghurAI model family, a set of Uyghur-first models. It describes the purpose, intended capabilities and roadmap of eight models: Taklimakan, Meshrep, Atlas, Lopnur, Kiroran, Tarim, Muqam and Doppa.",
+      why: "General-purpose AI models are weak in Uyghur because their training data contains little Uyghur. A Uyghur-first model family aims to close that gap across chat, agents, design, images, script and voice.",
+      how: "Read each model's purpose and roadmap on the models page, and see how they are meant to work on the demo pages. The models have not been released to the public yet; join the waitlist if you want early access.",
+      who: "Developers building AI apps, language-technology researchers, and organizations deciding which model to use.",
+      steps: [
+        "Open the models page to see which area each of the eight models targets.",
+        "Read the roadmap on the page of the model that matters to you.",
+        "Join the waitlist if you want early access.",
+      ],
+      faq: [
+        {
+          question: "Which model is best for Uyghur?",
+          answer:
+            "There is no single answer. General benchmarks do not measure Uyghur ability, so the most reliable method is to take 20–50 examples from your own task and compare several models yourself.",
+        },
+        {
+          question: "Can I use the UyghurAI models now?",
+          answer:
+            "No. Taklimakan, Meshrep, Atlas, Lopnur, Kiroran, Tarim, Muqam and Doppa are planned models that have not been released. The site explains their direction, and there is a waitlist for early access.",
+        },
+      ],
+    },
     keywords: [
       "ئۇيغۇرچە AI مودېل",
       "مودېل سىناش",
@@ -581,15 +801,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
   71: {
     what: "ياردەمچى ئورلاشتۇرغۇچ — سۈنئىي ئىدراك ئاگېنتلىرىنى سۆرەپ قويۇش ئارقىلىق ئۆز-ئارا ئۇلاپ، ئىش ئېقىمى قۇرىدىغان كۆرۈنمە سۇپا.",
     why: "بىر AI مودېلىغا بىر سوئال بېرىش ئاددىي؛ ئەمما كۆپ باسقۇچلۇق خىزمەتنى — ئۇچۇر يىغىش، تەھلىل قىلىش، دوكلات يېزىش — ئاپتوماتلاشتۇرۇش ئۈچۈن ئاگېنتلارنى ئۇلاش كېرەك. كود يازماي تۇرۇپ بۇنى قۇرالايدىغان بولۇش توسالغۇنى تۆۋەنلىتىدۇ.",
-    how: "ئاگېنتلارنى تاختىغا سۆرەڭ، ئۇلارنى چىزىق بىلەن ئۇلاڭ ۋە ھەر بىرىنىڭ ۋەزىپىسىنى بەلگىلەڭ. ئېقىمنى كىچىكتىن باشلاپ سىناڭ، ئاندىن باسقۇچ قوشۇڭ.",
+    how: "ئاگېنت ئامبىرىدىن تەتقىقاتچى، ئانالىزچى، يازغۇچى، كودلىغۇچى، تەكشۈرگۈچى ياكى خۇلاسىلىگۈچى ئاگېنتنى تاختىغا سۆرەڭ ۋە ئۇلارنى چىزىق بىلەن ئۇلاڭ. شەرتلىك تارماق ۋە ئادەم تەستىقى دەرۋازىسى قوشالايسىز. ئەقلىي ئېقىم قۇرغۇچقا نىشانىڭىزنى يازسىڭىز، ئۇ سىزگە بىر ئېقىم قۇرۇپ بېرىدۇ.",
     who: "خىزمىتىنى ئاپتوماتلاشتۇرماقچى بولغان كىچىك سودىگەرلەر، مەزمۇن ئىشلەپچىقارغۇچىلار ۋە AI ئېقىمى قۇرۇۋاتقان پروگراممېرلار.",
+    steps: [
+      "«ئەقلىي ئېقىم قۇرغۇچ» نى ئېچىپ نىشانىڭىزنى يېزىڭ، ياكى ئاگېنت ئامبىرىدىن ئاگېنتلارنى تاختىغا سۆرەڭ.",
+      "ئاگېنتلارنى باشلاش ۋە ئاخىرلىشىش تۈگۈنلىرى ئارىسىدا چىزىق بىلەن ئۇلاڭ؛ كېرەك بولسا شەرتلىك تارماق ياكى تەستىق دەرۋازىسى قوشۇڭ.",
+      "«خىزمەت ئېقىمىنى ئىجرا قىلىش» نى بېسىپ ۋەزىپىنى كىرگۈزۈڭ، ئاندىن ئىجرا ۋاقىت جەدۋىلىدىن ھەر بىر باسقۇچنى كۆزىتىڭ.",
+      "ئېقىم ياخشى ئىشلىسە ئۇنى ساقلاڭ؛ دىئاگنوستىكا بۆلىكى خاتالىقلارنى كۆرسىتىپ بېرىدۇ.",
+    ],
     faq: [
       {
         question: "AI ئاگېنت نېمە؟",
         answer:
           "AI ئاگېنت — پەقەت جاۋاب يازىدىغان ئەمەس، بەلكى قورال ئىشلىتىپ ۋەزىپىنى ئۆزى ئورۇنلايدىغان سىستېما. ئۇ پىلان تۈزىدۇ، قەدەم-قەدەم ئىجرا قىلىدۇ ۋە نەتىجىنى تەكشۈرۈپ ئۆزىنى تۈزىتىدۇ.",
       },
+      {
+        question: "ياردەمچى ئورلاشتۇرغۇچتا قانداق ئاگېنتلار بار؟",
+        answer:
+          "تەتقىقاتچى، ئانالىزچى، يازغۇچى، كودلىغۇچى، تەكشۈرگۈچى ۋە خۇلاسىلىگۈچى ئاگېنتلار بار. ئۇلارنى باشلاش، ئاخىرلىشىش، شەرت ۋە تەستىق دەرۋازىسى تۈگۈنلىرى بىلەن بىرلەشتۈرۈپ ئېقىم قۇرىسىز.",
+      },
+      {
+        question: "ئېقىم ئىجرا بولۇۋاتقاندا ئادەم ئارىلىشالامدۇ؟",
+        answer:
+          "ئارىلىشالايدۇ. ئېقىمغا تەستىق دەرۋازىسى قويسىڭىز، ئىجرا شۇ يەرگە كەلگەندە توختاپ، سىزنىڭ تەستىقىڭىزنى ساقلايدۇ.",
+      },
     ],
+    en: {
+      what: "Yardem is a visual platform for building workflows by dragging AI agents onto a canvas and connecting them.",
+      why: "Asking one AI model one question is simple, but automating multi-step work — gathering information, analysing it, writing a report — means connecting agents. Being able to build that without writing code lowers the barrier.",
+      how: "Drag researcher, analyst, writer, coder, reviewer or summarizer agents from the agent library onto the canvas and connect them with lines. You can add conditional branches and human approval gates. Describe your goal in the smart flow builder and it drafts a workflow for you.",
+      who: "Small businesses, content creators and developers who want to automate their work with AI.",
+      steps: [
+        "Open the smart flow builder and describe your goal, or drag agents from the agent library onto the canvas.",
+        "Connect the agents between the start and end nodes; add a conditional branch or an approval gate if needed.",
+        "Press Run workflow, enter the task, and follow each step on the execution timeline.",
+        "Save the workflow once it works; the diagnostics panel points out problems.",
+      ],
+      faq: [
+        {
+          question: "What is an AI agent?",
+          answer:
+            "An AI agent is a system that does more than write an answer: it uses tools to carry out a task itself. It makes a plan, works step by step, and checks and corrects its own results.",
+        },
+        {
+          question: "Which agents does Yardem offer?",
+          answer:
+            "Researcher, analyst, writer, coder, reviewer and summarizer agents. You combine them with start, end, condition and approval-gate nodes to build a workflow.",
+        },
+        {
+          question: "Can a person step in while a workflow runs?",
+          answer:
+            "Yes. Put an approval gate in the workflow and the run pauses there until you approve it.",
+        },
+      ],
+    },
     keywords: [
       "AI ئاگېنت",
       "ئىش ئېقىمى ئاپتوماتلاشتۇرۇش",
