@@ -1185,7 +1185,7 @@ Resolve the conflict with main while preserving the Chöchek and Kidsbook update
 - Other incoming files are unchanged updates from main.
 
 **Important Notes**
-- All 203 unit tests, prebuild asset/SEO/catalogue/social-card checks, changed-TypeScript-file lint and `git diff --check` pass.
+- After incorporating concurrent commits `449ad5a` (snippet metadata) and `4842c95` (two new articles), all 205 unit tests, prebuild asset/SEO/catalogue/social-card checks, lint for all changed source files and `git diff --check` pass. The merged catalogue has 99 tools and 45 articles.
 - TypeScript passes with `npx tsc --noEmit --types node,next/image-types/global`; the fresh checkout lacks generated Next image declarations until Next initializes.
 - Full lint still reports the pre-existing article-page effect error, confirmed unchanged from main.
 - Local production build is blocked by macOS rejecting the installed native SWC binary and the sandbox denying Next's fallback cache location. Use hosted deployment checks to verify the merged build.
