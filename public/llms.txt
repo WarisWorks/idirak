@@ -26,12 +26,12 @@
 ## Categories
 
 - [Education](https://www.idirak.com/tools/category/education): 19 tools
+- [AI](https://www.idirak.com/tools/category/ai): 16 tools
 - [Games](https://www.idirak.com/tools/category/games): 16 tools
-- [AI](https://www.idirak.com/tools/category/ai): 15 tools
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
 - [Design](https://www.idirak.com/tools/category/design): 6 tools
 - [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
-- [Culture](https://www.idirak.com/tools/category/culture): 4 tools
+- [Culture](https://www.idirak.com/tools/category/culture): 3 tools
 - [Faith](https://www.idirak.com/tools/category/faith): 3 tools
 - [Language](https://www.idirak.com/tools/category/language): 3 tools
 - [Utility](https://www.idirak.com/tools/category/utility): 3 tools
@@ -72,13 +72,32 @@
 - [Seed Atlas](https://seeds.idirak.com/) (ئۇرۇق ئاتلىسى) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.
 - [Kidsbook](https://aynuri.idirak.com/) (بالىلار كىتابلىرى) — Read illustrated stories in Uyghur for children.
 
+### AI
+
+- [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
+- [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — The Uyghur-first UyghurAI model family and its roadmap.
+- [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
+- [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI assistant for Turkish dialects.
+- [Idirak](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — Uyghur AI portal.
+- [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
+- [Atlas AI](https://etlesai.vercel.app/) (ئەتلەس AI) — Generate images with AI.
+- [Ulan AI](https://ulan-ai.vercel.app/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
+- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — 3D Uyghur cultural characters and professions.
+- [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
+- [Zerre +](https://zerre.idirak.com/) (زەررە) — Interactive 3D particle art with Uyghur cultural and cosmic forms.
+- [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
+- [Voice to Text](https://voice.idirak.com/) (ئاۋازنى تېكىستقا) — Convert Uyghur speech to text automatically.
+- [ASR Voice Recognition](https://asr.idirak.com/) (ASR ئاۋاز تونۇش) — AI-powered automatic speech recognition system.
+- [Text to Speech](https://tts.idirak.com/) (تېكىستنى ئاۋازغا) — Convert Uyghur text to natural speech with AI.
+- [Betim](https://betim.idirak.com/) (بېتىم) — Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.
+
 ### Games
 
 - [Word Chain Game](https://zenjirsoz.tilim.net/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
 - [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
 - [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Family or friends game to test mother tongue skills.
 - [Snake](https://yilan.idirak.com/) (يىلان) — Classic snake game.
-- [Bazar](https://bazar.idirak.com/) (بازار) — Bazar game.
+- [Bazar](https://bazar.idirak.com/) (بازار) — Build your own Kashgar bazaar in a city-building game.
 - [Oyun Idirak](https://oyun.idirak.com/) (ئويۇن ئىدراك) — Uyghur games hub — all games in one place.
 - [Meydan Battle Game](https://meydan.idirak.com/) (مەيدان سوقۇش ئويۇنى) — A colorful battle in a three-level Silk City.
 - [Motor Game](https://motor-game.idirak.com/) (موتور ئويۇنى) — An exciting motor racing game.
@@ -90,24 +109,6 @@
 - [Ink — Turf Battle](https://seyah.idirak.com/) (سىياھ — زېمىن توپىلىڭى) — Paint the arena, swim through your ink, and challenge the opposing team in Seyah, a 4-on-4 turf battle.
 - [Ink Wave](https://seyah-purkush.idirak.com/) (سىياھ دولقۇنى) — Claim territory in Seyah Purkush, a colorful 6-on-6 ink battle. Choose your loadout and paint the arena in your team's color.
 - [Journey to the Homeland](https://ziyaret.idirak.com/) (ۋەتەنگە ساياھەت) — Explore ancient streets, a bazaar, a Muqam courtyard, and vineyards on foot or from the air in Ziyaret.
-
-### AI
-
-- [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
-- [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — The Uyghur-first UyghurAI model family and its roadmap.
-- [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
-- [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI assistant for Turkish dialects.
-- [Idirak](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — Uyghur AI portal.
-- [Atlas AI](https://etlesai.vercel.app/) (ئەتلەس AI) — Generate images with AI.
-- [Ulan AI](https://ulan-ai.vercel.app/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
-- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — 3D Uyghur cultural characters and professions.
-- [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
-- [Zerre +](https://zerre.idirak.com/) (زەررە) — Zerre platform.
-- [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
-- [Voice to Text](https://voice.idirak.com/) (ئاۋازنى تېكىستقا) — Convert Uyghur speech to text automatically.
-- [ASR Voice Recognition](https://asr.idirak.com/) (ASR ئاۋاز تونۇش) — AI-powered automatic speech recognition system.
-- [Text to Speech](https://tts.idirak.com/) (تېكىستنى ئاۋازغا) — Convert Uyghur text to natural speech with AI.
-- [Betim](https://betim.idirak.com/) (بېتىم) — Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.
 
 ### Tools
 
@@ -123,7 +124,7 @@
 
 - [Doors](https://doors.idirak.com/) (ئىشىك) — A cultural-heritage site about traditional Uyghur doors.
 - [Fashion](https://fashion.idirak.com/) (مودا) — Uyghur fashion and clothing platform.
-- [Design](https://design.idirak.com/) (لايىھە) — Graphic design tools.
+- [Design](https://design.idirak.com/) (لايىھە) — Design social media graphics with Uyghur text and fonts.
 - [Arzu](https://arzu.idirak.com/) (ئارزۇ) — Share your wishes and dreams.
 - [Weten](https://weten.idirak.com/) (ۋەتەن) — Homeland culture and design platform.
 - [Neqish](https://neqish.idirak.com/) (نەقىش) — Traditional Uyghur motifs, doppa symbols and what they mean.
@@ -134,12 +135,11 @@
 - [Greeting Cards](https://tebrik.netlify.app/) (تەبرىكنامە) — Create personalised greeting cards.
 - [Background Remover](https://tegsiz.idirak.com/) (تەگسىز) — Remove image backgrounds instantly.
 - [Resimger](https://resimger.idirak.com/) (رەسىمگەر) — Convert image formats.
-- [Paint](https://boyash.idirak.com/) (بوياش) — Image painting platform.
+- [Paint](https://boyash.idirak.com/) (بوياش) — Free colouring pages for children to colour online or print.
 - [Uyghur Sketchbook](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan.
 
 ### Culture
 
-- [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — Search Uyghur cultural knowledge.
 - [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
 - [Classic Player](https://kuy.idirak.com/) (كىلاسسىك قويغۇچ) — Listen to Uyghur music with an interactive 3D vinyl record player.
 - [12 Muqam](https://muqam.idirak.com/) (12 مۇقام تورى) — A site dedicated to the Uyghur Twelve Muqam.

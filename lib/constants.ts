@@ -429,10 +429,10 @@ export const tools: Tool[] = [
   {
     id: 13,
     name: { uy: "ئۇيغۇر سۈنئىي ئەقىل بېتى", en: "Idrak AI" },
-    description: { uy: "ئۇيغۇر سىرلىق بىلىملىرىنى ئىزدەش", en: "Search Uyghur cultural knowledge." },
+    description: { uy: "ئۇيغۇرچە سۈنئىي ئىدراك قوراللىرى: خەت تونۇش، ئاۋاز ۋە تېكىست ئايلاندۇرۇش، ئىملا", en: "A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check." },
     url: "https://ai.idirak.com/",
     icon: Sparkles,
-    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
+    category: { key: "ai", label: { uy: "AI", en: "AI" } },
   },
   {
     id: 14,
@@ -637,7 +637,7 @@ export const tools: Tool[] = [
   {
     id: 40,
     name: { uy: "بوياش", en: "Paint" },
-    description: { uy: "رەسىملەرنى بوياش سۇپىسى", en: "Image painting platform." },
+    description: { uy: "بالىلار ئۈچۈن توردا بوياش ياكى بېسىپ چىقىرىشقا بولىدىغان ھەقسىز رەسىملەر", en: "Free colouring pages for children to colour online or print." },
     url: "https://boyash.idirak.com/",
     icon: ImageIcon,
     category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
@@ -645,7 +645,7 @@ export const tools: Tool[] = [
   {
     id: 41,
     name: { uy: "لايىھە", en: "Design" },
-    description: { uy: "گرافىك لايىھە قوراللىرى", en: "Graphic design tools." },
+    description: { uy: "ئۇيغۇرچە تېكىست ۋە خەت نۇسخىلىرى بىلەن ئىجتىمائىي تاراتقۇ رەسىمى لايىھەلەش", en: "Design social media graphics with Uyghur text and fonts." },
     url: "https://design.idirak.com/",
     icon: Layout,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
@@ -693,7 +693,7 @@ export const tools: Tool[] = [
   {
     id: 48,
     name: { uy: "زەررە", en: "Zerre +" },
-    description: { uy: "زەررە شەكىللەر سۇپىسى", en: "Zerre platform." },
+    description: { uy: "ئۇيغۇر مەدەنىيىتى ۋە كائىنات شەكىللىرىنى كۆرسىتىدىغان 3D زەررىچە سەنئىتى", en: "Interactive 3D particle art with Uyghur cultural and cosmic forms." },
     url: "https://zerre.idirak.com/",
     icon: Sparkles,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
@@ -773,7 +773,7 @@ export const tools: Tool[] = [
   {
     id: 58,
     name: { uy: "بازار", en: "Bazar" },
-    description: { uy: "بازار ئويۇنى", en: "Bazar game." },
+    description: { uy: "ئۆزىڭىزنىڭ قەشقەر بازىرىنى قۇرىدىغان شەھەر قۇرۇش ئويۇنى", en: "Build your own Kashgar bazaar in a city-building game." },
     url: "https://bazar.idirak.com/",
     icon: HandHelping,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
