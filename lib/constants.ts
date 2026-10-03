@@ -32,6 +32,7 @@ import {
   Layout,
   Palette,
   PenTool,
+  Rocket,
   ScanHeart,
   ScanText,
   Scissors,
@@ -1103,6 +1104,18 @@ export const tools: Tool[] = [
     url: "https://quran.idirak.com/",
     icon: BookOpen,
     category: { key: "faith", label: { uy: "دىنىي", en: "Faith" } },
+    isNew: true,
+  },
+  {
+    id: 99,
+    name: { uy: "راكېتا · ئاسېنت", en: "Rocket — Ascent" },
+    description: {
+      uy: "دومىلىتىش ئارقىلىق راكېتا قويۇپ بېرىشنى كۆرۈڭ؛ ئۇيغۇرچە ۋە ئىنگلىزچە قوللانمىلاردا راكېتا قۇرۇلمىسى، موتور، ئۇچۇش ۋە باسقۇچ ئايرىلىشىنى ئۆگىنىڭ.",
+      en: "Scroll through a rocket launch and explore rocket anatomy, engines, flight and staging with interactive Uyghur and English guides.",
+    },
+    url: "https://rocket.idirak.com/",
+    icon: Rocket,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
     isNew: true,
   },
 ];

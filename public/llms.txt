@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 98 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 99 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -25,7 +25,7 @@
 
 ## Categories
 
-- [Education](https://www.idirak.com/tools/category/education): 19 tools
+- [Education](https://www.idirak.com/tools/category/education): 20 tools
 - [AI](https://www.idirak.com/tools/category/ai): 16 tools
 - [Games](https://www.idirak.com/tools/category/games): 16 tools
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
@@ -48,7 +48,7 @@
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
 - [Technology](https://www.idirak.com/tools/category/technology): 1 tool
 
-## All Tools (98)
+## All Tools (99)
 
 ### Education
 
@@ -71,6 +71,7 @@
 - [Qutadghu Bilig](https://bilik.idirak.com/) (قۇتادغۇبىلىك) — Explore verses of wisdom from the classic 11th-century Qutadghu Bilig, presented as an interactive royal letter archive.
 - [Seed Atlas](https://seeds.idirak.com/) (ئۇرۇق ئاتلىسى) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.
 - [Kidsbook](https://aynuri.idirak.com/) (بالىلار كىتابلىرى) — Read illustrated stories in Uyghur for children.
+- [Rocket — Ascent](https://rocket.idirak.com/) (راكېتا · ئاسېنت) — Scroll through a rocket launch and explore rocket anatomy, engines, flight and staging with interactive Uyghur and English guides.
 
 ### AI
 

@@ -1,8 +1,19 @@
 {
   "checkedAt": "2026-09-27T04:35:18.897Z",
-  "total": 98,
-  "healthy": 98,
+  "total": 99,
+  "healthy": 99,
   "projects": {
+    "rocket": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/rocket.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "5cf43091ae79",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://rocket.idirak.com/learn#anatomy"
+    },
     "ai": {
       "ok": true,
       "status": 200,

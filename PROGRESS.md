@@ -1153,3 +1153,16 @@ Make Idirak easier to start with for every kind of Uyghur visitor, easier to fin
 
 **Verification**
 - Verified JPEG decoding and dimensions, screenshot hash, preview URLs in both directory languages, and preservation of all other manifest entries and health totals.
+
+### 2026-10-03 — Add Rocket to the tools directory
+
+**Completed**
+- Added Rocket — Ascent as education tool 99, with bilingual names and descriptions, a Rocket icon and the new-tool badge. Shared registry consumers provide directory, search, education-category and tool-detail access.
+- Captured the actual Uyghur anatomy guide at `/learn#anatomy`. The cloud browser shows the launch page's non-WebGL fallback, so the screenshot uses the site's real SVG rocket diagram rather than an empty 3D stage or generated artwork.
+- Added its healthy preview manifest entry with source, language, date and content-hash cache version; updated tool/health totals to 99. Future captures use the same illustrated guide route even when the launch page is already in Uyghur.
+- Regenerated `public/llms.txt` and added the new URL to `LINKS-LIST.MD`.
+
+**Verification**
+- 203 unit tests, TypeScript, lint for changed files, prebuild asset/SEO/catalogue/social-card checks and the Webpack production build pass.
+- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx` from the concurrent article update; that unrelated code was not changed.
+- The browser-capture integration suite could not be validated locally: Chromium is absent and its official installer returned an invalid archive. Rocket's route-selection regression test passes; the real preview was captured and inspected through the cloud browser.

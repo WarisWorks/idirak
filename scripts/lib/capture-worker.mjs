@@ -101,7 +101,7 @@ async function capture(job) {
     status = response ? response.status() : null;
 
     const initial = await collectSignals(page, job);
-    if (previewLanguage({ ...initial, slug: job.slug }) !== "ug") {
+    if (job.slug === "rocket" || previewLanguage({ ...initial, slug: job.slug }) !== "ug") {
       try { await selectUyghurPreview(page, job.slug); } catch { /* Keep the existing thumbnail if the language control has changed. */ }
     }
     await page.waitForTimeout(job.settle);
