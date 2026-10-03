@@ -21,7 +21,7 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
   Object.freeze({
     // Oghuz AI — a Turkic-language assistant, so the open-model landscape is
     // the relevant background.
-    10: ["uyghur-nlp-low-resource", "open-source-llms", "ai-encyclopedia"],
+    10: ["uyghur-nlp-low-resource", "open-source-llms", "ai-encyclopedia", "uyghur-prompting"],
     // Idirak search portal — an AI answer engine.
     12: ["ai-search-engines", "perplexity-ai"],
     // Idrak AI searches a Uyghur cultural corpus. RAG is the lookup path;
@@ -32,7 +32,7 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
     14: ["ai-image-video-generation", "prompt-engineering"],
     16: ["ai-encyclopedia", "ai-search-engines"],
     // Writing stories with AI assistance is prompt work.
-    19: ["prompt-engineering"],
+    19: ["prompt-engineering", "uyghur-prompting"],
     24: ["python-ai", "vibe-coding", "docker-containers"],
     // A collection of Uyghur dictionaries and a glossary of AI terms are the
     // same kind of reference work, in the same language.
@@ -40,8 +40,8 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
     // A spell checker lives or dies on the script and orthography problems the
     // low-resource article is about.
     85: ["uyghur-nlp-low-resource"],
-    27: ["uyghur-nlp-low-resource", "openai-chatgpt", "google-gemini"],
-    28: ["openai-chatgpt", "anthropic-claude", "ai-models-2026-comparison"],
+    27: ["uyghur-nlp-low-resource", "openai-chatgpt", "google-gemini", "uyghur-prompting"],
+    28: ["openai-chatgpt", "anthropic-claude", "ai-models-2026-comparison", "how-a-language-model-answers"],
     49: ["ocr-text-recognition", "object-detection"],
     50: ["speech-ai-asr-tts", "ai-encyclopedia"],
     // Adapting a speech model to Uyghur audio is a fine-tuning problem.
@@ -57,6 +57,7 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
       "ollama-local-llm",
       "huggingface",
       "ai-models-2026-comparison",
+      "how-a-language-model-answers",
     ],
     71: ["ai-agents", "mcp-model-context-protocol", "langchain", "llm-wiki"],
     81: ["vibe-coding", "hosting-platforms"],
