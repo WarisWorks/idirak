@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-PR #94 now includes the latest `main`. Its generated catalogue conflict is resolved, preserving Rocket (99), the Chöchek domain update and Kidsbook bedtime-reading copy. Local tests and prebuild checks pass; hosted checks and merge verification remain the release gate.
+The Atlas AI retirement deployment blockers on `main` are fixed: the stale tool 14 article mapping is removed and `public/llms.txt` is regenerated for 98 tools. SEO/catalogue checks and 17 relevant tests pass locally; hosted deployment verification is the remaining release check.
 
 The Bing verification meta tag from commit `d5f9099` is live on `/`, `/ug` and `/en`. The signed-in Bing property already had access to the site; the canonical `https://www.idirak.com/sitemap.xml` was re-submitted on September 27, 2026 and now shows Processing. The live sitemap has 168 URLs; Bing still displays 165 from its September 25 crawl. Submission does not confirm indexing of the latest pages.
 
@@ -1196,3 +1196,28 @@ Resolve the conflict with main while preserving the Chöchek and Kidsbook update
 
 **Next**
 - Verify hosted checks and review results, merge PR #94, then verify production deployment.
+
+
+### 2026-10-03 — Fix deployment checks after Atlas AI retirement
+
+**Goal**
+Diagnose and repair the failing branch/deployment checks after Atlas AI (tool 14) was removed.
+
+**Completed**
+- Read GitHub statuses and the failed Vercel build log for `76bb3fa`. The prebuild SEO check failed on a stale tool 14 mapping in `lib/tools/related.ts`.
+- Removed that mapping while retaining the validator and all other related-tool links.
+- Regenerated `public/llms.txt`; the previous manual removal left headline/category totals and generated category ordering stale. The generated catalogue now has 98 tools.
+- Verified `npm run validate:seo`, `npm run check:llms`, and the existing SEO-content and catalogue-generation suites (17 passing tests).
+
+**Files Changed**
+- `lib/tools/related.ts`
+- `public/llms.txt`
+- `PROGRESS.md`
+
+**Important Notes**
+- No framework, UI or deployment configuration changes were needed.
+- Local verification used the source files retrieved at the failing commit and the locked npm dependencies; the full local production build was not run. Verify hosted Vercel and Netlify checks on the repair commit.
+- PR #97 currently compares `main` into `claude/seo-uyghur-ai-vallnn`; its direction was preserved.
+
+**Next**
+- Verify hosted deployment checks and the live English/Uyghur catalogue after the repair commit.
