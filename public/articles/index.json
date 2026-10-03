@@ -16,7 +16,7 @@
     "icon": "brain",
     "date": "2026-10-03",
     "updatedAt": "2026-10-03",
-    "image": "/articles/images/ai-agents-art.webp",
+    "image": "/articles/images/openai-dots-art.webp",
     "keywords": [
       "dots",
       "OpenAI dots",
@@ -43,7 +43,7 @@
     "icon": "brain",
     "date": "2026-10-03",
     "updatedAt": "2026-10-03",
-    "image": "/articles/images/model-tuning-art.webp",
+    "image": "/articles/images/openai-gpt-6-1-sol-art.webp",
     "keywords": [
       "GPT-6.1 Sol",
       "gpt-6.1-sol",
@@ -69,7 +69,7 @@
     "icon": "brain",
     "date": "2026-10-03",
     "updatedAt": "2026-10-03",
-    "image": "/articles/images/model-tuning-art.webp",
+    "image": "/articles/images/claude-sonnet-5-5-art.webp",
     "keywords": [
       "Claude Sonnet 5.5",
       "claude-sonnet-5-5",
@@ -93,7 +93,7 @@
       "en": "AI"
     },
     "icon": "cpu",
-    "image": "/articles/images/model-tuning-art.webp",
+    "image": "/articles/images/ai-models-2026-comparison-art.webp",
     "date": "2026-09",
     "keywords": [
       "AI مودېل سېلىشتۇرما",
@@ -140,7 +140,8 @@
       "OpenAI models Uyghur guide",
       "GPT-6 Astra pricing"
     ],
-    "updatedAt": "2026-10-03"
+    "updatedAt": "2026-10-03",
+    "image": "/articles/images/openai-gpt-6-astra-art.webp"
   },
   {
     "id": "claude-fable-mythos-5-1",
@@ -168,7 +169,8 @@
       "Claude pricing",
       "Claude ئۇيغۇرچە"
     ],
-    "updatedAt": "2026-10-03"
+    "updatedAt": "2026-10-03",
+    "image": "/articles/images/claude-fable-mythos-5-1-art.webp"
   },
   {
     "id": "ai-encyclopedia",
@@ -204,7 +206,8 @@
     },
     "icon": "cloud",
     "logo": "/icons/aws-color.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/aws-art.webp"
   },
   {
     "id": "azure",
@@ -222,7 +225,7 @@
     },
     "icon": "cloud",
     "date": "2026-04",
-    "image": "/articles/images/cloud-deploy-art.webp"
+    "image": "/articles/images/azure-art.webp"
   },
   {
     "id": "huggingface",
@@ -240,7 +243,8 @@
     },
     "icon": "brain",
     "logo": "/icons/huggingface-color.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/huggingface-art.webp"
   },
   {
     "id": "anthropic-claude",
@@ -259,7 +263,8 @@
     "icon": "brain",
     "logo": "/icons/claude-color.svg",
     "date": "2026-04",
-    "updatedAt": "2026-10-03"
+    "updatedAt": "2026-10-03",
+    "image": "/articles/images/anthropic-claude-art.webp"
   },
   {
     "id": "openai-chatgpt",
@@ -278,7 +283,8 @@
     "icon": "brain",
     "logo": "/icons/openai.svg",
     "date": "2026-04",
-    "updatedAt": "2026-10-03"
+    "updatedAt": "2026-10-03",
+    "image": "/articles/images/openai-chatgpt-art.webp"
   },
   {
     "id": "rag-ai-algorithms",
@@ -296,7 +302,7 @@
     },
     "icon": "cpu",
     "date": "2026-04",
-    "image": "/articles/images/rag-vector-art.webp"
+    "image": "/articles/images/rag-ai-algorithms-art.webp"
   },
   {
     "id": "langchain",
@@ -314,7 +320,7 @@
     },
     "icon": "code",
     "date": "2026-04",
-    "image": "/articles/images/ai-agents-art.webp"
+    "image": "/articles/images/langchain-art.webp"
   },
   {
     "id": "ollama-local-llm",
@@ -332,7 +338,8 @@
     },
     "icon": "cpu",
     "logo": "/icons/ollama.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/ollama-local-llm-art.webp"
   },
   {
     "id": "python-ai",
@@ -350,7 +357,7 @@
     },
     "icon": "code",
     "date": "2026-04",
-    "image": "/articles/images/model-tuning-art.webp"
+    "image": "/articles/images/python-ai-art.webp"
   },
   {
     "id": "prompt-engineering",
@@ -368,7 +375,7 @@
     },
     "icon": "zap",
     "date": "2026-04",
-    "image": "/articles/images/model-tuning-art.webp"
+    "image": "/articles/images/prompt-engineering-art.webp"
   },
   {
     "id": "gcp",
@@ -386,7 +393,8 @@
     },
     "icon": "cloud",
     "logo": "/icons/googlecloud-color.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/gcp-art.webp"
   },
   {
     "id": "fastapi-langchain",
@@ -404,7 +412,7 @@
     },
     "icon": "code",
     "date": "2026-04",
-    "image": "/articles/images/cloud-deploy-art.webp"
+    "image": "/articles/images/fastapi-langchain-art.webp"
   },
   {
     "id": "hosting-platforms",
@@ -422,7 +430,7 @@
     },
     "icon": "cloud",
     "date": "2026-04",
-    "image": "/articles/images/cloud-deploy-art.webp"
+    "image": "/articles/images/hosting-platforms-art.webp"
   },
   {
     "id": "ai-agents",
@@ -459,7 +467,7 @@
     },
     "icon": "cpu",
     "date": "2026-04",
-    "image": "/articles/images/cloud-deploy-art.webp"
+    "image": "/articles/images/vllm-high-speed-inference-art.webp"
   },
   {
     "id": "fine-tuning",
@@ -477,7 +485,7 @@
     },
     "icon": "zap",
     "date": "2026-04",
-    "image": "/articles/images/model-tuning-art.webp"
+    "image": "/articles/images/fine-tuning-art.webp"
   },
   {
     "id": "vector-database",
@@ -495,7 +503,7 @@
     },
     "icon": "database",
     "date": "2026-04",
-    "image": "/articles/images/rag-vector-art.webp"
+    "image": "/articles/images/vector-database-art.webp"
   },
   {
     "id": "fine-tuning-vs-rag",
@@ -513,7 +521,7 @@
     },
     "icon": "brain",
     "date": "2026-04",
-    "image": "/articles/images/rag-vector-art.webp"
+    "image": "/articles/images/fine-tuning-vs-rag-art.webp"
   },
   {
     "id": "docker-containers",
@@ -531,7 +539,7 @@
     },
     "icon": "cloud",
     "date": "2026-04",
-    "image": "/articles/images/cloud-deploy-art.webp"
+    "image": "/articles/images/docker-containers-art.webp"
   },
   {
     "id": "vibe-coding",
@@ -549,7 +557,8 @@
     },
     "icon": "code",
     "logo": "/icons/copilot-color.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/vibe-coding-art.webp"
   },
   {
     "id": "mcp-model-context-protocol",
@@ -567,7 +576,8 @@
     },
     "icon": "cpu",
     "logo": "/icons/anthropic.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/mcp-model-context-protocol-art.webp"
   },
   {
     "id": "google-gemini",
@@ -585,7 +595,8 @@
     },
     "icon": "brain",
     "logo": "/icons/gemini-color.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/google-gemini-art.webp"
   },
   {
     "id": "open-source-llms",
@@ -603,7 +614,8 @@
     },
     "icon": "code",
     "logo": "/icons/deepseek-color.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "image": "/articles/images/open-source-llms-art.webp"
   },
   {
     "id": "ai-safety-alignment",
@@ -621,7 +633,7 @@
     },
     "icon": "shield",
     "date": "2026-04",
-    "image": "/articles/images/ai-safety-search-art.webp"
+    "image": "/articles/images/ai-safety-alignment-art.webp"
   },
   {
     "id": "perplexity-ai",
@@ -639,7 +651,8 @@
     },
     "icon": "globe",
     "logo": "/icons/perplexity-color.svg",
-    "date": "2026-05"
+    "date": "2026-05",
+    "image": "/articles/images/perplexity-ai-art.webp"
   },
   {
     "id": "grok-xai",
@@ -689,7 +702,7 @@
     },
     "icon": "globe",
     "date": "2026-05",
-    "image": "/articles/images/ai-safety-search-art.webp"
+    "image": "/articles/images/ai-search-engines-art.webp"
   },
   {
     "id": "vpn-virtual-private-network",
@@ -707,7 +720,7 @@
     },
     "icon": "shield",
     "date": "2026-06",
-    "image": "/articles/images/ai-safety-search-art.webp"
+    "image": "/articles/images/vpn-virtual-private-network-art.webp"
   },
   {
     "id": "object-detection",
@@ -725,7 +738,7 @@
     },
     "icon": "cpu",
     "date": "2026-06",
-    "image": "/articles/images/model-tuning-art.webp"
+    "image": "/articles/images/object-detection-art.webp"
   },
   {
     "id": "detection-models-yolo",
@@ -743,7 +756,7 @@
     },
     "icon": "brain",
     "date": "2026-06",
-    "image": "/articles/images/model-tuning-art.webp"
+    "image": "/articles/images/detection-models-yolo-art.webp"
   },
   {
     "id": "uyghur-ai-glossary",
@@ -772,7 +785,8 @@
       "AI terms in Uyghur",
       "machine learning terms Uyghur"
     ],
-    "date": "2026-09"
+    "date": "2026-09",
+    "image": "/articles/images/uyghur-ai-glossary-art.webp"
   },
   {
     "id": "speech-ai-asr-tts",
@@ -801,7 +815,8 @@
       "Uyghur text to speech",
       "Uyghur ASR TTS"
     ],
-    "date": "2026-09"
+    "date": "2026-09",
+    "image": "/articles/images/speech-ai-asr-tts-art.webp"
   },
   {
     "id": "ocr-text-recognition",
@@ -829,7 +844,8 @@
       "Arabic script OCR",
       "extract Uyghur text"
     ],
-    "date": "2026-09"
+    "date": "2026-09",
+    "image": "/articles/images/ocr-text-recognition-art.webp"
   },
   {
     "id": "uyghur-nlp-low-resource",
@@ -856,7 +872,8 @@
       "Uyghur tokenization",
       "Uyghur language technology"
     ],
-    "date": "2026-09"
+    "date": "2026-09",
+    "image": "/articles/images/uyghur-nlp-low-resource-art.webp"
   },
   {
     "id": "ai-image-video-generation",
@@ -885,7 +902,8 @@
       "AI video generation 2026",
       "diffusion model Uyghur"
     ],
-    "date": "2026-09"
+    "date": "2026-09",
+    "image": "/articles/images/ai-image-video-generation-art.webp"
   },
   {
     "id": "llm-wiki",
