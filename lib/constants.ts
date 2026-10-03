@@ -253,7 +253,7 @@ export const tools: Tool[] = [
   {
     id: 74,
     name: { uy: "ئىشىك", en: "Doors" },
-    description: { uy: "ئىشىك لايىھە ۋە تاللاش سۇپىسى", en: "Door design and selection platform." },
+    description: { uy: "ئەنئەنىۋى ئۇيغۇر ئىشىكلىرى ھەققىدىكى مەدەنىي مىراس تور بېكىتى.", en: "A cultural-heritage site about traditional Uyghur doors." },
     url: "https://doors.idirak.com/",
     icon: Home,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
@@ -348,7 +348,7 @@ export const tools: Tool[] = [
   },
   {
     id: 3,
-    name: { uy: "تەگسىز", en: "Borderless" },
+    name: { uy: "تەگسىز", en: "Background Remover" },
     description: { uy: "رەسىمنى تەگسىز قىلىش قورالى", en: "Remove image backgrounds instantly." },
     url: "https://tegsiz.idirak.com/",
     icon: Scissors,
@@ -652,7 +652,7 @@ export const tools: Tool[] = [
   },
   {
     id: 42,
-    name: { uy: "رېتىم- ئويۇن", en: "Image Game" },
+    name: { uy: "رېتىم- ئويۇن", en: "Rhythm Game" },
     description: { uy: "ئائىلىدە ياكى دوستلار ئارا ئانا تىلىنى ئىقتىدارىنى سىنايدىغان ئويۇن سۇپىسى", en: "Family or friends game to test mother tongue skills." },
     url: "https://retim.idirak.com/",
     icon: ImageIcon,
@@ -923,8 +923,8 @@ export const tools: Tool[] = [
     id: 83,
     name: { uy: "مېمار", en: "Mimar" },
     description: {
-      uy: "ئۇيغۇر مېمارچىلىقىنىڭ ئۈچ ئۆلچەملىك ئاتلىسى. سەككىز ئىمارەتنى ئايلاندۇرۇپ كۆرۈڭ، ھەر بىر بۆلىكىنى ئوقۇڭ.",
-      en: "A 3D atlas of Uyghur architecture — rotate eight buildings and read about each part.",
+      uy: "ئۇيغۇر مېمارچىلىقى ئاتلىسى: سەككىز ئىمارەت، خەرىتە، تارىخ سىزىقى ۋە مېمارچىلىق لۇغىتى. ئۈچ ئۆلچەملىك ماكېتلار تەييارلىنىۋاتىدۇ.",
+      en: "An atlas of Uyghur architecture: eight buildings, a map, a timeline and an architecture glossary. Its 3D models are still being prepared.",
     },
     url: "https://mimar.idirak.com/",
     icon: Landmark,

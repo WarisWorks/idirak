@@ -36,6 +36,114 @@ export interface ToolGuide extends ToolGuideContent {
 }
 
 export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
+  2: {
+    what: "تەبرىكنامە — تۇغۇلغان كۈن، توي ۋە بايرام قاتارلىق مۇناسىۋەتلەر ئۈچۈن ئۇيغۇرچە تەبرىك كارتىسى ياسايدىغان ھەقسىز قورال. كارتىغا تېكىست، ئىسىم ۋە رەسىملىك ئىپادە قوشۇپ، يۇقىرى سۈپەتتە چۈشۈرەلەيسىز.",
+    why: "ئۇيغۇرچە تەبرىك كارتىسى تېپىش تەس، كۆپىنچە قېلىپلار باشقا تىلدا. ئۆز تىلىمىزدا، ئۆز بايراملىرىمىزغا ماس كارتا ياساش تەبرىكنى تېخىمۇ سەمىمىي قىلىدۇ.",
+    how: "كارتا نۇسخىسى ۋە ئارقا كۆرۈنۈشنى تاللاڭ، تېكىست ۋە ئىسىمنى يېزىپ خەت نۇسخىسىنى تاللاڭ. رەسىملىك ئىپادىلەرنى قوشۇپ، چوڭلۇقىنى ئۆزگەرتىپ ئايلاندۇرالايسىز. تەييار بولغان كارتىنى چۈشۈرۈڭ، PDF قىلىڭ ياكى بېسىڭ.",
+    who: "دوست-بۇرادەر ۋە ئائىلىسىگە ئۇيغۇرچە تەبرىك ئەۋەتمەكچى بولغانلار.",
+    steps: [
+      "مۇناسىۋەتنى تاللاڭ — مەسىلەن، تۇغۇلغان كۈن، توي، دوپپا كۈنى ياكى رامىزان.",
+      "كارتا نۇسخىسى ۋە ئارقا كۆرۈنۈشنى تاللاڭ.",
+      "تېكىست ۋە ئىسىمنى يېزىپ خەت نۇسخىسىنى تاللاڭ، رەسىملىك ئىپادە قوشۇڭ.",
+      "كارتىنى چۈشۈرۈڭ ياكى PDF قىلىپ بېسىڭ؛ ساقلاپ قويۇش ئۈچۈن ھېساباتىڭىزغا كىرىڭ.",
+    ],
+    faq: [
+      {
+        question: "تەبرىكنامە ھەقسىزمۇ؟",
+        answer:
+          "ھەقسىز. بارلىق كارتا نۇسخىلىرى، يۇقىرى سۈپەتلىك چۈشۈرۈش ۋە سۇ بەلگىسىز ساقلاش ھەممەيلەنگە ئوچۇق.",
+      },
+      {
+        question: "ياسىغان كارتىلىرىمنى ساقلاپ قويالامدىم؟",
+        answer:
+          "ساقلىيالايسىز. ھېساباتىڭىزغا كىرسىڭىز، كارتىلىرىڭىز شەخسىي سەھىپىڭىزدە ساقلىنىدۇ؛ ئۇلارنى كېيىن باشقۇرۇپ ۋە ئورتاقلىشالايسىز.",
+      },
+    ],
+    en: {
+      what: "Greeting Cards is a free tool for making Uyghur greeting cards for birthdays, weddings, holidays and other occasions. Add text, names and stickers, then download the card in high quality.",
+      why: "Uyghur greeting cards are hard to find, and most templates are in other languages. A card in our own language, for our own celebrations, makes a greeting more heartfelt.",
+      how: "Choose a card template and background, write the text and names, and pick a font. Add stickers, then resize and rotate them. Download the finished card, save it as a PDF or print it.",
+      who: "Anyone who wants to send greetings in Uyghur to friends and family.",
+      steps: [
+        "Choose the occasion — for example a birthday, a wedding, Doppa Day or Ramadan.",
+        "Choose a card template and background.",
+        "Write the text and names, choose a font and add stickers.",
+        "Download the card or print it as a PDF; sign in to save it.",
+      ],
+      faq: [
+        {
+          question: "Is Greeting Cards free?",
+          answer:
+            "Yes. Every card template, high-quality downloads and watermark-free saving are open to everyone.",
+        },
+        {
+          question: "Can I save the cards I make?",
+          answer:
+            "Yes. Sign in and your cards are kept in your personal profile, where you can manage and share them later.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە تەبرىك كارتىسى",
+      "تۇغۇلغان كۈن كارتىسى",
+      "Uyghur greeting cards",
+      "Uyghur birthday card",
+    ],
+  },
+  3: {
+    what: "تەگسىز — رەسىمنىڭ ئارقا كۆرۈنۈشىنى بىر چېكىشتىلا چىقىرىۋېتىدىغان قورال. رەسىم تور كۆرگۈچىڭىزنىڭ ئىچىدە بىر تەرەپ قىلىنىدۇ، مۇلازىمېتىرغا يوللانمايدۇ.",
+    why: "مەھسۇلات رەسىمى، ئارخىپ سۈرىتى ياكى لايىھە ئۈچۈن ئارقا كۆرۈنۈشنى چىقىرىش كۆپ ئىشلىتىلىدۇ. رەسىمنى سىرتقا يوللىماي، ئۈسكۈنىڭىزدىلا بىر تەرەپ قىلىش شەخسىيىتىڭىزنى قوغدايدۇ.",
+    how: "رەسىمنى يۈكلەڭ؛ سۈنئىي ئىدراك مودېلى ئارقا كۆرۈنۈشنى ئاپتوماتىك ئايرىيدۇ. نەتىجىنى سۈزۈك ئارقا كۆرۈنۈش بىلەن، ياكى ئۆزىڭىز تاللىغان رەڭ ياكى رەسىم ئارقا كۆرۈنۈش بىلەن چۈشۈرەلەيسىز.",
+    who: "تور دۇكىنى ئاچقانلار، لايىھەچىلەر، ئوقۇغۇچىلار ۋە ئارخىپ سۈرىتى تەييارلىماقچى بولغانلار.",
+    steps: [
+      "رەسىمنى يۈكلەڭ.",
+      "ئارقا كۆرۈنۈش ئاپتوماتىك چىقىرىۋېتىلگۈچە ساقلاڭ.",
+      "كېرەك بولسا يېڭى ئارقا كۆرۈنۈش رەڭگى ياكى رەسىمىنى تاللاڭ.",
+      "نەتىجىنى سۈزۈك ياكى رەڭلىك ئارقا كۆرۈنۈش بىلەن چۈشۈرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "رەسىمىم باشقا يەرگە يوللىنامدۇ؟",
+        answer:
+          "ياق. ئارقا كۆرۈنۈشنى چىقىرىش تور كۆرگۈچىڭىزنىڭ ئىچىدە بولىدۇ، رەسىم مۇلازىمېتىرغا يوللانمايدۇ.",
+      },
+      {
+        question: "ئارقا كۆرۈنۈشنى نېمە بىلەن ئالماشتۇرالايمەن؟",
+        answer:
+          "ئۆزىڭىز تاللىغان رەڭ ياكى رەسىم بىلەن ئالماشتۇرالايسىز، ياكى سۈزۈك قالدۇرالايسىز.",
+      },
+    ],
+    en: {
+      what: "Background Remover removes an image's background in one click. The image is processed inside your browser and is never uploaded to a server.",
+      why: "Removing backgrounds is common for product photos, profile pictures and design work. Processing the image on your own device, without sending it anywhere, protects your privacy.",
+      how: "Upload an image and an AI model separates the background automatically. Download the result with a transparent background, or with a colour or image background of your choice.",
+      who: "Online sellers, designers, students and anyone preparing a profile picture.",
+      steps: [
+        "Upload an image.",
+        "Wait while the background is removed automatically.",
+        "If you like, choose a new background colour or image.",
+        "Download the result with a transparent or coloured background.",
+      ],
+      faq: [
+        {
+          question: "Is my image uploaded anywhere?",
+          answer:
+            "No. Background removal happens inside your browser; the image is never uploaded to a server.",
+        },
+        {
+          question: "What can I replace the background with?",
+          answer:
+            "A colour or an image of your choice, or you can leave it transparent.",
+        },
+      ],
+    },
+    keywords: [
+      "رەسىم ئارقا كۆرۈنۈشىنى چىقىرىش",
+      "تەگسىز",
+      "background remover",
+      "remove image background",
+    ],
+  },
   5: {
     what: "ئىزلاپ يېزىش — بالىلار ئۈچۈن ھەقسىز، بېسىپ چىقارغىلى بولىدىغان ئۇيغۇرچە خەت مەشىق قەغەزلىرى. ھەرپ، ھەرپ شەكلى، سان، سۆز ياكى ئۆزىڭىز يازغان تېكىستتىن A4 مەشىق بېتى ياساپ، PDF قىلىپ چۈشۈرەلەيسىز.",
     why: "ھەرپنى قولدا قايتا-قايتا يېزىش ئۇنىڭ شەكلىنى ئېسىدە قالدۇرۇشنىڭ ئەڭ ياخشى يولى. ئۇيغۇرچە مەشىق قەغىزى تېپىش تەس بولغاچقا، ئۆيدە ياكى سىنىپتا بېسىپ ئىشلەتكىلى بولىدىغان قەغەز ئاتا-ئانا ۋە ئوقۇتقۇچىلارنىڭ ۋاقتىنى تېجەيدۇ.",
@@ -221,6 +329,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghurche xet bésish",
       "Uyghur typing practice",
       "Uyghur keyboard practice",
+    ],
+  },
+  8: {
+    what: "سۆز زەنجىرى — ئۇيغۇرچە سۆز بايلىقىڭىزنى سىنايدىغان ئويۇن. ھەر بىر سۆز ئالدىنقى سۆزنىڭ ئاخىرقى ھەرپى بىلەن باشلىنىشى كېرەك؛ روبوتقا قارشى ئوينايسىز.",
+    why: "سۆز زەنجىرى ئۇيغۇرچە سۆزلەرنى ئەسلەش ۋە يېڭى سۆز ئۆگىنىشنى قىزىقارلىق قىلىدۇ؛ بالىلار ۋە چوڭلارنىڭ سۆز بايلىقىنى ئاشۇرىدۇ.",
+    how: "بىر سۆز كىرگۈزۈپ ئويۇننى باشلاڭ. روبوت ئۇنىڭ ئاخىرقى ھەرپى بىلەن باشلانغان سۆز تاپىدۇ، ئاندىن نۆۋەت سىزگە كېلىدۇ. ئىشلىتىلگەن سۆزنى قايتا يازسىڭىز، لۇغەتتە يوق سۆز يازسىڭىز ياكى داۋاملاشتۇرالمىسىڭىز ئويۇن ئاخىرلىشىدۇ.",
+    who: "ئۇيغۇرچە سۆز بايلىقىنى ئاشۇرماقچى بولغان بالىلار، ئوقۇغۇچىلار ۋە ئائىلىلەر.",
+    steps: [
+      "قىيىنلىق دەرىجىسىنى تاللاڭ — ئاسان دەرىجىدە روبوت قىسقا سۆزلەرنى تاللايدۇ.",
+      "بىر سۆز كىرگۈزۈپ ئويۇننى باشلاڭ.",
+      "روبوتنىڭ سۆزىنىڭ ئاخىرقى ھەرپى بىلەن باشلانغان يېڭى سۆز يېزىڭ.",
+      "روبوت داۋاملاشتۇرالمىسا ئويۇن ئاخىرلىشىدۇ؛ نومۇرىڭىز ۋە رېكورتىڭىز كۆرسىتىلىدۇ.",
+    ],
+    faq: [
+      {
+        question: "سۆز زەنجىرىنىڭ قائىدىسى قانداق؟",
+        answer:
+          "ھەر بىر يېڭى سۆز ئالدىنقى سۆزنىڭ ئاخىرقى ھەرپى بىلەن باشلىنىشى كېرەك. ئىشلىتىلگەن سۆزنى قايتا ئىشلىتىشكە ۋە لۇغەتتە يوق سۆز يېزىشقا بولمايدۇ.",
+      },
+      {
+        question: "سۆز ھېچقانداق سۆز باشلانمايدىغان ھەرپ بىلەن ئاخىرلاشسا قانداق بولىدۇ؟",
+        answer:
+          "ئۇيغۇرچىدا بەزى ھەرپلەر بىلەن باشلىنىدىغان سۆز يوق. شۇنداق ھەرپ بىلەن ئاخىرلاشقان سۆزدىن كېيىن خالىغان ھەرپ بىلەن باشلانغان سۆز كىرگۈزەلەيسىز.",
+      },
+    ],
+    en: {
+      what: "Word Chain is a game that tests your Uyghur vocabulary. Each word must start with the last letter of the previous word, and you play against a robot.",
+      why: "Word Chain makes recalling Uyghur words and learning new ones fun, and builds vocabulary for children and adults alike.",
+      how: "Enter a word to start. The robot finds a word starting with its last letter, then it is your turn. The game ends if you repeat a word, write a word that is not in the dictionary, or cannot continue.",
+      who: "Children, students and families who want to build their Uyghur vocabulary.",
+      steps: [
+        "Choose a difficulty — on easy, the robot picks short words.",
+        "Enter a word to start the game.",
+        "Write a new word that starts with the last letter of the robot's word.",
+        "The game ends when the robot cannot continue; your score and record are shown.",
+      ],
+      faq: [
+        {
+          question: "What are the rules?",
+          answer:
+            "Each new word must start with the last letter of the previous word. You cannot reuse a word or use a word that is not in the dictionary.",
+        },
+        {
+          question: "What if a word ends with a letter no word starts with?",
+          answer:
+            "Some Uyghur letters never begin a word. After a word ending in such a letter, you may enter a word starting with any letter.",
+        },
+      ],
+    },
+    keywords: [
+      "سۆز زەنجىرى",
+      "ئۇيغۇرچە سۆز ئويۇنى",
+      "Uyghur word chain",
+      "Uyghur word game",
     ],
   },
   10: {
@@ -1123,6 +1285,167 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur letters",
     ],
   },
+  74: {
+    what: "ئىشىك — ئەنئەنىۋى ئۇيغۇر ئىشىكلىرىنىڭ رەڭگى، ئويما نەقىشلىرى، ھويلا مېمارچىلىقى ۋە يىپەك يولى كۆرۈنمە مەدەنىيىتىنى تونۇشتۇرىدىغان مەدەنىي مىراس تور بېكىتى. ئۇيغۇرچە، ئىنگلىزچە، ياپونچە ۋە تۈركچە ئوقۇغىلى بولىدۇ.",
+    why: "ئۇيغۇر ئىشىكلىرى ھويلا ئۆيلىرىنىڭ چىرايى؛ ئۇلارنىڭ رەڭگى ۋە نەقىشى ياغاچ ئويمىچىلىق ھۈنىرىنى ۋە مەدەنىي كىملىكنى ئەكس ئەتتۈرىدۇ. ئۇلارنى خاتىرىلەش ۋە تونۇشتۇرۇش بۇ ھۈنەرنى ساقلاشقا ياردەم بېرىدۇ.",
+    how: "ئىشىك كۆرگەزمىسىدىكى ھەر بىر ئىشىكنىڭ رەڭ تاختىسى، نەقىش تەھلىلى ۋە سىمۋوللۇق مەنىسىنى ئوقۇڭ. ئۈچ ئۆلچەملىك كۆرگۈچتە ئالتە ئىشىك ئۇسلۇبى ۋە ئالتە رەڭنى ئالماشتۇرۇپ، ئىشىكنى ئايلاندۇرۇپ كۆرۈڭ؛ كېسىم ئۈلگىسىدە ئىشىكنىڭ 10 قەۋەتلىك قۇرۇلمىسىنى ئايرىپ كۆرەلەيسىز.",
+    who: "ئۇيغۇر مېمارچىلىقى ۋە نەقىش سەنئىتىگە قىزىققانلار، لايىھەچىلەر، ياغاچچىلار ۋە ئوقۇغۇچىلار.",
+    steps: [
+      "ئىشىك كۆرگەزمىسىدىن بىر ئىشىكنى ئېچىپ، رەڭ ۋە نەقىش تەھلىلىنى ئوقۇڭ.",
+      "ئۈچ ئۆلچەملىك كۆرگۈچتە ئىشىك ئۇسلۇبى ۋە رەڭنى تاللاپ، ئايلاندۇرۇپ چوڭايتىڭ.",
+      "كېسىم ئۈلگىسىدە ئىشىكنىڭ قەۋەتلىرىنى ئايرىپ كۆرۈڭ.",
+      "نەقىش كۈتۈپخانىسى ۋە مەدەنىيەت ھېكايىسى بۆلىكىدە نەقىشلەرنىڭ كېلىپ چىقىشىنى ئۆگىنىڭ.",
+    ],
+    faq: [
+      {
+        question: "ئۈچ ئۆلچەملىك كۆرگۈچتە قانداق ئىشىكلەر بار؟",
+        answer:
+          "ئالتە ئۇسلۇب بار: كلاسسىك تاختايلىق، مىخلىق دەرۋازا، كاتەكچىلىك، ئويما مېدالىيونلۇق، گۈل نەقىشلىك ۋە گېئومېتىرىيەلىك. ئۇلارنى پىرۇزە، قىزىل، كۆك، ھەسەل رەڭ، يېشىل ۋە بىنەپشە رەڭلەردە كۆرەلەيسىز.",
+      },
+      {
+        question: "تور بېكەتتە قانچە ئىشىك رەسىمى بار؟",
+        answer:
+          "70 پارچە ئۈچ ئۆلچەملىك ئىشىك رەسىمى ئارخىپى بار.",
+      },
+    ],
+    en: {
+      what: "Doors is a cultural-heritage site about traditional Uyghur doors: their colours, carved patterns, courtyard architecture and the Silk Road visual culture behind them. It is available in Uyghur, English, Japanese and Turkish.",
+      why: "Uyghur doors are the face of the courtyard house; their colours and patterns reflect woodcarving craft and cultural identity. Recording and presenting them helps preserve that craft.",
+      how: "Read each door's colour palette, pattern analysis and symbolic meaning in the door gallery. In the 3D viewer, switch between six door styles and six colours and turn the door around; the cutaway model separates a door's 10 construction layers.",
+      who: "Anyone interested in Uyghur architecture and ornament, designers, woodworkers and students.",
+      steps: [
+        "Open a door in the gallery and read its colour and pattern analysis.",
+        "In the 3D viewer, choose a style and colour, then rotate and zoom.",
+        "Separate the door's layers in the cutaway model.",
+        "Learn where the motifs come from in the pattern library and cultural story.",
+      ],
+      faq: [
+        {
+          question: "Which doors are in the 3D viewer?",
+          answer:
+            "Six styles: classic panel, studded gate, lattice screen, carved medallion, floral rosette and geometric grid, each in turquoise, red, blue, honey, green or purple.",
+        },
+        {
+          question: "How many door images are on the site?",
+          answer:
+            "An archive of 70 rendered door studies.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر ئىشىكلىرى",
+      "ئۇيغۇر نەقىشى",
+      "Uyghur doors",
+      "Uyghur woodcarving",
+      "Uyghur courtyard architecture",
+    ],
+  },
+  76: {
+    what: "يىپەك مەيدانى — يىپەك شەھەرچىسى قىياپىتىدىكى ئۈچ ئۆلچەملىك رەڭ مۇسابىقىسى ئويۇنى. تور كۆرگۈچتە بىۋاسىتە ئوينىلىدۇ، كۆرۈنمە يۈزى پۈتۈنلەي ئۇيغۇرچە.",
+    why: "بۇ ئويۇن قانسىز، رەڭ بەلگىلىك مۇسابىقە بولۇپ، ئۇيغۇر ھويلا ۋە بازار كۆرۈنۈشلىرىدىن ئىلھاملانغان، ئۇيغۇرچە ئاتالغان 12 رايونلۇق مەيداندا ئۆتىدۇ. يالغۇز ياكى دوستلار بىلەن ئويناشقا ماس.",
+    how: "يالغۇز ئويناپ سەككىز روبوتقا قارشى چىقىڭ، ياكى ئۆيگە كىرىپ توققۇز كىشىگىچە دوستلىرىڭىز بىلەن ئويناڭ. كۆپۈك، ئانار ۋە يۇلتۇز ناملىق ئۈچ خىل رەڭ قورالى بار. ئىككى ئويۇن ھالىتى بار: 25 نومۇرغا يېتىش، ۋە رەقىبتىن چۈشكەن نەۋاتنى يىغىدىغان «نىشان جەزملەش».",
+    who: "دوستلىرى بىلەن تور ئارقىلىق ئويناشنى ياخشى كۆرىدىغانلار ۋە ئۇيغۇرچە كۆرۈنمە يۈزلۈك ھەرىكەت ئويۇنى ئىزدىگەنلەر.",
+    steps: [
+      "يالغۇز ئويناشنى ياكى كۆپ كىشىلىك ئۆينى تاللاڭ؛ دوستلىرىڭىزنى تەكلىپ ئۇلانمىسى بىلەن چاقىرالايسىز.",
+      "كۆپۈك، ئانار ياكى يۇلتۇز قورالىنى تاللاڭ.",
+      "كومپيۇتېردا كۇنۇپكا ۋە مائۇس، تېلېفوندا سېزىمچان كونترول بىلەن ئويناڭ.",
+    ],
+    faq: [
+      {
+        question: "دوستلىرىم بىلەن ئوينىيالامدىم؟",
+        answer:
+          "ئوينىيالايسىز. كۆپ كىشىلىك ئۆيلەردە توققۇز كىشىگىچە ئوينىغىلى بولىدۇ؛ ئاپتوماتىك جۈپلەش، تەكلىپ ئۇلانمىسى ۋە ئويۇن ئوتتۇرىسىدا قوشۇلۇش ئىمكانىيىتى بار.",
+      },
+      {
+        question: "تېلېفوندا ئوينىغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. ئويۇن كومپيۇتېر ۋە تېلېفوننىڭ ھازىرقى تور كۆرگۈچلىرىدە ئىشلەيدۇ ۋە تولۇق سېزىمچان كونترولى بار.",
+      },
+    ],
+    en: {
+      what: "Yipek Meydani is a 3D colour-tag game set in a Silk City. It plays directly in the browser with a fully Uyghur interface.",
+      why: "It is a non-lethal colour-tag contest set in an arena inspired by Uyghur courtyards and bazaars, with 12 Uyghur-named districts. It suits solo play or play with friends.",
+      how: "Play solo against eight bots, or join a room with up to nine friends. There are three colour launchers, named Köpük, Anar and Yultuz, and two modes: first to 25 points, and Target Confirmed, where you collect the token a tagged rival drops.",
+      who: "Players who enjoy online games with friends and want an action game with a Uyghur interface.",
+      steps: [
+        "Choose solo play or a multiplayer room; invite friends with an invite link.",
+        "Pick the Köpük, Anar or Yultuz launcher.",
+        "Play with keyboard and mouse on a computer, or touch controls on a phone.",
+      ],
+      faq: [
+        {
+          question: "Can I play with friends?",
+          answer:
+            "Yes. Multiplayer rooms hold up to nine people, with automatic matchmaking, invite links and drop-in play.",
+        },
+        {
+          question: "Can I play on a phone?",
+          answer:
+            "Yes. The game runs in current desktop and mobile browsers and has full touch controls.",
+        },
+      ],
+    },
+    keywords: [
+      "يىپەك مەيدانى",
+      "ئۇيغۇرچە ئويۇن",
+      "Yipek Meydani",
+      "Uyghur multiplayer game",
+    ],
+  },
+  77: {
+    what: "موتور ئويۇنى — 1991-يىلدىكى كلاسسىك ئويۇننىڭ ئەركىن يول روھىدىن ئىلھاملانغان، بىرىنچى شەخس نۇقتىسىدىكى يىپەك يولى موتوسىكىلىت بەيگىسى. تور كۆرگۈچتە ئوينىلىدۇ.",
+    why: "بەيگە يولى توپا تاملىق قورۇ-ئۆيلەر، ياغاچ بالكونلار، تۇرپان نەقىشلىك مۇنارى ۋە ئۈرۈمچى خەلقئارا چوڭ بازار كۆزىتىش مۇنارى قاتارلىق ئۇيغۇر شەھەر كۆرۈنۈشلىرىدىن ئىلھاملانغان.",
+    how: "W ياكى ↑ تېزلىتىش، S ياكى ↓ تورمۇز، A/D ياكى ←/→ بۇرۇلۇش، Shift نىترو، Space يېقىن رەقىبكە زەربە، P ياكى Esc ۋاقىتلىق توختىتىش ئۈچۈن. سېزىمچان ئېكرانلىق ئۈسكۈنىلەردە كونترول كۇنۇپكىلىرى ئاپتوماتىك كۆرۈنىدۇ.",
+    who: "تېزلىك ۋە بەيگە ئويۇنلىرىنى ياخشى كۆرىدىغانلار.",
+    steps: [
+      "ئويۇننى ئېچىپ بەيگىنى باشلاڭ.",
+      "W بىلەن تېزلىتىپ، A ۋە D بىلەن بۇرۇلۇڭ؛ تۈز يولدا Shift بىلەن نىترو ئىشلىتىڭ.",
+      "يېقىن كەلگەن رەقىبكە Space بىلەن زەربە بېرىپ، ئالدىغا ئۆتۈڭ.",
+      "P ياكى Esc بىلەن ئويۇننى ۋاقىتلىق توختىتالايسىز.",
+    ],
+    faq: [
+      {
+        question: "كونترول كۇنۇپكىلىرى قايسى؟",
+        answer:
+          "W ياكى ↑ تېزلىتىش، S ياكى ↓ تورمۇز، A/D ياكى ←/→ بۇرۇلۇش، Shift نىترو، Space رەقىبكە زەربە، P ياكى Esc ۋاقىتلىق توختىتىش.",
+      },
+      {
+        question: "تېلېفوندا ئوينىغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. سېزىمچان ئېكرانلىق ئۈسكۈنىلەردە كونترول كۇنۇپكىلىرى ئاپتوماتىك كۆرۈنىدۇ.",
+      },
+    ],
+    en: {
+      what: "Motor Game is a first-person Silk Road motorcycle race inspired by the open-road spirit of a classic 1991 game. It plays in the browser.",
+      why: "The track runs past scenes inspired by Uyghur cities: earthen-walled courtyard houses, wooden balconies, the patterned minaret of Turpan and the observation tower of Ürümchi's International Grand Bazaar.",
+      how: "W or ↑ accelerates, S or ↓ brakes, A/D or ←/→ steer, Shift fires the nitro, Space strikes a nearby rival, and P or Esc pauses. Touch controls appear automatically on touch-screen devices.",
+      who: "Players who enjoy speed and racing games.",
+      steps: [
+        "Open the game and start the race.",
+        "Accelerate with W and steer with A and D; use nitro with Shift on the straights.",
+        "Strike a rival who comes close with Space, and pull ahead.",
+        "Pause at any time with P or Esc.",
+      ],
+      faq: [
+        {
+          question: "What are the controls?",
+          answer:
+            "W or ↑ accelerate, S or ↓ brake, A/D or ←/→ steer, Shift nitro, Space strike a rival, P or Esc pause.",
+        },
+        {
+          question: "Can I play on a phone?",
+          answer:
+            "Yes. Touch controls appear automatically on touch-screen devices.",
+        },
+      ],
+    },
+    keywords: [
+      "موتوسىكىلىت بەيگىسى",
+      "ئۇيغۇرچە بەيگە ئويۇنى",
+      "Uyghur motorcycle racing game",
+      "Silk Road racing",
+    ],
+  },
   78: {
     what: "ئاناتومىيە دەرىسخانىسى — پۈتۈنلەي ئۇيغۇرچە ئىنسان ئاتلاسى ۋە ئۈچ ئۆلچەملىك ئەزا ئۇستاخانىسى. پۈتۈن بەدەن (2234 بۆلەك)، باش-بويۇن (643 بۆلەك) ۋە ئايال تەتقىقات ئۈلگىسىنى 15 ئەزا سىستېمىسى بويىچە كۆرگىلى بولىدۇ.",
     why: "ئاناتومىيە ماتېرىياللىرىنىڭ كۆپىنچىسى ئىنگلىزچە ياكى خەنزۇچە. بەدەن قۇرۇلمىسىنى ئانا تىلدا ۋە ئۈچ ئۆلچەملىك ھالەتتە ئايلاندۇرۇپ كۆرۈش چۈشىنىشنى ئاسانلاشتۇرىدۇ.",
@@ -1315,6 +1638,58 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghurche tor bet yasash",
       "Uyghur website builder",
       "AI website builder Uyghur",
+    ],
+  },
+  84: {
+    what: "چىن تۆمۈر باتۇر — ئۇيغۇر رىۋايىتىدىكى قەھرىمان چىن تۆمۈر باتۇر ۋە ئۇنىڭ ئېتى بىلەن ئۇيغۇر بىناكارلىقىدىن ئىلھاملانغان رەڭدار بوستان ھويلىسىدا سەپەر قىلىدىغان ئۈچ ئۆلچەملىك تور كۆرگۈچ ئويۇنى.",
+    why: "ئويۇن رىۋايەت قەھرىمانىنى قىزىقارلىق، زامانىۋى ئۇسلۇبتا جانلاندۇرىدۇ. مەيداندىكى ھويلا، ئۈزۈم بارىڭى ۋە ئېرىق ئۇيغۇر بوستانلىقىنىڭ كۆرۈنۈشىنى ئەسلىتىدۇ.",
+    how: "WASD ياكى يا ئوقلار بىلەن يۆنىلىش ۋە تېزلىكنى كونترول قىلىڭ، Space بىلەن سەكرەڭ، Shift بىلەن تورمۇز قىلىڭ. ھاۋادا سول-ئوڭ ياكى Q/E بىلەن ئايلىنىڭ، ئۈستى ياكى K بىلەن تۇتۇش ھەرىكىتى قىلىڭ. تېلېفوندا سول تاياقچە ۋە سەكرەش كۇنۇپكىسى بار.",
+    who: "ئۇيغۇر رىۋايەتلىرى ۋە قىزىقارلىق ئۈچ ئۆلچەملىك ئويۇنلارغا قىزىققانلار.",
+    steps: [
+      "ئويۇننى ئېچىپ، چىن تۆمۈر باتۇرنى ئېتى بىلەن بوستان ھويلىسىغا ئېلىپ كىرىڭ.",
+      "WASD ياكى سول تاياقچە بىلەن ماڭىڭ، Space بىلەن سەكرەڭ.",
+      "ھاۋادا ئايلىنىش ۋە تۇتۇش ھەرىكەتلىرىنى بىرلەشتۈرۈپ ماھارەت كۆرسىتىڭ.",
+    ],
+    faq: [
+      {
+        question: "كونترول قانداق؟",
+        answer:
+          "كۇنۇپكا تاختىسىدا WASD ياكى يا ئوقلار بىلەن ماڭىسىز، Space بىلەن سەكرەيسىز، Shift بىلەن تورمۇز قىلىسىز؛ ھاۋادا Q/E بىلەن ئايلىنىپ، K بىلەن تۇتۇش ھەرىكىتى قىلىسىز. تېلېفوندا سول تاياقچە ۋە سەكرەش كۇنۇپكىسى بار.",
+      },
+      {
+        question: "چىن تۆمۈر باتۇر كىم؟",
+        answer:
+          "ئۇيغۇر خەلق رىۋايەتلىرىدىن ئىلھاملانغان قەھرىمان. بۇ ئويۇندا ئۇ ئېتى بىلەن رەڭدار بوستان ھويلىسىدا سەپەر قىلىدۇ.",
+      },
+    ],
+    en: {
+      what: "Chin Tömür Batur is a 3D browser game in which the legendary Uyghur hero Chin Tömür Batur and his horse journey through a colourful oasis courtyard inspired by Uyghur architecture.",
+      why: "The game brings a folk hero to life in a playful, modern style. The courtyard, grape arbour and water rill evoke a Uyghur oasis.",
+      how: "Steer and set your speed with WASD or the arrow keys, jump with Space and brake with Shift. In the air, spin with left/right or Q/E and grab with up or K. On phones there is a left stick and a jump button.",
+      who: "Anyone interested in Uyghur legends and playful 3D games.",
+      steps: [
+        "Open the game and ride Chin Tömür Batur and his horse into the oasis courtyard.",
+        "Move with WASD or the left stick, and jump with Space.",
+        "Combine spins and grabs in the air to show off tricks.",
+      ],
+      faq: [
+        {
+          question: "What are the controls?",
+          answer:
+            "On a keyboard, move with WASD or the arrow keys, jump with Space and brake with Shift; in the air, spin with Q/E and grab with K. On phones there is a left stick and a jump button.",
+        },
+        {
+          question: "Who is Chin Tömür Batur?",
+          answer:
+            "A hero inspired by Uyghur folk legend. In this game he journeys with his horse through a colourful oasis courtyard.",
+        },
+      ],
+    },
+    keywords: [
+      "چىن تۆمۈر باتۇر",
+      "ئۇيغۇر رىۋايىتى",
+      "Chin Tomur Batur",
+      "Uyghur 3D game",
     ],
   },
   85: {
@@ -1576,6 +1951,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Twelve Muqam",
       "Uyghur Muqam",
       "Uyghur music instruments",
+    ],
+  },
+  94: {
+    what: "بىخەتەر قايتىش ھەرىكىتى (مەرگەن) — قەغەز ۋە سىياھ ئۇسلۇبىدىكى بىرىنچى شەخس نۇقتىسىدىن ئوينىلىدىغان قۇتقۇزۇش ئويۇنى. ھەربىي بازىغا يوشۇرۇن كىرىپ، گۆرۈگە ئېلىنغان كىشىنى تېپىپ، بىللە قېچىپ چىقىسىز. ئويۇن پۈتۈنلەي ئۇيغۇرچە.",
+    why: "ئۇيغۇرچە كۆرۈنمە يۈزلۈك ئۈچ ئۆلچەملىك ئويۇنلار ئاز. بۇ ئويۇندا تىزىملىك، خەرىتە ۋە قاراۋۇللارنىڭ سۆزلىرى ئۇيغۇرچە خەت بىلەن كۆرسىتىلىدۇ.",
+    how: "بازا ئىچىدە ماڭىڭ، شوتا ۋە ئىشىكلەردىن ئۆتۈڭ، سىم ئارغامچا بىلەن سىيرىلىڭ. قاراۋۇل، كۆزىتىش كامېراسى ۋە ئاگاھلاندۇرۇش سىگنالىدىن ئېھتىيات قىلىڭ؛ گۆرۈگە ئېلىنغان كىشىنى تاپقاندىن كېيىن جىپ بىلەن قېچىپ چىقىڭ. كونترول ئۇچۇرلىرى ئويۇن تىزىملىكىدە.",
+    who: "بىرىنچى شەخس ھەرىكەت ۋە ستراتېگىيە ئويۇنلىرىنى ياخشى كۆرىدىغانلار.",
+    steps: [
+      "«ۋەزىپىنى باشلاش» نى تاللاڭ؛ كونترول كۇنۇپكىلىرى ئويۇن تىزىملىكىدە كۆرسىتىلگەن.",
+      "بازا خەرىتىسىدىن يول تېپىپ، قاراۋۇل ۋە كامېرالاردىن ئېھتىيات قىلىڭ.",
+      "گۆرۈگە ئېلىنغان كىشىنى تېپىپ، ئۇنى بىللە ئېلىپ مېڭىڭ.",
+      "جىپ بىلەن بازىدىن قېچىپ ۋەزىپىنى تاماملاڭ.",
+    ],
+    faq: [
+      {
+        question: "ئويۇندىكى سۆزلەر ئۇيغۇرچىمۇ؟",
+        answer:
+          "ھەئە. تىزىملىك، خەرىتە ۋە قاراۋۇللارنىڭ سۆزلىرى ئۇيغۇرچە خەت بىلەن كۆرسىتىلىدۇ؛ ئاۋاز ئۈنۈملىرى ساقلانغان.",
+      },
+      {
+        question: "ئەركىن ئايلىنىش ھالىتى بارمۇ؟",
+        answer:
+          "بار. بازىنى ۋەزىپىسىز ئەركىن ئايلىنىپ كۆرۈش ھالىتى بار.",
+      },
+    ],
+    en: {
+      what: "Operation Safe Return (Mergen) is a first-person rescue game with a paper-and-ink look. Infiltrate a military base, find the hostage and escape together. The game is entirely in Uyghur.",
+      why: "There are few 3D games with a Uyghur interface. Here the menus, map and guards' lines are all shown in Uyghur script.",
+      how: "Move through the base, climb ladders, pass through doors and ride a zipline. Watch out for guards, security cameras and alarms; once you find the hostage, escape by jeep. The controls are listed in the game menu.",
+      who: "Players who enjoy first-person action and strategy games.",
+      steps: [
+        "Select Begin mission; the controls are shown in the game menu.",
+        "Find your way using the base map and avoid guards and cameras.",
+        "Find the hostage and lead them out with you.",
+        "Escape the base by jeep to complete the mission.",
+      ],
+      faq: [
+        {
+          question: "Is the game text in Uyghur?",
+          answer:
+            "Yes. The menus, map and guards' lines are shown in Uyghur script; sound effects remain.",
+        },
+        {
+          question: "Is there a free-exploration mode?",
+          answer:
+            "Yes. You can explore the base freely without a mission.",
+        },
+      ],
+    },
+    keywords: [
+      "مەرگەن",
+      "بىخەتەر قايتىش ھەرىكىتى",
+      "Operation Safe Return",
+      "Uyghur first-person game",
     ],
   },
   95: {

@@ -67,7 +67,7 @@
 - [Uyghur English](https://english.idirak.com/) (ئىنگلىزچە ئۆگىنىش) — AI-powered English learning platform for Uyghur speakers.
 - [Anatomy Studio](https://anatomy.idirak.com/) (ئاناتومىيە دەرىسخانىسى) — Learn anatomy like an artist with detailed, interactive 3D models of the heart, brain, lungs, and more.
 - [Circuitz](https://tokyoli.idirak.com/) (توك يولى) — An interactive circuit-drawing lab that teaches electrical circuits by playing, in Uyghur.
-- [Mimar](https://mimar.idirak.com/) (مېمار) — A 3D atlas of Uyghur architecture — rotate eight buildings and read about each part.
+- [Mimar](https://mimar.idirak.com/) (مېمار) — An atlas of Uyghur architecture: eight buildings, a map, a timeline and an architecture glossary. Its 3D models are still being prepared.
 - [Qutadghu Bilig](https://bilik.idirak.com/) (قۇتادغۇبىلىك) — Explore verses of wisdom from the classic 11th-century Qutadghu Bilig, presented as an interactive royal letter archive.
 - [Seed Atlas](https://seeds.idirak.com/) (ئۇرۇق ئاتلىسى) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.
 - [Kidsbook](https://aynuri.idirak.com/) (بالىلار كىتابلىرى) — Read illustrated stories in Uyghur for children.
@@ -76,7 +76,7 @@
 
 - [Word Chain Game](https://zenjirsoz.tilim.net/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
 - [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
-- [Image Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Family or friends game to test mother tongue skills.
+- [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Family or friends game to test mother tongue skills.
 - [Snake](https://yilan.idirak.com/) (يىلان) — Classic snake game.
 - [Bazar](https://bazar.idirak.com/) (بازار) — Bazar game.
 - [Oyun Idirak](https://oyun.idirak.com/) (ئويۇن ئىدراك) — Uyghur games hub — all games in one place.
@@ -121,7 +121,7 @@
 
 ### Design
 
-- [Doors](https://doors.idirak.com/) (ئىشىك) — Door design and selection platform.
+- [Doors](https://doors.idirak.com/) (ئىشىك) — A cultural-heritage site about traditional Uyghur doors.
 - [Fashion](https://fashion.idirak.com/) (مودا) — Uyghur fashion and clothing platform.
 - [Design](https://design.idirak.com/) (لايىھە) — Graphic design tools.
 - [Arzu](https://arzu.idirak.com/) (ئارزۇ) — Share your wishes and dreams.
@@ -132,7 +132,7 @@
 
 - [Wallpaper](https://teglik.idirak.com/) (تەگلىكلەر) — Downloadable wallpaper collection.
 - [Greeting Cards](https://tebrik.netlify.app/) (تەبرىكنامە) — Create personalised greeting cards.
-- [Borderless](https://tegsiz.idirak.com/) (تەگسىز) — Remove image backgrounds instantly.
+- [Background Remover](https://tegsiz.idirak.com/) (تەگسىز) — Remove image backgrounds instantly.
 - [Resimger](https://resimger.idirak.com/) (رەسىمگەر) — Convert image formats.
 - [Paint](https://boyash.idirak.com/) (بوياش) — Image painting platform.
 - [Uyghur Coloring Book](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 25 line-art illustrations stretching from Kashgar to the Tianshan.
