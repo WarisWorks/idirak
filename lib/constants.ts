@@ -405,7 +405,7 @@ export const tools: Tool[] = [
   {
     id: 10,
     name: { uy: "ئوغۇز AI", en: "Oghuz AI" },
-    description: { uy: "تۈركىي قەۋملەرنىڭ تىللىرىدا سۆزلەشكۈچ AI", en: "AI assistant for Turkish dialects." },
+    description: { uy: "ئۇيغۇرچە ۋە باشقا تۈركىي تىللار ئارىسىدا سۈنئىي ئىدراك تەرجىمىسى", en: "AI translation between Uyghur and other Turkic languages." },
     url: "https://oghuzai.idirak.com/",
     icon: Layout,
     category: { key: "ai", label: { uy: "تەرجىمان", en: "AI Site" } },
@@ -429,10 +429,10 @@ export const tools: Tool[] = [
   {
     id: 13,
     name: { uy: "ئۇيغۇر سۈنئىي ئەقىل بېتى", en: "Idrak AI" },
-    description: { uy: "ئۇيغۇر سىرلىق بىلىملىرىنى ئىزدەش", en: "Search Uyghur cultural knowledge." },
+    description: { uy: "ئۇيغۇرچە سۈنئىي ئىدراك قوراللىرى: خەت تونۇش، ئاۋاز ۋە تېكىست ئايلاندۇرۇش، ئىملا", en: "A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check." },
     url: "https://ai.idirak.com/",
     icon: Sparkles,
-    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
+    category: { key: "ai", label: { uy: "AI", en: "AI" } },
   },
   {
     id: 14,
@@ -445,7 +445,7 @@ export const tools: Tool[] = [
   {
     id: 15,
     name: { uy: "ئۇيغۇر ئالىم", en: "Uyghur Scholar" },
-    description: { uy: "تەتقىقات ئۈچۈن ئۇيغۇرچە تور بەت", en: "Research hub for Uyghur studies." },
+    description: { uy: "ئۇيغۇر ئالىم، شائىر ۋە تارىخچىلىرىنىڭ رەسىملىرى ۋە تەرجىمىھالى", en: "Portraits and biographies of Uyghur scholars, poets and historians." },
     url: "https://uyghur.idirak.com/",
     icon: BookOpen,
     category: { key: "research", label: { uy: "تەتقىقات", en: "Research" } },
@@ -565,7 +565,7 @@ export const tools: Tool[] = [
   {
     id: 30,
     name: { uy: "مۇنبەر", en: "Forum" },
-    description: { uy: "مۇنازىرە ۋە پىكىر ئالماشتۇرۇش سۇپا", en: "Debate and discussion platform." },
+    description: { uy: "ئۇيغۇر دىئاسپوراسىنىڭ يېزىش ۋە مۇلاھىزە مەيدانى", en: "A writing space and discussion forum for the Uyghur diaspora." },
     url: "https://munber.idirak.com/",
     icon: Layout,
     category: { key: "service", label: { uy: "مۇلازىمەت", en: "Service" } },
@@ -612,8 +612,8 @@ export const tools: Tool[] = [
   },
   {
     id: 36,
-    name: { uy: "سۆزلۈكلەر", en: "Dictionaries" },
-    description: { uy: "ئۇيغۇرچە سۆزلۈكلەر توپلىمى", en: "Collection of Uyghur dictionaries." },
+    name: { uy: "سۆزلۈكلەر", en: "Uyghur Words for Kids" },
+    description: { uy: "بالىلار ئۈچۈن رەسىملىك ئۇيغۇرچە سۆزلەر: 21 تۈر، 250 دىن ئارتۇق سۆز", en: "Picture words in Uyghur for children: 21 topics and 250+ words with audio and games." },
     url: "https://sozluk.tilim.net/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
@@ -637,7 +637,7 @@ export const tools: Tool[] = [
   {
     id: 40,
     name: { uy: "بوياش", en: "Paint" },
-    description: { uy: "رەسىملەرنى بوياش سۇپىسى", en: "Image painting platform." },
+    description: { uy: "بالىلار ئۈچۈن توردا بوياش ياكى بېسىپ چىقىرىشقا بولىدىغان ھەقسىز رەسىملەر", en: "Free colouring pages for children to colour online or print." },
     url: "https://boyash.idirak.com/",
     icon: ImageIcon,
     category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
@@ -645,7 +645,7 @@ export const tools: Tool[] = [
   {
     id: 41,
     name: { uy: "لايىھە", en: "Design" },
-    description: { uy: "گرافىك لايىھە قوراللىرى", en: "Graphic design tools." },
+    description: { uy: "ئۇيغۇرچە تېكىست ۋە خەت نۇسخىلىرى بىلەن ئىجتىمائىي تاراتقۇ رەسىمى لايىھەلەش", en: "Design social media graphics with Uyghur text and fonts." },
     url: "https://design.idirak.com/",
     icon: Layout,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
@@ -693,7 +693,7 @@ export const tools: Tool[] = [
   {
     id: 48,
     name: { uy: "زەررە", en: "Zerre +" },
-    description: { uy: "زەررە شەكىللەر سۇپىسى", en: "Zerre platform." },
+    description: { uy: "ئۇيغۇر مەدەنىيىتى ۋە كائىنات شەكىللىرىنى كۆرسىتىدىغان 3D زەررىچە سەنئىتى", en: "Interactive 3D particle art with Uyghur cultural and cosmic forms." },
     url: "https://zerre.idirak.com/",
     icon: Sparkles,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
@@ -773,7 +773,7 @@ export const tools: Tool[] = [
   {
     id: 58,
     name: { uy: "بازار", en: "Bazar" },
-    description: { uy: "بازار ئويۇنى", en: "Bazar game." },
+    description: { uy: "ئۆزىڭىزنىڭ قەشقەر بازىرىنى قۇرىدىغان شەھەر قۇرۇش ئويۇنى", en: "Build your own Kashgar bazaar in a city-building game." },
     url: "https://bazar.idirak.com/",
     icon: HandHelping,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
@@ -829,7 +829,7 @@ export const tools: Tool[] = [
   {
     id: 65,
     name: { uy: "قەھرىمانلار", en: "Heroes" },
-    description: { uy: "ئويغانغان زىمىن تور ئويۇنى تەشۋىقات بېتى", en: "Awakened Land online game promotional page." },
+    description: { uy: "يىپەك يولى قوغدىغۇچىلىرى: بەش قەھرىمانلىق ھەقسىز ئۇيغۇرچە تور ئويۇنى", en: "Guardians of the Silk Road: a free Uyghur browser game with five heroes." },
     url: "https://heroes.idirak.com/",
     icon: Sword,
     category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
@@ -837,7 +837,7 @@ export const tools: Tool[] = [
   {
     id: 66,
     name: { uy: "نەقىش", en: "Neqish" },
-    description: { uy: "ھەر خىل نەقىشلەر ئۆرنەكلىرى ۋە ماترىياللار", en: "Pattern and style design platform." },
+    description: { uy: "ئۇيغۇر ئەنئەنىۋى نەقىشلىرى، دوپپا بەلگىلىرى ۋە ئۇلارنىڭ مەنىسى", en: "Traditional Uyghur motifs, doppa symbols and what they mean." },
     url: "https://neqish.idirak.com/",
     icon: Palette,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
@@ -910,10 +910,10 @@ export const tools: Tool[] = [
   },
   {
     id: 82,
-    name: { uy: "ئۇيغۇر سىزما دەپتىرى", en: "Uyghur Coloring Book" },
+    name: { uy: "ئۇيغۇر سىزما دەپتىرى", en: "Uyghur Sketchbook" },
     description: {
-      uy: "قەشقەردىن تەڭرىتاغقىچە سوزۇلغان 25 سۇلۇق بوياق سىزمىسى ئارقىلىق ئۇيغۇر مەدەنىيىتى، تارىخى، شەھەرلىرى ۋە ھۈنەرلىرىنى بايقاڭ.",
-      en: "Discover Uyghur culture, history, cities, and crafts through 25 line-art illustrations stretching from Kashgar to the Tianshan.",
+      uy: "قەشقەردىن تەڭرىتاغقىچە سوزۇلغان 31 سۇلۇق بوياق سىزمىسى ئارقىلىق ئۇيغۇر مەدەنىيىتى، تارىخى، شەھەرلىرى ۋە ھۈنەرلىرىنى بايقاڭ.",
+      en: "Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan.",
     },
     url: "https://sizma.idirak.com/",
     icon: Palette,

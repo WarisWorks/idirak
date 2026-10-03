@@ -23,7 +23,7 @@ export const FEATURED_PROJECT_IDS: readonly number[] = Object.freeze([
   85, // Imla — spell checker
   87, // Uyghur Names Dictionary
   72, // Elipbe — alphabet
-  36, // Dictionaries
+  36, // Uyghur Words for Kids
   81, // Betim — AI web page builder
   68, // AI OCR
   92, // 12 Muqam
