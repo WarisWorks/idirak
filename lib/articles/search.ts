@@ -1,6 +1,11 @@
 import { articleContent, type ArticleBlock } from "@/lib/articles/content";
 import { articleFaq } from "@/lib/articles/faq";
 
+export type ArticleSearchHit = {
+  id: string;
+  snippet: string;
+};
+
 function textOf(blocks: ArticleBlock[]): string {
   const parts: string[] = [];
   for (const block of blocks) {
@@ -15,6 +20,17 @@ function textOf(blocks: ArticleBlock[]): string {
   return parts.join("\n");
 }
 
+function snippetAround(text: string, query: string): string {
+  const index = text.toLowerCase().indexOf(query);
+  if (index < 0) return "";
+  const start = Math.max(0, index - 42);
+  const end = Math.min(text.length, index + query.length + 78);
+  let slice = text.slice(start, end).replace(/\s+/g, " ").trim();
+  if (start > 0) slice = `…${slice}`;
+  if (end < text.length) slice = `${slice}…`;
+  return slice;
+}
+
 let corpus: { id: string; text: string }[] | null = null;
 
 function getCorpus() {
@@ -23,14 +39,16 @@ function getCorpus() {
     const faq = (articleFaq[id] ?? [])
       .map((entry) => `${entry.question}\n${entry.answer}`)
       .join("\n");
-    return { id, text: `${textOf(blocks)}\n${faq}`.toLowerCase() };
+    return { id, text: `${textOf(blocks)}\n${faq}` };
   });
   return corpus;
 }
 
-/** Article ids whose body or FAQ contains the query. Titles are matched on the page. */
-export function searchArticleIds(query: string): string[] {
+/** Articles whose body or FAQ contains the query, with the sentence it was found in. */
+export function searchArticles(query: string): ArticleSearchHit[] {
   const q = query.trim().toLowerCase();
   if (q.length < 2) return [];
-  return getCorpus().filter((entry) => entry.text.includes(q)).map((entry) => entry.id);
+  return getCorpus()
+    .filter((entry) => entry.text.toLowerCase().includes(q))
+    .map((entry) => ({ id: entry.id, snippet: snippetAround(entry.text, q) }));
 }

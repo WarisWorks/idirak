@@ -71,6 +71,10 @@ function RichText({
   );
 }
 
+function headingId(index: number) {
+  return `section-${index}`;
+}
+
 function ArticleBody({
   blocks,
   terms,
@@ -89,7 +93,7 @@ function ArticleBody({
         if (block.type === "heading") {
           const Heading = block.level === 1 ? "h2" : block.level === 2 ? "h2" : "h3";
           return (
-            <Heading key={key} className={Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}>
+            <Heading id={headingId(index)} key={key} className={`scroll-mt-28 ${Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}`}>
               <RichText text={block.text} terms={terms} seen={seen} />
             </Heading>
           );
@@ -199,6 +203,7 @@ export default function ArticleView({
       : `Step ${pathNav ? pathNav.index + 1 : 0} of ${pathNav?.total ?? 0}`,
     also: language === "uy" ? "بىللە ئوقۇڭ" : "Read with this",
     start: language === "uy" ? "ئۇيغۇرچە AI نى 1-قەدەمدىن باشلاڭ" : "Start the Uyghur AI path at step 1",
+    contents: language === "uy" ? "مەزمۇن" : "Contents",
   };
 
   return (
@@ -279,6 +284,28 @@ export default function ArticleView({
             </Link>
           </p>
         )}
+        {(() => {
+          const contents = blocks.flatMap((block, index) =>
+            block.type === "heading"
+              ? [{ id: headingId(index), text: block.text, depth: (block.level ?? 2) >= 3 ? 1 : 0 }]
+              : [],
+          );
+          if (contents.length < 2) return null;
+          return (
+            <nav className="mx-auto mb-8 max-w-4xl rounded-2xl border border-n-1/10 bg-n-7/40 px-4 py-4 sm:px-5" aria-label={copy.contents}>
+              <p className="text-sm font-semibold text-n-1">{copy.contents}</p>
+              <ol className="mt-3 max-h-64 space-y-1.5 overflow-y-auto">
+                {contents.map((item) => (
+                  <li key={item.id} className={item.depth ? "ps-4" : undefined}>
+                    <a href={`#${item.id}`} className="text-sm leading-6 text-n-3 hover:text-color-1">
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          );
+        })()}
         {blocks.length ? <ArticleBody blocks={blocks} terms={glossaryTerms} seen={seen} glossary={isGlossary} /> : <p className="text-center text-n-3">{copy.empty}</p>}
       </section>
 

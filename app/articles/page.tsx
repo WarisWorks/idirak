@@ -451,12 +451,12 @@ function ArticleArt({
 export default function ArticlesPage() {
   const { language } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
-  const [bodyIds, setBodyIds] = useState<string[] | null>(null);
+  const [bodyHits, setBodyHits] = useState<{ id: string; snippet: string }[] | null>(null);
 
   useEffect(() => {
     const query = searchQuery.trim();
     if (query.length < 2) {
-      setBodyIds(null);
+      setBodyHits(null);
       return;
     }
     const controller = new AbortController();
@@ -464,12 +464,12 @@ export default function ArticlesPage() {
       fetch(`/api/articles/search?q=${encodeURIComponent(query)}`, {
         signal: controller.signal,
       })
-        .then((response) => (response.ok ? response.json() : { ids: [] }))
-        .then((data: { ids?: string[] }) => {
-          if (!controller.signal.aborted) setBodyIds(data.ids ?? []);
+        .then((response) => (response.ok ? response.json() : { hits: [] }))
+        .then((data: { hits?: { id: string; snippet: string }[] }) => {
+          if (!controller.signal.aborted) setBodyHits(data.hits ?? []);
         })
         .catch(() => {
-          if (!controller.signal.aborted) setBodyIds([]);
+          if (!controller.signal.aborted) setBodyHits([]);
         });
     }, 180);
     return () => {
@@ -477,6 +477,8 @@ export default function ArticlesPage() {
       controller.abort();
     };
   }, [searchQuery]);
+
+  const snippetById = new Map((bodyHits ?? []).map((hit) => [hit.id, hit.snippet]));
 
   // Titles match immediately. The body index fills in from the search API.
   const filteredArticles = articles.filter((article) => {
@@ -491,7 +493,7 @@ export default function ArticlesPage() {
       article.category.en.toLowerCase().includes(query) ||
       article.id.toLowerCase().includes(query) ||
       (article.keywords ?? []).some((keyword) => keyword.toLowerCase().includes(query));
-    return inCard || (bodyIds?.includes(article.id) ?? false);
+    return inCard || snippetById.has(article.id);
   });
 
   const featured = filteredArticles[0];
@@ -500,7 +502,7 @@ export default function ArticlesPage() {
   const categories = Array.from(
     new Set(articles.map((article) => article.category[language]))
   );
-  const waitingForBody = searchQuery.trim().length >= 2 && bodyIds === null;
+  const waitingForBody = searchQuery.trim().length >= 2 && bodyHits === null;
 
 
   const content = {
@@ -756,6 +758,8 @@ export default function ArticlesPage() {
                       queueArticles={remainingArticles.slice(0, 3)}
                       language={language}
                       content={content}
+                      snippet={snippetById.get(featured.id)}
+                      query={searchQuery}
                     />
                   </ScrollReveal>
 
@@ -771,6 +775,8 @@ export default function ArticlesPage() {
                           language={language}
                           liveLabel={content.liveLabel}
                           staticLabel={content.staticLabel}
+                          snippet={snippetById.get(article.id)}
+                          query={searchQuery}
                         />
                       </ScrollReveal>
                     ))}
@@ -797,11 +803,28 @@ export default function ArticlesPage() {
   );
 }
 
+function SearchSnippet({ text, query }: { text: string; query: string }) {
+  const q = query.trim().toLowerCase();
+  const index = text.toLowerCase().indexOf(q);
+  if (!q || index < 0) {
+    return <p className="mt-3 line-clamp-3 text-sm leading-6 text-n-3">{text}</p>;
+  }
+  return (
+    <p className="mt-3 line-clamp-3 text-sm leading-6 text-n-3">
+      {text.slice(0, index)}
+      <mark className="rounded bg-color-1/20 px-0.5 text-n-1">{text.slice(index, index + q.length)}</mark>
+      {text.slice(index + q.length)}
+    </p>
+  );
+}
+
 function FeaturedArticleCard({
   article,
   queueArticles,
   language,
   content,
+  snippet,
+  query,
 }: {
   article: ArticleData;
   queueArticles: ArticleData[];
@@ -813,6 +836,8 @@ function FeaturedArticleCard({
     liveLabel: string;
     staticLabel: string;
   };
+  snippet?: string;
+  query: string;
 }) {
   const Icon = iconMap[article.icon] || Cloud;
   const theme = articleThemes[article.id] || defaultTheme;
@@ -858,6 +883,7 @@ function FeaturedArticleCard({
               <p className={`mt-3 max-w-3xl text-base leading-7 ${styles.bodyText}`}>
                 {article.description[language]}
               </p>
+              {snippet ? <SearchSnippet text={snippet} query={query} /> : null}
             </div>
           </div>
 
@@ -921,11 +947,15 @@ function ArticleCard({
   language,
   liveLabel,
   staticLabel,
+  snippet,
+  query,
 }: {
   article: ArticleData;
   language: "uy" | "en";
   liveLabel: string;
   staticLabel: string;
+  snippet?: string;
+  query: string;
 }) {
   const Icon = iconMap[article.icon] || Cloud;
   const theme = articleThemes[article.id] || defaultTheme;
@@ -973,6 +1003,7 @@ function ArticleCard({
       <p className={`mt-3 line-clamp-3 text-sm leading-6 ${styles.bodyText}`}>
         {article.description[language]}
       </p>
+      {snippet ? <SearchSnippet text={snippet} query={query} /> : null}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className={styles.chip}>
