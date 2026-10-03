@@ -97,7 +97,7 @@
 - [Word Chain Game](https://zenjirsoz.tilim.net/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
 - [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
 - [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Family or friends game to test mother tongue skills.
-- [Snake](https://yilan.idirak.com/) (يىلان) — Classic snake game.
+- [Snake](https://yilan.idirak.com/) (يىلان) — A neon Uyghur snake game with five modes and eight power-ups.
 - [Bazar](https://bazar.idirak.com/) (بازار) — Build your own Kashgar bazaar in a city-building game.
 - [Oyun Idirak](https://oyun.idirak.com/) (ئويۇن ئىدراك) — Uyghur games hub — all games in one place.
 - [Meydan Battle Game](https://meydan.idirak.com/) (مەيدان سوقۇش ئويۇنى) — A colorful battle in a three-level Silk City.
@@ -135,7 +135,7 @@
 - [Wallpaper](https://teglik.idirak.com/) (تەگلىكلەر) — Downloadable wallpaper collection.
 - [Greeting Cards](https://tebrik.netlify.app/) (تەبرىكنامە) — Create personalised greeting cards.
 - [Background Remover](https://tegsiz.idirak.com/) (تەگسىز) — Remove image backgrounds instantly.
-- [Resimger](https://resimger.idirak.com/) (رەسىمگەر) — Convert image formats.
+- [Resimger](https://resimger.idirak.com/) (رەسىمگەر) — Convert, resize and compress images: WebP, AVIF, PNG, JPG, TIFF and GIF.
 - [Paint](https://boyash.idirak.com/) (بوياش) — Free colouring pages for children to colour online or print.
 - [Uyghur Sketchbook](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan.
 
@@ -159,7 +159,7 @@
 
 ### Utility
 
-- [Planets Explorer](https://planit.idirak.com/) (پىلانىتلار تور بېتى) — Discover information about planets.
+- [Planets Explorer](https://planit.idirak.com/) (پىلانىتلار تور بېتى) — Learn the solar system in Uyghur with a 3D model, calculators and a daily quiz.
 - [Memory](https://note.idirak.com/) (خاتىرە) — Memory and plan writing platform.
 - [Simple Notes](https://write.idirak.com/) (ئاددى خاتىرە) — Simple and fast note-taking platform.
 
@@ -209,7 +209,7 @@
 
 ### Smart Home
 
-- [Makanim](https://makanim.idirak.com/) (ماكانىم) — Smart home system - climate, security, lighting & energy management.
+- [Makanim](https://makanim.idirak.com/) (ماكانىم) — A Uyghur smart-home dashboard design: rooms, devices, weather and energy, with sample data.
 
 ### Technology
 

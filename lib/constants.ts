@@ -310,7 +310,7 @@ export const tools: Tool[] = [
   {
     id: 67,
     name: { uy: "ماكانىم", en: "Makanim" },
-    description: { uy: "ئەقلىي ئۆي سىستېمىسى - ھاۋا، بىخەتەرلىك، يورۇقلۇق ۋە ئېنېرگىيە باشقۇرۇش", en: "Smart home system - climate, security, lighting & energy management." },
+    description: { uy: "ئۇيغۇرچە ئەقلىي ئۆي باشقۇرۇش تاختىسىنىڭ لايىھەسى: ئۆيلەر، ئۈسكۈنىلەر، ھاۋارايى ۋە ئېنېرگىيە (ئۈلگە سانلىق مەلۇمات)", en: "A Uyghur smart-home dashboard design: rooms, devices, weather and energy, with sample data." },
     url: "https://makanim.idirak.com/",
     icon: Home,
     category: { key: "smarthome", label: { uy: "ئەقلىي ئۆي", en: "Smart Home" } },
@@ -358,7 +358,7 @@ export const tools: Tool[] = [
   {
     id: 4,
     name: { uy: "پىلانىتلار تور بېتى", en: "Planets Explorer" },
-    description: { uy: "پىلانىتلار ھەققىدە مەلۇمات بېتى", en: "Discover information about planets." },
+    description: { uy: "قۇياش سىستېمىسىنى ئۈچ ئۆلچەملىك مودېل، ھېسابلىغۇچ ۋە سىناق ئارقىلىق ئۇيغۇرچە ئۆگىنىڭ", en: "Learn the solar system in Uyghur with a 3D model, calculators and a daily quiz." },
     url: "https://planit.idirak.com/",
     icon: CheckSquare,
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
@@ -502,7 +502,7 @@ export const tools: Tool[] = [
   {
     id: 22,
     name: { uy: "رەسىمگەر", en: "Resimger" },
-    description: { uy: "رەسىم فورمات ئالماشتۇرغۇچ", en: "Convert image formats." },
+    description: { uy: "رەسىم فورماتىنى ئالماشتۇرۇش، چوڭلۇقىنى ئۆزگەرتىش ۋە پىرىسلاش قورالى", en: "Convert, resize and compress images: WebP, AVIF, PNG, JPG, TIFF and GIF." },
     url: "https://resimger.idirak.com/",
     icon: ImageIcon,
     category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
@@ -678,7 +678,7 @@ export const tools: Tool[] = [
   {
     id: 45,
     name: { uy: "يىلان", en: "Snake" },
-    description: { uy: "كلاسسىك يىلان ئويۇنى", en: "Classic snake game." },
+    description: { uy: "نېئون ئۇسلۇبىدىكى ئۇيغۇرچە يىلان ئويۇنى: بەش ھالەت ۋە سەككىز خىل كۈچ", en: "A neon Uyghur snake game with five modes and eight power-ups." },
     url: "https://yilan.idirak.com/",
     icon: ImageIcon,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
