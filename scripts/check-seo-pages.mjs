@@ -157,7 +157,7 @@ for (const id of [7, 79, 94, 95, 96, 97]) {
 }
 
 // Every tool with a bilingual guide: the featured directory tools and the games.
-for (const id of [2, 3, 5, 6, 7, 8, 12, 27, 28, 37, 46, 49, 50, 51, 52, 63, 68, 70, 71, 72, 74, 76, 77, 78, 79, 80, 81, 84, 85, 87, 88, 92, 94, 95, 96, 97, 98]) {
+for (const id of [2, 3, 5, 6, 7, 8, 9, 12, 21, 23, 25, 27, 28, 35, 37, 38, 46, 49, 50, 51, 52, 53, 63, 68, 69, 70, 71, 72, 74, 75, 76, 77, 78, 79, 80, 81, 84, 85, 87, 88, 92, 94, 95, 96, 97, 98]) {
   for (const language of ["uy", "en"]) {
     const result = await page(`/tools/${id}`, language);
     const faqs = result.jsonLd.filter((node) => node["@type"] === "FAQPage");
@@ -173,4 +173,4 @@ for (const id of [2, 3, 5, 6, 7, 8, 12, 27, 28, 37, 46, 49, 50, 51, 52, 63, 68, 
 }
 
 await page("/articles/vpn-virtual-private-network");
-console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, 37 bilingual tool guides, article metadata, robots, and sitemap (${sitemapUrls.length} URLs).`);
+console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, 46 bilingual tool guides, article metadata, robots, and sitemap (${sitemapUrls.length} URLs).`);

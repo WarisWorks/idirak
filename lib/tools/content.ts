@@ -385,6 +385,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur word game",
     ],
   },
+  9: {
+    what: "دۇنيا سائىتى (ۋاقىت) — ئۇيغۇرچە دۇنيا سائىتى، يىغىن پىلانلىغۇچ ۋە ھىجرىيە كالېندارى. 80 دىن ئارتۇق شەھەرنىڭ ۋاقتىنى بىر بەتتە سېلىشتۇرۇپ، ھەممەيلەنگە ماس كېلىدىغان يىغىن ۋاقتىنى تاپالايسىز.",
+    why: "چەتئەلدىكى ئائىلە، دوست ۋە خىزمەتداشلار ئوخشىمىغان ۋاقىت رايونلىرىغا تارقالغان. كىمنىڭ ئويغاق، كىمنىڭ ئۇخلاۋاتقانلىقىنى بىلىش ئۈچۈن ۋاقىت پەرقىنى قولدا ھېسابلاش ئاسانلا خاتا بولىدۇ.",
+    how: "دائىم ئالاقىلىشىدىغان شەھەرلىرىڭىزنى قوشۇڭ. ۋاقىت سىزىقى ھەر بىر شەھەرنىڭ 24 سائىتىنى بىر قاتارغا تىزىپ، ھېچكىم ئۇخلىمايدىغان ۋاقىتلارنى گەۋدىلەندۈرىدۇ ۋە ئەڭ ماس يىغىن ۋاقىتلىرىنى تەۋسىيە قىلىدۇ. بۇيرۇق قۇرىغا «ئەتە سائەت 15 دە ئىستانبۇل بىلەن يىغىن» دېگەندەك ئۇيغۇرچە ياكى ئىنگلىزچە يازسىڭىزمۇ بولىدۇ.",
+    who: "چەتئەلدىكى ئائىلىسى، دوستلىرى ياكى خىزمەتداشلىرى بىلەن ۋاقىت ماسلاشتۇرىدىغانلار، شۇنداقلا ناماز ۋاقتى ۋە ھىجرىيە چېسلاسىغا ئېھتىياجلىق بولغانلار.",
+    steps: [
+      "شەھەر قوشۇڭ — ئۇيغۇرچە، لاتىنچە ياكى ئىنگلىزچە نامى بىلەن ئىزدەڭ، ياكى «ئائىلە سۆھبىتى» دېگەندەك تەييار گۇرۇپپىنى تاللاڭ.",
+      "ۋاقىت سىزىقىدىن ھەممەيلەن ئويغاق بولغان ۋاقىتنى تېپىڭ ياكى تەۋسىيە قىلىنغان ۋاقىتنى تاللاڭ.",
+      "يىغىن ئۇلانمىسىنى ئەۋەتىڭ؛ قوبۇل قىلغۇچى ئاچقاندا ئۆز ۋاقىت رايونى ئۆزلۈكىدىن قوشۇلىدۇ.",
+      "پىلاننى .ics ھۆججىتى، Google Calendar ياكى Outlook قا ساقلاڭ.",
+    ],
+    faq: [
+      {
+        question: "ناماز ۋاقىتلىرى ۋە ھىجرىيە چېسلاسىنى كۆرسىتەمدۇ؟",
+        answer:
+          "كۆرسىتىدۇ. كالېندار ھىجرىيە چېسلاسىنى مىلادىيە كالېندارى ئۈستىدە كۆرسىتىپ، رامىزان، روزا ھېيت، قۇربان ھېيت ۋە نورۇزغا قانچە كۈن قالغانلىقىنى سانايدۇ. ھەر بىر شەھەرنىڭ ناماز ۋاقىتلىرى بەش خىل ھېسابلاش ئۇسۇلىنىڭ بىرى بويىچە ھېسابلىنىدۇ.",
+      },
+      {
+        question: "ھېسابات ئېچىش كېرەكمۇ؟",
+        answer:
+          "كېرەك ئەمەس. ھەممە ھېسابلاش تور كۆرگۈچىڭىزدە بولىدۇ. ئەپنى ئۈسكۈنىڭىزگە قاچىلىۋالسىڭىز، تورسىزمۇ ئىشلەيدۇ.",
+      },
+    ],
+    en: {
+      what: "World Clock (Waqit) is a Uyghur world clock, meeting planner and Hijri calendar. Compare the time in more than 80 cities on one page and find a meeting time that suits everyone.",
+      why: "Family, friends and colleagues abroad are spread across many time zones. Working out by hand who is awake and who is asleep is easy to get wrong.",
+      how: "Add the cities you talk to most. The timeline lines up each city's 24 hours in one row, highlights the hours when nobody is asleep and suggests the best meeting times. You can also type a request in Uyghur or English into the command bar, such as \"tokyo istanbul 9am friday\".",
+      who: "Anyone coordinating times with family, friends or colleagues abroad, and anyone who needs prayer times and Hijri dates.",
+      steps: [
+        "Add cities — search by their Uyghur, Latin or English name, or pick a ready-made set such as Family call.",
+        "Use the timeline to find an hour when everyone is awake, or pick a suggested time.",
+        "Send the meeting link; when the recipient opens it, their own time zone is added automatically.",
+        "Save the plan as an .ics file, or to Google Calendar or Outlook.",
+      ],
+      faq: [
+        {
+          question: "Does it show prayer times and Hijri dates?",
+          answer:
+            "Yes. The calendar shows Hijri dates over the Gregorian grid and counts down to Ramadan, Roza Heyt (Eid al-Fitr), Qurban Heyt (Eid al-Adha) and Nowruz. Prayer times for each city use one of five calculation methods.",
+        },
+        {
+          question: "Do I need an account?",
+          answer:
+            "No. Everything is calculated in your browser, and once you install the app it keeps working offline.",
+        },
+      ],
+    },
+    keywords: [
+      "دۇنيا سائىتى",
+      "ئۇيغۇرچە ۋاقىت",
+      "Dunya saiti",
+      "Uyghur world clock",
+      "meeting planner",
+    ],
+  },
   10: {
     what: "ئوغۇز AI — تۈركىي تىللاردا سۆزلىشەلەيدىغان سۈنئىي ئىدراك ياردەمچىسى. ئۇيغۇرچىدىن باشقا تۈركىي تىل ۋە شېۋىلەرنىمۇ چۈشىنىدۇ.",
     why: "كۆپىنچە چوڭ تىل مودېللىرى ئىنگلىزچە ۋە خەنزۇچە سانلىق مەلۇماتقا تايىنىپ تەربىيەلەنگەن؛ تۈركىي تىللار ئۇلاردا ئاز ئورۇن ئالىدۇ. تۈركىي تىللارغا مەخسۇس قارىتىلغان ياردەمچى بۇ بوشلۇقنى تولدۇرىدۇ.",
@@ -457,6 +512,168 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghurche izdesh",
       "Uyghur AI search",
       "Uyghur search engine",
+    ],
+  },
+  21: {
+    what: "كىرىم-چىقىم باشقۇرۇش (مالىيە) — كىرىم، چىقىم ۋە ئايلىق بۇدجېتىڭىزنى ئۇيغۇرچە خاتىرىلەپ نازارەت قىلىدىغان شەخسىي مالىيە قورالى. پۈتۈن كۆرۈنمە يۈزى ئوڭدىن سولغا ئوقۇلىدىغان قىلىپ لايىھەلەنگەن.",
+    why: "پۇلنىڭ قەيەرگە كېتىۋاتقانلىقىنى بىلمىسە، تېجەش ۋە پىلان تۈزۈش تەس. ئانا تىلدا خاتىرىلەش بۇنى ھەر كۈنلۈك ئادەتكە ئايلاندۇرۇشنى ئاسانلاشتۇرىدۇ.",
+    how: "ھېساباتىڭىزغا كىرىپ، كىرىم ۋە چىقىملىرىڭىزنى خاتىرىلەڭ؛ ئىش ھەققىدەك قايتىلىنىدىغان تۈرلەرنى بىر قېتىملا بەلگىلىسىڭىز بولىدۇ. ئۆي، يېمەكلىك، قاتناش قاتارلىق تۈرلەر بويىچە ئايلىق بۇدجېت بېكىتىڭ. كۆرسەتكۈچ تاختىسى ئالتە ئايلىق كىرىم-چىقىم يۆنىلىشى، تېجەش نىسبىتى ۋە بۇدجېتنىڭ ئىشلىتىلىشىنى كۆرسىتىدۇ.",
+    who: "ئائىلە ياكى شەخسىي چىقىمىنى تىزگىنلىمەكچى بولغان، تېجەش نىشانى بار ئوقۇغۇچى، خىزمەتچى ۋە ئائىلىلەر.",
+    steps: [
+      "تىزىملىتىپ ھېساباتىڭىزغا كىرىڭ، تەڭشەكلەردىن پۇل بىرلىكىنى تاللاڭ.",
+      "كىرىم ۋە چىقىملىرىڭىزنى تۈرى بىلەن خاتىرىلەڭ.",
+      "ھەر بىر تۈر ئۈچۈن ئايلىق بۇدجېت بېكىتىڭ.",
+      "كۆرسەتكۈچ تاختىسىدىن ئايلىق ئەھۋالىڭىزنى كۆرۈڭ، خاتىرىلەرنى CSV ھۆججىتى قىلىپ چىقىرىڭ.",
+    ],
+    faq: [
+      {
+        question: "قايسى پۇل بىرلىكلىرىنى ئىشلەتكىلى بولىدۇ؟",
+        answer:
+          "خىتاي يۈەنى، ئامېرىكا دوللىرى، ياۋرو، تۈرك لىراسى، ياپون يېنى، نورۋېگىيە كرونى، قازاقىستان تەڭگىسى ۋە كورېيە ۋونى. پۇل بىرلىكىنى تەڭشەكلەردىن ئۆزگەرتەلەيسىز.",
+      },
+      {
+        question: "مالىيە خاتىرىلىرىم قەيەردە ساقلىنىدۇ؟",
+        answer:
+          "خاتىرىلىرىڭىز ھېساباتىڭىزغا ئايرىلىپ، مۇشۇ تور كۆرگۈچنىڭ ئۆزىدە ساقلىنىدۇ. ئۇلار باشقا ئۈسكۈنىگە ئۆزلۈكىدىن ماسلاشمايدۇ، تور كۆرگۈچ سانلىق مەلۇماتىنى تازىلىسىڭىز ئۆچۈپ كېتىدۇ؛ شۇڭا مۇھىم خاتىرىلەرنى CSV قىلىپ چىقىرىپ قويۇڭ.",
+      },
+    ],
+    en: {
+      what: "Budget Manager (Maliye) is a personal finance tool for recording and tracking your income, expenses and monthly budgets in Uyghur. The whole interface is designed to read right to left.",
+      why: "Saving and planning are hard when you don't know where the money goes. Recording it in your own language makes it easier to turn into a daily habit.",
+      how: "Sign in and record your income and expenses; set up recurring items such as a salary once. Set monthly budgets by category, such as housing, food and transport. The dashboard shows six months of cash flow, your savings rate and how much of each budget you have used.",
+      who: "Students, workers and families who want to control household or personal spending and have savings goals.",
+      steps: [
+        "Sign up, sign in and choose your currency in Settings.",
+        "Record your income and expenses with a category.",
+        "Set a monthly budget for each category.",
+        "Check your month on the dashboard, and export your records as a CSV file.",
+      ],
+      faq: [
+        {
+          question: "Which currencies can I use?",
+          answer:
+            "Chinese yuan, US dollar, euro, Turkish lira, Japanese yen, Norwegian krone, Kazakhstani tenge and Korean won. You can change the currency in Settings.",
+        },
+        {
+          question: "Where are my finance records stored?",
+          answer:
+            "In this browser, kept separate for each account. They don't sync to other devices, and clearing the browser's site data erases them, so export important records to CSV.",
+        },
+      ],
+    },
+    keywords: [
+      "كىرىم-چىقىم باشقۇرۇش",
+      "ئۇيغۇرچە بۇدجېت",
+      "Uyghurche budjet",
+      "Uyghur budget app",
+    ],
+  },
+  23: {
+    what: "سالامەت بولۇڭ — BMI ۋە بەل-بوي نىسبىتىنى ھېسابلايدىغان، سۇ ئىچىش، تاماق، ئۇيقۇ ۋە پائالىيەتنى كۈندىلىك خاتىرىلەيدىغان ئۇيغۇرچە ساغلاملىق قورالى. تاماق پىلانى ۋە روھىي ساغلاملىق بۆلىكىمۇ بار.",
+    why: "ساغلاملىق قوراللىرىنىڭ كۆپىنچىسى ئۇيغۇرچە ئەمەس. كۈندىلىك ئادەتلىرىڭىزنى ئۆز تىلىڭىزدا خاتىرىلەش بەدىنىڭىزدىكى ئۆزگىرىشلەرگە دىققەت قىلىپ تۇرۇشقا ياردەم بېرىدۇ.",
+    how: "بوي، ئېغىرلىق ۋە خالىسىڭىز بەل ئايلانمىسىنى كىرگۈزۈپ، BMI ۋە بەل-بوي نىسبىتىڭىزنى ھېسابلاڭ. ھېسابات ئېچىپ، كۈندىلىك نازارەت بېتىدە سۇ، تاماق، ئۇيقۇ ۋە پائالىيەتنى خاتىرىلەڭ. روھىي ساغلاملىق بۆلىكىدە كەيپىيات خاتىرىسى، نەپەس ئېلىش مەشىقى ۋە قىسقا بېسىم باھالاش سوئالنامىسى بار.",
+    who: "ئېغىرلىقىنى باشقۇرماقچى، ساغلام ئادەت يېتىلدۈرمەكچى ياكى كۈندىلىك ساغلاملىقىنى خاتىرىلىمەكچى بولغانلار.",
+    steps: [
+      "بوي ۋە ئېغىرلىقىڭىزنى كىرگۈزۈپ BMI نى ھېسابلاڭ؛ بەل ئايلانمىسىنى قوشسىڭىز، بەل-بوي نىسبىتىمۇ چىقىدۇ.",
+      "ھېسابات ئېچىپ كونترول تاختىسىغا كىرىڭ.",
+      "كۈندىلىك نازارەت بېتىدە سۇ، تاماق، ئۇيقۇ ۋە پائالىيەتنى خاتىرىلەڭ.",
+      "تاماق پىلانى بېتىدە ھەپتىلىك پىلان تۈزۈڭ، روھىي ساغلاملىق بېتىدە نەپەس ئېلىش مەشىقى قىلىڭ.",
+    ],
+    faq: [
+      {
+        question: "BMI نەتىجىسى دوختۇر تەكشۈرۈشىنىڭ ئورنىنى باسالامدۇ؟",
+        answer:
+          "باسالمايدۇ. BMI مۇسكۇل بىلەن ياغنى پەرقلەندۈرەلمەيدۇ، شۇڭا ئۇ پەقەت ئومۇمىي كۆرسەتكۈچ. ساغلاملىقىڭىزدىن ئەنسىرىسىڭىز دوختۇرغا كۆرۈنۈڭ.",
+      },
+      {
+        question: "خاتىرىلىرىم قەيەردە ساقلىنىدۇ؟",
+        answer:
+          "ھېساباتىڭىز ۋە خاتىرىلىرىڭىز مۇشۇ تور كۆرگۈچنىڭ ئۆزىدە ساقلىنىدۇ، مۇلازىمېتىرغا يوللانمايدۇ. شۇڭا باشقا ئۈسكۈنىدە كۆرۈنمەيدۇ.",
+      },
+    ],
+    en: {
+      what: "Stay Healthy is a Uyghur health tool that calculates your BMI and waist-to-height ratio and keeps a daily log of water, meals, sleep and activity. It also has a meal planner and a mental health section.",
+      why: "Most health tools are not in Uyghur. Logging your daily habits in your own language helps you keep an eye on changes in your body.",
+      how: "Enter your height, weight and, if you like, your waist measurement to calculate your BMI and waist-to-height ratio. Create an account and log water, meals, sleep and activity on the daily tracker. The mental health section has a mood log, breathing exercises and a short stress questionnaire.",
+      who: "Anyone who wants to manage their weight, build healthy habits or keep a daily health log.",
+      steps: [
+        "Enter your height and weight to calculate your BMI; add your waist measurement to get the waist-to-height ratio too.",
+        "Create an account and open the dashboard.",
+        "Log water, meals, sleep and activity on the daily tracker.",
+        "Plan your week on the meal planner, and try a breathing exercise in the mental health section.",
+      ],
+      faq: [
+        {
+          question: "Can a BMI result replace a check-up with a doctor?",
+          answer:
+            "No. BMI can't tell muscle from fat, so it is only a general indicator. If you are worried about your health, see a doctor.",
+        },
+        {
+          question: "Where are my records stored?",
+          answer:
+            "Your account and records are kept in this browser and are not sent to a server, so they don't appear on other devices.",
+        },
+      ],
+    },
+    keywords: [
+      "سالامەت بولۇڭ",
+      "BMI ھېسابلاش",
+      "Uyghurche BMI",
+      "Uyghur health tracker",
+    ],
+  },
+  25: {
+    what: "كىرىپتو بازار — شىفىرلىق تەڭگىلەرنىڭ باھاسى ۋە بازار ئەھۋالىنى ئۇيغۇرچە كۆزىتىدىغان قورال. ئۇيغۇرچە، ئىنگلىزچە، خەنزۇچە ۋە تۈركچە ئىشلىتىلىدۇ، ئۇيغۇرچە كرىپتو ئاتالغۇلار لۇغىتىمۇ بار.",
+    why: "كرىپتو ھەققىدىكى ئۇچۇرلار كۆپىنچە ئىنگلىزچە، ئاتالغۇلارمۇ يېڭى ئۆگەنگۈچىگە قىيىن. ئانا تىلدا ئۆگىنىش خەتەرلەرنى، بولۇپمۇ ئاچقۇچ ۋە ھەميان بىخەتەرلىكىنى توغرا چۈشىنىشكە ياردەم بېرىدۇ.",
+    how: "باش بەتتە چوڭ كرىپتو مۈلۈكلەرنىڭ نۆۋەتتىكى باھاسى، 24 سائەتلىك ئۆزگىرىشى ۋە «قورقۇنچ ۋە ئاچكۆزلۈك كۆرسەتكۈچى» كۆرۈنىدۇ. ئىككىدىن تۆتكىچە مۈلۈكنى سېلىشتۇرالايسىز، باھا ئاگاھلاندۇرۇشى بېكىتەلەيسىز ۋە ئۆز مۈلۈكلىرىڭىزنى خاتىرىلىيەلەيسىز. «كرىپتو ئۆگىنىش» بېتىدە 26 ئاتالغۇلۇق ئۇيغۇرچە لۇغەت ۋە بەش باسقۇچلۇق باشلانغۇچ يول بار.",
+    who: "كرىپتو بازىرىنى ئۇيغۇرچە چۈشەنمەكچى بولغان باشلانغۇچىلار ۋە باھانى كۈندە كۆزىتىدىغانلار.",
+    steps: [
+      "باش بەتتىن مۈلۈكلەرنىڭ باھاسى ۋە ئۆزگىرىشىنى كۆرۈڭ.",
+      "بىر مۈلۈكنى چېكىپ، باھا دىئاگراممىسى ۋە تەپسىلاتىنى كۆرۈڭ.",
+      "باھا مەلۇم سەۋىيەدىن ئۆرلىسە ياكى چۈشسە ئۇقتۇرىدىغان باھا ئاگاھلاندۇرۇشى بېكىتىڭ.",
+      "«كرىپتو ئۆگىنىش» بېتىدىكى لۇغەت ۋە باشلانغۇچ يول ئارقىلىق ئاساسىي ئۇقۇملارنى ئۆگىنىڭ.",
+    ],
+    faq: [
+      {
+        question: "بۇ قورال مەبلەغ سېلىش تەۋسىيەسى بېرەمدۇ؟",
+        answer:
+          "بەرمەيدۇ. كىرىپتو بازار پەقەت باھا ۋە بازار ئۇچۇرىنى كۆرسىتىدۇ، سېتىۋېلىش ياكى سېتىش ئىقتىدارى يوق. كرىپتو باھاسى ناھايىتى تەۋرىنىشچان، قارار چىقىرىشتىن بۇرۇن خەتىرىنى ئوبدان چۈشىنىڭ.",
+      },
+      {
+        question: "مۈلۈك خاتىرەم ۋە ئاگاھلاندۇرۇشلىرىم قەيەردە ساقلىنىدۇ؟",
+        answer:
+          "ھېسابات ئېچىش ھاجەتسىز؛ مۈلۈك خاتىرىسى، ياقتۇرغانلار ۋە ئاگاھلاندۇرۇشلار مۇشۇ ئۈسكۈنىدىكى تور كۆرگۈچتە ساقلىنىدۇ. باھا ئاگاھلاندۇرۇشى بەت ئوچۇق تۇرغاندا تەكشۈرۈلىدۇ.",
+      },
+    ],
+    en: {
+      what: "Crypto Market is a tool for following cryptocurrency prices and market conditions in Uyghur. It works in Uyghur, English, Chinese and Turkish, and includes a glossary of crypto terms in Uyghur.",
+      why: "Most crypto information is in English, and the terms are hard for newcomers. Learning in your mother tongue helps you understand the risks properly, especially around keys and wallet security.",
+      how: "The home page shows current prices for the largest crypto assets, their 24-hour change and the Fear & Greed Index. You can compare two to four assets, set price alerts and record your own holdings. The Learn page has a 26-term Uyghur glossary and a five-step beginner path.",
+      who: "Beginners who want to understand the crypto market in Uyghur, and anyone who follows prices daily.",
+      steps: [
+        "Check asset prices and their changes on the home page.",
+        "Select an asset to see its price chart and details.",
+        "Set a price alert that tells you when a price rises above or falls below a level.",
+        "Learn the core concepts with the glossary and beginner path on the Learn page.",
+      ],
+      faq: [
+        {
+          question: "Does this tool give investment advice?",
+          answer:
+            "No. Crypto Market only shows price and market information, and you can't buy or sell through it. Crypto prices are very volatile, so understand the risks well before making any decision.",
+        },
+        {
+          question: "Where are my holdings and alerts stored?",
+          answer:
+            "No account is needed: your holdings, favourites and alerts are kept in the browser on this device. Price alerts are checked while the page is open.",
+        },
+      ],
+    },
+    keywords: [
+      "كىرىپتو بازار",
+      "شىفىرلىق تەڭگە",
+      "Uyghurche kripto",
+      "Uyghur crypto tracker",
     ],
   },
   27: {
@@ -605,6 +822,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur for beginners",
     ],
   },
+  35: {
+    what: "Power QR — QR كود ياساش، سكانېرلاش ۋە رەسىم بىر تەرەپ قىلىش قوراللىرىنى بىر يەرگە جەم قىلغان قورال ساندۇقى. تور بېتى، سىمسىز تور، ئالاقە، WhatsApp قاتارلىق 10 خىل QR كود ياساپ چۈشۈرەلەيسىز. ئۇيغۇرچە، ئىنگلىزچە، ياپونچە، ئۆزبېكچە ۋە تۈركچە ئىشلىتىلىدۇ.",
+    why: "QR كود ئارقىلىق تور بېكەت، سىمسىز تور پارولى ياكى ئالاقە ئۇچۇرىنى بىر قېتىم سكانېرلاشتىلا ئورتاقلاشقىلى بولىدۇ — دۇكان، پائالىيەت ۋە ئىسىم كارتىسى ئۈچۈن ناھايىتى قولايلىق. QR كود تور كۆرگۈچىڭىزدە ياسىلىدۇ.",
+    how: "QR تىپىنى تاللاڭ، ئۇچۇرنى تولدۇرۇڭ، ئۇسلۇب ۋە رەڭنى تاللاپ چۈشۈرۈڭ. «پارول» تىپى مەخپىي ئۇچۇرنى پارول بىلەن شىفىرلاپ QR كودقا ئايلاندۇرىدۇ. سكانېر كامېرا ئارقىلىق QR كود ۋە باركودنى ئوقۇيدۇ؛ سۈرەت فورماتى ئۆزگەرتكۈچ PNG، JPEG ۋە WebP ئارىسىدا ئايلاندۇرىدۇ، ئايكون ئىشلەپچىقارغۇچ بىر رەسىمدىن iOS ۋە Android ئەپ ئايكونلىرىنى ياسايدۇ.",
+    who: "دۇكان ئىگىلىرى، پائالىيەت تەشكىللىگۈچىلەر، ئوقۇتقۇچىلار ۋە ئەپ ياسىغۇچىلار.",
+    steps: [
+      "QR تىپىنى تاللاڭ — تور بېتى، تېكىست، ئالاقە، پارول، سىمسىز تور، قىسقا ئۇچۇر، تېلېفون، ئېلخەت، WhatsApp ياكى ئىجتىمائىي تارماق.",
+      "سانلىق مەلۇماتلارنى كىرگۈزۈڭ.",
+      "QR كودنىڭ ئۇسلۇبى ۋە رەڭگىنى خاسلاشتۇرۇڭ.",
+      "ئالدىن كۆرۈپ، QR كودنى چۈشۈرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "سىمسىز تور QR كودى قانداق ئىشلەيدۇ؟",
+        answer:
+          "تور نامى (SSID)، پارول ۋە بىخەتەرلىك تىپىنى كىرگۈزۈڭ. مېھمانلار QR كودنى تېلېفون كامېراسى بىلەن سكانېرلىسىلا، پارول يازماي تورغا ئۇلىنالايدۇ.",
+      },
+      {
+        question: "ئۇچۇرلىرىم مۇلازىمېتىرغا يوللىنامدۇ؟",
+        answer:
+          "يوللانمايدۇ؛ QR كود تور كۆرگۈچىڭىزدە ياسىلىدۇ. پەقەت باركود بىلەن مەھسۇلات ئۇچۇرى ئىزدىگەندىلا، شۇ باركود نومۇرى مەھسۇلات ئۇچۇر ئامبىرىغا يوللىنىدۇ.",
+      },
+    ],
+    en: {
+      what: "Power QR is a toolkit that brings QR code creation, scanning and image tools together. Create and download 10 kinds of QR code, including website, Wi-Fi, contact and WhatsApp codes. It works in Uyghur, English, Japanese, Uzbek and Turkish.",
+      why: "A QR code shares a website, a Wi-Fi password or contact details with a single scan, which is handy for shops, events and business cards. Your QR codes are generated in your browser.",
+      how: "Choose a QR type, fill in the details, pick a style and colours, then download it. The Password type encrypts a secret message with a password and turns it into a QR code. The scanner reads QR codes and barcodes with your camera; the image converter switches between PNG, JPEG and WebP; and the icon maker creates iOS and Android app icons from one image.",
+      who: "Shop owners, event organisers, teachers and app makers.",
+      steps: [
+        "Choose a QR type — website, text, contact, password, Wi-Fi, SMS, phone, email, WhatsApp or social media.",
+        "Enter your details.",
+        "Customise the QR code's style and colours.",
+        "Preview it, then download the QR code.",
+      ],
+      faq: [
+        {
+          question: "How does a Wi-Fi QR code work?",
+          answer:
+            "Enter the network name (SSID), the password and the security type. Guests scan the code with their phone camera and join the network without typing the password.",
+        },
+        {
+          question: "Is my information sent to a server?",
+          answer:
+            "No; QR codes are generated in your browser. Only when you look up product details from a barcode is that barcode number sent to a product database.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە QR كود",
+      "QR كود ياساش",
+      "QR kod yasash",
+      "Uyghur QR code generator",
+    ],
+  },
   36: {
     what: "سۆزلۈكلەر — ئۇيغۇرچە سۆزلۈكلەرنى بىر جايغا توپلىغان سۇپا. ئوخشىمىغان سۆزلۈكلەرنى بىرلا يەردىن ئىزدىيەلەيسىز.",
     why: "ئۇيغۇرچە سۆزلۈكلەر تارقاق ھالەتتە: بىرى قەغەزدە، بىرى PDF دا، بىرى باشقا تور بېتىدە. ھەممىسىنى بىر ئىزدەش رامكىسىغا يىغىش ۋاقىت تېجەيدۇ.",
@@ -661,6 +932,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur books",
       "Uyghur literature",
       "Kitaphumar",
+    ],
+  },
+  38: {
+    what: "رامىزان ياردەمچىسى — رامىزان ئېيىدا ناماز، قۇرئان ۋە كۈندىلىك نىشانلىرىڭىزنى پىلانلاپ خاتىرىلەيدىغان ئۇيغۇرچە ياردەمچى. زاكات ۋە فىديە ھېسابلىغۇچ، تەسبىھ، دۇئالار، ئاللاھنىڭ 99 گۈزەل ئىسمى ۋە رامىزان تائاملىرىمۇ بار.",
+    why: "رامىزاندا ھەر كۈنلۈك ئىبادەتنى، قۇرئان تىلاۋىتى ۋە نامازلارنى ئىزچىل داۋاملاشتۇرۇشقا پىلان ۋە خاتىرە ياردەم بېرىدۇ. ھەممىسى بىر ئۇيغۇرچە ئەپتە بولغاچقا، ئايرىم قوراللارنى ئىزدەش ھاجەتسىز.",
+    how: "باش بەتتە كۈندىلىك نامازلار، قۇرئان خەتمى ۋە كۈندىلىك نىشانلىرىڭىزنى ئادا قىلغانسېرى بەلگىلەيسىز؛ ئىلگىرىلىشىڭىز ئۈسكۈنىڭىزدە ساقلىنىدۇ. زاكات ھېسابلىغۇچقا نەق پۇل، ئالتۇن، كۈمۈش ۋە قەرزلىرىڭىزنى كىرگۈزسىڭىز، نىسابقا يەتكەن-يەتمىگەنلىكى ۋە 2.5% زاكات مىقدارى ھېسابلىنىدۇ. تەسبىھ بېتى زىكىرلىرىڭىزنى سانايدۇ.",
+    who: "رامىزاننى پىلانلىق ئۆتكۈزمەكچى بولغان مۇسۇلمانلار ۋە ئائىلىلەر.",
+    steps: [
+      "باش بەتتە كۈندىلىك نامازلارنى ئادا قىلغانسېرى بەلگىلەڭ.",
+      "قۇرئان خەتمىنى پارە بويىچە ئىز قوغلاڭ.",
+      "زاكات ياكى فىديە ھېسابلىغۇچتا ئۆز ئەھۋالىڭىزنى ھېسابلاڭ.",
+      "تەسبىھ، دۇئالار ۋە 99 گۈزەل ئىسىم بۆلىكىدىن پايدىلىنىڭ.",
+    ],
+    faq: [
+      {
+        question: "ياردەمچىدىكى ناماز ۋاقىتلىرى ئېنىقمۇ؟",
+        answer:
+          "ياردەمچىدىكى ناماز ۋاقىتلىرى ھەر بىر شەھەر ئۈچۈن تەخمىنىي ۋاقىت. ئېنىق ۋاقىت ئۈچۈن يەرلىك مەسچىتنىڭ ۋاقىت جەدۋىلىگە ياكى ناماز ۋاقتىنى شەھەر ۋە چېسلا بويىچە ھېسابلايدىغان «دۇنيا سائىتى» قورالىغا قاراڭ.",
+      },
+      {
+        question: "زاكات ۋە فىديە ھېسابلىغۇچنىڭ نەتىجىسى دىنىي ھۆكۈم ئورنىدا بولامدۇ؟",
+        answer:
+          "بولمايدۇ. ھېسابلاش پەقەت مۆلچەرلىك يېتەكچىلىك ئۈچۈن. ئېنىق مىقدار ۋە ھۆكۈم ئۈچۈن يەرلىك دىنىي ئالىمغا مۇراجىئەت قىلىڭ.",
+      },
+    ],
+    en: {
+      what: "Ramadan Assistant is a Uyghur helper for planning and tracking your prayers, Quran reading and daily goals during Ramadan. It also has zakat and fidya calculators, a tasbih counter, duas, the 99 Names of Allah and Ramadan recipes.",
+      why: "A plan and a record help you keep up daily worship, Quran recitation and prayers throughout Ramadan. With everything in one Uyghur app, you don't need to hunt for separate tools.",
+      how: "On the home page you tick off the daily prayers, your Quran reading and your daily goals as you complete them, and your progress is saved on your device. Enter your cash, gold, silver and debts into the zakat calculator to see whether you reach the nisab and what 2.5% zakat comes to. The tasbih page counts your dhikr.",
+      who: "Muslims and families who want to plan their Ramadan.",
+      steps: [
+        "Tick off each daily prayer on the home page as you complete it.",
+        "Track your Quran khatm juz by juz.",
+        "Work out your own case with the zakat or fidya calculator.",
+        "Use the tasbih counter, the duas and the 99 Names section.",
+      ],
+      faq: [
+        {
+          question: "Are the prayer times in the assistant exact?",
+          answer:
+            "The prayer times in the assistant are approximate times for each city. For exact times, check your local mosque's timetable or the World Clock tool, which calculates prayer times by city and date.",
+        },
+        {
+          question: "Is the zakat or fidya calculator's result a religious ruling?",
+          answer:
+            "No. The calculation is only an estimate for guidance. For the exact amount and ruling, consult a local religious scholar.",
+        },
+      ],
+    },
+    keywords: [
+      "رامىزان ياردەمچىسى",
+      "زاكات ھېسابلاش",
+      "Ramizan yardemchisi",
+      "Uyghur Ramadan app",
     ],
   },
   46: {
@@ -967,6 +1292,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur TTS",
     ],
   },
+  53: {
+    what: "تېزلىك سىنىقى — تور كۆرگۈچتىلا چۈشۈرۈش، يۈكلەش، Ping، جىتتىر ۋە يۈكلەنگەندىكى كېچىكىشنى ئۆلچەيدىغان ئۇيغۇرچە تور تېزلىك سىناق قورالى. ئۇيغۇرچە، ئىنگلىزچە، تۈركچە، ياپونچە ۋە خەنزۇچە ئىشلىتىلىدۇ.",
+    why: "Mbps سانىنىڭ ئۆزى تورىڭىزنىڭ ۋىدېئو پاراڭ ياكى ئويۇنغا يېتەرلىك ياكى ئەمەسلىكىنى ئېيتىپ بەرمەيدۇ. بۇ سىناق نەتىجىنى «تورىڭىز نېمىلەرنى قىلالايدۇ؟» دېگەن سوئالغا جاۋاب قىلىپ چۈشەندۈرىدۇ.",
+    how: "«تېزلىكنى سىناش» نى بېسىڭ. سىناق ئالتە پاراللېل ئېقىم بىلەن چۈشۈرۈش تېزلىكىنى ئۆلچەيدۇ، ئاندىن يۈكلەش ۋە كېچىكىشنى سىنايدۇ. تور تولۇق ئىشلىتىلىۋاتقاندا كېچىكىش قايتا ئۆلچىنىپ A دىن F غىچە باھالىنىدۇ؛ بۇ ۋىدېئو پاراڭنىڭ نېمە ئۈچۈن ئۈزۈلۈپ قالىدىغانلىقىنى چۈشەندۈرىدۇ.",
+    who: "ئۆيى ياكى ئىشخانىسىدىكى تورنى تەكشۈرمەكچى، تور تەمىنلىگۈچىسى ۋەدە قىلغان تېزلىك بىلەن سېلىشتۇرماقچى بولغانلار.",
+    steps: [
+      "«تېزلىكنى سىناش» كۇنۇپكىسىنى بېسىڭ.",
+      "سىناق تۈگىگۈچە ساقلاڭ — Ping، چۈشۈرۈش ۋە يۈكلەش ئارقىمۇئارقا ئۆلچىنىدۇ.",
+      "«تورىڭىز نېمىلەرنى قىلالايدۇ؟» بۆلىكىدىن تورىڭىزنىڭ 4K ۋىدېئو، ۋىدېئو پاراڭ ۋە توردا ئويۇن ئويناشقا يېتەرلىك ياكى ئەمەسلىكىنى كۆرۈڭ.",
+      "نەتىجىنى رەسىم قىلىپ چۈشۈرۈڭ ياكى ئۇلانمىسىنى ئورتاقلىشىڭ.",
+    ],
+    faq: [
+      {
+        question: "تورىمنىڭ كۈن بويى قانداق ئۆزگىرىدىغانلىقىنى كۆرگىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. «ئۈزلۈكسىز كۆزىتىش» نى باشلىسىڭىز، سىناق بەلگىلەنگەن ۋاقىت ئارىلىقىدا تەكرارلىنىپ، 24 سائەتلىك دىئاگرامما سىزىلىدۇ. بۇنىڭ ئۈچۈن بەتنى ئوچۇق قويۇڭ.",
+      },
+      {
+        question: "سىناق نەتىجىلىرىم ساقلىنامدۇ؟",
+        answer:
+          "ئالدىنقى سىناقلار پەقەت ئۈسكۈنىڭىزدە 30 كۈن ساقلىنىدۇ. نەتىجىڭىزنى ئومۇمىي ستاتىستىكىغا قوشۇش ئۆز ئىختىيارىڭىز؛ قوشسىڭىز ئىسىمسىز يىغىلىدۇ ۋە IP ئادرېسىڭىز ساقلانمايدۇ.",
+      },
+    ],
+    en: {
+      what: "Speed Test is a Uyghur internet speed test that measures download, upload, ping, jitter and latency under load, right in your browser. It works in Uyghur, English, Turkish, Japanese and Chinese.",
+      why: "A Mbps figure alone doesn't tell you whether your connection is good enough for video calls or gaming. This test explains the result by showing what your connection can handle.",
+      how: "Press \"Start speed test\". The test measures download speed over six parallel streams, then tests upload and latency. Latency is measured again while the line is fully loaded and graded from A to F, which explains why a video call keeps stuttering.",
+      who: "Anyone checking the connection at home or at work, or comparing it with the speed their provider promised.",
+      steps: [
+        "Press the \"Start speed test\" button.",
+        "Wait for the test to finish — ping, download and upload are measured in turn.",
+        "Check the \"What your connection can handle\" panel to see whether it copes with 4K video, video calls and online gaming.",
+        "Save the result as an image, or share its link.",
+      ],
+      faq: [
+        {
+          question: "Can I see how my connection changes through the day?",
+          answer:
+            "Yes. Start continuous monitoring and the test repeats at the interval you set, drawing a 24-hour chart. Keep the page open while it runs.",
+        },
+        {
+          question: "Are my results stored?",
+          answer:
+            "Your past tests are kept only on your device, for 30 days. Adding your result to the public statistics is optional; if you do, it is collected anonymously and your IP address is not stored.",
+        },
+      ],
+    },
+    keywords: [
+      "تور تېزلىك سىنىقى",
+      "تېزلىك سىنىقى",
+      "Uyghurche tor tézlik",
+      "internet speed test",
+    ],
+  },
   63: {
     what: "ئويۇن ئىدراك — ئۇيغۇر بالىلىرى ئۈچۈن ياسالغان ئويناپ ئۆگىنىش سۇپىسى. ھەرپ، سۆز، ھېكايە، مەدەنىيەت ۋە سان ئۆگىتىدىغان يۈزلىگەن ئويۇن بىر يەرگە توپلانغان.",
     why: "بالىلار ئويۇن ئارقىلىق تېز ۋە خۇشال ئۆگىنىدۇ. قىسقا، رەڭدار پائالىيەتلەر ئۇيغۇرچە ھەرپ ۋە سۆزلەرنى كۈندىلىك ئادەتكە ئايلاندۇرىدۇ؛ يۇلتۇز، مۇكاپات ۋە كۈنلۈك داۋاملىشىش خاتىرىسى بالىلارنى قايتا كېلىشكە ئىلھاملاندۇرىدۇ.",
@@ -1110,6 +1489,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghurche PDF tékist",
       "Uyghur OCR PDF",
       "extract text from PDF Uyghur",
+    ],
+  },
+  69: {
+    what: "ئۇيغۇرچە كالېندار — پىلانلىرىڭىزنى يىللىق، ئايلىق، ھەپتىلىك ۋە كۈنلۈك كۆرۈنۈشتە باشقۇرىدىغان، پۈتۈنلەي ئۇيغۇرچە كالېندار. ئاي ۋە ھەپتە كۈنلىرىنىڭ ناملىرى ئۇيغۇرچە، يۆنىلىشى ئوڭدىن سولغا.",
+    why: "كۆپىنچە كالېندار ئەپلىرىدە ئۇيغۇرچە يوق. ئۆز تىلىڭىزدا پىلان تۈزۈش كۈندىلىك ئىشلارنى تېخىمۇ ئاسان ۋە يېقىن قىلىدۇ؛ ھېسابات ئېچىشمۇ ھاجەتسىز.",
+    how: "«يېڭى پىلان قوشۇش» نى بېسىپ، پىلان تېمىسى، چېسلا، باشلىنىش ۋە ئاخىرلىشىش ۋاقتى، ئورۇن ۋە ئىزاھاتنى كىرگۈزۈڭ. ھەر بىر پىلانغا رەڭ، ئەھمىيەت دەرىجىسى ۋە تەكرارلىنىش (ھەر كۈنى، ھەر ھەپتە، ھەر ئاي ياكى ھەر يىل) بەلگىلىيەلەيسىز. پىلاننى سۆرەپ باشقا كۈنگە ياكى ۋاقىتقا يۆتكىگىلى بولىدۇ.",
+    who: "كۈندىلىك ئىشلىرىنى، ئوقۇش ياكى خىزمەت پىلانىنى ئۇيغۇرچە باشقۇرماقچى بولغان ھەممە ئادەم.",
+    steps: [
+      "يىللىق، ئايلىق، ھەپتىلىك ياكى كۈنلۈك كۆرۈنۈشنى تاللاڭ.",
+      "«يېڭى پىلان قوشۇش» نى بېسىپ، پىلان تېمىسى، ۋاقتى ۋە ئورنىنى كىرگۈزۈڭ.",
+      "رەڭ، ئەھمىيەت دەرىجىسى ۋە تەكرارلىنىشنى تاللاپ ساقلاڭ.",
+      "زاپاسلاش ئۈچۈن پىلانلارنى JSON ياكى iCal ھۆججىتى قىلىپ ساقلاڭ.",
+    ],
+    faq: [
+      {
+        question: "پىلانلىرىم قەيەردە ساقلىنىدۇ؟",
+        answer:
+          "پىلانلار تور كۆرگۈچىڭىزنىڭ ئۆزىدە ساقلىنىدۇ، ھېسابات ئېچىش ھاجەتسىز. شۇڭا ئۇلار باشقا ئۈسكۈنىگە ئۆزلۈكىدىن يۆتكەلمەيدۇ؛ JSON ھۆججىتى قىلىپ زاپاسلاپ، كېيىن قايتا ئوقۇتسىڭىز بولىدۇ.",
+      },
+      {
+        question: "پىلانلىرىمنى باشقا كالېندار ئەپلىرىگە يۆتكىيەلەمدىم؟",
+        answer:
+          "يۆتكىيەلەيسىز. «ساقلاش / ئوقۇش» تىزىملىكىدىن iCal ھۆججىتى چىقىرىڭ؛ Google Calendar ۋە Outlook قاتارلىق iCal نى قوللايدىغان ئەپلەر بۇ ھۆججەتنى ئوقۇيالايدۇ.",
+      },
+    ],
+    en: {
+      what: "Uyghur Calendar is a calendar entirely in Uyghur for managing your plans in year, month, week and day views. Month and weekday names are in Uyghur, and the layout reads right to left.",
+      why: "Most calendar apps offer no Uyghur. Planning in your own language makes everyday organisation easier and more personal, and you don't need an account.",
+      how: "Press \"Add new plan\" and enter a title, date, start and end times, a location and notes. Give each plan a colour, a priority and a repeat (daily, weekly, monthly or yearly). Drag a plan to move it to another day or time.",
+      who: "Anyone who wants to manage daily tasks, study or work plans in Uyghur.",
+      steps: [
+        "Choose the year, month, week or day view.",
+        "Press \"Add new plan\" and enter the title, time and location.",
+        "Choose a colour, priority and repeat, then save.",
+        "Export your plans as a JSON or iCal file for a backup.",
+      ],
+      faq: [
+        {
+          question: "Where are my plans stored?",
+          answer:
+            "In your own browser, with no account needed. That means they don't move to other devices on their own, so export a JSON file as a backup and import it again later.",
+        },
+        {
+          question: "Can I move my plans to another calendar app?",
+          answer:
+            "Yes. Export an iCal file from the Save / Import menu; apps that support iCal, such as Google Calendar and Outlook, can import it.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە كالېندار",
+      "ئۇيغۇرچە پىلان",
+      "Uyghurche kalendar",
+      "Uyghur calendar",
     ],
   },
   70: {
@@ -1338,6 +1771,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur doors",
       "Uyghur woodcarving",
       "Uyghur courtyard architecture",
+    ],
+  },
+  75: {
+    what: "خەرىتە (مىراس خەرىتىسى) — شەرقىي تۈركىستاندىكى شەھەر، كەنت، تارىخىي ئورۇن، مەسچىت ۋە تەبىئىي مەنزىرىلەرنى ئۇيغۇرچە ۋە ئىنگلىزچە كۆرسىتىدىغان ئۆزئارا تەسىرلىك خەرىتە. ئورۇنلارنى 2D، 3D ياكى يەر شارى كۆرۈنۈشىدە بايقىيالايسىز.",
+    why: "نۇرغۇن خەرىتىلەر ئۇيغۇر ماكانلىرىنى باشقا تىلدا ياكى سىرتتىن تېڭىلغان نام بىلەن كۆرسىتىدۇ. بۇ خەرىتە ھەر بىر ئورۇننى ئۇيغۇرچە نامى بىلەن كۆرسىتىپ، نامنىڭ تارىخى، مەنبەلىرى ۋە ئورۇننىڭ ھازىرقى ئەھۋالىنى بىللە خاتىرىلەيدۇ.",
+    how: "ئورۇننى ئۇيغۇرچە ياكى ئىنگلىزچە ئىزدەڭ، ياكى تۈرلەر بويىچە سۈزۈڭ. ئورۇننى چەكسىڭىز، تەپسىلاتى، نام تارىخى ۋە مەنبەلىرى ئېچىلىدۇ. «ۋاقىت قاتلىمى» ئورۇنلارنى مەۋجۇت بولغان يىللىرى بويىچە سۈزىدۇ؛ «بايقاش سەپەرلىرى» تاللانغان ئورۇنلار ئارىسىدا 3D سەپەر قىلدۇرىدۇ.",
+    who: "شەرقىي تۈركىستاننىڭ جۇغراپىيىسى ۋە مىراسلىرىغا قىزىققانلار، ئوقۇغۇچى ۋە تەتقىقاتچىلار، شۇنداقلا ئائىلىسىنىڭ يۇرتىنى خەرىتىدىن تاپماقچى بولغان چەتئەلدىكى ئۇيغۇرلار.",
+    steps: [
+      "ئورۇن نامىنى ئۇيغۇرچە ياكى ئىنگلىزچە ئىزدەڭ، ياكى شەھەر، مەسچىت، تارىخىي ئورۇن قاتارلىق تۈرلەرنى تاللاڭ.",
+      "2D، 3D ياكى يەر شارى كۆرۈنۈشىنى ۋە خەرىتە ئۇسلۇبىنى تاللاڭ.",
+      "ئورۇننى چېكىپ، تەپسىلاتى، نام تارىخى ۋە مەنبەلىرىنى ئوقۇڭ.",
+      "ياقتۇرغان ئورۇنلارنى ساقلىۋېلىڭ ياكى ئۇلانمىسىنى ھەمبەھىرلەڭ.",
+    ],
+    faq: [
+      {
+        question: "ئۇيغۇرچە ناملارنى لاتىن ياكى سلاۋىيان يېزىقىدا ئوقۇغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. ئۇيغۇرچە تېكىست ئەرەب يېزىقىدا ساقلىنىدۇ، ئەمما ئۇنى لاتىن (ULY) ياكى سلاۋىيان يېزىقىدا كۆرسىتىشنى تاللىيالايسىز. ئورۇن ناملىرىدا تەكشۈرۈلگەن ئىملا ئىشلىتىلىدۇ، مەسىلەن Ürümchi ۋە Qeshqer.",
+      },
+      {
+        question: "خەرىتىگە ئۆزۈم ئۇچۇر قوشالامدىم؟",
+        answer:
+          "قوشالايسىز. بىر ئورۇن ھەققىدىكى خاتىرىڭىزنى يوللىيالايسىز ياكى ئائىلىڭىزنىڭ يۇرتىنى قوشالايسىز. خاتىرىلەر تەكشۈرۈلگەندىن كېيىن كۆرۈنىدۇ. يۇرت ئادرېس سۈپىتىدە ئەمەس، كەڭ بىر رايون سۈپىتىدە ساقلىنىدۇ ۋە كەم دېگەندە بەش كىشى ئوخشاش رايوننى قوشقاندىلا ئېلان قىلىنىدۇ.",
+      },
+    ],
+    en: {
+      what: "Map (Miras Map) is an interactive map of cities, villages, historic sites, mosques and natural landmarks across East Turkistan, in Uyghur and English. You can explore places in 2D, 3D or globe view.",
+      why: "Many maps show Uyghur places in another language, or under names imposed from outside. This map shows each place under its Uyghur name, and records the name's history, its sources and what has happened to the place.",
+      how: "Search for a place in Uyghur or English, or filter by category. Select a place to open its details, naming history and sources. The time layer filters places by the years they existed, and Journeys take you between curated places in 3D.",
+      who: "Anyone interested in the geography and heritage of East Turkistan, students and researchers, and Uyghurs abroad who want to find their family's hometown on a map.",
+      steps: [
+        "Search for a place in Uyghur or English, or pick a category such as cities, mosques or historic sites.",
+        "Choose a 2D, 3D or globe view and a map style.",
+        "Select a place to read its details, naming history and sources.",
+        "Save the places you like, or share a link to them.",
+      ],
+      faq: [
+        {
+          question: "Can I read the Uyghur names in Latin or Cyrillic script?",
+          answer:
+            "Yes. Uyghur text is stored in Arabic script, and you can switch the display to Latin (ULY) or Cyrillic. Place names use checked spellings, such as Ürümchi and Qeshqer.",
+        },
+        {
+          question: "Can I add my own information to the map?",
+          answer:
+            "Yes. You can submit a memory about a place, or add where your family comes from. Memories appear after review. A hometown is stored as a broad area, never an address, and an area is published only once at least five people have added it.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە خەرىتە",
+      "شەرقىي تۈركىستان خەرىتىسى",
+      "Uyghurche xerite",
+      "East Turkistan map",
+      "Uyghur map",
     ],
   },
   76: {
