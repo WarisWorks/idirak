@@ -149,6 +149,14 @@ export default async function RootLayout({
             })();`,
           }}
         />
+        {/* The Uyghur face (app/globals.css): most pages open on Uyghur text. */}
+        <link
+          rel="preload"
+          href="/fonts/alkatip-basma.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link rel="icon" href="/assets/brainwave-symbol.svg" type="image/svg+xml" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

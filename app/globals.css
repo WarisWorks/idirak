@@ -1,11 +1,29 @@
-@import url(https://db.onlinewebfonts.com/c/a0e437afd7da4e1d1acc2ba3dc2a87a1?family=UKIJ+Ekran);
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+  ALKATIP Basma, the Uyghur typeface used across Idirak's projects, served from
+  this site. It replaces UKIJ Ekran from a third-party font host, whose CSS
+  @import blocked first paint until that host answered. `swap` shows text in
+  the fallback font at once; the unicode-range keeps the face to Arabic script,
+  so English stays in the system font and pages without Uyghur never fetch it.
+  The articles stylesheet and the share-card renderer use the same files.
+*/
+@font-face {
+  font-family: "ALKATIP Basma";
+  src:
+    url("/fonts/alkatip-basma.woff2") format("woff2"),
+    url("/fonts/alkatip-basma.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 :root {
-  --font-uyghur: 'UKIJ Ekran', sans-serif;
+  --font-uyghur: "ALKATIP Basma", ui-sans-serif, system-ui, sans-serif;
   /* --font-code and --font-grotesk come from next/font in app/layout.tsx. */
   color-scheme: dark;
 }
@@ -1069,6 +1087,19 @@ body:has(.v2-mobile-nav-open, .v2-search-backdrop)
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+/*
+  The homepage runs to some 45,000px on a phone, and laying all of it out
+  before the first paint was most of its main-thread time. Sections after the
+  hero and the tool directory skip style, layout and paint until they near the
+  viewport; `auto` keeps each one's last real height, so the scrollbar and
+  anchor jumps stay steady once a section has rendered. They stay in the
+  accessibility tree and in find-in-page.
+*/
+.v2-home-main > :nth-child(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 .v2-hero-title {
   max-width: 49rem;
   font-size: clamp(2.75rem, 6.2vw, 6rem);

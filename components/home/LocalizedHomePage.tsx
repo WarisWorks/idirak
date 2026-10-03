@@ -186,7 +186,7 @@ export default function LocalizedHomePage({
       <div className="overflow-hidden">
         <Header />
 
-        <main>
+        <main className="v2-home-main">
           {/* Tools first, then the family learning path, then the flagship
               projects and what the AI tools do, then proof, then what comes
               next. */}
