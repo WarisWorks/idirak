@@ -644,12 +644,12 @@
   {
     "id": "grok-xai",
     "title": {
-      "uy": "Grok & xAI — ئېلون ماسكنىڭ AI سى",
-      "en": "Grok & xAI — Elon Musk's AI"
+      "uy": "Grok ۋە xAI — 2026-يىلىدىكى قوللانما",
+      "en": "Grok and xAI — 2026 Guide"
     },
     "description": {
-      "uy": "xAI شىركىتى، Grok مودېلى، X بىلەن بىرلەشتۈرۈش ۋە ئوچۇق مەنبە ئىستراتېگىيىسى ھەققىدە",
-      "en": "Guide to xAI company, Grok model, X integration and open source strategy"
+      "uy": "grok-4.7 نىڭ باھاسى، API چاقىرىش، X ئىزدىشى ۋە Grok-1 نىڭ ئوچۇق ئېغىرلىقى. 2026-يىلى ئۆكتەبىر",
+      "en": "October 2026 guide to grok-4.7 pricing, the API, X search, and the open Grok-1 weights"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -657,7 +657,21 @@
     },
     "icon": "brain",
     "logo": "/icons/grok.svg",
-    "date": "2026-05"
+    "date": "2026-10",
+    "image": "/articles/images/grok-xai-hero.webp",
+    "keywords": [
+      "Grok نېمە",
+      "Grok ئۇيغۇرچە",
+      "xAI نېمە",
+      "grok-4.7 باھاسى",
+      "Grok API",
+      "Grok-1 ئوچۇق مەنبە",
+      "Grok بىلەن ChatGPT",
+      "what is Grok",
+      "grok-4.7 pricing",
+      "xAI API Uyghur",
+      "Grok-1 Apache 2.0"
+    ]
   },
   {
     "id": "ai-search-engines",
