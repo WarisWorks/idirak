@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-09-27T04:35:18.897Z",
-  "total": 99,
-  "healthy": 99,
+  "total": 98,
+  "healthy": 98,
   "projects": {
     "rocket": {
       "ok": true,
@@ -52,14 +52,6 @@
       "shot": "/shots/asr.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
-    },
-    "atlas-ai": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/atlas-ai.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "en"
     },
     "aynuri": {
       "ok": true,

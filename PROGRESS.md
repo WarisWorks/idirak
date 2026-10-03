@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+The Vercel build failure on `f20c22a` is fixed locally: regenerated `public/llms.txt` after EtlesAI's removal, removed its remaining AI-hub reference, and synchronized preview totals and newsletter coverage with the 98-tool catalogue. All 206 tests, targeted ESLint, all prebuild checks and the Webpack production build (including TypeScript) pass. Commit/push and hosted deployment verification remain pending.
+
 The English navbar layout is fixed locally: the shared header uses a wider, bounded container with responsive gutters, and its brand, navigation and controls no longer shrink into each other. English and Uyghur browser checks pass across phone, tablet, laptop and wide desktop widths, including language switching, themes, menu/search dismissal and the inner-page back link. Release verification remains pending.
 
 PR #94 now includes the latest `main`. Its generated catalogue conflict is resolved, preserving Rocket (99), the Chöchek domain update and Kidsbook bedtime-reading copy. Local tests and prebuild checks pass; hosted checks and merge verification remain the release gate.
@@ -12,6 +14,7 @@ The pre-push cleanup is complete: 69 unused images, two unused videos, 12 unreac
 The discovery, search, game-guide and mobile-rendering improvements were committed in `f9cc3dc`, followed by the bilingual AI hub in `be8b992`. The directory follows the hero; real shortcuts and article search work; compact laptop navigation is exposed; four game guides are bilingual with matching FAQ schema. Initial mobile-width script bytes fell about 16% in a local production comparison. Review of the hub release passed all 170 tests, full lint, TypeScript, SEO/prebuild checks, the Webpack build and local rendered-page audit. The latest Bing tag is deployed; a complete live hub-release audit and real-phone check remain recommended. No new Google Search Console action was taken during the Bing work; the last observed September 27 requests for `/tools/95`–`97` were pending.
 
 ## Completed
+- Completed EtlesAI's retirement across the generated catalogue, bilingual AI hub, health manifest and newsletter coverage; restored all prebuild gates and production compilation, and added a regression check for unknown AI-hub tool IDs.
 - Fixed English navbar overlap and brand-tagline wrapping by giving the header sufficient space and preventing its three layout groups from shrinking; preserved existing compact/mobile navigation and RTL behavior.
 - Tenth guide batch: Planets Explorer (4, pilanitlar — its canonical is planit.idirak.com), Resimger (22, Resim — the only image-converter repository) and Snake (45, robo-snake-arcade — Vercel project `yilan`). 75 tools carry a guide; `check:seo-pages` covers 74. Catalogue lines for 4, 22 and 45 now say what each tool does, and Makanim (67) is described as the dashboard design with sample data it is.
 - Owner follow-ups from batch 10: four catalogue tools are demos with fixed sample data, so they get no guide — Memory (43, Xatire: dates labelled "test data", nothing is saved), Kelgusi (59, future: a gallery of UI demo sections), Generate (60, idirak-generate: waits 3–7 s, then shows pre-made sample images and videos chosen by keyword; no model runs) and Makanim (67, smart-home: no device connection). Resim's canonical URL, sitemap and Open Graph fall back to resim.vercel.app; set `NEXT_PUBLIC_SITE_URL=https://resimger.idirak.com` in its Vercel project.
@@ -111,8 +114,7 @@ The discovery, search, game-guide and mobile-rendering improvements were committ
 - Investigate the previous default Turbopack build stall and remaining build warnings separately; Webpack builds complete.
 
 ## Known Issues
-- As of the October 4 navbar session, the catalogue has 98 records while `public/llms.txt`, newsletter test expectations and health totals still assume 99. Three existing unit tests fail; prebuild stops because a tool guide links to missing tool 14. These catalogue files were unchanged by the navbar fix. Full lint also still reports the existing article-page effect error, now at line 473.
-- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:459`; the PR #94 changed files pass lint. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1058 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
+- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:473`; the October 4 build-fix source files pass targeted lint. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1161 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
 - The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
@@ -1227,3 +1229,34 @@ Fix the English header's overlapping navigation/search controls and wrapped bran
 
 **Next**
 - Reconcile the existing catalogue/guide/generated-file inconsistencies and article lint error, then deploy and verify the navbar on `/en` and `/ug`.
+
+### 2026-10-04 — Repair Vercel generated-catalogue build failure
+
+**Goal**
+Explain and fix the Vercel build on `main` commit `f20c22a` stopping at `check:llms`.
+
+**Completed**
+- Confirmed that EtlesAI's removal left the active catalogue at 98 tools while the committed generated file still reported 99 overall and 16 AI tools. Its category order also no longer matched the generator.
+- Ran the existing `npm run generate:llms` workflow to update `public/llms.txt`; preserved the freshness check.
+- The production build then exposed a second retirement omission: `lib/uyghur-ai-hub.ts` still required tool 14. Removed that ID from the creative-tools group and adjusted both languages' summary to describe the remaining web-page and agent-workflow tools.
+- Removed the retired `atlas-ai` health entry and updated its totals to 98, preserving all other previews and their capture dates.
+- Replaced the newsletter's hard-coded 99-project expectation with checks that Rocket remains present and retired EtlesAI remains absent; the existing rotation test still verifies that every catalogue project is visited exactly once per cycle.
+- Added a regression test that validates all curated AI-hub tool IDs against the active catalogue, catching retirement omissions before page generation.
+- Verified all four prebuild gates: asset references, canonical SEO, generated catalogue freshness and social-card design version.
+
+**Files Changed**
+- `public/llms.txt`
+- `lib/uyghur-ai-hub.ts`
+- `public/project-health.json`
+- `scripts/newsletter-rotation.test.mjs`
+- `scripts/seo-content.test.mjs`
+- `PROGRESS.md`
+
+**Important Notes**
+- All 206 unit tests, targeted ESLint, `git diff --check`, all prebuild gates and `npm run build -- --webpack` pass. The build compiles, typechecks and generates 309 static pages successfully.
+- Production-server HTTP checks pass for `/uyghur-ai`, `/suniy-idrak` and `/llms.txt`: both hubs use the correct language, omit retired tool 14 and retain tools 81/71; the generated file serves the 98-tool count.
+- The existing article-page full-lint error and nonfatal workspace-root/redirect/Browserslist warnings remain outside this fix.
+- No deployment configuration was changed, and no commit/push/deployment was performed.
+
+**Next**
+- Commit/push these changes and verify the next Vercel deployment, especially `/en`, `/ug`, `/uyghur-ai` and `/suniy-idrak`.

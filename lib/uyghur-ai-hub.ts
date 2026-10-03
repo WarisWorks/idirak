@@ -73,10 +73,10 @@ const HUB_GROUPS: readonly {
     key: "create",
     title: { uy: "AI بىلەن ئىجاد قىلىش", en: "Create with AI" },
     summary: {
-      uy: "AI ئارقىلىق تور بەت، رەسىم ۋە ئاگېنت ئىش ئېقىمى قۇرۇڭ.",
-      en: "Build web pages, images, and agent workflows with AI.",
+      uy: "AI ئارقىلىق تور بەت ۋە ئاگېنت ئىش ئېقىمى قۇرۇڭ.",
+      en: "Build web pages and agent workflows with AI.",
     },
-    toolIds: [81, 14, 71],
+    toolIds: [81, 71],
   },
 ];
 

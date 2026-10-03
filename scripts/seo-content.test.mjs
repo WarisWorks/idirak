@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { loadTypeScript } from "./lib/load-typescript.mjs";
+import { readProjectCatalogue } from "./lib/project-data.mjs";
 
 const { getHomeFaq } = await loadTypeScript(new URL("../lib/home-faq.ts", import.meta.url));
 const { faqPageJsonLd, serializeJsonLd } = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
@@ -46,6 +48,18 @@ test("the Uyghur AI hub pages are a reciprocal language pair", () => {
   assert.equal(english.counterpart, UYGHUR_AI_HUB_PATHS.uy);
   assert.equal(uyghur.counterpart, UYGHUR_AI_HUB_PATHS.en);
   assert.deepEqual(fixedLanguageRoute("/uyghur-ai/"), english, "a trailing slash is the same page");
+});
+
+test("every curated Uyghur AI hub tool exists in the active catalogue", () => {
+  const source = readFileSync(new URL("../lib/uyghur-ai-hub.ts", import.meta.url), "utf8");
+  const groups = [...source.matchAll(/toolIds:\s*\[([\d,\s]+)\]/g)];
+  const ids = new Set(readProjectCatalogue().map((project) => project.id));
+  assert.ok(groups.length > 0, "the hub must have capability groups");
+  for (const [, list] of groups) {
+    for (const id of list.split(",").map((value) => value.trim()).filter(Boolean).map(Number)) {
+      assert.ok(ids.has(id), `Uyghur AI hub lists unknown tool ${id}`);
+    }
+  }
 });
 
 test("the learning hub pages are a reciprocal language pair", () => {
