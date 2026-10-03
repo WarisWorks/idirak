@@ -705,6 +705,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur for kids abroad",
     ],
   },
+  19: {
+    what: "چۆچەكلەر خەزىنىسى (چۆچەك) — بالىلار ئۈچۈن ئۇيغۇر خەلق چۆچەكلىرى ۋە ھېكايىلەر توپلىمى. چۆچەكلەرنى خەلق چۆچەكلىرى، ئەپەندى ھېكايىلىرى، ھايۋانلار ۋە ئۇخلاش ئالدىدا قاتارلىق تۈرلەر ۋە ياش بويىچە تاللاپ ئوقۇيالايسىز؛ سۈنئىي ئىدراك بىلەن يېڭى چۆچەك يازىدىغان قورالىمۇ بار.",
+    why: "چۆچەك ئاڭلاش ۋە ئوقۇش بالىلارنىڭ ئانا تىلىنى بېيىتىدۇ ۋە مەدەنىيىتىمىزنى ئەۋلادتىن ئەۋلادقا يەتكۈزىدۇ. خەلق چۆچەكلىرىنى بىر يەرگە توپلاش ئاتا-ئانىلارنىڭ كەچتە ئوقۇپ بېرىشىنى ئاسانلاشتۇرىدۇ.",
+    how: "چۆچەكلەر بېتىدە تۈر ياكى ياش بويىچە چۆچەك تاللاپ ئوقۇڭ؛ ياقتۇرغان چۆچەككە باھا بېرىپ ئىنكاس قالدۇرالايسىز. باش بەتتىكى چۆچەك يازغۇچتا ھېكايە تۈرى ۋە پېرسوناژلارنى تاللاپ، سۈنئىي ئىدراك ئارقىلىق يېڭى چۆچەك يازدۇرالايسىز؛ بۇنىڭ ئۈچۈن ئۆزىڭىزنىڭ OpenAI، xAI ياكى Anthropic API ئاچقۇچى كېرەك.",
+    who: "بالىلار، ئاتا-ئانىلار، ئوقۇتقۇچىلار ۋە ئۇيغۇرچە چۆچەك يېزىشقا قىزىققانلار.",
+    steps: [
+      "چۆچەكلەر بېتىدىن تۈر ياكى ياش بويىچە بىر چۆچەك تاللاڭ.",
+      "چۆچەكنى ئوقۇپ، ياقتۇرسىڭىز باھا بېرىڭ.",
+      "يېڭى چۆچەك يازدۇرماقچى بولسىڭىز، باش بەتتىكى چۆچەك يازغۇچتا ھېكايە تۈرى ۋە پېرسوناژلارنى تاللاڭ.",
+      "يېزىلغان چۆچەكنى ساقلاڭ، چۈشۈرۈڭ ياكى بېسىپ چىقىرىڭ.",
+    ],
+    faq: [
+      {
+        question: "سۈنئىي ئىدراك چۆچەك يازغۇچ ھەقسىزمۇ؟",
+        answer:
+          "قورالنىڭ ئۆزى ھەقسىز، ئەمما ئۇ ئۆزىڭىزنىڭ OpenAI، xAI ياكى Anthropic API ئاچقۇچى بىلەن ئىشلەيدۇ، يېزىش ھەققىنى شۇ مۇلازىمەت ھېسابلايدۇ. ئاچقۇچىڭىز پەقەت تور كۆرگۈچىڭىزدە ساقلىنىدۇ.",
+      },
+      {
+        question: "يازدۇرغان چۆچەكلىرىم ۋە ئىنكاسلىرىم قەيەردە ساقلىنىدۇ؟",
+        answer:
+          "ساقلانغان چۆچەكلەر، باھا ۋە ئىنكاسلار تور كۆرگۈچىڭىزنىڭ ئۆزىدە ساقلىنىدۇ، شۇڭا باشقىلارغا كۆرۈنمەيدۇ.",
+      },
+    ],
+    en: {
+      what: "Fairy Tale Treasury (Chöchek) is a collection of Uyghur folk tales and stories for children. Pick tales by category — such as folk tales, Ependi stories, animals and bedtime — or by age, and there is also an AI tool for writing new tales.",
+      why: "Hearing and reading tales enriches children's mother tongue and carries the culture from one generation to the next. Having the folk tales in one place makes bedtime reading easier for parents.",
+      how: "On the stories page, choose a tale by category or age and read it; you can rate the tales you like and leave a comment. In the tale writer on the home page, choose a story type and characters and let AI write a new tale — this needs your own OpenAI, xAI or Anthropic API key.",
+      who: "Children, parents, teachers and anyone interested in writing tales in Uyghur.",
+      steps: [
+        "Choose a tale by category or age on the stories page.",
+        "Read the tale and rate it if you like it.",
+        "To have a new tale written, choose a story type and characters in the tale writer on the home page.",
+        "Save, download or print the tale that was written.",
+      ],
+      faq: [
+        {
+          question: "Is the AI tale writer free?",
+          answer:
+            "The tool itself is free, but it runs on your own OpenAI, xAI or Anthropic API key, and that service charges for the writing. Your key is stored only in your browser.",
+        },
+        {
+          question: "Where are my tales and comments stored?",
+          answer:
+            "Saved tales, ratings and comments are kept in your own browser, so other people don't see them.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر چۆچەكلىرى",
+      "بالىلار چۆچىكى",
+      "Uyghur chöchekliri",
+      "Uyghur folk tales",
+      "Uyghur stories for kids",
+    ],
+  },
   21: {
     what: "كىرىم-چىقىم باشقۇرۇش (مالىيە) — كىرىم، چىقىم ۋە ئايلىق بۇدجېتىڭىزنى ئۇيغۇرچە خاتىرىلەپ نازارەت قىلىدىغان شەخسىي مالىيە قورالى. پۈتۈن كۆرۈنمە يۈزى ئوڭدىن سولغا ئوقۇلىدىغان قىلىپ لايىھەلەنگەن.",
     why: "پۇلنىڭ قەيەرگە كېتىۋاتقانلىقىنى بىلمىسە، تېجەش ۋە پىلان تۈزۈش تەس. ئانا تىلدا خاتىرىلەش بۇنى ھەر كۈنلۈك ئادەتكە ئايلاندۇرۇشنى ئاسانلاشتۇرىدۇ.",
@@ -1228,6 +1283,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "ئۇيغۇرچە خىمىيە",
       "Uyghurche ilim-pen",
       "Uyghur science learning",
+    ],
+  },
+  34: {
+    what: "بالىلار (تىلىم ناخشا ۋە شېئىرلىرى) — بالىلار ئۈچۈن ئۇيغۇرچە ناخشا ۋە شېئىرلار توپلىمى. «كېپىنەك»، «خوراز نېمە دەيدۇ؟» ۋە «ئانام» قاتارلىق ناخشا ۋە شېئىرلارنىڭ تېكىستىنى ئوقۇيالايسىز.",
+    why: "ناخشا ۋە شېئىر بالىلارغا سۆز ۋە ئاھاڭنى ئاسان ئېسىدە قالدۇرىدۇ. ئانا تىلدىكى بالىلار ناخشىلىرىنىڭ تېكىستىنى بىر يەرگە توپلاش، ئائىلىدە بىللە ئوقۇش ۋە ئېيتىشنى ئاسانلاشتۇرىدۇ.",
+    how: "ناخشىلار ياكى شېئىرلار بېتىنى ئېچىپ، بىرىنى تاللاڭ؛ تولۇق تېكىستى ئېچىلىدۇ. تۈرلەر بېتىدىن تېمىسى بويىچە كۆرۈشكىمۇ بولىدۇ.",
+    who: "كىچىك بالىلار، ئاتا-ئانىلار، يەسلى ۋە باشلانغۇچ مەكتەپ ئوقۇتقۇچىلىرى.",
+    steps: [
+      "ناخشىلار ياكى شېئىرلار بېتىنى تاللاڭ.",
+      "بىر ناخشا ياكى شېئىرنى ئېچىپ تېكىستىنى ئوقۇڭ.",
+      "بالىڭىز بىلەن بىللە ئوقۇپ، يادلاشقا ياردەم بېرىڭ.",
+      "تۈرلەر بېتىدىن باشقا تېمىلارنى كۆرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "ناخشىلارنىڭ ئاۋازى بارمۇ؟",
+        answer:
+          "ھازىرچە يوق؛ ناخشا ۋە شېئىرلارنىڭ تېكىستى بېرىلگەن.",
+      },
+      {
+        question: "قانچە ناخشا ۋە شېئىر بار؟",
+        answer:
+          "ھازىرچە ئالتە ناخشا ۋە ئالتە شېئىر بار.",
+      },
+    ],
+    en: {
+      what: "Children (Tilim Songs & Poems) is a collection of Uyghur songs and poems for children. Read the words of songs and poems such as \"Butterfly\", \"What does the rooster say?\" and \"My mother\".",
+      why: "Songs and poems help children remember words and rhythm easily. Having the words of children's songs in the mother tongue in one place makes reading and singing together at home easier.",
+      how: "Open the songs or poems page and choose one to see its full text. You can also browse by theme on the categories page.",
+      who: "Young children, parents, and kindergarten and primary-school teachers.",
+      steps: [
+        "Choose the songs page or the poems page.",
+        "Open a song or poem and read its words.",
+        "Read it together with your child and help them learn it by heart.",
+        "Browse other themes on the categories page.",
+      ],
+      faq: [
+        {
+          question: "Do the songs have audio?",
+          answer:
+            "Not yet; the words of the songs and poems are provided.",
+        },
+        {
+          question: "How many songs and poems are there?",
+          answer:
+            "For now there are six songs and six poems.",
+        },
+      ],
+    },
+    keywords: [
+      "بالىلار ناخشىلىرى",
+      "بالىلار شېئىرلىرى",
+      "Uyghur children's songs",
+      "Uyghur poems for kids",
     ],
   },
   35: {
@@ -2063,6 +2172,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Markdown يېزىش",
       "Uyghurche xatire",
       "distraction-free writing app",
+    ],
+  },
+  62: {
+    what: "يازغۇچىلار — ئۇيغۇر يازغۇچى، شائىر ۋە ئالىملىرىنىڭ رەقەملىك ئارخىپى. ئابدۇرېھىم ئۆتكۈر، زوردۇن سابىر، زۇنۇن قادىر ۋە پەرھات تۇرسۇن قاتارلىق 20 ئەدىبنىڭ رەسىمى، تەرجىمىھالى ۋە ئەسەرلىرى بار.",
+    why: "ئىنتېرنېتتە ئۇيغۇر ئەدىبلىرىنىڭ رەسىملىرى كۆپىنچە كونا ۋە غۇۋا، ئۇچۇرلىرى تارقاق. بۇ ئارخىپ ئۇلارنى بىر يەرگە توپلاپ، ئەدەبىياتىمىزنى كېيىنكى ئەۋلادلارغا تونۇشتۇرىدۇ.",
+    how: "ئىسىم بويىچە ئۇيغۇرچە ياكى ئىنگلىزچە ئىزدەڭ، ياكى شائىر، رومانچى، ئالىم، دراماتورگ ۋە مۇخبىر قاتارلىق تۈرلەر بويىچە سۈزۈڭ. بىر ئەدىبنى چەكسىڭىز، تەرجىمىھالى ۋە ئەسەرلىرى ئېچىلىدۇ.",
+    who: "ئۇيغۇر ئەدەبىياتىغا قىزىققانلار، ئوقۇغۇچى، ئوقۇتقۇچى ۋە تەتقىقاتچىلار.",
+    steps: [
+      "ئەدىبنى ئىسمى بىلەن ئۇيغۇرچە ياكى ئىنگلىزچە ئىزدەڭ.",
+      "شائىر، رومانچى ياكى ئالىم قاتارلىق تۈرلەر بويىچە سۈزۈڭ.",
+      "ئەدىبنىڭ كارتىسىنى چېكىپ تەرجىمىھالى ۋە ئەسەرلىرىنى ئوقۇڭ.",
+      "تەتقىقاتتا ئىشلەتمەكچى بولغان ئۇچۇرلارنى باشقا مەنبەلەر بىلەن سېلىشتۇرۇڭ.",
+    ],
+    faq: [
+      {
+        question: "رەسىملەر ئەسلى سۈرەتمۇ؟",
+        answer:
+          "رەسىملەر كونا، غۇۋا سۈرەتلەردىن سۈنئىي ئىدراك ئارقىلىق ئېنىقلاشتۇرۇلۇپ ئەسلىگە كەلتۈرۈلگەن؛ بېكەت بۇنى ئوچۇق ئەسكەرتىدۇ.",
+      },
+      {
+        question: "تەرجىمىھاللار قايسى تىلدا؟",
+        answer:
+          "ئەدىبلەرنىڭ ئىسمى ئۇيغۇرچە ۋە ئىنگلىزچە، تەرجىمىھالى ۋە ئەسەرلىرى ئىنگلىزچە يېزىلغان.",
+      },
+    ],
+    en: {
+      what: "Writers is a digital archive of Uyghur writers, poets and scholars. It has portraits, biographies and works of 20 figures, including Abdurehim Ötkür, Zordun Sabir, Zunun Qadir and Perhat Tursun.",
+      why: "Online, portraits of Uyghur writers are often old and blurry, and information about them is scattered. This archive brings them together and introduces Uyghur literature to the next generation.",
+      how: "Search by name in Uyghur or English, or filter by role — poet, novelist, scholar, playwright or journalist. Select a writer to open their biography and works.",
+      who: "Anyone interested in Uyghur literature, students, teachers and researchers.",
+      steps: [
+        "Search for a writer by name in Uyghur or English.",
+        "Filter by role, such as poet, novelist or scholar.",
+        "Select a writer's card to read their biography and works.",
+        "Check anything you plan to use in research against other sources.",
+      ],
+      faq: [
+        {
+          question: "Are the portraits original photographs?",
+          answer:
+            "The portraits were restored from old, blurry photographs using AI, and the site says so openly.",
+        },
+        {
+          question: "What language are the biographies in?",
+          answer:
+            "Names are given in Uyghur and English; the biographies and lists of works are in English.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر يازغۇچىلار",
+      "ئۇيغۇر شائىرلىرى",
+      "Uyghur yazghuchilar",
+      "Uyghur writers",
+      "Uyghur literature",
     ],
   },
   63: {

@@ -477,7 +477,7 @@ export const tools: Tool[] = [
   {
     id: 19,
     name: { uy: "چۆچەكلەر خەزىنىسى", en: "Fairy Tale Treasury" },
-    description: { uy: "سۈنئىي ئىدراك ئىشلىتىپ چۆچەك يېزىڭ", en: "Write stories with AI assistance." },
+    description: { uy: "بالىلار ئۈچۈن ئۇيغۇر خەلق چۆچەكلىرى ۋە سۈنئىي ئىدراك چۆچەك يازغۇچ", en: "Uyghur folk tales for children, plus an AI tale writer that uses your own API key." },
     url: "https://chochek.tilim.net/",
     icon: BookMarked,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
