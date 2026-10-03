@@ -11,6 +11,11 @@ import { useLanguage } from "@/lib/i18n/context";
 import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 import type { ArticleBlock } from "@/lib/articles/content";
 import type { ArticleFaqEntry } from "@/lib/articles/faq";
+import {
+  glossarySlug,
+  linkGlossaryText,
+  type GlossaryTerm,
+} from "@/lib/articles/glossary";
 
 interface RelatedTool {
   id: number;
@@ -35,7 +40,47 @@ const iconMap: Record<string, LucideIcon> = {
   globe: Globe, smartphone: Smartphone, database: Database, shield: Shield, zap: Zap,
 };
 
-function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
+function RichText({
+  text,
+  terms,
+  seen,
+}: {
+  text: string;
+  terms: GlossaryTerm[];
+  seen: Set<string>;
+}) {
+  const parts = linkGlossaryText(text, terms, seen);
+  return (
+    <>
+      {parts.map((part, index) =>
+        part.kind === "text" ? (
+          <span key={index}>{part.text}</span>
+        ) : (
+          <Link
+            key={index}
+            href={`/articles/uyghur-ai-glossary#${part.id}`}
+            title={part.hint}
+            className="underline decoration-color-1/50 underline-offset-4 transition-colors hover:text-color-1"
+          >
+            {part.text}
+          </Link>
+        ),
+      )}
+    </>
+  );
+}
+
+function ArticleBody({
+  blocks,
+  terms,
+  seen,
+  glossary,
+}: {
+  blocks: ArticleBlock[];
+  terms: GlossaryTerm[];
+  seen: Set<string>;
+  glossary: boolean;
+}) {
   return (
     <article lang="ug" dir="rtl" className="mx-auto max-w-4xl space-y-6 text-n-2">
       {blocks.map((block, index) => {
@@ -44,7 +89,7 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
           const Heading = block.level === 1 ? "h2" : block.level === 2 ? "h2" : "h3";
           return (
             <Heading key={key} className={Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}>
-              {block.text}
+              <RichText text={block.text} terms={terms} seen={seen} />
             </Heading>
           );
         }
@@ -79,7 +124,9 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                 className="h-auto w-full"
                 sizes="(min-width: 1024px) 56rem, 100vw"
               />
-              <figcaption className="px-4 py-3 text-sm leading-6 text-n-4">{block.alt}</figcaption>
+              <figcaption className="px-4 py-3 text-sm leading-6 text-n-4">
+                <RichText text={block.alt} terms={terms} seen={seen} />
+              </figcaption>
             </figure>
           );
         }
@@ -87,13 +134,18 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
           return (
             <div key={key} className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-n-1/10">
               <table className="w-full min-w-[32rem] border-collapse text-sm sm:min-w-[36rem]">
-                <tbody>{block.rows.map((row, rowIndex) => (
-                  <tr key={rowIndex} className="border-b border-n-1/10 last:border-0">
+                <tbody>{block.rows.map((row, rowIndex) => {
+                  const rowId = glossary && rowIndex > 0 ? glossarySlug(row[0] ?? "") : "";
+                  return (
+                  <tr key={rowIndex} id={rowId || undefined} className={`border-b border-n-1/10 last:border-0 ${rowId ? "scroll-mt-28 target:bg-color-1/10" : ""}`}>
                     {row.map((cell, cellIndex) => (
-                      <td key={cellIndex} className={`px-4 py-3 align-top leading-6 ${rowIndex === 0 ? "bg-n-1/[0.06] font-semibold text-n-1" : "text-n-3"}`}>{cell}</td>
+                      <td key={cellIndex} className={`px-4 py-3 align-top leading-6 ${rowIndex === 0 ? "bg-n-1/[0.06] font-semibold text-n-1" : "text-n-3"}`}>
+                        {glossary ? cell : <RichText text={cell} terms={terms} seen={seen} />}
+                      </td>
                     ))}
                   </tr>
-                ))}</tbody>
+                  );
+                })}</tbody>
               </table>
             </div>
           );
@@ -102,11 +154,11 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
           return (
             <div key={key} className="flex gap-3 rounded-xl border border-n-1/[0.06] bg-n-1/[0.025] px-4 py-3 leading-7">
               <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-color-1" />
-              <p>{block.text}</p>
+              <p><RichText text={block.text} terms={terms} seen={seen} /></p>
             </div>
           );
         }
-        return <p key={key} className="text-base leading-8 text-n-3 sm:text-lg">{block.text}</p>;
+        return <p key={key} className="text-base leading-8 text-n-3 sm:text-lg"><RichText text={block.text} terms={terms} seen={seen} /></p>;
       })}
     </article>
   );
@@ -118,15 +170,19 @@ export default function ArticleView({
   blocks,
   faq = [],
   relatedTools = [],
+  glossaryTerms = [],
 }: {
   article: ArticleData;
   related: ArticleData[];
   blocks: ArticleBlock[];
   faq?: ArticleFaqEntry[];
   relatedTools?: RelatedTool[];
+  glossaryTerms?: GlossaryTerm[];
 }) {
   const { language, dir } = useLanguage();
   const Icon = iconMap[article.icon] ?? Cloud;
+  const seen = new Set<string>();
+  const isGlossary = article.id === "uyghur-ai-glossary";
   const copy = {
     back: language === "uy" ? "ماقالىلەر" : "Articles",
     related: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
@@ -170,7 +226,7 @@ export default function ArticleView({
       </header>
 
       <section className="container py-10 sm:py-16" aria-label="Article content">
-        {blocks.length ? <ArticleBody blocks={blocks} /> : <p className="text-center text-n-3">{copy.empty}</p>}
+        {blocks.length ? <ArticleBody blocks={blocks} terms={glossaryTerms} seen={seen} glossary={isGlossary} /> : <p className="text-center text-n-3">{copy.empty}</p>}
       </section>
 
       {faq.length > 0 && (
@@ -180,8 +236,8 @@ export default function ArticleView({
             <dl className="mt-6 space-y-4">
               {faq.map((entry) => (
                 <div key={entry.question} className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4">
-                  <dt className="text-lg font-semibold text-n-1">{entry.question}</dt>
-                  <dd className="mt-2 text-base leading-8 text-n-3">{entry.answer}</dd>
+                  <dt className="text-lg font-semibold text-n-1"><RichText text={entry.question} terms={glossaryTerms} seen={seen} /></dt>
+                  <dd className="mt-2 text-base leading-8 text-n-3"><RichText text={entry.answer} terms={glossaryTerms} seen={seen} /></dd>
                 </div>
               ))}
             </dl>

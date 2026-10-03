@@ -15,6 +15,7 @@ import {
 import ArticleView from "./ArticleView";
 import { articleContent } from "@/lib/articles/content";
 import { articleFaq } from "@/lib/articles/faq";
+import { glossaryTermsFrom } from "@/lib/articles/glossary";
 import { toolsForArticle } from "@/lib/tools/related";
 
 interface ArticleData {
@@ -243,6 +244,7 @@ export default async function ArticlePage({ params }: Props) {
             blocks={articleContent[article.id] ?? []}
             faq={faq}
             relatedTools={relatedTools}
+            glossaryTerms={glossaryTermsFrom(articleContent["uyghur-ai-glossary"] ?? [])}
           />
         </main>
         <Footer />
