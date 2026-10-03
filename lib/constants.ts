@@ -436,14 +436,6 @@ export const tools: Tool[] = [
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
   },
   {
-    id: 14,
-    name: { uy: "ئەتلەس AI", en: "Atlas AI" },
-    description: { uy: "AI ئارقىلىق رەسىم ياساش قورالى", en: "Generate images with AI." },
-    url: "https://etlesai.vercel.app/",
-    icon: ImageIcon,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
-  },
-  {
     id: 15,
     name: { uy: "ئۇيغۇر ئالىم", en: "Uyghur Scholar" },
     description: { uy: "ئۇيغۇر ئالىم، شائىر ۋە تارىخچىلىرىنىڭ رەسىملىرى ۋە تەرجىمىھالى", en: "Portraits and biographies of Uyghur scholars, poets and historians." },
