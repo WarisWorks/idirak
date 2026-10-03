@@ -142,6 +142,7 @@ export function parseTools(onError) {
         rawUrl,
         uyghurName: localized(nameProperty, "uy"),
         description: localized(descriptionProperty, "en"),
+        uyghurDescription: localized(descriptionProperty, "uy"),
         categoryKey,
         categoryLabel,
         categoryLabelUy,

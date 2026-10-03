@@ -57,7 +57,7 @@
 - [Wisdom Treasury](https://hekimet.idirak.com/) (ھېكىمەت خەزىنىسى) — Collection of proverbs and sayings.
 - [KeyDrill](https://konupka.idirak.com/) (كونۇپكا - قول كۆندۈرۈش) — Uyghur typing practice utility.
 - [Tilim](https://www.tilim.net/) (تىلىم) — Uyghur learning platform (in progress).
-- [Fairy Tale Treasury](https://chochek.tilim.net/) (چۆچەكلەر خەزىنىسى) — Write stories with AI assistance.
+- [Fairy Tale Treasury](https://chochek.tilim.net/) (چۆچەكلەر خەزىنىسى) — Uyghur folk tales for children, plus an AI tale writer that uses your own API key.
 - [Learn Uyghur](https://ogen.idirak.com/) (ئۇيغۇر تىلى ئۆگىنىش) — Learn Uyghur through other languages.
 - [Science Hub](https://ilimpen.tilim.net/) (ئىلمپەن) — Uyghur science learning hub.
 - [Children](https://sheir.tilim.net/) (بالىلار) — Poems, songs, and games for kids.
