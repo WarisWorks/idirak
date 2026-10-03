@@ -105,7 +105,7 @@ export default function ProjectGrid({ projects }: ProjectGridProps) {
               <Link
                 href={tool.directoryPath}
                 prefetch={false}
-                className="absolute bottom-[1.1rem] end-[1.1rem] rounded text-xs font-semibold text-n-3 underline-offset-4 hover:text-color-1 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-color-1"
+                className="absolute bottom-[0.85rem] end-[0.75rem] inline-flex min-h-6 items-center rounded px-1.5 text-xs font-semibold text-n-3 underline-offset-4 hover:text-color-1 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-color-1"
               >
                 {content.details}
                 <span className="sr-only">: {tool.name[language]}</span>

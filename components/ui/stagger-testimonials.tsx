@@ -361,7 +361,7 @@ export function StaggerTestimonials({
           )}
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center">
           {testimonials.map((item) => (
             <button
               key={item.id}
