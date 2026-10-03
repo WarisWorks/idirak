@@ -2,6 +2,7 @@ export type ArticleBlock =
   | { type: "heading"; text: string; level?: number }
   | { type: "paragraph"; text: string }
   | { type: "code"; text: string }
+  | { type: "image"; src: string; alt: string }
   | { type: "list-item"; text: string }
   | { type: "table"; rows: string[][] };
 
@@ -20326,6 +20327,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "level": 2
     },
     {
+      "type": "image",
+      "src": "/articles/images/llm-wiki-rag-vs-wiki.webp",
+      "alt": "سول تەرەپ RAG: جاۋاب يېزىلىپ تاشلىنىدۇ. ئوڭ تەرەپ LLM Wiki: ئوخشاش مەنبە ئۇلانغان بەتلەرگە يىغىلىدۇ."
+    },
+    {
       "type": "paragraph",
       "text": "RAG (Retrieval-Augmented Generation) — سوئال كەلگەندە ھۆججەت پارچىلىرىنى ئىزدەپ، شۇ پارچىلاردىن جاۋاب يېزىش. جاۋاب بىر ئابداندىلا تۇرسا بۇ يول كۈچلۈك. مەسىلەن: «بۇ توختامنىڭ 4-ماددىسى نېمە دەيدۇ؟»"
     },
@@ -20338,6 +20344,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "LLM Wiki خىراجەتنى سوئال ۋاقتىدىن مەنبە كىرگەن ۋاقىتقا يۆتكەيدۇ. مودېل بىر مەنبە ئۈستىدە ئالدىراپ جاۋاب بېرىشنىڭ ئورنىغا، ئويلىنىشقا ۋاقىت ئېلىپ، خۇلاسە، ئۇلانما ۋە زىددىيەتنى بەتكە يېزىپ قويىدۇ."
     },
     {
+      "type": "paragraph",
+      "text": "ئىككى يولنىڭ قىسقا كود شەكلى. RAG ھەر سوئالدا قايتا ئىزدەيدۇ. ۋىكى بولسا مەنبە كىرگەندە بەتنى يېڭىلايدۇ، سوئال كەلگەندە شۇ بەتنى ئوقۇيدۇ."
+    },
+    {
+      "type": "code",
+      "text": "# RAG — ھەر سوئالدا نۆلدىن\ndef answer_rag(question, files):\n    chunks = search(files, question)      # پارچە تېپىلىدۇ\n    answer = model.write(question, chunks)  # جاۋاب يېزىلىدۇ\n    return answer                         # خۇلاسە ساقلىنىمايدۇ\n\n# LLM Wiki — بىر قېتىم يېزىلىدۇ، سوئالدا ئوقۇلىدۇ\ndef ingest(source, wiki):\n    notes = model.read(source)\n    wiki.update_pages(notes)              # بەت، ئۇلانما، زىددىيەت\n    wiki.log(source)\n\ndef answer_wiki(question, wiki):\n    pages = wiki.relevant(question)\n    return model.write(question, pages)   # خۇلاسە ئاللىبۇرۇن بەتتە\n"
+    },
+    {
       "type": "heading",
       "text": "ئۈچ قاتلام",
       "level": 2
@@ -20345,6 +20359,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     {
       "type": "paragraph",
       "text": "قۇرۇلما ئاددىي. ئۈچ قاتلام بىر-بىرىگە ئارىلاشمايدۇ."
+    },
+    {
+      "type": "image",
+      "src": "/articles/images/llm-wiki-layers.webp",
+      "alt": "ئاستىدا خام مەنبە (RAW)، ئوتتۇرىدا مودېل يازىدىغان ۋىكى (WIKI)، ئۈستىدە قائىدە كارتىسى (SCHEMA)."
     },
     {
       "type": "heading",
@@ -20375,6 +20394,48 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
+      "text": "قىسقۇچنى شۇنداق ئېچىڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تۆۋەندىكى بۇيرۇق تۇنجى قۇرۇلمىنى ھازىرلاپ بېرىدۇ. sources خام مەنبە، wiki مودېل يازىدىغان جاي، AGENTS.md قائىدە."
+    },
+    {
+      "type": "code",
+      "text": "mkdir -p sources wiki/concepts wiki/entities wiki/sources\nprintf '%s\\n' '# ۋىكى قائىدىسى' > AGENTS.md\nprintf '%s\\n' '# كاتالوگ' > wiki/index.md\nprintf '%s\\n' '# خاتىرە' > wiki/log.md\ngit init\n"
+    },
+    {
+      "type": "paragraph",
+      "text": "قېلىپ قىسقا بولسۇن، ئەمما چەكلىمىسى ئېنىق بولسۇن. تۆۋەندىكىسى AGENTS.md نىڭ ئىشلىتىشكە بولىدىغان باشلىنىشى:"
+    },
+    {
+      "type": "code",
+      "text": "# ۋىكى قائىدىسى\n\n## تىل\nخۇلاسە ئۇيغۇرچە يېزىلىدۇ.\nئاتالغۇ تۇنجى قېتىمدا «سىڭدۈرۈش (embedding)» شەكلىدە بولسۇن.\n\n## قاتلام\n- sources/ نى ھەرگىز ئۆزگەرتمە ۋە ئۆچۈرمە.\n- پەقەت wiki/ ئىچىگە ياز.\n- ھەر دەۋانىڭ ئاخىرىدا مەنبە ئۇلانمىسى بولسۇن: [[sources/...]]\n\n## كىرگۈزۈش\n1. مەنبەنى ئوقۇ. يېزىشتىن بۇرۇن تەگ قىلىدىغان بەتلەرنى تىزىپ بەر.\n2. wiki/sources/ دا خۇلاسە بەت ئاچ.\n3. تىلغا ئېلىنغان كىشى ۋە چۈشەنچە بەتلىرىنى يېڭىلا.\n4. كونا دەۋا بىلەن زىت كەلسە، كونىسىنى ئۆچۈرمە — زىددىيەت دەپ بەلگە قوي.\n5. wiki/index.md ۋە wiki/log.md غا بىر قۇر قوش.\n"
+    },
+    {
+      "type": "heading",
+      "text": "بىر بەت قانداق كۆرۈنىدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "چۈشەنچە بېتى ئادەتتىكى markdown. بېشىدىكى YAML مەنبە سانى ۋە چېسلانى ساقلايدۇ. [[...]] ئىچىدىكىسى ۋىكى ئىچىدىكى ئۇلانما."
+    },
+    {
+      "type": "code",
+      "text": "---\ntitle: RAG\ntype: concept\nupdated: 2026-10-03\nsources: 2\n---\n\n# RAG\n\nRAG — سوئال كەلگەندە ھۆججەت پارچىسىنى ئىزدەپ جاۋاب يېزىش.\nجاۋاب بىر ئابداندىلا تۇرسا كۈچلۈك. بىر نەچچە ھۆججەتنىڭ\nمۇناسىۋىتىدە تۇرسا، خۇلاسە ساقلىنىپ قالمايدۇ.\n\nبۇ ۋىكىنىڭ ئۆزى RAG ئەمەس. سېلىشتۇرما: [[concepts/llm-wiki]].\n\nمەنبە: [[sources/2026-04-karpathy-gist]]\n"
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭى مەنبە كونا دەۋانى زىت قويسا، كونا جۈملىنى جىم ئۆچۈرمەسلىك كېرەك. ئۆزگىرىش كۆرۈنسۇن:"
+    },
+    {
+      "type": "code",
+      "text": "- RAG ھەمىشە LLM Wiki دىن ياخشى.\n+ RAG بىر ئابزاننى تېپىشقا ياخشى. سىنتېزگە LLM Wiki ياخشى.\n+ زىددىيەت: [[sources/2026-09-notes]] بىلەن [[sources/2026-04-karpathy-gist]] بىر-بىرىگە زىت.\n"
+    },
+    {
+      "type": "heading",
       "text": "index.md ۋە log.md",
       "level": 2
     },
@@ -20383,13 +20444,26 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "ۋىكى ئىچىدە ئىككى ھۆججەت كىتاب ساقلايدۇ. index.md — مەزمۇن كاتالوگى. ھەر بەتنىڭ ئۇلانمىسى، بىر قۇرلۇق خۇلاسىسى ۋە قىسقا مېتا ئۇچۇرى (چېسلا، مەنبە سانى) بار. مودېل ۋىكىنىڭ ئىچىدە ئىزدىگەندە ئالدى بىلەن شۇنى ئوقۇيدۇ."
     },
     {
+      "type": "code",
+      "text": "# كاتالوگ\n\n## چۈشەنچە\n- [[concepts/rag]] — سوئال ۋاقتىدا پارچە ئىزدەش. مەنبە: 2\n- [[concepts/llm-wiki]] — بىلىمنى بەتكە يىغىش. مەنبە: 1\n\n## مەنبە\n- [[sources/2026-04-karpathy-gist]] — Karpathy نىڭ llm-wiki.md خۇلاسىسى. 2026-04-04\n"
+    },
+    {
       "type": "paragraph",
-      "text": "log.md — ۋاقىت تەرتىپى بويىچە قوشۇلىدىغان خاتىرە. قايسى مەنبە قاچان كىرگۈزۈلدى، قايسى سوئال سوراپ جاۋاب ۋىكىگە قايتۇرۇلدى، قاچان تەكشۈرۈش ئۆتتى. ئۆچۈرۈلمەيدۇ، پەقەت ئاستىغا قوشۇلىدۇ. شۇنىڭ بىلەن «بۇ بەت نېمە ئۈچۈن ئۆزگەردى؟» دېگەن سوئالغا جاۋاب بار."
+      "text": "log.md — ۋاقىت تەرتىپى بويىچە قوشۇلىدىغان خاتىرە. قايسى مەنبە قاچان كىرگۈزۈلدى، قايسى سوئال سوراپ جاۋاب ۋىكىگە قايتۇرۇلدى، قاچان تەكشۈرۈش ئۆتتى. ئۆچۈرۈلمەيدۇ، پەقەت ئاستىغا قوشۇلىدۇ."
+    },
+    {
+      "type": "code",
+      "text": "## [2026-10-03] ingest | karpathy-gist\nخۇلاسە بەت ئاچىلدى. concepts/llm-wiki يېڭىلاندى. زىددىيەت يوق.\n\n## [2026-10-03] query | RAG بىلەن پەرقى\nجاۋاب comparisons/rag-vs-wiki غا قايتۇرۇلدى.\n"
     },
     {
       "type": "heading",
       "text": "ئۈچ مەشغۇلات",
       "level": 2
+    },
+    {
+      "type": "image",
+      "src": "/articles/images/llm-wiki-operations.webp",
+      "alt": "ئۈچ مەشغۇلات بىر يۈرۈش: كىرگۈزۈش (INGEST)، سوراش (QUERY)، تەكشۈرۈش (LINT)."
     },
     {
       "type": "table",
@@ -20418,7 +20492,28 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بىر مەنبە بىرلا بەتكە تەگمەيدۇ. خۇلاسىدىن باشقا، شۇ مەنبە تىلغا ئالغان كىشى، ئورگان ۋە چۈشەنچە بەتلىرىمۇ يېڭىلىنىدۇ. Karpathy نىڭ چۈشەندۈرۈشىدە بىر مەنبە 10–15 بەتنى تەگ قىلىشى مۇمكىن. شۇڭا دەسلەپتە بىر-بىرلەپ، كۆزىڭىز يېتىپ تۇرۇپ كىرگۈزۈش ئەقىلگە مۇۋاپىق. كۆنۈپ قالغاندىن كېيىن بىر تۈركۈم قىلىپ كىرگۈزسىڭىز بولىدۇ."
+      "text": "كىرگۈزۈشنى بۇيرۇق شەكلىدە agent قا چاپلىسىڭىز بولىدۇ. تىل ئۇيغۇرچە، چەكلىمە ئېنىق:"
+    },
+    {
+      "type": "code",
+      "text": "sources/2026-04-karpathy-gist.md نى كىرگۈز.\nخام قىسقۇچقا يازما.\nwiki/sources/ دا خۇلاسە ئاچ.\nتىلغا ئالغان چۈشەنچە بەتلىرىنى يېڭىلا.\nھەر دەۋانىڭ يېنىدا مەنبە ئۇلانمىسى بولسۇن.\nindex.md ۋە log.md غا بىر قۇر قوش.\nيېزىشتىن بۇرۇن تەگ قىلىدىغان بەتلەرنىڭ تىزىملىكىنى ماڭا كۆرسەت.\n"
+    },
+    {
+      "type": "paragraph",
+      "text": "بىر مەنبە بىرلا بەتكە تەگمەيدۇ. خۇلاسىدىن باشقا، شۇ مەنبە تىلغا ئالغان كىشى، ئورگان ۋە چۈشەنچە بەتلىرىمۇ يېڭىلىنىدۇ. Karpathy نىڭ چۈشەندۈرۈشىدە بىر مەنبە 10–15 بەتنى تەگ قىلىشى مۇمكىن. شۇڭا دەسلەپتە بىر-بىرلەپ، كۆزىڭىز يېتىپ تۇرۇپ كىرگۈزۈش ئەقىلگە مۇۋاپىق."
+    },
+    {
+      "type": "heading",
+      "text": "تەكشۈرۈشنى كود بىلەن قىلىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "lint نى ھەمىشە مودېلدىن سوراش شەرت ئەمەس. ئۇلانمىسى يوق بەت ۋە مەنبەسى يوق بەتنى بىر كىچىك Python اسكرىپت تېپىدۇ. بۇ اسكرىپت مەزمۇننىڭ توغرا-خاتالىقىنى بىلمەيدۇ — پەقەت قۇرۇلمىنى تەكشۈرىدۇ."
+    },
+    {
+      "type": "code",
+      "text": "from pathlib import Path\n\nwiki = Path(\"wiki\")\npages = [p for p in wiki.rglob(\"*.md\") if p.name not in {\"index.md\", \"log.md\"}]\n\nlinked = set()\nfor page in wiki.rglob(\"*.md\"):\n    text = page.read_text(encoding=\"utf-8\")\n    start = 0\n    while True:\n        a = text.find(\"[[\", start)\n        if a < 0:\n            break\n        b = text.find(\"]]\", a + 2)\n        if b < 0:\n            break\n        linked.add(text[a + 2 : b].split(\"|\")[0].strip())\n        start = b + 2\n\nprint(\"ھېچ يەردىن ئۇلانمىغان بەتلەر:\")\nfor page in pages:\n    rel = page.relative_to(wiki).with_suffix(\"\").as_posix()\n    if page.stem not in linked and rel not in linked:\n        print(\" -\", rel)\n\nprint(\"مەنبەسى يوق بەتلەر:\")\nfor page in pages:\n    text = page.read_text(encoding=\"utf-8\")\n    if \"مەنبە:\" not in text and \"sources:\" not in text:\n        print(\" -\", page.relative_to(wiki).as_posix())\n"
     },
     {
       "type": "heading",
@@ -20451,7 +20546,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بەتلەر [[wikilink]] شەكلىدە ئۇلىنىدۇ. ھەر بەتنىڭ بېشىدا YAML frontmatter بولسا — تېما، چېسلا، مەنبە سانى — كېيىنچە سۈزۈش ئاسانلىشىدۇ. بۇلارنىڭ ھەممىسى قېلىپ ھۆججىتىدە بېكىتىلىدۇ. Karpathy نىڭ gist ى قۇرۇلمىنى قەستەن ئوچۇق قويغان: دەل قايسى قىسقۇچ، دەل قايسى بەت شەكلى سىزنىڭ ساھەڭىزگە باغلىق."
+      "text": "بەتلەر [[wikilink]] شەكلىدە ئۇلىنىدۇ. Karpathy نىڭ gist ى قۇرۇلمىنى قەستەن ئوچۇق قويغان: دەل قايسى قىسقۇچ، دەل قايسى بەت شەكلى سىزنىڭ ساھەڭىزگە باغلىق."
     },
     {
       "type": "heading",
@@ -20536,43 +20631,6 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     {
       "type": "paragraph",
       "text": "ۋىكى ئادەتتىكى git ئامبىرى. تارىخ، تارماق ۋە باشقىلار بىلەن ئورتاقلىشىش ئايرىم سىستېما تەلەپ قىلمايدۇ — markdown بولغاچقا، خالىغان قورالدا ئېچىلىدۇ."
-    },
-    {
-      "type": "heading",
-      "text": "قانداق باشلاش",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "Gist نىڭ ئۆزى «بۇنى agent قا چاپلا» دەپ يېزىلغان. ئايلىق پروگرامما چىقىشتىن بۇرۇن كىشىلەر شۇنداق ئىشلىتىپ كەلگەن. ئەڭ كىچىك قۇرۇلما:"
-    },
-    {
-      "type": "code",
-      "text": "sources/                 خام مەنبە — مودېل ئوقۇيدۇ، يازمايدۇ\n  2026-04-karpathy-gist.md\nwiki/                    مودېل يازىدۇ\n  index.md\n  log.md\n  concepts/\n  entities/\n  sources/\nAGENTS.md                قېلىپ — بەت تۈرى، ئۇلانما، كىرگۈزۈش قائىدىسى"
-    },
-    {
-      "type": "list-item",
-      "text": "قىسقۇچ ئاچىڭ. sources، wiki ۋە AGENTS.md نى ئايرىڭ. خام مەنبە بىلەن ۋىكىنى بىر قىسقۇچقا ئارىلاشتۇرماڭ."
-    },
-    {
-      "type": "list-item",
-      "text": "AGENTS.md غا قائىدىنى يېزىڭ، ياكى Karpathy نىڭ llm-wiki.md gist ىنى agent قا چاپلاپ، «مېنىڭ قىسقۇچۇمغا ماس قېلىپ چىقار» دەڭ. قېلىپتا: بەت تۈرلىرى، [[wikilink]]، frontmatter، index ۋە log نى قاچان يېڭىلاش."
-    },
-    {
-      "type": "list-item",
-      "text": "تۇنجى مەنبەنى بىرلا ھۆججەت قىلىڭ. «بۇنى كىرگۈز. خۇلاسە ۋە تەگ قىلغان بەتلەرنى ماڭا كۆرسەت، ئاندىن ياز» دەڭ. بىرىنچى قېتىمدا قارىغۇچە بىر تۈركۈم ھۆججەت كىرگۈزمەڭ."
-    },
-    {
-      "type": "list-item",
-      "text": "ۋىكىدىن بىر سوئال سوراڭ. جاۋاب پايدىلىق بولسا، «بۇنى ۋىكىگە يېڭى بەت قىلىپ قايتۇر» دەڭ. سوئالمۇ مەنبەدەك يىغىلىدۇ."
-    },
-    {
-      "type": "list-item",
-      "text": "بىر نەچچە مەنبەدىن كېيىن lint ئىجرا قىلىڭ. زىددىيەت ۋە يېتىلمىگەن بەتنى تىزىملىتىڭ، ھەممىنى كۆرۈنمەي تۈزىتىۋەتمەڭ."
-    },
-    {
-      "type": "list-item",
-      "text": "قىسقۇچنى Obsidian دا ئېچىڭ. git ئېچىپ تۇنجى commit نى قويۇڭ. ۋىكى بۇزۇلسا خام مەنبە تېخى ساق، قايتا قۇرغىلى بولىدۇ."
     },
     {
       "type": "heading",

@@ -59,6 +59,21 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
             </div>
           );
         }
+        if (block.type === "image") {
+          return (
+            <figure key={key} className="overflow-hidden rounded-3xl border border-n-1/10 bg-n-8">
+              <Image
+                src={block.src}
+                alt={block.alt}
+                width={1792}
+                height={1008}
+                className="h-auto w-full"
+                sizes="(min-width: 1024px) 56rem, 100vw"
+              />
+              <figcaption className="px-4 py-3 text-sm leading-6 text-n-4">{block.alt}</figcaption>
+            </figure>
+          );
+        }
         if (block.type === "table") {
           return (
             <div key={key} className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-n-1/10">
