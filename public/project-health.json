@@ -15,7 +15,11 @@
       "status": 200,
       "shot": "/shots/aiocr.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "9ccf38788834",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://aiocr.idirak.com/"
     },
     "anatomy": {
       "ok": true,
@@ -43,7 +47,8 @@
       "status": 200,
       "shot": "/shots/atlas-ai.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "en"
     },
     "aynuri": {
       "ok": true,
@@ -114,7 +119,8 @@
       "status": 200,
       "shot": "/shots/characters.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "en"
     },
     "chat": {
       "ok": true,
@@ -172,7 +178,10 @@
       "shot": "/shots/doors.jpg",
       "captureStatus": "ok",
       "shotUpdated": true,
-      "capturedWhileLoading": true
+      "shotLanguage": "ug",
+      "shotVersion": "50b5903b1bc9",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://doors.idirak.com/"
     },
     "dunyarim": {
       "ok": true,
@@ -193,7 +202,8 @@
       "status": 200,
       "shot": "/shots/english.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "en"
     },
     "fairy-tale-treasury": {
       "ok": true,
@@ -207,7 +217,11 @@
       "status": 200,
       "shot": "/shots/fashion.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "224f971f7986",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://fashion.idirak.com/"
     },
     "generate": {
       "ok": true,
@@ -256,7 +270,11 @@
       "status": 200,
       "shot": "/shots/isim.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "cbdb76d59fdd",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://isim.idirak.com/"
     },
     "islam": {
       "ok": true,
@@ -334,7 +352,11 @@
       "status": 200,
       "shot": "/shots/model.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "56ae65b50494",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://model.idirak.com/"
     },
     "motor-game": {
       "ok": true,
@@ -362,7 +384,11 @@
       "status": 200,
       "shot": "/shots/neqish.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "b9c077ab6f53",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://neqish.idirak.com/"
     },
     "note": {
       "ok": true,
@@ -385,7 +411,10 @@
       "shot": "/shots/ogen.jpg",
       "captureStatus": "ok",
       "shotUpdated": true,
-      "capturedWhileLoading": true
+      "shotLanguage": "ug",
+      "shotVersion": "2b3f9b0affe9",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://ogen.idirak.com/ug"
     },
     "oghuzai": {
       "ok": true,
@@ -400,7 +429,11 @@
       "status": 200,
       "shot": "/shots/oyun.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "df91828ab0f5",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://oyun.idirak.com/ug"
     },
     "palwan": {
       "ok": true,
@@ -435,7 +468,11 @@
       "status": 200,
       "shot": "/shots/qr.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "bec43ff68af7",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://qr.idirak.com/"
     },
     "quran": {
       "ok": true,
@@ -547,7 +584,11 @@
       "status": 200,
       "shot": "/shots/teglik.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "c657d315105a",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://teglik.idirak.com/"
     },
     "tegsiz": {
       "ok": true,
@@ -561,7 +602,11 @@
       "status": 200,
       "shot": "/shots/terjime.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "73b1f3aedaae",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://terjime.idirak.com/"
     },
     "tilim": {
       "ok": true,
@@ -610,7 +655,11 @@
       "status": 200,
       "shot": "/shots/voice.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "59b77f000759",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://voice.idirak.com/ug"
     },
     "welspit": {
       "ok": true,
@@ -652,14 +701,19 @@
       "status": 200,
       "shot": "/shots/write.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "d04bed69aa3b",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://write.idirak.com/"
     },
     "writers": {
       "ok": true,
       "status": 200,
       "shot": "/shots/writers.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "en"
     },
     "yardem": {
       "ok": true,

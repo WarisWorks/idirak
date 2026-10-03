@@ -2,7 +2,7 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { readProjectTargets } from "./lib/project-data.mjs";
 import {
   mergeProjects,
@@ -306,7 +306,7 @@ async function run() {
     const existingBytes = await sizeOf(finalPath);
 
     let installed = { installed: false, bytes: 0 };
-    if (capture.captureStatus === CAPTURE_STATUS.OK && capture.verdict?.ok) {
+    if (capture.captureStatus === CAPTURE_STATUS.OK && capture.verdict?.ok && capture.previewLanguage === "ug") {
       installed = await installShot(capture.tempPath, finalPath, {
         existingBytes,
         suspicious: isSuspiciousCapture({
@@ -353,6 +353,18 @@ async function run() {
       shotUpdated: installed.installed,
       capturedWhileLoading: Boolean(capture.capturedWhileLoading),
     });
+
+    const entry = results[target.slug];
+    if (installed.installed) {
+      entry.shotLanguage = "ug";
+      entry.shotVersion = createHash("sha256").update(await fsp.readFile(finalPath)).digest("hex").slice(0, 12);
+      entry.shotCapturedAt = new Date().toISOString();
+      entry.shotSourceUrl = capture.sourceUrl ?? target.url;
+    } else if (previousEntry?.shot) {
+      for (const key of ["shotLanguage", "shotVersion", "shotCapturedAt", "shotSourceUrl"]) {
+        if (previousEntry[key] !== undefined) entry[key] = previousEntry[key];
+      }
+    }
 
     if (
       options.retry &&
@@ -410,7 +422,7 @@ async function run() {
       });
 
       let improved = false;
-      if (retry.captureStatus === CAPTURE_STATUS.OK && retry.verdict?.ok && retry.tempPath) {
+      if (retry.captureStatus === CAPTURE_STATUS.OK && retry.verdict?.ok && retry.previewLanguage === "ug" && retry.tempPath) {
         const buffer = await fsp.readFile(retry.tempPath).catch(() => null);
         if (buffer && retryIsBetter(buffer, bytes)) {
           await fsp.rename(retry.tempPath, finalPath);
@@ -423,6 +435,10 @@ async function run() {
       if (improved) {
         entry.shot = webPath(finalPath);
         entry.shotUpdated = true;
+        entry.shotLanguage = "ug";
+        entry.shotVersion = createHash("sha256").update(await fsp.readFile(finalPath)).digest("hex").slice(0, 12);
+        entry.shotCapturedAt = new Date().toISOString();
+        entry.shotSourceUrl = retry.sourceUrl ?? target.url;
         delete entry.capturedWhileLoading;
       }
       console.log(`  ${improved ? "improved" : "kept previous"}  ${target.slug}`);

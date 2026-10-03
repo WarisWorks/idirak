@@ -15,6 +15,7 @@ import fsp from "node:fs/promises";
 import process from "node:process";
 import { chromium } from "playwright";
 import { classifyPage } from "./page-health.mjs";
+import { previewLanguage, selectUyghurPreview } from "./preview-language.mjs";
 import { READINESS_PREDICATE } from "./page-readiness.mjs";
 
 const COLLECT_SIGNALS_FN = `() => {
@@ -23,6 +24,8 @@ const COLLECT_SIGNALS_FN = `() => {
     title: document.title || "",
     text: body ? (body.innerText || "").slice(0, 4000) : "",
     elementCount: document.querySelectorAll("*").length,
+    lang: document.documentElement.lang,
+    heading: document.querySelector("h1")?.innerText || "",
   };
 }`;
 
@@ -76,6 +79,7 @@ async function capture(job) {
     job.executable ? { executablePath: job.executable } : {},
   );
   const context = await browser.newContext({
+    locale: "ug-CN",
     viewport: job.viewport,
     deviceScaleFactor: job.scale,
     userAgent:
@@ -87,6 +91,7 @@ async function capture(job) {
   let status = null;
   let readiness = { waitedMs: 0, ready: true, stillLoading: false };
   let provisional = null;
+  let selectedPreviewLanguage = "en";
 
   try {
     const response = await page.goto(job.url, {
@@ -95,6 +100,10 @@ async function capture(job) {
     });
     status = response ? response.status() : null;
 
+    const initial = await collectSignals(page, job);
+    if (previewLanguage({ ...initial, slug: job.slug }) !== "ug") {
+      try { await selectUyghurPreview(page, job.slug); } catch { /* Keep the existing thumbnail if the language control has changed. */ }
+    }
     await page.waitForTimeout(job.settle);
     readiness = await waitForReadiness(page, job);
 
@@ -115,6 +124,7 @@ async function capture(job) {
     const responsive = readiness.ready || provisional !== null;
     if (responsive) {
       signals = await collectSignals(page, job);
+      selectedPreviewLanguage = previewLanguage({ ...signals, slug: job.slug });
       image = (await screenshot(page, job)) ?? provisional;
     } else {
       image = provisional;
@@ -147,6 +157,8 @@ async function capture(job) {
     verdict,
     status,
     tempPath,
+    previewLanguage: selectedPreviewLanguage,
+    sourceUrl: page.url(),
     bytes: image ? image.length : 0,
     readiness,
     capturedWhileLoading:

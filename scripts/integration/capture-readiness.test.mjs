@@ -17,6 +17,7 @@ const projectRoot = path.resolve(import.meta.dirname, "../..");
  */
 
 const PAGES = {
+  english: `<!doctype html><meta charset="utf-8"><title>English</title><h1>English interface</h1><p>This app has not translated its homepage.</p>`,
   // Main thread busy for 60s. No page-side timeout can be honoured while this
   // runs, which is exactly why the parent must hold the real budget.
   blocked: `<!doctype html><meta charset="utf-8"><title>Blocked</title>
@@ -27,7 +28,7 @@ const PAGES = {
   // clears at 3s. That is the shape the live run hit: healthy signals, but a
   // picture of a spinner. Signals stay rich, the JPEG stays small.
   resolving: `<!doctype html><meta charset="utf-8"><title>Resolving</title>
-    <div id="a"><h1>Riwayet</h1><p>Uyghur folk narratives, retold.</p>
+    <div id="a"><h1>ئۇيغۇر رىۋايەتلىرى</h1><p>Uyghur folk narratives, retold.</p>
     <script>document.write(Array.from({length:60},(_,i)=>'<article><h2>Story '+(i+1)+'</h2><p>A traveller reaches the oasis at dusk, and the whole town wakes around him.</p></article>').join(''))</script>
     </div>
     <div id="s" class="loader" style="position:fixed;inset:0;background:#111;color:#fff;display:flex;align-items:center;justify-content:center">Loading...</div>
@@ -35,13 +36,13 @@ const PAGES = {
 
   // Same shape, but the overlay never clears: no retry can improve on it.
   permanent: `<!doctype html><meta charset="utf-8"><title>Permanent</title>
-    <div><h1>Palwan</h1><p>Uyghur heroes and historical figures, illustrated.</p>
+    <div><h1>ئۇيغۇر قەھرىمانلىرى</h1><p>Uyghur heroes and historical figures, illustrated.</p>
     <script>document.write(Array.from({length:60},(_,i)=>'<article><h2>Figure '+(i+1)+'</h2><p>A short account of a life spent on the northern road.</p></article>').join(''))</script>
     </div>
     <div class="loader" style="position:fixed;inset:0;background:#101014;display:flex;align-items:center;justify-content:center;color:#888">Loading...</div>`,
 
   fast: `<!doctype html><meta charset="utf-8"><title>Fast</title>
-    <h1>Uyghur Calendar</h1><p>Month, week and day views for planning ahead.</p>
+    <h1>ئۇيغۇرچە كالېندار</h1><p>Month, week and day views for planning ahead.</p>
     <script>document.write(Array.from({length:60},(_,i)=>'<div style="padding:8px;border-bottom:1px solid #ddd">Row '+(i+1)+' of the calendar grid, with a description.</div>').join(''))</script>`,
 };
 
@@ -253,3 +254,16 @@ test("a fast healthy page is unaffected by all of this", async () => {
   assert.ok(!entry.capturedWhileLoading);
   assert.ok(await sizeOf(result.outDir, "fast") > 8_000);
 }, { timeout: 180_000 });
+
+
+test("an English capture cannot replace the previous Uyghur thumbnail or its version", async () => {
+  const seed = {
+    checkedAt: null, total: 1, healthy: 1,
+    projects: { english: { ok: true, status: 200, shot: "/seed/english.jpg", shotLanguage: "ug", shotVersion: "previous-version", shotCapturedAt: "2026-09-30" } },
+  };
+  const result = await makeRun(["english"], ["--concurrency", "1", "--no-retry"], {shots:{english:24000},manifest:seed});
+  assert.equal(await sizeOf(result.outDir, "english"),24000);
+  assert.equal(result.manifest.projects.english.shotUpdated,false);
+  assert.equal(result.manifest.projects.english.shotLanguage,"ug");
+  assert.equal(result.manifest.projects.english.shotVersion,"previous-version");
+});

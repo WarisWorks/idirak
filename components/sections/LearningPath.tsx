@@ -104,7 +104,7 @@ function StageCard({
 }) {
   const { language } = useLanguage();
   const content = copy[language];
-  const shot = getProjectShot(project.slug);
+  const shot = getProjectShot(project.slug, language);
   const Icon = project.icon;
   const number = String(index + 1).padStart(2, "0");
 

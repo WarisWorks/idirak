@@ -1123,3 +1123,15 @@ Make Idirak easier to start with for every kind of Uyghur visitor, easier to fin
 **Verification**
 - 192 tests pass; typecheck, ESLint, asset/SEO/llms/social-card checks and Webpack production build pass.
 - Playwright: article list and four refreshed/new guides at 1440px and 390px with Uyghur and English UI. No page errors or horizontal overflow; source links, body RTL, review dates and schema dates verified. New routes and modification dates verified in sitemap.
+
+### 2026-10-03 — Uyghur-first project previews
+
+**Completed**
+- Audited all 98 existing project thumbnails. Replaced 13 outdated or English screenshots with actual live Uyghur interfaces: Voice, Terjime, AI OCR, Doors, Fashion, Names, Model, Neqish, Ogen, Oyun, QR, Teglik and Write.
+- Recorded screenshot source URLs, language, review date and content-hash cache versions. Voice now shows its current studio design; Terjime shows its Uyghur interface.
+- Atlas AI, Uyghur English, Writers and Haraktir still have English or mixed homepage content. Their English screenshots remain available in English views; Uyghur cards use the existing icon fallback.
+- Future capture runs select verified Uyghur routes or public language controls, verify the rendered language, and preserve a previous good screenshot when a page stays in English. Application health remains separate from screenshot language.
+
+**Verification**
+- 196 unit tests and 11 browser capture integration tests pass, including preservation of a Uyghur thumbnail and cache version after an English capture. Typecheck, ESLint, prebuild checks and Webpack production build pass.
+- Inspected the real captured screenshots; local production HTTP checks verify versioned image URLs, homepage and both Voice/Terjime tool detail previews.
