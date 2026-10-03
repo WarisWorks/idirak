@@ -82,6 +82,8 @@ const HUB_GROUPS: readonly {
 
 /** Uyghur-language AI articles, most foundational first. */
 const HUB_ARTICLE_IDS = [
+  "how-a-language-model-answers",
+  "uyghur-prompting",
   "uyghur-ai-glossary",
   "uyghur-nlp-low-resource",
   "ai-encyclopedia",

@@ -1,5 +1,63 @@
 [
   {
+    "id": "how-a-language-model-answers",
+    "title": {
+      "uy": "چوڭ تىل مودېلى قانداق جاۋاب بېرىدۇ",
+      "en": "How a Language Model Answers"
+    },
+    "description": {
+      "uy": "مودېل جاۋابنى ئىزدىمەيدۇ. تېكىستنى token غا بۆلىدۇ، كېيىنكى بەلگىنى بىر-بىرلەپ تاللايدۇ. تېمپېراتۇرا ۋە ئويدۇرما جاۋاب شۇ يەردىن كېلىدۇ",
+      "en": "A model does not look up an answer. It splits text into tokens and picks the next one. Temperature and hallucination come from that"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-03",
+    "updatedAt": "2026-10-03",
+    "image": "/articles/images/how-a-language-model-answers-art.webp",
+    "keywords": [
+      "چوڭ تىل مودېلى قانداق ئىشلەيدۇ",
+      "token نېمە",
+      "كېيىنكى بەلگە",
+      "تېمپېراتۇرا",
+      "ئويدۇرما جاۋاب",
+      "how a language model works",
+      "next token prediction",
+      "what is a token",
+      "LLM temperature"
+    ]
+  },
+  {
+    "id": "uyghur-prompting",
+    "title": {
+      "uy": "ئۇيغۇرچە تەلەپ قانداق يېزىلىدۇ",
+      "en": "How to Prompt in Uyghur"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە تەلەپكە ۋەزىپە، تىل ۋە شەكىل يېزىڭ. ئاتالغۇنى تۇنجى قېتىم قوش يېزىڭ، سان ۋە نەقىلنى سىلىق بولغىنى ئۈچۈن قوبۇل قىلماڭ",
+      "en": "A Uyghur prompt needs a task, a language, and a shape. Keep the English term the first time, and do not trust a smooth sentence"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "book",
+    "date": "2026-10-03",
+    "updatedAt": "2026-10-03",
+    "image": "/articles/images/uyghur-prompting-art.webp",
+    "keywords": [
+      "ئۇيغۇرچە prompt",
+      "ئۇيغۇرچە تەلەپ يېزىش",
+      "ئۇيغۇرچە AI جاۋاب تەكشۈرۈش",
+      "سىڭدۈرۈش embedding",
+      "how to prompt in Uyghur",
+      "Uyghur prompt engineering",
+      "check AI Uyghur answer"
+    ]
+  },
+  {
     "id": "openai-dots",
     "title": {
       "uy": "dots — داۋاملىق ئىشلەيدىغان AI ۋاكالەتچى",

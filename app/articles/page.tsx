@@ -406,6 +406,20 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-amber-300/20 bg-amber-300/10 text-amber-100",
     glow: "linear-gradient(135deg, rgba(251, 191, 36, 0.18), transparent 50%)",
   },
+  "how-a-language-model-answers": {
+    badgeClass: "border-cyan-300/25 bg-cyan-300/10 text-cyan-100",
+    iconClass: "from-cyan-300 to-amber-300",
+    lineClass: "from-cyan-300 via-amber-200 to-teal-300",
+    chipClass: "border-cyan-300/20 bg-cyan-300/10 text-cyan-100",
+    glow: "linear-gradient(135deg, rgba(103, 232, 249, 0.18), transparent 50%)",
+  },
+  "uyghur-prompting": {
+    badgeClass: "border-emerald-300/25 bg-emerald-300/10 text-emerald-100",
+    iconClass: "from-emerald-300 to-amber-300",
+    lineClass: "from-emerald-300 via-teal-300 to-amber-200",
+    chipClass: "border-emerald-300/20 bg-emerald-300/10 text-emerald-100",
+    glow: "linear-gradient(135deg, rgba(110, 231, 183, 0.18), transparent 50%)",
+  },
   "ai-models-2026-comparison": {
     badgeClass: "border-violet-400/25 bg-violet-400/10 text-violet-200",
     iconClass: "from-violet-400 to-cyan-400",
@@ -716,7 +730,7 @@ export default function ArticlesPage() {
               {!searchQuery.trim() && (
                 <section id="learning-path" className="mt-10" aria-label={language === "uy" ? "ئۆگىنىش يولى" : "Learning path"}>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-color-1">
-                    {language === "uy" ? "ئالتە قەدەم" : "Six steps"}
+                    {language === "uy" ? `${LEARNING_PATH.length} قەدەم` : `${LEARNING_PATH.length} steps`}
                   </p>
                   <h2 className={`mt-2 text-2xl font-semibold ${styles.titleText}`}>
                     {language === "uy" ? "ئۇيغۇرچە AI نى باشتىن ئۆگىنىڭ" : "Learn AI in Uyghur, from the start"}
