@@ -1,5 +1,7 @@
 "use client";
 
+import { articlePublishedDate } from "@/lib/articles/metadata";
+
 import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
@@ -40,6 +42,7 @@ interface ArticleData {
   logo?: string;
   image?: string;
   date: string;
+  updatedAt?: string;
 }
 
 interface ArticleTheme {
@@ -83,7 +86,8 @@ const articlesCollectionJsonLd = {
         image: article.image ? `${SITE_URL}${article.image}` : undefined,
         inLanguage: "ug",
         articleSection: article.category.en,
-        datePublished: `${article.date}-01`,
+        datePublished: articlePublishedDate(article.date),
+        dateModified: article.updatedAt,
         author: {
           "@type": "Organization",
           name: "Idirak",
@@ -796,7 +800,7 @@ function FeaturedArticleCard({
             </span>
             <span className={styles.chip}>
               <Calendar className="h-4 w-4" />
-              {article.date}
+              {article.updatedAt ? (language === "uy" ? "يېڭىلانغان " : "Updated ") : ""}{article.updatedAt ?? article.date}
             </span>
             <span className={styles.chip}>{content.staticLabel}</span>
           </div>
@@ -906,7 +910,7 @@ function ArticleCard({
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className={styles.chip}>
           <Calendar className="h-4 w-4" />
-          {article.date}
+          {article.updatedAt ? (language === "uy" ? "يېڭىلانغان " : "Updated ") : ""}{article.updatedAt ?? article.date}
         </span>
         <span className={styles.chip}>{staticLabel}</span>
       </div>

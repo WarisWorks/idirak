@@ -1,5 +1,176 @@
 [
   {
+    "id": "openai-dots",
+    "title": {
+      "uy": "dots — داۋاملىق ئىشلەيدىغان AI ۋاكالەتچى",
+      "en": "OpenAI dots — An Always-on AI Agent"
+    },
+    "description": {
+      "uy": "dots نى باشلاش، Work ۋە Codex بىلەن پەرقى، ئەپ ئۇلىنىشى ۋە ئۇيغۇرچە تەلەپ ئۈلگىسى",
+      "en": "How to start with dots, connect apps, distinguish Work and Codex, and assign ongoing responsibilities"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-03",
+    "updatedAt": "2026-10-03",
+    "image": "/articles/images/ai-agents-art.webp",
+    "keywords": [
+      "dots",
+      "OpenAI dots",
+      "AI agent",
+      "Work",
+      "Codex",
+      "ۋاكالەتچى"
+    ]
+  },
+  {
+    "id": "openai-gpt-6-1-sol",
+    "title": {
+      "uy": "GPT-6.1 Sol — ئىقتىدار ۋە تەننەرخ",
+      "en": "GPT-6.1 Sol — Capability and Cost"
+    },
+    "description": {
+      "uy": "GPT-6.1 Sol نىڭ API نامى، باھاسى، قورال چاقىرىش پەرقى ۋە زىيارەت قوللانمىسى",
+      "en": "GPT-6.1 Sol model ID, API pricing, tool-calling requirements, and Work/Codex availability"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-03",
+    "updatedAt": "2026-10-03",
+    "image": "/articles/images/model-tuning-art.webp",
+    "keywords": [
+      "GPT-6.1 Sol",
+      "gpt-6.1-sol",
+      "Astra",
+      "Luna",
+      "Terra"
+    ]
+  },
+  {
+    "id": "claude-sonnet-5-5",
+    "title": {
+      "uy": "Claude Sonnet 5.5 — تېزلىك ۋە ئىقتىدار",
+      "en": "Claude Sonnet 5.5 — Speed and Capability"
+    },
+    "description": {
+      "uy": "Sonnet 5.5 نىڭ باھاسى، context، Fable ۋە Opus بىلەن پەرقى ۋە كۆچۈش نۇقتىلىرى",
+      "en": "Sonnet 5.5 pricing, context limits, Fable/Opus comparison, and migration considerations"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-03",
+    "updatedAt": "2026-10-03",
+    "image": "/articles/images/model-tuning-art.webp",
+    "keywords": [
+      "Claude Sonnet 5.5",
+      "claude-sonnet-5-5",
+      "Fable 5.1",
+      "Opus 5.5",
+      "Anthropic"
+    ]
+  },
+  {
+    "id": "ai-models-2026-comparison",
+    "title": {
+      "uy": "2026-يىلى 10-ئاي AI مودېللىرى — تاللاش قوللانمىسى",
+      "en": "October 2026 AI Models — Selection Guide"
+    },
+    "description": {
+      "uy": "Astra، Sol، Luna ۋە Claude مودېللىرىنىڭ رەسمىي باھاسى، context چېكى ۋە ئىشلىتىش پەرقى",
+      "en": "Verified OpenAI and Claude model IDs, API prices, context limits, and practical selection advice"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "image": "/articles/images/model-tuning-art.webp",
+    "date": "2026-09",
+    "keywords": [
+      "AI مودېل سېلىشتۇرما",
+      "ئەڭ ياخشى AI مودېلى",
+      "قايسى AI ياخشى",
+      "GPT-6 Astra بىلەن Claude Fable 5.1",
+      "AI مودېل باھاسى",
+      "كودلاش ئۈچۈن AI",
+      "2026 AI مودېللىرى",
+      "AI model comparison Uyghur",
+      "GPT-6 Astra vs Claude Fable 5.1",
+      "best AI model for coding 2026",
+      "LLM pricing comparison 2026",
+      "GPT-6.1 Sol",
+      "GPT-6 Luna",
+      "Claude Sonnet 5.5",
+      "Claude Opus 5.5"
+    ],
+    "updatedAt": "2026-10-03"
+  },
+  {
+    "id": "openai-gpt-6-astra",
+    "title": {
+      "uy": "GPT-6 Astra — OpenAI نىڭ يېڭى ئەۋلاد مودېللىرى",
+      "en": "GPT-6 Astra — OpenAI's New Model Generation"
+    },
+    "description": {
+      "uy": "GPT-6 Astra نىڭ ئىقتىدارى، رەسمىي API باھاسى، context چېكى ۋە Sol، Luna بىلەن پەرقى",
+      "en": "GPT-6 Astra capabilities, official API pricing, context limits, and comparison with Sol and Luna"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/openai.svg",
+    "date": "2026-09",
+    "keywords": [
+      "GPT-6 Astra",
+      "gpt-6-astra",
+      "GPT-6.1 Sol",
+      "GPT-6 Luna",
+      "GPT-5.6 Terra",
+      "OpenAI models Uyghur guide",
+      "GPT-6 Astra pricing"
+    ],
+    "updatedAt": "2026-10-03"
+  },
+  {
+    "id": "claude-fable-mythos-5-1",
+    "title": {
+      "uy": "Claude Fable 5.1 ۋە Mythos 5.1 — Anthropic نىڭ يېڭى مودېللىرى",
+      "en": "Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models"
+    },
+    "description": {
+      "uy": "Claude Fable 5.1 نىڭ رەسمىي ئۆلچىمى، باھاسى، زىيارىتى ۋە Mythos 5.1 بىلەن پەرقى",
+      "en": "Claude Fable 5.1 specifications, pricing, availability, and the restricted Mythos 5.1 program"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "logo": "/icons/claude-color.svg",
+    "date": "2026-09",
+    "keywords": [
+      "Claude Fable 5.1",
+      "claude-fable-5-1",
+      "Mythos 5.1",
+      "Claude Opus 5.5",
+      "Claude Sonnet 5.5",
+      "Claude pricing",
+      "Claude ئۇيغۇرچە"
+    ],
+    "updatedAt": "2026-10-03"
+  },
+  {
     "id": "ai-encyclopedia",
     "title": {
       "uy": "AI دۇنياسى — تولۇق ئۇيغۇرچە قامۇس",
@@ -87,7 +258,8 @@
     },
     "icon": "brain",
     "logo": "/icons/claude-color.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "updatedAt": "2026-10-03"
   },
   {
     "id": "openai-chatgpt",
@@ -105,7 +277,8 @@
     },
     "icon": "brain",
     "logo": "/icons/openai.svg",
-    "date": "2026-04"
+    "date": "2026-04",
+    "updatedAt": "2026-10-03"
   },
   {
     "id": "rag-ai-algorithms",
@@ -267,7 +440,8 @@
     },
     "icon": "brain",
     "date": "2026-04",
-    "image": "/articles/images/ai-agents-art.webp"
+    "image": "/articles/images/ai-agents-art.webp",
+    "updatedAt": "2026-10-03"
   },
   {
     "id": "vllm-high-speed-inference",
@@ -556,114 +730,6 @@
     "icon": "brain",
     "date": "2026-06",
     "image": "/articles/images/model-tuning-art.webp"
-  },
-  {
-    "id": "openai-gpt-6-astra",
-    "title": {
-      "uy": "GPT-6 Astra — OpenAI نىڭ يېڭى ئەۋلاد مودېللىرى",
-      "en": "GPT-6 Astra — OpenAI's New Model Generation"
-    },
-    "description": {
-      "uy": "GPT-6 Astra، GPT-5.6 Sol، Terra ۋە Luna مودېللىرىنىڭ ئىقتىدارى، باھاسى ۋە ئۆلچەم نەتىجىلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
-      "en": "Complete Uyghur guide to GPT-6 Astra, GPT-5.6 Sol, Terra and Luna — capabilities, pricing and benchmarks"
-    },
-    "category": {
-      "uy": "سۈنئىي ئىدراك",
-      "en": "AI"
-    },
-    "icon": "brain",
-    "logo": "/icons/openai.svg",
-    "date": "2026-09",
-    "keywords": [
-      "GPT-6 Astra",
-      "GPT-6 Astra نېمە",
-      "GPT-6 ئۇيغۇرچە",
-      "GPT-6 Astra باھاسى",
-      "GPT-5.6 Sol",
-      "GPT-5.6 Terra",
-      "GPT-5.6 Luna",
-      "GPT-5.6 ئۇيغۇرچە",
-      "OpenAI يېڭى مودېل",
-      "OpenAI ئۇيغۇرچە",
-      "ChatGPT يېڭى مودېل",
-      "سۈنئىي ئىدراك مودېلى",
-      "AGI نېمە",
-      "GPT-6 Astra Uyghur",
-      "GPT-6 Astra pricing",
-      "GPT-6 Astra benchmarks",
-      "GPT-5.6 Sol vs Terra vs Luna",
-      "OpenAI models Uyghur guide"
-    ]
-  },
-  {
-    "id": "claude-fable-mythos-5-1",
-    "title": {
-      "uy": "Claude Fable 5.1 ۋە Mythos 5.1 — Anthropic نىڭ يېڭى مودېللىرى",
-      "en": "Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models"
-    },
-    "description": {
-      "uy": "Claude Fable 5.1، Mythos 5.1 ۋە Fable 5 نىڭ ئىقتىدارى، باھاسى، effort دەرىجىلىرى ۋە ئۆلچەم نەتىجىلىرى ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
-      "en": "Complete Uyghur guide to Claude Fable 5.1, Mythos 5.1 and Fable 5 — capabilities, pricing, effort levels and benchmarks"
-    },
-    "category": {
-      "uy": "سۈنئىي ئىدراك",
-      "en": "AI"
-    },
-    "icon": "brain",
-    "logo": "/icons/claude-color.svg",
-    "date": "2026-09",
-    "keywords": [
-      "Claude Fable 5.1",
-      "Claude Fable 5.1 نېمە",
-      "Claude ئۇيغۇرچە",
-      "Claude Mythos 5.1",
-      "Claude Fable 5",
-      "Claude Opus 5",
-      "Anthropic يېڭى مودېل",
-      "Anthropic ئۇيغۇرچە",
-      "Claude باھاسى",
-      "Claude effort دەرىجىسى",
-      "Claude سۇ بەلگىسى",
-      "Claude watermark ئۇيغۇرچە",
-      "Claude Fable 5.1 Uyghur",
-      "Claude Fable 5.1 pricing",
-      "Claude Fable vs Mythos",
-      "Anthropic models Uyghur guide"
-    ]
-  },
-  {
-    "id": "ai-models-2026-comparison",
-    "title": {
-      "uy": "2026-يىلىدىكى ئالدىنقى AI مودېللىرى — تولۇق سېلىشتۇرما",
-      "en": "Frontier AI Models of 2026 — Full Comparison"
-    },
-    "description": {
-      "uy": "GPT-6 Astra، Claude Fable 5.1، Opus 5 ۋە Gemini 3.8 Flash نىڭ ئۆلچەم نەتىجىسى، باھاسى ۋە context كۆزنىكى بىر جەدۋەلدە",
-      "en": "GPT-6 Astra, Claude Fable 5.1, Opus 5 and Gemini 3.8 Flash compared on benchmarks, pricing and context windows"
-    },
-    "category": {
-      "uy": "سۈنئىي ئىدراك",
-      "en": "AI"
-    },
-    "icon": "cpu",
-    "image": "/articles/images/model-tuning-art.webp",
-    "date": "2026-09",
-    "keywords": [
-      "AI مودېل سېلىشتۇرما",
-      "ئەڭ ياخشى AI مودېلى",
-      "قايسى AI ياخشى",
-      "GPT-6 Astra بىلەن Claude Fable 5.1",
-      "AI مودېل باھاسى",
-      "كودلاش ئۈچۈن AI",
-      "AI benchmark ئۇيغۇرچە",
-      "2026 AI مودېللىرى",
-      "Gemini 3.8 Flash",
-      "Claude Opus 5 سېلىشتۇرما",
-      "AI model comparison Uyghur",
-      "GPT-6 Astra vs Claude Fable 5.1",
-      "best AI model for coding 2026",
-      "LLM pricing comparison 2026"
-    ]
   },
   {
     "id": "uyghur-ai-glossary",

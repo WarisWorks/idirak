@@ -1,3 +1,4 @@
+import { articlePublishedDate } from "@/lib/articles/metadata";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
@@ -25,6 +26,7 @@ interface ArticleData {
   image?: string;
   keywords?: string[];
   date: string;
+  updatedAt?: string;
 }
 
 const articles = articleIndex as ArticleData[];
@@ -97,7 +99,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       locale: "ug_CN",
       alternateLocale: ["en_US"],
-      publishedTime: `${article.date}-01`,
+      publishedTime: articlePublishedDate(article.date),
+      modifiedTime: article.updatedAt,
       authors: [AUTHOR_NAME],
       section: article.category.en,
       images: [
@@ -153,7 +156,8 @@ export default async function ArticlePage({ params }: Props) {
     description: article.description.en,
     url: absoluteUrl(`/articles/${article.id}`),
     inLanguage: "ug",
-    datePublished: `${article.date}-01`,
+    datePublished: articlePublishedDate(article.date),
+    dateModified: article.updatedAt,
     articleSection: article.category.en,
     keywords: article.keywords ?? undefined,
     author: [

@@ -1109,3 +1109,14 @@ Make Idirak easier to start with for every kind of Uyghur visitor, easier to fin
 **Next**
 - Cross-link the learning sites themselves (Depter, oyun, ogen, chat) — their repositories need to be attached to a session.
 - After AI Chat launches, update its catalogue description (currently "internal testing") and remove the opening badge copy.
+
+### 2026-10-03 — Current AI models, agents and dots articles
+
+**Completed**
+- Refreshed six existing Uyghur articles: OpenAI/ChatGPT, Anthropic/Claude, GPT-6 Astra, Fable/Mythos 5.1, October model comparison and AI agents, using official OpenAI and Anthropic documentation. Removed outdated model tables and unsupported benchmark claims from the refreshed comparison guides.
+- Added guides for dots, GPT-6.1 Sol and Claude Sonnet 5.5, with source links, practical Uyghur prompts and FAQs. Preserved the concurrently published LLM Wiki article, figures and related-tool links; the index now contains 43 articles.
+- Added native article source links, Uyghur body direction, visible review dates and verified modification dates in OpenGraph, JSON-LD and sitemap. Exact publication days and historical month-only dates both work; regenerated `llms.txt`.
+
+**Verification**
+- 192 tests pass; typecheck, ESLint, asset/SEO/llms/social-card checks and Webpack production build pass.
+- Playwright: article list and four refreshed/new guides at 1440px and 390px with Uyghur and English UI. No page errors or horizontal overflow; source links, body RTL, review dates and schema dates verified. New routes and modification dates verified in sitemap.

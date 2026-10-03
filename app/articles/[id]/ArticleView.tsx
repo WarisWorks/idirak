@@ -27,6 +27,7 @@ interface ArticleData {
   icon: string;
   image?: string;
   date: string;
+  updatedAt?: string;
 }
 
 const iconMap: Record<string, LucideIcon> = {
@@ -36,7 +37,7 @@ const iconMap: Record<string, LucideIcon> = {
 
 function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
   return (
-    <article className="mx-auto max-w-4xl space-y-6 text-n-2">
+    <article lang="ug" dir="rtl" className="mx-auto max-w-4xl space-y-6 text-n-2">
       {blocks.map((block, index) => {
         const key = `${block.type}-${index}`;
         if (block.type === "heading") {
@@ -45,6 +46,14 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
             <Heading key={key} className={Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}>
               {block.text}
             </Heading>
+          );
+        }
+        if (block.type === "link") {
+          const className = "block break-words text-base leading-8 text-color-1 underline underline-offset-4 hover:text-n-1";
+          return block.href.startsWith("/") ? (
+            <Link key={key} href={block.href} className={className}>{block.text}</Link>
+          ) : (
+            <a key={key} href={block.href} target="_blank" rel="noopener noreferrer" className={className}>{block.text}</a>
           );
         }
         if (block.type === "code") {
@@ -148,7 +157,8 @@ export default function ArticleView({
                 <div className="mb-5 flex flex-wrap items-center gap-3">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-color-1 to-cyan-400 text-n-8"><Icon className="h-6 w-6" /></span>
                   <span className="rounded-full border border-color-1/25 bg-color-1/10 px-3 py-1 text-xs font-semibold text-color-1">{article.category[language]}</span>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-n-4"><Calendar className="h-3.5 w-3.5" />{article.date}</span>
+                  <span className="inline-flex items-center gap-1.5 text-xs text-n-4"><Calendar className="h-3.5 w-3.5" /><span dir="ltr">{article.date}</span></span>
+                  {article.updatedAt && <span className="text-xs text-n-4">{language === "uy" ? "يېڭىلانغان" : "Updated"}: <time dateTime={article.updatedAt} dir="ltr">{article.updatedAt}</time></span>}
                 </div>
                 <h1 className="max-w-4xl text-2xl font-semibold tracking-tight text-n-1 min-[380px]:text-3xl sm:text-5xl">{article.title[language]}</h1>
                 <p className="mt-5 max-w-3xl text-base leading-8 text-n-3 sm:text-lg">{article.description[language]}</p>

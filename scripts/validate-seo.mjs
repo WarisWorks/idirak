@@ -105,7 +105,7 @@ function validateArticles() {
       continue;
     }
 
-    const { id, date, title, description } = article;
+    const { id, date, updatedAt, title, description } = article;
     if (typeof id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
       report(`Article entry ${index} has an invalid id: ${String(id)}`);
       continue;
@@ -122,11 +122,18 @@ function validateArticles() {
     }
     if (
       typeof date !== "string" ||
-      !/^\d{4}-(0[1-9]|1[0-2])$/.test(date) ||
-      Number.isNaN(Date.parse(`${date}-01T00:00:00.000Z`))
+      !/^\d{4}-(0[1-9]|1[0-2])(?:-\d{2})?$/.test(date) ||
+      Number.isNaN(Date.parse(`${date.length === 7 ? `${date}-01` : date}T00:00:00.000Z`))
     ) {
-      report(`Article ${id} has an invalid YYYY-MM date: ${String(date)}`);
+      report(`Article ${id} has an invalid publication date: ${String(date)}`);
     }
+    if (updatedAt !== undefined && (
+      typeof updatedAt !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(updatedAt) ||
+      Number.isNaN(Date.parse(updatedAt)) ||
+      new Date(updatedAt).toISOString().slice(0, 10) !== updatedAt ||
+      updatedAt < date
+    )) report(`Article ${id} has an invalid review date: ${String(updatedAt)}`);
     for (const locale of ["uy", "en"]) {
       if (typeof title?.[locale] !== "string" || !title[locale].trim()) {
         report(`Article ${id} is missing title.${locale}`);
