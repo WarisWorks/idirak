@@ -61,7 +61,7 @@
 - [Learn Uyghur](https://ogen.idirak.com/) (ئۇيغۇر تىلى ئۆگىنىش) — Learn Uyghur through other languages.
 - [Science Hub](https://ilimpen.tilim.net/) (ئىلمپەن) — Uyghur science learning hub.
 - [Children](https://sheir.tilim.net/) (بالىلار) — Poems, songs, and games for kids.
-- [Dictionaries](https://sozluk.tilim.net/) (سۆزلۈكلەر) — Collection of Uyghur dictionaries.
+- [Uyghur Words for Kids](https://sozluk.tilim.net/) (سۆزلۈكلەر) — Picture words in Uyghur for children: 21 topics and 250+ words with audio and games.
 - [Kitaphumar](https://kitaphumar.idirak.com/) (كىتابخۇمار) — Resources for Uyghur book lovers.
 - [Dunyarim](https://dunyarim.idirak.com/) (دۇنيارىم) — Creative education platform for children.
 - [Uyghur English](https://english.idirak.com/) (ئىنگلىزچە ئۆگىنىش) — AI-powered English learning platform for Uyghur speakers.
@@ -77,7 +77,7 @@
 - [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
 - [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — The Uyghur-first UyghurAI model family and its roadmap.
 - [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
-- [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI assistant for Turkish dialects.
+- [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI translation between Uyghur and other Turkic languages.
 - [Idirak](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — Uyghur AI portal.
 - [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
 - [Atlas AI](https://etlesai.vercel.app/) (ئەتلەس AI) — Generate images with AI.
@@ -165,7 +165,7 @@
 ### Hero
 
 - [Palwan](https://palwan.idirak.com/) (پالۋان) — Heroes and historical figures platform.
-- [Heroes](https://heroes.idirak.com/) (قەھرىمانلار) — Awakened Land online game promotional page.
+- [Heroes](https://heroes.idirak.com/) (قەھرىمانلار) — Guardians of the Silk Road: a free Uyghur browser game with five heroes.
 
 ### Intelligence
 

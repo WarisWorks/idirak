@@ -441,33 +441,59 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   10: {
-    what: "ئوغۇز AI — تۈركىي تىللاردا سۆزلىشەلەيدىغان سۈنئىي ئىدراك ياردەمچىسى. ئۇيغۇرچىدىن باشقا تۈركىي تىل ۋە شېۋىلەرنىمۇ چۈشىنىدۇ.",
-    why: "كۆپىنچە چوڭ تىل مودېللىرى ئىنگلىزچە ۋە خەنزۇچە سانلىق مەلۇماتقا تايىنىپ تەربىيەلەنگەن؛ تۈركىي تىللار ئۇلاردا ئاز ئورۇن ئالىدۇ. تۈركىي تىللارغا مەخسۇس قارىتىلغان ياردەمچى بۇ بوشلۇقنى تولدۇرىدۇ.",
-    how: "قورالنى ئېچىپ سوئالىڭىزنى ئۆز تىلىڭىزدا يېزىڭ. ئۇزۇن تېكىستنى خۇلاسىلەش، تەرجىمە قىلىش ياكى شېۋە پەرقىنى چۈشەندۈرۈش قاتارلىق ۋەزىپىلەرنى تاپشۇرالايسىز.",
-    who: "تۈركىي تىللار ئارىسىدا ئىشلەيدىغان تەرجىمانلار، تەتقىقاتچىلار، ۋە ئۇيغۇرچە جاۋاب ئالماقچى بولغان ئادەتتىكى ئىشلەتكۈچىلەر.",
+    what: "ئوغۇز AI (ئوغۇز تەرجىمان AI) — تۈركىي تىللار ئارىسىدا تېكىست تەرجىمە قىلىدىغان سۈنئىي ئىدراك قورالى. ئۇيغۇرچە، تۈركچە، قازاقچە، ئۆزبېكچە، قىرغىزچە، تۈركمەنچە ۋە ئىنگلىزچە ئارىسىدا تەرجىمە قىلالايسىز.",
+    why: "تۈركىي تىللار بىر-بىرىگە يېقىن بولسىمۇ، كۆپ تەرجىمە قوراللىرى ئۇلار ئارىسىدا ياخشى تەرجىمە قىلالمايدۇ، ئۇيغۇرچىنى بولسا تېخىمۇ ئاز بىلىدۇ. بۇ قورال تۈركىي تىللارغا مەخسۇس بولۇپ، مەنا، ئاھاڭ ۋە مەدەنىي ئىنچىكىلىكلەرنى ساقلاشقا تىرىشىدۇ.",
+    how: "«تېكىستتىن تېكىستكە» بۆلىكىدە ئەسلى تىل بىلەن نىشان تىلنى تاللاپ، تېكىستنى كىرگۈزۈڭ؛ سۈنئىي ئىدراك تەرجىمىنى قايتۇرىدۇ. «ئېلىپبە» ۋە «تۈركىي مىللەتلەر» بەتلىرىدە تۈركىي يېزىقلار ۋە خەلقلەر ھەققىدە ئۇچۇر بار.",
+    who: "تۈركىي تىللار ئارىسىدا ئىشلەيدىغان تەرجىمانلار، تەتقىقاتچى ۋە ئوقۇغۇچىلار، شۇنداقلا تۈركىي دۇنيادىكى دوستلىرى بىلەن ئالاقە قىلىدىغانلار.",
     steps: [
-      "قورالنى ئېچىپ، سوئالىڭىزنى ئۆز تىلىڭىزدا يېزىڭ.",
-      "ئۇزۇن تېكىستنى خۇلاسىلەش، تەرجىمە قىلىش ياكى شېۋە پەرقىنى چۈشەندۈرۈش قاتارلىق ۋەزىپىلەرنى تاپشۇرۇڭ.",
-      "مۇھىم جاۋابلارنى باشقا مەنبە بىلەن سېلىشتۇرۇپ تەكشۈرۈڭ.",
+      "«تېكىستتىن تېكىستكە» بۆلىكىنى ئېچىڭ.",
+      "ئەسلى تىل بىلەن نىشان تىلنى تاللاڭ — مەسىلەن، ئۇيغۇرچىدىن قازاقچىغا.",
+      "تېكىستنى كىرگۈزۈپ، تەرجىمىنى ئېلىڭ.",
+      "مۇھىم تەرجىمىلەرنى شۇ تىلنى ئانا تىل قىلىدىغان كىشىگە تەكشۈرتۈڭ.",
+    ],
+    faq: [
+      {
+        question: "قايسى تىللار ئارىسىدا تەرجىمە قىلغىلى بولىدۇ؟",
+        answer:
+          "ئۇيغۇرچە، تۈركچە، قازاقچە، ئۆزبېكچە، قىرغىزچە، تۈركمەنچە ۋە ئىنگلىزچە ئارىسىدا تېكىست تەرجىمە قىلغىلى بولىدۇ.",
+      },
+      {
+        question: "ئاۋاز تەرجىمىسى ئىشلەمدۇ؟",
+        answer:
+          "ھازىرچە ئىشلىمەيدۇ. «ئاۋازدىن ئاۋازغا»، «ئاۋازدىن تېكىستكە» ۋە «تېكىستتىن ئاۋازغا» بۆلەكلىرى كۆرسىتىش ئۈچۈن ئۈلگە؛ سۈنئىي ئىدراك بىلەن ئىشلەيدىغىنى تېكىستتىن تېكىستكە تەرجىمە.",
+      },
     ],
     en: {
-      what: "Oghuz AI is an AI assistant that converses in Turkic languages. Besides Uyghur, it understands other Turkic languages and dialects.",
-      why: "Most large language models are trained mainly on English and Chinese data, and Turkic languages are a small part of it. An assistant focused on Turkic languages fills that gap.",
-      how: "Open the tool and write your question in your own language. You can ask it to summarize long text, translate, or explain differences between dialects.",
-      who: "Translators working across Turkic languages, researchers, and everyday users who want answers in Uyghur.",
+      what: "Oghuz AI (Oghuz Translator AI) is an AI tool for translating text between Turkic languages. Translate between Uyghur, Turkish, Kazakh, Uzbek, Kyrgyz, Turkmen and English.",
+      why: "Turkic languages are close to one another, yet many translation tools handle them poorly and know even less Uyghur. This tool focuses on Turkic languages and tries to keep meaning, tone and cultural nuance.",
+      how: "In the text-to-text section, choose the source and target languages and enter your text; the AI returns the translation. The Alphabet and Turkic Peoples pages cover Turkic scripts and peoples.",
+      who: "Translators, researchers and students working across Turkic languages, and anyone keeping in touch with friends across the Turkic world.",
       steps: [
-        "Open the tool and write your question in your own language.",
-        "Ask it to summarize long text, translate, or explain dialect differences.",
-        "Check important answers against another source.",
+        "Open the text-to-text section.",
+        "Choose the source and target languages — for example, Uyghur to Kazakh.",
+        "Enter your text and get the translation.",
+        "Have important translations checked by a native speaker.",
+      ],
+      faq: [
+        {
+          question: "Which languages can it translate between?",
+          answer:
+            "Text can be translated between Uyghur, Turkish, Kazakh, Uzbek, Kyrgyz, Turkmen and English.",
+        },
+        {
+          question: "Does voice translation work?",
+          answer:
+            "Not yet. The voice-to-voice, voice-to-text and text-to-voice sections are previews; the AI-powered feature is text-to-text translation.",
+        },
       ],
     },
     keywords: [
-      "تۈركىي تىل AI",
-      "ئۇيغۇرچە سۈنئىي ئىدراك",
-      "ئوغۇز AI",
-      "Turkiy til AI",
-      "Turkic language AI",
-      "Uyghur AI assistant",
+      "ئوغۇز تەرجىمان",
+      "تۈركىي تىللار تەرجىمىسى",
+      "Oghuz AI",
+      "Turkiy til terjime",
+      "Turkic language translator",
+      "Uyghur Kazakh translation",
     ],
   },
   12: {
@@ -622,6 +648,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur alimliri",
       "Uyghur scholars",
       "Uyghur poets",
+    ],
+  },
+  18: {
+    what: "تىلىم — ئانا تىلنى ئۆزى بىلىدىغان تىل ئارقىلىق ئۆگىنىدىغان ئۇيغۇر تىلى ئۆگىنىش سۇپىسى. تۈركچە، ياپونچە ياكى ئىنگلىزچە بىلىدىغانلار ئۇيغۇرچىنى دەرس، ئېلىپبە كارتىلىرى، سىناق ۋە ئويۇنلار ئارقىلىق ئۆگىنەلەيدۇ.",
+    why: "چەتئەلدە چوڭ بولغان ئۇيغۇر بالىلىرى ئانا تىلىنى كۆپىنچە ئىككىنچى تىل سۈپىتىدە ئۆگىنىدۇ. ئۇلارغا ئۇيغۇرچىنى ئۆزلىرى ياخشى بىلىدىغان تىل ئارقىلىق چۈشەندۈرۈش ئۆگىنىشنى ئاسانلاشتۇرىدۇ.",
+    how: "ھېساباتىڭىزغا كىرىپ، بىلىدىغان تىلىڭىزنىڭ دەرسىنى تاللاڭ؛ دەرسلەر بۆلەكلەرگە ئايرىلغان بولۇپ، ھەر بىرىدە تاللاش سوئاللىرى بار. «ئېلىپبە» بېتىدە ھەر بىر ھەرپنىڭ باش، ئوتتۇرا، ئاياغ ۋە يالغۇز شەكلى مىسال سۆز بىلەن كۆرسىتىلىدۇ. سىناق، ئويۇن ۋە يېزىش مەشىقىمۇ بار.",
+    who: "چەتئەلدىكى ئۇيغۇر بالىلىرى ۋە ئاتا-ئانىلار، شۇنداقلا ئۇيغۇرچە ئۆگەنمەكچى بولغان باشقا تىللىق ئۆگەنگۈچىلەر.",
+    steps: [
+      "ھېساباتىڭىزغا كىرىڭ.",
+      "بىلىدىغان تىلىڭىزنىڭ دەرسىنى تاللاڭ — تۈركچە، ياپونچە ياكى ئىنگلىزچە.",
+      "«ئېلىپبە» بېتىدە ھەرپلەر ۋە ئۇلارنىڭ شەكىللىرىنى ئۆگىنىڭ.",
+      "دەرسلەرنى تاماملاپ، سىناق ۋە ئويۇنلار بىلەن تەكرارلاڭ.",
+    ],
+    faq: [
+      {
+        question: "تىلىم تولۇق تەييار بولدىمۇ؟",
+        answer:
+          "تېخى تەييارلىنىۋاتىدۇ، دەرسلەر ئاستا-ئاستا قوشۇلىۋاتىدۇ. ئېلىپبە بېتى ۋە تۇنجى دەرسلەرنى ھازىرلا ئىشلەتكىلى بولىدۇ.",
+      },
+      {
+        question: "ھېسابات كېرەكمۇ؟",
+        answer:
+          "كېرەك. باش بەتتىن باشقا بەتلەرنى ئىشلىتىش ئۈچۈن ھېساباتقا كىرىسىز؛ ئۆگىنىش ئىلگىرىلىشىڭىز ھېساباتىڭىزدا ساقلىنىدۇ.",
+      },
+    ],
+    en: {
+      what: "Tilim is a platform for learning Uyghur, your mother tongue, through a language you already know. Speakers of Turkish, Japanese or English can learn Uyghur through lessons, alphabet cards, quizzes and games.",
+      why: "Uyghur children who grow up abroad often learn their mother tongue as a second language. Explaining Uyghur through the language they know best makes learning easier.",
+      how: "Sign in and choose the course for the language you know; lessons are grouped into units, each with multiple-choice questions. The Alphabet page shows every letter's initial, medial, final and isolated forms with an example word. There are also quizzes, games and writing practice.",
+      who: "Uyghur children abroad and their parents, and learners of other backgrounds who want to learn Uyghur.",
+      steps: [
+        "Sign in to your account.",
+        "Choose the course for the language you know — Turkish, Japanese or English.",
+        "Learn the letters and their forms on the Alphabet page.",
+        "Complete the lessons, then review with quizzes and games.",
+      ],
+      faq: [
+        {
+          question: "Is Tilim finished?",
+          answer:
+            "It is still being built, and lessons are being added gradually. The Alphabet page and the first lessons are ready to use now.",
+        },
+        {
+          question: "Do I need an account?",
+          answer:
+            "Yes. You sign in to use anything beyond the home page, and your progress is saved to your account.",
+        },
+      ],
+    },
+    keywords: [
+      "تىلىم",
+      "ئۇيغۇر تىلى ئۆگىنىش",
+      "Tilim",
+      "learn Uyghur online",
+      "Uyghur for kids abroad",
     ],
   },
   21: {
@@ -1204,17 +1285,58 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   36: {
-    what: "سۆزلۈكلەر — ئۇيغۇرچە سۆزلۈكلەرنى بىر جايغا توپلىغان سۇپا. ئوخشىمىغان سۆزلۈكلەرنى بىرلا يەردىن ئىزدىيەلەيسىز.",
-    why: "ئۇيغۇرچە سۆزلۈكلەر تارقاق ھالەتتە: بىرى قەغەزدە، بىرى PDF دا، بىرى باشقا تور بېتىدە. ھەممىسىنى بىر ئىزدەش رامكىسىغا يىغىش ۋاقىت تېجەيدۇ.",
-    how: "ئىزدىمەكچى بولغان سۆزنى يېزىڭ. سۆزنىڭ ئوخشىمىغان شەكلىنى (تۈرلەنگەن ھالىتىنى ئەمەس، تۈپ شەكلىنى) ئىزدىسىڭىز نەتىجە كۆپرەك چىقىدۇ.",
-    who: "ئوقۇغۇچىلار، تەرجىمانلار، يازغۇچىلار ۋە ئۇيغۇرچە ئۆگىنىۋاتقانلار.",
+    what: "سۆزلۈكلەر — بالىلار ئۈچۈن رەسىملىك ئۇيغۇرچە سۆز ئۆگىنىش ئەپى. مېۋە، ھايۋان، رەڭ ۋە سان، بەدەن ئەزالىرى قاتارلىق 21 تۈردە 250 دىن ئارتۇق سۆز بار؛ ھەر بىر سۆزنىڭ ئىنگلىزچىسى ۋە لاتىنچە ئوقۇلۇشى بىللە بېرىلگەن.",
+    why: "بالىلار سۆزلەرنى رەسىم، ئاۋاز ۋە ئويۇن ئارقىلىق تېز ئۆگىنىدۇ. چەتئەلدە چوڭ بولۇۋاتقان بالىلارغا ئۇيغۇرچە سۆزلەرنى ئىنگلىزچىسى بىلەن بىللە كۆرسىتىش، ئانا تىلنى ئائىلىدە ئۆگىتىشنى ئاسانلاشتۇرىدۇ.",
+    how: "بىر تۈرنى تاللاڭ؛ ھەر بىر سۆز رەسىم، ئۇيغۇرچە يېزىلىشى، ئىنگلىزچىسى ۋە ئوقۇلۇشى بىلەن كۆرسىتىلىدۇ. ئاۋاز كۇنۇپكىسىنى بېسىپ سۆزنى ئاڭلاڭ، ئاندىن سۆز ئويۇنلىرى بىلەن ئۆگەنگەنلىرىنى مەشىق قىلدۇرۇڭ.",
+    who: "ئۇيغۇرچە ئۆگىنىۋاتقان كىچىك بالىلار، ئۇلارنىڭ ئاتا-ئانىسى ۋە ئوقۇتقۇچىلار.",
+    steps: [
+      "21 تۈرنىڭ بىرىنى تاللاڭ — مەسىلەن، مېۋىلەر ياكى ھايۋانلار.",
+      "ھەر بىر سۆزنىڭ رەسىمى، ئۇيغۇرچىسى ۋە ئىنگلىزچىسىنى كۆرۈڭ.",
+      "ئاۋاز كۇنۇپكىسىنى بېسىپ سۆزنى ئاڭلاڭ.",
+      "سۆز ئويۇنلىرى بىلەن ئۆگەنگەنلىرىنى تەكرارلاڭ.",
+    ],
+    faq: [
+      {
+        question: "بۇ ئادەتتىكى لۇغەتمۇ؟",
+        answer:
+          "ياق. ئۇ چوڭلار ئۈچۈن ئىزدەش لۇغىتى ئەمەس، بالىلارنىڭ كۈندىلىك سۆزلەرنى رەسىم ۋە ئويۇن ئارقىلىق ئۆگىنىشى ئۈچۈن ياسالغان سۆزلۈك ئەپ.",
+      },
+      {
+        question: "سۆزلەرنىڭ ئاۋازى قانداق چىقىدۇ؟",
+        answer:
+          "ئۈسكۈنىڭىزنىڭ ئاۋازلىق ئوقۇش ئىقتىدارى ئۇيغۇرچە سۆزنى ئوقۇيدۇ، شۇڭا ئاۋاز سۈپىتى ئۈسكۈنىڭىزدىكى ئاۋازغا باغلىق. ھەر بىر سۆزنىڭ لاتىنچە ئوقۇلۇشىمۇ يېزىلغان.",
+      },
+    ],
+    en: {
+      what: "Uyghur Words for Kids is a picture-based app for children learning Uyghur words. It has more than 250 words in 21 topics such as fruit, animals, colours and numbers, and body parts, each shown with its English meaning and Latin-script pronunciation.",
+      why: "Children learn words fastest through pictures, sound and games. Showing Uyghur words alongside English makes it easier for families abroad to teach the mother tongue at home.",
+      how: "Choose a topic; each word appears with a picture, its Uyghur spelling, its English meaning and its pronunciation. Press the sound button to hear the word, then practise with the word games.",
+      who: "Young children learning Uyghur, their parents and teachers.",
+      steps: [
+        "Choose one of the 21 topics — for example, fruit or animals.",
+        "Look at each word's picture, Uyghur spelling and English meaning.",
+        "Press the sound button to hear the word.",
+        "Review what you learned with the word games.",
+      ],
+      faq: [
+        {
+          question: "Is this a regular dictionary?",
+          answer:
+            "No. It is not a look-up dictionary for adults but a vocabulary app made for children to learn everyday words through pictures and games.",
+        },
+        {
+          question: "How are the words pronounced?",
+          answer:
+            "Your device's speech feature reads the Uyghur word aloud, so the sound depends on the voices your device has. Each word's Latin-script pronunciation is written out too.",
+        },
+      ],
+    },
     keywords: [
+      "بالىلار ئۈچۈن ئۇيغۇرچە سۆزلەر",
       "ئۇيغۇرچە سۆزلۈك",
-      "ئۇيغۇرچە لۇغەت",
-      "سۆز مەنىسى",
       "Uyghurche sözlük",
-      "Uyghur dictionary",
-      "Uyghur dictionary online",
+      "Uyghur words for kids",
+      "learn Uyghur for kids",
     ],
   },
   37: {
@@ -2010,16 +2132,112 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   64: {
-    what: "ئىنگلىزچە ئۆگىنىش — ئۇيغۇرچە سۆزلىگۈچىلەرگە مەخسۇس قۇرۇلغان، سۈنئىي ئىدراك ياردىمىدىكى ئىنگلىز تىلى ئۆگىنىش سۇپىسى.",
-    why: "ئىنگلىزچە دەرسلىكلەرنىڭ كۆپىنچىسى خەنزۇچە ياكى باشقا تىل ئارقىلىق چۈشەندۈرۈلىدۇ. ئۇيغۇرچە چۈشەندۈرۈش ئۆگىنىش تېزلىكىنى ئاشۇرىدۇ، چۈنكى يېڭى ئۇقۇمنى ئانا تىلدا چۈشىنىش ئاسان.",
-    how: "سەۋىيەڭىزگە ماس دەرستىن باشلاڭ، ھەر كۈنى ئاز مىقداردا مەشىق قىلىڭ. سۈنئىي ئىدراك بىلەن سۆزلىشىش مەشىقى خاتالىقىڭىزنى دەرھال تۈزىتىپ بېرىدۇ.",
-    who: "ئىنگلىزچە ئۆگەنمەكچى بولغان ئۇيغۇر ئوقۇغۇچىلىرى، چەت ئەلگە چىقماقچى بولغانلار ۋە خىزمەت ئۈچۈن ئىنگلىزچە كېرەك بولغانلار.",
+    what: "ئىنگلىزچە ئۆگىنىش — ئۇيغۇرچە سۆزلىگۈچىلەر ئۈچۈن ھەقسىز ئىنگلىز تىلى ئۆگىنىش سۇپىسى. گرامماتىكا ئۇيغۇرچە چۈشەندۈرۈلىدۇ؛ سۆز ئۆگىنىش، تەكرارلاش، جۈملە تۈزۈش، سۆزلەش مەشىقى ۋە سۈنئىي ئىدراك ئۇستاز بار.",
+    why: "ئىنگلىزچە دەرسلىكلەرنىڭ كۆپىنچىسى باشقا تىللار ئارقىلىق چۈشەندۈرۈلىدۇ. يېڭى ئۇقۇمنى ئانا تىلدا چۈشىنىش ئاسان؛ ئۇيغۇرچە سۆزلىگۈچىلەر كۆپ سادىر قىلىدىغان خاتالىقلارغا ئايرىم دىققەت قىلىش ئۆگىنىشنى تېزلىتىدۇ.",
+    how: "«كۈندىلىك» ۋە «سۆزلەر» بەتلىرىدىن يېڭى سۆز ئۆگىنىڭ، «تەكرارلاش» ئۇلارنى ئۇنتۇلاي دېگەندە قايتا كۆرسىتىدۇ. «گرامماتىكا» دەرسلىرى ئۇيغۇرچە چۈشەندۈرۈلىدۇ، «خاتالىقلىرىم» سىزگە كۆپ ئۇچرايدىغان خاتالىقلارنى كۆرسىتىدۇ. «جۈملە» ۋە «سۆزلەش» بىلەن مەشىق قىلىپ، سوئالىڭىزنى «AI ئۇستاز» دىن سوراڭ.",
+    who: "ئىنگلىزچە ئۆگەنمەكچى بولغان ئۇيغۇر ئوقۇغۇچىلار، چەتئەلدە ئوقۇماقچى ياكى ئىشلىمەكچى بولغانلار ۋە ئىنگلىزچە ئۆگىنىۋاتقان بالىلار.",
+    steps: [
+      "«كۈندىلىك» بېتىدىن بۈگۈنكى سۆزلەرنى ئۆگىنىڭ.",
+      "«تەكرارلاش» ئارقىلىق ئۆگەنگەن سۆزلەرنى ۋاقتىدا قايتا كۆرۈڭ.",
+      "«گرامماتىكا» دەرسىنى ئوقۇپ، «جۈملە» دە مەشىق قىلىڭ.",
+      "«سۆزلەش» تە ئاۋازلىق مەشىق قىلىڭ؛ سوئالىڭىز بولسا «AI ئۇستاز» دىن سوراڭ.",
+    ],
+    faq: [
+      {
+        question: "ئىنگلىزچە ئۆگىنىش ھەقسىزمۇ؟",
+        answer:
+          "ھەقسىز. ئۆگىنىش ئىلگىرىلىشىڭىز ئۈسكۈنىڭىزدە ساقلىنىدۇ؛ سۆز، تەكرارلاش، سىناق ۋە گرامماتىكا بۆلەكلىرى ئۈسكۈنىڭىزنىڭ ئۆزىدە ئىشلەيدۇ.",
+      },
+      {
+        question: "بالىلار ئۈچۈن بۆلەك بارمۇ؟",
+        answer:
+          "بار. «بالىلار» بۆلىكىدە كىچىك بالىلارغا ماس ئىنگلىزچە ئۆگىنىش بار.",
+      },
+    ],
+    en: {
+      what: "Uyghur English is a free English learning platform for Uyghur speakers. Grammar is explained in Uyghur, and there is vocabulary learning, spaced review, sentence building, speaking practice and an AI teacher.",
+      why: "Most English courses are explained through other languages. New ideas are easier to grasp in your mother tongue, and focusing on the mistakes Uyghur speakers commonly make speeds up learning.",
+      how: "Learn new words on the Daily and Words pages, and Review brings them back just before you forget them. Grammar lessons are explained in Uyghur, and My mistakes shows the errors you make most. Practise with Sentences and Speaking, and ask the AI teacher your questions.",
+      who: "Uyghur students learning English, people planning to study or work abroad, and children learning English.",
+      steps: [
+        "Learn today's words on the Daily page.",
+        "Use Review to see learned words again at the right time.",
+        "Read a grammar lesson and practise in Sentences.",
+        "Practise aloud in Speaking, and ask the AI teacher if you have questions.",
+      ],
+      faq: [
+        {
+          question: "Is Uyghur English free?",
+          answer:
+            "Yes. Your progress is saved on your device, and the vocabulary, review, quiz and grammar sections run on the device itself.",
+        },
+        {
+          question: "Is there a section for children?",
+          answer:
+            "Yes. The Kids section offers English learning suited to young children.",
+        },
+      ],
+    },
     keywords: [
       "ئىنگلىزچە ئۆگىنىش",
       "ئۇيغۇرچە ئىنگلىزچە",
       "Inglizche öginish",
-      "learn English Uyghur",
+      "learn English in Uyghur",
       "English for Uyghur speakers",
+    ],
+  },
+  65: {
+    what: "قەھرىمانلار (يىپەك يولى قوغدىغۇچىلىرى) — تور كۆرگۈچتە ئوينىلىدىغان ھەقسىز ئۇيغۇرچە ھەرىكەت ئويۇنى. تۇغلۇق، مەنسۇر، نۇزۇگۇم، گۈلنار ياكى ئىپارنى تاللاپ، بەش دولقۇن دۈشمەنگە تاقابىل تۇرۇپ، ئاخىرىدا باشلىقنى يېڭىسىز.",
+    why: "ئۇيغۇرچە ئويۇنلار ئاز. بۇ ئويۇن ئۇيغۇر قەھرىمانلىرى ۋە يىپەك يولى مەنزىرىلىرىنى ئۆز تىلىمىزدىكى ئويۇنغا ئايلاندۇرۇپ، ياشلارنى مەدەنىيىتىمىزگە يېقىنلاشتۇرىدۇ.",
+    how: "ئوينىماقچى بولغان قەھرىماننى تاللاڭ، ھەر بىرىنىڭ ئۆزگىچە ئىقتىدارى بار. WASD ياكى يا ئوق كۇنۇپكىلىرى بىلەن مېڭىڭ، قەھرىمان يېقىندىكى دۈشمەنگە ئۆزلۈكىدىن ھۇجۇم قىلىدۇ. Space بىلەن ئېتىلىڭ، E بىلەن ئىقتىدار ئىشلىتىڭ، Q بىلەن شىپا ئىچىملىكى ئىچىڭ؛ دولقۇنلار ئارىسىدا كۈچەيتىش تاللاڭ.",
+    who: "ئۇيغۇرچە ئويۇن ئىزدەۋاتقان ياشلار ۋە ئائىلىلەر.",
+    steps: [
+      "ئويۇننى باشلاپ، بەش قەھرىماننىڭ بىرىنى تاللاڭ.",
+      "دۈشمەن دولقۇنلىرىغا تاقابىل تۇرۇپ، ئالتە خىل نەرسىنى يىغىڭ.",
+      "دولقۇنلار ئارىسىدا كۈچەيتىش تاللاڭ.",
+      "ئاخىرقى باشلىقنى يېڭىپ، ئەڭ يۇقىرى نومۇرىڭىزنى يېڭىلاڭ.",
+    ],
+    faq: [
+      {
+        question: "تېلېفوندا ئوينىغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. تېلېفوندا ئېكران تۇتقۇچى ۋە كۇنۇپكىلار چىقىدۇ؛ كومپيۇتېردا كۇنۇپكا تاختىسى ۋە مائۇس بىلەن ئوينايسىز.",
+      },
+      {
+        question: "كۆپ كىشىلىك ئويناشقا بولامدۇ؟",
+        answer:
+          "ياق، ئويۇن يالغۇز ئوينىلىدۇ؛ باش بەتتىكى ۋەزىپە ھېكايىلىرى ۋە گۇرۇپپا بىرىكمىلىرى پەقەت ئۇقۇم سۈپىتىدە كۆرسىتىلگەن. ئەڭ يۇقىرى نومۇرىڭىز تور كۆرگۈچىڭىزدە ساقلىنىدۇ.",
+      },
+    ],
+    en: {
+      what: "Heroes (Guardians of the Silk Road) is a free Uyghur action game played in the browser. Choose Tughluk, Mansur, Nuzugum, Gulnar or Ipar, survive five enemy waves and defeat the final boss.",
+      why: "There are few games in Uyghur. This one turns Uyghur heroes and Silk Road landscapes into a game in our own language and brings young people closer to the culture.",
+      how: "Choose your hero; each has a distinct ability. Move with WASD or the arrow keys, and your hero attacks nearby enemies automatically. Dash with Space, use your ability with E and drink a healing potion with Q; pick upgrades between waves.",
+      who: "Young people and families looking for a game in Uyghur.",
+      steps: [
+        "Start the game and choose one of the five heroes.",
+        "Survive the enemy waves and collect the six kinds of items.",
+        "Pick upgrades between waves.",
+        "Defeat the final boss and beat your best score.",
+      ],
+      faq: [
+        {
+          question: "Can I play on a phone?",
+          answer:
+            "Yes. Phones get an on-screen joystick and buttons; on a computer you play with the keyboard and mouse.",
+        },
+        {
+          question: "Is there multiplayer?",
+          answer:
+            "No, the game is single-player; the mission stories and team line-ups on the home page are shown as concepts only. Your best score is saved in your browser.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە ئويۇن",
+      "يىپەك يولى قوغدىغۇچىلىرى",
+      "Uyghur heroes game",
+      "Guardians of the Silk Road",
     ],
   },
   66: {

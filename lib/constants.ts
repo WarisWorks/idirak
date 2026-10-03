@@ -405,7 +405,7 @@ export const tools: Tool[] = [
   {
     id: 10,
     name: { uy: "ئوغۇز AI", en: "Oghuz AI" },
-    description: { uy: "تۈركىي قەۋملەرنىڭ تىللىرىدا سۆزلەشكۈچ AI", en: "AI assistant for Turkish dialects." },
+    description: { uy: "ئۇيغۇرچە ۋە باشقا تۈركىي تىللار ئارىسىدا سۈنئىي ئىدراك تەرجىمىسى", en: "AI translation between Uyghur and other Turkic languages." },
     url: "https://oghuzai.idirak.com/",
     icon: Layout,
     category: { key: "ai", label: { uy: "تەرجىمان", en: "AI Site" } },
@@ -612,8 +612,8 @@ export const tools: Tool[] = [
   },
   {
     id: 36,
-    name: { uy: "سۆزلۈكلەر", en: "Dictionaries" },
-    description: { uy: "ئۇيغۇرچە سۆزلۈكلەر توپلىمى", en: "Collection of Uyghur dictionaries." },
+    name: { uy: "سۆزلۈكلەر", en: "Uyghur Words for Kids" },
+    description: { uy: "بالىلار ئۈچۈن رەسىملىك ئۇيغۇرچە سۆزلەر: 21 تۈر، 250 دىن ئارتۇق سۆز", en: "Picture words in Uyghur for children: 21 topics and 250+ words with audio and games." },
     url: "https://sozluk.tilim.net/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
@@ -829,7 +829,7 @@ export const tools: Tool[] = [
   {
     id: 65,
     name: { uy: "قەھرىمانلار", en: "Heroes" },
-    description: { uy: "ئويغانغان زىمىن تور ئويۇنى تەشۋىقات بېتى", en: "Awakened Land online game promotional page." },
+    description: { uy: "يىپەك يولى قوغدىغۇچىلىرى: بەش قەھرىمانلىق ھەقسىز ئۇيغۇرچە تور ئويۇنى", en: "Guardians of the Silk Road: a free Uyghur browser game with five heroes." },
     url: "https://heroes.idirak.com/",
     icon: Sword,
     category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
