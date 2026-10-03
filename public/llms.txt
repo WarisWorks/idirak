@@ -126,7 +126,7 @@
 - [Design](https://design.idirak.com/) (لايىھە) — Graphic design tools.
 - [Arzu](https://arzu.idirak.com/) (ئارزۇ) — Share your wishes and dreams.
 - [Weten](https://weten.idirak.com/) (ۋەتەن) — Homeland culture and design platform.
-- [Neqish](https://neqish.idirak.com/) (نەقىش) — Pattern and style design platform.
+- [Neqish](https://neqish.idirak.com/) (نەقىش) — Traditional Uyghur motifs, doppa symbols and what they mean.
 
 ### Graphics
 
@@ -135,7 +135,7 @@
 - [Background Remover](https://tegsiz.idirak.com/) (تەگسىز) — Remove image backgrounds instantly.
 - [Resimger](https://resimger.idirak.com/) (رەسىمگەر) — Convert image formats.
 - [Paint](https://boyash.idirak.com/) (بوياش) — Image painting platform.
-- [Uyghur Coloring Book](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 25 line-art illustrations stretching from Kashgar to the Tianshan.
+- [Uyghur Sketchbook](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan.
 
 ### Culture
 
@@ -175,7 +175,7 @@
 ### Service
 
 - [Qolay](https://qolay.idirak.com/) (قولاي) — Easy-to-use Uyghur service platform.
-- [Forum](https://munber.idirak.com/) (مۇنبەر) — Debate and discussion platform.
+- [Forum](https://munber.idirak.com/) (مۇنبەر) — A writing space and discussion forum for the Uyghur diaspora.
 
 ### Software
 
@@ -204,7 +204,7 @@
 
 ### Research
 
-- [Uyghur Scholar](https://uyghur.idirak.com/) (ئۇيغۇر ئالىم) — Research hub for Uyghur studies.
+- [Uyghur Scholar](https://uyghur.idirak.com/) (ئۇيغۇر ئالىم) — Portraits and biographies of Uyghur scholars, poets and historians.
 
 ### Smart Home
 

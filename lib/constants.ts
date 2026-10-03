@@ -445,7 +445,7 @@ export const tools: Tool[] = [
   {
     id: 15,
     name: { uy: "ئۇيغۇر ئالىم", en: "Uyghur Scholar" },
-    description: { uy: "تەتقىقات ئۈچۈن ئۇيغۇرچە تور بەت", en: "Research hub for Uyghur studies." },
+    description: { uy: "ئۇيغۇر ئالىم، شائىر ۋە تارىخچىلىرىنىڭ رەسىملىرى ۋە تەرجىمىھالى", en: "Portraits and biographies of Uyghur scholars, poets and historians." },
     url: "https://uyghur.idirak.com/",
     icon: BookOpen,
     category: { key: "research", label: { uy: "تەتقىقات", en: "Research" } },
@@ -565,7 +565,7 @@ export const tools: Tool[] = [
   {
     id: 30,
     name: { uy: "مۇنبەر", en: "Forum" },
-    description: { uy: "مۇنازىرە ۋە پىكىر ئالماشتۇرۇش سۇپا", en: "Debate and discussion platform." },
+    description: { uy: "ئۇيغۇر دىئاسپوراسىنىڭ يېزىش ۋە مۇلاھىزە مەيدانى", en: "A writing space and discussion forum for the Uyghur diaspora." },
     url: "https://munber.idirak.com/",
     icon: Layout,
     category: { key: "service", label: { uy: "مۇلازىمەت", en: "Service" } },
@@ -837,7 +837,7 @@ export const tools: Tool[] = [
   {
     id: 66,
     name: { uy: "نەقىش", en: "Neqish" },
-    description: { uy: "ھەر خىل نەقىشلەر ئۆرنەكلىرى ۋە ماترىياللار", en: "Pattern and style design platform." },
+    description: { uy: "ئۇيغۇر ئەنئەنىۋى نەقىشلىرى، دوپپا بەلگىلىرى ۋە ئۇلارنىڭ مەنىسى", en: "Traditional Uyghur motifs, doppa symbols and what they mean." },
     url: "https://neqish.idirak.com/",
     icon: Palette,
     category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
@@ -910,10 +910,10 @@ export const tools: Tool[] = [
   },
   {
     id: 82,
-    name: { uy: "ئۇيغۇر سىزما دەپتىرى", en: "Uyghur Coloring Book" },
+    name: { uy: "ئۇيغۇر سىزما دەپتىرى", en: "Uyghur Sketchbook" },
     description: {
-      uy: "قەشقەردىن تەڭرىتاغقىچە سوزۇلغان 25 سۇلۇق بوياق سىزمىسى ئارقىلىق ئۇيغۇر مەدەنىيىتى، تارىخى، شەھەرلىرى ۋە ھۈنەرلىرىنى بايقاڭ.",
-      en: "Discover Uyghur culture, history, cities, and crafts through 25 line-art illustrations stretching from Kashgar to the Tianshan.",
+      uy: "قەشقەردىن تەڭرىتاغقىچە سوزۇلغان 31 سۇلۇق بوياق سىزمىسى ئارقىلىق ئۇيغۇر مەدەنىيىتى، تارىخى، شەھەرلىرى ۋە ھۈنەرلىرىنى بايقاڭ.",
+      en: "Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan.",
     },
     url: "https://sizma.idirak.com/",
     icon: Palette,

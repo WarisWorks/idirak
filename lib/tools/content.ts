@@ -514,6 +514,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur search engine",
     ],
   },
+  15: {
+    what: "ئۇيغۇر ئالىم (شەخىسلەر ئارخىپى) — ئۇيغۇر ئالىملىرى، شائىرلىرى، تارىخچىلىرى ۋە مائارىپچىلىرىنىڭ يۇقىرى ئېنىقلىقتىكى رەسىملىرى ۋە تەرجىمىھالى. مەھمۇد كاشىغەرى، يۈسۈپ خاس ھاجىپ، ئەلشىر نەۋايى، ئابدۇخالىق ئۇيغۇر ۋە ئابدۇرېھىم ئۆتكۈر قاتارلىق 16 شەخس بار.",
+    why: "ئۇيغۇر ئالىم ۋە شائىرلىرى ھەققىدىكى ئىشەنچلىك ئۇچۇر ۋە سۈپەتلىك رەسىملەر تارقاق. بۇ ئارخىپ ئۇلارنى دەۋر بويىچە بىر يەرگە توپلاپ، ئوقۇش، دەرس تەييارلاش ۋە تەتقىقاتقا قولايلىق يارىتىدۇ.",
+    how: "شەخسلەرنى قاراخانىيلار دەۋرى، چاغاتاي دەۋرى، يېقىنقى زامان ۋە ھازىرقى زامان بويىچە كۆرۈڭ ياكى ئىسمى بىلەن ئىزدەڭ. ھەر بىر شەخسنىڭ بېتىدە ئۇيغۇرچە تەرجىمىھالى، ئىنگلىزچە قىسقىچە بايانى ۋە مۇناسىۋەتلىك شەخسلەر بار؛ تارىخ سىزىقى ۋە رەسىم كۆرگەزمىسىمۇ بار.",
+    who: "ئۇيغۇر ئەدەبىياتى ۋە تارىخىغا قىزىققانلار، ئوقۇغۇچى، ئوقۇتقۇچى ۋە تەتقىقاتچىلار.",
+    steps: [
+      "شەخسلەرنى دەۋر بويىچە كۆرۈڭ ياكى ئىسمى بىلەن ئىزدەڭ.",
+      "بىر شەخسنى تاللاپ تەرجىمىھالىنى ئوقۇڭ.",
+      "تارىخ سىزىقىدىن شەخسلەرنىڭ قايسى دەۋردە ياشىغانلىقىنى كۆرۈڭ.",
+      "رەسىمنى يۇقىرى ئېنىقلىقتا چۈشۈرۈڭ ياكى بەتنى ساقلاپ قويۇڭ.",
+    ],
+    faq: [
+      {
+        question: "رەسىملەرنى ئىشلەتسەم بولامدۇ؟",
+        answer:
+          "رەسىملەر مائارىپ، تەتقىقات ۋە مەدەنىيەت خاتىرىسى ئۈچۈن تەمىنلەنگەن. ئىشلەتكەندە Uyghur Scholars Archive نى مەنبە سۈپىتىدە كۆرسىتىڭ ۋە مۇمكىن بولسا مۇناسىۋەتلىك تەرجىمىھالغا ئۇلانما بېرىڭ.",
+      },
+      {
+        question: "ئارخىپتا قايسى دەۋرلەر بار؟",
+        answer:
+          "قاراخانىيلار دەۋرى (9–13-ئەسىرلەر)، چاغاتاي دەۋرى (14–18-ئەسىرلەر)، يېقىنقى زامان (19-ئەسىردىن 1949-يىلىغىچە) ۋە ھازىرقى زامان (1949-يىلىدىن ھازىرغىچە).",
+      },
+    ],
+    en: {
+      what: "Uyghur Scholar (Uyghur Scholars Archive) offers high-resolution portraits and biographies of Uyghur scholars, poets, historians and educators. Its 16 figures include Mehmud Kashgari, Yusup Xas Hajip, Alisher Navai, Abduxaliq Uyghur and Abduréhim Ötkür.",
+      why: "Reliable information and good portraits of Uyghur scholars and poets are scattered. The archive brings them together by era, making reading, lesson planning and research easier.",
+      how: "Browse the figures by era — Karakhanid, Chaghatay, modern and contemporary — or search by name. Each page has a Uyghur biography, an English summary and related figures; there is also a timeline and a portrait gallery.",
+      who: "Anyone interested in Uyghur literature and history, students, teachers and researchers.",
+      steps: [
+        "Browse the figures by era, or search by name.",
+        "Choose a figure and read the biography.",
+        "Use the timeline to see when each figure lived.",
+        "Download the portrait in high resolution, or bookmark the page.",
+      ],
+      faq: [
+        {
+          question: "Can I use the portraits?",
+          answer:
+            "The portraits are offered for education, research and cultural memory. When you reuse one, credit the Uyghur Scholars Archive and, where possible, link to the relevant biography.",
+        },
+        {
+          question: "Which eras does the archive cover?",
+          answer:
+            "The Karakhanid era (9th–13th centuries), the Chaghatay era (14th–18th centuries), the modern era (19th century to 1949) and the contemporary era (1949 to the present).",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر ئالىملىرى",
+      "ئۇيغۇر شائىرلىرى",
+      "Uyghur alimliri",
+      "Uyghur scholars",
+      "Uyghur poets",
+    ],
+  },
   21: {
     what: "كىرىم-چىقىم باشقۇرۇش (مالىيە) — كىرىم، چىقىم ۋە ئايلىق بۇدجېتىڭىزنى ئۇيغۇرچە خاتىرىلەپ نازارەت قىلىدىغان شەخسىي مالىيە قورالى. پۈتۈن كۆرۈنمە يۈزى ئوڭدىن سولغا ئوقۇلىدىغان قىلىپ لايىھەلەنگەن.",
     why: "پۇلنىڭ قەيەرگە كېتىۋاتقانلىقىنى بىلمىسە، تېجەش ۋە پىلان تۈزۈش تەس. ئانا تىلدا خاتىرىلەش بۇنى ھەر كۈنلۈك ئادەتكە ئايلاندۇرۇشنى ئاسانلاشتۇرىدۇ.",
@@ -794,6 +849,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur AI chat",
       "Uyghur conversation practice",
       "learn Uyghur with AI",
+    ],
+  },
+  30: {
+    what: "مۇنبەر — دۇنيانىڭ ھەر قايسى جايلىرىدىكى ئۇيغۇرلار ئۈچۈن ئۇيغۇرچە يېزىش ۋە مۇلاھىزە مەيدانى. ھېكايە، كۈندىلىك خاتىرە ۋە ئەسلىمىلەرنى يازالايسىز، مۇلاھىزە مەيدانىدا سوئال سوراپ پىكىر ئالماشتۇرالايسىز.",
+    why: "چەتئەلدىكى ئۇيغۇرلار تارقاق ياشايدۇ، ئۆز تىلىدا خاتىرجەم يازىدىغان ۋە سۆھبەتلىشىدىغان ئورۇن ئاز. بۇ مەيدان ھېكايە ۋە تەجرىبىلەرنى دۆلەت ۋە تېما بويىچە توپلاپ، ئوقۇرمەنلەرنى بىر-بىرىگە باغلايدۇ.",
+    how: "يازمىلارنى دۆلەتلەر ياكى تېمىلار بويىچە كۆرۈڭ؛ ھەر بىر يازمىنى ئەرەب يېزىقىدا، لاتىن يېزىقىدا ياكى ئىككىسىنى يانمۇيان ئوقۇيالايسىز. مۇلاھىزە مەيدانىدا كۈندىلىك سۆھبەت، دىئاسپورا ھاياتى، تىل ۋە ئەدەبىيات، جامائەت پائالىيىتى ۋە ياردەم ۋە قوللاش بۆلۈملىرى بار.",
+    who: "چەتئەلدىكى ئۇيغۇرلار، ئۇيغۇرچە يېزىشنى ياخشى كۆرىدىغانلار ۋە يېڭى شەھەردە ياردەم ياكى مەسلىھەت ئىزدەۋاتقانلار.",
+    steps: [
+      "يازمىلارنى دۆلەتلەر ياكى تېمىلار بويىچە كۆرۈڭ.",
+      "ئوقۇش يېزىقىنى تاللاڭ — ئەرەب يېزىقى، لاتىن يېزىقى ياكى ئىككىسى يانمۇيان.",
+      "«يېزىش» بېتىدە ھېكايە ياكى خاتىرىڭىزنى يېزىڭ؛ قوليازمىڭىز ئۆزلۈكىدىن ساقلىنىدۇ.",
+      "ھېساباتىڭىزغا كىرىپ، مۇلاھىزە مەيدانىدا «يېڭى تېما» باشلاڭ.",
+    ],
+    faq: [
+      {
+        question: "مۇلاھىزە مەيدانىدا يېزىش ئۈچۈن ھېسابات كېرەكمۇ؟",
+        answer:
+          "يېڭى تېما باشلاش ئۈچۈن ھېساباتىڭىزغا كىرىشىڭىز كېرەك. تېمىلار ۋە جاۋابلار مۇلازىمېتىردا ساقلىنىپ، باشقا ئەزالارغا كۆرۈنىدۇ.",
+      },
+      {
+        question: "«يېزىش» بېتىدە يازغانلىرىم قەيەردە ساقلىنىدۇ؟",
+        answer:
+          "«يېزىش» بېتىدىكى يازما ۋە قوليازمىلار تور كۆرگۈچىڭىزنىڭ ئۆزىدە ساقلىنىدۇ. شۇڭا ئۇلار باشقا ئۈسكۈنىدە كۆرۈنمەيدۇ؛ باشقىلار بىلەن ئورتاقلاشماقچى بولسىڭىز، مۇلاھىزە مەيدانىدا تېما باشلاڭ.",
+      },
+    ],
+    en: {
+      what: "Forum (Munber) is a Uyghur-language space for Uyghurs around the world to write and talk. Write stories, diaries and memories, and ask questions and share views in the discussion forum.",
+      why: "Uyghurs abroad live far apart, and there are few places to write and talk calmly in their own language. This space gathers stories and experiences by country and topic and connects readers with one another.",
+      how: "Browse posts by country or topic, and read each one in Arabic script, Latin script, or both side by side. The forum has sections for everyday conversation, diaspora life, language and literature, community events, and help and support.",
+      who: "Uyghurs abroad, anyone who loves writing in Uyghur, and anyone looking for help or advice in a new city.",
+      steps: [
+        "Browse posts by country or topic.",
+        "Choose your reading script — Arabic, Latin, or both side by side.",
+        "Write a story or diary entry on the Write page; your draft is saved automatically.",
+        "Sign in and start a new thread in the forum.",
+      ],
+      faq: [
+        {
+          question: "Do I need an account to post in the forum?",
+          answer:
+            "You need to sign in to start a new thread. Threads and replies are stored on the server, where other members can see them.",
+        },
+        {
+          question: "Where is what I write on the Write page stored?",
+          answer:
+            "Posts and drafts from the Write page are kept in your own browser, so they don't appear on other devices. To share something with others, start a thread in the forum.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر مۇنبىرى",
+      "ئۇيغۇر دىئاسپوراسى",
+      "Uyghur munbiri",
+      "Uyghur forum",
+      "Uyghur diaspora",
     ],
   },
   31: {
@@ -1425,6 +1535,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "English for Uyghur speakers",
     ],
   },
+  66: {
+    what: "نەقىش — ئۇيغۇر ئەنئەنىۋى نەقىشلىرىنى ئۇيغۇرچە ۋە ئىنگلىزچە تونۇشتۇرىدىغان بېكەت. 20 نەقىش، 35 دوپپا بەلگىسى، شۇنداقلا گىلەم، ئەتلەس، مېمارلىق ۋە ياغاچ ئويمىسىدىكى نەقىش توپلاملىرى بار.",
+    why: "نەقىش ئۇيغۇر مەدەنىيىتىنىڭ كۆرۈنۈش تىلى؛ ھەر بىر شەكىلنىڭ ئۆز ئىسمى ۋە مەنىسى بار. بۇ بېكەت شۇ ناملار ۋە مەنىلەرنى ساقلاپ، لايىھەچى، ئوقۇغۇچى ۋە ھۈنەرۋەنلەرگە پايدىلىنىش مەنبەسى بولىدۇ.",
+    how: "نەقىشلەرنى گېئومېتىرىيىلىك، ئۆسۈملۈك ياكى ئارىلاش تۈرلەر بويىچە سۈزۈپ كۆرۈڭ؛ ھەر بىرىنى چەكسىڭىز ئىسمى ۋە تەپسىلاتى ئېچىلىدۇ. «دوپپا» بۆلىكىدىكى بەلگىلەرنى چېكىپ مەنىسىنى ئوقۇڭ. EN / ئۇيغۇرچە كۇنۇپكىسى تىل ۋە يۆنىلىشنى ئالماشتۇرىدۇ.",
+    who: "ئۇيغۇر نەقىشلىرىگە قىزىققانلار، لايىھەچىلەر، رەسسام ۋە ھۈنەرۋەنلەر، ئوقۇغۇچى ۋە ئوقۇتقۇچىلار.",
+    steps: [
+      "«نەقىشلەر» بۆلىكىدە نەقىشلەرنى تۈر بويىچە سۈزۈڭ.",
+      "بىر نەقىشنى چېكىپ ئىسمى ۋە تەپسىلاتىنى كۆرۈڭ.",
+      "«دوپپا» بۆلىكىدىكى بەلگىلەرنى چېكىپ مەنىسىنى ئوقۇڭ.",
+      "گىلەم، ئەتلەس، مېمارلىق، بەلگىلەر ۋە ياغاچ ئويمىسى توپلاملىرىنى كۆرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "بۇ بېكەتتە نەقىش لايىھەلىگىلى بولامدۇ؟",
+        answer:
+          "بولمايدۇ. نەقىش لايىھەلەش قورالى ئەمەس، بەلكى نەقىشلەرنىڭ ناملىرى، تۈرلىرى ۋە مەنىلىرىنى تونۇشتۇرىدىغان كۆرگەزمە ۋە پايدىلىنىش مەنبەسى.",
+      },
+      {
+        question: "ئىنگلىزچە ئوقۇغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. بارلىق نام، تۈر ۋە مەنا ئىزاھاتلىرى ئىككى تىللىق؛ EN / ئۇيغۇرچە كۇنۇپكىسى تىلنى ۋە بەتنىڭ يۆنىلىشىنى ئالماشتۇرىدۇ.",
+      },
+    ],
+    en: {
+      what: "Neqish introduces traditional Uyghur ornamental motifs in Uyghur and English. It has 20 motifs, 35 doppa symbols, and collections of patterns from carpets, etles silk, architecture and wood carving.",
+      why: "Neqish is the visual language of Uyghur culture, and every shape has its own name and meaning. The site keeps those names and meanings, as a reference for designers, students and craftspeople.",
+      how: "Filter the motifs by geometric, floral or mixed, and select one to open its name and details. Tap the symbols in the Doppa section to read their meanings. The EN / ئۇيغۇرچە button switches the language and reading direction.",
+      who: "Anyone interested in Uyghur ornament, designers, artists and craftspeople, students and teachers.",
+      steps: [
+        "Filter the motifs by type in the Motifs section.",
+        "Select a motif to see its name and details.",
+        "Tap the symbols in the Doppa section to read their meanings.",
+        "Browse the carpet, etles, architecture, symbol and wood-carving collections.",
+      ],
+      faq: [
+        {
+          question: "Can I design patterns on this site?",
+          answer:
+            "No. It is not a design tool but a gallery and reference that introduces the names, types and meanings of the motifs.",
+        },
+        {
+          question: "Can I read it in English?",
+          answer:
+            "Yes. Every name, family and meaning note is bilingual, and the EN / ئۇيغۇرچە button switches the language and the page direction.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر نەقىشلىرى",
+      "دوپپا نەقىشى",
+      "Uyghur neqishliri",
+      "Uyghur patterns",
+      "Uyghur motifs",
+    ],
+  },
   68: {
     what: "OCR — تېكىست ئاجرىتىش: سۈنئىي ئىدراك ئارقىلىق رەسىم ۋە PDF ھۆججەتلىرىدىن تېكىست ئاجرىتىدىغان قورال. 18 دىن ئارتۇق تىلنى، شۇ جۈملىدىن ئۇيغۇرچىنى قوللايدۇ.",
     why: "PDF نىڭ كۆپىنچىسى ئەمەلىيەتتە رەسىم — ئىچىدىكى تېكىستنى ئىزدىگىلىمۇ، كۆچۈرگىلىمۇ بولمايدۇ. كۆپ تىللىق OCR بىر ھۆججەتتە ئۇيغۇرچە بىلەن باشقا تىل ئارىلاش كەلگەندىمۇ ئىشلەيدۇ.",
@@ -1716,6 +1881,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur élipbe",
       "Uyghur alphabet",
       "Uyghur letters",
+    ],
+  },
+  73: {
+    what: "مودا (ئۇيغۇر مىراس مودا ئارخىپى) — كۇچا، خوتەن، قەشقەر، تۇرپان قاتارلىق 12 بوستانلىقتىكى ئۇيغۇر ئاياللىرىنىڭ ئەنئەنىۋى كىيىملىرىنى توپلىغان رەقەملىك ئارخىپ. 32 كىيىم كۆرۈنۈشى ۋە 77 سۈرەت بار.",
+    why: "ھەر بىر يۇرتنىڭ كىيىم شەكلى، باش كىيىمى، زىننىتى ۋە رەڭلىرى ئۆزگىچە. بۇ ئارخىپ ئۇلارنى بىر يەرگە توپلاپ، يۇرتلار ئارىسىدىكى پەرقنى كۆرۈشنى ۋە بۇ مىراسنى ئۆگىنىشنى ئاسانلاشتۇرىدۇ.",
+    how: "«بوستانلىق ئاتلىسى» دا يۇرتتىن يۇرتقا يۆتكىلىپ، شۇ يۇرتنىڭ كىيىملىرىنى ئېچىڭ، ياكى كاتالوگنى رايون، كىيىم ۋە رەڭ بويىچە ئىزدەڭ. «ئۈچ كۆرۈنۈش ستۇدىيىسى» بىر كىيىمنىڭ پايدىلىنىش سۈرىتى، 3D قايتا قۇرۇلمىسى ۋە قاتلام سىزمىسىنى يانمۇيان سېلىشتۇرىدۇ.",
+    who: "ئۇيغۇر كىيىم مەدەنىيىتىگە قىزىققانلار، كىيىم لايىھەچىلىرى، تەتقىقاتچى ۋە ئوقۇغۇچىلار.",
+    steps: [
+      "بوستانلىق ئاتلىسىدىن بىر يۇرتنى تاللاڭ.",
+      "كاتالوگنى رايون، كىيىم ياكى رەڭ بويىچە ئىزدەڭ.",
+      "بىر كىيىمنى ئېچىپ، كىيىم، باش كىيىم، زىننەت، ئاياغ ۋە رەڭ تەپسىلاتىنى كۆرۈڭ.",
+      "ئۈچ كۆرۈنۈش ستۇدىيىسىدا پايدىلىنىش سۈرىتى، 3D كۆرۈنۈش ۋە قاتلام سىزمىسىنى سېلىشتۇرۇڭ.",
+    ],
+    faq: [
+      {
+        question: "3D سۈرەتلەر ئەسلىي كىيىملەرنىڭ سۈرىتىمۇ؟",
+        answer:
+          "ياق. 3D قايتا قۇرۇلمىلار سۈنئىي ئىدراك ياردىمىدە ياسالغان، چۈشەندۈرۈش خاراكتېرلىك ئۆگىنىش ۋاسىتىسى بولۇپ، ئارخىپتا بۇ ئوچۇق ئەسكەرتىلگەن. ھەر بىرىنى پايدىلىنىش سۈرىتى بىلەن سېلىشتۇرۇپ كۆرگىلى بولىدۇ.",
+      },
+      {
+        question: "قايسى تىللاردا ئوقۇغىلى بولىدۇ؟",
+        answer:
+          "ئالتە تىلدا: ئۇيغۇرچە (ئەرەب، لاتىن ۋە سلاۋىيان يېزىقىدا)، ئىنگلىزچە، ياپونچە ۋە تۈركچە.",
+      },
+    ],
+    en: {
+      what: "Fashion (Uyghur Heritage Fashion Archive) is a digital archive of traditional Uyghur women's dress from 12 oasis regions, including Kucha, Khotan, Kashgar and Turpan. It holds 32 looks and 77 images.",
+      why: "Every region has its own cut, headwear, ornament and colours. The archive brings them together, so you can see how the regions differ and learn about this heritage more easily.",
+      how: "Travel from oasis to oasis in the Oasis atlas and open that region's dress, or search the catalogue by region, garment and colour. The Three-view studio compares a look's reference image, 3D reconstruction and garment diagram side by side.",
+      who: "Anyone interested in Uyghur dress, fashion designers, researchers and students.",
+      steps: [
+        "Choose a region in the Oasis atlas.",
+        "Search the catalogue by region, garment or colour.",
+        "Open a look to see its garments, headwear, ornaments, footwear and colours.",
+        "Compare the reference image, 3D view and garment diagram in the Three-view studio.",
+      ],
+      faq: [
+        {
+          question: "Are the 3D images photographs of real garments?",
+          answer:
+            "No. The 3D reconstructions are AI-assisted, interpretive study aids, and the archive says so openly. You can compare each one with its reference image.",
+        },
+        {
+          question: "Which languages can I read it in?",
+          answer:
+            "Six: Uyghur in Arabic, Latin and Cyrillic script, English, Japanese and Turkish.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر مىللىي كىيىملىرى",
+      "ئۇيغۇر مودا",
+      "Uyghur milliy kiyimliri",
+      "Uyghur traditional dress",
+      "Uyghur fashion",
     ],
   },
   74: {
@@ -2128,6 +2348,115 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "AI website builder Uyghur",
     ],
   },
+  82: {
+    what: "ئۇيغۇر سىزما دەپتىرى — ئۇيغۇر شەھەرلىرى، تارىخى، زېمىنى ۋە ھۈنەرلىرىنى 31 سۇلۇق بوياق سىزمىسى ئارقىلىق كۆرسىتىدىغان، ۋاراقلىغىلى بولىدىغان رەقەملىك كىتاب. ھېيتگاھ جامەسىدىن قۇتادغۇ بىلىككىچە، تەكلىماكاندىن ئون ئىككى مۇقامغىچە.",
+    why: "ئۇيغۇر مەدەنىيىتىنى سۆز بىلەنلا ئەمەس، رەسىم ئارقىلىق تونۇشتۇرۇش ئۇنى كىچىك-چوڭ ھەممەيلەنگە يېقىن قىلىدۇ. پۈتۈن كىتاب ئۇيغۇرچە بولۇپ، ئۇيغۇرچە كىتابتەك ئوڭ تەرەپتىن ئېچىلىدۇ.",
+    how: "بەتنى سۆرەپ ۋاراقلاڭ — ۋاراق خۇددى قەغەزدەك ئېگىلىدۇ. مىس چوڭايتقۇچنى سىزمىنىڭ ئۈستىگە سۆرەپ ئىنچىكە يەرلىرىنى كۆرۈڭ. مۇندەرىجە سىزمىلارنى قەدىمكى ئۇيغۇر خانلىقى، قاراخانىيلار دەۋرى، شەھەر ۋە ئىمارەت، زېمىن ۋە سۇ، ھۈنەر ۋە تۇرمۇش دېگەن ئالتە زالغا ئايرىيدۇ.",
+    who: "ئۇيغۇر مەدەنىيىتى ۋە تارىخىغا قىزىققان ھەر يېشتىكى ئوقۇرمەنلەر، ئوقۇتقۇچى ۋە ئاتا-ئانىلار.",
+    steps: [
+      "كىتاب ئېچىلغاندىن كېيىن بەتنى سۆرەپ ۋاراقلاڭ.",
+      "چوڭايتقۇچنى سىزمىنىڭ ئۈستىگە سۆرەپ ئىنچىكە يەرلىرىنى كۆرۈڭ.",
+      "مۇندەرىجىدىن ئالتە زالنىڭ بىرىنى تاللاپ، خالىغان سىزمىغا ئۆتۈڭ.",
+      "ياقتۇرغان سىزمىڭىزنىڭ ئۇلانمىسىنى ئورتاقلىشىڭ.",
+    ],
+    faq: [
+      {
+        question: "بۇ بوياش كىتابىمۇ؟",
+        answer:
+          "ياق. ئۇ بوياش ئۈچۈن ئەمەس، كۆرۈش ۋە ئوقۇش ئۈچۈن ياسالغان سىزما دەپتىرى؛ سىزمىلار سۇلۇق بوياق بىلەن سىزىلغان.",
+      },
+      {
+        question: "كىتابتا قايسى جايلار ۋە تېمىلار بار؟",
+        answer:
+          "قەشقەر، تۇرپان، خوتەن، قۇمۇل ۋە ئاتۇش قاتارلىق جايلار؛ كارىز، يارغول، بېزەكلىك ۋە قوچۇ؛ مەھمۇد كاشغەرى، يۈسۈپ خاس ھاجىپ ۋە سۇلتان سۇتۇق بۇغراخان؛ ئون ئىككى مۇقام، مەشرەپ، ئەتلەس ۋە دوپپا، تونۇر نان ۋە يېڭىسار پىچىقى.",
+      },
+    ],
+    en: {
+      what: "Uyghur Sketchbook is a page-turning digital book of 31 watercolour drawings of Uyghur cities, history, land and crafts — from the Heytgah Mosque to the Qutadghu Bilig, and from the Taklamakan to the Twelve Muqams.",
+      why: "Showing Uyghur culture through pictures, not only words, brings it closer to readers of every age. The whole book is in Uyghur and, like a Uyghur book, opens from the right.",
+      how: "Drag a page to turn it, and the leaf bends like paper. Drag the brass magnifier across a drawing to see the details. The index groups the drawings into six galleries: the ancient Uyghur kingdom, the Karakhanid era, cities and buildings, land and water, crafts, and daily life.",
+      who: "Readers of every age interested in Uyghur culture and history, teachers and parents.",
+      steps: [
+        "Once the book opens, drag a page to turn it.",
+        "Drag the magnifier across a drawing to see the details.",
+        "Pick one of the six galleries in the index and go to any drawing.",
+        "Share a link to the drawing you like.",
+      ],
+      faq: [
+        {
+          question: "Is this a colouring book?",
+          answer:
+            "No. It is a sketchbook made for looking and reading, not for colouring in; the drawings are painted in watercolour.",
+        },
+        {
+          question: "Which places and subjects are in the book?",
+          answer:
+            "Places such as Kashgar, Turpan, Khotan, Qumul and Atush; the karez, Yarghol, Bezeklik and Qocho; Mehmud Kashgari, Yusup Xas Hajip and Sultan Satuq Bughraxan; the Twelve Muqams, meshrep, etles silk and the doppa, tonur nan and the Yengisar knife.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر سىزما دەپتىرى",
+      "ئۇيغۇر رەسىملىرى",
+      "Uyghur sizma depteri",
+      "Uyghur sketchbook",
+      "Uyghur watercolour",
+    ],
+  },
+  83: {
+    what: "مېمار — ئۇيغۇر مېمارچىلىقىنى ئۈچ ئۆلچەملىك كۆرسىتىدىغان ئاتلاس. قەشقەر ھويلىلىق ئۆيى، ھېيتگاھ جامەسى، سۇلتان ئەمىن مۇنارى، كارىز ۋە بېزەكلىك مىڭ ئۆي قاتارلىق سەككىز ئىمارەتنى ئايلاندۇرۇپ كۆرۈپ، ھەر بىر بۆلىكىنىڭ چۈشەندۈرۈشىنى ئوقۇيالايسىز.",
+    why: "ئۇيغۇر مېمارچىلىقى ھەققىدىكى ئۇچۇرلار تارقاق، كۆپىنچىسى باشقا تىللاردا. مېمار ئىمارەتلەرنى، ئۇلارنىڭ قۇرۇلمىسىنى ۋە مېمارچىلىق ئاتالغۇلىرىنى ئۇيغۇرچە بىر يەرگە جەم قىلىدۇ.",
+    how: "بىر ئىمارەتنى تاللاپ، ئۈچ ئۆلچەملىك كۆرگۈچتە ئايلاندۇرۇڭ ۋە بەلگىلەرنى چېكىپ ھەر بىر بۆلىكىنىڭ چۈشەندۈرۈشىنى ئوقۇڭ. «قۇرۇلۇش» ئىمارەتنىڭ قانداق كۆتۈرۈلگەنلىكىنى، «ھەقىقىي ئۆلچەم» ئۇنىڭ 1.7 مېتىرلىق ئادەمگە سېلىشتۇرغاندىكى چوڭلۇقىنى كۆرسىتىدۇ. خەرىتە، تارىخ سىزىقى ۋە مېمارچىلىق لۇغىتىمۇ بار.",
+    who: "ئۇيغۇر مېمارچىلىقىغا قىزىققانلار، مېمارچىلىق ۋە تارىخ ئوقۇغۇچىلىرى ۋە ئوقۇتقۇچىلار.",
+    steps: [
+      "ئاتلاستىن بىر ئىمارەتنى تاللاڭ.",
+      "ئۈچ ئۆلچەملىك كۆرگۈچتە ئايلاندۇرۇپ، بەلگىلەرنى چېكىپ چۈشەندۈرۈشىنى ئوقۇڭ.",
+      "«قۇرۇلۇش»، «ساياھەت» ياكى «ھەقىقىي ئۆلچەم» نى سىناپ بېقىڭ.",
+      "خەرىتە، تارىخ سىزىقى ۋە لۇغەت بەتلىرىدىن پايدىلىنىڭ.",
+    ],
+    faq: [
+      {
+        question: "ئۈچ ئۆلچەملىك ماكېتلار ئىمارەتلەرنىڭ ئەينى ئۆزىمۇ؟",
+        answer:
+          "ياق. ھازىرقى ماكېتلار ۋاقىتلىق ئورۇنباسار بولۇپ، كۆرگۈچنىڭ ئۈستىدە ئاگاھلاندۇرۇش بەلگىسى چىقىپ تۇرىدۇ؛ ئىمارەتلەرنىڭ ھەقىقىي ماكېتلىرى تەييارلىنىۋاتىدۇ. چۈشەندۈرۈش، خەرىتە، تارىخ سىزىقى ۋە لۇغەت ئىشلەۋېرىدۇ.",
+      },
+      {
+        question: "لاتىن يېزىقىدا ئوقۇغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. باشتىكى «ئە / Ee» كۇنۇپكىسى بىلەن ئەرەب يېزىقى ۋە لاتىن يېزىقى (ULY) ئارىسىدا ئالماشتۇرالايسىز. بېكەت تور ئۈزۈلگەندىمۇ ئىشلەيدۇ.",
+      },
+    ],
+    en: {
+      what: "Mimar is a 3D atlas of Uyghur architecture. Turn eight buildings — including a Kashgar courtyard house, the Heytgah Mosque, the Emin Minaret, a karez and the Bezeklik caves — and read about each of their parts.",
+      why: "Information about Uyghur architecture is scattered, and most of it is in other languages. Mimar brings the buildings, how they are built and the architectural terms together in Uyghur.",
+      how: "Choose a building, turn it in the 3D viewer and tap its markers to read about each part. Construction shows how the building rises, and True scale shows its size next to a 1.7-metre person. There is also a map, a timeline and an architecture glossary.",
+      who: "Anyone interested in Uyghur architecture, architecture and history students, and teachers.",
+      steps: [
+        "Choose a building from the atlas.",
+        "Turn it in the 3D viewer and tap the markers to read about each part.",
+        "Try Construction, Tour or True scale.",
+        "Explore the map, timeline and glossary pages.",
+      ],
+      faq: [
+        {
+          question: "Are the 3D models the real buildings?",
+          answer:
+            "Not yet. The current models are temporary placeholders, and the viewer shows a warning badge while the real models are being prepared. The descriptions, map, timeline and glossary all work.",
+        },
+        {
+          question: "Can I read it in Latin script?",
+          answer:
+            "Yes. The \"ئە / Ee\" button at the top switches between Arabic script and Latin script (ULY). The site also works offline.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر مېمارچىلىقى",
+      "مېمار",
+      "Uyghur memarchiliqi",
+      "Uyghur architecture",
+    ],
+  },
   84: {
     what: "چىن تۆمۈر باتۇر — ئۇيغۇر رىۋايىتىدىكى قەھرىمان چىن تۆمۈر باتۇر ۋە ئۇنىڭ ئېتى بىلەن ئۇيغۇر بىناكارلىقىدىن ئىلھاملانغان رەڭدار بوستان ھويلىسىدا سەپەر قىلىدىغان ئۈچ ئۆلچەملىك تور كۆرگۈچ ئويۇنى.",
     why: "ئويۇن رىۋايەت قەھرىمانىنى قىزىقارلىق، زامانىۋى ئۇسلۇبتا جانلاندۇرىدۇ. مەيداندىكى ھويلا، ئۈزۈم بارىڭى ۋە ئېرىق ئۇيغۇر بوستانلىقىنىڭ كۆرۈنۈشىنى ئەسلىتىدۇ.",
@@ -2362,6 +2691,114 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Seed Atlas",
       "3D seed anatomy",
       "crop science Uyghur",
+    ],
+  },
+  89: {
+    what: "ماشىنا مۇسابىقىسى (بوستان بەيگىچىلىرى) — ئۇيغۇرچە ئارايۈزلۈك، ھەقسىز 3D كارت مۇسابىقە ئويۇنى. «قەشقەر بوستانلىقى» ۋە «تەكلىماكان كېچە بەيگىسى» دېگەن ئىككى يولدا يەتتە رەقىب بىلەن مۇسابىقىلىشىسىز.",
+    why: "ئۇيغۇرچە ئويۇنلار ئاز. بۇ ئويۇندا كونا شەھەر كوچىلىرى، بازار، ئانار باغلىرى ۋە قۇملۇق قاتارلىق تونۇش مەنزىرىلەر ئارىسىدا ئۆز تىلىڭىزدا ئوينايسىز؛ قوغۇن كۈچى، نان قالقىنى، چاي كۈچى ۋە داپ دولقۇنى دېگەندەك نەرسىلەرمۇ ئۇيغۇر تۇرمۇشىدىن ئېلىنغان.",
+    how: "مۇسابىقە، يالغۇز ۋاقىت سىنىقى ياكى ئۆزىڭىز تەڭشىگەن مۇسابىقىنى تاللاڭ. W ياكى ↑ تېزلىتىدۇ، S ياكى ↓ توختىتىدۇ، A/D ياكى ←/→ بۇرايدۇ؛ Space نى بېسىپ سىيرىلىپ، قويۇۋەتسىڭىز تېزلىك ئالىسىز. تېلېفون ۋە پلانشېتتا ئېكران كونترولى چىقىدۇ.",
+    who: "ئۇيغۇرچە ئويۇن ئىزدەۋاتقان بالىلار، ياشلار ۋە ئائىلىلەر.",
+    steps: [
+      "ئويۇن تۈرىنى تاللاڭ — مۇسابىقە، ۋاقىت سىنىقى ياكى ئۆزىڭىز تەڭشەيدىغان مۇسابىقە.",
+      "يولنى تاللاڭ — قەشقەر بوستانلىقى ياكى تەكلىماكان كېچە بەيگىسى.",
+      "ئۆزىڭىز تەڭشەيدىغان مۇسابىقىدە 1، 3 ياكى 5 ئايلانما ۋە 4 ياكى 8 مۇسابىقىچى تاللاڭ.",
+      "يولدا ئالغان نەرسىلەرنى E بىلەن ئىشلىتىڭ؛ يولدىن چىقىپ كەتسىڭىز R نى بېسىڭ.",
+    ],
+    faq: [
+      {
+        question: "تېلېفوندا ئوينىغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. ئېكرانغا تېگىپ ئىشلىتىلىدىغان ئۈسكۈنىلەردە ئېكران كونترولى ئۆزلۈكىدىن چىقىدۇ. كومپيۇتېردا ئىنگلىزچە ياكى ئۇيغۇرچە كۇنۇپكا تاختىسى بىلەن ئوينىسىڭىز بولىدۇ.",
+      },
+      {
+        question: "ئىككى يولنىڭ پەرقى نېمە؟",
+        answer:
+          "قەشقەر بوستانلىقى — كونا شەھەر كوچىلىرى، بازار ۋە ئانار باغلىرىدىن ئۆتىدىغان 779 مېتىرلىق يول. تەكلىماكان كېچە بەيگىسى — ئاي ئاستىدىكى 1,830 مېتىرلىق قۇملۇق يولى؛ بۇ يەردە «ئاي دولقۇنى» (Q) بىلەن قۇم ئۈستىدە تېز سىيرىلالايسىز.",
+      },
+    ],
+    en: {
+      what: "Car Race (Oasis Racers) is a free 3D kart racing game with a Uyghur interface. Race seven opponents on two courses: Kashgar Oasis and the Taklamakan Night Run.",
+      why: "There are few games in Uyghur. Here you race through familiar scenes — old-city streets, bazaars, pomegranate gardens and desert — in your own language, and the power-ups, such as melon power, the nan shield, tea boost and the dap wave, come from Uyghur daily life.",
+      how: "Choose a race, a solo time trial or a custom race. W or ↑ accelerates, S or ↓ brakes, A/D or ←/→ steers; hold Space to drift and release it for a boost. On phones and tablets, touch controls appear.",
+      who: "Children, young people and families looking for a game in Uyghur.",
+      steps: [
+        "Choose a mode — race, time trial or custom race.",
+        "Choose a course — Kashgar Oasis or the Taklamakan Night Run.",
+        "In a custom race, pick 1, 3 or 5 laps and 4 or 8 racers.",
+        "Use collected items with E, and press R if you leave the road.",
+      ],
+      faq: [
+        {
+          question: "Can I play on a phone?",
+          answer:
+            "Yes. Touch controls appear automatically on touch devices. On a computer, both English and Uyghur keyboard layouts work.",
+        },
+        {
+          question: "How do the two courses differ?",
+          answer:
+            "Kashgar Oasis is a 779-metre circuit through old-city streets, bazaars and pomegranate gardens. The Taklamakan Night Run is a 1,830-metre desert circuit under the moon, where Moonwake (Q) lets you surf fast across the sand.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە ماشىنا ئويۇنى",
+      "بوستان بەيگىچىلىرى",
+      "Uyghurche oyun",
+      "Uyghur racing game",
+    ],
+  },
+  90: {
+    what: "بالىلار كىتابلىرى (ئاي نۇرى) — بالىلار ئۈچۈن ئۇيغۇرچە رەسىملىك ھېكايىلەر كىتابخانىسى. 17 كىتاب بار؛ ھېكايىلەرنى ئۇيغۇرچە، ئىنگلىزچە ياكى ياپونچە ئوقۇغىلى بولىدۇ، بەتلەردىكى رەسىملەر ئۈچ ئۆلچەملىك ئورنىدىن تۇرىدۇ.",
+    why: "ئۇيغۇرچە بالىلار كىتابى ئاز، بولۇپمۇ چەتئەلدە. ئانا تىلدىكى رەسىملىك ھېكايىلەر بالىلارنىڭ تىلى ۋە مەدەنىيىتىنى ساقلاشقا ياردەم بېرىدۇ؛ ئىنگلىزچە ۋە ياپونچە تەرجىمىسى ئائىلىدىكى ھەممەيلەننىڭ بىللە ئوقۇشىغا ئىمكان بېرىدۇ.",
+    how: "كىتاب جازىسىدىن بىر كىتابنى تاللاڭ؛ كىتاب ئۈستەلدە ئېچىلىپ، بەتتىكى رەسىملەر ئورنىدىن تۇرىدۇ. ھېكايىنى ئۆزىڭىز ئوقۇيالايسىز ياكى ئۈسكۈنىنىڭ ئاۋازى بىلەن ئوقۇتالايسىز؛ ئوقۇلۇۋاتقان سۆز گەۋدىلىنىدۇ. «چىن تۆمۈر باتۇر» ۋە «سادىر پالۋان» قاتارلىق كىتابلارنىڭ ئاخىرىدا كىچىك سوئال بار.",
+    who: "بالىلار، ئاتا-ئانىلار ۋە ئوقۇتقۇچىلار. يۇقىرى جازىدىكى «نۇزۇگۇم» چوڭراق بالىلار ئۈچۈن.",
+    steps: [
+      "كىتاب جازىسىدىن بىر كىتابنى تاللاڭ.",
+      "تەڭشەكتىن ئوقۇش تىلىنى تاللاڭ — ئۇيغۇرچە، ئىنگلىزچە ياكى ياپونچە.",
+      "بەتلەرنى ۋاراقلاڭ، خالىسىڭىز ئاۋازلىق ئوقۇتۇڭ.",
+      "كەچتە ئوقۇش ئۈچۈن باشتىكى ئاسمان كۇنۇپكىسى بىلەن كېچە ھالىتىگە ئۆتۈڭ.",
+    ],
+    faq: [
+      {
+        question: "ھېكايىلەرنى ئاۋازلىق ئاڭلىغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. ئۈسكۈنىڭىزنىڭ ئاۋازلىق ئوقۇش ئىقتىدارى ھېكايىنى ئوقۇپ، ئوقۇلۇۋاتقان سۆزنى گەۋدىلەندۈرىدۇ؛ ئالتە كىتابنىڭ ئىنگلىزچە ۋە ياپونچە ئاۋازى ئالدىن ئۈنگە ئېلىنغان. ئۇيغۇرچە ئوقۇش ئۈچۈن ئۈسكۈنىڭىزدە ئۇيغۇرچە ئاۋاز بولۇشى كېرەك.",
+      },
+      {
+        question: "ئوقۇش ئىلگىرىلىشى ساقلىنامدۇ؟",
+        answer:
+          "ساقلىنىدۇ. بەت نومۇرى ۋە تەڭشەكلەر پەقەت ئۈسكۈنىڭىزدە ساقلىنىدۇ؛ شەخسىي ئۇچۇر يىغىلمايدۇ، ھېچنېمە سىرتقا يوللانمايدۇ.",
+      },
+    ],
+    en: {
+      what: "Kidsbook (Aynuri) is a library of illustrated Uyghur stories for children. There are 17 books, each readable in Uyghur, English or Japanese, and the pictures rise off the page in 3D.",
+      why: "Uyghur children's books are scarce, especially abroad. Illustrated stories in their mother tongue help children keep their language and culture, and the English and Japanese translations let the whole family read together.",
+      how: "Choose a book from the shelf; it opens on the desk and its pictures stand up off the page. Read the story yourself or have the device read it aloud, with each word highlighted as it is read. Books such as Chin Tömür Batur and Sadir Palwan end with a short quiz.",
+      who: "Children, parents and teachers. Nuzugum, on the upper shelf, is for older children.",
+      steps: [
+        "Choose a book from the shelf.",
+        "Pick the reading language in Settings — Uyghur, English or Japanese.",
+        "Turn the pages, and have them read aloud if you like.",
+        "For bedtime reading, switch to night mode with the sky button at the top.",
+      ],
+      faq: [
+        {
+          question: "Can the stories be read aloud?",
+          answer:
+            "Yes. Your device's speech reads the story and highlights each word; six books also have recorded English and Japanese narration. Uyghur read-aloud needs a Uyghur voice on your device.",
+        },
+        {
+          question: "Is reading progress saved?",
+          answer:
+            "Yes. Page numbers and settings are saved only on your device; nothing personal is collected and nothing leaves the device.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە بالىلار كىتابى",
+      "ئۇيغۇرچە رەسىملىك ھېكايە",
+      "Uyghurche balilar kitabi",
+      "Uyghur children's books",
     ],
   },
   92: {
