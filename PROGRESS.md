@@ -1144,3 +1144,12 @@ Make Idirak easier to start with for every kind of Uyghur visitor, easier to fin
 
 **Verification**
 - Verified the new screenshot's dimensions, JPEG format and content hash, the new entry's Uyghur and English preview URLs, and preservation of all other manifest entries and health totals.
+
+### 2026-10-03 — Updated TTS studio preview
+
+**Completed**
+- Replaced the TTS thumbnail with a real screenshot of the redesigned live Uyghur voice studio, including its text editor and reading-style controls.
+- Recorded the screenshot language, source URL, capture date and content-hash cache version. No audio generation was invoked; application health and all other preview entries are unchanged.
+
+**Verification**
+- Verified JPEG decoding and dimensions, screenshot hash, preview URLs in both directory languages, and preservation of all other manifest entries and health totals.

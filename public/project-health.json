@@ -620,7 +620,11 @@
       "status": 200,
       "shot": "/shots/tts.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "362589f6e24e",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://tts.idirak.com/"
     },
     "ulan-ai": {
       "ok": true,
