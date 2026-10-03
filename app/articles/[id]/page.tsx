@@ -16,6 +16,7 @@ import ArticleView from "./ArticleView";
 import { articleContent } from "@/lib/articles/content";
 import { articleFaq } from "@/lib/articles/faq";
 import { glossaryTermsFrom } from "@/lib/articles/glossary";
+import { pathNavFor } from "@/lib/articles/path";
 import { toolsForArticle } from "@/lib/tools/related";
 
 interface ArticleData {
@@ -245,6 +246,7 @@ export default async function ArticlePage({ params }: Props) {
             faq={faq}
             relatedTools={relatedTools}
             glossaryTerms={glossaryTermsFrom(articleContent["uyghur-ai-glossary"] ?? [])}
+            pathNav={pathNavFor(article.id, (id) => articles.find((item) => item.id === id)?.title)}
           />
         </main>
         <Footer />

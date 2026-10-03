@@ -16,6 +16,7 @@ import {
   linkGlossaryText,
   type GlossaryTerm,
 } from "@/lib/articles/glossary";
+import type { PathNav } from "@/lib/articles/path";
 
 interface RelatedTool {
   id: number;
@@ -171,6 +172,7 @@ export default function ArticleView({
   faq = [],
   relatedTools = [],
   glossaryTerms = [],
+  pathNav = null,
 }: {
   article: ArticleData;
   related: ArticleData[];
@@ -178,6 +180,7 @@ export default function ArticleView({
   faq?: ArticleFaqEntry[];
   relatedTools?: RelatedTool[];
   glossaryTerms?: GlossaryTerm[];
+  pathNav?: PathNav | null;
 }) {
   const { language, dir } = useLanguage();
   const Icon = iconMap[article.icon] ?? Cloud;
@@ -190,6 +193,12 @@ export default function ArticleView({
     faq: language === "uy" ? "كۆپ سورىلىدىغان سوئاللار" : "Frequently asked questions",
     tools: language === "uy" ? "بۇ ماقالىگە مۇناسىۋەتلىك قوراللار" : "Tools related to this article",
     hub: language === "uy" ? "بارلىق ئۇيغۇرچە سۈنئىي ئىدراك قوراللىرى" : "All Uyghur AI tools",
+    here: language === "uy" ? "بۇ يەردە" : "You are here",
+    step: language === "uy"
+      ? `قەدەم ${pathNav ? pathNav.index + 1 : 0} / ${pathNav?.total ?? 0}`
+      : `Step ${pathNav ? pathNav.index + 1 : 0} of ${pathNav?.total ?? 0}`,
+    also: language === "uy" ? "بىللە ئوقۇڭ" : "Read with this",
+    start: language === "uy" ? "ئۇيغۇرچە AI نى 1-قەدەمدىن باشلاڭ" : "Start the Uyghur AI path at step 1",
   };
 
   return (
@@ -226,6 +235,50 @@ export default function ArticleView({
       </header>
 
       <section className="container py-10 sm:py-16" aria-label="Article content">
+        {pathNav ? (
+          <nav className="mx-auto mb-8 max-w-4xl rounded-2xl border border-n-1/10 bg-n-7/40 px-4 py-4 sm:px-5" aria-label={copy.here}>
+            <p className="text-sm leading-7 text-n-3">
+              <span className="font-semibold text-color-1">{copy.here}</span>
+              {" · "}
+              <span dir="ltr">{copy.step}</span>
+              {" — "}
+              {pathNav.label[language]}
+            </p>
+            <div className="mt-3 flex gap-1.5" aria-hidden="true">
+              {Array.from({ length: pathNav.total }, (_, index) => (
+                <span
+                  key={index}
+                  className={`h-1.5 flex-1 rounded-full ${index === pathNav.index ? "bg-color-1" : index < pathNav.index ? "bg-color-1/40" : "bg-n-1/10"}`}
+                />
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm font-semibold">
+              {pathNav.prev ? (
+                <Link href={`/articles/${pathNav.prev.id}`} className="inline-flex items-center gap-2 text-n-2 hover:text-color-1">
+                  <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
+                  <span className="line-clamp-1">{pathNav.prev.title[language]}</span>
+                </Link>
+              ) : <span />}
+              {pathNav.next ? (
+                <Link href={`/articles/${pathNav.next.id}`} className="inline-flex items-center gap-2 text-n-1 hover:text-color-1">
+                  <span className="line-clamp-1">{pathNav.next.title[language]}</span>
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                </Link>
+              ) : <span />}
+            </div>
+            {pathNav.sibling ? (
+              <Link href={`/articles/${pathNav.sibling.id}`} className="mt-3 inline-flex text-sm font-semibold text-color-1 hover:underline">
+                {copy.also}: {pathNav.sibling.title[language]}
+              </Link>
+            ) : null}
+          </nav>
+        ) : (
+          <p className="mx-auto mb-8 max-w-4xl text-sm leading-7 text-n-4">
+            <Link href="/articles#learning-path" className="font-semibold text-color-1 hover:underline">
+              {copy.start}
+            </Link>
+          </p>
+        )}
         {blocks.length ? <ArticleBody blocks={blocks} terms={glossaryTerms} seen={seen} glossary={isGlossary} /> : <p className="text-center text-n-3">{copy.empty}</p>}
       </section>
 

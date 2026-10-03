@@ -2,7 +2,7 @@
 
 import { articlePublishedDate } from "@/lib/articles/metadata";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
@@ -32,6 +32,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import styles from "./articles.module.css";
+import { LEARNING_PATH } from "@/lib/articles/path";
 
 interface ArticleData {
   id: string;
@@ -43,6 +44,7 @@ interface ArticleData {
   image?: string;
   date: string;
   updatedAt?: string;
+  keywords?: string[];
 }
 
 interface ArticleTheme {
@@ -449,20 +451,47 @@ function ArticleArt({
 export default function ArticlesPage() {
   const { language } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
+  const [bodyIds, setBodyIds] = useState<string[] | null>(null);
 
-  // Filter articles based on search query
+  useEffect(() => {
+    const query = searchQuery.trim();
+    if (query.length < 2) {
+      setBodyIds(null);
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      fetch(`/api/articles/search?q=${encodeURIComponent(query)}`, {
+        signal: controller.signal,
+      })
+        .then((response) => (response.ok ? response.json() : { ids: [] }))
+        .then((data: { ids?: string[] }) => {
+          if (!controller.signal.aborted) setBodyIds(data.ids ?? []);
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setBodyIds([]);
+        });
+    }, 180);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [searchQuery]);
+
+  // Titles match immediately. The body index fills in from the search API.
   const filteredArticles = articles.filter((article) => {
-    if (!searchQuery.trim()) return true;
-    const query = searchQuery.toLowerCase();
-    return (
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return true;
+    const inCard =
       article.title.uy.toLowerCase().includes(query) ||
       article.title.en.toLowerCase().includes(query) ||
       article.description.uy.toLowerCase().includes(query) ||
       article.description.en.toLowerCase().includes(query) ||
       article.category.uy.toLowerCase().includes(query) ||
       article.category.en.toLowerCase().includes(query) ||
-      article.id.toLowerCase().includes(query)
-    );
+      article.id.toLowerCase().includes(query) ||
+      (article.keywords ?? []).some((keyword) => keyword.toLowerCase().includes(query));
+    return inCard || (bodyIds?.includes(article.id) ?? false);
   });
 
   const featured = filteredArticles[0];
@@ -471,6 +500,7 @@ export default function ArticlesPage() {
   const categories = Array.from(
     new Set(articles.map((article) => article.category[language]))
   );
+  const waitingForBody = searchQuery.trim().length >= 2 && bodyIds === null;
 
 
   const content = {
@@ -681,6 +711,43 @@ export default function ArticlesPage() {
                 </div>
               </ScrollReveal>
 
+              {!searchQuery.trim() && (
+                <section id="learning-path" className="mt-10" aria-label={language === "uy" ? "ئۆگىنىش يولى" : "Learning path"}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-color-1">
+                    {language === "uy" ? "ئالتە قەدەم" : "Six steps"}
+                  </p>
+                  <h2 className={`mt-2 text-2xl font-semibold ${styles.titleText}`}>
+                    {language === "uy" ? "ئۇيغۇرچە AI نى باشتىن ئۆگىنىڭ" : "Learn AI in Uyghur, from the start"}
+                  </h2>
+                  <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {LEARNING_PATH.map((step) => {
+                      const stepArticle = articles.find((item) => item.id === step.id);
+                      const also = step.also ? articles.find((item) => item.id === step.also) : undefined;
+                      if (!stepArticle) return null;
+                      return (
+                        <li key={step.id}>
+                          <a href={`/articles/${step.id}`} className={`${styles.panelItem} flex items-start gap-4`}>
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-color-1/15 text-sm font-semibold text-color-1">
+                              {step.n}
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-xs font-semibold text-color-1">{step.label[language]}</span>
+                              <span className={`mt-1 block font-semibold ${styles.cardHeadingText}`}>{stepArticle.title[language]}</span>
+                            </span>
+                          </a>
+                          {also ? (
+                            <a href={`/articles/${also.id}`} className="mt-2 inline-flex px-1 text-sm text-n-3 hover:text-color-1">
+                              {language === "uy" ? "بىللە ئوقۇڭ: " : "Also: "}
+                              {also.title[language]}
+                            </a>
+                          ) : null}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </section>
+              )}
+
               {filteredArticles.length > 0 ? (
                 <>
                   <ScrollReveal delay={80}>
@@ -709,7 +776,7 @@ export default function ArticlesPage() {
                     ))}
                   </div>
                 </>
-              ) : (
+              ) : waitingForBody ? null : (
                 <div className={styles.noResults}>
                   <Search className="h-12 w-12 text-n-4" />
                   <p className={styles.noResultsText}>{content.noResults}</p>
