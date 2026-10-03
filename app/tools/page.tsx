@@ -20,7 +20,7 @@ const CATEGORY_COUNT = categoryRegistry.length;
 const PAGE_URL = absoluteUrl(TOOLS_INDEX_PATH);
 
 const TITLE = `All ${TOOL_COUNT} Idirak Tools | بارلىق ئىدراك قوراللىرى`;
-const DESCRIPTION = `Every Idirak tool on one page — all ${TOOL_COUNT} of them, grouped into ${CATEGORY_COUNT} categories covering AI, language, education, design, games and everyday work. Free for the Uyghur language community.`;
+const DESCRIPTION = `All ${TOOL_COUNT} Idirak tools on one page, in ${CATEGORY_COUNT} categories: AI, language, education, design, games and everyday work. Free for the Uyghur language community.`;
 const DESCRIPTION_UY = `ئىدراكتىكى بارلىق ${TOOL_COUNT} قورال بىر بەتتە — ${CATEGORY_COUNT} تۈرگە ئايرىلغان، ھەممىسى ھەقسىز.`;
 
 export const metadata: Metadata = {

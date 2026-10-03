@@ -79,7 +79,7 @@
 - [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — The Uyghur-first UyghurAI model family and its roadmap.
 - [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
 - [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI translation between Uyghur and other Turkic languages.
-- [Idirak](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — Uyghur AI portal.
+- [Idirak Search](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — AI search that answers questions in Uyghur directly.
 - [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
 - [Atlas AI](https://etlesai.vercel.app/) (ئەتلەس AI) — Generate images with AI.
 - [Ulan AI](https://ulan-ai.vercel.app/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.

@@ -421,8 +421,8 @@ export const tools: Tool[] = [
   },
   {
     id: 12,
-    name: { uy: "ئىدراك ئىزدەش بېتى", en: "Idirak" },
-    description: { uy: "ئىدراك ئىزدەش بېتى", en: "Uyghur AI portal." },
+    name: { uy: "ئىدراك ئىزدەش بېتى", en: "Idirak Search" },
+    description: { uy: "ئۇيغۇرچە سوئالغا بىۋاسىتە جاۋاب قايتۇرىدىغان AI ئىزدەش", en: "AI search that answers questions in Uyghur directly." },
     url: "https://search.idirak.com/",
     icon: Brain,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },

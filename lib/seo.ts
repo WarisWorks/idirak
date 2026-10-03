@@ -13,7 +13,7 @@ export const HOMEPAGE_ID = `${DEFAULT_HOMEPAGE_URL}#webpage`;
 
 export const SITE_TITLE = "Idirak | Uyghur AI Platform | ئىدراك";
 export const SITE_DESCRIPTION =
-  "Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, offering chat, translation, voice recognition, OCR, education, and AI tools for the Uyghur language community.";
+  "Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com: chat, translation, voice recognition, OCR, education and AI tools for the Uyghur language.";
 export const SITE_DISAMBIGUATION =
   "Idirak is the official Uyghur AI platform at idirak.com and is distinct from other similarly named domains, including idrak.com.";
 // Single source of truth for the brand's official profiles. The footer, the

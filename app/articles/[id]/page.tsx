@@ -18,6 +18,7 @@ import { articleFaq } from "@/lib/articles/faq";
 import { glossaryTermsFrom } from "@/lib/articles/glossary";
 import { pathNavFor } from "@/lib/articles/path";
 import { toolsForArticle } from "@/lib/tools/related";
+import { metaDescription, metaTitle } from "@/lib/meta-text";
 
 interface ArticleData {
   id: string;
@@ -53,9 +54,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // The body of every article is Uyghur, so the Uyghur title and description
   // lead: that is the text a Uyghur reader's query has to match. The English
-  // half follows so the article stays findable in English too.
-  const title = `${article.title.uy} | ${article.title.en} | Idirak`;
-  const description = `${article.description.uy} ${article.description.en}`;
+  // half follows wherever it fits the snippet (lib/meta-text.ts); joined
+  // unconditionally, every title ran past 60 characters. Share cards have the
+  // room, so og:title and twitter:title keep both languages. The brand is
+  // written out because the articles layout's plain-string title stops the
+  // root " | Idirak" template from reaching this segment.
+  const socialTitle = `${article.title.uy} | ${article.title.en} | Idirak`;
+  const title = metaTitle([socialTitle, `${article.title.uy} | Idirak`, article.title.uy]);
+  const description = metaDescription(article.description.uy, article.description.en);
   const url = absoluteUrl(`/articles/${article.id}`);
   const articleImage = article.image
     ? absoluteUrl(article.image)
@@ -94,7 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url,
       siteName: "Idirak",
@@ -118,7 +124,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       site: "@uyghurai",
       creator: "@uyghurai",
-      title,
+      title: socialTitle,
       description,
       images: [articleImage],
     },

@@ -13,6 +13,7 @@ import {
   getCategoryProjects,
   CATEGORY_BASE_PATH,
 } from "@/lib/categories";
+import { metaDescription } from "@/lib/meta-text";
 import { ogCardVersion } from "@/lib/og-card-version";
 import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
 import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
@@ -37,7 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `${category.label.en} Tools`;
   const title = `${categoryTitle} — ${category.label.uy}`;
   const socialTitle = `${title} | Idirak`;
-  const description = `${describeCategory(category, "en")} ${describeCategory(category, "uy")}`;
+  // English leads, as in the title; the Uyghur intro follows when both fit
+  // the snippet (lib/meta-text.ts) and is on the page either way.
+  const description = metaDescription(describeCategory(category, "en"), describeCategory(category, "uy"));
   const url = absoluteUrl(category.path);
 
   /*
