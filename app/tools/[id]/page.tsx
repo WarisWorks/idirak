@@ -12,7 +12,7 @@ import {
   serializeJsonLd,
 } from "@/lib/seo";
 import { toolGuides } from "@/lib/tools/content";
-import { toolMetaDescription } from "@/lib/tools/meta-description";
+import { metaDescription } from "@/lib/meta-text";
 import { articleIdsForTool } from "@/lib/tools/related";
 import articleIndex from "@/public/articles/index.json";
 import ToolView from "./ToolView";
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Uyghur leads, matching the article pages: the reader these pages are for
   // types their query in Uyghur, and a match late in the string is worth less
   // than a match at the front. English follows whenever both fit the ~160
-  // characters a snippet shows (lib/tools/meta-description.ts). The URL is
+  // characters a snippet shows (lib/meta-text.ts). The URL is
   // untouched — only the text of the tags changes.
   // The root layout's title template already appends " | Idirak", and this
   // segment has no layout of its own to stop it, so the brand must NOT be
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // og:title and twitter:title are not templated, so they carry it explicitly.
   const title = `${tool.name.uy} — ${tool.name.en}`;
   const socialTitle = `${title} | Idirak`;
-  const description = toolMetaDescription(guide?.what ?? tool.description.uy, tool.description.en);
+  const description = metaDescription(guide?.what ?? tool.description.uy, tool.description.en);
   const url = absoluteUrl(`/tools/${id}`);
   const categoryLabel = getCategoryLabel(tool.category.key, tool.category.label);
 
