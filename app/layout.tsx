@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
 import BmcWidget from "@/components/BmcWidget";
+import { Source_Code_Pro, Space_Grotesk } from "next/font/google";
 import {
   AUTHOR_NAME,
   AUTHOR_URL,
@@ -13,6 +14,24 @@ import {
   absoluteUrl,
 } from "@/lib/seo";
 import "./globals.css";
+
+// Self-hosted at build time and preloaded, instead of the chain of Google Fonts
+// @imports at the top of globals.css that held up first paint on every page.
+// The weights are the ones the old imports requested.
+const codeFont = Source_Code_Pro({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+  variable: "--font-code",
+});
+// Only the testimonial monograms use it, well below the fold.
+const groteskFont = Space_Grotesk({
+  subsets: ["latin"],
+  weight: "300",
+  display: "swap",
+  variable: "--font-grotesk",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -107,6 +126,7 @@ export default async function RootLayout({
 
   return (
     <html
+      className={`${codeFont.variable} ${groteskFont.variable}`}
       lang={pageLanguage === "uy" ? "ug" : "en"}
       dir={pageLanguage === "uy" ? "rtl" : "ltr"}
       suppressHydrationWarning
