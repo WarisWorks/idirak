@@ -364,7 +364,7 @@ export default function ToolsIndexPage() {
                       <Link
                         dir="ltr"
                         href={category.path}
-                        className="inline-flex items-center gap-1 font-medium text-color-1 hover:underline"
+                        className="inline-flex min-h-6 items-center gap-1 font-medium text-color-1 hover:underline"
                       >
                         View category
                         <ArrowUpRight
