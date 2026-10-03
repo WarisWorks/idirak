@@ -3617,10 +3617,10 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     ],
   },
   90: {
-    what: "بالىلار كىتابلىرى (ئاي نۇرى) — بالىلار ئۈچۈن ئۇيغۇرچە رەسىملىك ھېكايىلەر كىتابخانىسى. 17 كىتاب بار؛ ھېكايىلەرنى ئۇيغۇرچە، ئىنگلىزچە ياكى ياپونچە ئوقۇغىلى بولىدۇ، بەتلەردىكى رەسىملەر ئۈچ ئۆلچەملىك ئورنىدىن تۇرىدۇ.",
+    what: "بالىلار كىتابلىرى (ئاي نۇرى) — بالىلار ئۈچۈن ئۇخلاش ئالدىدا ئوقۇيدىغان ئۇيغۇرچە رەسىملىك ھېكايىلەر كىتابخانىسى. 17 كىتاب بار؛ ھېكايىلەرنى ئۇيغۇرچە، ئىنگلىزچە ياكى ياپونچە ئوقۇغىلى بولىدۇ، بەتلەردىكى رەسىملەر ئۈچ ئۆلچەملىك ئورنىدىن تۇرىدۇ.",
     why: "ئۇيغۇرچە بالىلار كىتابى ئاز، بولۇپمۇ چەتئەلدە. ئانا تىلدىكى رەسىملىك ھېكايىلەر بالىلارنىڭ تىلى ۋە مەدەنىيىتىنى ساقلاشقا ياردەم بېرىدۇ؛ ئىنگلىزچە ۋە ياپونچە تەرجىمىسى ئائىلىدىكى ھەممەيلەننىڭ بىللە ئوقۇشىغا ئىمكان بېرىدۇ.",
     how: "كىتاب جازىسىدىن بىر كىتابنى تاللاڭ؛ كىتاب ئۈستەلدە ئېچىلىپ، بەتتىكى رەسىملەر ئورنىدىن تۇرىدۇ. ھېكايىنى ئۆزىڭىز ئوقۇيالايسىز ياكى ئۈسكۈنىنىڭ ئاۋازى بىلەن ئوقۇتالايسىز؛ ئوقۇلۇۋاتقان سۆز گەۋدىلىنىدۇ. «چىن تۆمۈر باتۇر» ۋە «سادىر پالۋان» قاتارلىق كىتابلارنىڭ ئاخىرىدا كىچىك سوئال بار.",
-    who: "بالىلار، ئاتا-ئانىلار ۋە ئوقۇتقۇچىلار. يۇقىرى جازىدىكى «نۇزۇگۇم» چوڭراق بالىلار ئۈچۈن.",
+    who: "بالىلار، ئاتا-ئانىلار ۋە ئوقۇتقۇچىلار — بولۇپمۇ ئۇخلاش ئالدىدا بالىسى بىلەن بىللە ھېكايە ئوقۇيدىغان ئائىلىلەر. يۇقىرى جازىدىكى «نۇزۇگۇم» چوڭراق بالىلار ئۈچۈن.",
     steps: [
       "كىتاب جازىسىدىن بىر كىتابنى تاللاڭ.",
       "تەڭشەكتىن ئوقۇش تىلىنى تاللاڭ — ئۇيغۇرچە، ئىنگلىزچە ياكى ياپونچە.",
@@ -3640,10 +3640,10 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       },
     ],
     en: {
-      what: "Kidsbook (Aynuri) is a library of illustrated Uyghur stories for children. There are 17 books, each readable in Uyghur, English or Japanese, and the pictures rise off the page in 3D.",
+      what: "Kidsbook (Aynuri) is a library of illustrated Uyghur bedtime stories for children. There are 17 books, each readable in Uyghur, English or Japanese, and the pictures rise off the page in 3D.",
       why: "Uyghur children's books are scarce, especially abroad. Illustrated stories in their mother tongue help children keep their language and culture, and the English and Japanese translations let the whole family read together.",
       how: "Choose a book from the shelf; it opens on the desk and its pictures stand up off the page. Read the story yourself or have the device read it aloud, with each word highlighted as it is read. Books such as Chin Tömür Batur and Sadir Palwan end with a short quiz.",
-      who: "Children, parents and teachers. Nuzugum, on the upper shelf, is for older children.",
+      who: "Children, parents and teachers — above all families who read a story together before bed. Nuzugum, on the upper shelf, is for older children.",
       steps: [
         "Choose a book from the shelf.",
         "Pick the reading language in Settings — Uyghur, English or Japanese.",
@@ -3668,6 +3668,8 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "ئۇيغۇرچە رەسىملىك ھېكايە",
       "Uyghurche balilar kitabi",
       "Uyghur children's books",
+      "ئۇخلاش ئالدىدىكى ھېكايە",
+      "Uyghur bedtime stories",
     ],
   },
   92: {

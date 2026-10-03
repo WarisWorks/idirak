@@ -36,17 +36,17 @@ const LEARN_GROUPS: readonly {
     key: "children",
     title: { uy: "كىچىك بالىلار ئۈچۈن", en: "For young children" },
     summary: {
-      uy: "ئويۇن، ھەرپ يېزىش، چۆچەك ۋە كىتاب ئارقىلىق ئانا تىل بىلەن تونۇشۇش.",
-      en: "Meet the mother tongue through games, letter tracing, stories and books.",
+      uy: "ئويۇن، ھەرپ يېزىش، چۆچەك ۋە ئۇخلاش ئالدىدا ئوقۇيدىغان كىتابلار ئارقىلىق ئانا تىل بىلەن تونۇشۇش.",
+      en: "Meet the mother tongue through games, letter tracing, folk tales and bedtime books.",
     },
-    toolIds: [63, 5, 72, 19, 90, 34],
+    toolIds: [63, 5, 72, 90, 19, 34],
   },
   {
     key: "lessons",
-    title: { uy: "سىستېمىلىق دەرس ۋە لۇغەت", en: "Lessons and dictionaries" },
+    title: { uy: "سىستېمىلىق دەرس ۋە سۆزلەر", en: "Lessons and words" },
     summary: {
-      uy: "ئۇيغۇر تىلىنى قەدەممۇ-قەدەم ئۆگىنىڭ، سۆزلەرنى لۇغەتتىن تېپىڭ، ئۇيغۇرچە يېزىشنى مەشىق قىلىڭ.",
-      en: "Learn Uyghur step by step, look words up, and practise typing in Uyghur.",
+      uy: "ئۇيغۇر تىلىنى قەدەممۇ-قەدەم ئۆگىنىڭ، رەسىملىك سۆزلەرنى ئاۋازى بىلەن ئۆگىنىڭ، ئۇيغۇرچە يېزىشنى مەشىق قىلىڭ.",
+      en: "Learn Uyghur step by step, learn picture words with audio, and practise typing in Uyghur.",
     },
     toolIds: [31, 36, 7],
   },
@@ -98,7 +98,7 @@ export function getLearnCopy(language: LearnLanguage) {
   return language === "uy"
     ? {
         title: "ئۇيغۇرچە ئۆگىنىش — بالىلار ۋە چوڭلار ئۈچۈن",
-        description: `بالىلار ۋە چوڭلار ئۈچۈن ئۇيغۇر تىلى ۋە ئېلىپبە ئۆگىنىش قوراللىرى: ئويۇن، ھەرپ يېزىش، دەرس، لۇغەت، چۆچەك ۋە AI پاراڭ. ${toolCount} قورال بىر يەردە.`,
+        description: `بالىلار ۋە چوڭلار ئۈچۈن ئۇيغۇر تىلى ۋە ئېلىپبە ئۆگىنىش قوراللىرى: ئويۇن، ھەرپ يېزىش، دەرس، چۆچەك، كىتاب ۋە AI پاراڭ. ${toolCount} قورال بىر يەردە.`,
         breadcrumb: "ئۇيغۇرچە ئۆگىنىش",
         heading: "ئۇيغۇرچە ئۆگىنىش",
         subheading: "بالىلار، ئائىلىلەر ۋە يېڭى ئۆگەنگۈچىلەر ئۈچۈن — Learn Uyghur",
@@ -154,7 +154,7 @@ export function getLearnCopy(language: LearnLanguage) {
       }
     : {
         title: "Learn Uyghur: Tools for Children and Adults",
-        description: `Learn the Uyghur language and alphabet: games, letter tracing, lessons in Turkish, English or Japanese, dictionaries, stories and AI conversation practice. ${toolCount} tools in one place.`,
+        description: `Learn Uyghur and its alphabet: games, letter tracing, lessons in Turkish, English or Japanese, bedtime stories and AI conversation. ${toolCount} tools in one place.`,
         breadcrumb: "Learn Uyghur",
         heading: "Learn Uyghur",
         subheading: "For children, families and new learners — ئۇيغۇرچە ئۆگىنىش",

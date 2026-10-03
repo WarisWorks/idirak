@@ -147,6 +147,13 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "chochek": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/chochek.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
     "crypto": {
       "ok": true,
       "status": 200,
@@ -208,13 +215,6 @@
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "en"
-    },
-    "fairy-tale-treasury": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/fairy-tale-treasury.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
     },
     "fashion": {
       "ok": true,

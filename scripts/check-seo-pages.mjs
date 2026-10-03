@@ -9,6 +9,7 @@ const origin = "https://www.idirak.com";
 const projects = readProjectCatalogue();
 const categories = [...new Set(projects.map((project) => project.categoryKey))];
 const health = JSON.parse(readFileSync(new URL("../public/project-health.json", import.meta.url), "utf8"));
+const articleIndex = JSON.parse(readFileSync(new URL("../public/articles/index.json", import.meta.url), "utf8"));
 
 function decode(value) {
   return value.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'")
@@ -40,11 +41,15 @@ async function page(path, language) {
   assert.deepEqual(canonical.map((tag) => tag.href), [`${origin}${path}`], `${path}: canonical URL`);
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "");
   assert.ok(title.trim(), `${path}: missing title`);
-  // "Oyun Idirak | Idirak" is a tool name plus the brand; "… | Idirak | Idirak" is the bug.
-  assert.doesNotMatch(title, /(?:^|\|)\s*Idirak\s*\|\s*Idirak/, `${path}: repeated brand suffix`);
+  // "Oyun Idirak | Idirak" is a tool name plus the brand; "… | Idirak | Idirak"
+  // and "… - Idirak | Idirak" are the bug.
+  assert.doesNotMatch(title, /(?:^|[|\-–—])\s*Idirak\s*\|\s*Idirak/, `${path}: repeated brand suffix`);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `${path}: expected one H1`);
   const meta = tags(html, "meta");
-  assert.ok(meta.some((tag) => tag.name === "description" && tag.content?.trim()), `${path}: missing description`);
+  const description = meta.find((tag) => tag.name === "description")?.content?.trim();
+  assert.ok(description, `${path}: missing description`);
+  // Search snippets stop at about 160 characters (lib/meta-text.ts).
+  assert.ok(description.length <= 160, `${path}: description is ${description.length} characters`);
   assert.ok(!meta.some((tag) => /^(robots|googlebot)$/.test(tag.name ?? "") && /noindex/.test(tag.content ?? "")), `${path}: unexpectedly noindex`);
   const jsonLd = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
     .filter((match) => attributes(match[1]).type === "application/ld+json")
@@ -172,5 +177,6 @@ for (const id of [2, 3, 5, 6, 7, 8, 9, 10, 12, 13, 15, 18, 19, 21, 23, 24, 25, 2
   }
 }
 
-await page("/articles/vpn-virtual-private-network");
-console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, 71 bilingual tool guides, article metadata, robots, and sitemap (${sitemapUrls.length} URLs).`);
+await page("/articles");
+for (const article of articleIndex) await page(`/articles/${article.id}`);
+console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, 71 bilingual tool guides, ${articleIndex.length} articles, robots, and sitemap (${sitemapUrls.length} URLs).`);

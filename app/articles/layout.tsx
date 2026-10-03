@@ -2,20 +2,18 @@ import { Metadata } from "next";
 import articleIndex from "@/public/articles/index.json";
 import { absoluteUrl } from "@/lib/seo";
 
-interface ArticleSeoData {
-  category: { uy: string; en: string };
-}
+const articleCount = articleIndex.length;
 
-const articles = articleIndex as ArticleSeoData[];
-const articleCount = articles.length;
-const categoryCount = new Set(articles.map((article) => article.category.en)).size;
-
-const descriptionUy = `تېخنىكا ۋە سۈنئىي ئىدراك ھەققىدە ${articleCount} پارچە ئۇيغۇرچە ماقالە. ChatGPT، Claude، Gemini، Perplexity، Grok قاتارلىق AI لارنى ئۆز ئىچىگە ئالىدۇ.`;
-const descriptionEn = `${articleCount} Uyghur articles about AI and technology across ${categoryCount} categories. Covers ChatGPT, Claude, Gemini, Perplexity, Grok, AWS, Azure, LangChain and more.`;
+// Kept within the ~160 characters a search snippet shows (lib/meta-text.ts).
+const descriptionUy = `تېخنىكا ۋە سۈنئىي ئىدراك ھەققىدە ${articleCount} پارچە ئۇيغۇرچە ماقالە: ChatGPT، Claude، Gemini، Perplexity، Grok ۋە باشقىلار.`;
+const descriptionEn = `${articleCount} Uyghur articles on AI and tech.`;
 const description = `${descriptionUy} ${descriptionEn}`;
 
 export const metadata: Metadata = {
-  title: "ماقالىلەر | Articles - Idirak",
+  // The root template appends " | Idirak"; spelling the brand out here too
+  // rendered it twice. A plain string also leaves the article pages below
+  // without a template, so they add the brand themselves.
+  title: "ماقالىلەر | Articles",
   description,
   keywords: [
     // AI Models & Companies (English)
