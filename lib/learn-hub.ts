@@ -36,10 +36,10 @@ const LEARN_GROUPS: readonly {
     key: "children",
     title: { uy: "كىچىك بالىلار ئۈچۈن", en: "For young children" },
     summary: {
-      uy: "ئويۇن، ھەرپ يېزىش، چۆچەك ۋە كىتاب ئارقىلىق ئانا تىل بىلەن تونۇشۇش.",
-      en: "Meet the mother tongue through games, letter tracing, stories and books.",
+      uy: "ئويۇن، ھەرپ يېزىش، چۆچەك ۋە ئۇخلاش ئالدىدا ئوقۇيدىغان كىتابلار ئارقىلىق ئانا تىل بىلەن تونۇشۇش.",
+      en: "Meet the mother tongue through games, letter tracing, folk tales and bedtime books.",
     },
-    toolIds: [63, 5, 72, 19, 90, 34],
+    toolIds: [63, 5, 72, 90, 19, 34],
   },
   {
     key: "lessons",

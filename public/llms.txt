@@ -57,7 +57,7 @@
 - [Wisdom Treasury](https://hekimet.idirak.com/) (ھېكىمەت خەزىنىسى) — Collection of proverbs and sayings.
 - [KeyDrill](https://konupka.idirak.com/) (كونۇپكا - قول كۆندۈرۈش) — Uyghur typing practice utility.
 - [Tilim](https://www.tilim.net/) (تىلىم) — Uyghur learning platform (in progress).
-- [Fairy Tale Treasury](https://chochek.tilim.net/) (چۆچەكلەر خەزىنىسى) — Uyghur folk tales for children, plus an AI tale writer that uses your own API key.
+- [Fairy Tale Treasury](https://chochek.idirak.com/) (چۆچەكلەر خەزىنىسى) — Uyghur folk tales for children, plus an AI tale writer that uses your own API key.
 - [Learn Uyghur](https://ogen.idirak.com/) (ئۇيغۇر تىلى ئۆگىنىش) — Learn Uyghur through other languages.
 - [Science Hub](https://ilimpen.tilim.net/) (ئىلمپەن) — Uyghur science learning hub.
 - [Children](https://sheir.tilim.net/) (بالىلار) — Poems, songs, and games for kids.
@@ -70,7 +70,7 @@
 - [Mimar](https://mimar.idirak.com/) (مېمار) — An atlas of Uyghur architecture: eight buildings, a map, a timeline and an architecture glossary. Its 3D models are still being prepared.
 - [Qutadghu Bilig](https://bilik.idirak.com/) (قۇتادغۇبىلىك) — Explore verses of wisdom from the classic 11th-century Qutadghu Bilig, presented as an interactive royal letter archive.
 - [Seed Atlas](https://seeds.idirak.com/) (ئۇرۇق ئاتلىسى) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.
-- [Kidsbook](https://aynuri.idirak.com/) (بالىلار كىتابلىرى) — Read illustrated stories in Uyghur for children.
+- [Kidsbook](https://aynuri.idirak.com/) (بالىلار كىتابلىرى) — Illustrated Uyghur bedtime stories for children to read before sleep.
 
 ### AI
 

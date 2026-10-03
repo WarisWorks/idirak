@@ -75,6 +75,7 @@ export const LEARNING_STAGES: readonly LearningStage[] = Object.freeze([
 export const KEEP_GOING_TOOL_IDS: readonly number[] = Object.freeze([
   72, // Elipbe — alphabet
   19, // Fairy Tale Treasury
+  90, // Kidsbook — bedtime stories
   34, // Children's poems
   85, // Imla — spell checker
   98, // Iman Noor Quran

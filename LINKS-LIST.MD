@@ -37,7 +37,7 @@ All 98 websites from the tools catalogue, including games, in their current home
 | 27 | Ulan AI | ئۇلىنىش AI | <https://ulan-ai.vercel.app/> |
 | 28 | Riwayet | رىۋايەت | <https://riwayet-six.vercel.app/> |
 | 29 | Tilim | تىلىم | <https://www.tilim.net/> |
-| 30 | Fairy Tale Treasury | چۆچەكلەر خەزىنىسى | <https://chochek.tilim.net/> |
+| 30 | Fairy Tale Treasury | چۆچەكلەر خەزىنىسى | <https://chochek.idirak.com/> |
 | 31 | Danishmen AI | دانىشمەن AI | <https://danishmenai.vercel.app/> |
 | 32 | Budget Manager | كىرىم-چىقىم باشقۇرۇش | <https://maliye.vercel.app/> |
 | 33 | Resimger | رەسىمگەر | <https://resimger.idirak.com/> |
