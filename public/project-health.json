@@ -165,13 +165,6 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "dictionaries": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/dictionaries.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
-    },
     "doors": {
       "ok": true,
       "status": 200,
@@ -749,6 +742,17 @@
       "captureStatus": "ok",
       "shotUpdated": true,
       "shot": "/shots/ziyaret.jpg"
+    },
+    "uyghur-words-for-kids": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/uyghur-words-for-kids.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "b3601f87fce1",
+      "shotCapturedAt": "2026-10-03T04:52:35.080052Z",
+      "shotSourceUrl": "https://sozluk.tilim.net/"
     }
   }
 }

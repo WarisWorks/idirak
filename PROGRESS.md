@@ -1135,3 +1135,12 @@ Make Idirak easier to start with for every kind of Uyghur visitor, easier to fin
 **Verification**
 - 196 unit tests and 11 browser capture integration tests pass, including preservation of a Uyghur thumbnail and cache version after an English capture. Typecheck, ESLint, prebuild checks and Webpack production build pass.
 - Inspected the real captured screenshots; local production HTTP checks verify versioned image URLs, homepage and both Voice/Terjime tool detail previews.
+
+### 2026-10-03 — Restore Sozluk preview
+
+**Completed**
+- Fixed tool 36's missing preview: its external-site slug now derives from the catalogue name Uyghur Words for Kids, while the health manifest still used the former Dictionaries slug. Moved that manifest entry to `uyghur-words-for-kids` without changing the tool ID, URL or health totals.
+- Captured the actual Uyghur Sozluk learning homepage after its public introductory setup. Added the compressed screenshot with its source URL, capture time, language and content-hash cache version.
+
+**Verification**
+- Verified the new screenshot's dimensions, JPEG format and content hash, the new entry's Uyghur and English preview URLs, and preservation of all other manifest entries and health totals.
