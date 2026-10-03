@@ -232,7 +232,7 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (39)
+## Articles (40)
 
 - [AI World — Complete Uyghur Encyclopedia](https://www.idirak.com/articles/ai-encyclopedia): Complete Uyghur encyclopedia and guide to the world of artificial intelligence
 - [AWS — Amazon Web Services](https://www.idirak.com/articles/aws): Comprehensive guide to Amazon's cloud computing platform
@@ -273,6 +273,7 @@
 - [OCR and Text Recognition — The Arabic-Script Challenge](https://www.idirak.com/articles/ocr-text-recognition): How OCR works, why Uyghur Arabic script is hard to recognise, and how to get cleaner scans
 - [Uyghur and AI — The Low-Resource Language Problem](https://www.idirak.com/articles/uyghur-nlp-low-resource): Why AI performs worse in Uyghur — tokenization, script, spelling and evaluation — and what can be done
 - [AI Image and Video Generation](https://www.idirak.com/articles/ai-image-video-generation): How diffusion models work, the current image and video models, and how to write prompts that land
+- [What Is an LLM Wiki?](https://www.idirak.com/articles/llm-wiki): A knowledge wiki a language model writes and maintains — not a wiki about LLMs. How it differs from RAG, and how to start one
 
 ## Creator
 

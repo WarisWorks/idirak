@@ -393,6 +393,13 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-fuchsia-400/20 bg-fuchsia-400/10 text-fuchsia-200",
     glow: "linear-gradient(135deg, rgba(232, 121, 249, 0.18), transparent 50%)",
   },
+  "llm-wiki": {
+    badgeClass: "border-amber-300/25 bg-amber-300/10 text-amber-100",
+    iconClass: "from-amber-300 to-emerald-400",
+    lineClass: "from-amber-300 via-emerald-300 to-cyan-300",
+    chipClass: "border-amber-300/20 bg-amber-300/10 text-amber-100",
+    glow: "linear-gradient(135deg, rgba(251, 191, 36, 0.18), transparent 50%)",
+  },
   "ai-models-2026-comparison": {
     badgeClass: "border-violet-400/25 bg-violet-400/10 text-violet-200",
     iconClass: "from-violet-400 to-cyan-400",

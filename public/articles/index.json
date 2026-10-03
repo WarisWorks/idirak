@@ -806,5 +806,35 @@
       "diffusion model Uyghur"
     ],
     "date": "2026-09"
+  },
+  {
+    "id": "llm-wiki",
+    "title": {
+      "uy": "LLM Wiki نېمە؟ — مودېل يازىدىغان بىلىم ۋىكىسى",
+      "en": "What Is an LLM Wiki?"
+    },
+    "description": {
+      "uy": "LLM Wiki — چوڭ تىل مودېلى يازىدىغان ۋە يېڭىلايدىغان بىلىم ۋىكىسى، LLM ھەققىدىكى قامۇس ئەمەس. RAG بىلەن پەرقى، ئۈچ قاتلام ۋە قانداق باشلاش",
+      "en": "A knowledge wiki a language model writes and maintains — not a wiki about LLMs. How it differs from RAG, and how to start one"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "book",
+    "date": "2026-10",
+    "image": "/articles/images/rag-vector-art.webp",
+    "keywords": [
+      "LLM Wiki نېمە",
+      "LLM ۋىكىسى",
+      "RAG بىلەن LLM Wiki",
+      "Karpathy LLM Wiki",
+      "شەخسىي بىلىم بازىسى",
+      "Obsidian AI",
+      "what is an LLM wiki",
+      "LLM wiki vs RAG",
+      "Karpathy llm-wiki",
+      "personal knowledge base LLM"
+    ]
   }
 ]

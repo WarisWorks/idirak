@@ -24,9 +24,10 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
     10: ["uyghur-nlp-low-resource", "open-source-llms", "ai-encyclopedia"],
     // Idirak search portal — an AI answer engine.
     12: ["ai-search-engines", "perplexity-ai"],
-    // Idrak AI searches a Uyghur cultural corpus: retrieval over a knowledge
-    // base is exactly what the RAG article covers.
-    13: ["ai-search-engines", "rag-ai-algorithms"],
+    // Idrak AI searches a Uyghur cultural corpus. RAG is the lookup path;
+    // an LLM wiki is the compiled-knowledge alternative over the same kind of
+    // curated sources.
+    13: ["ai-search-engines", "rag-ai-algorithms", "llm-wiki"],
     // Atlas AI generates images from a prompt.
     14: ["ai-image-video-generation", "prompt-engineering"],
     16: ["ai-encyclopedia", "ai-search-engines"],
@@ -57,7 +58,7 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
       "huggingface",
       "ai-models-2026-comparison",
     ],
-    71: ["ai-agents", "mcp-model-context-protocol", "langchain"],
+    71: ["ai-agents", "mcp-model-context-protocol", "langchain", "llm-wiki"],
     81: ["vibe-coding", "hosting-platforms"],
   });
 
