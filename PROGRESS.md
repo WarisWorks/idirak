@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+The English navbar layout is fixed locally: the shared header uses a wider, bounded container with responsive gutters, and its brand, navigation and controls no longer shrink into each other. English and Uyghur browser checks pass across phone, tablet, laptop and wide desktop widths, including language switching, themes, menu/search dismissal and the inner-page back link. Release verification remains pending.
+
 PR #94 now includes the latest `main`. Its generated catalogue conflict is resolved, preserving Rocket (99), the Chöchek domain update and Kidsbook bedtime-reading copy. Local tests and prebuild checks pass; hosted checks and merge verification remain the release gate.
 
 The Bing verification meta tag from commit `d5f9099` is live on `/`, `/ug` and `/en`. The signed-in Bing property already had access to the site; the canonical `https://www.idirak.com/sitemap.xml` was re-submitted on September 27, 2026 and now shows Processing. The live sitemap has 168 URLs; Bing still displays 165 from its September 25 crawl. Submission does not confirm indexing of the latest pages.
@@ -10,6 +12,7 @@ The pre-push cleanup is complete: 69 unused images, two unused videos, 12 unreac
 The discovery, search, game-guide and mobile-rendering improvements were committed in `f9cc3dc`, followed by the bilingual AI hub in `be8b992`. The directory follows the hero; real shortcuts and article search work; compact laptop navigation is exposed; four game guides are bilingual with matching FAQ schema. Initial mobile-width script bytes fell about 16% in a local production comparison. Review of the hub release passed all 170 tests, full lint, TypeScript, SEO/prebuild checks, the Webpack build and local rendered-page audit. The latest Bing tag is deployed; a complete live hub-release audit and real-phone check remain recommended. No new Google Search Console action was taken during the Bing work; the last observed September 27 requests for `/tools/95`–`97` were pending.
 
 ## Completed
+- Fixed English navbar overlap and brand-tagline wrapping by giving the header sufficient space and preventing its three layout groups from shrinking; preserved existing compact/mobile navigation and RTL behavior.
 - Tenth guide batch: Planets Explorer (4, pilanitlar — its canonical is planit.idirak.com), Resimger (22, Resim — the only image-converter repository) and Snake (45, robo-snake-arcade — Vercel project `yilan`). 75 tools carry a guide; `check:seo-pages` covers 74. Catalogue lines for 4, 22 and 45 now say what each tool does, and Makanim (67) is described as the dashboard design with sample data it is.
 - Owner follow-ups from batch 10: four catalogue tools are demos with fixed sample data, so they get no guide — Memory (43, Xatire: dates labelled "test data", nothing is saved), Kelgusi (59, future: a gallery of UI demo sections), Generate (60, idirak-generate: waits 3–7 s, then shows pre-made sample images and videos chosen by keyword; no model runs) and Makanim (67, smart-home: no device connection). Resim's canonical URL, sitemap and Open Graph fall back to resim.vercel.app; set `NEXT_PUBLIC_SITE_URL=https://resimger.idirak.com` in its Vercel project.
 - Accessibility: Lighthouse 91–96 → 100 on the homepage, directory, category, learning hub, article and tool pages; axe (WCAG 2.2 AA) finds no violations on nine page types in dark and light themes. Muted text, accent badges and solid violet buttons meet 4.5:1 in both themes; tap targets are at least 24px; card links no longer hide their visible text behind an aria-label; heading levels no longer skip; article tables have a real header row and a focusable scroll region.
@@ -108,11 +111,13 @@ The discovery, search, game-guide and mobile-rendering improvements were committ
 - Investigate the previous default Turbopack build stall and remaining build warnings separately; Webpack builds complete.
 
 ## Known Issues
+- As of the October 4 navbar session, the catalogue has 98 records while `public/llms.txt`, newsletter test expectations and health totals still assume 99. Three existing unit tests fail; prebuild stops because a tool guide links to missing tool 14. These catalogue files were unchanged by the navbar fix. Full lint also still reports the existing article-page effect error, now at line 473.
 - Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:459`; the PR #94 changed files pass lint. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1058 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
 - The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- The header alone has a 100rem maximum width with responsive 1.25–2.5rem gutters. Brand, navigation and utility groups keep their intrinsic widths, and the tagline does not wrap. Existing 1024px compact navigation and 1536px full navigation breakpoints remain; verified both languages and the additional Home control on inner pages.
 - Delete assets only after checking module reachability, CSS/data/metadata references and generated filenames. Keep PWA/verification files and the complete active screenshot manifest. Asset validation reports missing files but does not automatically prune files.
 - Preserve the full promotional content after the directory; use direct shortcuts instead of a nonfunctional hero demo.
 - Load article metadata only on search open. Keep full article bodies out of the search bundle.
@@ -1196,3 +1201,29 @@ Resolve the conflict with main while preserving the Chöchek and Kidsbook update
 
 **Next**
 - Verify hosted checks and review results, merge PR #94, then verify production deployment.
+
+### 2026-10-04 — Fix crowded English navbar
+
+**Goal**
+Fix the English header's overlapping navigation/search controls and wrapped brand tagline while preserving the existing design and bilingual responsive behavior.
+
+**Completed**
+- Reproduced the problem in the browser: the shared page container limited the header to 1280px of content; its navigation shrank to 741px while the links needed about 809px, spilling into search.
+- Gave only the header a bounded 100rem container with responsive gutters. Prevented the brand, navigation and utility groups from shrinking and kept the tagline on one line.
+- Preserved all ten links, existing compact navigation, mobile menu, language switching and RTL layout.
+- Verified English at widths 320, 390, 640, 1023, 1024, 1280, 1535, 1536, 1600 and 1920px, and Uyghur at 390, 640, 1024, 1536 and 1920px. No header overlap or horizontal page overflow was observed. Checked the inner-page Home button at 1024 and 1536px, both themes, all ten menu links, Escape dismissal and focus return for menu/search.
+
+**Files Changed**
+- `components/layout/Header.tsx`
+- `app/globals.css`
+- `PROGRESS.md`
+
+**Important Notes**
+- TypeScript, targeted header ESLint, asset validation and `git diff --check` pass.
+- Full suite: 202 of 205 tests pass. Existing failures concern stale generated `llms.txt`, a newsletter expectation of 99 tools when the catalogue contains 98, and health totals out of sync with that catalogue. Navbar changes do not touch those inputs.
+- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:473`.
+- `npm run build -- --webpack` stops in prebuild SEO validation because a guide links to missing tool 14; production compilation was not reached.
+- Saved a local corrected-header preview to `/tmp/idirak-navbar-english.png`. No deployment performed.
+
+**Next**
+- Reconcile the existing catalogue/guide/generated-file inconsistencies and article lint error, then deploy and verify the navbar on `/en` and `/ug`.
