@@ -1,8 +1,9 @@
+import { projectPreviewUrl, type PreviewEntry } from "./project-preview";
 import manifest from "@/public/project-health.json";
 
 export type CaptureStatus = "ok" | "timeout" | "failed";
 
-export interface ProjectHealthEntry {
+export interface ProjectHealthEntry extends PreviewEntry {
   /** Application health. Decided only by what the page served. */
   ok: boolean;
   status: number | null;
@@ -40,12 +41,11 @@ export const projectHealth = manifest as ProjectHealthManifest;
 
 /**
  * Thumbnail for a project, or undefined when it has never been captured or its
- * last capture failed. A failing page has its thumbnail deleted by the capture
- * run, so a card falls back to its icon rather than showing a picture of a 404.
+ * last capture failed. Known English previews use the icon fallback in Uyghur
+ * views. The capture run preserves good thumbnails when a refresh fails.
  */
-export function getProjectShot(slug: string): string | undefined {
-  const entry = projectHealth.projects[slug];
-  return entry?.ok ? entry.shot : undefined;
+export function getProjectShot(slug: string, language: "uy" | "en" = "uy"): string | undefined {
+  return projectPreviewUrl(projectHealth.projects[slug], language);
 }
 
 export function getProjectHealth(slug: string): ProjectHealthEntry | undefined {

@@ -11,6 +11,7 @@ import { LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 
 interface ArticleSitemapData {
   id: string;
+  updatedAt?: string;
 }
 
 const articles = articleIndex as ArticleSitemapData[];
@@ -139,8 +140,8 @@ const categoryPages: MetadataRoute.Sitemap = categoryRegistry.map(
 
 const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
   url: siteUrl(`/articles/${article.id}`),
-  // The index records a publication month, not a verified modification date.
-  // Omit lastModified until real content-update dates are available.
+  // Only use dates recorded during an actual editorial review.
+  lastModified: article.updatedAt,
   changeFrequency: "monthly",
   priority: 0.7,
 }));

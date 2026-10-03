@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { loadTypeScript } from "./lib/load-typescript.mjs";
+const index = JSON.parse(readFileSync(new URL("../public/articles/index.json", import.meta.url)));
+const { articleContent } = await loadTypeScript(new URL("../lib/articles/content.ts", import.meta.url));
+const { articleFaq } = await loadTypeScript(new URL("../lib/articles/faq.ts", import.meta.url));
+const { articlePublishedDate } = await loadTypeScript(new URL("../lib/articles/metadata.ts", import.meta.url));
+
+test("publication dates preserve exact days and historical months", () => {
+  assert.equal(articlePublishedDate("2026-04"), "2026-04-01");
+  assert.equal(articlePublishedDate("2026-10-03"), "2026-10-03");
+  for (const article of index) {
+    const day = articlePublishedDate(article.date);
+    assert.equal(new Date(day).toISOString().slice(0, 10), day);
+    if (article.updatedAt) assert.ok(article.updatedAt >= day);
+  }
+});
+
+test("all article links resolve to registered articles or secure official sources", () => {
+  const ids = new Set(index.map((article) => article.id));
+  assert.equal(ids.size, index.length);
+  for (const article of index) {
+    assert.ok(articleContent[article.id]?.length, article.id);
+    for (const block of articleContent[article.id]) {
+      if (block.type !== "link") continue;
+      assert.ok(block.text.trim());
+      if (block.href.startsWith("/articles/")) assert.ok(ids.has(block.href.slice(10)), block.href);
+      else {
+        const url = new URL(block.href);
+        assert.equal(url.protocol, "https:");
+        assert.ok(["developers.openai.com", "learn.chatgpt.com", "platform.claude.com", "www.anthropic.com"].includes(url.hostname), block.href);
+      }
+    }
+  }
+});
+
+test("new guides have bilingual discovery, source links, FAQs and verified review dates", () => {
+  for (const id of ["openai-dots", "openai-gpt-6-1-sol", "claude-sonnet-5-5"]) {
+    const article = index.find((entry) => entry.id === id);
+    assert.ok(article.title.uy && article.title.en && article.description.uy && article.description.en);
+    assert.equal(article.updatedAt, "2026-10-03");
+    assert.ok(articleContent[id].filter((block) => block.type === "link" && block.href.startsWith("https:")).length >= 2);
+    assert.ok(articleFaq[id]?.length >= 3);
+  }
+});

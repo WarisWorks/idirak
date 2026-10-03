@@ -86,7 +86,7 @@ export default function LearnHub({ language }: { language: LearnLanguage }) {
               </h2>
               <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {learnSteps.map(({ stage, project }, index) => {
-                  const shot = getProjectShot(project.slug);
+                  const shot = getProjectShot(project.slug, language);
                   return (
                     <li key={stage.toolId} className="v2-product-card">
                       <div className="v2-product-preview aspect-[16/10]">

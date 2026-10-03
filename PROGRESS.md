@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-PR #84's homepage ordering and ranked-search branch now includes the latest `main` documentation. The progress-journal conflict is resolved with both branches' completed items and all previous session history preserved. Review the PR checks before merging and verifying the release.
+PR #94 now includes the latest `main`. Its generated catalogue conflict is resolved, preserving Rocket (99), the Chöchek domain update and Kidsbook bedtime-reading copy. Local tests and prebuild checks pass; hosted checks and merge verification remain the release gate.
 
 The Bing verification meta tag from commit `d5f9099` is live on `/`, `/ug` and `/en`. The signed-in Bing property already had access to the site; the canonical `https://www.idirak.com/sitemap.xml` was re-submitted on September 27, 2026 and now shows Processing. The live sitemap has 168 URLs; Bing still displays 165 from its September 25 crawl. Submission does not confirm indexing of the latest pages.
 
@@ -103,7 +103,7 @@ The discovery, search, game-guide and mobile-rendering improvements were committ
 - Investigate the previous default Turbopack build stall and remaining build warnings separately; Webpack builds complete.
 
 ## Known Issues
-- Full lint now passes. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1058 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
+- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:459`; the PR #94 changed files pass lint. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1058 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
 - The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
@@ -1113,3 +1113,81 @@ Make Idirak easier to start with for every kind of Uyghur visitor, easier to fin
 **Next**
 - Cross-link the learning sites themselves (Depter, oyun, ogen, chat) — their repositories need to be attached to a session.
 - After AI Chat launches, update its catalogue description (currently "internal testing") and remove the opening badge copy.
+
+### 2026-10-03 — Current AI models, agents and dots articles
+
+**Completed**
+- Refreshed six existing Uyghur articles: OpenAI/ChatGPT, Anthropic/Claude, GPT-6 Astra, Fable/Mythos 5.1, October model comparison and AI agents, using official OpenAI and Anthropic documentation. Removed outdated model tables and unsupported benchmark claims from the refreshed comparison guides.
+- Added guides for dots, GPT-6.1 Sol and Claude Sonnet 5.5, with source links, practical Uyghur prompts and FAQs. Preserved the concurrently published LLM Wiki article, figures and related-tool links; the index now contains 43 articles.
+- Added native article source links, Uyghur body direction, visible review dates and verified modification dates in OpenGraph, JSON-LD and sitemap. Exact publication days and historical month-only dates both work; regenerated `llms.txt`.
+
+**Verification**
+- 192 tests pass; typecheck, ESLint, asset/SEO/llms/social-card checks and Webpack production build pass.
+- Playwright: article list and four refreshed/new guides at 1440px and 390px with Uyghur and English UI. No page errors or horizontal overflow; source links, body RTL, review dates and schema dates verified. New routes and modification dates verified in sitemap.
+
+### 2026-10-03 — Uyghur-first project previews
+
+**Completed**
+- Audited all 98 existing project thumbnails. Replaced 13 outdated or English screenshots with actual live Uyghur interfaces: Voice, Terjime, AI OCR, Doors, Fashion, Names, Model, Neqish, Ogen, Oyun, QR, Teglik and Write.
+- Recorded screenshot source URLs, language, review date and content-hash cache versions. Voice now shows its current studio design; Terjime shows its Uyghur interface.
+- Atlas AI, Uyghur English, Writers and Haraktir still have English or mixed homepage content. Their English screenshots remain available in English views; Uyghur cards use the existing icon fallback.
+- Future capture runs select verified Uyghur routes or public language controls, verify the rendered language, and preserve a previous good screenshot when a page stays in English. Application health remains separate from screenshot language.
+
+**Verification**
+- 196 unit tests and 11 browser capture integration tests pass, including preservation of a Uyghur thumbnail and cache version after an English capture. Typecheck, ESLint, prebuild checks and Webpack production build pass.
+- Inspected the real captured screenshots; local production HTTP checks verify versioned image URLs, homepage and both Voice/Terjime tool detail previews.
+
+### 2026-10-03 — Restore Sozluk preview
+
+**Completed**
+- Fixed tool 36's missing preview: its external-site slug now derives from the catalogue name Uyghur Words for Kids, while the health manifest still used the former Dictionaries slug. Moved that manifest entry to `uyghur-words-for-kids` without changing the tool ID, URL or health totals.
+- Captured the actual Uyghur Sozluk learning homepage after its public introductory setup. Added the compressed screenshot with its source URL, capture time, language and content-hash cache version.
+
+**Verification**
+- Verified the new screenshot's dimensions, JPEG format and content hash, the new entry's Uyghur and English preview URLs, and preservation of all other manifest entries and health totals.
+
+### 2026-10-03 — Updated TTS studio preview
+
+**Completed**
+- Replaced the TTS thumbnail with a real screenshot of the redesigned live Uyghur voice studio, including its text editor and reading-style controls.
+- Recorded the screenshot language, source URL, capture date and content-hash cache version. No audio generation was invoked; application health and all other preview entries are unchanged.
+
+**Verification**
+- Verified JPEG decoding and dimensions, screenshot hash, preview URLs in both directory languages, and preservation of all other manifest entries and health totals.
+
+### 2026-10-03 — Add Rocket to the tools directory
+
+**Completed**
+- Added Rocket — Ascent as education tool 99, with bilingual names and descriptions, a Rocket icon and the new-tool badge. Shared registry consumers provide directory, search, education-category and tool-detail access.
+- Captured the actual Uyghur anatomy guide at `/learn#anatomy`. The cloud browser shows the launch page's non-WebGL fallback, so the screenshot uses the site's real SVG rocket diagram rather than an empty 3D stage or generated artwork.
+- Added its healthy preview manifest entry with source, language, date and content-hash cache version; updated tool/health totals to 99. Future captures use the same illustrated guide route even when the launch page is already in Uyghur.
+- Regenerated `public/llms.txt` and added the new URL to `LINKS-LIST.MD`.
+
+**Verification**
+- 203 unit tests, TypeScript, lint for changed files, prebuild asset/SEO/catalogue/social-card checks and the Webpack production build pass.
+- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx` from the concurrent article update; that unrelated code was not changed.
+- The browser-capture integration suite could not be validated locally: Chromium is absent and its official installer returned an invalid archive. Rocket's route-selection regression test passes; the real preview was captured and inspected through the cloud browser.
+
+### 2026-10-03 — Resolve PR #94 catalogue merge conflict
+
+**Goal**
+Resolve the conflict with main while preserving the Chöchek and Kidsbook updates, then validate PR #94 for merging.
+
+**Completed**
+- Merged main into the PR branch without rewriting history.
+- Regenerated `public/llms.txt` from the merged catalogue instead of selecting one side of the generated-file conflict. Rocket (99), Chöchek's new domain and Kidsbook's bedtime-reading description are all retained.
+- Preserved all previous progress history and recorded the current validation limitations.
+
+**Files Changed**
+- `public/llms.txt` (conflict resolution)
+- `PROGRESS.md` (session record)
+- Other incoming files are unchanged updates from main.
+
+**Important Notes**
+- All 203 unit tests, prebuild asset/SEO/catalogue/social-card checks, changed-TypeScript-file lint and `git diff --check` pass.
+- TypeScript passes with `npx tsc --noEmit --types node,next/image-types/global`; the fresh checkout lacks generated Next image declarations until Next initializes.
+- Full lint still reports the pre-existing article-page effect error, confirmed unchanged from main.
+- Local production build is blocked by macOS rejecting the installed native SWC binary and the sandbox denying Next's fallback cache location. Use hosted deployment checks to verify the merged build.
+
+**Next**
+- Verify hosted checks and review results, merge PR #94, then verify production deployment.

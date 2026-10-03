@@ -11,6 +11,12 @@ import { useLanguage } from "@/lib/i18n/context";
 import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 import type { ArticleBlock } from "@/lib/articles/content";
 import type { ArticleFaqEntry } from "@/lib/articles/faq";
+import {
+  glossarySlug,
+  linkGlossaryText,
+  type GlossaryTerm,
+} from "@/lib/articles/glossary";
+import type { PathNav } from "@/lib/articles/path";
 
 interface RelatedTool {
   id: number;
@@ -27,6 +33,7 @@ interface ArticleData {
   icon: string;
   image?: string;
   date: string;
+  updatedAt?: string;
 }
 
 const iconMap: Record<string, LucideIcon> = {
@@ -34,17 +41,69 @@ const iconMap: Record<string, LucideIcon> = {
   globe: Globe, smartphone: Smartphone, database: Database, shield: Shield, zap: Zap,
 };
 
-function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
+function RichText({
+  text,
+  terms,
+  seen,
+}: {
+  text: string;
+  terms: GlossaryTerm[];
+  seen: Set<string>;
+}) {
+  const parts = linkGlossaryText(text, terms, seen);
   return (
-    <article className="mx-auto max-w-4xl space-y-6 text-n-2">
+    <>
+      {parts.map((part, index) =>
+        part.kind === "text" ? (
+          <span key={index}>{part.text}</span>
+        ) : (
+          <Link
+            key={index}
+            href={`/articles/uyghur-ai-glossary#${part.id}`}
+            title={part.hint}
+            className="underline decoration-color-1/50 underline-offset-4 transition-colors hover:text-color-1"
+          >
+            {part.text}
+          </Link>
+        ),
+      )}
+    </>
+  );
+}
+
+function headingId(index: number) {
+  return `section-${index}`;
+}
+
+function ArticleBody({
+  blocks,
+  terms,
+  seen,
+  glossary,
+}: {
+  blocks: ArticleBlock[];
+  terms: GlossaryTerm[];
+  seen: Set<string>;
+  glossary: boolean;
+}) {
+  return (
+    <article lang="ug" dir="rtl" className="mx-auto max-w-4xl space-y-6 text-n-2">
       {blocks.map((block, index) => {
         const key = `${block.type}-${index}`;
         if (block.type === "heading") {
           const Heading = block.level === 1 ? "h2" : block.level === 2 ? "h2" : "h3";
           return (
-            <Heading key={key} className={Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}>
-              {block.text}
+            <Heading id={headingId(index)} key={key} className={`scroll-mt-28 ${Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}`}>
+              <RichText text={block.text} terms={terms} seen={seen} />
             </Heading>
+          );
+        }
+        if (block.type === "link") {
+          const className = "block break-words text-base leading-8 text-color-1 underline underline-offset-4 hover:text-n-1";
+          return block.href.startsWith("/") ? (
+            <Link key={key} href={block.href} className={className}>{block.text}</Link>
+          ) : (
+            <a key={key} href={block.href} target="_blank" rel="noopener noreferrer" className={className}>{block.text}</a>
           );
         }
         if (block.type === "code") {
@@ -59,17 +118,39 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
             </div>
           );
         }
+        if (block.type === "image") {
+          return (
+            <figure key={key} className="overflow-hidden rounded-3xl border border-n-1/10 bg-n-8">
+              <Image
+                src={block.src}
+                alt={block.alt}
+                width={1792}
+                height={1008}
+                className="h-auto w-full"
+                sizes="(min-width: 1024px) 56rem, 100vw"
+              />
+              <figcaption className="px-4 py-3 text-sm leading-6 text-n-4">
+                <RichText text={block.alt} terms={terms} seen={seen} />
+              </figcaption>
+            </figure>
+          );
+        }
         if (block.type === "table") {
           return (
             <div key={key} className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-n-1/10">
               <table className="w-full min-w-[32rem] border-collapse text-sm sm:min-w-[36rem]">
-                <tbody>{block.rows.map((row, rowIndex) => (
-                  <tr key={rowIndex} className="border-b border-n-1/10 last:border-0">
+                <tbody>{block.rows.map((row, rowIndex) => {
+                  const rowId = glossary && rowIndex > 0 ? glossarySlug(row[0] ?? "") : "";
+                  return (
+                  <tr key={rowIndex} id={rowId || undefined} className={`border-b border-n-1/10 last:border-0 ${rowId ? "scroll-mt-28 target:bg-color-1/10" : ""}`}>
                     {row.map((cell, cellIndex) => (
-                      <td key={cellIndex} className={`px-4 py-3 align-top leading-6 ${rowIndex === 0 ? "bg-n-1/[0.06] font-semibold text-n-1" : "text-n-3"}`}>{cell}</td>
+                      <td key={cellIndex} className={`px-4 py-3 align-top leading-6 ${rowIndex === 0 ? "bg-n-1/[0.06] font-semibold text-n-1" : "text-n-3"}`}>
+                        {glossary ? cell : <RichText text={cell} terms={terms} seen={seen} />}
+                      </td>
                     ))}
                   </tr>
-                ))}</tbody>
+                  );
+                })}</tbody>
               </table>
             </div>
           );
@@ -78,11 +159,11 @@ function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
           return (
             <div key={key} className="flex gap-3 rounded-xl border border-n-1/[0.06] bg-n-1/[0.025] px-4 py-3 leading-7">
               <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-color-1" />
-              <p>{block.text}</p>
+              <p><RichText text={block.text} terms={terms} seen={seen} /></p>
             </div>
           );
         }
-        return <p key={key} className="text-base leading-8 text-n-3 sm:text-lg">{block.text}</p>;
+        return <p key={key} className="text-base leading-8 text-n-3 sm:text-lg"><RichText text={block.text} terms={terms} seen={seen} /></p>;
       })}
     </article>
   );
@@ -94,15 +175,21 @@ export default function ArticleView({
   blocks,
   faq = [],
   relatedTools = [],
+  glossaryTerms = [],
+  pathNav = null,
 }: {
   article: ArticleData;
   related: ArticleData[];
   blocks: ArticleBlock[];
   faq?: ArticleFaqEntry[];
   relatedTools?: RelatedTool[];
+  glossaryTerms?: GlossaryTerm[];
+  pathNav?: PathNav | null;
 }) {
   const { language, dir } = useLanguage();
   const Icon = iconMap[article.icon] ?? Cloud;
+  const seen = new Set<string>();
+  const isGlossary = article.id === "uyghur-ai-glossary";
   const copy = {
     back: language === "uy" ? "ماقالىلەر" : "Articles",
     related: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
@@ -110,6 +197,13 @@ export default function ArticleView({
     faq: language === "uy" ? "كۆپ سورىلىدىغان سوئاللار" : "Frequently asked questions",
     tools: language === "uy" ? "بۇ ماقالىگە مۇناسىۋەتلىك قوراللار" : "Tools related to this article",
     hub: language === "uy" ? "بارلىق ئۇيغۇرچە سۈنئىي ئىدراك قوراللىرى" : "All Uyghur AI tools",
+    here: language === "uy" ? "بۇ يەردە" : "You are here",
+    step: language === "uy"
+      ? `قەدەم ${pathNav ? pathNav.index + 1 : 0} / ${pathNav?.total ?? 0}`
+      : `Step ${pathNav ? pathNav.index + 1 : 0} of ${pathNav?.total ?? 0}`,
+    also: language === "uy" ? "بىللە ئوقۇڭ" : "Read with this",
+    start: language === "uy" ? "ئۇيغۇرچە AI نى 1-قەدەمدىن باشلاڭ" : "Start the Uyghur AI path at step 1",
+    contents: language === "uy" ? "مەزمۇن" : "Contents",
   };
 
   return (
@@ -133,7 +227,8 @@ export default function ArticleView({
                 <div className="mb-5 flex flex-wrap items-center gap-3">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-color-1 to-cyan-400 text-n-8"><Icon className="h-6 w-6" /></span>
                   <span className="rounded-full border border-color-1/25 bg-color-1/10 px-3 py-1 text-xs font-semibold text-color-1">{article.category[language]}</span>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-n-4"><Calendar className="h-3.5 w-3.5" />{article.date}</span>
+                  <span className="inline-flex items-center gap-1.5 text-xs text-n-4"><Calendar className="h-3.5 w-3.5" /><span dir="ltr">{article.date}</span></span>
+                  {article.updatedAt && <span className="text-xs text-n-4">{language === "uy" ? "يېڭىلانغان" : "Updated"}: <time dateTime={article.updatedAt} dir="ltr">{article.updatedAt}</time></span>}
                 </div>
                 <h1 className="max-w-4xl text-2xl font-semibold tracking-tight text-n-1 min-[380px]:text-3xl sm:text-5xl">{article.title[language]}</h1>
                 <p className="mt-5 max-w-3xl text-base leading-8 text-n-3 sm:text-lg">{article.description[language]}</p>
@@ -145,7 +240,73 @@ export default function ArticleView({
       </header>
 
       <section className="container py-10 sm:py-16" aria-label="Article content">
-        {blocks.length ? <ArticleBody blocks={blocks} /> : <p className="text-center text-n-3">{copy.empty}</p>}
+        {pathNav ? (
+          <nav className="mx-auto mb-8 max-w-4xl rounded-2xl border border-n-1/10 bg-n-7/40 px-4 py-4 sm:px-5" aria-label={copy.here}>
+            <p className="text-sm leading-7 text-n-3">
+              <span className="font-semibold text-color-1">{copy.here}</span>
+              {" · "}
+              <span dir="ltr">{copy.step}</span>
+              {" — "}
+              {pathNav.label[language]}
+            </p>
+            <div className="mt-3 flex gap-1.5" aria-hidden="true">
+              {Array.from({ length: pathNav.total }, (_, index) => (
+                <span
+                  key={index}
+                  className={`h-1.5 flex-1 rounded-full ${index === pathNav.index ? "bg-color-1" : index < pathNav.index ? "bg-color-1/40" : "bg-n-1/10"}`}
+                />
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm font-semibold">
+              {pathNav.prev ? (
+                <Link href={`/articles/${pathNav.prev.id}`} className="inline-flex items-center gap-2 text-n-2 hover:text-color-1">
+                  <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
+                  <span className="line-clamp-1">{pathNav.prev.title[language]}</span>
+                </Link>
+              ) : <span />}
+              {pathNav.next ? (
+                <Link href={`/articles/${pathNav.next.id}`} className="inline-flex items-center gap-2 text-n-1 hover:text-color-1">
+                  <span className="line-clamp-1">{pathNav.next.title[language]}</span>
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                </Link>
+              ) : <span />}
+            </div>
+            {pathNav.sibling ? (
+              <Link href={`/articles/${pathNav.sibling.id}`} className="mt-3 inline-flex text-sm font-semibold text-color-1 hover:underline">
+                {copy.also}: {pathNav.sibling.title[language]}
+              </Link>
+            ) : null}
+          </nav>
+        ) : (
+          <p className="mx-auto mb-8 max-w-4xl text-sm leading-7 text-n-4">
+            <Link href="/articles#learning-path" className="font-semibold text-color-1 hover:underline">
+              {copy.start}
+            </Link>
+          </p>
+        )}
+        {(() => {
+          const contents = blocks.flatMap((block, index) =>
+            block.type === "heading"
+              ? [{ id: headingId(index), text: block.text, depth: (block.level ?? 2) >= 3 ? 1 : 0 }]
+              : [],
+          );
+          if (contents.length < 2) return null;
+          return (
+            <nav className="mx-auto mb-8 max-w-4xl rounded-2xl border border-n-1/10 bg-n-7/40 px-4 py-4 sm:px-5" aria-label={copy.contents}>
+              <p className="text-sm font-semibold text-n-1">{copy.contents}</p>
+              <ol className="mt-3 max-h-64 space-y-1.5 overflow-y-auto">
+                {contents.map((item) => (
+                  <li key={item.id} className={item.depth ? "ps-4" : undefined}>
+                    <a href={`#${item.id}`} className="text-sm leading-6 text-n-3 hover:text-color-1">
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          );
+        })()}
+        {blocks.length ? <ArticleBody blocks={blocks} terms={glossaryTerms} seen={seen} glossary={isGlossary} /> : <p className="text-center text-n-3">{copy.empty}</p>}
       </section>
 
       {faq.length > 0 && (
@@ -155,8 +316,8 @@ export default function ArticleView({
             <dl className="mt-6 space-y-4">
               {faq.map((entry) => (
                 <div key={entry.question} className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4">
-                  <dt className="text-lg font-semibold text-n-1">{entry.question}</dt>
-                  <dd className="mt-2 text-base leading-8 text-n-3">{entry.answer}</dd>
+                  <dt className="text-lg font-semibold text-n-1"><RichText text={entry.question} terms={glossaryTerms} seen={seen} /></dt>
+                  <dd className="mt-2 text-base leading-8 text-n-3"><RichText text={entry.answer} terms={glossaryTerms} seen={seen} /></dd>
                 </div>
               ))}
             </dl>

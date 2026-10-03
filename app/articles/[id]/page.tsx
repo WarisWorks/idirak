@@ -1,3 +1,4 @@
+import { articlePublishedDate } from "@/lib/articles/metadata";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
@@ -14,6 +15,8 @@ import {
 import ArticleView from "./ArticleView";
 import { articleContent } from "@/lib/articles/content";
 import { articleFaq } from "@/lib/articles/faq";
+import { glossaryTermsFrom } from "@/lib/articles/glossary";
+import { pathNavFor } from "@/lib/articles/path";
 import { toolsForArticle } from "@/lib/tools/related";
 
 interface ArticleData {
@@ -25,6 +28,7 @@ interface ArticleData {
   image?: string;
   keywords?: string[];
   date: string;
+  updatedAt?: string;
 }
 
 const articles = articleIndex as ArticleData[];
@@ -97,7 +101,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       locale: "ug_CN",
       alternateLocale: ["en_US"],
-      publishedTime: `${article.date}-01`,
+      publishedTime: articlePublishedDate(article.date),
+      modifiedTime: article.updatedAt,
       authors: [AUTHOR_NAME],
       section: article.category.en,
       images: [
@@ -153,7 +158,8 @@ export default async function ArticlePage({ params }: Props) {
     description: article.description.en,
     url: absoluteUrl(`/articles/${article.id}`),
     inLanguage: "ug",
-    datePublished: `${article.date}-01`,
+    datePublished: articlePublishedDate(article.date),
+    dateModified: article.updatedAt,
     articleSection: article.category.en,
     keywords: article.keywords ?? undefined,
     author: [
@@ -239,6 +245,8 @@ export default async function ArticlePage({ params }: Props) {
             blocks={articleContent[article.id] ?? []}
             faq={faq}
             relatedTools={relatedTools}
+            glossaryTerms={glossaryTermsFrom(articleContent["uyghur-ai-glossary"] ?? [])}
+            pathNav={pathNavFor(article.id, (id) => articles.find((item) => item.id === id)?.title)}
           />
         </main>
         <Footer />

@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 98 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 99 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -25,7 +25,7 @@
 
 ## Categories
 
-- [Education](https://www.idirak.com/tools/category/education): 19 tools
+- [Education](https://www.idirak.com/tools/category/education): 20 tools
 - [AI](https://www.idirak.com/tools/category/ai): 16 tools
 - [Games](https://www.idirak.com/tools/category/games): 16 tools
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
@@ -48,7 +48,7 @@
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
 - [Technology](https://www.idirak.com/tools/category/technology): 1 tool
 
-## All Tools (98)
+## All Tools (99)
 
 ### Education
 
@@ -71,6 +71,7 @@
 - [Qutadghu Bilig](https://bilik.idirak.com/) (قۇتادغۇبىلىك) — Explore verses of wisdom from the classic 11th-century Qutadghu Bilig, presented as an interactive royal letter archive.
 - [Seed Atlas](https://seeds.idirak.com/) (ئۇرۇق ئاتلىسى) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.
 - [Kidsbook](https://aynuri.idirak.com/) (بالىلار كىتابلىرى) — Illustrated Uyghur bedtime stories for children to read before sleep.
+- [Rocket — Ascent](https://rocket.idirak.com/) (راكېتا · ئاسېنت) — Scroll through a rocket launch and explore rocket anatomy, engines, flight and staging with interactive Uyghur and English guides.
 
 ### AI
 
@@ -232,8 +233,14 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (39)
+## Articles (43)
 
+- [OpenAI dots — An Always-on AI Agent](https://www.idirak.com/articles/openai-dots): How to start with dots, connect apps, distinguish Work and Codex, and assign ongoing responsibilities
+- [GPT-6.1 Sol — Capability and Cost](https://www.idirak.com/articles/openai-gpt-6-1-sol): GPT-6.1 Sol model ID, API pricing, tool-calling requirements, and Work/Codex availability
+- [Claude Sonnet 5.5 — Speed and Capability](https://www.idirak.com/articles/claude-sonnet-5-5): Sonnet 5.5 pricing, context limits, Fable/Opus comparison, and migration considerations
+- [October 2026 AI Models — Selection Guide](https://www.idirak.com/articles/ai-models-2026-comparison): Verified OpenAI and Claude model IDs, API prices, context limits, and practical selection advice
+- [GPT-6 Astra — OpenAI's New Model Generation](https://www.idirak.com/articles/openai-gpt-6-astra): GPT-6 Astra capabilities, official API pricing, context limits, and comparison with Sol and Luna
+- [Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models](https://www.idirak.com/articles/claude-fable-mythos-5-1): Claude Fable 5.1 specifications, pricing, availability, and the restricted Mythos 5.1 program
 - [AI World — Complete Uyghur Encyclopedia](https://www.idirak.com/articles/ai-encyclopedia): Complete Uyghur encyclopedia and guide to the world of artificial intelligence
 - [AWS — Amazon Web Services](https://www.idirak.com/articles/aws): Comprehensive guide to Amazon's cloud computing platform
 - [Microsoft Azure — Complete Guide](https://www.idirak.com/articles/azure): Complete guide to Microsoft's Azure cloud platform
@@ -260,19 +267,17 @@
 - [Open Source LLMs — DeepSeek, Qwen, Llama Guide](https://www.idirak.com/articles/open-source-llms): Guide to open source models like DeepSeek, Qwen, Llama, Mistral with deployment and fine-tuning
 - [AI Safety & Alignment — Complete Guide](https://www.idirak.com/articles/ai-safety-alignment): Guide to RLHF, Constitutional AI, Red Teaming, Guardrails and AI safety techniques
 - [Perplexity AI — Intelligent Search Engine](https://www.idirak.com/articles/perplexity-ai): Complete guide to Perplexity AI search engine, Pro Search, Q&A system and API
-- [Grok & xAI — Elon Musk's AI](https://www.idirak.com/articles/grok-xai): Guide to xAI company, Grok model, X integration and open source strategy
+- [Grok and xAI — 2026 Guide](https://www.idirak.com/articles/grok-xai): October 2026 guide to grok-4.7 pricing, the API, X search, and the open Grok-1 weights
 - [AI Search Engines — The New Era](https://www.idirak.com/articles/ai-search-engines): Comparison of AI search engines including Perplexity, Google AI, Bing Copilot, You.com
 - [VPN — Virtual Private Network Complete Guide](https://www.idirak.com/articles/vpn-virtual-private-network): Complete Uyghur guide to VPN - what it is, how it works, types, usage, security and privacy
 - [Object Detection — Complete Guide](https://www.idirak.com/articles/object-detection): Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP
 - [Detection Models — YOLO, R-CNN, SSD Guide](https://www.idirak.com/articles/detection-models-yolo): Comparison and selection guide for YOLO (v5, v8, v11), Faster R-CNN, SSD, RetinaNet, and DETR detection models
-- [GPT-6 Astra — OpenAI's New Model Generation](https://www.idirak.com/articles/openai-gpt-6-astra): Complete Uyghur guide to GPT-6 Astra, GPT-5.6 Sol, Terra and Luna — capabilities, pricing and benchmarks
-- [Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models](https://www.idirak.com/articles/claude-fable-mythos-5-1): Complete Uyghur guide to Claude Fable 5.1, Mythos 5.1 and Fable 5 — capabilities, pricing, effort levels and benchmarks
-- [Frontier AI Models of 2026 — Full Comparison](https://www.idirak.com/articles/ai-models-2026-comparison): GPT-6 Astra, Claude Fable 5.1, Opus 5 and Gemini 3.8 Flash compared on benchmarks, pricing and context windows
 - [Uyghur AI Terminology Glossary](https://www.idirak.com/articles/uyghur-ai-glossary): 70+ AI terms with their English form, recommended Uyghur equivalent and a plain explanation
 - [Speech AI — Complete Guide to ASR and TTS](https://www.idirak.com/articles/speech-ai-asr-tts): How speech recognition and speech synthesis work, why Uyghur is hard, and how to improve results
 - [OCR and Text Recognition — The Arabic-Script Challenge](https://www.idirak.com/articles/ocr-text-recognition): How OCR works, why Uyghur Arabic script is hard to recognise, and how to get cleaner scans
 - [Uyghur and AI — The Low-Resource Language Problem](https://www.idirak.com/articles/uyghur-nlp-low-resource): Why AI performs worse in Uyghur — tokenization, script, spelling and evaluation — and what can be done
 - [AI Image and Video Generation](https://www.idirak.com/articles/ai-image-video-generation): How diffusion models work, the current image and video models, and how to write prompts that land
+- [What Is an LLM Wiki?](https://www.idirak.com/articles/llm-wiki): A knowledge wiki a language model writes and maintains — not a wiki about LLMs. How it differs from RAG, and how to start one
 
 ## Creator
 

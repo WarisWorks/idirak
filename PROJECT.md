@@ -32,6 +32,10 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - Decorative text loops use `useVisibleMotion` to run only while visible on desktop without reduced motion. The ecosystem name animation is dynamically imported; the featured text uses native Web Animations.
 - Resend handles newsletter subscriptions and broadcasts.
 
+- Article content supports native source links and illustrations. Article index dates accept historical publication months or exact days; optional `updatedAt` records an actual editorial review and feeds visible labels, metadata and sitemap dates.
+
+- Project preview captures prefer the live Uyghur interface, record screenshot language/source/date, and version image URLs by content hash. Known English previews use icon fallbacks in Uyghur views while remaining available in English views. Capture failures and language mismatches preserve previous good screenshots.
+
 ## Technical Decisions and Constraints
 - Extend the shared catalogue when adding a tool so directory, category, search, and metadata consumers stay consistent.
 - Preserve existing tool IDs and bilingual Uyghur/English content, including RTL support.

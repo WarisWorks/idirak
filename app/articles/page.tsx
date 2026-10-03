@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { articlePublishedDate } from "@/lib/articles/metadata";
+
+import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
@@ -30,6 +32,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import styles from "./articles.module.css";
+import { LEARNING_PATH } from "@/lib/articles/path";
 
 interface ArticleData {
   id: string;
@@ -40,6 +43,8 @@ interface ArticleData {
   logo?: string;
   image?: string;
   date: string;
+  updatedAt?: string;
+  keywords?: string[];
 }
 
 interface ArticleTheme {
@@ -83,7 +88,8 @@ const articlesCollectionJsonLd = {
         image: article.image ? `${SITE_URL}${article.image}` : undefined,
         inLanguage: "ug",
         articleSection: article.category.en,
-        datePublished: `${article.date}-01`,
+        datePublished: articlePublishedDate(article.date),
+        dateModified: article.updatedAt,
         author: {
           "@type": "Organization",
           name: "Idirak",
@@ -393,6 +399,13 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-fuchsia-400/20 bg-fuchsia-400/10 text-fuchsia-200",
     glow: "linear-gradient(135deg, rgba(232, 121, 249, 0.18), transparent 50%)",
   },
+  "llm-wiki": {
+    badgeClass: "border-amber-300/25 bg-amber-300/10 text-amber-100",
+    iconClass: "from-amber-300 to-emerald-400",
+    lineClass: "from-amber-300 via-emerald-300 to-cyan-300",
+    chipClass: "border-amber-300/20 bg-amber-300/10 text-amber-100",
+    glow: "linear-gradient(135deg, rgba(251, 191, 36, 0.18), transparent 50%)",
+  },
   "ai-models-2026-comparison": {
     badgeClass: "border-violet-400/25 bg-violet-400/10 text-violet-200",
     iconClass: "from-violet-400 to-cyan-400",
@@ -438,20 +451,49 @@ function ArticleArt({
 export default function ArticlesPage() {
   const { language } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
+  const [bodyHits, setBodyHits] = useState<{ id: string; snippet: string }[] | null>(null);
 
-  // Filter articles based on search query
+  useEffect(() => {
+    const query = searchQuery.trim();
+    if (query.length < 2) {
+      setBodyHits(null);
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      fetch(`/api/articles/search?q=${encodeURIComponent(query)}`, {
+        signal: controller.signal,
+      })
+        .then((response) => (response.ok ? response.json() : { hits: [] }))
+        .then((data: { hits?: { id: string; snippet: string }[] }) => {
+          if (!controller.signal.aborted) setBodyHits(data.hits ?? []);
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setBodyHits([]);
+        });
+    }, 180);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [searchQuery]);
+
+  const snippetById = new Map((bodyHits ?? []).map((hit) => [hit.id, hit.snippet]));
+
+  // Titles match immediately. The body index fills in from the search API.
   const filteredArticles = articles.filter((article) => {
-    if (!searchQuery.trim()) return true;
-    const query = searchQuery.toLowerCase();
-    return (
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return true;
+    const inCard =
       article.title.uy.toLowerCase().includes(query) ||
       article.title.en.toLowerCase().includes(query) ||
       article.description.uy.toLowerCase().includes(query) ||
       article.description.en.toLowerCase().includes(query) ||
       article.category.uy.toLowerCase().includes(query) ||
       article.category.en.toLowerCase().includes(query) ||
-      article.id.toLowerCase().includes(query)
-    );
+      article.id.toLowerCase().includes(query) ||
+      (article.keywords ?? []).some((keyword) => keyword.toLowerCase().includes(query));
+    return inCard || snippetById.has(article.id);
   });
 
   const featured = filteredArticles[0];
@@ -460,6 +502,7 @@ export default function ArticlesPage() {
   const categories = Array.from(
     new Set(articles.map((article) => article.category[language]))
   );
+  const waitingForBody = searchQuery.trim().length >= 2 && bodyHits === null;
 
 
   const content = {
@@ -670,6 +713,43 @@ export default function ArticlesPage() {
                 </div>
               </ScrollReveal>
 
+              {!searchQuery.trim() && (
+                <section id="learning-path" className="mt-10" aria-label={language === "uy" ? "ئۆگىنىش يولى" : "Learning path"}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-color-1">
+                    {language === "uy" ? "ئالتە قەدەم" : "Six steps"}
+                  </p>
+                  <h2 className={`mt-2 text-2xl font-semibold ${styles.titleText}`}>
+                    {language === "uy" ? "ئۇيغۇرچە AI نى باشتىن ئۆگىنىڭ" : "Learn AI in Uyghur, from the start"}
+                  </h2>
+                  <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {LEARNING_PATH.map((step) => {
+                      const stepArticle = articles.find((item) => item.id === step.id);
+                      const also = step.also ? articles.find((item) => item.id === step.also) : undefined;
+                      if (!stepArticle) return null;
+                      return (
+                        <li key={step.id}>
+                          <a href={`/articles/${step.id}`} className={`${styles.panelItem} flex items-start gap-4`}>
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-color-1/15 text-sm font-semibold text-color-1">
+                              {step.n}
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-xs font-semibold text-color-1">{step.label[language]}</span>
+                              <span className={`mt-1 block font-semibold ${styles.cardHeadingText}`}>{stepArticle.title[language]}</span>
+                            </span>
+                          </a>
+                          {also ? (
+                            <a href={`/articles/${also.id}`} className="mt-2 inline-flex px-1 text-sm text-n-3 hover:text-color-1">
+                              {language === "uy" ? "بىللە ئوقۇڭ: " : "Also: "}
+                              {also.title[language]}
+                            </a>
+                          ) : null}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </section>
+              )}
+
               {filteredArticles.length > 0 ? (
                 <>
                   <ScrollReveal delay={80}>
@@ -678,6 +758,8 @@ export default function ArticlesPage() {
                       queueArticles={remainingArticles.slice(0, 3)}
                       language={language}
                       content={content}
+                      snippet={snippetById.get(featured.id)}
+                      query={searchQuery}
                     />
                   </ScrollReveal>
 
@@ -693,12 +775,14 @@ export default function ArticlesPage() {
                           language={language}
                           liveLabel={content.liveLabel}
                           staticLabel={content.staticLabel}
+                          snippet={snippetById.get(article.id)}
+                          query={searchQuery}
                         />
                       </ScrollReveal>
                     ))}
                   </div>
                 </>
-              ) : (
+              ) : waitingForBody ? null : (
                 <div className={styles.noResults}>
                   <Search className="h-12 w-12 text-n-4" />
                   <p className={styles.noResultsText}>{content.noResults}</p>
@@ -719,11 +803,28 @@ export default function ArticlesPage() {
   );
 }
 
+function SearchSnippet({ text, query }: { text: string; query: string }) {
+  const q = query.trim().toLowerCase();
+  const index = text.toLowerCase().indexOf(q);
+  if (!q || index < 0) {
+    return <p className="mt-3 line-clamp-3 text-sm leading-6 text-n-3">{text}</p>;
+  }
+  return (
+    <p className="mt-3 line-clamp-3 text-sm leading-6 text-n-3">
+      {text.slice(0, index)}
+      <mark className="rounded bg-color-1/20 px-0.5 text-n-1">{text.slice(index, index + q.length)}</mark>
+      {text.slice(index + q.length)}
+    </p>
+  );
+}
+
 function FeaturedArticleCard({
   article,
   queueArticles,
   language,
   content,
+  snippet,
+  query,
 }: {
   article: ArticleData;
   queueArticles: ArticleData[];
@@ -735,6 +836,8 @@ function FeaturedArticleCard({
     liveLabel: string;
     staticLabel: string;
   };
+  snippet?: string;
+  query: string;
 }) {
   const Icon = iconMap[article.icon] || Cloud;
   const theme = articleThemes[article.id] || defaultTheme;
@@ -780,6 +883,7 @@ function FeaturedArticleCard({
               <p className={`mt-3 max-w-3xl text-base leading-7 ${styles.bodyText}`}>
                 {article.description[language]}
               </p>
+              {snippet ? <SearchSnippet text={snippet} query={query} /> : null}
             </div>
           </div>
 
@@ -789,7 +893,7 @@ function FeaturedArticleCard({
             </span>
             <span className={styles.chip}>
               <Calendar className="h-4 w-4" />
-              {article.date}
+              {article.updatedAt ? (language === "uy" ? "يېڭىلانغان " : "Updated ") : ""}{article.updatedAt ?? article.date}
             </span>
             <span className={styles.chip}>{content.staticLabel}</span>
           </div>
@@ -843,11 +947,15 @@ function ArticleCard({
   language,
   liveLabel,
   staticLabel,
+  snippet,
+  query,
 }: {
   article: ArticleData;
   language: "uy" | "en";
   liveLabel: string;
   staticLabel: string;
+  snippet?: string;
+  query: string;
 }) {
   const Icon = iconMap[article.icon] || Cloud;
   const theme = articleThemes[article.id] || defaultTheme;
@@ -895,11 +1003,12 @@ function ArticleCard({
       <p className={`mt-3 line-clamp-3 text-sm leading-6 ${styles.bodyText}`}>
         {article.description[language]}
       </p>
+      {snippet ? <SearchSnippet text={snippet} query={query} /> : null}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className={styles.chip}>
           <Calendar className="h-4 w-4" />
-          {article.date}
+          {article.updatedAt ? (language === "uy" ? "يېڭىلانغان " : "Updated ") : ""}{article.updatedAt ?? article.date}
         </span>
         <span className={styles.chip}>{staticLabel}</span>
       </div>
