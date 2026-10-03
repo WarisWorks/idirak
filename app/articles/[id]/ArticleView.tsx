@@ -137,14 +137,27 @@ function ArticleBody({
         }
         if (block.type === "table") {
           return (
-            <div key={key} className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-n-1/10">
+            // Focusable so a keyboard user can scroll a table wider than the
+            // screen; named by its columns ("جەدۋەل" is "table").
+            <div key={key} tabIndex={0} role="region" aria-label={`جەدۋەل: ${(block.rows[0] ?? []).join("، ")}`} className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-n-1/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1">
               <table className="w-full min-w-[32rem] border-collapse text-sm sm:min-w-[36rem]">
-                <tbody>{block.rows.map((row, rowIndex) => {
-                  const rowId = glossary && rowIndex > 0 ? glossarySlug(row[0] ?? "") : "";
+                {/* The first row is the header: a real <thead> lets screen
+                    readers announce each cell's column. */}
+                <thead>
+                  <tr className="border-b border-n-1/10">
+                    {(block.rows[0] ?? []).map((cell, cellIndex) => (
+                      <th key={cellIndex} scope="col" className="bg-n-1/[0.06] px-4 py-3 text-start align-top font-semibold leading-6 text-n-1">
+                        {glossary ? cell : <RichText text={cell} terms={terms} seen={seen} />}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>{block.rows.slice(1).map((row, bodyIndex) => {
+                  const rowId = glossary ? glossarySlug(row[0] ?? "") : "";
                   return (
-                  <tr key={rowIndex} id={rowId || undefined} className={`border-b border-n-1/10 last:border-0 ${rowId ? "scroll-mt-28 target:bg-color-1/10" : ""}`}>
+                  <tr key={bodyIndex} id={rowId || undefined} className={`border-b border-n-1/10 last:border-0 ${rowId ? "scroll-mt-28 target:bg-color-1/10" : ""}`}>
                     {row.map((cell, cellIndex) => (
-                      <td key={cellIndex} className={`px-4 py-3 align-top leading-6 ${rowIndex === 0 ? "bg-n-1/[0.06] font-semibold text-n-1" : "text-n-3"}`}>
+                      <td key={cellIndex} className="px-4 py-3 align-top leading-6 text-n-3">
                         {glossary ? cell : <RichText text={cell} terms={terms} seen={seen} />}
                       </td>
                     ))}

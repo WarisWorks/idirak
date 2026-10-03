@@ -144,6 +144,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "remove image background",
     ],
   },
+  4: {
+    what: "پىلانىتلار تور بېتى (پلانېت) — قۇياش سىستېمىسىنى ئۇيغۇرچە ئۆگىنىش مەركىزى. قۇياش، پلانېتىلار، ئۇلارنىڭ ھەمراھلىرى ۋە ئاستېروئىدلارنى ئۈچ ئۆلچەملىك مودېلدا كۆرۈپ، ھەر بىرىنىڭ چوڭلۇقى، ھەرارىتى ۋە ئوربىتىسى ھەققىدىكى سانلىق مەلۇماتلارنى ئوقۇيالايسىز.",
+    why: "ئالەم ھەققىدە ئۇيغۇرچە ماتېرىيال ناھايىتى ئاز. بۇ بەت بالىلار ۋە ئوقۇغۇچىلارنىڭ ئاسترونومىيەنى ئانا تىلىدا، مودېل، ھېسابلىغۇچ ۋە سىناق ئارقىلىق ئۆگىنىشىگە ياردەم بېرىدۇ؛ ئۇلۇغبەگنىڭ سەمەرقەنددىكى رەسەتخانىسى قاتارلىق ئوتتۇرا ئاسىيا ئاسترونومىيە مىراسىنىمۇ تونۇشتۇرىدۇ.",
+    how: "«سەپەر» بېتىدە قۇياش سىستېمىسىنىڭ ئۈچ ئۆلچەملىك مودېلى ئېچىلىدۇ؛ بىر جىسىمنى چېكىپ ئۇنىڭ تەپسىلاتىنى كۆرۈڭ. قوراللار ئارىسىدا باشقا پلانېتىلاردىكى ۋەزنىڭىزنى كۆرسىتىدىغان ۋەزىن ھېسابلىغۇچ، سەپەر ۋاقتى، پلانېتىلارنى سېلىشتۇرۇش، ئاي مودېلى، ئالەم ۋەزىپىلىرى ۋە NASA نىڭ قۇياش پارقىرىشى سانلىق مەلۇماتى بار. «بۈگۈنكى ئاسمان» بولسا ئۈرۈمچى، قەشقەر ياكى ئىستانبۇل قاتارلىق شەھەرلەردە قايسى پلانېتىنىڭ قايسى تەرەپتە كۆرۈنىدىغانلىقىنى كۆرسىتىدۇ.",
+    who: "ئالەمگە قىزىقىدىغان بالىلار، ئوقۇغۇچىلار، ئوقۇتقۇچىلار ۋە ئاتا-ئانىلار.",
+    steps: [
+      "باش بەتتىن «سەپەر» نى بېسىپ قۇياش سىستېمىسىنىڭ مودېلىنى ئېچىڭ.",
+      "بىر پلانېتا ياكى ھەمراھنى چېكىپ، چوڭلۇقى، ھەرارىتى ۋە ئوربىتىسىنى ئوقۇڭ.",
+      "ۋەزىن ھېسابلىغۇچ ياكى سەپەر ۋاقتى قاتارلىق قوراللارنى سىناپ بېقىڭ.",
+      "كۈندىلىك سىناقنى ئىشلەپ، بىلىمىڭىزنى تەكشۈرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "كۈندىلىك سىناق قانداق ئىشلەيدۇ؟",
+        answer:
+          "ھەر كۈنى ھەممەيلەنگە ئوخشاش سەككىز سوئال بېرىلىدۇ، سوئاللار تور بەتنىڭ ئۆز سانلىق مەلۇماتلىرىدىن تۈزۈلىدۇ. خالىغانچە مەشىق سىنىقىمۇ بار. ئەڭ يۇقىرى نەتىجىڭىز پەقەت تور كۆرگۈچىڭىزدە ساقلىنىدۇ، ھېسابات ئېچىش كېرەك ئەمەس.",
+      },
+      {
+        question: "لاتىن ھەرپلىك ئۇيغۇرچىدا ئوقۇغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. ھەر بىر مەزمۇن بېتىنىڭ لاتىن يېزىقىدىكى (ULY) نۇسخىسى /uly ئادرېسىدا بار.",
+      },
+    ],
+    en: {
+      what: "Planets Explorer (Planet) is a Uyghur-language learning centre for the solar system. See the Sun, the planets, their moons and the asteroids in a 3D model, and read each one's size, temperature and orbit.",
+      why: "There is very little about space written in Uyghur. This site helps children and students learn astronomy in their mother tongue through a model, calculators and quizzes, and it introduces Central Asia's astronomical heritage, such as Ulugh Beg's observatory in Samarkand.",
+      how: "The Journey page opens a 3D model of the solar system; click any body to see its details. The tools include a weight calculator that shows what you would weigh on other planets, travel time, a planet comparison, a Moon simulator, space missions and NASA solar-flare data. Sky Tonight shows which planets are up, and in which direction, from cities such as Ürümqi, Kashgar and Istanbul.",
+      who: "Children, students, teachers and parents who are curious about space.",
+      steps: [
+        "On the home page, choose Journey to open the solar-system model.",
+        "Click a planet or moon to read its size, temperature and orbit.",
+        "Try the tools, such as the weight calculator or travel time.",
+        "Take the daily quiz to test what you have learned.",
+      ],
+      faq: [
+        {
+          question: "How does the daily quiz work?",
+          answer:
+            "Everyone gets the same eight questions each day, drawn from the site's own data, and there is a practice quiz you can take any time. Your best score is saved only in your browser; no account is needed.",
+        },
+        {
+          question: "Can I read it in Latin-script Uyghur?",
+          answer:
+            "Yes. Every content page has a Latin-script (ULY) version under /uly.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە پلانېتىلار",
+      "قۇياش سىستېمىسى ئۇيغۇرچە",
+      "Uyghur solar system",
+      "Uyghur astronomy for kids",
+    ],
+  },
   5: {
     what: "ئىزلاپ يېزىش — بالىلار ئۈچۈن ھەقسىز، بېسىپ چىقارغىلى بولىدىغان ئۇيغۇرچە خەت مەشىق قەغەزلىرى. ھەرپ، ھەرپ شەكلى، سان، سۆز ياكى ئۆزىڭىز يازغان تېكىستتىن A4 مەشىق بېتى ياساپ، PDF قىلىپ چۈشۈرەلەيسىز.",
     why: "ھەرپنى قولدا قايتا-قايتا يېزىش ئۇنىڭ شەكلىنى ئېسىدە قالدۇرۇشنىڭ ئەڭ ياخشى يولى. ئۇيغۇرچە مەشىق قەغىزى تېپىش تەس بولغاچقا، ئۆيدە ياكى سىنىپتا بېسىپ ئىشلەتكىلى بولىدىغان قەغەز ئاتا-ئانا ۋە ئوقۇتقۇچىلارنىڭ ۋاقتىنى تېجەيدۇ.",
@@ -812,6 +866,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "ئۇيغۇرچە بۇدجېت",
       "Uyghurche budjet",
       "Uyghur budget app",
+    ],
+  },
+  22: {
+    what: "رەسىمگەر — رەسىم فورماتىنى ئالماشتۇرىدىغان، چوڭلۇقىنى ئۆزگەرتىدىغان ۋە پىرىسلايدىغان ھەقسىز قورال. رەسىملەرنى WebP، AVIF، PNG، JPG، TIFF ۋە GIF فورماتلىرى ئارىسىدا تۈركۈملەپ ئالماشتۇرالايسىز.",
+    why: "تور بەت، ئىجتىمائىي تاراتقۇ ياكى بېسىپ چىقىرىش ئۈچۈن ھەر خىل فورمات ۋە چوڭلۇق كېرەك بولىدۇ. رەسىمگەر بۇلارنى بىر يەردە، ئۇيغۇرچە كۆرۈنمە يۈزدە ھەل قىلىدۇ؛ يۈكلەنگەن رەسىملەر مۇلازىمېتىرغا ساقلانمايدۇ.",
+    how: "رەسىملەرنى سۆرەپ تاشلاڭ، تاللاڭ، چاپلاش تاختىسىدىن Ctrl/Cmd+V بىلەن چاپلاڭ ياكى تور ئادرېسىنى كىرگۈزۈڭ. نىشان فورمات، سۈپەت، چوڭلۇق ۋە ئايلاندۇرۇشنى تەڭشەڭ ياكى تور، ئىجتىمائىي تاراتقۇ، كىچىك رەسىم، بېسىش، ئارخىپ ۋە ئەڭ كىچىك دېگەن ئالتە تەييار تەڭشەكنىڭ بىرىنى تاللاڭ. نەتىجىنى بىر-بىرلەپ، ZIP ياكى بىرلا PDF ھۆججىتى قىلىپ چۈشۈرەلەيسىز.",
+    who: "تور بەت ياسىغۇچىلار، لايىھەلىگۈچىلەر، ئوقۇتقۇچىلار ۋە رەسىم ھۆججىتىنى كىچىكلىتىش ياكى فورماتىنى ئۆزگەرتىشكە ئېھتىياجلىق ھەر قانداق كىشى.",
+    steps: [
+      "رەسىملەرنى سۆرەپ تاشلاڭ، تاللاڭ ياكى چاپلاڭ.",
+      "نىشان فورماتنى تاللاڭ ياكى تەييار تەڭشەكلەرنىڭ بىرىنى ئىشلىتىڭ.",
+      "زۆرۈر بولسا سۈپەت، چوڭلۇق ۋە ئايلاندۇرۇشنى تەڭشەڭ.",
+      "ئالماشتۇرۇلغان رەسىملەرنى ئايرىم، ZIP ياكى PDF قىلىپ چۈشۈرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "رەسىملىرىم ساقلىنىپ قالامدۇ؟",
+        answer:
+          "ياق. يۈكلەنگەن رەسىملەر ئالماشتۇرۇش جەريانىدا پەقەت ئەسلەكتە تۇرىدۇ، دىسكىغا يېزىلمايدۇ. EXIF ۋە GPS ئۇچۇرلىرى سۈكۈتتىكى ھالەتتە ئۆچۈرۈلىدۇ، خالىسىڭىز ساقلاپ قالالايسىز.",
+      },
+      {
+        question: "ھۆججەتنىڭ چوڭلۇق چېكى بارمۇ؟",
+        answer:
+          "ھەر بىر رەسىم ئەڭ كۆپ بولغاندا 25 MB بولۇشى كېرەك. ھەرىكەتلىك GIF ۋە WebP رەسىملەرنىڭ ھەممە كادىرى ساقلىنىدۇ.",
+      },
+    ],
+    en: {
+      what: "Resimger is a free tool for converting, resizing and compressing images. Convert batches of images between WebP, AVIF, PNG, JPG, TIFF and GIF.",
+      why: "The web, social media and print each need different formats and sizes. Resimger handles them in one place, with a Uyghur interface, and uploaded images are never stored on the server.",
+      how: "Drag images in, browse for them, paste from the clipboard with Ctrl/Cmd+V or enter a URL. Set the target format, quality, size and rotation, or pick one of six presets: Web, Social, Thumbnail, Print, Archive and Smallest. Download the results one by one, as a ZIP, or as a single PDF.",
+      who: "Web builders, designers, teachers and anyone who needs to shrink an image or change its format.",
+      steps: [
+        "Drag, browse for or paste your images.",
+        "Choose a target format, or use one of the presets.",
+        "Adjust quality, size and rotation if you need to.",
+        "Download the converted images individually, as a ZIP, or as a PDF.",
+      ],
+      faq: [
+        {
+          question: "Are my images kept?",
+          answer:
+            "No. Uploads are held in memory only while they are converted and are never written to disk. EXIF and GPS data are removed by default, and you can choose to keep them.",
+        },
+        {
+          question: "Is there a file size limit?",
+          answer:
+            "Each image can be up to 25 MB. Animated GIF and WebP images keep every frame.",
+        },
+      ],
+    },
+    keywords: [
+      "رەسىم فورمات ئالماشتۇرۇش",
+      "رەسىم پىرىسلاش",
+      "WebP AVIF converter",
+      "Uyghur image converter",
     ],
   },
   23: {
@@ -1652,6 +1760,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "ئۇيغۇرچە خەت نۇسخىسى",
       "Uyghurche layihe",
       "Uyghur graphic design tool",
+    ],
+  },
+  45: {
+    what: "يىلان (روبو-يىلان 2177) — نېئون رەڭلىك كىبېرپانك ئۇسلۇبىدىكى يىلان ئويۇنى. تور كۆرگۈچتە ئوينىلىدۇ، كۆرۈنمە يۈزى ئۇيغۇرچە؛ بەش خىل ئويۇن ھالىتى، سەككىز خىل كۈچ ۋە يەتتە نەتىجە بار.",
+    why: "كلاسسىك يىلان ئويۇنىنى ئۇيغۇرچە كۆرۈنمە يۈزدە ئويناش بالىلار ۋە ياشلارنىڭ ئانا تىلدا ئويۇن ئويناش ئىمكانىيىتىنى كېڭەيتىدۇ. قائىدىسى ئاددىي، ئەمما ھالەت ۋە كۈچلەر ئارقىلىق ھەر قېتىم يېڭىچە بولىدۇ.",
+    how: "يىلاننى يا كۇنۇپكىلىرى، WASD، بارماق سىيرىش ياكى ئېكراندىكى يۆنىلىش كۇنۇپكىسى بىلەن ماڭدۇرۇپ، تەڭگە ۋە گۆھەرلەرنى يىغىڭ. ھەر 8 شار يىغىلغاندا دەرىجە ئۆرلەپ، تېزلىك ۋە خەتەر كۆپىيىدۇ. ماگنىت، لېزىر، قالقان، ئارۋاھ ۋە پورتالغا ئوخشاش كۈچلەر ئۈستىدىن ئۆتكەندە ئۆزلۈكىدىن ئاكتىپلىنىدۇ. «ۋاقىت ھۇجۇم» ھالىتىدە 2 مىنۇت ۋاقىت بار، كۆك تەڭگىلەر ۋاقىت قوشىدۇ؛ «لابىرېنت» تا تاملار ئۆلتۈرىدۇ؛ «باش دۈشمەن» دە ئۈچ باسقۇچلۇق دۈشمەننى يېڭىسىز.",
+    who: "يىلان ئويۇنىنى ياخشى كۆرىدىغان بالىلار ۋە چوڭلار. ئاسان، ئوتتۇرا ۋە تەس دەرىجىلىرى بولغاچ، يېڭى باشلىغۇچىلارمۇ ئوينىيالايدۇ.",
+    steps: [
+      "ئويۇن ھالىتىنى تاللاڭ: چەكسىز، ۋاقىت ھۇجۇم، ھايات قېلىش، لابىرېنت ياكى باش دۈشمەن.",
+      "قىيىنلىق دەرىجىسىنى تاللاڭ — ئاساندا 4، ئوتتۇرىدا 3، تەستە 2 جان بار.",
+      "بوشلۇق ياكى Enter بىلەن باشلاڭ؛ يا كۇنۇپكىلىرى، WASD ياكى بارماق سىيرىش بىلەن يۆنىلىش بېرىڭ.",
+      "P ياكى Esc بىلەن توختىتىڭ، M بىلەن ئاۋازنى ئۆچۈرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "تېلېفوندا ئوينىغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. بارماق سىيرىش ياكى ئېكراندىكى يۆنىلىش كۇنۇپكىسى بىلەن ئوينايسىز، ئويۇننى تېلېفونغا ئەپ قىلىپ ئورنىتىشقىمۇ بولىدۇ.",
+      },
+      {
+        question: "نومۇر ۋە نەتىجىلەر ساقلىنامدۇ؟",
+        answer:
+          "ھەر بىر ھالەتنىڭ ئەڭ يۇقىرى نومۇرى ۋە ئېچىلغان نەتىجىلەر تور كۆرگۈچىڭىزدە ساقلىنىدۇ، ھېسابات كېرەك ئەمەس.",
+      },
+    ],
+    en: {
+      what: "Snake (Robo Snake 2177) is a neon, cyberpunk-style snake game. It plays in the browser with a Uyghur interface, and has five game modes, eight power-ups and seven achievements.",
+      why: "A classic snake game with a Uyghur interface gives children and young people one more game to play in their mother tongue. The rules are simple, and the modes and power-ups make every run different.",
+      how: "Steer the snake with the arrow keys, WASD, a swipe or the on-screen pad, and collect coins and gems. Every 8 orbs raise the level, with more speed and more hazards. Power-ups such as magnet, laser, shield, ghost and portal switch on when you drive over them. Time Attack gives you 2 minutes, with blue orbs adding time; walls kill in Maze; and Boss pits you against a three-phase enemy.",
+      who: "Children and adults who like snake games. With easy, medium and hard levels, beginners can play too.",
+      steps: [
+        "Choose a mode: Endless, Time Attack, Survival, Maze or Boss.",
+        "Choose a difficulty — easy gives 4 lives, medium 3 and hard 2.",
+        "Press Space or Enter to start, and steer with the arrow keys, WASD or a swipe.",
+        "Pause with P or Esc, and mute with M.",
+      ],
+      faq: [
+        {
+          question: "Can I play on a phone?",
+          answer:
+            "Yes. Swipe or use the on-screen pad, and you can install the game on your phone as an app.",
+        },
+        {
+          question: "Are scores and achievements saved?",
+          answer:
+            "Each mode's high score and the achievements you unlock are saved in your browser; no account is needed.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە يىلان ئويۇنى",
+      "يىلان ئويۇنى",
+      "Uyghur snake game",
+      "Robo Snake 2177",
     ],
   },
   46: {

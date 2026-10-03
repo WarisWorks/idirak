@@ -199,9 +199,19 @@ export default async function CategoryPage({ params }: Props) {
             </p>
           )}
 
-          <div className="mt-10">
-            <CategoryProjectGrid slug={category.slug} />
-          </div>
+          <section aria-labelledby="category-tools" className="mt-10">
+            <h2
+              id="category-tools"
+              className="text-sm font-semibold uppercase tracking-wider text-n-4"
+            >
+              <bdi dir="ltr">{categoryToolCount(category)}</bdi>
+              {" · "}
+              <bdi lang="ug" dir="rtl">{category.count} قورال</bdi>
+            </h2>
+            <div className="mt-4">
+              <CategoryProjectGrid slug={category.slug} />
+            </div>
+          </section>
 
           <section aria-labelledby="other-categories" className="mt-16">
             <h2

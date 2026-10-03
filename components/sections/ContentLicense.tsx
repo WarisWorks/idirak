@@ -250,7 +250,7 @@ function Panel({ language }: { language: Language }) {
             {t.example}
             <a
               href={DEFAULT_HOMEPAGE_URL}
-              className="text-color-1 hover:underline"
+              className="text-color-1 underline underline-offset-4"
               dir="ltr"
             >
               www.idirak.com

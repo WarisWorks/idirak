@@ -7,7 +7,9 @@ export default function BmcWidget() {
     <>
       <Script
         src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"
-        strategy="afterInteractive"
+        // A floating donate button is never the reason someone opened the
+        // page, so it waits for idle time instead of competing with hydration.
+        strategy="lazyOnload"
         onLoad={() => {
           // @ts-expect-error Ko-fi widget global
           if (typeof kofiWidgetOverlay !== "undefined") {

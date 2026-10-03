@@ -97,6 +97,9 @@ export default function LearnHub({ language }: { language: LearnLanguage }) {
                             fill
                             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                             className="object-cover opacity-80"
+                            // The first step is the largest paint on a phone.
+                            loading={index === 0 ? "eager" : "lazy"}
+                            fetchPriority={index === 0 ? "high" : "auto"}
                           />
                         ) : null}
                         <span className="v2-path-age absolute end-3 top-3">

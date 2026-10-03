@@ -221,12 +221,11 @@ const ChromeExtensions: React.FC = () => {
                 rel="noopener noreferrer"
                 className={styles.extensionCard}
                 style={style}
-                aria-label={`${copy.install}: ${ext.name[language]} (${copy.newTab})`}
               >
                 <div aria-hidden="true" className={styles.cardGlow} />
 
-                <div className={styles.browserBar}>
-                  <span className={styles.browserDots} aria-hidden="true">
+                <div className={styles.browserBar} aria-hidden="true">
+                  <span className={styles.browserDots}>
                     <i />
                     <i />
                     <i />
@@ -269,6 +268,7 @@ const ChromeExtensions: React.FC = () => {
                     </span>
                     <span className={styles.installButton}>
                       {copy.install}
+                      <span className="sr-only"> ({copy.newTab})</span>
                       <ArrowUpRight aria-hidden="true" />
                     </span>
                   </div>

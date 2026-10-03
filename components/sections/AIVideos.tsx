@@ -69,7 +69,7 @@ const AIVideos: React.FC = () => {
                 key={index}
                 className="relative p-6 bg-n-7 border border-n-1/10 rounded-3xl overflow-hidden group hover:border-n-1/20 transition-all duration-300"
               >
-                <h4 className="h5 mb-4 text-center">{video.title}</h4>
+                <h3 className="h5 mb-4 text-center">{video.title}</h3>
                 <div className="relative h-[20rem] bg-n-8 rounded-xl overflow-hidden mb-4">
                   <ViewportVideo
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

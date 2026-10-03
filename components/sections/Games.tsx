@@ -224,7 +224,6 @@ const Games: React.FC = () => {
                 onPointerMove={moveScene}
                 onPointerLeave={resetScene}
                 onPointerCancel={resetScene}
-                aria-label={`${copy.play}: ${game.name[language]} (${copy.newTab})`}
               >
                 <div className={styles.preview}>
                   <div aria-hidden="true" className={styles.pixelGrid} />
@@ -237,7 +236,7 @@ const Games: React.FC = () => {
                       <Gamepad2 aria-hidden="true" />
                       {copy.badge}
                     </span>
-                    <bdi className={styles.gameNumber}>
+                    <bdi className={styles.gameNumber} aria-hidden="true">
                       GAME {String(index + 1).padStart(2, "0")}
                     </bdi>
                   </div>
@@ -256,7 +255,7 @@ const Games: React.FC = () => {
                     </div>
                   )}
 
-                  <div className={styles.readySignal} dir={dir}>
+                  <div className={styles.readySignal} dir={dir} aria-hidden="true">
                     <span aria-hidden="true" />
                     {copy.ready}
                   </div>
@@ -280,10 +279,11 @@ const Games: React.FC = () => {
                   )}
 
                   <div className={styles.cardFooter}>
-                    <span className={styles.languageChip}>UG · EN</span>
+                    <span className={styles.languageChip} aria-hidden="true">UG · EN</span>
                     <span className={styles.playButton}>
                       <Play aria-hidden="true" />
                       {copy.play}
+                      <span className="sr-only"> ({copy.newTab})</span>
                     </span>
                   </div>
                 </div>

@@ -69,7 +69,6 @@ export default function PricingList() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.card}
-            aria-label={`${copy.open}: ${project.name[language]} (${copy.newTab})`}
           >
             <div className={styles.preview} aria-hidden="true">
               <div className={styles.browserFrame}>
@@ -101,6 +100,7 @@ export default function PricingList() {
               <p>{description[language]}</p>
               <span className={styles.cardCta}>
                 {copy.open}
+                <span className="sr-only"> ({copy.newTab})</span>
                 <ArrowUpRight aria-hidden="true" />
               </span>
             </div>

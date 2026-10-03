@@ -111,7 +111,7 @@ const Collaboration: React.FC = () => {
                     height={24}
                     alt="check"
                   />
-                  <h6>{item.title}</h6>
+                  <h3>{item.title}</h3>
                 </div>
                 {item.text && (
                   <p className="body-2 mt-3 text-n-4">{item.text}</p>

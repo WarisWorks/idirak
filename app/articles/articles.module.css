@@ -1,15 +1,8 @@
-@font-face {
-  font-family: "Alkatip Basma";
-  src: url("/fonts/alkatip-basma.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 .page {
   position: relative;
   isolation: isolate;
-  font-family: "Alkatip Basma", "Noto Kufi Arabic", "Cairo", "Amiri", serif;
+  /* ALKATIP Basma for Uyghur, the system sans for Latin (app/globals.css). */
+  font-family: var(--font-uyghur);
   --page-bg: rgb(var(--n-8));
   --page-border: rgb(var(--n-1) / 0.09);
   --page-border-strong: rgb(var(--n-1) / 0.18);
