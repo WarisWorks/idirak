@@ -1110,4 +1110,16 @@ export const tools: Tool[] = [
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
     isNew: true,
   },
+  {
+    id: 100,
+    name: { uy: "لۇغەت", en: "Lughet Dictionary" },
+    description: {
+      uy: "ئۇيغۇرچە ۋە چاغاتايچە سۆزلەرنى ئىزدەڭ، ئىنگلىزچە، خەنزۇچە ۋە تۈركچە مەنىلىرىنى كۆرۈڭ؛ سۆزلەرنى ساقلاڭ ۋە رەسىم كارتىسى قىلىپ ھەمبەھىرلەڭ.",
+      en: "Search Uyghur and Chagatai words, explore English, Chinese and Turkish meanings, save vocabulary and share words as images.",
+    },
+    url: "https://lughet.idirak.com/",
+    icon: BookOpen,
+    category: { key: "language", label: { uy: "تىل", en: "Language" } },
+    isNew: true,
+  },
 ];

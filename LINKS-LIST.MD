@@ -1,10 +1,10 @@
 # Idirak Website Links
 
-Updated: 2026-10-03.
+Updated: 2026-10-06.
 
 Main website: [Idirak](https://www.idirak.com/)
 
-All 98 websites from the tools catalogue, including games, in catalogue source order. English and Uyghur names come from the catalogue; the live homepage also applies new-tool and search ranking.
+All 99 websites from the tools catalogue, including games, in catalogue source order. English and Uyghur names come from the catalogue; the live homepage also applies new-tool and search ranking.
 
 | # | English name | Uyghur name | URL |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ All 98 websites from the tools catalogue, including games, in catalogue source o
 | 11 | Wallpaper | تەگلىكلەر | <https://teglik.idirak.com/> |
 | 12 | Uyghur Cuisine | ئۇيغۇر تائاملىرى | <https://risale.netlify.app/> |
 | 13 | Greeting Cards | تەبرىكنامە | <https://tebrik.netlify.app/> |
-| 14 | Borderless | تەگسىز | <https://tegsiz.idirak.com/> |
+| 14 | Background Remover | تەگسىز | <https://tegsiz.idirak.com/> |
 | 15 | Planets Explorer | پىلانىتلار تور بېتى | <https://planit.idirak.com/> |
 | 16 | Trace & Write | ئىزلاپ يېزىش | <https://depter.idirak.com/> |
 | 17 | Wisdom Treasury | ھېكىمەت خەزىنىسى | <https://hekimet.idirak.com/> |
@@ -30,7 +30,7 @@ All 98 websites from the tools catalogue, including games, in catalogue source o
 | 20 | World Clock | دۇنيا سائىتى | <https://waqit.vercel.app/> |
 | 21 | Oghuz AI | ئوغۇز AI | <https://oghuzai.idirak.com/> |
 | 22 | Qolay | قولاي | <https://qolay.idirak.com/> |
-| 23 | Idirak | ئىدراك ئىزدەش بېتى | <https://search.idirak.com/> |
+| 23 | Idirak Search | ئىدراك ئىزدەش بېتى | <https://search.idirak.com/> |
 | 24 | Idrak AI | ئۇيغۇر سۈنئىي ئەقىل بېتى | <https://ai.idirak.com/> |
 | 25 | Uyghur Scholar | ئۇيغۇر ئالىم | <https://uyghur.idirak.com/> |
 | 26 | Ulan AI | ئۇلىنىش AI | <https://ulan-ai.vercel.app/> |
@@ -53,12 +53,12 @@ All 98 websites from the tools catalogue, including games, in catalogue source o
 | 43 | Characters | خاراكتېر | <https://haraktir.netlify.app/> |
 | 44 | Children | بالىلار | <https://sheir.tilim.net/> |
 | 45 | Power QR | Power QR | <https://qr.idirak.com/> |
-| 46 | Dictionaries | سۆزلۈكلەر | <https://sozluk.tilim.net/> |
+| 46 | Uyghur Words for Kids | سۆزلۈكلەر | <https://sozluk.tilim.net/> |
 | 47 | Kitaphumar | كىتابخۇمار | <https://kitaphumar.idirak.com/> |
 | 48 | Ramadan Assistant | رامىزان ياردەمچىسى | <https://ramizan.idirak.com/> |
 | 49 | Paint | بوياش | <https://boyash.idirak.com/> |
 | 50 | Design | لايىھە | <https://design.idirak.com/> |
-| 51 | Image Game | رېتىم- ئويۇن | <https://retim.idirak.com/> |
+| 51 | Rhythm Game | رېتىم- ئويۇن | <https://retim.idirak.com/> |
 | 52 | Memory | خاتىرە | <https://note.idirak.com/> |
 | 53 | Heads Up! | تېپىڭ | <https://tap.idirak.com/> |
 | 54 | Snake | يىلان | <https://yilan.idirak.com/> |
@@ -88,7 +88,7 @@ All 98 websites from the tools catalogue, including games, in catalogue source o
 | 78 | Bulbulbagh | بۈلبۈلباغ | <https://bulbulbagh.idirak.com/> |
 | 79 | Circuitz | توك يولى | <https://tokyoli.idirak.com/> |
 | 80 | Betim | بېتىم | <https://betim.idirak.com/> |
-| 81 | Uyghur Coloring Book | ئۇيغۇر سىزما دەپتىرى | <https://sizma.idirak.com/> |
+| 81 | Uyghur Sketchbook | ئۇيغۇر سىزما دەپتىرى | <https://sizma.idirak.com/> |
 | 82 | Mimar | مېمار | <https://mimar.idirak.com/> |
 | 83 | Chin Tömür Batur | چىن تۆمۈر باتۇر | <https://batur.idirak.com/> |
 | 84 | Imla | ئىملا | <https://imla.idirak.com/> |
@@ -106,5 +106,6 @@ All 98 websites from the tools catalogue, including games, in catalogue source o
 | 96 | Journey to the Homeland | ۋەتەنگە ساياھەت | <https://ziyaret.idirak.com/> |
 | 97 | Iman Noor Quran | ئىمان نۇرى · قۇرئان | <https://quran.idirak.com/> |
 | 98 | Rocket — Ascent | راكېتا · ئاسېنت | <https://rocket.idirak.com/> |
+| 99 | Lughet Dictionary | لۇغەت | <https://lughet.idirak.com/> |
 
 Source: `lib/constants.ts`, read with `scripts/lib/project-data.mjs`. This is a snapshot; update it when catalogue links or their order change.

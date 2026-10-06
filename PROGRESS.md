@@ -1,19 +1,12 @@
 # Project Progress
 
 ## Current Status
-The Vercel build failure on `f20c22a` is fixed locally: regenerated `public/llms.txt` after EtlesAI's removal, removed its remaining AI-hub reference, and synchronized preview totals and newsletter coverage with the 98-tool catalogue. All 206 tests, targeted ESLint, all prebuild checks and the Webpack production build (including TypeScript) pass. Commit/push and hosted deployment verification remain pending.
+Lughet is added locally as tool 100 in the shared Language catalogue, bringing the active catalogue to 99 tools. It has Uyghur/English descriptions, a real live Uyghur homepage preview, matching health metadata, and regenerated catalogue/link snapshots. Main directory search, Language category, detail page and mobile RTL checks pass. All 206 tests, TypeScript, changed-source lint, prebuild gates and the Webpack production build pass. Commit/push and hosted release verification are pending. Full lint still reports the known article-page effect error described below; the catalogue change does not touch that file.
 
-The English navbar layout is fixed locally: the shared header uses a wider, bounded container with responsive gutters, and its brand, navigation and controls no longer shrink into each other. English and Uyghur browser checks pass across phone, tablet, laptop and wide desktop widths, including language switching, themes, menu/search dismissal and the inner-page back link. Release verification remains pending.
-
-PR #94 now includes the latest `main`. Its generated catalogue conflict is resolved, preserving Rocket (99), the Chöchek domain update and Kidsbook bedtime-reading copy. Local tests and prebuild checks pass; hosted checks and merge verification remain the release gate.
-
-The Bing verification meta tag from commit `d5f9099` is live on `/`, `/ug` and `/en`. The signed-in Bing property already had access to the site; the canonical `https://www.idirak.com/sitemap.xml` was re-submitted on September 27, 2026 and now shows Processing. The live sitemap has 168 URLs; Bing still displays 165 from its September 25 crawl. Submission does not confirm indexing of the latest pages.
-
-The pre-push cleanup is complete: 69 unused images, two unused videos, 12 unreachable components and 11 legacy public source/style files were removed. The public directory is 26,032,433 bytes (24.83 MiB / 32.2%) smaller; all 97 tool previews and catalogue records are preserved. Unused dependencies and stale constants were removed, and a prebuild asset check now validates 171 local URLs. The 168 tests, full lint, TypeScript, production build, 174-file HTTP asset check and rendered SEO audit pass.
-
-The discovery, search, game-guide and mobile-rendering improvements were committed in `f9cc3dc`, followed by the bilingual AI hub in `be8b992`. The directory follows the hero; real shortcuts and article search work; compact laptop navigation is exposed; four game guides are bilingual with matching FAQ schema. Initial mobile-width script bytes fell about 16% in a local production comparison. Review of the hub release passed all 170 tests, full lint, TypeScript, SEO/prebuild checks, the Webpack build and local rendered-page audit. The latest Bing tag is deployed; a complete live hub-release audit and real-phone check remain recommended. No new Google Search Console action was taken during the Bing work; the last observed September 27 requests for `/tools/95`–`97` were pending.
+The October 4 generated-catalogue retirement and navbar repairs are already present in the clean starting main branch (`c944374`). Previous session histories remain below. The earlier default Turbopack stall, nonfatal build warnings and Bing processing follow-ups remain separate tasks.
 
 ## Completed
+- Added Lughet Dictionary (لۇغەت), tool 100, to the Language directory with bilingual copy and a real 640 × 400 Uyghur screenshot. Shared registry consumers expose it in homepage search, the tools index, category, details, sitemap and newsletter catalogue; generated files and preview totals are synchronized at 99.
 - Completed EtlesAI's retirement across the generated catalogue, bilingual AI hub, health manifest and newsletter coverage; restored all prebuild gates and production compilation, and added a regression check for unknown AI-hub tool IDs.
 - Fixed English navbar overlap and brand-tagline wrapping by giving the header sufficient space and preventing its three layout groups from shrinking; preserved existing compact/mobile navigation and RTL behavior.
 - Tenth guide batch: Planets Explorer (4, pilanitlar — its canonical is planit.idirak.com), Resimger (22, Resim — the only image-converter repository) and Snake (45, robo-snake-arcade — Vercel project `yilan`). 75 tools carry a guide; `check:seo-pages` covers 74. Catalogue lines for 4, 22 and 45 now say what each tool does, and Makanim (67) is described as the dashboard design with sample data it is.
@@ -106,7 +99,7 @@ The discovery, search, game-guide and mobile-rendering improvements were committ
 - Replaced the `/tools` hero with a full-bleed AI treatment: scanning neural lattice, auroras, gradient headline, live index readout, and a counter-rotating category constellation around a glowing core, drawn entirely in CSS.
 
 ## In Progress
-- None for this request.
+- Commit/push and hosted verification of the Lughet tools-directory addition.
 
 ## Remaining / TODO
 - Verify the complete live hub release in both languages and measure on a real phone; monitor Bing's refreshed sitemap processing.
@@ -114,7 +107,7 @@ The discovery, search, game-guide and mobile-rendering improvements were committ
 - Investigate the previous default Turbopack build stall and remaining build warnings separately; Webpack builds complete.
 
 ## Known Issues
-- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:473`; the October 4 build-fix source files pass targeted lint. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1161 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
+- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:473`; the October 4 build-fix source files pass targeted lint. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1168 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
 - The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
@@ -1260,3 +1253,31 @@ Explain and fix the Vercel build on `main` commit `f20c22a` stopping at `check:l
 
 **Next**
 - Commit/push these changes and verify the next Vercel deployment, especially `/en`, `/ug`, `/uyghur-ai` and `/suniy-idrak`.
+
+
+### 2026-10-06 — Add Lughet to the tools directory
+
+**Goal**
+Add https://lughet.idirak.com/ to Idirak's tools directory and push the update.
+
+**Completed**
+- Inspected AGENTS, README, PROJECT, PROGRESS, the catalogue, registry, preview pipeline, routes and validations before changing code. Fetched origin; main was clean and current at `c944374`.
+- Added stable tool ID 100 in the existing Language category, with لۇغەت / Lughet Dictionary names, source-backed bilingual descriptions, BookOpen icon and new-tool badge. All existing IDs and curated lists are preserved.
+- Captured the live Uyghur Lughet homepage, cropped to its actual content area and compressed a 640 × 400 JPEG (22,982 bytes). Recorded its source, language, capture date and SHA-256 cache version `e03666fd19ef`; preserved every other preview and the original global capture timestamp.
+- Updated the Language category introduction, health totals to 99, generated `public/llms.txt`, and catalogue links snapshot. Synchronizing the latter also corrected five older English names to match the catalogue.
+- Passed all 206 existing tests, TypeScript, targeted lint, asset/SEO/catalogue/social-card gates and `npm run build -- --webpack`, generating 311 static pages.
+- Browser verified English and Uyghur dictionary copy, homepage search, versioned preview decoding, safe external launch attributes, `/tools/100` metadata and launch links, Language category membership, and the 390px RTL layout without horizontal overflow.
+
+**Files Changed**
+- `lib/constants.ts`, `lib/categories.ts`
+- `public/project-health.json`, `public/shots/lughet.jpg`, `public/llms.txt`
+- `LINKS-LIST.MD`, `PROGRESS.md`
+
+**Important Notes**
+- Full lint reproduces the pre-existing `react-hooks/set-state-in-effect` error at `app/articles/page.tsx:473`; both changed source files pass ESLint. No article, dependency, secret, newsletter-delivery or deployment-configuration changes were made.
+- Tool details and all directory/search/category/sitemap/newsletter consumers derive from the existing shared registry, so no duplicate card or bespoke route was added.
+- Local built preview: `http://127.0.0.1:3001/tools/100`. Proofs: `/tmp/idirak-lughet-directory.jpg` and `/tmp/idirak-lughet-detail-mobile.jpg`.
+- Publication is pending. The previous successful font/assets and catalogue checks remain in place; known workspace-root/redirect/Browserslist warnings are nonfatal.
+
+**Next**
+Push the reviewed update, verify the Vercel production release and live tool page, then spot-check on an actual phone.
