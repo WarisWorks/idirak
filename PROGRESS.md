@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-Lughet is added locally as tool 100 in the shared Language catalogue, bringing the active catalogue to 99 tools. It has Uyghur/English descriptions, a real live Uyghur homepage preview, matching health metadata, and regenerated catalogue/link snapshots. Main directory search, Language category, detail page and mobile RTL checks pass. All 206 tests, TypeScript, changed-source lint, prebuild gates and the Webpack production build pass. Commit/push and hosted release verification are pending. Full lint still reports the known article-page effect error described below; the catalogue change does not touch that file.
+Lughet is live as tool 100 in the shared Language catalogue, bringing the active catalogue to 99 tools. It has Uyghur/English descriptions, a real live Uyghur homepage preview, matching health metadata, and regenerated catalogue/link snapshots. Main directory search, Language category, detail page and mobile RTL checks pass. All 206 tests, TypeScript, changed-source lint, prebuild gates and the Webpack production build pass. Feature commit `53b5ec0` is pushed to main and successfully deployed by Vercel; the production English/Uyghur homepage searches, Language category and mobile detail page are verified. Full lint still reports the known article-page effect error described below; the catalogue change does not touch that file.
 
 The October 4 generated-catalogue retirement and navbar repairs are already present in the clean starting main branch (`c944374`). Previous session histories remain below. The earlier default Turbopack stall, nonfatal build warnings and Bing processing follow-ups remain separate tasks.
 
@@ -99,7 +99,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - Replaced the `/tools` hero with a full-bleed AI treatment: scanning neural lattice, auroras, gradient headline, live index readout, and a counter-rotating category constellation around a glowing core, drawn entirely in CSS.
 
 ## In Progress
-- Commit/push and hosted verification of the Lughet tools-directory addition.
+- No active implementation work for the Lughet tools-directory request; the feature is pushed and verified live.
 
 ## Remaining / TODO
 - Verify the complete live hub release in both languages and measure on a real phone; monitor Bing's refreshed sitemap processing.
@@ -1277,7 +1277,9 @@ Add https://lughet.idirak.com/ to Idirak's tools directory and push the update.
 - Full lint reproduces the pre-existing `react-hooks/set-state-in-effect` error at `app/articles/page.tsx:473`; both changed source files pass ESLint. No article, dependency, secret, newsletter-delivery or deployment-configuration changes were made.
 - Tool details and all directory/search/category/sitemap/newsletter consumers derive from the existing shared registry, so no duplicate card or bespoke route was added.
 - Local built preview: `http://127.0.0.1:3001/tools/100`. Proofs: `/tmp/idirak-lughet-directory.jpg` and `/tmp/idirak-lughet-detail-mobile.jpg`.
-- Publication is pending. The previous successful font/assets and catalogue checks remain in place; known workspace-root/redirect/Browserslist warnings are nonfatal.
+- Pushed feature commit `53b5ec0aeab58003d84f23007043c7ba9f072a13` to `WarisWorks/idirak` main. Vercel reported deployment success at 11:12:15 UTC: https://vercel.com/warisworks-projects/idirak/9mpNpLT5YRDQEg3ZnT9mVB3ZuWXH. Netlify also reported its preview ready.
+- Verified production https://www.idirak.com/tools/100: canonical URL, bilingual names/copy, safely opening dictionary link and decoded versioned 640 × 400 preview. Both `/en?q=lughet#products` and `/ug?q=lughet#products` return the correct card; the Language category contains four tools. At 390px the RTL detail page has no horizontal overflow. Live proofs: `/tmp/idirak-lughet-live.jpg` and `/tmp/idirak-lughet-live-mobile.jpg`.
+- The previous successful font/assets and catalogue checks remain in place; known workspace-root/redirect/Browserslist warnings are nonfatal.
 
 **Next**
-Push the reviewed update, verify the Vercel production release and live tool page, then spot-check on an actual phone.
+Spot-check the live Lughet listing on an actual phone; a bilingual usage guide can be added through the existing guide pipeline when needed.
