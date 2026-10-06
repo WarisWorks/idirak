@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-Uyghur Words for Kids (tool 36) now uses `https://sozluk.idirak.com/` with a refreshed 640 × 400 preview of its live pastel neumorphic UI. Its new `sozluk` registry/preview key and versioned image work in both directory languages; indexed legacy directory aliases still redirect to `/tools/36`. All 208 tests, TypeScript, targeted lint, prebuild gates, Webpack production build, and desktop/mobile RTL browser checks pass.
+Uyghur Words for Kids (tool 36) now uses `https://sozluk.idirak.com/` with a refreshed 640 × 400 preview of its live pastel neumorphic UI. Its new `sozluk` registry/preview key and versioned image work in both directory languages; indexed legacy directory aliases still redirect to `/tools/36`. All 208 tests, TypeScript, targeted lint, prebuild gates, Webpack production build, and desktop/mobile RTL browser checks pass. Feature commit `ba1e865` is pushed to main and successfully deployed by Vercel; production English/Uyghur homepage cards and tool 36 show the new URL and decoded preview.
 
 Writers, Uyghur English and Characters now use their saved previews in both directory languages. Removed the older English-screenshot suppression from the shared preview helper and its unused language argument; health checks, cache versions and capture protections are preserved. All 208 tests, TypeScript, targeted lint, prebuild checks and the Webpack production build pass. Browser language-switch and mobile RTL checks pass. Fix commit `a5ffe35` is pushed to main, successfully deployed by Vercel and verified on the live Uyghur homepage for all three tools.
 
@@ -1349,6 +1349,8 @@ Move Uyghur Words for Kids from sozluk.tilim.net to sozluk.idirak.com in the Idi
 - Screenshot and browser proofs are under `/private/tmp/idirak-sozluk-update`; only the production JPEG is committed.
 - The existing unrelated article-page lint issue, redirect-count warning, and old Browserslist data remain separate from this migration.
 - Other tilim.net tools, descriptions, IDs, newsletter delivery, and dependencies are unchanged.
+- Pushed feature commit `ba1e865b80fb8bf8f73d51b6391bfd642ce2ebb9` to `WarisWorks/idirak` main. Vercel reported deployment success: https://vercel.com/warisworks-projects/idirak/2keAn6wWfc5kRfbz5PuxqvUUfnWw.
+- Verified production `/en`, `/ug`, and `/tools/36`: each launches `https://sozluk.idirak.com/` and displays the decoded 640 × 400 preview. Downloaded production JPEG bytes match committed SHA-256 prefix `8881d750465c`.
 
 **Next**
-- Confirm Vercel's deployment of the new main commit and check the production `/en`, `/ug`, and `/tools/36` link and preview.
+- Spot-check the live Sozluk card on an actual phone; verify new destinations separately before migrating the four remaining tilim.net tools.
