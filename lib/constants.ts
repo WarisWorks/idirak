@@ -607,7 +607,7 @@ export const tools: Tool[] = [
     id: 36,
     name: { uy: "سۆزلۈكلەر", en: "Uyghur Words for Kids" },
     description: { uy: "بالىلار ئۈچۈن رەسىملىك ئۇيغۇرچە سۆزلەر: 21 تۈر، 250 دىن ئارتۇق سۆز", en: "Picture words in Uyghur for children: 21 topics and 250+ words with audio and games." },
-    url: "https://sozluk.tilim.net/",
+    url: "https://sozluk.idirak.com/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },

@@ -53,7 +53,7 @@ All 99 websites from the tools catalogue, including games, in catalogue source o
 | 43 | Characters | خاراكتېر | <https://haraktir.netlify.app/> |
 | 44 | Children | بالىلار | <https://sheir.tilim.net/> |
 | 45 | Power QR | Power QR | <https://qr.idirak.com/> |
-| 46 | Uyghur Words for Kids | سۆزلۈكلەر | <https://sozluk.tilim.net/> |
+| 46 | Uyghur Words for Kids | سۆزلۈكلەر | <https://sozluk.idirak.com/> |
 | 47 | Kitaphumar | كىتابخۇمار | <https://kitaphumar.idirak.com/> |
 | 48 | Ramadan Assistant | رامىزان ياردەمچىسى | <https://ramizan.idirak.com/> |
 | 49 | Paint | بوياش | <https://boyash.idirak.com/> |

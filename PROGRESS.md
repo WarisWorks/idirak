@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+Uyghur Words for Kids (tool 36) now uses `https://sozluk.idirak.com/` with a refreshed 640 × 400 preview of its live pastel neumorphic UI. Its new `sozluk` registry/preview key and versioned image work in both directory languages; indexed legacy directory aliases still redirect to `/tools/36`. All 208 tests, TypeScript, targeted lint, prebuild gates, Webpack production build, and desktop/mobile RTL browser checks pass.
+
 Writers, Uyghur English and Characters now use their saved previews in both directory languages. Removed the older English-screenshot suppression from the shared preview helper and its unused language argument; health checks, cache versions and capture protections are preserved. All 208 tests, TypeScript, targeted lint, prebuild checks and the Webpack production build pass. Browser language-switch and mobile RTL checks pass. Fix commit `a5ffe35` is pushed to main, successfully deployed by Vercel and verified on the live Uyghur homepage for all three tools.
 
 Lughet is live as tool 100 in the shared Language catalogue, bringing the active catalogue to 99 tools. It has Uyghur/English descriptions, a real live Uyghur homepage preview, matching health metadata, and regenerated catalogue/link snapshots. Main directory search, Language category, detail page and mobile RTL checks pass. All 206 tests, TypeScript, changed-source lint, prebuild gates and the Webpack production build pass. Feature commit `53b5ec0` is pushed to main and successfully deployed by Vercel; the production English/Uyghur homepage searches, Language category and mobile detail page are verified. Full lint still reports the known article-page effect error described below; the catalogue change does not touch that file.
@@ -8,6 +10,7 @@ Lughet is live as tool 100 in the shared Language catalogue, bringing the active
 The October 4 generated-catalogue retirement and navbar repairs are already present in the clean starting main branch (`c944374`). Previous session histories remain below. The earlier default Turbopack stall, nonfatal build warnings and Bing processing follow-ups remain separate tasks.
 
 ## Completed
+- Migrated tool 36 from sozluk.tilim.net to sozluk.idirak.com, refreshed its preview and source/cache metadata, synchronized link snapshots, and preserved old directory redirects.
 - Restored Writers, Uyghur English and Characters previews in Uyghur cards and shared detail/category consumers by making saved screenshot availability independent of UI language. Added regressions covering all three real catalogue entries, missing/unhealthy previews and cache versions.
 - Added Lughet Dictionary (لۇغەت), tool 100, to the Language directory with bilingual copy and a real 640 × 400 Uyghur screenshot. Shared registry consumers expose it in homepage search, the tools index, category, details, sitemap and newsletter catalogue; generated files and preview totals are synchronized at 99.
 - Completed EtlesAI's retirement across the generated catalogue, bilingual AI hub, health manifest and newsletter coverage; restored all prebuild gates and production compilation, and added a regression check for unknown AI-hub tool IDs.
@@ -17,7 +20,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - Accessibility: Lighthouse 91–96 → 100 on the homepage, directory, category, learning hub, article and tool pages; axe (WCAG 2.2 AA) finds no violations on nine page types in dark and light themes. Muted text, accent badges and solid violet buttons meet 4.5:1 in both themes; tap targets are at least 24px; card links no longer hide their visible text behind an aria-label; heading levels no longer skip; article tables have a real header row and a focusable scroll region.
 - Speed (Lighthouse mobile, local production build): homepage performance 60 → 80–82, article 82 → 97, tool page 85 → 97, learning hub 84 → 95. The Uyghur face is ALKATIP Basma served from the site (woff2, swap, Arabic-only unicode-range, preloaded) instead of UKIJ Ekran from a third-party CSS @import that blocked first paint; Source Code Pro and Space Grotesk load through next/font; Sora and Fustat, loaded but unused, are gone; the Ko-fi widget loads at idle; homepage sections below the directory use content-visibility. Next lever, not done: every page is rendered per request with `Cache-Control: private, no-store` because the root layout reads cookies and headers for the language — static rendering would need language-specific routes for the pages that follow the cookie.
 - Every page's title and description now fit a search snippet (`lib/meta-text.ts`). Article titles keep both languages and the brand when they fit 60 characters, then fall back to the Uyghur title with the brand, then the Uyghur title alone; share cards (og:title, twitter:title) keep the full bilingual title. Article descriptions and the category pages follow the tool-page rule: the lead language's first sentence, the other language when both fit 160. Hand-written descriptions for /en, /learn-uyghur, /tools and /articles were tightened. `/articles` rendered "ماقالىلەر | Articles - Idirak | Idirak"; it is now "ماقالىلەر | Articles | Idirak". Idirak Search (12) was named just "Idirak" in English, so its title read "— Idirak | Idirak"; renamed after its Uyghur name (ئىدراك ئىزدەش بېتى), with a description taken from its guide. The Learn Uyghur hub's "Lessons and dictionaries" group held no dictionary (36 is a picture-word app), so it is now "Lessons and words". `check:seo-pages` now fails on a description over 160 characters or a repeated brand, and checks `/articles` and all 39 articles. Audit warnings: 73 → 1. The one left is the Claude Fable 5.1 article, whose Uyghur title alone is 61 characters; titles are never cut mid-phrase.
-- Moved off tilim.net, as the owner asked: Fairy Tale Treasury (19) now links https://chochek.idirak.com/, the domain its UyghurTale repository names. Its slug follows the subdomain, so the screenshot and health entry were renamed `fairy-tale-treasury` → `chochek`. Kidsbook (90, aynuri.idirak.com) is framed as bedtime reading for children — catalogue line, guide and keywords — joins the homepage learning path's "Keep going" links, and leads the stories in the Learn Uyghur hub's children group. Five tools still link tilim.net — Word Chain Game (8), Tilim (18), Science Hub (32), Children (34) and Uyghur Words for Kids (36) — because none of zenjirsoz, tilim, ilimpen, sheir or sozluk .idirak.com has DNS yet; switch each link once its subdomain is added in Vercel.
+- Moved off tilim.net, as the owner asked: Fairy Tale Treasury (19) now links https://chochek.idirak.com/, the domain its UyghurTale repository names. Its slug follows the subdomain, so the screenshot and health entry were renamed `fairy-tale-treasury` → `chochek`. Kidsbook (90, aynuri.idirak.com) is framed as bedtime reading for children — catalogue line, guide and keywords — joins the homepage learning path's "Keep going" links, and leads the stories in the Learn Uyghur hub's children group. Four tools retain their existing tilim.net URLs — Word Chain Game (8), Tilim (18), Science Hub (32) and Children (34); migrate those after verifying their new destinations. Uyghur Words for Kids (36) now uses https://sozluk.idirak.com/.
 - Ninth guide batch, found by widening the repository search: Fairy Tale Treasury (19, UyghurTale — Chöchek), Children (34, tilim-tunes-world — Tilim Songs & Poems) and Writers (62, yazghuchi). 72 tools carry a guide, 71 full; `check:seo-pages` covers all 71. Tool 19's catalogue line said only "write stories with AI"; it is a folk-tale library whose AI tale writer needs the reader's own OpenAI, xAI or Anthropic key, and both the description and the guide now say so.
 - Owner follow-ups from batch 9: Children's catalogue line promises games, but its Gamification page shows fixed sample numbers (3-day streak, 45 stars), so the guide leaves games out; Writers' Abdurehim Ötkür biography says he was born in Kashgar, while the Scholars Archive (uyghur.idirak.com) says Qumul, and several of the works it lists could not be confirmed — the Writers biographies need a fact check. Still no repository found for Hashtag Generator (29), Heads Up! (44), Islam (47), Arzu (54), Palwan (56) or Descent (93).
 - Tool-page meta descriptions now fit the ~160 characters a search snippet shows (now `lib/meta-text.ts`, tested in `scripts/meta-text.test.mjs`): the guide's first Uyghur sentence leads, the English catalogue line follows when both fit, and an over-long sentence is shortened at a word boundary. Before, a guide's whole opening paragraph (200–300 characters) was used, so snippets were cut mid-word and the English never showed. Audit warnings fell from 138 to 73, and no tool page is flagged for a long description; the remaining warnings are article titles and descriptions.
@@ -1318,3 +1321,34 @@ Fix previews disappearing for Writers, Uyghur English and Characters (Haraktir) 
 
 **Next**
 Spot-check the live directory on an actual phone; improve the underlying tools’ translations separately when needed.
+
+
+### 2026-10-06 — Sozluk domain and redesigned preview
+
+**Goal**
+Move Uyghur Words for Kids from sozluk.tilim.net to sozluk.idirak.com in the Idirak directory, refresh its preview, and push the update.
+
+**Completed**
+- Inspected the existing catalogue, registry slug derivation, preview metadata, generated files, local project instructions, and bundled Next.js image/redirect guides.
+- Kept stable tool ID 36 and its bilingual Education copy; updated its launch URL, link snapshot, and generated `public/llms.txt`.
+- Migrated the derived preview key from `uyghur-words-for-kids` to `sozluk` and replaced the old JPEG with a real live-site 640 × 400 capture (cache hash `8881d750465c`).
+- Verified HTTP 200 at the new domain. Recorded the English-led bilingual screenshot truthfully as `shotLanguage: en`; it remains visible in both directory languages.
+- Preserved all 98 other preview entries, global capture timestamp, and totals; added tool 36's old slug to the existing permanent-redirect aliases.
+- Passed all 208 tests, TypeScript, targeted ESLint, all prebuild gates, and `npm run build -- --webpack` (311 static pages).
+- Browser checked the decoded/versioned preview and new launch URL in English and Uyghur homepage cards, plus tool 36 at 390px RTL with no horizontal overflow or console errors.
+- HTTP-verified both `/tools/uyghur-words-for-kids` and `/tools/sozluk` return 308 redirects to the stable `/tools/36` detail route.
+
+**Files Changed**
+- `lib/constants.ts`, `next.config.ts`
+- `public/project-health.json`, `public/llms.txt`
+- `public/shots/sozluk.jpg`; removed the unreferenced `public/shots/uyghur-words-for-kids.jpg`
+- `LINKS-LIST.MD`, `PROGRESS.md`
+
+**Important Notes**
+- Verification used an isolated copy at `/private/tmp/idirak-sozluk-update/worktree`, served at `http://127.0.0.1:3003` for review.
+- Screenshot and browser proofs are under `/private/tmp/idirak-sozluk-update`; only the production JPEG is committed.
+- The existing unrelated article-page lint issue, redirect-count warning, and old Browserslist data remain separate from this migration.
+- Other tilim.net tools, descriptions, IDs, newsletter delivery, and dependencies are unchanged.
+
+**Next**
+- Confirm Vercel's deployment of the new main commit and check the production `/en`, `/ug`, and `/tools/36` link and preview.

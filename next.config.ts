@@ -64,6 +64,7 @@ const legacyToolSlugs: Partial<Record<number, readonly string[]>> = {
   15: ["uyghur-scholar"],
   // Descriptive aliases for language tools whose canonical slug is the subdomain label.
   31: ["learn-uyghur"],
+  36: ["uyghur-words-for-kids"],
   50: ["voice-to-text"],
   52: ["text-to-speech", "uyghur-tts"],
   85: ["uyghur-spell-checker"],

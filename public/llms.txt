@@ -61,7 +61,7 @@
 - [Learn Uyghur](https://ogen.idirak.com/) (ئۇيغۇر تىلى ئۆگىنىش) — Learn Uyghur through other languages.
 - [Science Hub](https://ilimpen.tilim.net/) (ئىلمپەن) — Uyghur science learning hub.
 - [Children](https://sheir.tilim.net/) (بالىلار) — Poems, songs, and games for kids.
-- [Uyghur Words for Kids](https://sozluk.tilim.net/) (سۆزلۈكلەر) — Picture words in Uyghur for children: 21 topics and 250+ words with audio and games.
+- [Uyghur Words for Kids](https://sozluk.idirak.com/) (سۆزلۈكلەر) — Picture words in Uyghur for children: 21 topics and 250+ words with audio and games.
 - [Kitaphumar](https://kitaphumar.idirak.com/) (كىتابخۇمار) — Resources for Uyghur book lovers.
 - [Dunyarim](https://dunyarim.idirak.com/) (دۇنيارىم) — Creative education platform for children.
 - [Uyghur English](https://english.idirak.com/) (ئىنگلىزچە ئۆگىنىش) — AI-powered English learning platform for Uyghur speakers.
