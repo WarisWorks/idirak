@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-Writers, Uyghur English and Characters now use their saved previews in both directory languages. Removed the older English-screenshot suppression from the shared preview helper and its unused language argument; health checks, cache versions and capture protections are preserved. All 208 tests, TypeScript, targeted lint, prebuild checks and the Webpack production build pass. Browser language-switch and mobile RTL checks pass; publication of this preview fix is in progress.
+Writers, Uyghur English and Characters now use their saved previews in both directory languages. Removed the older English-screenshot suppression from the shared preview helper and its unused language argument; health checks, cache versions and capture protections are preserved. All 208 tests, TypeScript, targeted lint, prebuild checks and the Webpack production build pass. Browser language-switch and mobile RTL checks pass. Fix commit `a5ffe35` is pushed to main, successfully deployed by Vercel and verified on the live Uyghur homepage for all three tools.
 
 Lughet is live as tool 100 in the shared Language catalogue, bringing the active catalogue to 99 tools. It has Uyghur/English descriptions, a real live Uyghur homepage preview, matching health metadata, and regenerated catalogue/link snapshots. Main directory search, Language category, detail page and mobile RTL checks pass. All 206 tests, TypeScript, changed-source lint, prebuild gates and the Webpack production build pass. Feature commit `53b5ec0` is pushed to main and successfully deployed by Vercel; the production English/Uyghur homepage searches, Language category and mobile detail page are verified. Full lint still reports the known article-page effect error described below; the catalogue change does not touch that file.
 
@@ -102,7 +102,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - Replaced the `/tools` hero with a full-bleed AI treatment: scanning neural lattice, auroras, gradient headline, live index readout, and a counter-rotating category constellation around a glowing core, drawn entirely in CSS.
 
 ## In Progress
-- Publishing the reviewed bilingual-preview fix and verifying the live release.
+- No active implementation work for the bilingual-preview request; the fix is pushed and verified live.
 
 ## Remaining / TODO
 - Verify the complete live hub release in both languages and measure on a real phone; monitor Bing's refreshed sitemap processing.
@@ -1311,8 +1311,10 @@ Fix previews disappearing for Writers, Uyghur English and Characters (Haraktir) 
 
 **Important Notes**
 - The previous October 3 session is preserved as history; its screenshot display policy is superseded by this user-requested fix. No recapture, manifest relabeling, dependency or deployment-configuration change was needed.
-- The browser temporarily disconnected, then reconnected; all planned local UI checks were completed. Proofs: `/tmp/idirak-writers-preview-uy.jpg`, `/tmp/idirak-characters-preview-uy.jpg` and `/tmp/idirak-english-preview-uy-mobile.jpg`.
-- Publication is pending. Existing article-page full-lint error and nonfatal workspace-root/redirect/Browserslist warnings remain separate from this fix.
+- The browser temporarily disconnected, then reconnected; all planned local UI checks were completed. Local desktop proofs: `/tmp/idirak-writers-preview-uy.jpg` and `/tmp/idirak-characters-preview-uy.jpg`. Live full-context/card proofs: `/tmp/idirak-previews-live-uy.jpg` and `/tmp/idirak-preview-fixed-card.jpg`.
+- Pushed feature commit `a5ffe35afd338fd517c334fec57da6e89a80fce1` to main. Vercel reported success at 11:27:21 UTC: https://vercel.com/warisworks-projects/idirak/GPcFyUFsYabCPB3h4nC37hQbksR3.
+- Verified all three production Uyghur homepage previews decode at 640 × 400, Characters stays visible after the live English switch, and Uyghur English has a decoded preview with no overflow at the 390px mobile breakpoint.
+- Existing article-page full-lint error and nonfatal workspace-root/redirect/Browserslist warnings remain separate from this fix.
 
 **Next**
-Push the reviewed fix, verify the production deployment and both live language views, then spot-check on an actual phone.
+Spot-check the live directory on an actual phone; improve the underlying tools’ translations separately when needed.
