@@ -60,7 +60,7 @@ export default function PricingList() {
     <div className={styles.cardGrid}>
       {coreProjects.map(({ project, purpose, description }) => {
         const Icon = project.icon;
-        const shot = getProjectShot(project.slug, language);
+        const shot = getProjectShot(project.slug);
 
         return (
           <a

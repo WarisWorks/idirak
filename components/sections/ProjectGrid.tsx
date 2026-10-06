@@ -36,7 +36,7 @@ export default function ProjectGrid({ projects }: ProjectGridProps) {
           tool.category.key,
           tool.category.label,
         );
-        const shot = getProjectShot(tool.slug, language);
+        const shot = getProjectShot(tool.slug);
 
         return (
           <BorderGlow

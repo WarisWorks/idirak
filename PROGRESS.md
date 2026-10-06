@@ -1,11 +1,14 @@
 # Project Progress
 
 ## Current Status
+Writers, Uyghur English and Characters now use their saved previews in both directory languages. Removed the older English-screenshot suppression from the shared preview helper and its unused language argument; health checks, cache versions and capture protections are preserved. All 208 tests, TypeScript, targeted lint, prebuild checks and the Webpack production build pass. Browser language-switch and mobile RTL checks pass; publication of this preview fix is in progress.
+
 Lughet is live as tool 100 in the shared Language catalogue, bringing the active catalogue to 99 tools. It has Uyghur/English descriptions, a real live Uyghur homepage preview, matching health metadata, and regenerated catalogue/link snapshots. Main directory search, Language category, detail page and mobile RTL checks pass. All 206 tests, TypeScript, changed-source lint, prebuild gates and the Webpack production build pass. Feature commit `53b5ec0` is pushed to main and successfully deployed by Vercel; the production English/Uyghur homepage searches, Language category and mobile detail page are verified. Full lint still reports the known article-page effect error described below; the catalogue change does not touch that file.
 
 The October 4 generated-catalogue retirement and navbar repairs are already present in the clean starting main branch (`c944374`). Previous session histories remain below. The earlier default Turbopack stall, nonfatal build warnings and Bing processing follow-ups remain separate tasks.
 
 ## Completed
+- Restored Writers, Uyghur English and Characters previews in Uyghur cards and shared detail/category consumers by making saved screenshot availability independent of UI language. Added regressions covering all three real catalogue entries, missing/unhealthy previews and cache versions.
 - Added Lughet Dictionary (لۇغەت), tool 100, to the Language directory with bilingual copy and a real 640 × 400 Uyghur screenshot. Shared registry consumers expose it in homepage search, the tools index, category, details, sitemap and newsletter catalogue; generated files and preview totals are synchronized at 99.
 - Completed EtlesAI's retirement across the generated catalogue, bilingual AI hub, health manifest and newsletter coverage; restored all prebuild gates and production compilation, and added a regression check for unknown AI-hub tool IDs.
 - Fixed English navbar overlap and brand-tagline wrapping by giving the header sufficient space and preventing its three layout groups from shrinking; preserved existing compact/mobile navigation and RTL behavior.
@@ -99,7 +102,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - Replaced the `/tools` hero with a full-bleed AI treatment: scanning neural lattice, auroras, gradient headline, live index readout, and a counter-rotating category constellation around a glowing core, drawn entirely in CSS.
 
 ## In Progress
-- No active implementation work for the Lughet tools-directory request; the feature is pushed and verified live.
+- Publishing the reviewed bilingual-preview fix and verifying the live release.
 
 ## Remaining / TODO
 - Verify the complete live hub release in both languages and measure on a real phone; monitor Bing's refreshed sitemap processing.
@@ -112,6 +115,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- A healthy saved screenshot is available in every directory UI language. `shotLanguage` records the captured content; it no longer hides cards. Captures still prefer Uyghur and preserve previous good files when a refresh fails or has a language mismatch. This supersedes the October 3 display restriction.
 - The header alone has a 100rem maximum width with responsive 1.25–2.5rem gutters. Brand, navigation and utility groups keep their intrinsic widths, and the tagline does not wrap. Existing 1024px compact navigation and 1536px full navigation breakpoints remain; verified both languages and the additional Home control on inner pages.
 - Delete assets only after checking module reachability, CSS/data/metadata references and generated filenames. Keep PWA/verification files and the complete active screenshot manifest. Asset validation reports missing files but does not automatically prune files.
 - Preserve the full promotional content after the directory; use direct shortcuts instead of a nonfunctional hero demo.
@@ -1283,3 +1287,32 @@ Add https://lughet.idirak.com/ to Idirak's tools directory and push the update.
 
 **Next**
 Spot-check the live Lughet listing on an actual phone; a bilingual usage guide can be added through the existing guide pipeline when needed.
+
+
+### 2026-10-06 — Restore previews in both UI languages
+
+**Goal**
+Fix previews disappearing for Writers, Uyghur English and Characters (Haraktir) when the Idirak page is in Uyghur.
+
+**Completed**
+- Read current project memory, catalogue/preview consumers, capture protections, existing tests and the bundled Next.js image guide. The starting tree was clean at `e8f61f9`; fetched main with no incoming changes.
+- Reproduced the missing Writers preview in production and confirmed Characters' JPEG rendered in English. All three healthy manifest entries have valid saved files; the shared helper's October 3 rule deliberately returned no URL for English screenshots in Uyghur UI.
+- Removed that display restriction and the unused language argument from the preview APIs and four shared UI consumers. Preserved screenshot metadata/assets, unhealthy/missing-image fallbacks, versioned URLs and capture-quality protections.
+- Replaced the previous suppression expectation, added real catalogue/JPEG regressions for IDs 62, 64 and 33, tested English query-string cache versioning, and adjusted the existing Rocket test to the language-independent API.
+- All 208 unit tests, TypeScript, targeted source/test lint, asset/SEO/generated-catalogue/social-card prebuild checks and `npm run build -- --webpack` pass; 311 static pages generated. Independent read-only diff review found no actionable issues.
+- Browser verified all three 640 × 400 previews in Uyghur and after switching to English. Checked Uyghur English's homepage card and Characters' detail page at 390px RTL: images decoded, no horizontal overflow.
+- Production-server HTML checks pass for all three homepage previews in both languages, the complete tools index, Culture/Education/AI categories and details under both language preferences; JPEG requests return 200 with the correct content type.
+
+**Files Changed**
+- `lib/project-preview.ts`, `lib/project-health.ts`
+- `components/sections/ProjectGrid.tsx`, `components/sections/LearningPath.tsx`, `components/sections/PricingList.tsx`, `components/learn/LearnHub.tsx`
+- `scripts/preview-language.test.mjs`, `scripts/rocket-project.test.mjs`
+- `PROJECT.md`, `PROGRESS.md`
+
+**Important Notes**
+- The previous October 3 session is preserved as history; its screenshot display policy is superseded by this user-requested fix. No recapture, manifest relabeling, dependency or deployment-configuration change was needed.
+- The browser temporarily disconnected, then reconnected; all planned local UI checks were completed. Proofs: `/tmp/idirak-writers-preview-uy.jpg`, `/tmp/idirak-characters-preview-uy.jpg` and `/tmp/idirak-english-preview-uy-mobile.jpg`.
+- Publication is pending. Existing article-page full-lint error and nonfatal workspace-root/redirect/Browserslist warnings remain separate from this fix.
+
+**Next**
+Push the reviewed fix, verify the production deployment and both live language views, then spot-check on an actual phone.

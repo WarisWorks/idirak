@@ -40,12 +40,11 @@ export interface ProjectHealthManifest {
 export const projectHealth = manifest as ProjectHealthManifest;
 
 /**
- * Thumbnail for a project, or undefined when it has never been captured or its
- * last capture failed. Known English previews use the icon fallback in Uyghur
- * views. The capture run preserves good thumbnails when a refresh fails.
+ * Thumbnail for a healthy project with a saved screenshot, in either UI language.
+ * The capture run preserves good thumbnails when a refresh fails.
  */
-export function getProjectShot(slug: string, language: "uy" | "en" = "uy"): string | undefined {
-  return projectPreviewUrl(projectHealth.projects[slug], language);
+export function getProjectShot(slug: string): string | undefined {
+  return projectPreviewUrl(projectHealth.projects[slug]);
 }
 
 export function getProjectHealth(slug: string): ProjectHealthEntry | undefined {
