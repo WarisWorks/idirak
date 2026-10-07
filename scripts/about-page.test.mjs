@@ -19,7 +19,7 @@ test("the About support CTA uses the shared Ko-fi destination", () => {
 
 test("the About page does not mount another floating Ko-fi widget", () => {
   const about = readSource("components/about/AboutPageView.tsx");
-  const layout = readSource("app/layout.tsx");
+  const layout = readSource("app/[locale]/layout.tsx");
 
   assert.doesNotMatch(about, /BmcWidget|kofiWidgetOverlay|overlay-widget\.js/);
   assert.equal((layout.match(/<BmcWidget \/>/g) ?? []).length, 1);

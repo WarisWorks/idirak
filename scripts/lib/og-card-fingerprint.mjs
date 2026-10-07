@@ -36,7 +36,7 @@ export const repoRoot = path.join(
  * rendered text instead, so a reworded count still moves the URL.
  */
 export const CARD_DESIGN_SOURCES = [
-  "app/tools/category/[slug]/opengraph-image.tsx",
+  "app/[locale]/tools/category/[slug]/opengraph-image.tsx",
   "lib/og-theme.ts",
   "lib/og-text.ts",
   "public/fonts/alkatip-basma.ttf",

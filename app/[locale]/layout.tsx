@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cookies, headers } from "next/headers";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
 import BmcWidget from "@/components/BmcWidget";
 import { Source_Code_Pro, Space_Grotesk } from "next/font/google";
@@ -13,7 +12,7 @@ import {
   SITE_URL,
   absoluteUrl,
 } from "@/lib/seo";
-import "./globals.css";
+import "../globals.css";
 
 // Self-hosted at build time and preloaded, instead of the chain of Google Fonts
 // @imports at the top of globals.css that held up first paint on every page.
@@ -103,26 +102,32 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Every page is prerendered once per language and served from the CDN. The
+ * proxy (proxy.ts) picks the variant: the URL's own language for /ug, /en and
+ * the single-language hubs, otherwise the visitor's `lang` cookie. Public URLs
+ * never carry this segment — /ug/tools/63 redirects to /tools/63.
+ */
+const SEGMENT_LANGUAGE: Readonly<Record<string, Language>> = { ug: "uy", en: "en" };
+
+export function generateStaticParams() {
+  return Object.keys(SEGMENT_LANGUAGE).map((locale) => ({ locale }));
+}
+
+// No `dynamicParams = false` here: it would cascade to every page below, so an
+// unknown tool or article id would fail before the page could call
+// notFound(), and visitors would get Next's bare 404 instead of the site's.
+// The proxy only ever rewrites to "ug" or "en".
+
 export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
-  const [cookieStore, requestHeaders] = await Promise.all([cookies(), headers()]);
-  const requestLanguage = requestHeaders.get("x-idirak-language");
-  const langCookie = cookieStore.get("lang")?.value;
-  const initialLanguage: Language =
-    requestLanguage === "en" || requestLanguage === "uy"
-      ? requestLanguage
-      : langCookie === "en"
-        ? "en"
-        : "uy";
-  // Set by the proxy only on single-language pages (lib/i18n/routes.ts).
-  const pageLanguageHeader = requestHeaders.get("x-idirak-page-language");
-  const pageLanguage: Language =
-    pageLanguageHeader === "en" || pageLanguageHeader === "uy"
-      ? pageLanguageHeader
-      : initialLanguage;
+  const { locale } = await params;
+  const pageLanguage: Language = SEGMENT_LANGUAGE[locale] ?? "uy";
 
   return (
     <html
@@ -164,7 +169,7 @@ export default async function RootLayout({
         <link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png" />
       </head>
       <body className="min-h-screen bg-n-8 font-sans text-n-1 antialiased">
-        <LanguageProvider initialLanguage={initialLanguage}>
+        <LanguageProvider initialLanguage={pageLanguage}>
           {children}
         </LanguageProvider>
         <BmcWidget />

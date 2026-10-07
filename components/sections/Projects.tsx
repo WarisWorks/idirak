@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Suspense,
   useCallback,
   useMemo,
   useRef,
@@ -70,11 +71,15 @@ function readServerPageSize() {
 
 /**
  * Filter state lives in the URL so a filtered view can be linked and shared.
- * It seeds the initial state through `useSearchParams`, which resolves the same
- * on the server and on the client, and is written back with
+ * It seeds the initial state from the query string and is written back with
  * `history.replaceState` rather than a router navigation: the filtering is
  * client-side, so navigating per keystroke would cost a server round-trip and
  * buy nothing.
+ *
+ * The homepage is prerendered, and a prerendered page has no query string, so
+ * `useSearchParams` sits behind a Suspense boundary whose fallback is the
+ * same directory, unfiltered. The static HTML therefore still carries every
+ * tool link; the browser then renders the URL's filters over it.
  */
 
 const copy = {
@@ -120,8 +125,22 @@ const copy = {
   },
 };
 
+type ParamReader = Pick<URLSearchParams, "get">;
+const NO_PARAMS: ParamReader = new URLSearchParams();
+
 export default function Projects() {
-  const searchParams = useSearchParams();
+  return (
+    <Suspense fallback={<ProjectDirectory searchParams={NO_PARAMS} />}>
+      <ProjectsFromUrl />
+    </Suspense>
+  );
+}
+
+function ProjectsFromUrl() {
+  return <ProjectDirectory searchParams={useSearchParams()} />;
+}
+
+function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
   const [page, setPage] = useState(() => {
     const requested = Number.parseInt(searchParams.get(PAGE_PARAM) ?? "", 10);
     return Number.isFinite(requested) ? Math.max(requested, 1) : 1;
