@@ -53,14 +53,6 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "atlas-ai": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/atlas-ai.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "en"
-    },
     "aynuri": {
       "ok": true,
       "status": null,
@@ -758,16 +750,27 @@
       "shotUpdated": true,
       "shot": "/shots/ziyaret.jpg"
     },
-    "uyghur-words-for-kids": {
+    "sozluk": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/uyghur-words-for-kids.jpg",
+      "shot": "/shots/sozluk.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "en",
+      "shotVersion": "8881d750465c",
+      "shotCapturedAt": "2026-10-06T13:08:58.644Z",
+      "shotSourceUrl": "https://sozluk.idirak.com/"
+    },
+    "lughet": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/lughet.jpg",
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "ug",
-      "shotVersion": "b3601f87fce1",
-      "shotCapturedAt": "2026-10-03T04:52:35.080052Z",
-      "shotSourceUrl": "https://sozluk.tilim.net/"
+      "shotVersion": "e03666fd19ef",
+      "shotCapturedAt": "2026-10-06",
+      "shotSourceUrl": "https://lughet.idirak.com/?lang=uy"
     }
   }
 }

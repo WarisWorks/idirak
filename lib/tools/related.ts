@@ -29,7 +29,7 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
     // curated sources.
     13: ["ai-search-engines", "rag-ai-algorithms", "llm-wiki"],
     // Atlas AI generates images from a prompt.
-    14: ["ai-image-video-generation", "prompt-engineering"],
+    // 14: ["ai-image-video-generation", "prompt-engineering"],
     16: ["ai-encyclopedia", "ai-search-engines"],
     // Writing stories with AI assistance is prompt work.
     19: ["prompt-engineering", "uyghur-prompting"],

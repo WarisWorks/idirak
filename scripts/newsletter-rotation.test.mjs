@@ -11,9 +11,9 @@ const WEEK = 7 * 24 * 60 * 60 * 1000;
 const projects = readProjectCatalogue();
 const epoch = new Date(NEWSLETTER_PROJECT_EPOCH);
 
-test("newsletter catalogue contains all 99 projects, including Rocket", () => {
-  assert.equal(projects.length, 99);
+test("newsletter catalogue includes Rocket and excludes retired EtlesAI", () => {
   assert.ok(projects.some((project) => project.slug === "rocket"));
+  assert.ok(!projects.some((project) => project.id === 14 || project.slug === "atlas-ai"));
 });
 
 test("the launch week starts with the first catalogue project", () => {

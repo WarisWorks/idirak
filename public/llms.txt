@@ -26,14 +26,14 @@
 ## Categories
 
 - [Education](https://www.idirak.com/tools/category/education): 20 tools
-- [AI](https://www.idirak.com/tools/category/ai): 16 tools
 - [Games](https://www.idirak.com/tools/category/games): 16 tools
+- [AI](https://www.idirak.com/tools/category/ai): 15 tools
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
 - [Design](https://www.idirak.com/tools/category/design): 6 tools
 - [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
+- [Language](https://www.idirak.com/tools/category/language): 4 tools
 - [Culture](https://www.idirak.com/tools/category/culture): 3 tools
 - [Faith](https://www.idirak.com/tools/category/faith): 3 tools
-- [Language](https://www.idirak.com/tools/category/language): 3 tools
 - [Utility](https://www.idirak.com/tools/category/utility): 3 tools
 - [Hero](https://www.idirak.com/tools/category/hero): 2 tools
 - [Intelligence](https://www.idirak.com/tools/category/intelligence): 2 tools
@@ -61,7 +61,7 @@
 - [Learn Uyghur](https://ogen.idirak.com/) (ئۇيغۇر تىلى ئۆگىنىش) — Learn Uyghur through other languages.
 - [Science Hub](https://ilimpen.tilim.net/) (ئىلمپەن) — Uyghur science learning hub.
 - [Children](https://sheir.tilim.net/) (بالىلار) — Poems, songs, and games for kids.
-- [Uyghur Words for Kids](https://sozluk.tilim.net/) (سۆزلۈكلەر) — Picture words in Uyghur for children: 21 topics and 250+ words with audio and games.
+- [Uyghur Words for Kids](https://sozluk.idirak.com/) (سۆزلۈكلەر) — Picture words in Uyghur for children: 21 topics and 250+ words with audio and games.
 - [Kitaphumar](https://kitaphumar.idirak.com/) (كىتابخۇمار) — Resources for Uyghur book lovers.
 - [Dunyarim](https://dunyarim.idirak.com/) (دۇنيارىم) — Creative education platform for children.
 - [Uyghur English](https://english.idirak.com/) (ئىنگلىزچە ئۆگىنىش) — AI-powered English learning platform for Uyghur speakers.
@@ -72,25 +72,6 @@
 - [Seed Atlas](https://seeds.idirak.com/) (ئۇرۇق ئاتلىسى) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops.
 - [Kidsbook](https://aynuri.idirak.com/) (بالىلار كىتابلىرى) — Illustrated Uyghur bedtime stories for children to read before sleep.
 - [Rocket — Ascent](https://rocket.idirak.com/) (راكېتا · ئاسېنت) — Scroll through a rocket launch and explore rocket anatomy, engines, flight and staging with interactive Uyghur and English guides.
-
-### AI
-
-- [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
-- [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — The Uyghur-first UyghurAI model family and its roadmap.
-- [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
-- [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI translation between Uyghur and other Turkic languages.
-- [Idirak Search](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — AI search that answers questions in Uyghur directly.
-- [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
-- [Atlas AI](https://etlesai.vercel.app/) (ئەتلەس AI) — Generate images with AI.
-- [Ulan AI](https://ulan-ai.vercel.app/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
-- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — 3D Uyghur cultural characters and professions.
-- [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
-- [Zerre +](https://zerre.idirak.com/) (زەررە) — Interactive 3D particle art with Uyghur cultural and cosmic forms.
-- [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
-- [Voice to Text](https://voice.idirak.com/) (ئاۋازنى تېكىستقا) — Convert Uyghur speech to text automatically.
-- [ASR Voice Recognition](https://asr.idirak.com/) (ASR ئاۋاز تونۇش) — AI-powered automatic speech recognition system.
-- [Text to Speech](https://tts.idirak.com/) (تېكىستنى ئاۋازغا) — Convert Uyghur text to natural speech with AI.
-- [Betim](https://betim.idirak.com/) (بېتىم) — Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.
 
 ### Games
 
@@ -110,6 +91,24 @@
 - [Ink — Turf Battle](https://seyah.idirak.com/) (سىياھ — زېمىن توپىلىڭى) — Paint the arena, swim through your ink, and challenge the opposing team in Seyah, a 4-on-4 turf battle.
 - [Ink Wave](https://seyah-purkush.idirak.com/) (سىياھ دولقۇنى) — Claim territory in Seyah Purkush, a colorful 6-on-6 ink battle. Choose your loadout and paint the arena in your team's color.
 - [Journey to the Homeland](https://ziyaret.idirak.com/) (ۋەتەنگە ساياھەت) — Explore ancient streets, a bazaar, a Muqam courtyard, and vineyards on foot or from the air in Ziyaret.
+
+### AI
+
+- [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
+- [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — The Uyghur-first UyghurAI model family and its roadmap.
+- [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
+- [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI translation between Uyghur and other Turkic languages.
+- [Idirak Search](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — AI search that answers questions in Uyghur directly.
+- [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
+- [Ulan AI](https://ulan-ai.vercel.app/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
+- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — 3D Uyghur cultural characters and professions.
+- [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
+- [Zerre +](https://zerre.idirak.com/) (زەررە) — Interactive 3D particle art with Uyghur cultural and cosmic forms.
+- [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
+- [Voice to Text](https://voice.idirak.com/) (ئاۋازنى تېكىستقا) — Convert Uyghur speech to text automatically.
+- [ASR Voice Recognition](https://asr.idirak.com/) (ASR ئاۋاز تونۇش) — AI-powered automatic speech recognition system.
+- [Text to Speech](https://tts.idirak.com/) (تېكىستنى ئاۋازغا) — Convert Uyghur text to natural speech with AI.
+- [Betim](https://betim.idirak.com/) (بېتىم) — Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.
 
 ### Tools
 
@@ -139,6 +138,13 @@
 - [Paint](https://boyash.idirak.com/) (بوياش) — Free colouring pages for children to colour online or print.
 - [Uyghur Sketchbook](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan.
 
+### Language
+
+- [Translation Hub](https://terjime.idirak.com/) (تەرجىمە تىللار) — Translate across all languages.
+- [Imla](https://imla.idirak.com/) (ئىملا) — Quickly and safely check spelling errors in Uyghur text.
+- [Uyghur Names Dictionary](https://isim.idirak.com/) (ئۇيغۇرچە ئىسىملار لۇغىتى) — Search 7,132 Uyghur names and explore their meanings, variants, and origins.
+- [Lughet Dictionary](https://lughet.idirak.com/) (لۇغەت) — Search Uyghur and Chagatai words, explore English, Chinese and Turkish meanings, save vocabulary and share words as images.
+
 ### Culture
 
 - [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
@@ -150,12 +156,6 @@
 - [Islam](https://islam.idirak.com/) (ئىسلام) — Islamic knowledge and resources.
 - [Ramadan Assistant](https://ramizan.idirak.com/) (رامىزان ياردەمچىسى) — Stay on top of Ramadan schedules and Islamic resources.
 - [Iman Noor Quran](https://quran.idirak.com/) (ئىمان نۇرى · قۇرئان) — Read the Quran like a printed Mushaf with Uyghur translation, tafsir, and recitation, plus offline reading and memorization tools.
-
-### Language
-
-- [Translation Hub](https://terjime.idirak.com/) (تەرجىمە تىللار) — Translate across all languages.
-- [Imla](https://imla.idirak.com/) (ئىملا) — Quickly and safely check spelling errors in Uyghur text.
-- [Uyghur Names Dictionary](https://isim.idirak.com/) (ئۇيغۇرچە ئىسىملار لۇغىتى) — Search 7,132 Uyghur names and explore their meanings, variants, and origins.
 
 ### Utility
 

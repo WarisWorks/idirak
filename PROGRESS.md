@@ -1,22 +1,27 @@
 # Project Progress
 
 ## Current Status
-PR #94 now includes the latest `main`. Its generated catalogue conflict is resolved, preserving Rocket (99), the Chöchek domain update and Kidsbook bedtime-reading copy. Local tests and prebuild checks pass; hosted checks and merge verification remain the release gate.
+Uyghur Words for Kids (tool 36) now uses `https://sozluk.idirak.com/` with a refreshed 640 × 400 preview of its live pastel neumorphic UI. Its new `sozluk` registry/preview key and versioned image work in both directory languages; indexed legacy directory aliases still redirect to `/tools/36`. All 208 tests, TypeScript, targeted lint, prebuild gates, Webpack production build, and desktop/mobile RTL browser checks pass. Feature commit `ba1e865` is pushed to main and successfully deployed by Vercel; production English/Uyghur homepage cards and tool 36 show the new URL and decoded preview.
 
-The Bing verification meta tag from commit `d5f9099` is live on `/`, `/ug` and `/en`. The signed-in Bing property already had access to the site; the canonical `https://www.idirak.com/sitemap.xml` was re-submitted on September 27, 2026 and now shows Processing. The live sitemap has 168 URLs; Bing still displays 165 from its September 25 crawl. Submission does not confirm indexing of the latest pages.
+Writers, Uyghur English and Characters now use their saved previews in both directory languages. Removed the older English-screenshot suppression from the shared preview helper and its unused language argument; health checks, cache versions and capture protections are preserved. All 208 tests, TypeScript, targeted lint, prebuild checks and the Webpack production build pass. Browser language-switch and mobile RTL checks pass. Fix commit `a5ffe35` is pushed to main, successfully deployed by Vercel and verified on the live Uyghur homepage for all three tools.
 
-The pre-push cleanup is complete: 69 unused images, two unused videos, 12 unreachable components and 11 legacy public source/style files were removed. The public directory is 26,032,433 bytes (24.83 MiB / 32.2%) smaller; all 97 tool previews and catalogue records are preserved. Unused dependencies and stale constants were removed, and a prebuild asset check now validates 171 local URLs. The 168 tests, full lint, TypeScript, production build, 174-file HTTP asset check and rendered SEO audit pass.
+Lughet is live as tool 100 in the shared Language catalogue, bringing the active catalogue to 99 tools. It has Uyghur/English descriptions, a real live Uyghur homepage preview, matching health metadata, and regenerated catalogue/link snapshots. Main directory search, Language category, detail page and mobile RTL checks pass. All 206 tests, TypeScript, changed-source lint, prebuild gates and the Webpack production build pass. Feature commit `53b5ec0` is pushed to main and successfully deployed by Vercel; the production English/Uyghur homepage searches, Language category and mobile detail page are verified. Full lint still reports the known article-page effect error described below; the catalogue change does not touch that file.
 
-The discovery, search, game-guide and mobile-rendering improvements were committed in `f9cc3dc`, followed by the bilingual AI hub in `be8b992`. The directory follows the hero; real shortcuts and article search work; compact laptop navigation is exposed; four game guides are bilingual with matching FAQ schema. Initial mobile-width script bytes fell about 16% in a local production comparison. Review of the hub release passed all 170 tests, full lint, TypeScript, SEO/prebuild checks, the Webpack build and local rendered-page audit. The latest Bing tag is deployed; a complete live hub-release audit and real-phone check remain recommended. No new Google Search Console action was taken during the Bing work; the last observed September 27 requests for `/tools/95`–`97` were pending.
+The October 4 generated-catalogue retirement and navbar repairs are already present in the clean starting main branch (`c944374`). Previous session histories remain below. The earlier default Turbopack stall, nonfatal build warnings and Bing processing follow-ups remain separate tasks.
 
 ## Completed
 - Every page is now prerendered and CDN-cacheable (`Cache-Control: s-maxage=31536000`) instead of rendered per request with `private, no-store`. Routes live under `app/[locale]` (ug, en) and the root layout takes the language from that segment, not from cookies and headers. `proxy.ts` maps public URLs onto it: /ug and /en are served as they are; the single-language hubs always get their own language; every other page gets the variant matching the `lang` cookie (Uyghur without one, which is what crawlers see); an internal /ug/… or /en/… URL redirects (308) to the public one and records the language. Public URLs, canonicals, hreflang and the sitemap are unchanged. Details: opening /ug or /en records the language in the browser (Next strips prefetch headers from the proxy's view, and remembering prefetches flipped the cookie — a bug the old proxy had too); the homepage directory reads its query string behind a Suspense boundary whose fallback is the unfiltered directory, so the static HTML keeps all 99 tool links; unknown URLs and ids get a localized 404 inside the site layout (`app/[locale]/not-found.tsx` and a catch-all) — Next still sends its error shell first and renders it on hydration, exactly as the live site already did; tool share images are named by their internal path (/ug/tools/63/opengraph-image), which the proxy serves directly; the category card design version moved only because its source file moved. Checked: `check:seo-pages` (178 URLs, tool FAQs in both languages via the cookie), the SEO audit (0 errors, 1 known warning), a browser run (no hydration or console errors; soft navigation, the language toggle, prefetched pages and reloads all keep the right language), `next start` and the standalone server. After deploying, confirm on Vercel that pages return `x-vercel-cache: HIT` and that switching to English persists across pages.
+- Migrated tool 36 from sozluk.tilim.net to sozluk.idirak.com, refreshed its preview and source/cache metadata, synchronized link snapshots, and preserved old directory redirects.
+- Restored Writers, Uyghur English and Characters previews in Uyghur cards and shared detail/category consumers by making saved screenshot availability independent of UI language. Added regressions covering all three real catalogue entries, missing/unhealthy previews and cache versions.
+- Added Lughet Dictionary (لۇغەت), tool 100, to the Language directory with bilingual copy and a real 640 × 400 Uyghur screenshot. Shared registry consumers expose it in homepage search, the tools index, category, details, sitemap and newsletter catalogue; generated files and preview totals are synchronized at 99.
+- Completed EtlesAI's retirement across the generated catalogue, bilingual AI hub, health manifest and newsletter coverage; restored all prebuild gates and production compilation, and added a regression check for unknown AI-hub tool IDs.
+- Fixed English navbar overlap and brand-tagline wrapping by giving the header sufficient space and preventing its three layout groups from shrinking; preserved existing compact/mobile navigation and RTL behavior.
 - Tenth guide batch: Planets Explorer (4, pilanitlar — its canonical is planit.idirak.com), Resimger (22, Resim — the only image-converter repository) and Snake (45, robo-snake-arcade — Vercel project `yilan`). 75 tools carry a guide; `check:seo-pages` covers 74. Catalogue lines for 4, 22 and 45 now say what each tool does, and Makanim (67) is described as the dashboard design with sample data it is.
 - Owner follow-ups from batch 10: four catalogue tools are demos with fixed sample data, so they get no guide — Memory (43, Xatire: dates labelled "test data", nothing is saved), Kelgusi (59, future: a gallery of UI demo sections), Generate (60, idirak-generate: waits 3–7 s, then shows pre-made sample images and videos chosen by keyword; no model runs) and Makanim (67, smart-home: no device connection). Resim's canonical URL, sitemap and Open Graph fall back to resim.vercel.app; set `NEXT_PUBLIC_SITE_URL=https://resimger.idirak.com` in its Vercel project.
 - Accessibility: Lighthouse 91–96 → 100 on the homepage, directory, category, learning hub, article and tool pages; axe (WCAG 2.2 AA) finds no violations on nine page types in dark and light themes. Muted text, accent badges and solid violet buttons meet 4.5:1 in both themes; tap targets are at least 24px; card links no longer hide their visible text behind an aria-label; heading levels no longer skip; article tables have a real header row and a focusable scroll region.
 - Speed (Lighthouse mobile, local production build): homepage performance 60 → 80–82, article 82 → 97, tool page 85 → 97, learning hub 84 → 95. The Uyghur face is ALKATIP Basma served from the site (woff2, swap, Arabic-only unicode-range, preloaded) instead of UKIJ Ekran from a third-party CSS @import that blocked first paint; Source Code Pro and Space Grotesk load through next/font; Sora and Fustat, loaded but unused, are gone; the Ko-fi widget loads at idle; homepage sections below the directory use content-visibility.
 - Every page's title and description now fit a search snippet (`lib/meta-text.ts`). Article titles keep both languages and the brand when they fit 60 characters, then fall back to the Uyghur title with the brand, then the Uyghur title alone; share cards (og:title, twitter:title) keep the full bilingual title. Article descriptions and the category pages follow the tool-page rule: the lead language's first sentence, the other language when both fit 160. Hand-written descriptions for /en, /learn-uyghur, /tools and /articles were tightened. `/articles` rendered "ماقالىلەر | Articles - Idirak | Idirak"; it is now "ماقالىلەر | Articles | Idirak". Idirak Search (12) was named just "Idirak" in English, so its title read "— Idirak | Idirak"; renamed after its Uyghur name (ئىدراك ئىزدەش بېتى), with a description taken from its guide. The Learn Uyghur hub's "Lessons and dictionaries" group held no dictionary (36 is a picture-word app), so it is now "Lessons and words". `check:seo-pages` now fails on a description over 160 characters or a repeated brand, and checks `/articles` and all 39 articles. Audit warnings: 73 → 1. The one left is the Claude Fable 5.1 article, whose Uyghur title alone is 61 characters; titles are never cut mid-phrase.
-- Moved off tilim.net, as the owner asked: Fairy Tale Treasury (19) now links https://chochek.idirak.com/, the domain its UyghurTale repository names. Its slug follows the subdomain, so the screenshot and health entry were renamed `fairy-tale-treasury` → `chochek`. Kidsbook (90, aynuri.idirak.com) is framed as bedtime reading for children — catalogue line, guide and keywords — joins the homepage learning path's "Keep going" links, and leads the stories in the Learn Uyghur hub's children group. Five tools still link tilim.net — Word Chain Game (8), Tilim (18), Science Hub (32), Children (34) and Uyghur Words for Kids (36) — because none of zenjirsoz, tilim, ilimpen, sheir or sozluk .idirak.com has DNS yet; switch each link once its subdomain is added in Vercel.
+- Moved off tilim.net, as the owner asked: Fairy Tale Treasury (19) now links https://chochek.idirak.com/, the domain its UyghurTale repository names. Its slug follows the subdomain, so the screenshot and health entry were renamed `fairy-tale-treasury` → `chochek`. Kidsbook (90, aynuri.idirak.com) is framed as bedtime reading for children — catalogue line, guide and keywords — joins the homepage learning path's "Keep going" links, and leads the stories in the Learn Uyghur hub's children group. Four tools retain their existing tilim.net URLs — Word Chain Game (8), Tilim (18), Science Hub (32) and Children (34); migrate those after verifying their new destinations. Uyghur Words for Kids (36) now uses https://sozluk.idirak.com/.
 - Ninth guide batch, found by widening the repository search: Fairy Tale Treasury (19, UyghurTale — Chöchek), Children (34, tilim-tunes-world — Tilim Songs & Poems) and Writers (62, yazghuchi). 72 tools carry a guide, 71 full; `check:seo-pages` covers all 71. Tool 19's catalogue line said only "write stories with AI"; it is a folk-tale library whose AI tale writer needs the reader's own OpenAI, xAI or Anthropic key, and both the description and the guide now say so.
 - Owner follow-ups from batch 9: Children's catalogue line promises games, but its Gamification page shows fixed sample numbers (3-day streak, 45 stars), so the guide leaves games out; Writers' Abdurehim Ötkür biography says he was born in Kashgar, while the Scholars Archive (uyghur.idirak.com) says Qumul, and several of the works it lists could not be confirmed — the Writers biographies need a fact check. Still no repository found for Hashtag Generator (29), Heads Up! (44), Islam (47), Arzu (54), Palwan (56) or Descent (93).
 - Tool-page meta descriptions now fit the ~160 characters a search snippet shows (now `lib/meta-text.ts`, tested in `scripts/meta-text.test.mjs`): the guide's first Uyghur sentence leads, the English catalogue line follows when both fit, and an over-long sentence is shortened at a word boundary. Before, a guide's whole opening paragraph (200–300 characters) was used, so snippets were cut mid-word and the English never showed. Audit warnings fell from 138 to 73, and no tool page is flagged for a long description; the remaining warnings are article titles and descriptions.
@@ -101,7 +106,7 @@ The discovery, search, game-guide and mobile-rendering improvements were committ
 - Replaced the `/tools` hero with a full-bleed AI treatment: scanning neural lattice, auroras, gradient headline, live index readout, and a counter-rotating category constellation around a glowing core, drawn entirely in CSS.
 
 ## In Progress
-- None for this request.
+- No active implementation work for the bilingual-preview request; the fix is pushed and verified live.
 
 ## Remaining / TODO
 - Verify the complete live hub release in both languages and measure on a real phone; monitor Bing's refreshed sitemap processing.
@@ -109,11 +114,13 @@ The discovery, search, game-guide and mobile-rendering improvements were committ
 - Investigate the previous default Turbopack build stall and remaining build warnings separately; Webpack builds complete.
 
 ## Known Issues
-- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:459`; the PR #94 changed files pass lint. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1058 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
+- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:473`; the October 4 build-fix source files pass targeted lint. The default Turbopack build previously stalled; `npm run build -- --webpack` succeeds. The latest build warns about the inferred workspace root, 1168 redirects, and old Browserslist data. Earlier builds also reported a nonfatal Google Fonts fetch failure for two social-image glyphs in this network-restricted environment.
 - The reported iPhone Chrome crash was consistent with memory pressure; its exact cause was never confirmed from device logs, but the user has since confirmed the deployed directory works on the affected iPhone.
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- A healthy saved screenshot is available in every directory UI language. `shotLanguage` records the captured content; it no longer hides cards. Captures still prefer Uyghur and preserve previous good files when a refresh fails or has a language mismatch. This supersedes the October 3 display restriction.
+- The header alone has a 100rem maximum width with responsive 1.25–2.5rem gutters. Brand, navigation and utility groups keep their intrinsic widths, and the tagline does not wrap. Existing 1024px compact navigation and 1536px full navigation breakpoints remain; verified both languages and the additional Home control on inner pages.
 - Delete assets only after checking module reachability, CSS/data/metadata references and generated filenames. Keep PWA/verification files and the complete active screenshot manifest. Asset validation reports missing files but does not automatically prune files.
 - Preserve the full promotional content after the directory; use direct shortcuts instead of a nonfunctional hero demo.
 - Load article metadata only on search open. Keep full article bodies out of the search bundle.
@@ -1197,3 +1204,154 @@ Resolve the conflict with main while preserving the Chöchek and Kidsbook update
 
 **Next**
 - Verify hosted checks and review results, merge PR #94, then verify production deployment.
+
+### 2026-10-04 — Fix crowded English navbar
+
+**Goal**
+Fix the English header's overlapping navigation/search controls and wrapped brand tagline while preserving the existing design and bilingual responsive behavior.
+
+**Completed**
+- Reproduced the problem in the browser: the shared page container limited the header to 1280px of content; its navigation shrank to 741px while the links needed about 809px, spilling into search.
+- Gave only the header a bounded 100rem container with responsive gutters. Prevented the brand, navigation and utility groups from shrinking and kept the tagline on one line.
+- Preserved all ten links, existing compact navigation, mobile menu, language switching and RTL layout.
+- Verified English at widths 320, 390, 640, 1023, 1024, 1280, 1535, 1536, 1600 and 1920px, and Uyghur at 390, 640, 1024, 1536 and 1920px. No header overlap or horizontal page overflow was observed. Checked the inner-page Home button at 1024 and 1536px, both themes, all ten menu links, Escape dismissal and focus return for menu/search.
+
+**Files Changed**
+- `components/layout/Header.tsx`
+- `app/globals.css`
+- `PROGRESS.md`
+
+**Important Notes**
+- TypeScript, targeted header ESLint, asset validation and `git diff --check` pass.
+- Full suite: 202 of 205 tests pass. Existing failures concern stale generated `llms.txt`, a newsletter expectation of 99 tools when the catalogue contains 98, and health totals out of sync with that catalogue. Navbar changes do not touch those inputs.
+- Full lint reports the existing `react-hooks/set-state-in-effect` error in `app/articles/page.tsx:473`.
+- `npm run build -- --webpack` stops in prebuild SEO validation because a guide links to missing tool 14; production compilation was not reached.
+- Saved a local corrected-header preview to `/tmp/idirak-navbar-english.png`. No deployment performed.
+
+**Next**
+- Reconcile the existing catalogue/guide/generated-file inconsistencies and article lint error, then deploy and verify the navbar on `/en` and `/ug`.
+
+### 2026-10-04 — Repair Vercel generated-catalogue build failure
+
+**Goal**
+Explain and fix the Vercel build on `main` commit `f20c22a` stopping at `check:llms`.
+
+**Completed**
+- Confirmed that EtlesAI's removal left the active catalogue at 98 tools while the committed generated file still reported 99 overall and 16 AI tools. Its category order also no longer matched the generator.
+- Ran the existing `npm run generate:llms` workflow to update `public/llms.txt`; preserved the freshness check.
+- The production build then exposed a second retirement omission: `lib/uyghur-ai-hub.ts` still required tool 14. Removed that ID from the creative-tools group and adjusted both languages' summary to describe the remaining web-page and agent-workflow tools.
+- Removed the retired `atlas-ai` health entry and updated its totals to 98, preserving all other previews and their capture dates.
+- Replaced the newsletter's hard-coded 99-project expectation with checks that Rocket remains present and retired EtlesAI remains absent; the existing rotation test still verifies that every catalogue project is visited exactly once per cycle.
+- Added a regression test that validates all curated AI-hub tool IDs against the active catalogue, catching retirement omissions before page generation.
+- Verified all four prebuild gates: asset references, canonical SEO, generated catalogue freshness and social-card design version.
+
+**Files Changed**
+- `public/llms.txt`
+- `lib/uyghur-ai-hub.ts`
+- `public/project-health.json`
+- `scripts/newsletter-rotation.test.mjs`
+- `scripts/seo-content.test.mjs`
+- `PROGRESS.md`
+
+**Important Notes**
+- All 206 unit tests, targeted ESLint, `git diff --check`, all prebuild gates and `npm run build -- --webpack` pass. The build compiles, typechecks and generates 309 static pages successfully.
+- Production-server HTTP checks pass for `/uyghur-ai`, `/suniy-idrak` and `/llms.txt`: both hubs use the correct language, omit retired tool 14 and retain tools 81/71; the generated file serves the 98-tool count.
+- The existing article-page full-lint error and nonfatal workspace-root/redirect/Browserslist warnings remain outside this fix.
+- No deployment configuration was changed, and no commit/push/deployment was performed.
+
+**Next**
+- Commit/push these changes and verify the next Vercel deployment, especially `/en`, `/ug`, `/uyghur-ai` and `/suniy-idrak`.
+
+
+### 2026-10-06 — Add Lughet to the tools directory
+
+**Goal**
+Add https://lughet.idirak.com/ to Idirak's tools directory and push the update.
+
+**Completed**
+- Inspected AGENTS, README, PROJECT, PROGRESS, the catalogue, registry, preview pipeline, routes and validations before changing code. Fetched origin; main was clean and current at `c944374`.
+- Added stable tool ID 100 in the existing Language category, with لۇغەت / Lughet Dictionary names, source-backed bilingual descriptions, BookOpen icon and new-tool badge. All existing IDs and curated lists are preserved.
+- Captured the live Uyghur Lughet homepage, cropped to its actual content area and compressed a 640 × 400 JPEG (22,982 bytes). Recorded its source, language, capture date and SHA-256 cache version `e03666fd19ef`; preserved every other preview and the original global capture timestamp.
+- Updated the Language category introduction, health totals to 99, generated `public/llms.txt`, and catalogue links snapshot. Synchronizing the latter also corrected five older English names to match the catalogue.
+- Passed all 206 existing tests, TypeScript, targeted lint, asset/SEO/catalogue/social-card gates and `npm run build -- --webpack`, generating 311 static pages.
+- Browser verified English and Uyghur dictionary copy, homepage search, versioned preview decoding, safe external launch attributes, `/tools/100` metadata and launch links, Language category membership, and the 390px RTL layout without horizontal overflow.
+
+**Files Changed**
+- `lib/constants.ts`, `lib/categories.ts`
+- `public/project-health.json`, `public/shots/lughet.jpg`, `public/llms.txt`
+- `LINKS-LIST.MD`, `PROGRESS.md`
+
+**Important Notes**
+- Full lint reproduces the pre-existing `react-hooks/set-state-in-effect` error at `app/articles/page.tsx:473`; both changed source files pass ESLint. No article, dependency, secret, newsletter-delivery or deployment-configuration changes were made.
+- Tool details and all directory/search/category/sitemap/newsletter consumers derive from the existing shared registry, so no duplicate card or bespoke route was added.
+- Local built preview: `http://127.0.0.1:3001/tools/100`. Proofs: `/tmp/idirak-lughet-directory.jpg` and `/tmp/idirak-lughet-detail-mobile.jpg`.
+- Pushed feature commit `53b5ec0aeab58003d84f23007043c7ba9f072a13` to `WarisWorks/idirak` main. Vercel reported deployment success at 11:12:15 UTC: https://vercel.com/warisworks-projects/idirak/9mpNpLT5YRDQEg3ZnT9mVB3ZuWXH. Netlify also reported its preview ready.
+- Verified production https://www.idirak.com/tools/100: canonical URL, bilingual names/copy, safely opening dictionary link and decoded versioned 640 × 400 preview. Both `/en?q=lughet#products` and `/ug?q=lughet#products` return the correct card; the Language category contains four tools. At 390px the RTL detail page has no horizontal overflow. Live proofs: `/tmp/idirak-lughet-live.jpg` and `/tmp/idirak-lughet-live-mobile.jpg`.
+- The previous successful font/assets and catalogue checks remain in place; known workspace-root/redirect/Browserslist warnings are nonfatal.
+
+**Next**
+Spot-check the live Lughet listing on an actual phone; a bilingual usage guide can be added through the existing guide pipeline when needed.
+
+
+### 2026-10-06 — Restore previews in both UI languages
+
+**Goal**
+Fix previews disappearing for Writers, Uyghur English and Characters (Haraktir) when the Idirak page is in Uyghur.
+
+**Completed**
+- Read current project memory, catalogue/preview consumers, capture protections, existing tests and the bundled Next.js image guide. The starting tree was clean at `e8f61f9`; fetched main with no incoming changes.
+- Reproduced the missing Writers preview in production and confirmed Characters' JPEG rendered in English. All three healthy manifest entries have valid saved files; the shared helper's October 3 rule deliberately returned no URL for English screenshots in Uyghur UI.
+- Removed that display restriction and the unused language argument from the preview APIs and four shared UI consumers. Preserved screenshot metadata/assets, unhealthy/missing-image fallbacks, versioned URLs and capture-quality protections.
+- Replaced the previous suppression expectation, added real catalogue/JPEG regressions for IDs 62, 64 and 33, tested English query-string cache versioning, and adjusted the existing Rocket test to the language-independent API.
+- All 208 unit tests, TypeScript, targeted source/test lint, asset/SEO/generated-catalogue/social-card prebuild checks and `npm run build -- --webpack` pass; 311 static pages generated. Independent read-only diff review found no actionable issues.
+- Browser verified all three 640 × 400 previews in Uyghur and after switching to English. Checked Uyghur English's homepage card and Characters' detail page at 390px RTL: images decoded, no horizontal overflow.
+- Production-server HTML checks pass for all three homepage previews in both languages, the complete tools index, Culture/Education/AI categories and details under both language preferences; JPEG requests return 200 with the correct content type.
+
+**Files Changed**
+- `lib/project-preview.ts`, `lib/project-health.ts`
+- `components/sections/ProjectGrid.tsx`, `components/sections/LearningPath.tsx`, `components/sections/PricingList.tsx`, `components/learn/LearnHub.tsx`
+- `scripts/preview-language.test.mjs`, `scripts/rocket-project.test.mjs`
+- `PROJECT.md`, `PROGRESS.md`
+
+**Important Notes**
+- The previous October 3 session is preserved as history; its screenshot display policy is superseded by this user-requested fix. No recapture, manifest relabeling, dependency or deployment-configuration change was needed.
+- The browser temporarily disconnected, then reconnected; all planned local UI checks were completed. Local desktop proofs: `/tmp/idirak-writers-preview-uy.jpg` and `/tmp/idirak-characters-preview-uy.jpg`. Live full-context/card proofs: `/tmp/idirak-previews-live-uy.jpg` and `/tmp/idirak-preview-fixed-card.jpg`.
+- Pushed feature commit `a5ffe35afd338fd517c334fec57da6e89a80fce1` to main. Vercel reported success at 11:27:21 UTC: https://vercel.com/warisworks-projects/idirak/GPcFyUFsYabCPB3h4nC37hQbksR3.
+- Verified all three production Uyghur homepage previews decode at 640 × 400, Characters stays visible after the live English switch, and Uyghur English has a decoded preview with no overflow at the 390px mobile breakpoint.
+- Existing article-page full-lint error and nonfatal workspace-root/redirect/Browserslist warnings remain separate from this fix.
+
+**Next**
+Spot-check the live directory on an actual phone; improve the underlying tools’ translations separately when needed.
+
+
+### 2026-10-06 — Sozluk domain and redesigned preview
+
+**Goal**
+Move Uyghur Words for Kids from sozluk.tilim.net to sozluk.idirak.com in the Idirak directory, refresh its preview, and push the update.
+
+**Completed**
+- Inspected the existing catalogue, registry slug derivation, preview metadata, generated files, local project instructions, and bundled Next.js image/redirect guides.
+- Kept stable tool ID 36 and its bilingual Education copy; updated its launch URL, link snapshot, and generated `public/llms.txt`.
+- Migrated the derived preview key from `uyghur-words-for-kids` to `sozluk` and replaced the old JPEG with a real live-site 640 × 400 capture (cache hash `8881d750465c`).
+- Verified HTTP 200 at the new domain. Recorded the English-led bilingual screenshot truthfully as `shotLanguage: en`; it remains visible in both directory languages.
+- Preserved all 98 other preview entries, global capture timestamp, and totals; added tool 36's old slug to the existing permanent-redirect aliases.
+- Passed all 208 tests, TypeScript, targeted ESLint, all prebuild gates, and `npm run build -- --webpack` (311 static pages).
+- Browser checked the decoded/versioned preview and new launch URL in English and Uyghur homepage cards, plus tool 36 at 390px RTL with no horizontal overflow or console errors.
+- HTTP-verified both `/tools/uyghur-words-for-kids` and `/tools/sozluk` return 308 redirects to the stable `/tools/36` detail route.
+
+**Files Changed**
+- `lib/constants.ts`, `next.config.ts`
+- `public/project-health.json`, `public/llms.txt`
+- `public/shots/sozluk.jpg`; removed the unreferenced `public/shots/uyghur-words-for-kids.jpg`
+- `LINKS-LIST.MD`, `PROGRESS.md`
+
+**Important Notes**
+- Verification used an isolated copy at `/private/tmp/idirak-sozluk-update/worktree`, served at `http://127.0.0.1:3003` for review.
+- Screenshot and browser proofs are under `/private/tmp/idirak-sozluk-update`; only the production JPEG is committed.
+- The existing unrelated article-page lint issue, redirect-count warning, and old Browserslist data remain separate from this migration.
+- Other tilim.net tools, descriptions, IDs, newsletter delivery, and dependencies are unchanged.
+- Pushed feature commit `ba1e865b80fb8bf8f73d51b6391bfd642ce2ebb9` to `WarisWorks/idirak` main. Vercel reported deployment success: https://vercel.com/warisworks-projects/idirak/2keAn6wWfc5kRfbz5PuxqvUUfnWw.
+- Verified production `/en`, `/ug`, and `/tools/36`: each launches `https://sozluk.idirak.com/` and displays the decoded 640 × 400 preview. Downloaded production JPEG bytes match committed SHA-256 prefix `8881d750465c`.
+
+**Next**
+- Spot-check the live Sozluk card on an actual phone; verify new destinations separately before migrating the four remaining tilim.net tools.

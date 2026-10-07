@@ -129,7 +129,7 @@ export default function Header() {
 
           <Link
             href={localeHomePath}
-            className="group flex min-w-0 items-center gap-2 sm:gap-3"
+            className="group flex shrink-0 items-center gap-2 sm:gap-3"
             aria-label="Idirak home"
           >
             <span className="v2-logo-mark v2-header-logo">
@@ -146,14 +146,14 @@ export default function Header() {
               <span className="block text-[1.05rem] font-semibold leading-none tracking-[-0.02em] text-n-1">
                 Idirak
               </span>
-              <span className="mt-1 hidden text-[0.6rem] font-medium uppercase tracking-[0.18em] text-n-3 sm:block">
+              <span className="mt-1 hidden whitespace-nowrap text-[0.6rem] font-medium uppercase tracking-[0.18em] text-n-3 sm:block">
                 Uyghur AI Ecosystem
               </span>
             </span>
           </Link>
 
           <nav
-            className="v2-desktop-nav mx-auto items-center rounded-full border border-n-1/10 bg-n-8/45 p-1.5 backdrop-blur-xl"
+            className="v2-desktop-nav mx-auto shrink-0 items-center rounded-full border border-n-1/10 bg-n-8/45 p-1.5 backdrop-blur-xl"
             aria-label="Primary navigation"
           >
             {items.map((item) => (
@@ -167,7 +167,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="ms-auto flex items-center gap-1.5">
+          <div className="ms-auto flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={openGlobalSearch}

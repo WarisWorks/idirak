@@ -1865,7 +1865,12 @@ blockquote,
   }
 }
 
-/* Mobile header polish ----------------------------------------------------- */
+/* Responsive header: reserve space for the brand, links and utility controls. */
+.container.v2-header-inner {
+  max-width: 100rem;
+  padding-inline: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
 .v2-header-inner {
   height: 4rem;
 }

@@ -436,14 +436,6 @@ export const tools: Tool[] = [
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
   },
   {
-    id: 14,
-    name: { uy: "ئەتلەس AI", en: "Atlas AI" },
-    description: { uy: "AI ئارقىلىق رەسىم ياساش قورالى", en: "Generate images with AI." },
-    url: "https://etlesai.vercel.app/",
-    icon: ImageIcon,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
-  },
-  {
     id: 15,
     name: { uy: "ئۇيغۇر ئالىم", en: "Uyghur Scholar" },
     description: { uy: "ئۇيغۇر ئالىم، شائىر ۋە تارىخچىلىرىنىڭ رەسىملىرى ۋە تەرجىمىھالى", en: "Portraits and biographies of Uyghur scholars, poets and historians." },
@@ -615,7 +607,7 @@ export const tools: Tool[] = [
     id: 36,
     name: { uy: "سۆزلۈكلەر", en: "Uyghur Words for Kids" },
     description: { uy: "بالىلار ئۈچۈن رەسىملىك ئۇيغۇرچە سۆزلەر: 21 تۈر، 250 دىن ئارتۇق سۆز", en: "Picture words in Uyghur for children: 21 topics and 250+ words with audio and games." },
-    url: "https://sozluk.tilim.net/",
+    url: "https://sozluk.idirak.com/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },
@@ -1116,6 +1108,18 @@ export const tools: Tool[] = [
     url: "https://rocket.idirak.com/",
     icon: Rocket,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
+  {
+    id: 100,
+    name: { uy: "لۇغەت", en: "Lughet Dictionary" },
+    description: {
+      uy: "ئۇيغۇرچە ۋە چاغاتايچە سۆزلەرنى ئىزدەڭ، ئىنگلىزچە، خەنزۇچە ۋە تۈركچە مەنىلىرىنى كۆرۈڭ؛ سۆزلەرنى ساقلاڭ ۋە رەسىم كارتىسى قىلىپ ھەمبەھىرلەڭ.",
+      en: "Search Uyghur and Chagatai words, explore English, Chinese and Turkish meanings, save vocabulary and share words as images.",
+    },
+    url: "https://lughet.idirak.com/",
+    icon: BookOpen,
+    category: { key: "language", label: { uy: "تىل", en: "Language" } },
     isNew: true,
   },
 ];

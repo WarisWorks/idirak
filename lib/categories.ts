@@ -55,8 +55,8 @@ const CATEGORY_INTROS: Readonly<Record<string, CategoryLabel>> = Object.freeze(
       en: "Discover Uyghur word games, racing games, colorful ink battles, and 3D exploration. Read each game's details and open it in your browser.",
     },
     language: {
-      uy: "ئۇيغۇرچە تەرجىمە، ئىملا تەكشۈرۈش ۋە ئىسىملارنىڭ مەنىسىنى ئىزدەش قوراللىرىنى بىر جايدىن تېپىڭ.",
-      en: "Find Uyghur translation, spelling tools, and name meanings in one place.",
+      uy: "ئۇيغۇرچە لۇغەت، تەرجىمە، ئىملا تەكشۈرۈش ۋە ئىسىملارنىڭ مەنىسىنى ئىزدەش قوراللىرىنى بىر جايدىن تېپىڭ.",
+      en: "Find Uyghur dictionaries, translation, spelling tools, and name meanings in one place.",
     },
     culture: {
       uy: "ئۇيغۇر ئون ئىككى مۇقامى، مۇزىكا قويغۇچ ۋە مەدەنىيەت مەنبەلىرىنى بايقاڭ.",
