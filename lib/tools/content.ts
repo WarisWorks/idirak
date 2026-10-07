@@ -4106,4 +4106,112 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Iman Noor",
     ],
   },
+  99: {
+    what: "راكېتا · ئاسېنت — راكېتىنىڭ قانداق ياسىلىدىغانلىقى، قانداق ئۇچىدىغانلىقى ۋە موتورىنىڭ قانداق ئىشلەيدىغانلىقىنى ئۈچ ئۆلچەملىك كۆرۈنۈشتە چۈشەندۈرىدىغان ئۇيغۇرچە ئۆگىنىش بېتى. بەتنى پەسكە سىيرىغانسېرى راكېتا قويۇپ بېرىلىپ، ئوربىتىغا چىقىدۇ.",
+    why: "ئالەم تېخنىكىسى ھەققىدە ئۇيغۇرچە ماتېرىيال ناھايىتى ئاز. بۇ بەت بالىلار ۋە ئوقۇغۇچىلارغا راكېتا قۇرۇلمىسى، يېقىلغۇ ۋە باسقۇچ ئايرىلىشى قاتارلىق مۇرەككەپ ئۇقۇملارنى ئانا تىلىدا، كۆرۈپ تۇرۇپ چۈشىنىش ئىمكانىيىتى بېرىدۇ.",
+    how: "باش بەتنى پەسكە سىيرىسىڭىز، راكېتا قويۇپ بېرىلىشتىن تارتىپ بىرىنچى باسقۇچنىڭ ئايرىلىشى، يۈك قاپقىقىنىڭ ئېچىلىشى ۋە يۈكنىڭ ئوربىتىغا چىقىشىغىچە بولغان پۈتۈن سەپەر كۆرسىتىلىدۇ. ئاندىن راكېتا قايتا قۇراشتۇرۇلۇپ، زاپچاسلىرى ئايرىپ كۆرسىتىلىدۇ؛ ھەر بىر زاپچاسنى چېكىپ ۋەزىپىسى، ماتېرىيالى ۋە قاچان ئايرىلىدىغانلىقىنى ئوقۇيالايسىز. ئاساسىي موتورلارنىڭ بىرى پارچىلىنىپ، يېقىلغۇ ۋە ئوكسىدلىغۇچىنىڭ ئېقىشى ۋە نيۇتوننىڭ ئۈچىنچى قانۇنى كۆرسىتىلىدۇ. «قوللانمىنى ئوقۇش» بېتىدە قۇرۇلما، ئۇچۇش، موتور ۋە باسقۇچ ھەققىدە تەپسىلىي چۈشەندۈرۈش بار.",
+    who: "ئالەم ۋە تېخنىكىغا قىزىقىدىغان بالىلار، ئوقۇغۇچىلار، ئوقۇتقۇچىلار ۋە ئاتا-ئانىلار.",
+    steps: [
+      "باش بەتنى ئاستا پەسكە سىيرىپ، راكېتا قويۇپ بېرىلىشىنى كۆرۈڭ.",
+      "سەپەر ئاخىرلاشقاندا، زاپچاسلارنى بىر-بىرلەپ چېكىپ تەكشۈرۈڭ.",
+      "موتورنىڭ ئىچى ۋە نيۇتوننىڭ ئۈچىنچى قانۇنى بۆلىكىنى كۆرۈڭ.",
+      "«قوللانمىنى ئوقۇش» نى بېسىپ، قۇرۇلما، ئۇچۇش، موتور ۋە باسقۇچ بۆلەكلىرىنى ئوقۇڭ.",
+    ],
+    faq: [
+      {
+        question: "ئاۋاز بارمۇ؟",
+        answer:
+          "بار، ئەمما سۈكۈتتىكى ھالەتتە تاقاق. «ئاۋاز» كۇنۇپكىسى بىلەن ئاچسىڭىز، موتور گۈلدۈرلىشى راكېتىنىڭ كۈچى بىلەن ئۆزگىرىدۇ؛ ئالەمدە بولسا جىمجىت.",
+      },
+      {
+        question: "بۇ SpaceX نىڭ رەسمىي بېتىمۇ؟",
+        answer:
+          "ياق. بەتتىكى راكېتا Falcon تىپىدىكى راكېتىغا ئوخشىتىپ سىزىلغان ئۆگىنىش مودېلى، SpaceX بىلەن مۇناسىۋىتى يوق. قوللانمىدىكى سانلار ئومۇمىي ئېلان قىلىنغان سانلارنىڭ يېقىن قىممىتى.",
+      },
+    ],
+    en: {
+      what: "Rocket — Ascent is a Uyghur-language learning page that shows in 3D how a rocket is built, how it flies and how its engines work. As you scroll, the rocket launches and climbs to orbit.",
+      why: "There is very little about space technology written in Uyghur. This page lets children and students see complex ideas — rocket structure, propellant and staging — and understand them in their mother tongue.",
+      how: "Scroll the home page to follow the whole mission, from launch through first-stage separation and the fairing opening to the payload reaching orbit. The rocket then reassembles and spreads into an exploded view; click any part to read its purpose, material and when it separates. One main engine is taken apart to show fuel and oxidizer flowing through it, and Newton's third law. The guide page covers anatomy, flight, engines and staging in more depth.",
+      who: "Children, students, teachers and parents who are curious about space and technology.",
+      steps: [
+        "Scroll slowly down the home page to watch the launch.",
+        "When the mission ends, click the parts one by one to inspect them.",
+        "Watch the engine cutaway and the section on Newton's third law.",
+        "Open the guide to read the anatomy, flight, engines and staging sections.",
+      ],
+      faq: [
+        {
+          question: "Is there sound?",
+          answer:
+            "Yes, but it is off by default. Turn it on with the Sound button: the engine rumble follows the rocket's thrust, and space is silent.",
+        },
+        {
+          question: "Is this an official SpaceX site?",
+          answer:
+            "No. The rocket is a Falcon-class teaching model and the site is not affiliated with SpaceX. Figures in the guide are rounded public numbers.",
+        },
+      ],
+    },
+    keywords: [
+      "راكېتا قانداق ئۇچىدۇ",
+      "ئۇيغۇرچە ئالەم بىلىملىرى",
+      "how rockets work Uyghur",
+      "Uyghur rocket science for kids",
+    ],
+  },
+  100: {
+    what: "لۇغەت — ئۇيغۇرچە ۋە چاغاتايچە سۆزلەرنى ئىزدەيدىغان كۆپ تىللىق لۇغەت. سۆزلەرنىڭ ئىنگلىزچە، خەنزۇچە ۋە تۈركچە مەنىلىرىنى كۆرۈپ، ساقلاپ، كارتا ۋە سىناق ئارقىلىق يادلىيالايسىز.",
+    why: "ئۇيغۇرچە سۆزلەرنى ھەم ھازىرقى، ھەم چاغاتاي يېزىقىدا، بىر قانچە تىلدا بىر يەردىن ئىزدەش ئوقۇغۇچى، تەرجىمان ۋە تىل ئۆگەنگۈچىلەرگە ۋاقىت تېجەيدۇ. ھېساب ئېچىش كېرەك ئەمەس.",
+    how: "ئىزدەش رامكىسىغا ئۇيغۇرچە، چاغاتايچە، ئىنگلىزچە، خەنزۇچە ياكى تۈركچە سۆز يېزىڭ؛ نەتىجىلەرنى تىل ۋە ماس كېلىش ئۇسۇلى بويىچە سۈزگىلى بولىدۇ. ئۇيغۇر ئېلىپبەسىنىڭ 32 ھەرپى بويىچە سۆزلەرنى كۆرۈپ چىقالايسىز. خەنزۇچە-ئۇيغۇرچە لۇغەتتە 714 مىڭدىن ئارتۇق، ئىنگلىزچە-ئۇيغۇرچە لۇغەتتە 8 مىڭدىن ئارتۇق سۆز بار. ھەر كۈنى «بۈگۈنكى سۆز» يېڭىلىنىدۇ؛ سۆزنى رەسىم كارتىسى قىلىپ ئىجتىمائىي تاراتقۇدا ھەمبەھىرلەيسىز.",
+    who: "ئوقۇغۇچىلار، تەرجىمانلار، يازغۇچىلار ۋە ئۇيغۇر تىلى ياكى چاغاتاي تىلىنى ئۆگىنىۋاتقانلار.",
+    steps: [
+      "ئىزدەش رامكىسىغا سۆز يېزىڭ ياكى ئۇيغۇر ئېلىپبەسى بويىچە كۆرۈپ چىقىڭ.",
+      "سۆزنى ئېچىپ، ئۇنىڭ ھەر قايسى تىللاردىكى مەنىسىنى ئوقۇڭ.",
+      "يادلىماقچى بولغان سۆزلەرنى ساقلاڭ.",
+      "كارتا، سىناق ياكى كۈنلۈك سىناق ئارقىلىق مەشىق قىلىڭ.",
+    ],
+    faq: [
+      {
+        question: "ساقلىغان سۆزلىرىم قەيەردە تۇرىدۇ؟",
+        answer:
+          "ساقلانغان سۆزلەر ۋە ئۆگىنىش ئىلگىرىلىشى پەقەت ئۈسكۈنىڭىزدە ساقلىنىدۇ، ھېساب كېرەك ئەمەس. ئۇلارنى JSON ھۆججىتى قىلىپ چىقىرىپ، باشقا ئۈسكۈنىگە ئەكىرەلەيسىز.",
+      },
+      {
+        question: "سۆزلەرنىڭ تەلەپپۇزىنى ئاڭلىغىلى بولامدۇ؟",
+        answer:
+          "ئۈسكۈنىڭىزدە ماس تىلنىڭ ئاۋازى بولسا بولىدۇ. ئاۋاز يوق تىللارنىڭ كۇنۇپكىسى ئېنىق چەكلەنگەن.",
+      },
+    ],
+    en: {
+      what: "Lughet is a multilingual dictionary for Uyghur and Chagatai words. See their English, Chinese and Turkish meanings, save words, and learn them with flashcards and quizzes.",
+      why: "Looking up Uyghur words in both modern and Chagatai script, across several languages, in one place saves time for students, translators and learners. No account is needed.",
+      how: "Type a word in Uyghur, Chagatai, English, Chinese or Turkish into the search box, and filter the results by language or match type. You can browse words by the 32 letters of the Uyghur alphabet. The Chinese–Uyghur dictionary has over 714,000 entries and the English–Uyghur one over 8,000. A new Word of the Day appears daily, and any word can be shared as an image card for social media.",
+      who: "Students, translators, writers and anyone learning Uyghur or Chagatai.",
+      steps: [
+        "Type a word into the search box, or browse by the Uyghur alphabet.",
+        "Open a word to read its meanings in each language.",
+        "Save the words you want to learn.",
+        "Practise with flashcards, quizzes or the daily challenge.",
+      ],
+      faq: [
+        {
+          question: "Where are my saved words kept?",
+          answer:
+            "Saved words and learning progress stay on your device; no account is needed. You can export them as a JSON file and import them on another device.",
+        },
+        {
+          question: "Can I hear how words are pronounced?",
+          answer:
+            "Yes, if your device has a voice for that language. Languages without a voice have their button clearly disabled.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە لۇغەت",
+      "چاغاتايچە لۇغەت",
+      "Uyghur dictionary online",
+      "Uyghur Chagatai dictionary",
+    ],
+  },
 });
