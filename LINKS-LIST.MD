@@ -49,9 +49,9 @@ All 99 websites from the tools catalogue, including games, in catalogue source o
 | 39 | Hashtag Generator | ھەشتەگ ھاسىللىغۇچ | <https://teswir.vercel.app/> |
 | 40 | Forum | مۇنبەر | <https://munber.idirak.com/> |
 | 41 | Learn Uyghur | ئۇيغۇر تىلى ئۆگىنىش | <https://ogen.idirak.com/> |
-| 42 | Science Hub | ئىلمپەن | <https://ilimpen.tilim.net/> |
+| 42 | Science Hub | ئىلمپەن | <https://ilimpen.idirak.com/> |
 | 43 | Characters | خاراكتېر | <https://haraktir.netlify.app/> |
-| 44 | Children | بالىلار | <https://sheir.tilim.net/> |
+| 44 | Children | بالىلار | <https://sheir.idirak.com/> |
 | 45 | Power QR | Power QR | <https://qr.idirak.com/> |
 | 46 | Uyghur Words for Kids | سۆزلۈكلەر | <https://sozluk.idirak.com/> |
 | 47 | Kitaphumar | كىتابخۇمار | <https://kitaphumar.idirak.com/> |

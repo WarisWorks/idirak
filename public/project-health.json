@@ -132,10 +132,10 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "children": {
+    "sheir": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/children.jpg",
+      "shot": "/shots/sheir.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -512,10 +512,10 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "science-hub": {
+    "ilimpen": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/science-hub.jpg",
+      "shot": "/shots/ilimpen.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },

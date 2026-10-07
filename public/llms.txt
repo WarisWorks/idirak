@@ -59,8 +59,8 @@
 - [Tilim](https://www.tilim.net/) (تىلىم) — Uyghur learning platform (in progress).
 - [Fairy Tale Treasury](https://chochek.idirak.com/) (چۆچەكلەر خەزىنىسى) — Uyghur folk tales for children, plus an AI tale writer that uses your own API key.
 - [Learn Uyghur](https://ogen.idirak.com/) (ئۇيغۇر تىلى ئۆگىنىش) — Learn Uyghur through other languages.
-- [Science Hub](https://ilimpen.tilim.net/) (ئىلمپەن) — Uyghur science learning hub.
-- [Children](https://sheir.tilim.net/) (بالىلار) — Poems, songs, and games for kids.
+- [Science Hub](https://ilimpen.idirak.com/) (ئىلمپەن) — Uyghur science learning hub.
+- [Children](https://sheir.idirak.com/) (بالىلار) — Poems, songs, and games for kids.
 - [Uyghur Words for Kids](https://sozluk.idirak.com/) (سۆزلۈكلەر) — Picture words in Uyghur for children: 21 topics and 250+ words with audio and games.
 - [Kitaphumar](https://kitaphumar.idirak.com/) (كىتابخۇمار) — Resources for Uyghur book lovers.
 - [Dunyarim](https://dunyarim.idirak.com/) (دۇنيارىم) — Creative education platform for children.

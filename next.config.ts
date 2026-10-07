@@ -61,11 +61,13 @@ const canonicalArticleRedirects = articleIndex.flatMap(({ id }) => {
 
 // Keep indexed directory links working when a project's hostname changes.
 const legacyToolSlugs: Partial<Record<number, readonly string[]>> = {
-  // Word Chain Game moved from zenjirsoz.tilim.net, where its slug came from its name.
+  // 8, 32 and 34 moved from tilim.net, where their slugs came from their names.
   8: ["word-chain-game"],
   15: ["uyghur-scholar"],
   // Descriptive aliases for language tools whose canonical slug is the subdomain label.
   31: ["learn-uyghur"],
+  32: ["science-hub"],
+  34: ["children"],
   36: ["uyghur-words-for-kids"],
   50: ["voice-to-text"],
   52: ["text-to-speech", "uyghur-tts"],
