@@ -1,6 +1,6 @@
 # Idirak Website Links
 
-Updated: 2026-10-06.
+Updated: 2026-10-07.
 
 Main website: [Idirak](https://www.idirak.com/)
 
@@ -26,7 +26,7 @@ All 99 websites from the tools catalogue, including games, in catalogue source o
 | 16 | Trace & Write | ئىزلاپ يېزىش | <https://depter.idirak.com/> |
 | 17 | Wisdom Treasury | ھېكىمەت خەزىنىسى | <https://hekimet.idirak.com/> |
 | 18 | KeyDrill | كونۇپكا - قول كۆندۈرۈش | <https://konupka.idirak.com/> |
-| 19 | Word Chain Game | سۆز زەنجىرى ئويۇنى | <https://zenjirsoz.tilim.net/> |
+| 19 | Word Chain Game | سۆز زەنجىرى ئويۇنى | <https://zenjirsoz.idirak.com/> |
 | 20 | World Clock | دۇنيا سائىتى | <https://waqit.vercel.app/> |
 | 21 | Oghuz AI | ئوغۇز AI | <https://oghuzai.idirak.com/> |
 | 22 | Qolay | قولاي | <https://qolay.idirak.com/> |
@@ -49,9 +49,9 @@ All 99 websites from the tools catalogue, including games, in catalogue source o
 | 39 | Hashtag Generator | ھەشتەگ ھاسىللىغۇچ | <https://teswir.vercel.app/> |
 | 40 | Forum | مۇنبەر | <https://munber.idirak.com/> |
 | 41 | Learn Uyghur | ئۇيغۇر تىلى ئۆگىنىش | <https://ogen.idirak.com/> |
-| 42 | Science Hub | ئىلمپەن | <https://ilimpen.tilim.net/> |
+| 42 | Science Hub | ئىلمپەن | <https://ilimpen.idirak.com/> |
 | 43 | Characters | خاراكتېر | <https://haraktir.netlify.app/> |
-| 44 | Children | بالىلار | <https://sheir.tilim.net/> |
+| 44 | Children | بالىلار | <https://sheir.idirak.com/> |
 | 45 | Power QR | Power QR | <https://qr.idirak.com/> |
 | 46 | Uyghur Words for Kids | سۆزلۈكلەر | <https://sozluk.idirak.com/> |
 | 47 | Kitaphumar | كىتابخۇمار | <https://kitaphumar.idirak.com/> |
