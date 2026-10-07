@@ -75,7 +75,7 @@
 
 ### Games
 
-- [Word Chain Game](https://zenjirsoz.tilim.net/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
+- [Word Chain Game](https://zenjirsoz.idirak.com/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
 - [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
 - [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Family or friends game to test mother tongue skills.
 - [Snake](https://yilan.idirak.com/) (يىلان) — A neon Uyghur snake game with five modes and eight power-ups.

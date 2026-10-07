@@ -391,7 +391,7 @@ export const tools: Tool[] = [
     id: 8,
     name: { uy: "سۆز زەنجىرى ئويۇنى", en: "Word Chain Game" },
     description: { uy: "ئۇيغۇرچە سۆزلۈك مىقدارىڭىزنى دەڭسەپ بېقىڭ", en: "Challenge your Uyghur vocabulary." },
-    url: "https://zenjirsoz.tilim.net/",
+    url: "https://zenjirsoz.idirak.com/",
     icon: LinkIcon,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
   },
