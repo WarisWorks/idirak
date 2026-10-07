@@ -150,14 +150,14 @@ test("the category card is described per category, not by one shared string", ()
   // A static `alt` export on the image route can only carry one string for all
   // 22 cards, which is the regression this guards. The page names the image
   // itself so the alt can come from the category record.
-  const image = readSource("app/tools/category/[slug]/opengraph-image.tsx");
+  const image = readSource("app/[locale]/tools/category/[slug]/opengraph-image.tsx");
   assert.doesNotMatch(
     image,
     /^export const alt\b/m,
     "a static alt export would describe every category identically",
   );
 
-  const page = readSource("app/tools/category/[slug]/page.tsx");
+  const page = readSource("app/[locale]/tools/category/[slug]/page.tsx");
   assert.match(
     page,
     /alt: describeCategoryCard\(category\)/,
@@ -206,7 +206,7 @@ test("the count wording reaches the version as rendered text", () => {
   // The card draws categoryToolCount(category), so rewording it changes the
   // picture while every raw count stays put. Passing the number alone would
   // leave those URLs frozen.
-  const page = readSource("app/tools/category/[slug]/page.tsx");
+  const page = readSource("app/[locale]/tools/category/[slug]/page.tsx");
   assert.match(
     page,
     /categoryToolCount\(category\),/,

@@ -1,12 +1,13 @@
 /**
  * Pages written in one language only, each paired with its translation.
  *
- * Every other route renders in the visitor's chosen language, so `<html lang>`
- * follows the `lang` cookie. These pages cannot: their body text is fixed, and
- * a crawler without a cookie would otherwise be told an English page is Uyghur
- * and right-to-left. The proxy, the root layout and the language switcher all
- * read this one table so the declared language, the hreflang pair and the
- * toggle's destination cannot disagree.
+ * Every other route renders in the visitor's chosen language: the proxy
+ * serves the prerendered variant (app/[locale]) that matches the `lang`
+ * cookie. These pages cannot: their body text is fixed, and a crawler without
+ * a cookie would otherwise be told an English page is Uyghur and
+ * right-to-left. The proxy and the language switcher both read this one table
+ * so the served language, the hreflang pair and the toggle's destination
+ * cannot disagree.
  *
  * Kept free of imports: the proxy runs on every request and must not pull the
  * project catalogue in with it.
