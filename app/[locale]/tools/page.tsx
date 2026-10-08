@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CategoryProjectGrid from "@/components/sections/CategoryProjectGrid";

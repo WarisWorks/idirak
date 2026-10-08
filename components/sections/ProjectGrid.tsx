@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { getCategoryLabel } from "@/lib/categories";
 import { getProjectShot } from "@/lib/project-health";
 import type { ProjectRecord } from "@/lib/project-registry";

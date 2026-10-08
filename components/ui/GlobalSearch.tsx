@@ -9,7 +9,6 @@ import {
 } from "react";
 import Link from "next/link";
 import {
-  ArrowUpRight,
   BookOpen,
   Bot,
   FileText,
@@ -18,6 +17,7 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { tools } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";

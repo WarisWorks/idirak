@@ -2,10 +2,8 @@
 
 import type { CSSProperties } from "react";
 import {
-  ArrowUpRight,
   BookOpen,
   CheckSquare,
-  Chrome,
   Clock,
   Languages,
   ShieldCheck,
@@ -14,6 +12,7 @@ import {
   Sun,
   Type,
 } from "lucide-react";
+import { ArrowUpRight, Chromium as Chrome } from "@/components/ui/SpriteIcon";
 import type { LucideIcon } from "lucide-react";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";

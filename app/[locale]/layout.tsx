@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
 import BmcWidget from "@/components/BmcWidget";
+import { SpriteDefs } from "@/components/ui/SpriteIcon";
 import { Source_Code_Pro, Space_Grotesk } from "next/font/google";
 import {
   AUTHOR_NAME,
@@ -169,6 +170,7 @@ export default async function RootLayout({
         <link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png" />
       </head>
       <body className="min-h-screen bg-n-8 font-sans text-n-1 antialiased">
+        <SpriteDefs />
         <LanguageProvider initialLanguage={pageLanguage}>
           {children}
         </LanguageProvider>

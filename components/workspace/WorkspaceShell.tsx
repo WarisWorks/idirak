@@ -1,10 +1,11 @@
 "use client";
 
 import {
-  ArrowDown, ArrowUpRight, BookOpen, CheckCircle2, ChevronDown, FileAudio,
-  FileImage, FileText, Globe2, Grid2x2, History, Layers3, Search,
-  ShieldCheck, Sparkles, Star, Upload, Volume2, Workflow, X,
+  ArrowDown, BookOpen, CheckCircle2, ChevronDown, FileAudio, FileImage,
+  FileText, Globe2, Grid2x2, History, Layers3, Search, ShieldCheck, Sparkles,
+  Upload, Volume2, Workflow, X,
 } from "lucide-react";
+import { ArrowUpRight, Star } from "@/components/ui/SpriteIcon";
 import { ChangeEvent, DragEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/context";
 import { Tool, tools } from "@/lib/constants";

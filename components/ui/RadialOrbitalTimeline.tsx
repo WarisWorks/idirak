@@ -9,7 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import type { LucideIcon } from "lucide-react";
-import { ArrowUpRight, Link2, X } from "lucide-react";
+import { Link2, X } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 
 export type OrbitalStatus = "active" | "beta" | "paused";
 
