@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
 import BmcWidget from "@/components/BmcWidget";
 import { SpriteDefs } from "@/components/ui/SpriteIcon";
+import OffscreenMotion from "@/components/ui/OffscreenMotion";
 import { Source_Code_Pro, Space_Grotesk } from "next/font/google";
 import {
   AUTHOR_NAME,
@@ -174,6 +175,7 @@ export default async function RootLayout({
         <LanguageProvider initialLanguage={pageLanguage}>
           {children}
         </LanguageProvider>
+        <OffscreenMotion />
         <BmcWidget />
       </body>
     </html>

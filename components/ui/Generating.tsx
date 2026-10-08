@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { loading } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
+import { useVisibleMotion } from "@/lib/use-visible-motion";
 
 const messages = {
   uy: "AI ھەرىكەتتە",
@@ -24,21 +25,12 @@ const Generating: React.FC<GeneratingProps> = ({ className }) => {
     displayedText: "",
     currentIndex: 0,
   });
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  // Typing re-renders every 100 ms, forever: it runs only while the prompt
+  // is on screen on a desktop, and shows the whole line otherwise.
+  const { ref, active } = useVisibleMotion();
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotionPreference = () => {
-      setPrefersReducedMotion(mediaQuery.matches);
-    };
-
-    updateMotionPreference();
-    mediaQuery.addEventListener("change", updateMotionPreference);
-    return () => mediaQuery.removeEventListener("change", updateMotionPreference);
-  }, []);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
+    if (!active) {
       return;
     }
 
@@ -60,9 +52,9 @@ const Generating: React.FC<GeneratingProps> = ({ className }) => {
     );
 
     return () => clearTimeout(timeout);
-  }, [animation, prefersReducedMotion, text]);
+  }, [animation, active, text]);
 
-  const displayedText = prefersReducedMotion
+  const displayedText = !active
     ? text
     : animation.text === text
       ? animation.displayedText
@@ -70,6 +62,7 @@ const Generating: React.FC<GeneratingProps> = ({ className }) => {
 
   return (
     <div
+      ref={ref}
       className={`flex min-w-0 items-center h-[3.25rem] px-3 sm:px-5 bg-n-8/80 rounded-[1.7em] ${className || ""} text-sm sm:text-base backdrop-blur-md`}
       dir={dir}
     >
