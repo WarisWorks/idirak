@@ -15,6 +15,9 @@
 .category {
   content-visibility: auto;
   contain-intrinsic-size: auto calc(100px + var(--rows-1) * 470px);
+  /* Deferred content is clipped to its box: leave room for the cards'
+     shadows and hover glow (up to 0 24px 64px) past the section's edges. */
+  overflow-clip-margin: 88px;
 }
 
 @media (min-width: 640px) {

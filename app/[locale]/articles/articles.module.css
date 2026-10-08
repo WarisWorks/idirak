@@ -572,3 +572,26 @@
     height: 2rem;
   }
 }
+
+/*
+  The article grid is ~1,300 of the page's ~1,500 elements and starts below
+  the fold, so each card is laid out as it nears the viewport; it stays in the
+  page for crawlers, find-in-page and screen readers. Until then its height is
+  estimated, and the estimate errs high: cards measured 505-716px, growing
+  with their width, and a card taller than its placeholder would overlap the
+  next one in the not-yet-rendered layout, which accessibility checkers read
+  as overlapping links. Only the block size is estimated; an intrinsic width
+  would widen the grid's column. Deferred content is also clipped to its box,
+  so the clip is widened enough for the card's shadow (0 20px 50px).
+*/
+.deferredCard {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(56vw + 360px);
+  overflow-clip-margin: 72px;
+}
+
+@media (min-width: 1024px) {
+  .deferredCard {
+    contain-intrinsic-block-size: auto calc(28vw + 340px);
+  }
+}
