@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
-import { openGlobalSearch } from "@/components/ui/GlobalSearch";
+import { openGlobalSearch } from "@/lib/open-search";
 
 const copy = {
   uy: {

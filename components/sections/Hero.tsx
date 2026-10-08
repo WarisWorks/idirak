@@ -23,7 +23,7 @@ import {
   QUICK_PERSONA_ID,
   findPersona,
 } from "@/lib/start-here";
-import { openGlobalSearch } from "@/components/ui/GlobalSearch";
+import { openGlobalSearch } from "@/lib/open-search";
 import AnnouncementBar from "@/components/ui/AnnouncementBar";
 
 const copy = {
