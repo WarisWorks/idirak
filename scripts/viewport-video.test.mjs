@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { loadTypeScript } from "./lib/load-typescript.mjs";
 
-const { bindViewportVideo } = await loadTypeScript(new URL("../lib/viewport-video.ts", import.meta.url));
+const { bindLazyPoster, bindViewportVideo } = await loadTypeScript(new URL("../lib/viewport-video.ts", import.meta.url));
 
 function withVideoEnvironment(autoplayAllowed, run) {
   const originals = new Map(["window", "document", "IntersectionObserver"].map((key) => [
@@ -105,4 +105,42 @@ test("fast-scroll batches use the final visibility, so skipped videos retain no 
     assert.equal(video.paused, true);
     cleanup();
   });
+});
+
+test("posters wait until the video nears the viewport, then stop observing", () => {
+  const originals = new Map(["window", "IntersectionObserver"].map((key) => [
+    key, Object.getOwnPropertyDescriptor(globalThis, key),
+  ]));
+  let intersect;
+  let options;
+  let disconnects = 0;
+  class Observer {
+    constructor(callback, init) { intersect = callback; options = init; }
+    observe() {}
+    disconnect() { disconnects++; }
+  }
+  Object.defineProperty(globalThis, "IntersectionObserver", { configurable: true, value: Observer });
+  Object.defineProperty(globalThis, "window", { configurable: true, value: { IntersectionObserver: Observer } });
+  try {
+    const video = { poster: "" };
+    const cleanup = bindLazyPoster(video, "/preview-poster.jpg");
+    assert.equal(video.poster, "", "no poster request while the video is far away");
+    assert.match(options.rootMargin, /^\d+px/, "starts loading ahead of the viewport");
+    intersect([{ isIntersecting: false }]);
+    assert.equal(video.poster, "");
+    intersect([{ isIntersecting: true }]);
+    assert.equal(video.poster, "/preview-poster.jpg");
+    assert.equal(disconnects, 1, "one load is enough");
+    cleanup();
+
+    delete globalThis.window.IntersectionObserver;
+    const fallback = { poster: "" };
+    bindLazyPoster(fallback, "/preview-poster.jpg");
+    assert.equal(fallback.poster, "/preview-poster.jpg", "older browsers get the poster at once");
+  } finally {
+    for (const [key, original] of originals) {
+      if (original) Object.defineProperty(globalThis, key, original);
+      else delete globalThis[key];
+    }
+  }
 });
