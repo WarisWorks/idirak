@@ -15,7 +15,7 @@ import {
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";
-import GlobalSearch, { openGlobalSearch } from "@/components/ui/GlobalSearch";
+import { openGlobalSearch } from "@/lib/open-search";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import InstallAppButton from "@/components/ui/InstallAppButton";
 import { projectUrl } from "@/lib/project-registry";
@@ -328,8 +328,6 @@ export default function Header() {
           </div>
         </div>
       </div>
-
-      <GlobalSearch />
     </>
   );
 }

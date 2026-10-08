@@ -781,7 +781,10 @@ export default function ArticlesPage() {
                     {remainingArticles.map((article, index) => (
                       <ScrollReveal
                         key={article.id}
-                        delay={120 + index * 70}
+                        className={styles.deferredCard}
+                        // Staggered across a row only: by list position, the
+                        // 40th card waited three seconds after scrolling in.
+                        delay={120 + (index % 2) * 70}
                         direction={index % 2 === 0 ? "up" : "left"}
                       >
                         <ArticleCard

@@ -3,6 +3,7 @@ import { LanguageProvider, Language } from "@/lib/i18n/context";
 import BmcWidget from "@/components/BmcWidget";
 import { SpriteDefs } from "@/components/ui/SpriteIcon";
 import OffscreenMotion from "@/components/ui/OffscreenMotion";
+import GlobalSearch from "@/components/ui/GlobalSearch";
 import { Source_Code_Pro, Space_Grotesk } from "next/font/google";
 import {
   AUTHOR_NAME,
@@ -174,6 +175,14 @@ export default async function RootLayout({
         <SpriteDefs />
         <LanguageProvider initialLanguage={pageLanguage}>
           {children}
+          {/*
+            Rendered once here rather than in each page's header: the search
+            carries the whole tool catalogue, and with the header as its only
+            parent Turbopack bundled it twice on some pages — once for the
+            page and once for the 404 boundary Next loads alongside it. Here
+            both inherit it from the layout.
+          */}
+          <GlobalSearch />
         </LanguageProvider>
         <OffscreenMotion />
         <BmcWidget />
