@@ -18,19 +18,24 @@ const copy = {
 
 interface ProjectGridProps {
   projects: readonly ProjectRecord[];
+  /**
+   * Cards past this many are hidden below the desktop breakpoint (`!` so it
+   * wins over the card's own `display: grid`).
+   */
+  mobileLimit?: number;
 }
 
 /**
  * The tool card grid, shared by the homepage directory and the category
  * landing pages so a card looks and behaves the same wherever it appears.
  */
-export default function ProjectGrid({ projects }: ProjectGridProps) {
+export default function ProjectGrid({ projects, mobileLimit }: ProjectGridProps) {
   const { language } = useLanguage();
   const content = copy[language];
 
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {projects.map((tool) => {
+      {projects.map((tool, index) => {
         const Icon = tool.icon;
         const categoryLabel = getCategoryLabel(
           tool.category.key,
@@ -41,7 +46,11 @@ export default function ProjectGrid({ projects }: ProjectGridProps) {
         return (
           <BorderGlow
             key={tool.id}
-            className="h-full"
+            className={
+              mobileLimit !== undefined && index >= mobileLimit
+                ? "h-full max-lg:!hidden"
+                : "h-full"
+            }
             edgeSensitivity={28}
             glowColor="263 92 72"
             backgroundColor="rgb(var(--n-7))"

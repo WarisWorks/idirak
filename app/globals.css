@@ -1133,6 +1133,20 @@ body:has(.v2-mobile-nav-open, .v2-search-backdrop)
   contain-intrinsic-size: auto 900px;
 }
 
+/*
+  Opened at a section (/ug#faq), the browser scrolled using the 900px
+  estimates above it, then drifted as those sections rendered at their real
+  heights: #faq landed some 11,000px past the top of the screen on a phone.
+  The target section, or the one holding the target, and every section before
+  it are laid out for real instead, so the jump lands where it stays.
+*/
+.v2-home-main > :target,
+.v2-home-main > :has(:target),
+.v2-home-main > :has(~ :target),
+.v2-home-main > :has(~ * :target) {
+  content-visibility: visible;
+}
+
 .v2-hero-title {
   max-width: 49rem;
   font-size: clamp(2.75rem, 6.2vw, 6rem);
