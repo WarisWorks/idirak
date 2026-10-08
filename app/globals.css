@@ -1678,22 +1678,6 @@ body:has(.v2-mobile-nav-open, .v2-search-backdrop)
 }
 
 /*
-  Animations stop while their section is scrolled out of view
-  (components/ui/OffscreenMotion.tsx marks it). Off screen they show nothing,
-  yet Chrome kept working on them every frame: with the hero scrolled past,
-  pausing its animations took a mid-range phone's idle main thread from
-  about 70% to 3%.
-*/
-[data-offscreen],
-[data-offscreen]::before,
-[data-offscreen]::after,
-[data-offscreen] *,
-[data-offscreen] *::before,
-[data-offscreen] *::after {
-  animation-play-state: paused !important;
-}
-
-/*
   Effects only the main thread can animate — gradients moving inside text,
   glowing text shadows, a caret blinking through `border-color` — repaint
   every frame they run, and keep the main thread restyling every other
@@ -1716,6 +1700,23 @@ body:has(.v2-mobile-nav-open, .v2-search-backdrop)
   .typewriter {
     animation-play-state: running, paused !important;
   }
+}
+
+/*
+  Animations stop while their section is scrolled out of view
+  (components/ui/OffscreenMotion.tsx marks it). Off screen they show nothing,
+  yet Chrome kept working on them every frame: with the hero scrolled past,
+  pausing its animations took a mid-range phone's idle main thread from
+  about 70% to 3%. It comes after the rules above so it wins over them (the
+  phones' typewriter rule has the same weight).
+*/
+[data-offscreen],
+[data-offscreen]::before,
+[data-offscreen]::after,
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

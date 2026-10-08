@@ -20,10 +20,13 @@ const Generating: React.FC<GeneratingProps> = ({ className }) => {
   const text = messages[language] || messages.uy;
   const dir = language === "uy" ? "rtl" : "ltr";
 
+  // Starts on the whole line, as the server renders it: when typing begins,
+  // the loop holds it for its usual second before clearing and retyping,
+  // instead of blanking it the moment the prompt scrolls into view.
   const [animation, setAnimation] = useState({
     text,
-    displayedText: "",
-    currentIndex: 0,
+    displayedText: text,
+    currentIndex: text.length,
   });
   // Typing re-renders every 100 ms, forever: it runs only while the prompt
   // is on screen on a desktop, and shows the whole line otherwise.

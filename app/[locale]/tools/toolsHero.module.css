@@ -32,7 +32,10 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  /* `clip`, not just `hidden`: a hidden box is a scroll container, and the
+     band slides past both its edges, so its scroll area changed every frame. */
   overflow: hidden;
+  overflow: clip;
   pointer-events: none;
 }
 

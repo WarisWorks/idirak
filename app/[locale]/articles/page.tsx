@@ -465,10 +465,16 @@ function ArticleArt({
 export default function ArticlesPage() {
   const { language } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
-  const [lastBodyHits, setBodyHits] = useState<{ id: string; snippet: string }[] | null>(null);
+  const [bodyHits, setBodyHits] = useState<{ id: string; snippet: string }[] | null>(null);
   const trimmedQuery = searchQuery.trim();
-  // Body search starts at two characters; shorter queries match titles only.
-  const bodyHits = trimmedQuery.length >= 2 ? lastBodyHits : null;
+
+  // Body search starts at two characters. Dropping below that clears the last
+  // query's hits here, as the user types, so the next query starts empty
+  // instead of showing the previous one's matches while it loads.
+  const updateSearchQuery = (value: string) => {
+    setSearchQuery(value);
+    if (value.trim().length < 2) setBodyHits(null);
+  };
 
   useEffect(() => {
     const query = trimmedQuery;
@@ -640,14 +646,14 @@ export default function ArticlesPage() {
                           <input
                             type="text"
                             value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onChange={(e) => updateSearchQuery(e.target.value)}
                             placeholder={content.searchPlaceholder}
                             className={styles.searchInput}
                           />
                           {searchQuery && (
                             <button
                               type="button"
-                              onClick={() => setSearchQuery("")}
+                              onClick={() => updateSearchQuery("")}
                               className={styles.searchClear}
                               aria-label="Clear search"
                             >

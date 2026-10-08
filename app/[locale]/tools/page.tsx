@@ -8,7 +8,6 @@ import CategoryProjectGrid from "@/components/sections/CategoryProjectGrid";
 import {
   categoryRegistry,
   categoryToolCount,
-  getCategoryProjects,
   CATEGORY_BASE_PATH,
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
@@ -96,8 +95,7 @@ function orbitNodes() {
 }
 
 /** Rows of cards per column count, for each section's height estimate. */
-function categoryRows(slug: string) {
-  const count = getCategoryProjects(slug).length;
+function categoryRows(count: number) {
   return {
     "--rows-1": count,
     "--rows-2": Math.ceil(count / 2),
@@ -355,7 +353,7 @@ export default function ToolsIndexPage() {
                   id={category.slug}
                   aria-labelledby={`${category.slug}-heading`}
                   className={`scroll-mt-28 ${catalogue.category}`}
-                  style={categoryRows(category.slug)}
+                  style={categoryRows(category.count)}
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-n-1/10 pb-4">
                     <h2
