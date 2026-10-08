@@ -56,9 +56,15 @@ export function LanguageProvider({
   // per language (app/[locale]), and a page prefetched before the visitor
   // switched arrives with the other language's attributes, so this re-runs
   // whenever the server-rendered language changes as well.
+  // Only write what differs: Chrome treats any write to these attributes as a
+  // change of direction and language, and restyles the whole page (half a
+  // second on a mid-range phone for /tools) even when the value is the same.
   useEffect(() => {
-    document.documentElement.lang = language === "uy" ? "ug" : "en";
-    document.documentElement.dir = language === "uy" ? "rtl" : "ltr";
+    const root = document.documentElement;
+    const lang = language === "uy" ? "ug" : "en";
+    const dir = language === "uy" ? "rtl" : "ltr";
+    if (root.lang !== lang) root.lang = lang;
+    if (root.dir !== dir) root.dir = dir;
   }, [language, initialLanguage]);
 
   // Opening /ug or /en is a choice of language for the pages that follow.
