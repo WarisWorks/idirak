@@ -550,6 +550,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur Kazakh translation",
     ],
   },
+  11: {
+    what: "قولاي — ئۇيغۇرچە ۋەزىپە تىزىملىكى ۋە كۈندىلىك پىلان باشلاش بېتى. تونۇشتۇرۇش بېتىدىن qolayapp.idirak.com دىكى ئەپكە كىرىپ، تىزىملىك ۋە ۋەزىپە قۇرۇپ، ۋاقتىنى بېكىتىپ، بۈگۈنكى ئىشلىرىڭىزنى بىر يەردە كۆرەلەيسىز.",
+    why: "كۈندىلىك ئىشلارنى ئانا تىلدا، ئاددىي ۋە چىرايلىق شەكىلدە باشقۇرۇش ئۈچۈن ياسالغان. ھېسابات ئېچىش كېرەك ئەمەس؛ ھەممە نەرسە تور كۆرگۈچىڭىزدە ساقلىنىدۇ.",
+    how: "تىزىملىك قۇرۇپ، ھەر بىرىگە سىنبەلگە ۋە رەڭ تاللاڭ؛ ۋەزىپىلەرنى سۆرەپ تەرتىپلىيەلەيسىز ياكى باشقا تىزىملىككە يۆتكىيەلەيسىز. ۋاقىتنى «بۈگۈن»، «ئەتە»، «كېيىنكى ھەپتە» دىن تاللاڭ ياكى ۋەزىپىگە بىۋاسىتە يېزىڭ: «ئەتە دوختۇرغا بېرىش» ئۆزلۈكىدىن ئەتىگە ئورۇنلىشىدۇ. «بۈگۈن» كۆرۈنۈشى ھەممە تىزىملىكتىكى بۈگۈنكى ۋە ۋاقتى ئۆتكەن ۋەزىپىلەرنى بىر يەرگە توپلايدۇ. كومپيۇتېردا خاتىرە، سائەت ۋە چاپلاق قوشقىلى بولىدۇ.",
+    who: "كۈندىلىك ئىشلىرىنى ئۇيغۇرچە پىلانلىماقچى بولغان ئوقۇغۇچى، ئائىلە ۋە خىزمەتچىلەر.",
+    steps: [
+      "تونۇشتۇرۇش بېتىدىن ئەپكە كىرىڭ.",
+      "يېڭى تىزىملىك قۇرۇپ، ۋەزىپىلەرنى قوشۇڭ.",
+      "ۋەزىپىگە ۋاقىت بېكىتىڭ ياكى «ئەتە» دېگەندەك سۆزنى ۋەزىپە بىلەن بىللە يېزىڭ.",
+      "«بۈگۈن» كۆرۈنۈشىدە بۈگۈنكى ئىشلارنى تاماملاپ بەلگە قويۇڭ.",
+    ],
+    faq: [
+      {
+        question: "ۋەزىپىلىرىم قەيەردە ساقلىنىدۇ؟",
+        answer:
+          "ھەممىسى تور كۆرگۈچىڭىزدە ساقلىنىدۇ ۋە بەتنى قايتا ئاچسىڭىزمۇ يوقالمايدۇ. تەڭشەكلەردىن JSON زاپاسى ئېلىپ، كېيىن قايتا ئەكىرەلەيسىز.",
+      },
+      {
+        question: "خاتا ئۆچۈرۈۋەتسەم قايتۇرغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. ⌘Z (ياكى Ctrl+Z) بىلەن 25 قەدەمگىچە قايتۇرغىلى بولىدۇ؛ ئۆچۈرگەندىن كېيىن چىققان ئەسكەرتىشتىنمۇ قايتۇرالايسىز.",
+      },
+    ],
+    en: {
+      what: "Qolay is a Uyghur-language to-do list and daily planning start page. From its landing page, open the app at qolayapp.idirak.com to create lists and tasks, set due dates and see today's work in one place.",
+      why: "It is built for managing everyday tasks simply and beautifully in your mother tongue. No account is needed; everything is stored in your browser.",
+      how: "Create lists with their own icon and colour, and drag tasks to reorder them or move them to another list. Pick a date — today, tomorrow, next week — or type it into the task: «ئەتە دوختۇرغا بېرىش» (go to the doctor tomorrow) files itself under tomorrow. The Today view gathers due and overdue tasks from every list. On a computer you can add notes, a clock and stickers around your list.",
+      who: "Students, families and workers who want to plan their day in Uyghur.",
+      steps: [
+        "Open the app from the landing page.",
+        "Create a list and add tasks.",
+        "Set a due date, or type a word like «ئەتە» (tomorrow) into the task.",
+        "Tick off today's work in the Today view.",
+      ],
+      faq: [
+        {
+          question: "Where are my tasks stored?",
+          answer:
+            "Everything is stored in your browser and survives a reload. Take a JSON backup from the settings and import it again later.",
+        },
+        {
+          question: "Can I undo a mistake?",
+          answer:
+            "Yes. ⌘Z (or Ctrl+Z) undoes up to 25 steps, and an undo prompt appears after anything you delete.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە ۋەزىپە تىزىملىكى",
+      "كۈندىلىك پىلان",
+      "Uyghur to-do list",
+      "Uyghur task planner",
+    ],
+  },
   12: {
     what: "ئىدراك ئىزدەش بېتى — ئۇيغۇرچە سوئالغا بىۋاسىتە جاۋاب قايتۇرىدىغان AI ئىزدەش سۇپىسى. ئادەتتىكى ئىزدەش ماتورىدىن پەرقلىنىدىغىنى — ئۇلانما تىزىملىكى ئەمەس، خۇلاسىلەنگەن جاۋاب بېرىدۇ.",
     why: "ئۇيغۇرچە سوئالنى Google غا يازغاندا نەتىجىنىڭ كۆپىنچىسى باشقا تىلدا چىقىدۇ ياكى پۈتۈنلەي چىقمايدۇ. ئۇيغۇرچىنى مەركەز قىلغان ئىزدەش بۇ مەسىلىنى ھەل قىلىشقا ئۇرۇنىدۇ.",
@@ -1258,6 +1312,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "learn Uyghur with AI",
     ],
   },
+  29: {
+    what: "ھەشتەگ ھاسىللىغۇچ — بىر تېما يازسىڭىز، ئىجتىمائىي تاراتقۇ ئۈچۈن ئۇيغۇرچە، ئىنگلىزچە ياكى خەنزۇچە ھەشتەگ تۈزۈپ بېرىدىغان سۈنئىي ئىدراك قورالى. ئۇ ئۆزىڭىزنىڭ OpenAI API ئاچقۇچى بىلەن ئىشلەيدۇ.",
+    why: "مۇۋاپىق ھەشتەگ يازمىنى توغرا ئوقۇرمەنلەرگە يەتكۈزىدۇ. ئۇيغۇرچە مەزمۇن ئىشلەيدىغانلار ئۈچۈن ئۇيغۇرچە ھەشتەگنى تېز تېپىش ۋاقىت تېجەيدۇ.",
+    how: "تېمىنى كىرگۈزۈپ، ھەشتەگ سانى ۋە تىلنى تاللاڭ؛ نەتىجىنى بىر چېكىش بىلەن كۆچۈرەلەيسىز. يازما يېزىش بېتىدە بولسا Instagram، Facebook، TikTok، Twitter ياكى LinkedIn نى، ئۇسلۇب ۋە ئۇزۇنلۇقنى تاللاپ، پۈتۈن يازما بىلەن ھەشتەگلارنى بىرلا ۋاقىتتا يازدۇرالايسىز. API ئاچقۇچىڭىز تور كۆرگۈچىڭىزدە ساقلىنىپ، بىۋاسىتە OpenAI غا يوللىنىدۇ؛ ھەققىنى OpenAI ھېسابىڭىز تۆلەيدۇ.",
+    who: "ئىجتىمائىي تاراتقۇ مەزمۇنى ئىشلەيدىغانلار، كىچىك سودىگەرلەر ۋە تەشكىلاتلار.",
+    steps: [
+      "OpenAI تور بېتىدىن API ئاچقۇچى ئېلىپ، قورالغا چاپلاڭ.",
+      "تېمىنى يېزىڭ، ھەشتەگ سانى ۋە تىلنى تاللاڭ.",
+      "ھاسىل قىلىش كۇنۇپكىسىنى بېسىڭ.",
+      "ياقتۇرغان ھەشتەگلارنى كۆچۈرۈپ، يازمىڭىزغا قوشۇڭ.",
+    ],
+    faq: [
+      {
+        question: "نېمە ئۈچۈن ئۆزۈمنىڭ API ئاچقۇچى كېرەك؟",
+        answer:
+          "ھەشتەگلارنى OpenAI نىڭ مودېلى يازىدۇ، ئىشلىتىش ھەققىنى ئاچقۇچ ئىگىسىنىڭ ھېسابى تۆلەيدۇ. ئاچقۇچىڭىز پەقەت تور كۆرگۈچىڭىزدە ساقلىنىدۇ.",
+      },
+      {
+        question: "پۈتۈن يازمىنى يازدۇرغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. يازما يېزىش بېتىدە سۇپا، ئۇسلۇب (مەسىلەن رەسمىي ياكى قىزىقارلىق) ۋە ئۇزۇنلۇقنى تاللىسىڭىز، يازما بىلەن ھەشتەگلار بىرگە يېزىلىدۇ.",
+      },
+    ],
+    en: {
+      what: "Hashtag Generator is an AI tool that turns a topic into social media hashtags in Uyghur, English or Chinese. It works with your own OpenAI API key.",
+      why: "Good hashtags carry a post to the right readers. For people creating Uyghur content, finding Uyghur hashtags quickly saves time.",
+      how: "Enter a topic, choose how many hashtags and which language, and copy the result with one click. The post-writing page lets you pick Instagram, Facebook, TikTok, Twitter or LinkedIn, a tone and a length, and writes the whole post with its hashtags. Your API key is kept in your browser and sent straight to OpenAI; usage is billed to your OpenAI account.",
+      who: "Social media creators, small businesses and organisations.",
+      steps: [
+        "Get an API key from OpenAI and paste it into the tool.",
+        "Type a topic and choose the number of hashtags and the language.",
+        "Press generate.",
+        "Copy the hashtags you like and add them to your post.",
+      ],
+      faq: [
+        {
+          question: "Why do I need my own API key?",
+          answer:
+            "The hashtags are written by an OpenAI model, and usage is billed to the key's owner. Your key is stored only in your browser.",
+        },
+        {
+          question: "Can it write the whole post?",
+          answer:
+            "Yes. On the post-writing page, choose a platform, a tone (such as formal or humorous) and a length, and it writes the post together with its hashtags.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە ھەشتەگ",
+      "ھەشتەگ ھاسىللىغۇچ",
+      "Uyghur hashtag generator",
+      "AI hashtags Uyghur",
+    ],
+  },
   30: {
     what: "مۇنبەر — دۇنيانىڭ ھەر قايسى جايلىرىدىكى ئۇيغۇرلار ئۈچۈن ئۇيغۇرچە يېزىش ۋە مۇلاھىزە مەيدانى. ھېكايە، كۈندىلىك خاتىرە ۋە ئەسلىمىلەرنى يازالايسىز، مۇلاھىزە مەيدانىدا سوئال سوراپ پىكىر ئالماشتۇرالايسىز.",
     why: "چەتئەلدىكى ئۇيغۇرلار تارقاق ياشايدۇ، ئۆز تىلىدا خاتىرجەم يازىدىغان ۋە سۆھبەتلىشىدىغان ئورۇن ئاز. بۇ مەيدان ھېكايە ۋە تەجرىبىلەرنى دۆلەت ۋە تېما بويىچە توپلاپ، ئوقۇرمەنلەرنى بىر-بىرىگە باغلايدۇ.",
@@ -1391,6 +1499,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "ئۇيغۇرچە خىمىيە",
       "Uyghurche ilim-pen",
       "Uyghur science learning",
+    ],
+  },
+  33: {
+    what: "خاراكتېر — ئۇيغۇر ئائىلىسىدىكى خاراكتېرلار، رەسىملىك ھېكايىلەر ۋە ئۇيغۇر بىناكارلىقىنى تونۇشتۇرىدىغان رەقەملىك توپلام. ئۇيغۇرچە، ئىنگلىزچە ۋە ياپونچە ئوقۇغىلى بولىدۇ.",
+    why: "بالىلار ۋە ئائىلىلەرگە ئۇيغۇر مەدەنىيىتىنى رەسىم، ھېكايە ۋە بىناكارلىق ئارقىلىق كۆرۈمچان ھالدا تونۇشتۇرىدۇ.",
+    how: "خاراكتېرلار بۆلىكىدە بوۋا، موما، دادا، ئانا، ئوغۇل بالا ۋە قىز بالىدىن ئىبارەت ئالتە خاراكتېر بار؛ بىرنى چەكسىڭىز تەپسىلىي تونۇشتۇرۇش ئېچىلىدۇ. ھېكايىلەر بۆلىكىدە «ئالتۇن قوزا» قاتارلىق تۆت رەسىملىك ھېكايىنى پۈتۈن ئېكراندا ۋاراقلاپ ئوقۇيسىز. بىناكارلىق بۆلىكىدە ئالتە ئۇيغۇر بىناكارلىق ئېلېمېنتى مەدەنىيەت ئىزاھاتى بىلەن كۆرسىتىلىدۇ.",
+    who: "بالىلار، ئاتا-ئانىلار، ئوقۇتقۇچىلار ۋە ئۇيغۇر مەدەنىيىتىگە قىزىقىدىغانلار.",
+    steps: [
+      "بەتنىڭ ئۈستىدىن تىلنى تاللاڭ: ئۇيغۇرچە، ئىنگلىزچە ياكى ياپونچە.",
+      "خاراكتېرلار بۆلىكىدە بىر خاراكتېرنى چېكىپ تونۇشتۇرۇشىنى ئوقۇڭ.",
+      "ھېكايىلەر بۆلىكىدىن بىر ھېكايىنى ئېچىپ، بەتلەرنى ۋاراقلاڭ.",
+      "بىناكارلىق بۆلىكىدە ئۇيغۇر بىناكارلىقىنىڭ ئالاھىدىلىكلىرىنى كۆرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "ھېكايىلەرنى قانداق ۋاراقلايمەن؟",
+        answer:
+          "ھېكايە پۈتۈن ئېكراندا ئېچىلىدۇ؛ كۇنۇپكا تاختىسىدىكى يا كۇنۇپكىلىرى ياكى بارماق سىيرىش بىلەن ۋاراقلايسىز، ئاپتوماتىك قويۇشمۇ بار.",
+      },
+      {
+        question: "قايسى تىللاردا بار؟",
+        answer:
+          "ئۇيغۇرچە، ئىنگلىزچە ۋە ياپونچە. خاراكتېر، ھېكايە ۋە بىناكارلىق مەزمۇنلىرى ئۇيغۇرچە-ئىنگلىزچە ئىككى تىللىق.",
+      },
+    ],
+    en: {
+      what: "Characters is a digital collection introducing characters from a Uyghur family, illustrated stories and Uyghur architecture. It can be read in Uyghur, English or Japanese.",
+      why: "It introduces Uyghur culture to children and families visually, through pictures, stories and architecture.",
+      how: "The characters section has six — grandfather, grandmother, father, mother, a boy and a girl; click one to open its details. The stories section has four illustrated stories, such as The Golden Lamb, read page by page in full screen. The architecture section shows six elements of Uyghur architecture with cultural notes.",
+      who: "Children, parents, teachers and anyone interested in Uyghur culture.",
+      steps: [
+        "Choose a language at the top: Uyghur, English or Japanese.",
+        "Click a character in the characters section to read about it.",
+        "Open a story in the stories section and turn the pages.",
+        "Explore Uyghur architecture in the architecture section.",
+      ],
+      faq: [
+        {
+          question: "How do I turn the story pages?",
+          answer:
+            "Stories open in full screen; turn pages with the arrow keys or a swipe, or let autoplay run.",
+        },
+        {
+          question: "Which languages are available?",
+          answer:
+            "Uyghur, English and Japanese. The characters, stories and architecture content is bilingual in Uyghur and English.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر مەدەنىيىتى بالىلار ئۈچۈن",
+      "ئۇيغۇرچە رەسىملىك ھېكايە",
+      "Uyghur culture for kids",
+      "Uyghur illustrated stories",
     ],
   },
   34: {
@@ -1654,6 +1816,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur Ramadan app",
     ],
   },
+  39: {
+    what: "تەگلىكلەر (iTeglik) — تېلېفون ۋە كومپيۇتېر ئۈچۈن يۇقىرى سۈپەتلىك تەگلىك رەسىملىرى توپلىمى. رەسىملەرنى تۈر ۋە رەڭ بويىچە ئىزدەپ، تېلېفون رامكىسىدا ئالدىن كۆرۈپ، چۈشۈرەلەيسىز.",
+    why: "تېلېفون ياكى كومپيۇتېرىڭىزنى ئۆزىڭىزگە ياقىدىغان رەسىم بىلەن بېزەش ئۈچۈن، ئۇيغۇرچە كۆرۈنمە يۈزدە تەگلىك تاللاپ چۈشۈرەلەيسىز.",
+    how: "توپلامدا تەبىئەت، مەنزىرە، ئالەم ۋە ئابستراكت قاتارلىق تۈرلەر بار؛ رەڭ ئىزدەش ئارقىلىق مەلۇم رەڭدىكى رەسىملەرنى تاپالايسىز. بىر رەسىمنى چەكسىڭىز ئالدىن كۆرۈش كۆزنىكى ئېچىلىپ، رەسىم تېلېفون رامكىسى ئىچىدە كۆرسىتىلىدۇ؛ يېنىدىكى ئۇچۇر تاختىسىدا تۈرلەر ۋە چۈشۈرۈش كۇنۇپكىسى بار. كۆزنەكنى X، Esc ياكى سىرتىنى چېكىپ تاقايسىز.",
+    who: "تېلېفون ياكى كومپيۇتېر ئېكرانىنى بېزىمەكچى بولغان ھەممە ئادەم.",
+    steps: [
+      "توپلامنى كۆرۈپ چىقىڭ ياكى تۈر سۈزگۈچىنى تاللاڭ.",
+      "خالىسىڭىز رەڭ ئىزدەش ئارقىلىق ياقتۇرغان رەڭدىكى رەسىملەرنى تېپىڭ.",
+      "رەسىمنى چېكىپ، تېلېفون رامكىسىدا ئالدىن كۆرۈڭ.",
+      "چۈشۈرۈش كۇنۇپكىسىنى بېسىپ، رەسىمنى ساقلاڭ.",
+    ],
+    faq: [
+      {
+        question: "رەسىمنى رەڭ بويىچە قانداق تاپىمەن؟",
+        answer:
+          "رەڭ ئىزدەش كۆزنىكىدە بىر رەڭنى تاللىسىڭىز، شۇ رەڭ ئاساسلىق بولغان تەگلىكلەر كۆرسىتىلىدۇ.",
+      },
+      {
+        question: "رەسىمنىڭ تېلېفوندا قانداق كۆرۈنىدىغانلىقىنى ئالدىن بىلگىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. ئالدىن كۆرۈش كۆزنىكىدە رەسىم ۋاقىت، سىگنال ۋە باتارېيە بەلگىلىرى بار تېلېفون ئېكرانى ئىچىدە كۆرسىتىلىدۇ.",
+      },
+    ],
+    en: {
+      what: "Wallpaper (iTeglik) is a collection of high-quality wallpapers for phones and computers. Search by category or colour, preview a wallpaper in a phone frame, and download it.",
+      why: "It lets you pick and download a wallpaper for your phone or computer from a Uyghur-language interface.",
+      how: "The collection has categories such as nature, landscape, space and abstract, and colour search finds wallpapers in a colour you choose. Click a wallpaper to open a preview that shows it inside a phone frame, with an info panel holding its categories and a download button. Close the preview with X, Esc or a click outside it.",
+      who: "Anyone who wants to personalise a phone or computer screen.",
+      steps: [
+        "Browse the collection or pick a category filter.",
+        "Optionally use colour search to find wallpapers in a colour you like.",
+        "Click a wallpaper to preview it in a phone frame.",
+        "Press download to save it.",
+      ],
+      faq: [
+        {
+          question: "How do I find wallpapers by colour?",
+          answer:
+            "Choose a colour in the colour search window and it shows the wallpapers where that colour dominates.",
+        },
+        {
+          question: "Can I see how it will look on a phone first?",
+          answer:
+            "Yes. The preview shows the wallpaper inside a phone screen, complete with the time, signal and battery icons.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە تەگلىك",
+      "تېلېفون تەگلىك رەسىم",
+      "Uyghur wallpapers",
+      "iPhone wallpaper download",
+    ],
+  },
   40: {
     what: "بوياش (رەڭدار دۇنيا) — بالىلار ئۈچۈن ھەقسىز بوياش بەتلىرى. 110 دىن ئارتۇق سىزما رەسىمنى توردا بىۋاسىتە بوياشقا، چۈشۈرۈشكە ياكى بېسىپ چىقىرىشقا بولىدۇ؛ ئۇيغۇرچە، ئىنگلىزچە، تۈركچە ۋە ياپونچە ئىشلىتىلىدۇ.",
     why: "بوياش بالىلارنىڭ دىققىتىنى يىغىشىغا ۋە ئىجادچانلىقىغا پايدىلىق. ئانا تىلدىكى ئارايۈز بالىلارنىڭ ئۆزى ئىشلىتىشىنى ئاسانلاشتۇرىدۇ.",
@@ -1760,6 +1976,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "ئۇيغۇرچە خەت نۇسخىسى",
       "Uyghurche layihe",
       "Uyghur graphic design tool",
+    ],
+  },
+  42: {
+    what: "رېتىم ۋە تىل — مېترونوم رېتىمىغا ئەگىشىپ ئۇيغۇرچە تاۋۇش، بوغۇم ۋە سۆزلەرنى ئاۋاز چىقىرىپ ئوقۇيدىغان مەشىق ئويۇنى. ئاساسىي تاۋۇشلاردىن باشلىنىپ تەدرىجىي قىيىنلىشىدىغان 60 باسقۇچ بار.",
+    why: "رېتىمغا ئەگىشىپ ئوقۇش تەلەپپۇزنى ئېنىق، سۆزلەشنى راۋان قىلىشقا ياردەم بېرىدۇ. بالىلار ۋە ئۇيغۇرچە ئۆگىنىۋاتقانلار ئۈچۈن قىزىقارلىق، قەدەممۇ-قەدەم مەشىق.",
+    how: "ھەر بىر باسقۇچتا ئېكراندا سەككىز سۆز ياكى بوغۇم چىقىدۇ؛ مېترونوم چېلىنغاندا گەۋدىلەنگەن سۆزنى ئاۋاز چىقىرىپ ئوقۇيسىز. باسقۇچ ئۆرلىگەنسېرى رېتىم تېزلىشىدۇ. ئەركىن ھالەتتە ئۆزىڭىز تاللىغان سۆز تىزىملىكى بىلەن مەشىق قىلالايسىز؛ تەلەپپۇز ھالىتىدە ئاۋازىڭىزنى خاتىرىلىيەلەيسىز. رەڭ تېمىسى ۋە UKIJ خەت نۇسخىلىرىنى تاللىغىلى، نەتىجە ۋە كۈنلۈك سىناقلارغا قاتنىشىپ مۇكاپات ئالغىلى بولىدۇ.",
+    who: "ئۇيغۇرچە ئوقۇشنى ئۆگىنىۋاتقان بالىلار، ئائىلىلەر ۋە ئوقۇتقۇچىلار.",
+    steps: [
+      "باسقۇچ تىزىملىكىدىن بىر باسقۇچ تاللاڭ؛ 1-باسقۇچ ئاساسىي تاۋۇشلاردىن باشلىنىدۇ.",
+      "سانىغاندىن كېيىن مېترونوم باشلىنىدۇ.",
+      "گەۋدىلەنگەن ھەر بىر سۆزنى رېتىمغا ماس ئاۋاز چىقىرىپ ئوقۇڭ.",
+      "باسقۇچ تاماملانغاندا كېيىنكىسىگە ئۆتۈڭ ياكى ئەركىن ھالەتتە ئۆز سۆزلىرىڭىز بىلەن مەشىق قىلىڭ.",
+    ],
+    faq: [
+      {
+        question: "ئويۇن ئاۋازىمنى ئاڭلاپ تەلەپپۇزۇمغا باھا بېرەمدۇ؟",
+        answer:
+          "ياق. ئويۇن ئاۋازىڭىزنى تونۇمايدۇ؛ ئېكراندىكى نەتىجە ۋە رىغبەتلەندۈرۈش سۆزلىرى مەشىقنى داۋاملاشتۇرۇشقا ئىلھام بېرىش ئۈچۈن، ئۇلار تەلەپپۇزغا قويۇلغان باھا ئەمەس. تەلەپپۇزنى ئاتا-ئانا ياكى ئوقۇتقۇچى بىلەن بىللە مەشىق قىلىش ئەڭ ياخشى.",
+      },
+      {
+        question: "تورسىز ئوينىغىلى بولامدۇ؟",
+        answer:
+          "بولىدۇ. ئويۇننى تېلېفون ياكى كومپيۇتېرغا ئەپ قىلىپ ئورنىتىپ، تورسىزمۇ ئوينىغىلى بولىدۇ.",
+      },
+    ],
+    en: {
+      what: "Rhythm Game (Retim we Til) is a practice game in which you read Uyghur sounds, syllables and words aloud to a metronome. It has 60 levels, starting from the basic sounds and growing harder step by step.",
+      why: "Reading to a beat helps make pronunciation clear and speech fluent. It is a fun, step-by-step practice for children and anyone learning Uyghur.",
+      how: "Each level shows eight words or syllables; when the metronome ticks, read the highlighted word aloud. The beat gets faster as the levels rise. Freestyle mode lets you practise with a word list of your choice, and pronunciation mode lets you record yourself. You can choose colour themes and UKIJ fonts, and earn rewards through achievements and daily challenges.",
+      who: "Children, families and teachers working on reading Uyghur.",
+      steps: [
+        "Pick a level from the list; level 1 starts with the basic sounds.",
+        "After the countdown, the metronome starts.",
+        "Read each highlighted word aloud in time with the beat.",
+        "When the level ends, move on, or practise with your own words in freestyle mode.",
+      ],
+      faq: [
+        {
+          question: "Does the game listen to me and rate my pronunciation?",
+          answer:
+            "No. The game does not recognise your voice; the on-screen results and encouragement are there to keep you practising and are not a rating of your pronunciation. Practising with a parent or teacher works best.",
+        },
+        {
+          question: "Can I play offline?",
+          answer:
+            "Yes. Install it as an app on your phone or computer and it works without a connection.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە رېتىم ئويۇنى",
+      "ئۇيغۇرچە ئوقۇش مەشىقى",
+      "Uyghur rhythm reading game",
+      "Uyghur pronunciation practice",
     ],
   },
   45: {
@@ -2280,6 +2550,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "ئۇيغۇرچە ئويۇن",
       "Qeshqer bazari",
       "Kashgar bazaar game",
+    ],
+  },
+  59: {
+    what: "كەلگۈسى — رەسىم سىزدۇرۇش ئۈچۈن تەلەپ (prompt) يازىدىغان ئۇيغۇرچە ئىجادىيەت خىزمەت بوشلۇقى. ئىدىيەڭىزنى يېزىپ، ئۇسلۇب، رەڭ، يورۇقلۇق ۋە نىسبەتنى تاللىسىڭىز، تولۇق تەلەپ تۈزۈلىدۇ؛ ئۇنى كۆچۈرۈپ خالىغان رەسىم سىزىش قورالىدا ئىشلىتەلەيسىز.",
+    why: "ياخشى تەلەپ يازسىڭىز سۈنئىي ئىدراك تېخىمۇ ياخشى رەسىم سىزىدۇ. بۇ بوشلۇق تەلەپنىڭ ھەر بىر قىسمىنى تاللاش ئارقىلىق تۈزۈشنى ئۆگىتىدۇ ۋە ئاسانلاشتۇرىدۇ.",
+    how: "باش بەتتىكى ئاساسىي كۇنۇپكا ياكى يان تاختىدىكى رەسىم بەلگىسى ئىجادىيەت بوشلۇقىنى ئاچىدۇ. ئىدىيەڭىزنى ۋە رەسىمدە بولماسلىقى كېرەك بولغان نەرسىلەرنى يېزىپ، ئۇسلۇب، رەڭ، يورۇقلۇق، نىسبەت ۋە تەپسىلات دەرىجىسىنى تاللاڭ. ئورمان، كىتاب مۇقاۋىسى ۋە كەلگۈسى شەھەر دېگەن تەييار ئۈلگىلەردىن باشلىسىڭىزمۇ بولىدۇ. «كۆرسەتمە قوراللىرى» دا تەلەپنى كۆچۈرەلەيسىز ياكى تېكىست ھۆججىتى قىلىپ چۈشۈرەلەيسىز.",
+    who: "سۈنئىي ئىدراك رەسىم قوراللىرىنى ئىشلىتىدىغان لايىھەلىگۈچى، يازغۇچى ۋە ئوقۇغۇچىلار.",
+    steps: [
+      "ئىجادىيەت بوشلۇقىنى ئېچىڭ.",
+      "ئىدىيەڭىزنى يېزىڭ ياكى تەييار ئۈلگىلەرنىڭ بىرىنى تاللاڭ.",
+      "ئۇسلۇب، رەڭ، يورۇقلۇق ۋە نىسبەتنى تاللاڭ.",
+      "تۈزۈلگەن تەلەپنى كۆچۈرۈڭ ياكى چۈشۈرۈڭ، ياقتۇرغانلىرىنى ساقلاڭ.",
+    ],
+    faq: [
+      {
+        question: "بۇ قورال رەسىم سىزامدۇ؟",
+        answer:
+          "ياق. ئۇ پەقەت تەلەپنى تۈزىدۇ، ھېچقانداق سۈنئىي ئىدراك مۇلازىمىتىگە ئۇلانمايدۇ. تەلەپنى كۆچۈرۈپ، ئۆزىڭىز ئىشلىتىدىغان رەسىم قورالىغا چاپلايسىز.",
+      },
+      {
+        question: "ئىدىيەلىرىم ساقلىنامدۇ؟",
+        answer:
+          "ھازىرقى ئارگىنال ئۆزلۈكىدىن ساقلىنىدۇ، 12 گىچە ئىدىيەنى ساقلاپ قويغىلى بولىدۇ. ھەممىسى پەقەت شۇ تور كۆرگۈچتە تۇرىدۇ.",
+      },
+    ],
+    en: {
+      what: "Kelgusi is a Uyghur creative workspace for writing image prompts. Write your idea, choose a style, palette, lighting and aspect ratio, and it assembles a complete prompt you can copy into any image tool.",
+      why: "A better prompt gets a better picture from AI. The workspace teaches and simplifies prompt writing by letting you choose each part of the prompt.",
+      how: "Open the creative workspace from the home page's main button or the canvas icon in the sidebar. Write your idea and anything to leave out, then choose the style, palette, lighting, aspect ratio and level of detail. You can also start from the forest, book-cover and future-city presets. The prompt tools let you copy the prompt or download it as a text file.",
+      who: "Designers, writers and students who use AI image tools.",
+      steps: [
+        "Open the creative workspace.",
+        "Write your idea, or choose one of the presets.",
+        "Pick a style, palette, lighting and aspect ratio.",
+        "Copy or download the prompt, and save the ones you like.",
+      ],
+      faq: [
+        {
+          question: "Does it draw images?",
+          answer:
+            "No. It only assembles the prompt and connects to no AI service. Copy the prompt and paste it into the image tool you use.",
+        },
+        {
+          question: "Are my ideas saved?",
+          answer:
+            "Your current draft is restored automatically, and you can keep up to 12 saved ideas. They stay in that browser only.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇرچە prompt",
+      "رەسىم تەلىپى يېزىش",
+      "Uyghur prompt builder",
+      "AI image prompt workspace",
     ],
   },
   61: {
@@ -3605,6 +3929,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur spelling checker",
     ],
   },
+  86: {
+    what: "قۇتادغۇبىلىك — يۈسۈپ خاس ھاجىپنىڭ 11-ئەسىردە يازغان «قۇتادغۇبىلىك» داستانىدىن ئېلىنغان دانالىق سۆزلىرىنى ئوقۇيدىغان ئۆزئارا تەسىرلىشىدىغان ئارخىپ. 23 مۆھۈرلەنگەن خەتنىڭ ھەر بىرى ئېچىلغاندا ئۈچ ئۆلچەملىك ئوراما قەغەزگە ئايلىنىپ، ئۇيغۇرچە بېيىتلارنى كۆرسىتىدۇ.",
+    why: "«قۇتادغۇبىلىك» ئۇيغۇر ۋە تۈركىي خەلقلەرنىڭ ئەڭ قەدىمكى ئەدەبىي يادىكارلىقلىرىنىڭ بىرى. بۇ بەت ئۇنىڭ بىلىم، ئىناقلىق ۋە دانالىق ھەققىدىكى ئوي-پىكىرلىرىنى قىسقا ۋە كۆرۈمچان شەكىلدە تونۇشتۇرىدۇ.",
+    how: "ئارخىپ تاختىسىدىكى خەتلەردىن بىرنى تاللاڭ. خەتنىڭ مۆھۈرى ئېچىلىپ، ئۇ ئوراما قەغەز بولۇپ يېيىلىدۇ؛ ئۈستىدە شۇ خەت قارىتىلغان داستان پېرسوناژىنىڭ ئىسمى — كۈنتۇغدى، ئايتولدى قاتارلىقلار — ۋە داستاندىن ئېلىنغان بېيىتلار بار.",
+    who: "ئۇيغۇر ئەدەبىياتى ۋە تارىخىغا قىزىقىدىغانلار، ئوقۇغۇچىلار ۋە ئوقۇتقۇچىلار.",
+    steps: [
+      "ئارخىپ تاختىسىدىن بىر مۆھۈرلەنگەن خەتنى تاللاڭ.",
+      "خەت ئېچىلىپ ئوراما قەغەزگە ئايلانغۇچە ساقلاڭ.",
+      "بېيىتلارنى ئوقۇڭ.",
+      "خەتنى يېپىپ، يەنە بىر خەتنى تاللاڭ.",
+    ],
+    faq: [
+      {
+        question: "«قۇتادغۇبىلىك» قاچان يېزىلغان؟",
+        answer:
+          "بالاساغۇنلۇق يۈسۈپ خاس ھاجىپ ئۇنى ھىجرىيە 462-يىلى (مىلادىيە 1069–1070-يىللىرى) يېزىپ تاماملىغان.",
+      },
+      {
+        question: "مەزمۇن قايسى تىلدا؟",
+        answer:
+          "بېيىتلار ئۇيغۇرچە. بەتتىكى بەزى ماۋزۇ ۋە ئىزاھلار ھازىرچە ئىنگلىزچە.",
+      },
+    ],
+    en: {
+      what: "Qutadghu Bilig is an interactive archive of sayings from the 11th-century poem by Yusuf Khass Hajib. Each of its 23 sealed letters opens into a 3D scroll that shows verses in Uyghur.",
+      why: "Qutadghu Bilig is one of the oldest literary works of the Uyghur and Turkic peoples. This page introduces its thoughts on knowledge, harmony and wisdom in a short, visual form.",
+      how: "Choose a letter on the archive board. Its seal breaks and it unrolls into a scroll, showing the poem's character the letter is addressed to — such as Kün-Toghdi or Ay-Toldi — and verses from the poem.",
+      who: "Anyone interested in Uyghur literature and history, students and teachers.",
+      steps: [
+        "Choose a sealed letter on the archive board.",
+        "Wait for it to open into a scroll.",
+        "Read the verses.",
+        "Close the letter and choose another.",
+      ],
+      faq: [
+        {
+          question: "When was Qutadghu Bilig written?",
+          answer:
+            "Yusuf Khass Hajib of Balasagun completed it in the year 462 of the Hijra (1069–1070 CE).",
+        },
+        {
+          question: "What language is it in?",
+          answer:
+            "The verses are in Uyghur. Some headings and notes on the page are still in English.",
+        },
+      ],
+    },
+    keywords: [
+      "قۇتادغۇبىلىك",
+      "يۈسۈپ خاس ھاجىپ",
+      "Qutadghu Bilig",
+      "Kutadgu Bilig verses",
+    ],
+  },
   87: {
     what: "ئۇيغۇرچە ئىسىملار لۇغىتى — 7132 ئۇيغۇرچە ئىسىمنىڭ مەنىسى، باشقا يېزىلىش شەكىللىرى ۋە كېلىپ چىقىشىنى ئىزدەيدىغان لۇغەت.",
     why: "بالىغا ئىسىم قويۇش — مەنە، تەلەپپۇز ۋە كېلىپ چىقىشنى بىللە ئويلىشىدىغان ئىش. ئىسىملارنىڭ مەنىسى تارقاق مەنبەلەردە بولغاچقا، بىر يەرگە توپلانغان لۇغەت ھەقىقىي ئېھتىياج.",
@@ -3832,6 +4210,60 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur children's books",
       "ئۇخلاش ئالدىدىكى ھېكايە",
       "Uyghur bedtime stories",
+    ],
+  },
+  91: {
+    what: "كىلاسسىك قويغۇچ — ئۇيغۇر مۇزىكىسى ئۈچۈن ياسالغان ئۈچ ئۆلچەملىك پىلاستىنكا قويغۇچ. توققۇز ئۇيغۇرچە ناخشا ۋە كۈي ئىچىگە قاچىلانغان؛ ھەر بىر پىلاستىنكىنىڭ مۇقاۋىسى ئۇيغۇر نەقىشلىرى بىلەن سىزىلغان.",
+    why: "ئۇيغۇر مۇزىكىسىنى زامانىۋى ۋە گۈزەل شەكىلدە ئاڭلاش ئىمكانىيىتى بېرىدۇ؛ ئەتلەس، سەككىز بۇلۇڭلۇق يۇلتۇز، دۇتار، راۋاپ ۋە داپقا ئوخشاش مەدەنىيەت بەلگىلىرى مۇقاۋىلاردا جانلىنىدۇ.",
+    how: "مۇندەرىجىدىن بىر ناخشىنى تاللىسىڭىز، پىلاستىنكا قويغۇچقا قويۇلۇپ ئايلىنىشقا باشلايدۇ. ئاۋاز، ئاۋاز تونى ۋە قويۇش سۈرئىتىنى تەڭشىيەلەيسىز، ناخشىنىڭ خالىغان يېرىگە ئاتلىيالايسىز. چاڭ يېپىنچىسىنى چېكىپ ئاچقىلى، كۇنۇپكا، مائۇس چاقى ياكى ئىككى بارماق بىلەن يېقىنلاشتۇرغىلى بولىدۇ. «مەركەزلىشىش» ھالىتى بەتنى پەقەت قويغۇچقىلا قىسقارتىدۇ.",
+    who: "ئۇيغۇر مۇزىكىسىنى ياخشى كۆرىدىغانلار، ئۇيغۇر نەقىشلىرىگە قىزىقىدىغان لايىھەلىگۈچىلەر ۋە مۇزىكا ئاڭلاشنى ياقتۇرىدىغان ھەممە ئادەم.",
+    steps: [
+      "مۇندەرىجىنى ئېچىپ بىر ناخشىنى تاللاڭ.",
+      "پىلاستىنكا ئايلانغاندا ئاۋاز ۋە ئاۋاز تونىنى تەڭشەڭ.",
+      "ئىلگىرىلەش سىزىقى بىلەن ناخشىنىڭ خالىغان يېرىگە ئاتلاڭ.",
+      "خالىسىڭىز «مەركەزلىشىش» ھالىتىگە ئۆتۈپ، پەقەت قويغۇچنى كۆرۈڭ.",
+    ],
+    faq: [
+      {
+        question: "قانداق ناخشىلار بار؟",
+        answer:
+          "توققۇز ناخشا ۋە كۈي بار، جۈملىدىن دۇتتار، تەمبۇر ۋە ۋادىرىخا (تەڭكەش مۇزىكا). قويغۇچتا پەقەت ناخشا ناملىرى كۆرسىتىلىدۇ.",
+      },
+      {
+        question: "تېلېفوندا ئىشلەمدۇ؟",
+        answer:
+          "ئىشلەيدۇ. بەت كىچىك تېلېفوندىن چوڭ ئېكرانغىچە ماسلىشىدۇ، قاراڭغۇ ۋە يورۇق ھالەتلىرى بار.",
+      },
+    ],
+    en: {
+      what: "Classic Player is a 3D vinyl record player made for Uyghur music. Nine Uyghur songs and instrumentals are built in, and every record sleeve is drawn with Uyghur ornament.",
+      why: "It offers a modern, beautiful way to listen to Uyghur music, with cultural motifs — atlas silk, the eight-pointed star, the dutar, rawap and dap — brought to life on the sleeves.",
+      how: "Pick a song from the catalogue and the record drops onto the turntable and starts spinning. Adjust the volume, tone and playback speed, and jump to any point in the song. Click the dust cover to open it, and zoom with the buttons, the mouse wheel or a pinch. Focus mode shrinks the page down to just the player.",
+      who: "Lovers of Uyghur music, designers interested in Uyghur ornament, and anyone who enjoys listening to music.",
+      steps: [
+        "Open the catalogue and choose a song.",
+        "Adjust the volume and tone while the record spins.",
+        "Use the progress bar to jump to any point in the song.",
+        "Switch to focus mode if you want to see only the player.",
+      ],
+      faq: [
+        {
+          question: "Which songs are there?",
+          answer:
+            "There are nine songs and instrumentals, including Duttar, Tembur and Wadirikha (instrumental). The player shows song titles only.",
+        },
+        {
+          question: "Does it work on a phone?",
+          answer:
+            "Yes. The page fits everything from a small phone to a large screen, with dark and light modes.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر مۇزىكىسى",
+      "پىلاستىنكا قويغۇچ",
+      "Uyghur music player",
+      "3D vinyl player Uyghur",
     ],
   },
   92: {

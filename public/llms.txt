@@ -77,7 +77,7 @@
 
 - [Word Chain Game](https://zenjirsoz.idirak.com/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
 - [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
-- [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Family or friends game to test mother tongue skills.
+- [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Read Uyghur words aloud to a metronome: a rhythm practice game with 60 levels.
 - [Snake](https://yilan.idirak.com/) (يىلان) — A neon Uyghur snake game with five modes and eight power-ups.
 - [Bazar](https://bazar.idirak.com/) (بازار) — Build your own Kashgar bazaar in a city-building game.
 - [Oyun Idirak](https://oyun.idirak.com/) (ئويۇن ئىدراك) — Uyghur games hub — all games in one place.
@@ -101,7 +101,7 @@
 - [Idirak Search](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — AI search that answers questions in Uyghur directly.
 - [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
 - [Ulan AI](https://ulan-ai.vercel.app/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
-- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — 3D Uyghur cultural characters and professions.
+- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — Uyghur family characters, illustrated stories and architecture in one collection.
 - [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
 - [Zerre +](https://zerre.idirak.com/) (زەررە) — Interactive 3D particle art with Uyghur cultural and cosmic forms.
 - [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
@@ -117,7 +117,7 @@
 - [Power QR](https://qr.idirak.com/) (Power QR) — Create Uyghur QR codes and tools.
 - [Heads Up!](https://tap.idirak.com/) (تېپىڭ) — Family & Party Game.
 - [Speed Test](https://speed.idirak.com/) (تېزلىك سىنىقى) — Test your internet speed - Download, Upload & Ping.
-- [Kelgusi](https://kelgusi.idirak.com/) (كەلگۈسى) — Future platform.
+- [Kelgusi](https://kelgusi.idirak.com/) (كەلگۈسى) — A Uyghur workspace for building image prompts to copy into any AI image tool.
 - [Generate](https://generate.idirak.com/) (رەسىم ھاسىللىغۇچ) — Content generation platform.
 
 ### Design
@@ -171,11 +171,11 @@
 ### Intelligence
 
 - [AI Chat](https://chat.idirak.com/) (AI پاراڭ) — Currently in internal testing.
-- [Hashtag Generator](https://teswir.vercel.app/) (ھەشتەگ ھاسىللىغۇچ) — Generate social media hashtags.
+- [Hashtag Generator](https://teswir.vercel.app/) (ھەشتەگ ھاسىللىغۇچ) — Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key.
 
 ### Service
 
-- [Qolay](https://qolay.idirak.com/) (قولاي) — Easy-to-use Uyghur service platform.
+- [Qolay](https://qolay.idirak.com/) (قولاي) — A Uyghur to-do list: lists, due dates, a Today view and backups, all kept in your browser.
 - [Forum](https://munber.idirak.com/) (مۇنبەر) — A writing space and discussion forum for the Uyghur diaspora.
 
 ### Software
