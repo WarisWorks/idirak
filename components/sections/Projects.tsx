@@ -11,13 +11,13 @@ import {
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  ArrowUpRight,
   Command,
   Grid2x2,
   Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { projectRegistry } from "@/lib/project-registry";
 import {
   buildPageItems,

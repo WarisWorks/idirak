@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  ArrowUpRight,
   Baby,
   BookOpen,
   Bot,
@@ -20,6 +19,7 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";

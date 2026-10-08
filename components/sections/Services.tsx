@@ -5,9 +5,9 @@ import {
   Bot,
   CircuitBoard,
   ScanLine,
-  Sparkles,
   WandSparkles,
 } from "lucide-react";
+import { Sparkles } from "@/components/ui/SpriteIcon";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import Generating from "@/components/ui/Generating";

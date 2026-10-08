@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { benefits } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
 import ZoomTextTunnel from "@/components/ui/ZoomTextTunnel";

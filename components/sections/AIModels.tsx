@@ -11,9 +11,9 @@ import {
   Mic2,
   Palette,
   Shapes,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 
 type Localized = { uy: string; en: string };

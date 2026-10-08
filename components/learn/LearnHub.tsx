@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, HeartHandshake } from "lucide-react";
+import { ArrowRight, HeartHandshake } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { getProjectShot } from "@/lib/project-health";

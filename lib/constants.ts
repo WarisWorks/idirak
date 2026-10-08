@@ -334,8 +334,8 @@ export const tools: Tool[] = [
   {
     id: 1,
     name: { uy: "ئۇيغۇر تائاملىرى", en: "Uyghur Cuisine" },
-    description: { uy: "تائام رېتسېپلىرى", en: "Traditional recipe collection." },
-    url: "https://risale.netlify.app/",
+    description: { uy: "24 ئەنئەنىۋى ئۇيغۇر تائامىنىڭ ئۇيغۇرچە-ئىنگلىزچە رېتسېپى، ۋاقىت ھېسابلىغۇچ ۋە ھەپتىلىك تاماق پىلانى", en: "24 traditional Uyghur recipes in Uyghur and English, with a cooking timer and a weekly meal planner." },
+    url: "https://recipe.idirak.com/",
     icon: ChefHat,
     category: { key: "recipe", label: { uy: "تائام", en: "Recipe" } },
   },
@@ -414,7 +414,7 @@ export const tools: Tool[] = [
   {
     id: 11,
     name: { uy: "قولاي", en: "Qolay" },
-    description: { uy: "ئاسان ئىشلىتىلىدىغان ئۇيغۇر خىزمەت سۇپىسى", en: "Easy-to-use Uyghur service platform." },
+    description: { uy: "ئۇيغۇرچە ۋەزىپە تىزىملىكى: تىزىملىك، ۋاقىت، «بۈگۈن» كۆرۈنۈشى ۋە زاپاسلاش، ھەممىسى تور كۆرگۈچىڭىزدە", en: "A Uyghur to-do list: lists, due dates, a Today view and backups, all kept in your browser." },
     url: "https://qolay.idirak.com/",
     icon: Sparkles,
     category: { key: "service", label: { uy: "مۇلازىمەت", en: "Service" } },
@@ -550,7 +550,7 @@ export const tools: Tool[] = [
   {
     id: 29,
     name: { uy: "ھەشتەگ ھاسىللىغۇچ", en: "Hashtag Generator" },
-    description: { uy: "سوشىيال مېدىيا ئۈچۈن ھەستەگ ھاسىللىغۇچ بېتى", en: "Generate social media hashtags." },
+    description: { uy: "ئىجتىمائىي تاراتقۇ ئۈچۈن ئۇيغۇرچە، ئىنگلىزچە ياكى خەنزۇچە ھەشتەگ ھاسىل قىلىش (ئۆز OpenAI ئاچقۇچىڭىز بىلەن)", en: "Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key." },
     url: "https://teswir.vercel.app/",
     icon: Bot,
     category: { key: "intelligence", label: { uy: "ئىدراك", en: "Intelligence" } },
@@ -582,7 +582,7 @@ export const tools: Tool[] = [
   {
     id: 33,
     name: { uy: "خاراكتېر", en: "Characters" },
-    description: { uy: "ئۇيغۇر مەدەنىيىتىنىڭ 3D خاراكتېرلىرى ۋە كەسىپلەردە", en: "3D Uyghur cultural characters and professions." },
+    description: { uy: "ئۇيغۇر ئائىلىسىدىكى خاراكتېرلار، رەسىملىك ھېكايىلەر ۋە ئۇيغۇر بىناكارلىقى توپلىمى", en: "Uyghur family characters, illustrated stories and architecture in one collection." },
     url: "https://haraktir.netlify.app/",
     icon: ImageIcon,
     category: { key: "ai", label: { uy: "AI", en: "AI" } },
@@ -646,7 +646,7 @@ export const tools: Tool[] = [
   {
     id: 42,
     name: { uy: "رېتىم- ئويۇن", en: "Rhythm Game" },
-    description: { uy: "ئائىلىدە ياكى دوستلار ئارا ئانا تىلىنى ئىقتىدارىنى سىنايدىغان ئويۇن سۇپىسى", en: "Family or friends game to test mother tongue skills." },
+    description: { uy: "مېترونوم رېتىمىغا ئەگىشىپ ئۇيغۇرچە سۆزلەرنى ئاۋاز چىقىرىپ ئوقۇيدىغان مەشىق ئويۇنى: 60 باسقۇچ", en: "Read Uyghur words aloud to a metronome: a rhythm practice game with 60 levels." },
     url: "https://retim.idirak.com/",
     icon: ImageIcon,
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
@@ -774,7 +774,7 @@ export const tools: Tool[] = [
   {
     id: 59,
     name: { uy: "كەلگۈسى", en: "Kelgusi" },
-    description: { uy: "كەلگۈسى سۇپىسى", en: "Future platform." },
+    description: { uy: "رەسىم سىزدۇرۇش تەلىپى (prompt) يازىدىغان ئۇيغۇرچە ئىجادىيەت بوشلۇقى", en: "A Uyghur workspace for building image prompts to copy into any AI image tool." },
     url: "https://kelgusi.idirak.com/",
     icon: Sparkles,
     category: { key: "tools", label: { uy: "قورال", en: "Tools" } },

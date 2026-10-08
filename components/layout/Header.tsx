@@ -6,14 +6,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowLeft,
-  ArrowUpRight,
   Bot,
   Command,
   Menu,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";
 import GlobalSearch, { openGlobalSearch } from "@/components/ui/GlobalSearch";

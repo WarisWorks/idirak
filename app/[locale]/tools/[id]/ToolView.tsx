@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ExternalLink, ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, ArrowLeft } from "lucide-react";
+import { Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import Section from "@/components/ui/Section";
 import ScrollReveal from "@/components/ui/ScrollReveal";

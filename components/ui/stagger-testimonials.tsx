@@ -10,7 +10,8 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { Star } from "@/components/ui/SpriteIcon";
 import { cn } from "@/lib/utils";
 
 export type StaggerTestimonial = {

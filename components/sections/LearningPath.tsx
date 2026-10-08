@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   Clock3,
   HeartHandshake,
@@ -14,6 +13,7 @@ import {
   Share2,
   Sprout,
 } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import { projectRegistry, type ProjectRecord } from "@/lib/project-registry";
 import { getProjectShot } from "@/lib/project-health";

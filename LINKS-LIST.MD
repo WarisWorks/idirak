@@ -19,7 +19,7 @@ All 99 websites from the tools catalogue, including games, in catalogue source o
 | 9 | Makanim | ماكانىم | <https://makanim.idirak.com/> |
 | 10 | Islam | ئىسلام | <https://islam.idirak.com/> |
 | 11 | Wallpaper | تەگلىكلەر | <https://teglik.idirak.com/> |
-| 12 | Uyghur Cuisine | ئۇيغۇر تائاملىرى | <https://risale.netlify.app/> |
+| 12 | Uyghur Cuisine | ئۇيغۇر تائاملىرى | <https://recipe.idirak.com/> |
 | 13 | Greeting Cards | تەبرىكنامە | <https://tebrik.netlify.app/> |
 | 14 | Background Remover | تەگسىز | <https://tegsiz.idirak.com/> |
 | 15 | Planets Explorer | پىلانىتلار تور بېتى | <https://planit.idirak.com/> |
