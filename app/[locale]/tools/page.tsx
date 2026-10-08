@@ -8,12 +8,14 @@ import CategoryProjectGrid from "@/components/sections/CategoryProjectGrid";
 import {
   categoryRegistry,
   categoryToolCount,
+  getCategoryProjects,
   CATEGORY_BASE_PATH,
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
 import { projectRegistry } from "@/lib/project-registry";
 import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
 import styles from "./toolsHero.module.css";
+import catalogue from "./catalogue.module.css";
 
 const TOOL_COUNT = projectRegistry.length;
 const CATEGORY_COUNT = categoryRegistry.length;
@@ -91,6 +93,17 @@ function orbitNodes() {
       })),
     };
   });
+}
+
+/** Rows of cards per column count, for each section's height estimate. */
+function categoryRows(slug: string) {
+  const count = getCategoryProjects(slug).length;
+  return {
+    "--rows-1": count,
+    "--rows-2": Math.ceil(count / 2),
+    "--rows-3": Math.ceil(count / 3),
+    "--rows-4": Math.ceil(count / 4),
+  } as CSSProperties;
 }
 
 /*
@@ -341,7 +354,8 @@ export default function ToolsIndexPage() {
                   key={category.slug}
                   id={category.slug}
                   aria-labelledby={`${category.slug}-heading`}
-                  className="scroll-mt-28"
+                  className={`scroll-mt-28 ${catalogue.category}`}
+                  style={categoryRows(category.slug)}
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-n-1/10 pb-4">
                     <h2

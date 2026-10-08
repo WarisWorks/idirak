@@ -1,0 +1,47 @@
+/*
+  The catalogue lists every tool, about 3,000 elements, and laying all of
+  them out before the first paint blocked a phone's main thread for over a
+  second. Each category is laid out as it nears the viewport instead; it stays
+  in the page, so crawlers, find-in-page and screen readers still see it.
+
+  Until a section has been rendered its height is estimated from its rows of
+  cards, for the column count the grid uses at each width (sm 2, lg 3, xl 4;
+  page.tsx sets the counts). Rows measure 455-566px with the heading, so the
+  estimate errs high: content taller than its placeholder would overlap the
+  next section in the not-yet-rendered layout, which accessibility checkers
+  read as overlapping tap targets. Once a section has rendered, `auto` keeps
+  its real height.
+*/
+.category {
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(100px + var(--rows-1) * 470px);
+}
+
+@media (min-width: 640px) {
+  .category {
+    contain-intrinsic-size: auto calc(100px + var(--rows-2) * 470px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .category {
+    contain-intrinsic-size: auto calc(100px + var(--rows-3) * 470px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .category {
+    contain-intrinsic-size: auto calc(100px + var(--rows-4) * 470px);
+  }
+}
+
+/*
+  Opened at a category (/tools#games), the browser would scroll to it using
+  the estimates above and then drift as those sections rendered at their real
+  heights. The target and everything before it are laid out for real instead,
+  so the jump lands where it stays.
+*/
+.category:target,
+.category:has(~ .category:target) {
+  content-visibility: visible;
+}
