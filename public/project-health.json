@@ -643,10 +643,10 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "uyghur-cuisine": {
+    "recipe": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/uyghur-cuisine.jpg",
+      "shot": "/shots/recipe.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },

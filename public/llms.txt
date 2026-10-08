@@ -201,7 +201,7 @@
 
 ### Recipe
 
-- [Uyghur Cuisine](https://risale.netlify.app/) (ئۇيغۇر تائاملىرى) — Traditional recipe collection.
+- [Uyghur Cuisine](https://recipe.idirak.com/) (ئۇيغۇر تائاملىرى) — 24 traditional Uyghur recipes in Uyghur and English, with a cooking timer and a weekly meal planner.
 
 ### Research
 

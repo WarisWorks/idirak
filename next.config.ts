@@ -61,7 +61,9 @@ const canonicalArticleRedirects = articleIndex.flatMap(({ id }) => {
 
 // Keep indexed directory links working when a project's hostname changes.
 const legacyToolSlugs: Partial<Record<number, readonly string[]>> = {
-  // 8, 32 and 34 moved from tilim.net, where their slugs came from their names.
+  // Moved from tilim.net (8, 32, 34) and risale.netlify.app (1), where their
+  // slugs came from their names.
+  1: ["uyghur-cuisine"],
   8: ["word-chain-game"],
   15: ["uyghur-scholar"],
   // Descriptive aliases for language tools whose canonical slug is the subdomain label.

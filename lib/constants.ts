@@ -334,8 +334,8 @@ export const tools: Tool[] = [
   {
     id: 1,
     name: { uy: "ئۇيغۇر تائاملىرى", en: "Uyghur Cuisine" },
-    description: { uy: "تائام رېتسېپلىرى", en: "Traditional recipe collection." },
-    url: "https://risale.netlify.app/",
+    description: { uy: "24 ئەنئەنىۋى ئۇيغۇر تائامىنىڭ ئۇيغۇرچە-ئىنگلىزچە رېتسېپى، ۋاقىت ھېسابلىغۇچ ۋە ھەپتىلىك تاماق پىلانى", en: "24 traditional Uyghur recipes in Uyghur and English, with a cooking timer and a weekly meal planner." },
+    url: "https://recipe.idirak.com/",
     icon: ChefHat,
     category: { key: "recipe", label: { uy: "تائام", en: "Recipe" } },
   },

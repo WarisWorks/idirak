@@ -36,6 +36,60 @@ export interface ToolGuide extends ToolGuideContent {
 }
 
 export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
+  1: {
+    what: "ئۇيغۇر تائاملىرى — ئۇيغۇر تائاملىرىنىڭ ئۇيغۇرچە-ئىنگلىزچە رېتسېپلىرى ۋە تائام مەدەنىيىتى بېتى. 24 ئەنئەنىۋى تائامنىڭ ماتېرىيالى ۋە ئېتىش باسقۇچلىرى، ئېتىش ۋاقىت ھېسابلىغۇچى ۋە بىر ھەپتىلىك تاماق پىلانى بار.",
+    why: "ئۇيغۇر تائاملىرىنى ئانا تىلدا، ئېنىق ئۆلچەم ۋە قەدەممۇ-قەدەم كۆرسەتمە بىلەن ئۆگىنىش چەتئەلدىكى ئائىلىلەر ۋە ياشلار ئۈچۈن ئالاھىدە قىممەتلىك؛ تائام ئارقىلىق مەدەنىيەتمۇ ساقلىنىدۇ.",
+    how: "رېتسېپلارنى ئىسمى ياكى قولىڭىزدىكى ماتېرىيال بويىچە ئىزدەڭ، تۈر بويىچە سۈزۈڭ ياكى تاسادىپىي بىر رېتسېپ تاللاتقۇزۇڭ. رېتسېپتا ئادەم سانىنى ئۆزگەرتسىڭىز ماتېرىيال مىقدارى ئۆزلۈكىدىن ھېسابلىنىدۇ؛ قەدەممۇ-قەدەم ئېتىش ھالىتى، ئېتىش ۋاقىت ھېسابلىغۇچى، ئوزۇقلۇق ئۇچۇرى ۋە بېسىپ چىقىرىش ئىقتىدارى بار. تاماق پىلانىدا يەتتە كۈنلۈك تاماق تاللىسىڭىز، سېتىۋېلىش تىزىملىكى ئۆزلۈكىدىن تۈزۈلىدۇ.",
+    who: "ئۇيغۇر تائاملىرىنى ئېتىشنى ئۆگەنمەكچى بولغانلار، ئائىلىلەر ۋە تائام مەدەنىيىتىگە قىزىقىدىغانلار.",
+    steps: [
+      "رېتسېپلار بېتىدە تائام ئىسمى ياكى ماتېرىيال بويىچە ئىزدەڭ.",
+      "رېتسېپنى ئېچىپ، ئادەم سانىنى تەڭشەڭ.",
+      "قەدەممۇ-قەدەم ئېتىش ھالىتى ۋە ۋاقىت ھېسابلىغۇچى بىلەن تاماق ئېتىڭ.",
+      "تاماق پىلانىدا ھەپتىلىك تاماقنى تاللاپ، سېتىۋېلىش تىزىملىكىنى ئىشلىتىڭ.",
+    ],
+    faq: [
+      {
+        question: "قولۇمدىكى ماتېرىياللار بىلەن نېمە ئېتەلەيمەن؟",
+        answer:
+          "ماتېرىيال ئىزدەش رامكىسىغا قولىڭىزدىكى ماتېرىياللارنى يازسىڭىز، شۇلار بىلەن ئېتىشكە بولىدىغان رېتسېپلار كۆرسىتىلىدۇ.",
+      },
+      {
+        question: "ئۆز رېتسېپىمنى قوشالامدىم؟",
+        answer:
+          "رېتسېپ يوللاش جەدۋىلى ئارقىلىق رەسىمى بىلەن رېتسېپ يوللىيالايسىز.",
+      },
+    ],
+    en: {
+      what: "Uyghur Cuisine is a Uyghur–English recipe and food-culture site. It has 24 traditional dishes with ingredients and cooking steps, a cooking timer and a weekly meal planner.",
+      why: "Learning Uyghur dishes in your mother tongue, with clear measures and step-by-step guidance, is especially valuable for families and young people abroad — and food carries culture with it.",
+      how: "Search recipes by name or by the ingredients you have, filter by category, or let the surprise picker choose. Change the number of servings and the ingredient amounts update; there is a step-by-step cooking mode, a cooking timer, nutrition details and printing. Choose meals for seven days in the planner and a shopping list is built for you.",
+      who: "Anyone learning to cook Uyghur food, families, and people interested in Uyghur food culture.",
+      steps: [
+        "Search the recipes page by dish name or ingredient.",
+        "Open a recipe and set the number of servings.",
+        "Cook with the step-by-step mode and the timer.",
+        "Plan the week's meals and use the shopping list.",
+      ],
+      faq: [
+        {
+          question: "What can I cook with what I have?",
+          answer:
+            "Type the ingredients you have into the ingredient search and it shows the recipes you can make with them.",
+        },
+        {
+          question: "Can I add my own recipe?",
+          answer:
+            "Yes. Use the recipe submission form to send a recipe with a photo.",
+        },
+      ],
+    },
+    keywords: [
+      "ئۇيغۇر تائاملىرى",
+      "ئۇيغۇرچە رېتسېپ",
+      "Uyghur recipes",
+      "Uyghur cuisine polo laghman",
+    ],
+  },
   2: {
     what: "تەبرىكنامە — تۇغۇلغان كۈن، توي ۋە بايرام قاتارلىق مۇناسىۋەتلەر ئۈچۈن ئۇيغۇرچە تەبرىك كارتىسى ياسايدىغان ھەقسىز قورال. كارتىغا تېكىست، ئىسىم ۋە رەسىملىك ئىپادە قوشۇپ، يۇقىرى سۈپەتتە چۈشۈرەلەيسىز.",
     why: "ئۇيغۇرچە تەبرىك كارتىسى تېپىش تەس، كۆپىنچە قېلىپلار باشقا تىلدا. ئۆز تىلىمىزدا، ئۆز بايراملىرىمىزغا ماس كارتا ياساش تەبرىكنى تېخىمۇ سەمىمىي قىلىدۇ.",
