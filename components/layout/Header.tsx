@@ -129,7 +129,10 @@ export default function Header() {
           <Link
             href={localeHomePath}
             className="group flex shrink-0 items-center gap-2 sm:gap-3"
-            aria-label="Idirak home"
+            // Starts with the visible wordmark and tagline (the space between
+            // their spans keeps them two words), so speech control users can
+            // say what they see (WCAG 2.5.3).
+            aria-label="Idirak Uyghur AI Ecosystem, home"
           >
             <span className="v2-logo-mark v2-header-logo">
               <Image
@@ -144,7 +147,7 @@ export default function Header() {
             <span className="min-w-0 max-[419px]:hidden">
               <span className="block text-[1.05rem] font-semibold leading-none tracking-[-0.02em] text-n-1">
                 Idirak
-              </span>
+              </span>{" "}
               <span className="mt-1 hidden whitespace-nowrap text-[0.6rem] font-medium uppercase tracking-[0.18em] text-n-3 sm:block">
                 Uyghur AI Ecosystem
               </span>
