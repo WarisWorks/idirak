@@ -465,14 +465,14 @@ function ArticleArt({
 export default function ArticlesPage() {
   const { language } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
-  const [bodyHits, setBodyHits] = useState<{ id: string; snippet: string }[] | null>(null);
+  const [lastBodyHits, setBodyHits] = useState<{ id: string; snippet: string }[] | null>(null);
+  const trimmedQuery = searchQuery.trim();
+  // Body search starts at two characters; shorter queries match titles only.
+  const bodyHits = trimmedQuery.length >= 2 ? lastBodyHits : null;
 
   useEffect(() => {
-    const query = searchQuery.trim();
-    if (query.length < 2) {
-      setBodyHits(null);
-      return;
-    }
+    const query = trimmedQuery;
+    if (query.length < 2) return;
     const controller = new AbortController();
     const timer = setTimeout(() => {
       fetch(`/api/articles/search?q=${encodeURIComponent(query)}`, {
@@ -490,7 +490,7 @@ export default function ArticlesPage() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [searchQuery]);
+  }, [trimmedQuery]);
 
   const snippetById = new Map((bodyHits ?? []).map((hit) => [hit.id, hit.snippet]));
 
@@ -516,7 +516,7 @@ export default function ArticlesPage() {
   const categories = Array.from(
     new Set(articles.map((article) => article.category[language]))
   );
-  const waitingForBody = searchQuery.trim().length >= 2 && bodyHits === null;
+  const waitingForBody = trimmedQuery.length >= 2 && bodyHits === null;
 
 
   const content = {
