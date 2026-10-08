@@ -68,7 +68,7 @@ export default function RadialOrbitalTimeline({
   const [rotationAngle, setRotationAngle] = useState(0);
   const [activeId, setActiveId] = useState<number | null>(null);
   const [size, setSize] = useState(FALLBACK_SIZE);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [holdStill, setHoldStill] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -94,9 +94,15 @@ export default function RadialOrbitalTimeline({
     return () => observer.disconnect();
   }, []);
 
+  // The orbit turns by re-rendering every node 20 times a second, a quarter
+  // of a mid-range phone's main thread while it is on screen. It turns only on
+  // desktop-class devices, the ones that also autoplay the video previews
+  // (lib/viewport-video.ts); elsewhere it stays put and still opens on tap.
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(query.matches);
+    const query = window.matchMedia(
+      "(prefers-reduced-motion: reduce), not all and (hover: hover) and (pointer: fine)"
+    );
+    const update = () => setHoldStill(query.matches);
 
     update();
     query.addEventListener("change", update);
@@ -120,7 +126,7 @@ export default function RadialOrbitalTimeline({
 
   const autoRotate =
     rotationSpeed > 0 &&
-    !reducedMotion &&
+    !holdStill &&
     isVisible &&
     !isHovered &&
     activeId === null;

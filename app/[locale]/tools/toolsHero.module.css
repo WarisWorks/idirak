@@ -18,12 +18,30 @@
   background: rgb(var(--n-8));
 }
 
-/* A beam that crosses the lattice, so the grid reads as being scanned. */
+/*
+  A beam that crosses the lattice, so the grid reads as being scanned.
+
+  The beam is a band 2.6 times the hero's width that slides with `transform`,
+  which the compositor runs on its own. It used to be the same gradient moved
+  by `background-position`, which repainted the page on the main thread every
+  frame: half the main thread on a desktop, idle, for one decoration. The
+  keyframes trace the same path: -80% and 18.46% of the band are where
+  background positions 130% and -30% put it.
+*/
 .scan {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.scan::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 260%;
   background: linear-gradient(
     105deg,
     transparent 38%,
@@ -32,17 +50,17 @@
     rgb(var(--accent-violet) / 0.14) 53%,
     transparent 62%
   );
-  background-size: 260% 100%;
+  content: "";
   animation: tools-scan 9s ease-in-out infinite;
 }
 
 @keyframes tools-scan {
   0%,
   100% {
-    background-position: 130% 0;
+    transform: translateX(-80%);
   }
   50% {
-    background-position: -30% 0;
+    transform: translateX(18.4615%);
   }
 }
 

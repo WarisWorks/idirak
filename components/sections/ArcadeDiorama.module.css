@@ -108,6 +108,18 @@
   50% { opacity: 1; }
 }
 
+/*
+  These move shapes inside an SVG, which only the main thread can animate:
+  every frame re-lays out and repaints the scene. Phones and tablets hold the
+  first frame; desktop-class devices keep the float (see the same rule for
+  text effects in app/globals.css).
+*/
+@media not all and (hover: hover) and (pointer: fine) {
+  .scene :is(.halo, .controller, .coinOne, .coinTwo, .coinThree, .frontCube, .rearCube, .sparkles, .controllerShadow) {
+    animation-play-state: paused;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .parallax {
     transform: none;

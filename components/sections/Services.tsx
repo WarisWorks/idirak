@@ -195,13 +195,15 @@ const Services: React.FC = () => {
                     sizes="(min-width: 1024px) 50vw, 100vw"
                   />
                   <div className={styles.compareAfterMask}>
-                    <Image
-                      src={serviceAfter}
-                      fill
-                      className={`${styles.compareLayer} ${styles.compareAfter}`}
-                      alt={copy.afterAlt}
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                    />
+                    <div className={styles.compareHold}>
+                      <Image
+                        src={serviceAfter}
+                        fill
+                        className={`${styles.compareLayer} ${styles.compareAfter}`}
+                        alt={copy.afterAlt}
+                        sizes="(min-width: 1024px) 50vw, 100vw"
+                      />
+                    </div>
                   </div>
                   <span aria-hidden="true" className={styles.compareDivider} />
                   <span
