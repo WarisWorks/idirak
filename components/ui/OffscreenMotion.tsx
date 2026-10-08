@@ -14,18 +14,34 @@ export default function OffscreenMotion() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const sections = Array.from(document.querySelectorAll("main > *"));
+    const main = document.querySelector("main");
+    if (!main || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         entry.target.toggleAttribute("data-offscreen", !entry.isIntersecting);
       }
     });
-    for (const section of sections) observer.observe(section);
+    for (const section of main.children) observer.observe(section);
+
+    // React can replace a section after this runs — the homepage directory's
+    // Suspense fallback is swapped for the real one — so sections that arrive
+    // later are watched too, and removed ones are let go.
+    const changes = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node instanceof Element) observer.observe(node);
+        }
+        for (const node of record.removedNodes) {
+          if (node instanceof Element) observer.unobserve(node);
+        }
+      }
+    });
+    changes.observe(main, { childList: true });
 
     return () => {
+      changes.disconnect();
       observer.disconnect();
-      for (const section of sections) section.removeAttribute("data-offscreen");
+      for (const section of main.children) section.removeAttribute("data-offscreen");
     };
   }, [pathname]);
 

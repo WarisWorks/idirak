@@ -48,8 +48,8 @@ const PAGE_PARAM = "p";
  * small page that bounds its memory use, a desktop takes twice as many cards so
  * the catalogue spans a few pages instead of a long "Next" chain. Reading it
  * through `useSyncExternalStore` keeps the server and the first client render on
- * the mobile size, so hydration matches, and re-renders when the viewport
- * crosses the breakpoint.
+ * the same size (see readServerPageSize), so hydration matches, and re-renders
+ * when the viewport crosses the breakpoint.
  */
 function subscribeToDesktopQuery(onChange: () => void) {
   if (typeof window === "undefined" || !window.matchMedia) return () => {};
@@ -65,8 +65,13 @@ function readPageSize() {
     : MOBILE_PAGE_SIZE;
 }
 
+// The server renders a desktop page, and ProjectGrid hides the cards past a
+// phone's page below the desktop breakpoint, so a phone lays out the same 12
+// it will keep. Rendering the phone page instead made a desktop's directory
+// grow three rows once it hydrated, after a link to a section below it
+// (/ug#learn) had already been scrolled: the jump landed three rows short.
 function readServerPageSize() {
-  return MOBILE_PAGE_SIZE;
+  return DESKTOP_PAGE_SIZE;
 }
 
 /**
@@ -394,7 +399,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
           className="mt-6 scroll-mt-28 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1"
           aria-label={`${content.results}: ${filteredTools.length}, ${content.page} ${currentPage} / ${pageCount}`}
         >
-          <ProjectGrid projects={visibleTools} />
+          <ProjectGrid projects={visibleTools} mobileLimit={MOBILE_PAGE_SIZE} />
         </div>
 
         {pageCount > 1 && (
