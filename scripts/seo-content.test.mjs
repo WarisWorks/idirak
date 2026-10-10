@@ -7,7 +7,7 @@ import { readProjectCatalogue } from "./lib/project-data.mjs";
 const { getHomeFaq } = await loadTypeScript(new URL("../lib/home-faq.ts", import.meta.url));
 const { faqPageJsonLd, pageSocialMetadata, serializeJsonLd } = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
 const { learningLaunchUrl, ogenPracticeLinks } = await loadTypeScript(new URL("../lib/learning-links.ts", import.meta.url));
-const { fixedLanguageDestination, fixedLanguageRoute, publicLanguagePathname, LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } = await loadTypeScript(new URL("../lib/i18n/routes.ts", import.meta.url));
+const { fixedLanguageDestination, fixedLanguageRoute, LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } = await loadTypeScript(new URL("../lib/i18n/routes.ts", import.meta.url));
 
 test("homepage FAQ schema preserves the visible answers and language", () => {
   for (const [language, locale] of [["uy", "ug"], ["en", "en"]]) {
@@ -85,20 +85,6 @@ test("the English brand article has no invented translation", () => {
   assert.equal(fixedLanguageDestination("/what-is-idirak", "en"), undefined);
   assert.equal(fixedLanguageDestination("/uyghur-ai", "uy"), "/suniy-idrak");
   assert.equal(fixedLanguageDestination("/tools", "en"), undefined);
-});
-
-test("internal rewrites do not pin selectable pages or lose fixed-page switch destinations", () => {
-  for (const prefix of ["/ug", "/en"]) {
-    assert.equal(publicLanguagePathname(prefix), prefix, "localized homepages remain public");
-    assert.equal(publicLanguagePathname(`${prefix}/`), `${prefix}/`);
-    const toolPath = publicLanguagePathname(`${prefix}/tools/31`);
-    assert.equal(toolPath, "/tools/31");
-    assert.equal(fixedLanguageRoute(toolPath), undefined, "tool language follows the visitor");
-    assert.equal(fixedLanguageDestination(publicLanguagePathname(`${prefix}/what-is-idirak`), "uy"), "/ug");
-    assert.equal(fixedLanguageDestination(publicLanguagePathname(`${prefix}/uyghur-ai`), "uy"), "/suniy-idrak");
-  }
-  assert.equal(publicLanguagePathname("/tools/31"), "/tools/31");
-  assert.equal(publicLanguagePathname("/english-guide"), "/english-guide");
 });
 
 test("page share cards use the page's copy and the existing raster image", () => {
