@@ -4,7 +4,7 @@ import BmcWidget from "@/components/BmcWidget";
 import { SpriteDefs } from "@/components/ui/SpriteIcon";
 import OffscreenMotion from "@/components/ui/OffscreenMotion";
 import GlobalSearch from "@/components/ui/GlobalSearch";
-import { Source_Code_Pro, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import {
   AUTHOR_NAME,
   AUTHOR_URL,
@@ -16,23 +16,32 @@ import {
   absoluteUrl,
 } from "@/lib/seo";
 import "../globals.css";
+import "../fonts/fallbacks.css";
 
-// Self-hosted at build time and preloaded, instead of the chain of Google Fonts
-// @imports at the top of globals.css that held up first paint on every page.
-// The weights are the ones the old imports requested.
-const codeFont = Source_Code_Pro({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+// Complete, licensed fonts are checked in: builds never fetch Google Fonts.
+// The variable file supplies the same three weights as the previous loader.
+const codeFont = localFont({
+  src: [
+    { path: "../fonts/SourceCodePro.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/SourceCodePro.ttf", weight: "600", style: "normal" },
+    { path: "../fonts/SourceCodePro.ttf", weight: "700", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-code",
+  preload: true,
+  adjustFontFallback: false,
+  fallback: ["Source Code Pro Fallback"],
 });
 // Only the testimonial monograms use it, well below the fold.
-const groteskFont = Space_Grotesk({
-  subsets: ["latin"],
+const groteskFont = localFont({
+  src: "../fonts/SpaceGrotesk.ttf",
   weight: "300",
+  style: "normal",
   display: "swap",
   variable: "--font-grotesk",
   preload: false,
+  adjustFontFallback: false,
+  fallback: ["Space Grotesk Fallback"],
 });
 
 export const metadata: Metadata = {
