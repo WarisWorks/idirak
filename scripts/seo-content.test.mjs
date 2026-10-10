@@ -100,7 +100,17 @@ test("Uyghur learners open genuine localized Ogen routes and other launch URLs s
   const url = "https://ogen.idirak.com/";
   assert.equal(learningLaunchUrl(31, url, "uy"), "https://ogen.idirak.com/ug");
   assert.equal(learningLaunchUrl(31, url, "en"), url);
-  assert.equal(learningLaunchUrl(63, "https://oyun.idirak.com", "uy"), "https://oyun.idirak.com");
+  assert.equal(learningLaunchUrl(63, "https://oyun.idirak.com", "en"), "https://oyun.idirak.com");
   assert.deepEqual(ogenPracticeLinks("uy").map(link => link.href), ["https://ogen.idirak.com/ug/alphabet", "https://ogen.idirak.com/ug/phrases"]);
   assert.deepEqual(ogenPracticeLinks("en").map(link => link.href), ["https://ogen.idirak.com/alphabet", "https://ogen.idirak.com/phrases"]);
+});
+
+test("Oyun launches its verified Uyghur homepage while English and other origins stay intact", () => {
+  const url = readProjectCatalogue().find(project => project.id === 63).url;
+  assert.equal(url, "https://oyun.idirak.com/");
+  assert.equal(learningLaunchUrl(63, url, "uy"), "https://oyun.idirak.com/ug/");
+  assert.equal(learningLaunchUrl(63, url, "en"), url);
+  assert.equal(learningLaunchUrl(63, "https://oyun.idirak.com", "en"), "https://oyun.idirak.com");
+  assert.equal(learningLaunchUrl(31, url, "uy"), url, "another tool is not redirected to Oyun");
+  assert.equal(learningLaunchUrl(63, "https://ogen.idirak.com/", "uy"), "https://ogen.idirak.com/", "another origin is not redirected");
 });
