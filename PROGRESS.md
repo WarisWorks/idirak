@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The owner is consolidating all 99 tools under `idirak.com` and retiring `tilim.net` with automatic renewal disabled. Tilim is live at `https://tilim.idirak.com/` after production-domain assignment, Cloudflare DNS, HTTPS, browser, metadata and sitemap verification. Its source migration is merged and deployed through Tillar PR #2. The directory catalogue and link snapshot now contain 90 `idirak.com` subdomains, seven temporary `vercel.app` URLs and two temporary `netlify.app` URLs. Direct provider checks confirm those nine applications have no custom domain assigned. All 99 list entries match the catalogue; all 216 tests, fresh-route TypeScript, targeted lint and prebuild checks pass. See `docs/DOMAIN_CONSOLIDATION_2026-10-10.md` for exact project mappings and remaining migrations.
+Danishmen AI (tool ID 20) was removed at the owner's request; the catalogue and numbered link list now contain 98 tools, and its paused override, health entry and unused preview were removed. The owner is consolidating all 98 tools under `idirak.com` and retiring `tilim.net` with automatic renewal disabled. Tilim is live at `https://tilim.idirak.com/` after production-domain assignment, Cloudflare DNS, HTTPS, browser, metadata and sitemap verification. Its source migration is merged and deployed through Tillar PR #2. The directory catalogue and link snapshot now contain 90 `idirak.com` subdomains, six temporary `vercel.app` URLs and two temporary `netlify.app` URLs. Direct provider checks confirm those eight applications have no custom domain assigned. All 98 list entries match the catalogue; all 216 tests, fresh-route TypeScript, targeted lint and prebuild checks pass. See `docs/DOMAIN_CONSOLIDATION_2026-10-10.md` for exact project mappings and remaining migrations.
 
 Uyghur Words for Kids (tool 36) now uses `https://sozluk.idirak.com/` with a refreshed 640 × 400 preview of its live pastel neumorphic UI. Its new `sozluk` registry/preview key and versioned image work in both directory languages; indexed legacy directory aliases still redirect to `/tools/36`. All 208 tests, TypeScript, targeted lint, prebuild gates, Webpack production build, and desktop/mobile RTL browser checks pass. Feature commit `ba1e865` is pushed to main and successfully deployed by Vercel; production English/Uyghur homepage cards and tool 36 show the new URL and decoded preview.
 
@@ -12,6 +12,7 @@ Lughet is live as tool 100 in the shared Language catalogue, bringing the active
 The October 4 generated-catalogue retirement and navbar repairs are already present in the clean starting main branch (`c944374`). Previous session histories remain below. The earlier default Turbopack stall, nonfatal build warnings and Bing processing follow-ups remain separate tasks.
 
 ## Completed
+- Removed Danishmen AI from the canonical catalogue, numbered links and generated catalogue, with its unused preview and health metadata. All other tool IDs and URLs are preserved.
 - Migrated Tilim to `tilim.idirak.com`, updated its deployed metadata/robots/sitemaps and the directory catalogue, and audited custom-domain assignments for all seven remaining Vercel and both Netlify applications. Kept their verified working hosting URLs until domains are configured.
 - Homepage section links now land on their section. Opening /ug#faq (or any section after the directory, including the header's “Learn” link from every other page) scrolled using the 900px placeholder heights of the deferred sections above it, then drifted as they rendered: #faq ended up ~11,000px past the top of the screen on a phone. The targeted section and everything before it are now laid out for real (`:target` rules next to the homepage `content-visibility` rule). On desktop the directory also grew three rows after hydration (the server rendered the 12-card phone page, desktops show 24), so links below it landed three rows short; the server now renders 24 and `ProjectGrid` hides cards past 12 below 1024px (`max-lg:!hidden`), so the directory's height never changes after load. Every section link lands at the same offset on phones, tablets and desktop. Cost: the homepage HTML carries 12 hidden cards (+2.7 KB gzipped); Lighthouse mobile averaged 86 over six runs against 87 before. Tried and reverted: deferring each tool card's layout (+1 point on the homepage, but it broke these anchors again and reintroduced the /tools tap-target artifact). The homepage stays around 86–87, held by its ~260 KB of JavaScript and 3,700 elements of design.
 - Reviewed the whole speed series (0b57fc3..d25c929) and fixed what held up in the browser: clearing the article search no longer leaves the last query's body matches showing while the next one loads; the “AI in progress” prompt no longer flashes its whole line and blanks it when typing starts on desktop; filtering articles no longer re-hides cards that had already slid in, and `ScrollReveal` decides what starts below the fold from its observer's first report instead of measuring every instance during hydration; `OffscreenMotion` also watches sections React adds after it runs (the homepage directory's Suspense swap left the live section unobserved); the off-screen pause now wins over the phones' typewriter rule; the /tools scan box uses `overflow: clip` (idle main thread 7.3% → 5.0% on a phone profile); /tools reads each category's count instead of rescanning the registry. Not changed: the Services cards' overflow (`clip` measured no difference) and the video posters, which leave the server HTML on purpose (≈200 KB that loaded ahead of the scripts; every preview sits far below the first screen).
@@ -136,7 +137,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - No active implementation work for the bilingual-preview request; the fix is pushed and verified live.
 
 ## Remaining / TODO
-- Configure and verify `idirak.com` custom domains for the nine hosting projects documented in `docs/DOMAIN_CONSOLIDATION_2026-10-10.md`; preserve their existing URLs until DNS, production assignment and HTTPS checks pass. Redirect old Tilim addresses after the transition is stable, without renewing `tilim.net`.
+- Configure and verify `idirak.com` custom domains for the eight remaining hosting projects documented in `docs/DOMAIN_CONSOLIDATION_2026-10-10.md`; preserve their existing URLs until DNS, production assignment and HTTPS checks pass. Redirect old Tilim addresses after the transition is stable, without renewing `tilim.net`.
 - Verify the complete live hub release in both languages and measure on a real phone; monitor Bing's refreshed sitemap processing.
 - Verify and expand more tool guides, including English translations for the older Uyghur-only entries.
 - Investigate the previous default Turbopack build stall and remaining build warnings separately; Webpack builds complete.
@@ -175,7 +176,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Configure and verify the nine remaining custom domains on their actual Vercel/Netlify projects, then update catalogue and application canonical URLs together.
+1. Configure and verify the eight remaining custom domains on their actual Vercel/Netlify projects, then update catalogue and application canonical URLs together.
 2. Monitor Tilim's new origin and add old-domain redirects after the transition is stable; do not renew `tilim.net`.
 3. Continue live bilingual hub/indexing checks, real-phone performance review and the separate build-warning investigation.
 
@@ -1450,3 +1451,29 @@ Use `idirak.com` as the primary domain, migrate Tilim, audit the remaining hosti
 
 **Next**
 - Configure the nine remaining custom domains, verify their deployments/DNS/HTTPS, then update the catalogue and each app's canonical URLs. Add old Tilim redirects after the transition is stable.
+
+
+### 2026-10-10 — Retire Danishmen AI from project links
+
+**Goal**
+Remove Danishmen AI from the project links and shared catalogue at the owner's request.
+
+**Completed**
+- Removed stable tool ID 20 from `lib/constants.ts` and its unused paused-status override. All 98 retained catalogue records, including IDs, order, names and URLs, are identical to the prior catalogue.
+- Removed Danishmen AI from `LINKS-LIST.MD` and renumbered the 98 display rows. Updated the domain policy/report to 90 Idirak subdomains, six Vercel addresses and two Netlify addresses; eight custom-domain migrations remain.
+- Regenerated `public/llms.txt`; the catalogue now has 98 tools across 21 categories because Technology had no other tools. Updated the two existing social-card category-count test expectations.
+- Removed the retired health entry and its unreferenced JPEG, recalculating totals to 98 while preserving all retained capture metadata.
+- Passed all 216 tests, changed-source/test ESLint, prebuild asset/SEO/catalogue/social-card checks and `git diff --check`. Fresh `next typegen` and TypeScript pass in an isolated copy, preserving the shared development cache.
+
+**Files Changed**
+- `LINKS-LIST.MD`, `lib/constants.ts`, `lib/project-registry.ts`
+- `public/llms.txt`, `public/project-health.json`; removed `public/shots/danishmen-ai.jpg`
+- `scripts/og-category.test.mjs`
+- `PROJECT.md`, `PROGRESS.md`, `docs/DOMAIN_CONSOLIDATION_2026-10-10.md`
+
+**Important Notes**
+- Display row numbers are sequential; stable catalogue IDs remain unchanged and ID 20 is retired. Its detail route and the empty Technology category use the existing not-found behavior.
+- Danishmen AI is no longer part of the domain-consolidation goal. Earlier session/audit notes are retained as history.
+
+**Next**
+- Configure and verify the eight remaining custom domains before changing their working hosting URLs.

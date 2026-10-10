@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-09-27T04:35:18.897Z",
-  "total": 99,
-  "healthy": 99,
+  "total": 98,
+  "healthy": 98,
   "projects": {
     "rocket": {
       "ok": true,
@@ -152,14 +152,6 @@
       "shot": "/shots/crypto.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
-    },
-    "danishmen-ai": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/danishmen-ai.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "capturedWhileLoading": true
     },
     "depter": {
       "ok": true,

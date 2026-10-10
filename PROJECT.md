@@ -37,7 +37,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - Project preview captures prefer the live Uyghur interface, record screenshot language/source/date, and version image URLs by content hash. Every healthy saved preview is available in both UI languages, including English or mixed-content screenshots; screenshot language is descriptive capture metadata. Capture failures and language mismatches preserve previous good screenshots.
 
 ## Technical Decisions and Constraints
-- Consolidate all 99 tools under `idirak.com` subdomains. The owner disabled `tilim.net` automatic renewal and is retiring it; do not purchase or renew additional domains. This supersedes the earlier decision to retain Tilim's separate domain.
+- Consolidate all active tools under `idirak.com` subdomains. The catalogue has 98 tools after the owner retired Danishmen AI (ID 20). The owner disabled `tilim.net` automatic renewal and is retiring it; do not purchase or renew additional domains. This supersedes the earlier decision to retain Tilim's separate domain.
 - Update catalogue URLs only after confirming the hosting project's production domain assignment, authoritative/public DNS, and valid HTTPS serving the correct application. Preserve working hosting URLs temporarily for applications without configured custom domains.
 - Extend the shared catalogue when adding a tool so directory, category, search, and metadata consumers stay consistent.
 - Preserve existing tool IDs and bilingual Uyghur/English content, including RTL support.
@@ -48,7 +48,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - Avoid forced compositing and pointer-glow layers on mobile cards. The service worker bypasses video/audio, byte ranges, APIs, and RSC requests; cache writes must not delay network responses.
 
 ## Deployment and Validation
-- `idirak.com` DNS is managed by Cloudflare. Tilim is deployed from `WarisWorks/Tillar` on Vercel's `tillar` project; its verified domain is `https://tilim.idirak.com/`. See `docs/DOMAIN_CONSOLIDATION_2026-10-10.md` for the ten-application review and remaining migrations.
+- `idirak.com` DNS is managed by Cloudflare. Tilim is deployed from `WarisWorks/Tillar` on Vercel's `tillar` project; its verified domain is `https://tilim.idirak.com/`. See `docs/DOMAIN_CONSOLIDATION_2026-10-10.md` for the domain review and remaining migrations.
 - Deployment configuration exists for Vercel and Netlify; `vercel.json` defines the newsletter cron schedule.
 - GitHub merges into `main` trigger Vercel production deployments for the linked `idirak` project. Verify the deployment status for the merge commit and check both `https://www.idirak.com/en` and `/ug` after release.
 - See `README.md` and `.env.example` for newsletter configuration. Keep secrets out of source control.

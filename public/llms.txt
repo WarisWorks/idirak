@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 99 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 98 free tools for the Uyghur language community across 21 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -46,9 +46,8 @@
 - [Recipe](https://www.idirak.com/tools/category/recipe): 1 tool
 - [Research](https://www.idirak.com/tools/category/research): 1 tool
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
-- [Technology](https://www.idirak.com/tools/category/technology): 1 tool
 
-## All Tools (99)
+## All Tools (98)
 
 ### Education
 
@@ -210,10 +209,6 @@
 ### Smart Home
 
 - [Makanim](https://makanim.idirak.com/) (ماكانىم) — A Uyghur smart-home dashboard design: rooms, devices, weather and energy, with sample data.
-
-### Technology
-
-- [Danishmen AI](https://danishmenai.vercel.app/) (دانىشمەن AI) — Concept assistant to explore new ideas.
 
 ## Features
 
