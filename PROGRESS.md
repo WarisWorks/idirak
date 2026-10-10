@@ -1435,6 +1435,7 @@ Use `idirak.com` as the primary domain, migrate Tilim, audit the remaining hosti
 - Checked all seven Vercel project domain assignments and both Netlify Production domains panels. None of these nine applications has a custom domain configured; retained their working HTTPS hosting URLs and documented exact repository/provider mappings.
 - Updated tool 18, the 99-row link snapshot and generated `public/llms.txt`. All 98 other tool URLs, IDs, names, ordering and previews remain stable; there are now 90 `idirak.com` subdomains and nine temporary hosting URLs.
 - Passed all 216 tests, targeted ESLint, asset/SEO/catalogue/social-card prebuild gates, fresh-route TypeScript and whitespace/diff review.
+- Published the directory update through merged [Idirak PR #111](https://github.com/WarisWorks/idirak/pull/111), merge commit `a3622babccb27d8eaed8eaedcc3b85b35ad57d96`, after both Vercel and Netlify preview builds passed for the exact feature commit. The workspace is synchronized with `main`.
 
 **Files Changed**
 - `lib/constants.ts`, `LINKS-LIST.MD`, `public/llms.txt`

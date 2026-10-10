@@ -19,6 +19,8 @@ The owner is consolidating all 99 tools under `idirak.com` subdomains and has di
 
 The catalogue now has 90 confirmed `idirak.com` subdomains and nine temporary hosting URLs. Vercel's project-domain API and both Netlify Production domains panels were checked directly. The nine existing hosting URLs returned HTTP 200 with HTTPS certificate validation enabled in the October 10 availability check.
 
+The directory change is merged through [Idirak PR #111](https://github.com/WarisWorks/idirak/pull/111), after successful Vercel and Netlify preview builds. It updates only Tilim's launch URL in the canonical catalogue.
+
 ## Tilim migration
 
 - Attached `tilim.idirak.com` to the existing Vercel project `tillar` (`prj_6qfkMNR4vNtQ8BNyDZLrIdkX0Uny`) for its production deployment, without a branch-specific assignment or redirect.
