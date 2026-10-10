@@ -1,0 +1,36 @@
+{
+  "sourceRepository": "https://github.com/google/fonts",
+  "sourceCommit": "bd8f81ddb5c74d5c8897b36ad88b440266245103",
+  "fonts": [
+    {
+      "family": "Source Code Pro",
+      "file": "SourceCodePro.ttf",
+      "license": "source-code-pro-OFL.txt",
+      "sourcePath": "ofl/sourcecodepro/SourceCodePro[wght].ttf",
+      "sourceGitBlob": "4d668281b3b2c6d699b5569e49bd60121152125f",
+      "sha256": "b400fc584e10aff25d0e775ce181b4fc1c5ea1b5dc37b81aeb2084375b945790",
+      "weights": [
+        400,
+        600,
+        700
+      ],
+      "characterCount": 1334,
+      "previousCharacterCount": 954,
+      "version": "Version 1.026;hotconv 1.1.0;makeotfexe 2.6.0"
+    },
+    {
+      "family": "Space Grotesk",
+      "file": "SpaceGrotesk.ttf",
+      "license": "space-grotesk-OFL.txt",
+      "sourcePath": "ofl/spacegrotesk/SpaceGrotesk[wght].ttf",
+      "sourceGitBlob": "a1b2e6c26093066510a31147e7aec9abdc8d6c5e",
+      "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+      "weights": [
+        300
+      ],
+      "characterCount": 735,
+      "previousCharacterCount": 634,
+      "version": "Version 2.000"
+    }
+  ]
+}

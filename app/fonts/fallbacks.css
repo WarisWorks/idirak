@@ -1,0 +1,19 @@
+/* Preserve the prior Google loader's Arial fallback metrics and layout while
+   next/font/local supplies the complete original font files. */
+@font-face {
+  font-family: "Source Code Pro Fallback";
+  src: local(Arial);
+  ascent-override: 73.11%;
+  descent-override: 20.28%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
+
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local(Arial);
+  ascent-override: 89.71%;
+  descent-override: 26.62%;
+  line-gap-override: 0%;
+  size-adjust: 109.69%;
+}
