@@ -463,7 +463,7 @@ export const tools: Tool[] = [
     id: 18,
     name: { uy: "تىلىم", en: "Tilim" },
     description: { uy: "ئۇيغۇر تىلى ئۆگىنىش سۇپىسى-ياسىلىۋاتىدۇ", en: "Uyghur learning platform (in progress)." },
-    url: "https://www.tilim.net/",
+    url: "https://tilim.idirak.com/",
     icon: Globe,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },

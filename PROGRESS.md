@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+The owner is consolidating all 99 tools under `idirak.com` and retiring `tilim.net` with automatic renewal disabled. Tilim is live at `https://tilim.idirak.com/` after production-domain assignment, Cloudflare DNS, HTTPS, browser, metadata and sitemap verification. Its source migration is merged and deployed through Tillar PR #2. The directory catalogue and link snapshot now contain 90 `idirak.com` subdomains, seven temporary `vercel.app` URLs and two temporary `netlify.app` URLs. Direct provider checks confirm those nine applications have no custom domain assigned. All 99 list entries match the catalogue; all 216 tests, fresh-route TypeScript, targeted lint and prebuild checks pass. See `docs/DOMAIN_CONSOLIDATION_2026-10-10.md` for exact project mappings and remaining migrations.
+
 Uyghur Words for Kids (tool 36) now uses `https://sozluk.idirak.com/` with a refreshed 640 × 400 preview of its live pastel neumorphic UI. Its new `sozluk` registry/preview key and versioned image work in both directory languages; indexed legacy directory aliases still redirect to `/tools/36`. All 208 tests, TypeScript, targeted lint, prebuild gates, Webpack production build, and desktop/mobile RTL browser checks pass. Feature commit `ba1e865` is pushed to main and successfully deployed by Vercel; production English/Uyghur homepage cards and tool 36 show the new URL and decoded preview.
 
 Writers, Uyghur English and Characters now use their saved previews in both directory languages. Removed the older English-screenshot suppression from the shared preview helper and its unused language argument; health checks, cache versions and capture protections are preserved. All 208 tests, TypeScript, targeted lint, prebuild checks and the Webpack production build pass. Browser language-switch and mobile RTL checks pass. Fix commit `a5ffe35` is pushed to main, successfully deployed by Vercel and verified on the live Uyghur homepage for all three tools.
@@ -10,6 +12,7 @@ Lughet is live as tool 100 in the shared Language catalogue, bringing the active
 The October 4 generated-catalogue retirement and navbar repairs are already present in the clean starting main branch (`c944374`). Previous session histories remain below. The earlier default Turbopack stall, nonfatal build warnings and Bing processing follow-ups remain separate tasks.
 
 ## Completed
+- Migrated Tilim to `tilim.idirak.com`, updated its deployed metadata/robots/sitemaps and the directory catalogue, and audited custom-domain assignments for all seven remaining Vercel and both Netlify applications. Kept their verified working hosting URLs until domains are configured.
 - Homepage section links now land on their section. Opening /ug#faq (or any section after the directory, including the header's “Learn” link from every other page) scrolled using the 900px placeholder heights of the deferred sections above it, then drifted as they rendered: #faq ended up ~11,000px past the top of the screen on a phone. The targeted section and everything before it are now laid out for real (`:target` rules next to the homepage `content-visibility` rule). On desktop the directory also grew three rows after hydration (the server rendered the 12-card phone page, desktops show 24), so links below it landed three rows short; the server now renders 24 and `ProjectGrid` hides cards past 12 below 1024px (`max-lg:!hidden`), so the directory's height never changes after load. Every section link lands at the same offset on phones, tablets and desktop. Cost: the homepage HTML carries 12 hidden cards (+2.7 KB gzipped); Lighthouse mobile averaged 86 over six runs against 87 before. Tried and reverted: deferring each tool card's layout (+1 point on the homepage, but it broke these anchors again and reintroduced the /tools tap-target artifact). The homepage stays around 86–87, held by its ~260 KB of JavaScript and 3,700 elements of design.
 - Reviewed the whole speed series (0b57fc3..d25c929) and fixed what held up in the browser: clearing the article search no longer leaves the last query's body matches showing while the next one loads; the “AI in progress” prompt no longer flashes its whole line and blanks it when typing starts on desktop; filtering articles no longer re-hides cards that had already slid in, and `ScrollReveal` decides what starts below the fold from its observer's first report instead of measuring every instance during hydration; `OffscreenMotion` also watches sections React adds after it runs (the homepage directory's Suspense swap left the live section unobserved); the off-screen pause now wins over the phones' typewriter rule; the /tools scan box uses `overflow: clip` (idle main thread 7.3% → 5.0% on a phone profile); /tools reads each category's count instead of rescanning the registry. Not changed: the Services cards' overflow (`clip` measured no difference) and the video posters, which leave the server HTML on purpose (≈200 KB that loaded ahead of the scripts; every preview sits far below the first screen).
 - /articles: Lighthouse mobile 86–88 → 91–93 (LCP 3.7–3.9 → 3.2–3.3 s), accessibility and SEO 100 on mobile and desktop. Three changes, the first two site-wide:
@@ -32,7 +35,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - Twelfth guide batch, from the owner's corrected mapping (2026-10-08) and checked against each repository: Qolay (11, landing → QolayApp at qolayapp.idirak.com), Hashtag Generator (29, uyghur-ai-taswir-yarghuchi at teswir.vercel.app), Characters (33, haraktir — only the features its audit lists before the expansion, since the catalogue still links haraktir.netlify.app), Wallpaper (39, teglik — downloads work), Rhythm Game (42, Retim — 60 levels; its timing ratings are simulated, so the guide presents it as paced reading practice, not speech assessment), Kelgusi (59, future — now a prompt workspace that generates no images), Qutadghu Bilig (86, Bilik — 23 sealed letters) and Classic Player (91, winil — nine bundled tracks). Catalogue lines corrected for 11, 29, 33, 42 and 59. 87 tools carry a guide; `check:seo-pages` covers 84.
 - Owner corrections (2026-10-08) supersede the batch 7, 8 and 10 notes above: Qolay links a working task app; Kelgusi is a prompt workspace; Wallpaper downloads; Qutadghu Bilig is a live 23-letter archive (its English placeholder text — e.g. "Saint Aldwyn", "Western Marches" — and spelling slips in some verses such as «ىت», «ئىث» still need review). Still demos with sample data, no guide: Memory (43), Generate (60), Makanim (67). Unconfirmed or not a working tool yet, no guide: Ulan AI (16, prototype), Riwayet (17, promotional site for a game concept), Danishmen AI (20, deployment unconfirmed), Heads Up! (44, candidate uyghur-wonder-game), Islam (47, candidate bold-ambition), Arzu (54), Weten (55, the weten repository is Ziyaret, tool 97), Palwan (56, identifies as Sadir Palwan), Dunyarim (57, a creativity landing page) and Descent (93, live WebGL game, no repository found). Tool 14 (EtlesAI) was retired from the catalogue; /tools/14 correctly returns 404.
 - Eleventh guide batch: Rocket — Ascent (99, spaceX — "Ascent — How Rockets Work", its footer links idirak.com) and Lughet Dictionary (100, tirilish-lughet — its README names lughet.idirak.com as the canonical domain), each in Uyghur and English with steps, FAQ and keywords. 77 tools carry a guide; `check:seo-pages` covers 76.
-- Moved Science Hub (32) to https://ilimpen.idirak.com/ and Children (34) to https://sheir.idirak.com/ (DNS confirmed for both). Their slugs follow the subdomains, so previews and health entries were renamed `science-hub` → `ilimpen` and `children` → `sheir`; /tools/science-hub and /tools/children redirect to /tools/32 and /tools/34. Previews are the existing screenshots; recapture with `npm run shots -- --only ilimpen,sheir` if the new deployments look different. Tilim (18) keeps https://www.tilim.net/ on purpose — the owner keeps tilim.net as that project's main domain. It is now the only tilim.net link in the catalogue.
+- Moved Science Hub (32) to https://ilimpen.idirak.com/ and Children (34) to https://sheir.idirak.com/ (DNS confirmed for both). Their slugs follow the subdomains, so previews and health entries were renamed `science-hub` → `ilimpen` and `children` → `sheir`; /tools/science-hub and /tools/children redirect to /tools/32 and /tools/34. Previews are the existing screenshots; recapture with `npm run shots -- --only ilimpen,sheir` if the new deployments look different. The earlier decision to keep Tilim on `www.tilim.net` was superseded by the owner's October 10 consolidation instruction; Tilim now uses `tilim.idirak.com`.
 - Moved Word Chain Game (8) from zenjirsoz.tilim.net to https://zenjirsoz.idirak.com/ (DNS confirmed). Its slug now follows the subdomain, so the screenshot and health entry were renamed `word-chain-game` → `zenjirsoz`, and /tools/word-chain-game stays a redirect to /tools/8. The preview is the existing screenshot (outbound access was blocked here); recapture it with `npm run shots -- --only zenjirsoz` if the new deployment looks different. 
 - Every page is now prerendered and CDN-cacheable (`Cache-Control: s-maxage=31536000`) instead of rendered per request with `private, no-store`. Routes live under `app/[locale]` (ug, en) and the root layout takes the language from that segment, not from cookies and headers. `proxy.ts` maps public URLs onto it: /ug and /en are served as they are; the single-language hubs always get their own language; every other page gets the variant matching the `lang` cookie (Uyghur without one, which is what crawlers see); an internal /ug/… or /en/… URL redirects (308) to the public one and records the language. Public URLs, canonicals, hreflang and the sitemap are unchanged. Details: opening /ug or /en records the language in the browser (Next strips prefetch headers from the proxy's view, and remembering prefetches flipped the cookie — a bug the old proxy had too); the homepage directory reads its query string behind a Suspense boundary whose fallback is the unfiltered directory, so the static HTML keeps all 99 tool links; unknown URLs and ids get a localized 404 inside the site layout (`app/[locale]/not-found.tsx` and a catch-all) — Next still sends its error shell first and renders it on hydration, exactly as the live site already did; tool share images are named by their internal path (/ug/tools/63/opengraph-image), which the proxy serves directly; the category card design version moved only because its source file moved. Checked: `check:seo-pages` (178 URLs, tool FAQs in both languages via the cookie), the SEO audit (0 errors, 1 known warning), a browser run (no hydration or console errors; soft navigation, the language toggle, prefetched pages and reloads all keep the right language), `next start` and the standalone server. After deploying, confirm on Vercel that pages return `x-vercel-cache: HIT` and that switching to English persists across pages.
 - Migrated tool 36 from sozluk.tilim.net to sozluk.idirak.com, refreshed its preview and source/cache metadata, synchronized link snapshots, and preserved old directory redirects.
@@ -133,6 +136,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - No active implementation work for the bilingual-preview request; the fix is pushed and verified live.
 
 ## Remaining / TODO
+- Configure and verify `idirak.com` custom domains for the nine hosting projects documented in `docs/DOMAIN_CONSOLIDATION_2026-10-10.md`; preserve their existing URLs until DNS, production assignment and HTTPS checks pass. Redirect old Tilim addresses after the transition is stable, without renewing `tilim.net`.
 - Verify the complete live hub release in both languages and measure on a real phone; monitor Bing's refreshed sitemap processing.
 - Verify and expand more tool guides, including English translations for the older Uyghur-only entries.
 - Investigate the previous default Turbopack build stall and remaining build warnings separately; Webpack builds complete.
@@ -143,6 +147,7 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - A malformed generated development manifest temporarily caused 500 responses during review. It was backed up and repaired, and the affected routes were successfully rechecked. The original corruption's cause was not established.
 
 ## Technical Decisions
+- Use `idirak.com` as the primary domain for every tool. Do not purchase or renew additional domains. Tilim's verified production CNAME is DNS-only in Cloudflare; retain old working addresses during transition and use provider-confirmed DNS targets for future migrations.
 - A healthy saved screenshot is available in every directory UI language. `shotLanguage` records the captured content; it no longer hides cards. Captures still prefer Uyghur and preserve previous good files when a refresh fails or has a language mismatch. This supersedes the October 3 display restriction.
 - The header alone has a 100rem maximum width with responsive 1.25–2.5rem gutters. Brand, navigation and utility groups keep their intrinsic widths, and the tagline does not wrap. Existing 1024px compact navigation and 1536px full navigation breakpoints remain; verified both languages and the additional Home control on inner pages.
 - Delete assets only after checking module reachability, CSS/data/metadata references and generated filenames. Keep PWA/verification files and the complete active screenshot manifest. Asset validation reports missing files but does not automatically prune files.
@@ -170,9 +175,9 @@ The October 4 generated-catalogue retirement and navbar repairs are already pres
 - Service worker cache version v4 retires the previous media-containing cache. Streaming media bypasses the worker, and ordinary response/cache consumers run concurrently.
 
 ## Next Recommended Tasks
-1. Verify the deployed `/en`, `/ug`, bilingual AI hub, article search and four updated game guides; check Bing's sitemap after processing completes.
-2. Check a real phone and field performance; continue verified guides based on Search Console queries.
-3. Monitor the September 27 indexing requests and investigate the existing build warnings/Turbopack issue separately.
+1. Configure and verify the nine remaining custom domains on their actual Vercel/Netlify projects, then update catalogue and application canonical URLs together.
+2. Monitor Tilim's new origin and add old-domain redirects after the transition is stable; do not renew `tilim.net`.
+3. Continue live bilingual hub/indexing checks, real-phone performance review and the separate build-warning investigation.
 
 ## Session History
 
@@ -1390,3 +1395,57 @@ Move Uyghur Words for Kids from sozluk.tilim.net to sozluk.idirak.com in the Idi
 - Ordinary local Webpack build hit the existing Google Font loader failure; the complete local production build passed with real already-cached font files via a build-only fetch override. Ordinary provider preview builds still require independent verification.
 - Supported Chrome checks covered the English article's language toggle, a 390 px mobile RTL tool guide without main-content overflow, mobile navigation, and English/Uyghur learning destinations. Further preview evidence is recorded in the PR/report.
 - See `docs/SEO_ROUTE_FOLLOWUP_2026-10-10.md` for bounded ecosystem findings and release limitations. Mission 6 remains paused; no settings or production data were changed.
+
+
+### 2026-10-10 — Website links list review
+
+**Goal**
+Update `LINKS-LIST.MD` to reflect the recent moves away from Vercel and Tilim subdomains.
+
+**Completed**
+- Read the project documentation, current catalogue and existing domain-migration decisions; confirmed the list already includes all six recent custom-domain moves.
+- Matched all 99 list entries to the local catalogue and cross-checked the connected repository's current URL set.
+- Checked every listed destination with redirect-following HTTP requests; all 99 returned HTTP 200.
+- Updated the review date, added the 89-tool custom-domain summary, and identified all ten remaining external-domain entries.
+
+**Files Changed**
+- `LINKS-LIST.MD`
+- `PROGRESS.md`
+
+**Important Notes**
+- The seven listed Vercel addresses and `www.tilim.net` still serve their corresponding projects. Their likely `idirak.com` replacements had no DNS records during the check, so no unverified URLs were substituted.
+- The earlier decision to retain `www.tilim.net` for Tilim is recorded in the existing progress notes. Other Tilim-subdomain migrations are already in the list.
+- Documentation-only update; application source, tool IDs, previews and deployment settings are unchanged. HTTP success checks availability, not complete application behavior.
+- Check results are available locally at `/private/tmp/idirak-links-20261010-health.json`.
+
+**Next**
+- Confirm exact replacement domains for the remaining external entries before updating the shared catalogue and link snapshot.
+
+
+### 2026-10-10 — Idirak domain consolidation
+
+**Goal**
+Use `idirak.com` as the primary domain, migrate Tilim, audit the remaining hosting URLs, and update only confirmed catalogue addresses without purchasing or renewing domains.
+
+**Completed**
+- Reviewed the existing catalogue, project memory, earlier migration policy and provider access. The owner's consolidation instruction supersedes the earlier decision to retain Tilim's separate domain.
+- Attached `tilim.idirak.com` to Vercel's existing `tillar` production project and added its provider-returned DNS-only CNAME in Cloudflare. Verified authoritative/public DNS, Vercel domain verification/configuration and certificate-validated HTTP 200.
+- Chrome loaded the new Uyghur homepage and Clerk sign-in modal. Old `www.tilim.net` still serves successfully during transition; no credentials were submitted and authenticated flows were not tested.
+- Updated four exact hostname references in `WarisWorks/Tillar`, reviewed the diff and TypeScript parsing, passed the provider preview build, merged PR #2 and verified production deployment `dpl_9jmFRFDNdo34rHe4miRXLtWdyFDD` for commit `466795c1607d66870ccff06ac36424675ace0a33`. Live metadata, robots and all 25 generated sitemap locations use the new origin.
+- Checked all seven Vercel project domain assignments and both Netlify Production domains panels. None of these nine applications has a custom domain configured; retained their working HTTPS hosting URLs and documented exact repository/provider mappings.
+- Updated tool 18, the 99-row link snapshot and generated `public/llms.txt`. All 98 other tool URLs, IDs, names, ordering and previews remain stable; there are now 90 `idirak.com` subdomains and nine temporary hosting URLs.
+- Passed all 216 tests, targeted ESLint, asset/SEO/catalogue/social-card prebuild gates, fresh-route TypeScript and whitespace/diff review.
+
+**Files Changed**
+- `lib/constants.ts`, `LINKS-LIST.MD`, `public/llms.txt`
+- `PROJECT.md`, `PROGRESS.md`, `docs/DOMAIN_CONSOLIDATION_2026-10-10.md`
+- In `WarisWorks/Tillar`: `app/layout.tsx`, `app/robots.ts`, `app/sitemap.ts`, `public/sitemap.xml`
+
+**Important Notes**
+- No domain was purchased or renewed. `tilim.net` renewal remains disabled, and its old assignments/redirect remain temporarily available.
+- A local negative DNS cache persisted after provisioning; authoritative DNS and both public resolvers resolve correctly, certificate-validated requests to the confirmed Vercel address succeed, and Chrome works through normal DNS.
+- The shared checkout's type check hit obsolete `.next` route declarations from an earlier architecture. Fresh `next typegen` and TypeScript pass in an isolated copy at `/private/tmp/idirak-domain-consolidation/worktree`, preserving the running development server/cache.
+- Provider domain checks establish configuration and HTTP checks establish availability; they do not verify every authenticated application workflow.
+
+**Next**
+- Configure the nine remaining custom domains, verify their deployments/DNS/HTTPS, then update the catalogue and each app's canonical URLs. Add old Tilim redirects after the transition is stable.
