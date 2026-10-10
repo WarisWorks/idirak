@@ -4,9 +4,9 @@ Updated and URL-checked: 2026-10-10.
 
 Main website: [Idirak](https://www.idirak.com/)
 
-All 99 websites from the tools catalogue, including games, in catalogue source order. English and Uyghur names come from the catalogue; the live homepage also applies new-tool and search ranking.
+All 98 websites from the tools catalogue, including games, in catalogue source order. English and Uyghur names come from the catalogue; the live homepage also applies new-tool and search ranking.
 
-90 tools now use `idirak.com` subdomains. Tilim has moved to its verified `tilim.idirak.com` deployment; the list also includes the updated domains for Word Chain Game, Fairy Tale Treasury, Science Hub, Children, Uyghur Words for Kids, and Uyghur Cuisine. All 99 listed URLs passed the October 10 availability check; Tilim's new address additionally passed DNS, deployment-assignment, HTTPS, and browser checks.
+90 tools now use `idirak.com` subdomains. Tilim has moved to its verified `tilim.idirak.com` deployment; the list also includes the updated domains for Word Chain Game, Fairy Tale Treasury, Science Hub, Children, Uyghur Words for Kids, and Uyghur Cuisine. All 98 listed URLs passed the October 10 availability check; Tilim's new address additionally passed DNS, deployment-assignment, HTTPS, and browser checks.
 
 | # | English name | Uyghur name | URL |
 | --- | --- | --- | --- |
@@ -39,79 +39,78 @@ All 99 websites from the tools catalogue, including games, in catalogue source o
 | 27 | Riwayet | رىۋايەت | <https://riwayet-six.vercel.app/> |
 | 28 | Tilim | تىلىم | <https://tilim.idirak.com/> |
 | 29 | Fairy Tale Treasury | چۆچەكلەر خەزىنىسى | <https://chochek.idirak.com/> |
-| 30 | Danishmen AI | دانىشمەن AI | <https://danishmenai.vercel.app/> |
-| 31 | Budget Manager | كىرىم-چىقىم باشقۇرۇش | <https://maliye.vercel.app/> |
-| 32 | Resimger | رەسىمگەر | <https://resimger.idirak.com/> |
-| 33 | Stay Healthy | سالامەت بولۇڭ | <https://saghlam.vercel.app/> |
-| 34 | Programming Languages | پروگرامما تىلى | <https://programmer.idirak.com/> |
-| 35 | Crypto Market | كىرىپتو بازار Crypto | <https://crypto.idirak.com/> |
-| 36 | Qolay Mini Tools | قولاي كىچىك قوراللار | <https://widget.idirak.com/> |
-| 37 | Translation Hub | تەرجىمە تىللار | <https://terjime.idirak.com/> |
-| 38 | AI Chat | AI پاراڭ | <https://chat.idirak.com/> |
-| 39 | Hashtag Generator | ھەشتەگ ھاسىللىغۇچ | <https://teswir.vercel.app/> |
-| 40 | Forum | مۇنبەر | <https://munber.idirak.com/> |
-| 41 | Learn Uyghur | ئۇيغۇر تىلى ئۆگىنىش | <https://ogen.idirak.com/> |
-| 42 | Science Hub | ئىلمپەن | <https://ilimpen.idirak.com/> |
-| 43 | Characters | خاراكتېر | <https://haraktir.netlify.app/> |
-| 44 | Children | بالىلار | <https://sheir.idirak.com/> |
-| 45 | Power QR | Power QR | <https://qr.idirak.com/> |
-| 46 | Uyghur Words for Kids | سۆزلۈكلەر | <https://sozluk.idirak.com/> |
-| 47 | Kitaphumar | كىتابخۇمار | <https://kitaphumar.idirak.com/> |
-| 48 | Ramadan Assistant | رامىزان ياردەمچىسى | <https://ramizan.idirak.com/> |
-| 49 | Paint | بوياش | <https://boyash.idirak.com/> |
-| 50 | Design | لايىھە | <https://design.idirak.com/> |
-| 51 | Rhythm Game | رېتىم- ئويۇن | <https://retim.idirak.com/> |
-| 52 | Memory | خاتىرە | <https://note.idirak.com/> |
-| 53 | Heads Up! | تېپىڭ | <https://tap.idirak.com/> |
-| 54 | Snake | يىلان | <https://yilan.idirak.com/> |
-| 55 | Zaman Idrak | زامان ئىدراك | <https://zaman.idirak.com/> |
-| 56 | Zerre + | زەررە | <https://zerre.idirak.com/> |
-| 57 | OCR Scanner | OCR سكانېر | <https://ocr.idirak.com/> |
-| 58 | Voice to Text | ئاۋازنى تېكىستقا | <https://voice.idirak.com/> |
-| 59 | ASR Voice Recognition | ASR ئاۋاز تونۇش | <https://asr.idirak.com/> |
-| 60 | Text to Speech | تېكىستنى ئاۋازغا | <https://tts.idirak.com/> |
-| 61 | Speed Test | تېزلىك سىنىقى | <https://speed.idirak.com/> |
-| 62 | Arzu | ئارزۇ | <https://arzu.idirak.com/> |
-| 63 | Weten | ۋەتەن | <https://weten.idirak.com/> |
-| 64 | Palwan | پالۋان | <https://palwan.idirak.com/> |
-| 65 | Dunyarim | دۇنيارىم | <https://dunyarim.idirak.com/> |
-| 66 | Bazar | بازار | <https://bazar.idirak.com/> |
-| 67 | Kelgusi | كەلگۈسى | <https://kelgusi.idirak.com/> |
-| 68 | Generate | رەسىم ھاسىللىغۇچ | <https://generate.idirak.com/> |
-| 69 | Simple Notes | ئاددى خاتىرە | <https://write.idirak.com/> |
-| 70 | Writers | يازغۇچىلار | <https://writers.idirak.com/> |
-| 71 | Oyun Idirak | ئويۇن ئىدراك | <https://oyun.idirak.com/> |
-| 72 | Uyghur English | ئىنگلىزچە ئۆگىنىش | <https://english.idirak.com/> |
-| 73 | Heroes | قەھرىمانلار | <https://heroes.idirak.com/> |
-| 74 | Neqish | نەقىش | <https://neqish.idirak.com/> |
-| 75 | Meydan Battle Game | مەيدان سوقۇش ئويۇنى | <https://meydan.idirak.com/> |
-| 76 | Motor Game | موتور ئويۇنى | <https://motor-game.idirak.com/> |
-| 77 | Anatomy Studio | ئاناتومىيە دەرىسخانىسى | <https://anatomy.idirak.com/> |
-| 78 | Bulbulbagh | بۈلبۈلباغ | <https://bulbulbagh.idirak.com/> |
-| 79 | Circuitz | توك يولى | <https://tokyoli.idirak.com/> |
-| 80 | Betim | بېتىم | <https://betim.idirak.com/> |
-| 81 | Uyghur Sketchbook | ئۇيغۇر سىزما دەپتىرى | <https://sizma.idirak.com/> |
-| 82 | Mimar | مېمار | <https://mimar.idirak.com/> |
-| 83 | Chin Tömür Batur | چىن تۆمۈر باتۇر | <https://batur.idirak.com/> |
-| 84 | Imla | ئىملا | <https://imla.idirak.com/> |
-| 85 | Qutadghu Bilig | قۇتادغۇبىلىك | <https://bilik.idirak.com/> |
-| 86 | Uyghur Names Dictionary | ئۇيغۇرچە ئىسىملار لۇغىتى | <https://isim.idirak.com/> |
-| 87 | Seed Atlas | ئۇرۇق ئاتلىسى | <https://seeds.idirak.com/> |
-| 88 | Car Race | ماشىنا مۇسابىقىسى | <https://race.idirak.com/> |
-| 89 | Kidsbook | بالىلار كىتابلىرى | <https://aynuri.idirak.com/> |
-| 90 | Classic Player | كىلاسسىك قويغۇچ | <https://kuy.idirak.com/> |
-| 91 | 12 Muqam | 12 مۇقام تورى | <https://muqam.idirak.com/> |
-| 92 | Descent | چۈشۈش | <https://welspit.idirak.com/> |
-| 93 | Operation Safe Return | بىخەتەر قايتىش ھەرىكىتى | <https://mergen.idirak.com/> |
-| 94 | Ink — Turf Battle | سىياھ — زېمىن توپىلىڭى | <https://seyah.idirak.com/> |
-| 95 | Ink Wave | سىياھ دولقۇنى | <https://seyah-purkush.idirak.com/> |
-| 96 | Journey to the Homeland | ۋەتەنگە ساياھەت | <https://ziyaret.idirak.com/> |
-| 97 | Iman Noor Quran | ئىمان نۇرى · قۇرئان | <https://quran.idirak.com/> |
-| 98 | Rocket — Ascent | راكېتا · ئاسېنت | <https://rocket.idirak.com/> |
-| 99 | Lughet Dictionary | لۇغەت | <https://lughet.idirak.com/> |
+| 30 | Budget Manager | كىرىم-چىقىم باشقۇرۇش | <https://maliye.vercel.app/> |
+| 31 | Resimger | رەسىمگەر | <https://resimger.idirak.com/> |
+| 32 | Stay Healthy | سالامەت بولۇڭ | <https://saghlam.vercel.app/> |
+| 33 | Programming Languages | پروگرامما تىلى | <https://programmer.idirak.com/> |
+| 34 | Crypto Market | كىرىپتو بازار Crypto | <https://crypto.idirak.com/> |
+| 35 | Qolay Mini Tools | قولاي كىچىك قوراللار | <https://widget.idirak.com/> |
+| 36 | Translation Hub | تەرجىمە تىللار | <https://terjime.idirak.com/> |
+| 37 | AI Chat | AI پاراڭ | <https://chat.idirak.com/> |
+| 38 | Hashtag Generator | ھەشتەگ ھاسىللىغۇچ | <https://teswir.vercel.app/> |
+| 39 | Forum | مۇنبەر | <https://munber.idirak.com/> |
+| 40 | Learn Uyghur | ئۇيغۇر تىلى ئۆگىنىش | <https://ogen.idirak.com/> |
+| 41 | Science Hub | ئىلمپەن | <https://ilimpen.idirak.com/> |
+| 42 | Characters | خاراكتېر | <https://haraktir.netlify.app/> |
+| 43 | Children | بالىلار | <https://sheir.idirak.com/> |
+| 44 | Power QR | Power QR | <https://qr.idirak.com/> |
+| 45 | Uyghur Words for Kids | سۆزلۈكلەر | <https://sozluk.idirak.com/> |
+| 46 | Kitaphumar | كىتابخۇمار | <https://kitaphumar.idirak.com/> |
+| 47 | Ramadan Assistant | رامىزان ياردەمچىسى | <https://ramizan.idirak.com/> |
+| 48 | Paint | بوياش | <https://boyash.idirak.com/> |
+| 49 | Design | لايىھە | <https://design.idirak.com/> |
+| 50 | Rhythm Game | رېتىم- ئويۇن | <https://retim.idirak.com/> |
+| 51 | Memory | خاتىرە | <https://note.idirak.com/> |
+| 52 | Heads Up! | تېپىڭ | <https://tap.idirak.com/> |
+| 53 | Snake | يىلان | <https://yilan.idirak.com/> |
+| 54 | Zaman Idrak | زامان ئىدراك | <https://zaman.idirak.com/> |
+| 55 | Zerre + | زەررە | <https://zerre.idirak.com/> |
+| 56 | OCR Scanner | OCR سكانېر | <https://ocr.idirak.com/> |
+| 57 | Voice to Text | ئاۋازنى تېكىستقا | <https://voice.idirak.com/> |
+| 58 | ASR Voice Recognition | ASR ئاۋاز تونۇش | <https://asr.idirak.com/> |
+| 59 | Text to Speech | تېكىستنى ئاۋازغا | <https://tts.idirak.com/> |
+| 60 | Speed Test | تېزلىك سىنىقى | <https://speed.idirak.com/> |
+| 61 | Arzu | ئارزۇ | <https://arzu.idirak.com/> |
+| 62 | Weten | ۋەتەن | <https://weten.idirak.com/> |
+| 63 | Palwan | پالۋان | <https://palwan.idirak.com/> |
+| 64 | Dunyarim | دۇنيارىم | <https://dunyarim.idirak.com/> |
+| 65 | Bazar | بازار | <https://bazar.idirak.com/> |
+| 66 | Kelgusi | كەلگۈسى | <https://kelgusi.idirak.com/> |
+| 67 | Generate | رەسىم ھاسىللىغۇچ | <https://generate.idirak.com/> |
+| 68 | Simple Notes | ئاددى خاتىرە | <https://write.idirak.com/> |
+| 69 | Writers | يازغۇچىلار | <https://writers.idirak.com/> |
+| 70 | Oyun Idirak | ئويۇن ئىدراك | <https://oyun.idirak.com/> |
+| 71 | Uyghur English | ئىنگلىزچە ئۆگىنىش | <https://english.idirak.com/> |
+| 72 | Heroes | قەھرىمانلار | <https://heroes.idirak.com/> |
+| 73 | Neqish | نەقىش | <https://neqish.idirak.com/> |
+| 74 | Meydan Battle Game | مەيدان سوقۇش ئويۇنى | <https://meydan.idirak.com/> |
+| 75 | Motor Game | موتور ئويۇنى | <https://motor-game.idirak.com/> |
+| 76 | Anatomy Studio | ئاناتومىيە دەرىسخانىسى | <https://anatomy.idirak.com/> |
+| 77 | Bulbulbagh | بۈلبۈلباغ | <https://bulbulbagh.idirak.com/> |
+| 78 | Circuitz | توك يولى | <https://tokyoli.idirak.com/> |
+| 79 | Betim | بېتىم | <https://betim.idirak.com/> |
+| 80 | Uyghur Sketchbook | ئۇيغۇر سىزما دەپتىرى | <https://sizma.idirak.com/> |
+| 81 | Mimar | مېمار | <https://mimar.idirak.com/> |
+| 82 | Chin Tömür Batur | چىن تۆمۈر باتۇر | <https://batur.idirak.com/> |
+| 83 | Imla | ئىملا | <https://imla.idirak.com/> |
+| 84 | Qutadghu Bilig | قۇتادغۇبىلىك | <https://bilik.idirak.com/> |
+| 85 | Uyghur Names Dictionary | ئۇيغۇرچە ئىسىملار لۇغىتى | <https://isim.idirak.com/> |
+| 86 | Seed Atlas | ئۇرۇق ئاتلىسى | <https://seeds.idirak.com/> |
+| 87 | Car Race | ماشىنا مۇسابىقىسى | <https://race.idirak.com/> |
+| 88 | Kidsbook | بالىلار كىتابلىرى | <https://aynuri.idirak.com/> |
+| 89 | Classic Player | كىلاسسىك قويغۇچ | <https://kuy.idirak.com/> |
+| 90 | 12 Muqam | 12 مۇقام تورى | <https://muqam.idirak.com/> |
+| 91 | Descent | چۈشۈش | <https://welspit.idirak.com/> |
+| 92 | Operation Safe Return | بىخەتەر قايتىش ھەرىكىتى | <https://mergen.idirak.com/> |
+| 93 | Ink — Turf Battle | سىياھ — زېمىن توپىلىڭى | <https://seyah.idirak.com/> |
+| 94 | Ink Wave | سىياھ دولقۇنى | <https://seyah-purkush.idirak.com/> |
+| 95 | Journey to the Homeland | ۋەتەنگە ساياھەت | <https://ziyaret.idirak.com/> |
+| 96 | Iman Noor Quran | ئىمان نۇرى · قۇرئان | <https://quran.idirak.com/> |
+| 97 | Rocket — Ascent | راكېتا · ئاسېنت | <https://rocket.idirak.com/> |
+| 98 | Lughet Dictionary | لۇغەت | <https://lughet.idirak.com/> |
 
-Domain policy: all 99 tools should eventually use `idirak.com` subdomains. `tilim.net` is being retired with automatic renewal disabled; its working addresses remain temporarily during Tilim's transition. Do not purchase or renew additional domains.
+Domain policy: all 98 tools should eventually use `idirak.com` subdomains. `tilim.net` is being retired with automatic renewal disabled; its working addresses remain temporarily during Tilim's transition. Do not purchase or renew additional domains.
 
-Remaining external domains: seven `vercel.app` URLs (World Clock, Ulan AI, Riwayet, Danishmen AI, Budget Manager, Stay Healthy, and Hashtag Generator) and two `netlify.app` URLs (Greeting Cards and Characters). Live provider settings confirm these nine applications have no custom domains assigned, so their working URLs are retained until custom domains are configured and verified. See [the consolidation review](docs/DOMAIN_CONSOLIDATION_2026-10-10.md) for the exact project mappings and verification results.
+Remaining external domains: six `vercel.app` URLs (World Clock, Ulan AI, Riwayet, Budget Manager, Stay Healthy, and Hashtag Generator) and two `netlify.app` URLs (Greeting Cards and Characters). Live provider settings confirm these eight applications have no custom domains assigned, so their working URLs are retained until custom domains are configured and verified. See [the consolidation review](docs/DOMAIN_CONSOLIDATION_2026-10-10.md) for the exact project mappings and verification results.
 
 Source: `lib/constants.ts`, read with `scripts/lib/project-data.mjs`. This is a snapshot; update it when catalogue links or their order change, after confirming replacement destinations.

@@ -1,6 +1,6 @@
 # Idirak domain consolidation — October 10, 2026
 
-The owner is consolidating all 99 tools under `idirak.com` subdomains and has disabled automatic renewal for `tilim.net`. The previous decision to keep Tilim on its own domain is superseded. Do not purchase or renew additional domains.
+The owner is consolidating all 98 active tools under `idirak.com` subdomains and has disabled automatic renewal for `tilim.net`. Danishmen AI (tool ID 20) was removed from the catalogue at the owner's request after the initial 99-tool review; it is no longer a pending domain migration. The previous decision to keep Tilim on its own domain is superseded. Do not purchase or renew additional domains.
 
 ## Verified project mappings
 
@@ -10,14 +10,13 @@ The owner is consolidating all 99 tools under `idirak.com` subdomains and has di
 | 9 | World Clock | `WarisWorks/waqit` | Vercel `waqit` | <https://waqit.vercel.app/> | No custom domain assigned |
 | 16 | Ulan AI | `WarisWorks/UlanAI` | Vercel `ulan-ai` | <https://ulan-ai.vercel.app/> | No custom domain assigned |
 | 17 | Riwayet | `WarisWorks/Riwayet` | Vercel `riwayet` | <https://riwayet-six.vercel.app/> | No custom domain assigned |
-| 20 | Danishmen AI | `WarisWorks/UyghurAIAssistant` | Vercel `danishmenai` | <https://danishmenai.vercel.app/> | No custom domain assigned |
 | 21 | Budget Manager | `WarisWorks/maliye` | Vercel `maliye` | <https://maliye.vercel.app/> | No custom domain assigned |
 | 23 | Stay Healthy | `WarisWorks/saghlam` | Vercel `saghlam` | <https://saghlam.vercel.app/> | No custom domain assigned |
 | 29 | Hashtag Generator | `WarisWorks/uyghur-ai-taswir-yarghuchi` | Vercel `teswir` | <https://teswir.vercel.app/> | No custom domain assigned |
 | 2 | Greeting Cards | `WarisWorks/Tebrik` | Netlify `tebrik` | <https://tebrik.netlify.app/> | No custom domain assigned |
 | 33 | Characters | `WarisWorks/haraktir` | Netlify `haraktir` | <https://haraktir.netlify.app/> | No custom domain assigned |
 
-The catalogue now has 90 confirmed `idirak.com` subdomains and nine temporary hosting URLs. Vercel's project-domain API and both Netlify Production domains panels were checked directly. The nine existing hosting URLs returned HTTP 200 with HTTPS certificate validation enabled in the October 10 availability check.
+The catalogue now has 90 confirmed `idirak.com` subdomains and eight temporary hosting URLs. Vercel's project-domain API and both Netlify Production domains panels were checked directly. The eight existing hosting URLs returned HTTP 200 with HTTPS certificate validation enabled in the October 10 availability check.
 
 The directory change is merged through [Idirak PR #111](https://github.com/WarisWorks/idirak/pull/111), after successful Vercel and Netlify preview builds. It updates only Tilim's launch URL in the canonical catalogue.
 
@@ -35,7 +34,7 @@ An initial local DNS lookup retained a negative cache from before the CNAME was 
 
 ## Remaining work
 
-1. Configure custom domains on the nine actual hosting projects listed above. No unconfigured replacement URL is recorded as an active destination.
+1. Configure custom domains on the eight remaining hosting projects listed above. No unconfigured replacement URL is recorded as an active destination.
 2. For each project, verify production assignment, the provider's exact DNS target, public DNS, HTTPS certificate validation, and the rendered application before changing the catalogue.
 3. Update `lib/constants.ts`, `LINKS-LIST.MD`, generated catalogue data, any affected preview keys and legacy directory aliases, and the application's own canonical/share/sitemap URLs together. Preserve temporary working addresses until the migration is confirmed.
 4. After Tilim's transition is stable, add old-domain redirects to the new origin while `tilim.net` remains registered. The domain will not be renewed.

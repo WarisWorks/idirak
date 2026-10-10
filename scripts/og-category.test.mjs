@@ -121,8 +121,8 @@ test("the guard measures Uyghur, proven by a label that differs by script", () =
   assert.ok(uyghur.length > english.length);
 });
 
-test("the registry still yields the 22 categories the cards were built for", () => {
-  assert.equal(categories.size, 22);
+test("the registry yields 21 categories after retiring Danishmen AI", () => {
+  assert.equal(categories.size, 21);
 });
 
 test("no two categories would produce the same card description", () => {
@@ -257,5 +257,5 @@ test("no two categories share a card version", () => {
     );
     versions.set(version, slug);
   }
-  assert.equal(versions.size, 22);
+  assert.equal(versions.size, categories.size);
 });

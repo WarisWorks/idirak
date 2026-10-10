@@ -476,14 +476,6 @@ export const tools: Tool[] = [
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },
   {
-    id: 20,
-    name: { uy: "دانىشمەن AI", en: "Danishmen AI" },
-    description: { uy: "مۇشۇنداق بىر ئويىمىز بار ئەمما...", en: "Concept assistant to explore new ideas." },
-    url: "https://danishmenai.vercel.app/",
-    icon: BookMarked,
-    category: { key: "technology", label: { uy: "تېخنىكا", en: "Technology" } },
-  },
-  {
     id: 21,
     name: { uy: "كىرىم-چىقىم باشقۇرۇش", en: "Budget Manager" },
     description: { uy: "كىرىم - چىقىمىڭزنى باشقۇرۇشقا قولاي سۇپا", en: "Manage income and expenses easily." },
