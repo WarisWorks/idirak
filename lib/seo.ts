@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 export const SITE_NAME = "Idirak";
 export const SITE_UYGHUR_NAME = "ئىدراك";
 export const SITE_DOMAIN = "idirak.com";
@@ -44,6 +46,33 @@ export function absoluteUrl(path = "/") {
 
 export function localizedHomeUrl(locale: "en" | "ug") {
   return `${SITE_URL}/${locale}`;
+}
+
+/** Nested metadata is replaced by Next.js, so each page supplies a complete share card. */
+export function pageSocialMetadata(
+  title: string,
+  description: string,
+  path: string,
+): Pick<Metadata, "openGraph" | "twitter"> {
+  const image = absoluteUrl("/og-image.png");
+  return {
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: absoluteUrl(path),
+      siteName: SITE_NAME,
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: "@uyghurai",
+      creator: "@uyghurai",
+      title,
+      description,
+      images: [image],
+    },
+  };
 }
 
 export function serializeJsonLd(data: unknown) {

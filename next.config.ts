@@ -7,22 +7,14 @@ function canonicalUrl(path: `/${string}`) {
   return `${CANONICAL_SITE_ORIGIN}${path}`;
 }
 
+// The proxy owns extensionless /en/articles and /ug/articles redirects.
+// Config rules for them also matched internal rewrites and redirected public articles to themselves.
 const canonicalArticleRedirects = articleIndex.flatMap(({ id }) => {
   const destination = canonicalUrl(`/articles/${id}`);
 
   return [
     {
-      source: `/en/articles/${id}`,
-      destination,
-      permanent: true,
-    },
-    {
       source: `/en/articles/${id}.html`,
-      destination,
-      permanent: true,
-    },
-    {
-      source: `/ug/articles/${id}`,
       destination,
       permanent: true,
     },
@@ -151,17 +143,7 @@ const legacyStaticPageRedirects = [
     permanent: true,
   },
   {
-    source: "/en/articles",
-    destination: canonicalUrl("/articles"),
-    permanent: true,
-  },
-  {
     source: "/en/articles.html",
-    destination: canonicalUrl("/articles"),
-    permanent: true,
-  },
-  {
-    source: "/ug/articles",
     destination: canonicalUrl("/articles"),
     permanent: true,
   },

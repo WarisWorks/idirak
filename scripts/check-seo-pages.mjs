@@ -130,6 +130,43 @@ for (const locale of ["en", "ug"]) {
   assert.ok(result.links.includes(locale === "en" ? learnPaths.en : learnPaths.ug), `/${locale}: links to the learning hub`);
 }
 
+// Catch nested metadata replacement and the standalone English article's language.
+for (const path of ["/what-is-idirak", "/workspace", "/privacy", "/privacy/namaztime", "/privacy/aether-newtab"]) {
+  for (const language of [undefined, "uy", "en"]) {
+    const result = await page(path, language);
+    const field = (key) => result.meta.find(tag => tag.property === key || tag.name === key)?.content;
+    assert.equal(field("og:image"), `${origin}/og-image.png`, `${path}: raster Open Graph image`);
+    assert.equal(field("twitter:image"), field("og:image"), `${path}: Twitter image`);
+    assert.equal(field("twitter:title"), field("og:title"), `${path}: page-specific share title`);
+    assert.equal(field("twitter:description"), field("og:description"), `${path}: page-specific share description`);
+    assert.ok(!tags(result.html, "link").some(tag => tag.hreflang), `${path}: no invented translation URLs`);
+    if (path === "/what-is-idirak") {
+      assert.equal(tags(result.html, "html")[0].lang, "en", `${path}: English article language`);
+      assert.equal(tags(result.html, "html")[0].dir, "ltr", `${path}: English article direction`);
+    }
+  }
+}
+for (const [language, paths, prefix] of [["uy", ["/uyghurche-oginish", "/tools/31"], "/ug"], ["en", ["/learn-uyghur", "/tools/31"], ""]]) {
+  for (const path of paths) {
+    const result = await page(path, language);
+    for (const route of [prefix || "/", `${prefix}/alphabet`, `${prefix}/phrases`]) {
+      assert.ok(result.links.includes(`https://ogen.idirak.com${route}`), `${path}: Ogen learning link ${route}`);
+    }
+  }
+}
+for (const language of ["uy", "en"]) {
+  assert.ok((await page("/tools/100", language)).links.includes("https://lughet.idirak.com/browse"), "dictionary guide: visible browse link");
+}
+for (const path of ["/seo-missing-20261010", "/tools/999999", "/articles/seo-missing-20261010"]) {
+  const response = await fetch(new URL(path, base), { redirect: "manual" });
+  assert.equal(response.status, 404, `${path}: real HTTP 404`);
+}
+for (const [path, target] of [["/en/articles", "/articles"], ["/ug/articles", "/articles"], ["/en/articles/uyghur-ai-glossary", "/articles/uyghur-ai-glossary"], ["/ug/articles/uyghur-ai-glossary.html", "/articles/uyghur-ai-glossary"], ["/en/tools/31", "/tools/31"], ["/ug/tools/31", "/tools/31"], ["/what-is-idirak.html", "/what-is-idirak"], ["/tools/learn-uyghur", "/tools/31"]]) {
+  const response = await fetch(new URL(path, base), { redirect: "manual" });
+  assert.equal(response.status, 308, `${path}: permanent legacy redirect`);
+  assert.equal(new URL(response.headers.get("location"), base).pathname, target, `${path}: preserved redirect destination`);
+}
+
 const index = await page("/tools");
 checkToolLinks(index, projects, "/tools");
 assert.ok(index.meta.some((tag) => tag.property === "og:image" && tag.content.endsWith(".png")), "tools index needs a raster share image");
