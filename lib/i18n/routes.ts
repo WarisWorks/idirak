@@ -24,6 +24,11 @@ export const LEARN_HUB_PATHS = Object.freeze({
   uy: "/uyghurche-oginish",
 } as const);
 
+/** A rewritten locale segment is an implementation detail, except on homepages. */
+export function publicLanguagePathname(pathname: string) {
+  return pathname.replace(/^\/(?:ug|en)\/(?=.)/, "/");
+}
+
 interface FixedLanguageRoute {
   language: RouteLanguage;
   /** The same page in the other language. */

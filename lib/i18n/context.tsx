@@ -11,7 +11,7 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { setCookie } from "cookies-next";
-import { fixedLanguageDestination, fixedLanguageRoute } from "./routes";
+import { fixedLanguageDestination, fixedLanguageRoute, publicLanguagePathname } from "./routes";
 
 export type Language = "uy" | "en";
 
@@ -40,7 +40,10 @@ export function LanguageProvider({
   children: ReactNode;
   initialLanguage?: Language;
 }) {
-  const pathname = usePathname();
+  // A host may expose the proxy's internal /ug/tools/… path to Next's
+  // router. Only public homepages and genuine single-language pages pin
+  // the language; other pages must still follow the visitor's selection.
+  const pathname = publicLanguagePathname(usePathname());
   const router = useRouter();
   const [selectedLanguage, setSelectedLanguage] =
     useState<Language>(initialLanguage);
