@@ -1,10 +1,12 @@
 # Idirak Website Links
 
-Updated: 2026-10-07.
+Updated and URL-checked: 2026-10-10.
 
 Main website: [Idirak](https://www.idirak.com/)
 
 All 99 websites from the tools catalogue, including games, in catalogue source order. English and Uyghur names come from the catalogue; the live homepage also applies new-tool and search ranking.
+
+90 tools now use `idirak.com` subdomains. Tilim has moved to its verified `tilim.idirak.com` deployment; the list also includes the updated domains for Word Chain Game, Fairy Tale Treasury, Science Hub, Children, Uyghur Words for Kids, and Uyghur Cuisine. All 99 listed URLs passed the October 10 availability check; Tilim's new address additionally passed DNS, deployment-assignment, HTTPS, and browser checks.
 
 | # | English name | Uyghur name | URL |
 | --- | --- | --- | --- |
@@ -35,7 +37,7 @@ All 99 websites from the tools catalogue, including games, in catalogue source o
 | 25 | Uyghur Scholar | ئۇيغۇر ئالىم | <https://uyghur.idirak.com/> |
 | 26 | Ulan AI | ئۇلىنىش AI | <https://ulan-ai.vercel.app/> |
 | 27 | Riwayet | رىۋايەت | <https://riwayet-six.vercel.app/> |
-| 28 | Tilim | تىلىم | <https://www.tilim.net/> |
+| 28 | Tilim | تىلىم | <https://tilim.idirak.com/> |
 | 29 | Fairy Tale Treasury | چۆچەكلەر خەزىنىسى | <https://chochek.idirak.com/> |
 | 30 | Danishmen AI | دانىشمەن AI | <https://danishmenai.vercel.app/> |
 | 31 | Budget Manager | كىرىم-چىقىم باشقۇرۇش | <https://maliye.vercel.app/> |
@@ -108,4 +110,8 @@ All 99 websites from the tools catalogue, including games, in catalogue source o
 | 98 | Rocket — Ascent | راكېتا · ئاسېنت | <https://rocket.idirak.com/> |
 | 99 | Lughet Dictionary | لۇغەت | <https://lughet.idirak.com/> |
 
-Source: `lib/constants.ts`, read with `scripts/lib/project-data.mjs`. This is a snapshot; update it when catalogue links or their order change.
+Domain policy: all 99 tools should eventually use `idirak.com` subdomains. `tilim.net` is being retired with automatic renewal disabled; its working addresses remain temporarily during Tilim's transition. Do not purchase or renew additional domains.
+
+Remaining external domains: seven `vercel.app` URLs (World Clock, Ulan AI, Riwayet, Danishmen AI, Budget Manager, Stay Healthy, and Hashtag Generator) and two `netlify.app` URLs (Greeting Cards and Characters). Live provider settings confirm these nine applications have no custom domains assigned, so their working URLs are retained until custom domains are configured and verified. See [the consolidation review](docs/DOMAIN_CONSOLIDATION_2026-10-10.md) for the exact project mappings and verification results.
+
+Source: `lib/constants.ts`, read with `scripts/lib/project-data.mjs`. This is a snapshot; update it when catalogue links or their order change, after confirming replacement destinations.
