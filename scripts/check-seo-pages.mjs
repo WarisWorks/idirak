@@ -157,6 +157,13 @@ for (const [language, paths, prefix] of [["uy", ["/uyghurche-oginish", "/tools/3
 for (const language of ["uy", "en"]) {
   assert.ok((await page("/tools/100", language)).links.includes("https://lughet.idirak.com/browse"), "dictionary guide: visible browse link");
 }
+for (const [language, hub, destination] of [["uy", "/uyghurche-oginish", "https://oyun.idirak.com/ug/"], ["en", "/learn-uyghur", projects.find(project => project.id === 63).url]]) {
+  for (const path of [hub, "/tools/63"]) {
+    const result = await page(path, language);
+    const oyunLinks = new Set(result.links.filter(href => href.startsWith("https://oyun.idirak.com")));
+    assert.deepEqual([...oyunLinks], [destination], `${path}: Oyun follows the visitor's language`);
+  }
+}
 for (const path of ["/seo-missing-20261010", "/tools/999999", "/articles/seo-missing-20261010"]) {
   const response = await fetch(new URL(path, base), { redirect: "manual" });
   assert.equal(response.status, 404, `${path}: real HTTP 404`);
