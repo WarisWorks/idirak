@@ -17,6 +17,7 @@ import {
   WEBSITE_ID,
   absoluteUrl,
   serializeJsonLd,
+  pageSocialMetadata,
 } from "@/lib/seo";
 
 const pageUrl = absoluteUrl("/what-is-idirak");
@@ -65,6 +66,7 @@ const aboutPageJsonLd = {
   "@type": "AboutPage",
   "@id": `${pageUrl}#about-page`,
   name: pageTitle,
+  inLanguage: "en",
   url: pageUrl,
   description: pageDescription,
   isPartOf: {
@@ -131,26 +133,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: pageUrl,
   },
-  openGraph: {
-    title: "What is Idirak? | Official Uyghur AI Platform",
-    description: pageDescription,
-    url: pageUrl,
-    siteName: SITE_NAME,
-    images: [
-      {
-        url: absoluteUrl("/og-image.svg"),
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} official website`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-    images: [absoluteUrl("/og-image.svg")],
-  },
+  ...pageSocialMetadata(pageTitle, pageDescription, "/what-is-idirak"),
 };
 
 export default function WhatIsIdirakPage() {

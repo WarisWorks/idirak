@@ -11,7 +11,7 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { setCookie } from "cookies-next";
-import { fixedLanguageRoute } from "./routes";
+import { fixedLanguageDestination, fixedLanguageRoute } from "./routes";
 
 export type Language = "uy" | "en";
 
@@ -89,7 +89,8 @@ export function LanguageProvider({
       // its translation instead.
       const fixedRoute = fixedLanguageRoute(pathname);
       if (fixedRoute) {
-        if (lang !== fixedRoute.language) router.push(fixedRoute.counterpart);
+        const destination = fixedLanguageDestination(pathname, lang);
+        if (destination) router.push(destination);
         return;
       }
 

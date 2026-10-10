@@ -1379,3 +1379,14 @@ Move Uyghur Words for Kids from sozluk.tilim.net to sozluk.idirak.com in the Idi
 
 **Next**
 - Spot-check the live Sozluk card on an actual phone; verify new destinations separately before migrating the four remaining tilim.net tools.
+
+
+## 2026-10-10 — route SEO follow-up (draft review)
+
+- Continued from current main `5711ca08`, after merged #105, in isolated branch `seo/route-content-20261010`; reused existing dependencies and preserved the primary checkout.
+- Corrected the English brand article's document language, completed workspace/privacy social metadata with the existing PNG, and linked verified localized Ogen practice plus Lughet browse destinations.
+- Removed duplicate extensionless locale article config redirects that collided with internal rewrites in the local production server; preserved public canonicals and legacy dotted paths.
+- Baseline 210 tests/full lint passed; final 213 tests/full lint/typecheck and prebuild passed. Final local production HTML audit passed for 99 tool links, 22 categories, 85 bilingual guides, 45 articles and 178 sitemap URLs, including new metadata/cookie, link, redirect and 404 checks.
+- Ordinary local Webpack build hit the existing Google Font loader failure; the complete local production build passed with real already-cached font files via a build-only fetch override. Ordinary provider preview builds still require independent verification.
+- Supported Chrome checks covered the English article's language toggle, a 390 px mobile RTL tool guide without main-content overflow, mobile navigation, and English/Uyghur learning destinations. Further preview evidence is recorded in the PR/report.
+- See `docs/SEO_ROUTE_FOLLOWUP_2026-10-10.md` for bounded ecosystem findings and release limitations. Mission 6 remains paused; no settings or production data were changed.

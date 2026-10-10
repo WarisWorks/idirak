@@ -5,8 +5,9 @@ import { loadTypeScript } from "./lib/load-typescript.mjs";
 import { readProjectCatalogue } from "./lib/project-data.mjs";
 
 const { getHomeFaq } = await loadTypeScript(new URL("../lib/home-faq.ts", import.meta.url));
-const { faqPageJsonLd, serializeJsonLd } = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
-const { fixedLanguageRoute, LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } = await loadTypeScript(new URL("../lib/i18n/routes.ts", import.meta.url));
+const { faqPageJsonLd, pageSocialMetadata, serializeJsonLd } = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
+const { learningLaunchUrl, ogenPracticeLinks } = await loadTypeScript(new URL("../lib/learning-links.ts", import.meta.url));
+const { fixedLanguageDestination, fixedLanguageRoute, LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } = await loadTypeScript(new URL("../lib/i18n/routes.ts", import.meta.url));
 
 test("homepage FAQ schema preserves the visible answers and language", () => {
   for (const [language, locale] of [["uy", "ug"], ["en", "en"]]) {
@@ -72,7 +73,34 @@ test("the learning hub pages are a reciprocal language pair", () => {
 });
 
 test("pages that follow the visitor's language are not pinned", () => {
-  for (const path of ["/", "/ug", "/en", "/tools", "/what-is-idirak", "/uyghur-ai-extra", "/articles/uyghur-ai-glossary"]) {
+  for (const path of ["/", "/ug", "/en", "/tools", "/uyghur-ai-extra", "/articles/uyghur-ai-glossary"]) {
     assert.equal(fixedLanguageRoute(path), undefined, path);
   }
+});
+
+
+test("the English brand article has no invented translation", () => {
+  assert.deepEqual(fixedLanguageRoute("/what-is-idirak"), { language: "en" });
+  assert.equal(fixedLanguageDestination("/what-is-idirak", "uy"), "/ug");
+  assert.equal(fixedLanguageDestination("/what-is-idirak", "en"), undefined);
+  assert.equal(fixedLanguageDestination("/uyghur-ai", "uy"), "/suniy-idrak");
+  assert.equal(fixedLanguageDestination("/tools", "en"), undefined);
+});
+
+test("page share cards use the page's copy and the existing raster image", () => {
+  const card = pageSocialMetadata("Idirak Workspace", "A workspace", "/workspace");
+  assert.equal(card.openGraph.url, "https://www.idirak.com/workspace");
+  assert.equal(card.openGraph.title, card.twitter.title);
+  assert.equal(card.openGraph.description, card.twitter.description);
+  assert.equal(card.openGraph.images[0].url, "https://www.idirak.com/og-image.png");
+  assert.deepEqual(card.twitter.images, [card.openGraph.images[0].url]);
+});
+
+test("Uyghur learners open genuine localized Ogen routes and other launch URLs stay intact", () => {
+  const url = "https://ogen.idirak.com/";
+  assert.equal(learningLaunchUrl(31, url, "uy"), "https://ogen.idirak.com/ug");
+  assert.equal(learningLaunchUrl(31, url, "en"), url);
+  assert.equal(learningLaunchUrl(63, "https://oyun.idirak.com", "uy"), "https://oyun.idirak.com");
+  assert.deepEqual(ogenPracticeLinks("uy").map(link => link.href), ["https://ogen.idirak.com/ug/alphabet", "https://ogen.idirak.com/ug/phrases"]);
+  assert.deepEqual(ogenPracticeLinks("en").map(link => link.href), ["https://ogen.idirak.com/alphabet", "https://ogen.idirak.com/phrases"]);
 });

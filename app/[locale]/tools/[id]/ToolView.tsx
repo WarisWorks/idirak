@@ -1,5 +1,7 @@
 "use client";
 
+import { learningLaunchUrl, ogenPracticeLinks } from "@/lib/learning-links";
+
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ExternalLink, ArrowLeft } from "lucide-react";
@@ -165,7 +167,7 @@ export default function ToolView({
 
                 <div className="mt-8 flex flex-wrap gap-4">
                   <a
-                    href={tool.url}
+                    href={learningLaunchUrl(tool.id, tool.url, language)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl bg-color-1 px-7 py-3.5 text-sm font-semibold text-n-8 transition-opacity hover:opacity-90"
@@ -200,14 +202,30 @@ export default function ToolView({
                     {copy.urlLabel}
                   </p>
                   <a
-                    href={tool.url}
+                    href={learningLaunchUrl(tool.id, tool.url, language)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="break-all text-sm text-color-1 hover:underline"
                   >
-                    {tool.url}
+                    {learningLaunchUrl(tool.id, tool.url, language)}
                   </a>
                 </div>
+
+                {tool.id === 100 && (
+                  <a href="https://lughet.idirak.com/browse" target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-n-1/10 bg-n-8/60 p-5 text-sm text-color-1 hover:underline">
+                    {language === "uy" ? "لۇغەتنى كۆرۈش" : "Browse the dictionary"}
+                  </a>
+                )}
+
+                {tool.id === 31 && (
+                  <nav aria-label={language === "uy" ? "ئۇيغۇرچە مەشىق" : "Uyghur practice"} className="rounded-2xl border border-n-1/10 bg-n-8/60 p-5 flex flex-col gap-3">
+                    {ogenPracticeLinks(language).map((link) => (
+                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="text-sm text-color-1 hover:underline">
+                        {link.label}
+                      </a>
+                    ))}
+                  </nav>
+                )}
 
                 <div className="rounded-2xl border border-n-1/10 bg-n-8/60 p-5">
                   <p className="mb-1.5 text-[0.7rem] font-semibold uppercase tracking-widest text-n-4">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocialMetadata } from "@/lib/seo";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WorkspaceShell from "@/components/workspace/WorkspaceShell";
@@ -10,12 +11,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/workspace",
   },
-  openGraph: {
-    title: "Idirak Workspace",
-    description:
-      "One intelligent starting point for the Idirak Uyghur AI ecosystem.",
-    url: "/workspace",
-  },
+  ...pageSocialMetadata(
+    "Idirak Workspace",
+    "Launch and organize Idirak chat, translation, OCR, speech, learning, and knowledge tools from one bilingual Uyghur AI workspace.",
+    "/workspace",
+  ),
 };
 
 export default function WorkspacePage() {
