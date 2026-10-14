@@ -228,8 +228,9 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (45)
+## Articles (46)
 
+- [How to Build Your Own AI Agent](https://www.idirak.com/articles/build-your-own-agent): Give your agent a computer: a brain, a shared workspace, and hands. A step-by-step guide with Cloudflare's @cloudflare/computer
 - [How a Language Model Answers](https://www.idirak.com/articles/how-a-language-model-answers): A model does not look up an answer. It splits text into tokens and picks the next one. Temperature and hallucination come from that
 - [How to Prompt in Uyghur](https://www.idirak.com/articles/uyghur-prompting): A Uyghur prompt needs a task, a language, and a shape. Keep the English term the first time, and do not trust a smooth sentence
 - [OpenAI dots — An Always-on AI Agent](https://www.idirak.com/articles/openai-dots): How to start with dots, connect apps, distinguish Work and Codex, and assign ongoing responsibilities
