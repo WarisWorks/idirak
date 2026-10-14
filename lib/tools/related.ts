@@ -59,7 +59,7 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
       "ai-models-2026-comparison",
       "how-a-language-model-answers",
     ],
-    71: ["ai-agents", "mcp-model-context-protocol", "langchain", "llm-wiki"],
+    71: ["ai-agents", "build-your-own-agent", "mcp-model-context-protocol", "langchain", "llm-wiki"],
     81: ["vibe-coding", "hosting-platforms"],
   });
 

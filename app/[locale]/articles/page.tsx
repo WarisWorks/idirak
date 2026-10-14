@@ -238,6 +238,13 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-lime-400/20 bg-lime-400/10 text-lime-200",
     glow: "linear-gradient(135deg, rgba(163, 230, 53, 0.18), transparent 50%)",
   },
+  "build-your-own-agent": {
+    badgeClass: "border-amber-300/25 bg-amber-300/10 text-amber-100",
+    iconClass: "from-amber-300 to-cyan-300",
+    lineClass: "from-amber-300 via-cyan-300 to-violet-300",
+    chipClass: "border-amber-300/20 bg-amber-300/10 text-amber-100",
+    glow: "linear-gradient(135deg, rgba(251, 191, 36, 0.18), transparent 50%)",
+  },
   "ai-agents": {
     badgeClass: "border-teal-400/25 bg-teal-400/10 text-teal-100",
     iconClass: "from-teal-300 to-emerald-400",

@@ -1,5 +1,34 @@
 [
   {
+    "id": "build-your-own-agent",
+    "title": {
+      "uy": "ئۆز AI ئاگېنتىڭىزنى قانداق قۇرىسىز",
+      "en": "How to Build Your Own AI Agent"
+    },
+    "description": {
+      "uy": "ئاگېنتقا كومپيۇتېر بېرىڭ: مېڭە، ئورتاق خىزمەت مۇھىتى ۋە قول. Cloudflare نىڭ @cloudflare/computer كۇتۇپخانىسى بىلەن قەدەممۇقەدەم",
+      "en": "Give your agent a computer: a brain, a shared workspace, and hands. A step-by-step guide with Cloudflare's @cloudflare/computer"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-14",
+    "updatedAt": "2026-10-14",
+    "image": "/articles/images/build-your-own-agent-art.webp",
+    "keywords": [
+      "ئاگېنت قۇرۇش",
+      "ئۆز AI ئاگېنتى",
+      "سۈنئىي ئىدراك ئاگېنتى",
+      "build your own AI agent",
+      "@cloudflare/computer",
+      "Cloudflare agents",
+      "agent workspace",
+      "isolate vs container"
+    ]
+  },
+  {
     "id": "how-a-language-model-answers",
     "title": {
       "uy": "چوڭ تىل مودېلى قانداق جاۋاب بېرىدۇ",
