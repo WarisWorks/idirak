@@ -1,7 +1,7 @@
 # Project Progress
 
 ## Current Status
-The catalogue now includes Pütük (tool 101), bringing it to 99 tools. The missing `/articles/putuk-uyghur-workspace` article has been added through the existing native article pipeline, with bilingual discovery text, a Uyghur introduction, FAQs, the existing Pütük preview, and reciprocal links to tool 101. There are 47 registered articles. Publication and Google reinspection are being verified in this session.
+The catalogue now includes Pütük (tool 101), bringing it to 99 tools. `/articles/putuk-uyghur-workspace` is published through the existing native article pipeline, with bilingual discovery text, a Uyghur introduction, FAQs, the existing Pütük preview, and reciprocal links to tool 101. There are 47 registered articles. PR #116 is merged and deployed successfully to Vercel; the article returns HTTP 200 and is in the production sitemap. Google accepted the indexing request on October 15 and added the URL to its priority crawl queue; actual indexing remains pending.
 
 Danishmen AI (tool ID 20) was removed at the owner's request; the catalogue and numbered link list now contain 98 tools, and its paused override, health entry and unused preview were removed. The owner is consolidating all 98 tools under `idirak.com` and retiring `tilim.net` with automatic renewal disabled. Tilim is live at `https://tilim.idirak.com/` after production-domain assignment, Cloudflare DNS, HTTPS, browser, metadata and sitemap verification. Its source migration is merged and deployed through Tillar PR #2. The directory catalogue and link snapshot now contain 90 `idirak.com` subdomains, six temporary `vercel.app` URLs and two temporary `netlify.app` URLs. Direct provider checks confirm those eight applications have no custom domain assigned. All 98 list entries match the catalogue; all 216 tests, fresh-route TypeScript, targeted lint and prebuild checks pass. See `docs/DOMAIN_CONSOLIDATION_2026-10-10.md` for exact project mappings and remaining migrations.
 
@@ -1491,6 +1491,9 @@ Resolve the article URL's HTTP 404 and retry Google Search Console indexing afte
 - Added a source-backed Uyghur introduction and FAQs, bilingual index metadata, the existing landing-page image, and reciprocal article/tool links. Sitemap, search, canonical/social metadata and structured data use the existing article pipeline.
 - Regenerated `public/llms.txt`; all 216 tests, full ESLint, TypeScript, asset checks, SEO/catalogue/social-card prebuild gates and the Webpack production build pass (370 static pages).
 - The production-server SEO audit passes for 99 tools, 47 articles and 180 sitemap URLs. Chrome confirms the article's readable RTL rendering, Uyghur/English UI, exact canonical, `index, follow`, Article/BreadcrumbList/FAQPage schema, and tool 101 link.
+- Both hosted preview builds passed; PR #116 merged as `c9e610e2db14fa41a339623c52f7fd9e80e3b505`. Vercel production deployment `3gQpwmced9KbC73W8ggbfv7oJTPW` succeeded.
+- Verified production HTTP 200 for `/en`, `/ug`, the exact article URL, `/tools/101` and `/sitemap.xml`. The article has the correct canonical, indexing rules, official source and FAQ schema; article/tool links are reciprocal and the sitemap includes the article.
+- Retried Request indexing in the verified `https://www.idirak.com/` property after deployment. Google confirmed “Indexing requested” and that the URL was added to its priority crawl queue. Actual indexing is pending.
 
 **Files Changed**
 - `lib/articles/content.ts`, `lib/articles/faq.ts`, `lib/tools/related.ts`
@@ -1500,7 +1503,8 @@ Resolve the article URL's HTTP 404 and retry Google Search Console indexing afte
 **Important Notes**
 - Work is isolated in branch `fix/putuk-article-20261015`, based on main `cd120a2`; other local checkouts are preserved.
 - The article's product descriptions were checked against the live Pütük landing page and existing product documentation. No account creation, sign-in or private workspace changes were made.
-- Release verification and the second indexing request are pending. Existing nonfatal workspace-root and redirect-count warnings remain unchanged.
+- The automatic GitHub code review completed without findings. Existing nonfatal workspace-root and redirect-count warnings remain unchanged.
+- The local preview server was stopped. Browser evidence is saved in this session's `outputs/` directory (`putuk-article-live.png`, `indexing-requested.png`); earlier verification and sitemap evidence is retained there as well.
 
 **Next**
-- Finish production verification, publish the article, then retry indexing for the exact canonical URL.
+- Check Search Console after Google processes the queued URL. Do not resubmit repeatedly; the confirmation notes that repeated submissions do not change queue priority.
