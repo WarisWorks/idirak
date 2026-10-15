@@ -61,6 +61,7 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
     ],
     71: ["ai-agents", "build-your-own-agent", "mcp-model-context-protocol", "langchain", "llm-wiki"],
     81: ["vibe-coding", "hosting-platforms"],
+    101: ["putuk-uyghur-workspace"],
   });
 
 /**

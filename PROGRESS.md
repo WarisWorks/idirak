@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+The catalogue now includes Pütük (tool 101), bringing it to 99 tools. The missing `/articles/putuk-uyghur-workspace` article has been added through the existing native article pipeline, with bilingual discovery text, a Uyghur introduction, FAQs, the existing Pütük preview, and reciprocal links to tool 101. There are 47 registered articles. Publication and Google reinspection are being verified in this session.
+
 Danishmen AI (tool ID 20) was removed at the owner's request; the catalogue and numbered link list now contain 98 tools, and its paused override, health entry and unused preview were removed. The owner is consolidating all 98 tools under `idirak.com` and retiring `tilim.net` with automatic renewal disabled. Tilim is live at `https://tilim.idirak.com/` after production-domain assignment, Cloudflare DNS, HTTPS, browser, metadata and sitemap verification. Its source migration is merged and deployed through Tillar PR #2. The directory catalogue and link snapshot now contain 90 `idirak.com` subdomains, six temporary `vercel.app` URLs and two temporary `netlify.app` URLs. Direct provider checks confirm those eight applications have no custom domain assigned. All 98 list entries match the catalogue; all 216 tests, fresh-route TypeScript, targeted lint and prebuild checks pass. See `docs/DOMAIN_CONSOLIDATION_2026-10-10.md` for exact project mappings and remaining migrations.
 
 Uyghur Words for Kids (tool 36) now uses `https://sozluk.idirak.com/` with a refreshed 640 × 400 preview of its live pastel neumorphic UI. Its new `sozluk` registry/preview key and versioned image work in both directory languages; indexed legacy directory aliases still redirect to `/tools/36`. All 208 tests, TypeScript, targeted lint, prebuild gates, Webpack production build, and desktop/mobile RTL browser checks pass. Feature commit `ba1e865` is pushed to main and successfully deployed by Vercel; production English/Uyghur homepage cards and tool 36 show the new URL and decoded preview.
@@ -1477,3 +1479,28 @@ Remove Danishmen AI from the project links and shared catalogue at the owner's r
 
 **Next**
 - Configure and verify the eight remaining custom domains before changing their working hosting URLs.
+
+### 2026-10-15 — Publish the missing Pütük article
+
+**Goal**
+Resolve the article URL's HTTP 404 and retry Google Search Console indexing after the user requested publication.
+
+**Completed**
+- Confirmed the Putuk property is verified with the HTML-file method and its sitemap shows Success with one discovered page.
+- Google rejected the first article indexing request because its live smartphone fetch returned 404. Current main had tool 101 but no article with the requested slug.
+- Added a source-backed Uyghur introduction and FAQs, bilingual index metadata, the existing landing-page image, and reciprocal article/tool links. Sitemap, search, canonical/social metadata and structured data use the existing article pipeline.
+- Regenerated `public/llms.txt`; all 216 tests, full ESLint, TypeScript, asset checks, SEO/catalogue/social-card prebuild gates and the Webpack production build pass (370 static pages).
+- The production-server SEO audit passes for 99 tools, 47 articles and 180 sitemap URLs. Chrome confirms the article's readable RTL rendering, Uyghur/English UI, exact canonical, `index, follow`, Article/BreadcrumbList/FAQPage schema, and tool 101 link.
+
+**Files Changed**
+- `lib/articles/content.ts`, `lib/articles/faq.ts`, `lib/tools/related.ts`
+- `public/articles/index.json`, `public/llms.txt`
+- `scripts/articles-refresh.test.mjs`, `PROGRESS.md`
+
+**Important Notes**
+- Work is isolated in branch `fix/putuk-article-20261015`, based on main `cd120a2`; other local checkouts are preserved.
+- The article's product descriptions were checked against the live Pütük landing page and existing product documentation. No account creation, sign-in or private workspace changes were made.
+- Release verification and the second indexing request are pending. Existing nonfatal workspace-root and redirect-count warnings remain unchanged.
+
+**Next**
+- Finish production verification, publish the article, then retry indexing for the exact canonical URL.
