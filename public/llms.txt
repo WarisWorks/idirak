@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 98 free tools for the Uyghur language community across 21 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 99 free tools for the Uyghur language community across 21 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -32,9 +32,9 @@
 - [Design](https://www.idirak.com/tools/category/design): 6 tools
 - [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
 - [Language](https://www.idirak.com/tools/category/language): 4 tools
+- [Utility](https://www.idirak.com/tools/category/utility): 4 tools
 - [Culture](https://www.idirak.com/tools/category/culture): 3 tools
 - [Faith](https://www.idirak.com/tools/category/faith): 3 tools
-- [Utility](https://www.idirak.com/tools/category/utility): 3 tools
 - [Hero](https://www.idirak.com/tools/category/hero): 2 tools
 - [Intelligence](https://www.idirak.com/tools/category/intelligence): 2 tools
 - [Service](https://www.idirak.com/tools/category/service): 2 tools
@@ -47,7 +47,7 @@
 - [Research](https://www.idirak.com/tools/category/research): 1 tool
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
 
-## All Tools (98)
+## All Tools (99)
 
 ### Education
 
@@ -144,6 +144,13 @@
 - [Uyghur Names Dictionary](https://isim.idirak.com/) (ئۇيغۇرچە ئىسىملار لۇغىتى) — Search 7,132 Uyghur names and explore their meanings, variants, and origins.
 - [Lughet Dictionary](https://lughet.idirak.com/) (لۇغەت) — Search Uyghur and Chagatai words, explore English, Chinese and Turkish meanings, save vocabulary and share words as images.
 
+### Utility
+
+- [Planets Explorer](https://planit.idirak.com/) (پىلانىتلار تور بېتى) — Learn the solar system in Uyghur with a 3D model, calculators and a daily quiz.
+- [Memory](https://note.idirak.com/) (خاتىرە) — Memory and plan writing platform.
+- [Simple Notes](https://write.idirak.com/) (ئاددى خاتىرە) — Simple and fast note-taking platform.
+- [Pütük](https://putuk.idirak.com/) (پۈتۈك) — A Uyghur-first workspace for notes, documents, tasks and databases, with real-time co-editing, Uyghur-aware search and publish-to-web.
+
 ### Culture
 
 - [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
@@ -155,12 +162,6 @@
 - [Islam](https://islam.idirak.com/) (ئىسلام) — Islamic knowledge and resources.
 - [Ramadan Assistant](https://ramizan.idirak.com/) (رامىزان ياردەمچىسى) — Stay on top of Ramadan schedules and Islamic resources.
 - [Iman Noor Quran](https://quran.idirak.com/) (ئىمان نۇرى · قۇرئان) — Read the Quran like a printed Mushaf with Uyghur translation, tafsir, and recitation, plus offline reading and memorization tools.
-
-### Utility
-
-- [Planets Explorer](https://planit.idirak.com/) (پىلانىتلار تور بېتى) — Learn the solar system in Uyghur with a 3D model, calculators and a daily quiz.
-- [Memory](https://note.idirak.com/) (خاتىرە) — Memory and plan writing platform.
-- [Simple Notes](https://write.idirak.com/) (ئاددى خاتىرە) — Simple and fast note-taking platform.
 
 ### Hero
 
