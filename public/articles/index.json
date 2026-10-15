@@ -1,5 +1,33 @@
 [
   {
+    "id": "putuk-uyghur-workspace",
+    "title": {
+      "uy": "پۈتۈك — ئۇيغۇرچە خىزمەت بوشلۇقى",
+      "en": "Pütük — A Uyghur Workspace"
+    },
+    "description": {
+      "uy": "پۈتۈكتە ئۇيغۇرچە خاتىرە، ھۆججەت، ۋەزىپە ۋە سانداننى بىر يەردە باشقۇرۇڭ. ئوڭدىن سولغا يېزىش، قېلىپ ۋە بەت ھەمبەھىرلەش بىلەن تونۇشۇڭ.",
+      "en": "Meet Pütük, a Uyghur workspace for notes, documents, tasks and databases, with right-to-left editing, templates and page sharing."
+    },
+    "category": {
+      "uy": "قوللىنىشچان قوراللار",
+      "en": "Productivity"
+    },
+    "icon": "book",
+    "date": "2026-10-15",
+    "image": "/shots/putuk.jpg",
+    "keywords": [
+      "پۈتۈك",
+      "ئۇيغۇرچە خىزمەت بوشلۇقى",
+      "ئۇيغۇرچە خاتىرە",
+      "ئۇيغۇرچە ھۆججەت",
+      "Pütük",
+      "Putuk",
+      "Uyghur workspace",
+      "Uyghur notes"
+    ]
+  },
+  {
     "id": "build-your-own-agent",
     "title": {
       "uy": "ئۆز AI ئاگېنتىڭىزنى قانداق قۇرىسىز",
