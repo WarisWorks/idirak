@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-09-27T04:35:18.897Z",
-  "total": 98,
-  "healthy": 98,
+  "total": 99,
+  "healthy": 99,
   "projects": {
     "rocket": {
       "ok": true,
@@ -763,6 +763,17 @@
       "shotVersion": "e03666fd19ef",
       "shotCapturedAt": "2026-10-06",
       "shotSourceUrl": "https://lughet.idirak.com/?lang=uy"
+    },
+    "putuk": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/putuk.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "1096bfb71392",
+      "shotCapturedAt": "2026-10-15",
+      "shotSourceUrl": "https://putuk.idirak.com/"
     }
   }
 }

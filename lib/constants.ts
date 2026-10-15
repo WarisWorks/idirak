@@ -27,6 +27,7 @@ import {
   MapPin,
   Mountain,
   MoonStar,
+  NotebookPen,
   Music4,
   LinkIcon,
   Layout,
@@ -1112,6 +1113,18 @@ export const tools: Tool[] = [
     url: "https://lughet.idirak.com/",
     icon: BookOpen,
     category: { key: "language", label: { uy: "تىل", en: "Language" } },
+    isNew: true,
+  },
+  {
+    id: 101,
+    name: { uy: "پۈتۈك", en: "Pütük" },
+    description: {
+      uy: "ئۇيغۇرچە خاتىرە، ھۆججەت، ۋەزىپە ۋە ساندان بىر يەردە: بىللە تەھرىرلەش، ئۇيغۇرچە ئىزدەش ۋە تورغا ئېلان قىلىش ئىقتىدارى بار خىزمەت بوشلۇقى.",
+      en: "A Uyghur-first workspace for notes, documents, tasks and databases, with real-time co-editing, Uyghur-aware search and publish-to-web.",
+    },
+    url: "https://putuk.idirak.com/",
+    icon: NotebookPen,
+    category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
     isNew: true,
   },
 ];
