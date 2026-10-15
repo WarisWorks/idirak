@@ -229,8 +229,9 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (46)
+## Articles (47)
 
+- [Pütük — A Uyghur Workspace for Notes and Collaboration](https://www.idirak.com/articles/putuk-uyghur-workspace): Notes, documents, tasks and databases in one place: what Pütük, a Notion-style workspace built for Uyghur, can do and how to start
 - [How to Build Your Own AI Agent](https://www.idirak.com/articles/build-your-own-agent): Give your agent a computer: a brain, a shared workspace, and hands. A step-by-step guide with Cloudflare's @cloudflare/computer
 - [How a Language Model Answers](https://www.idirak.com/articles/how-a-language-model-answers): A model does not look up an answer. It splits text into tokens and picks the next one. Temperature and hallucination come from that
 - [How to Prompt in Uyghur](https://www.idirak.com/articles/uyghur-prompting): A Uyghur prompt needs a task, a language, and a shape. Keep the English term the first time, and do not trust a smooth sentence

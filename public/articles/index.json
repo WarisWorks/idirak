@@ -1,5 +1,34 @@
 [
   {
+    "id": "putuk-uyghur-workspace",
+    "title": {
+      "uy": "پۈتۈك — ئۇيغۇرچە خاتىرە ۋە ھەمكارلىق خىزمەت بوشلۇقى",
+      "en": "Pütük — A Uyghur Workspace for Notes and Collaboration"
+    },
+    "description": {
+      "uy": "خاتىرە، ھۆججەت، ۋەزىپە ۋە ساندان بىر يەردە: ئۇيغۇرچە ئۈچۈن ياسالغان، Notion غا ئوخشاش خىزمەت بوشلۇقى پۈتۈكنىڭ ئىقتىدارلىرى ۋە ئىشلىتىش ئۇسۇلى",
+      "en": "Notes, documents, tasks and databases in one place: what Pütük, a Notion-style workspace built for Uyghur, can do and how to start"
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "book",
+    "date": "2026-10-15",
+    "updatedAt": "2026-10-15",
+    "image": "/articles/images/putuk-uyghur-workspace-art.webp",
+    "keywords": [
+      "پۈتۈك",
+      "ئۇيغۇرچە خاتىرە",
+      "ئۇيغۇرچە Notion",
+      "خىزمەت بوشلۇقى",
+      "Pütük",
+      "Uyghur Notion",
+      "Uyghur note-taking app",
+      "Uyghur workspace"
+    ]
+  },
+  {
     "id": "build-your-own-agent",
     "title": {
       "uy": "ئۆز AI ئاگېنتىڭىزنى قانداق قۇرىسىز",
