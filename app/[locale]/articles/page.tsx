@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "reasoning-models-chain-of-thought": {
+    badgeClass: "border-indigo-300/25 bg-indigo-300/10 text-indigo-100",
+    iconClass: "from-indigo-300 to-violet-400",
+    lineClass: "from-indigo-300 via-violet-400 to-fuchsia-300",
+    chipClass: "border-indigo-300/20 bg-indigo-300/10 text-indigo-100",
+    glow: "linear-gradient(135deg, rgba(129, 140, 248, 0.2), transparent 50%)",
+  },
   "ai-encyclopedia": {
     badgeClass: "border-sky-400/25 bg-sky-400/10 text-sky-200",
     iconClass: "from-sky-300 to-cyan-400",

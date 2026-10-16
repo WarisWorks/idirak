@@ -229,8 +229,9 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (47)
+## Articles (48)
 
+- [Reasoning Models — What Is Chain of Thought?](https://www.idirak.com/articles/reasoning-models-chain-of-thought): A plain Uyghur guide to chain-of-thought prompting, reasoning models, and test-time compute — when they help and when to skip them.
 - [Pütük — A Uyghur Workspace](https://www.idirak.com/articles/putuk-uyghur-workspace): Meet Pütük, a Uyghur workspace for notes, documents, tasks and databases, with right-to-left editing, templates and page sharing.
 - [How to Build Your Own AI Agent](https://www.idirak.com/articles/build-your-own-agent): Give your agent a computer: a brain, a shared workspace, and hands. A step-by-step guide with Cloudflare's @cloudflare/computer
 - [How a Language Model Answers](https://www.idirak.com/articles/how-a-language-model-answers): A model does not look up an answer. It splits text into tokens and picks the next one. Temperature and hallucination come from that
