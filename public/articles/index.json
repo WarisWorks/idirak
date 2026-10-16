@@ -1,5 +1,33 @@
 [
   {
+    "id": "context-window",
+    "title": {
+      "uy": "Context Window — AI نىڭ خىزمەت ئەستە ساقلىشى",
+      "en": "Context Window — An AI Model's Working Memory"
+    },
+    "description": {
+      "uy": "Context window نېمە، ئۇنىڭغا نېمىلەر كىرىدۇ، نېمىشقا چوڭ كۆزنەك ھەممىنى ئەسلىمەيدۇ («Lost in the Middle»)، ۋە ئۇنى ئەقىللىق ئىشلىتىشنىڭ ئەمەلىي ئۇسۇللىرى.",
+      "en": "What a context window is, what fills it, why a bigger window doesn't mean better recall (\"lost in the middle\"), and practical ways to use it well."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-16",
+    "image": "/articles/images/context-window-art.webp",
+    "keywords": [
+      "context window",
+      "مەزمۇن كۆزنىكى",
+      "token",
+      "lost in the middle",
+      "context rot",
+      "context engineering",
+      "long context",
+      "سۈنئىي ئىدراك"
+    ]
+  },
+  {
     "id": "reasoning-models-chain-of-thought",
     "title": {
       "uy": "ئويلىنىش مودېللىرى — Chain of Thought نېمە؟",
