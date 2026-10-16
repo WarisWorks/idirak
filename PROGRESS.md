@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+`/articles/context-window` (2026-10-16) adds a Uyghur guide to context windows, context rot and the "lost in the middle" effect, with hero art, FAQs, bilingual discovery text, and a reciprocal link from tool 28. There are 49 registered articles.
+
 `/articles/reasoning-models-chain-of-thought` (2026-10-16) adds a Uyghur guide to chain-of-thought prompting, reasoning models, and test-time compute, with hero art, FAQs, bilingual discovery text, and a reciprocal link from tool 28. There are 48 registered articles. The catalogue still includes Pütük (tool 101). Prior Putuk article PR #116 remains the previous article release.
 
 Danishmen AI (tool ID 20) was removed at the owner's request; the catalogue and numbered link list now contain 98 tools, and its paused override, health entry and unused preview were removed. The owner is consolidating all 98 tools under `idirak.com` and retiring `tilim.net` with automatic renewal disabled. Tilim is live at `https://tilim.idirak.com/` after production-domain assignment, Cloudflare DNS, HTTPS, browser, metadata and sitemap verification. Its source migration is merged and deployed through Tillar PR #2. The directory catalogue and link snapshot now contain 90 `idirak.com` subdomains, six temporary `vercel.app` URLs and two temporary `netlify.app` URLs. Direct provider checks confirm those eight applications have no custom domain assigned. All 98 list entries match the catalogue; all 216 tests, fresh-route TypeScript, targeted lint and prebuild checks pass. See `docs/DOMAIN_CONSOLIDATION_2026-10-10.md` for exact project mappings and remaining migrations.

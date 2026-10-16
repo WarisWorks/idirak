@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "context-window": {
+    badgeClass: "border-teal-300/25 bg-teal-300/10 text-teal-100",
+    iconClass: "from-teal-300 to-sky-400",
+    lineClass: "from-teal-300 via-sky-400 to-amber-300",
+    chipClass: "border-teal-300/20 bg-teal-300/10 text-teal-100",
+    glow: "linear-gradient(135deg, rgba(45, 212, 191, 0.2), transparent 50%)",
+  },
   "reasoning-models-chain-of-thought": {
     badgeClass: "border-indigo-300/25 bg-indigo-300/10 text-indigo-100",
     iconClass: "from-indigo-300 to-violet-400",
