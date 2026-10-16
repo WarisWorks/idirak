@@ -1,5 +1,34 @@
 [
   {
+    "id": "reasoning-models-chain-of-thought",
+    "title": {
+      "uy": "ئويلىنىش مودېللىرى — Chain of Thought نېمە؟",
+      "en": "Reasoning Models — What Is Chain of Thought?"
+    },
+    "description": {
+      "uy": "ئويلاش زەنجىرى (Chain of Thought)، ئويلىنىش مودېللىرى ۋە test-time compute نى ئاددىي ئۇيغۇرچە چۈشەندۈرۈش: قاچان ئىشلىتىش، قاچان ئىشلەتمەسلىك.",
+      "en": "A plain Uyghur guide to chain-of-thought prompting, reasoning models, and test-time compute — when they help and when to skip them."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-16",
+    "image": "/articles/images/reasoning-models-chain-of-thought-art.webp",
+    "keywords": [
+      "ئويلىنىش مودېلى",
+      "ئويلاش زەنجىرى",
+      "Chain of Thought",
+      "CoT",
+      "reasoning model",
+      "test-time compute",
+      "o1",
+      "DeepSeek-R1",
+      "سۈنئىي ئىدراك"
+    ]
+  },
+  {
     "id": "putuk-uyghur-workspace",
     "title": {
       "uy": "پۈتۈك — ئۇيغۇرچە خىزمەت بوشلۇقى",
