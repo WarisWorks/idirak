@@ -229,8 +229,9 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (49)
+## Articles (50)
 
+- [Hallucinations — Why AI Says Things That Aren't True](https://www.idirak.com/articles/ai-hallucinations): What hallucinations are, why accuracy-only evals reward guessing, and practical ways to reduce them — with OpenAI and Anthropic sources.
 - [Context Window — An AI Model's Working Memory](https://www.idirak.com/articles/context-window): What a context window is, what fills it, why a bigger window doesn't mean better recall ("lost in the middle"), and practical ways to use it well.
 - [Reasoning Models — What Is Chain of Thought?](https://www.idirak.com/articles/reasoning-models-chain-of-thought): A plain Uyghur guide to chain-of-thought prompting, reasoning models, and test-time compute — when they help and when to skip them.
 - [Pütük — A Uyghur Workspace](https://www.idirak.com/articles/putuk-uyghur-workspace): Meet Pütük, a Uyghur workspace for notes, documents, tasks and databases, with right-to-left editing, templates and page sharing.
