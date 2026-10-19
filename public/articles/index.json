@@ -1,5 +1,33 @@
 [
   {
+    "id": "ai-hallucinations",
+    "title": {
+      "uy": "ئويدۇرما جاۋاب — نېمىشقا AI يالغان دەيدۇ؟",
+      "en": "Hallucinations — Why AI Says Things That Aren't True"
+    },
+    "description": {
+      "uy": "ئويدۇرما جاۋاب نېمە، نېمىشقا مودېل پەرەز قىلىدۇ، نېمىشقا باھالاش بۇنى مۇكاپاتلايدۇ، ۋە ئۇنى ئازايتىشنىڭ ئەمەلىي ئۇسۇللىرى.",
+      "en": "What hallucinations are, why accuracy-only evals reward guessing, and practical ways to reduce them — with OpenAI and Anthropic sources."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-19",
+    "image": "/articles/images/ai-hallucinations-art.webp",
+    "keywords": [
+      "ئويدۇرما جاۋاب",
+      "hallucination",
+      "AI hallucination",
+      "factuality",
+      "SimpleQA",
+      "بىلمەيمەن",
+      "مودېل خاتالىقى",
+      "سۈنئىي ئىدراك"
+    ]
+  },
+  {
     "id": "context-window",
     "title": {
       "uy": "Context Window — AI نىڭ خىزمەت ئەستە ساقلىشى",

@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+`/articles/ai-hallucinations` (2026-10-19) adds a Uyghur guide to AI hallucinations (ئويدۇرما جاۋاب): why next-token training and accuracy-only evals encourage guessing, and how to reduce confident errors, with hero art, FAQs, bilingual discovery text, and a reciprocal link from tool 28. There are 50 registered articles.
+
 `/articles/context-window` (2026-10-16) adds a Uyghur guide to context windows, context rot and the "lost in the middle" effect, with hero art, FAQs, bilingual discovery text, and a reciprocal link from tool 28. There are 49 registered articles.
 
 `/articles/reasoning-models-chain-of-thought` (2026-10-16) adds a Uyghur guide to chain-of-thought prompting, reasoning models, and test-time compute, with hero art, FAQs, bilingual discovery text, and a reciprocal link from tool 28. There are 48 registered articles. The catalogue still includes Pütük (tool 101). Prior Putuk article PR #116 remains the previous article release.

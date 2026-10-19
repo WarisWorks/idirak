@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "ai-hallucinations": {
+    badgeClass: "border-rose-300/25 bg-rose-300/10 text-rose-100",
+    iconClass: "from-rose-300 to-amber-300",
+    lineClass: "from-rose-300 via-fuchsia-300 to-amber-300",
+    chipClass: "border-rose-300/20 bg-rose-300/10 text-rose-100",
+    glow: "linear-gradient(135deg, rgba(251, 113, 133, 0.2), transparent 50%)",
+  },
   "context-window": {
     badgeClass: "border-teal-300/25 bg-teal-300/10 text-teal-100",
     iconClass: "from-teal-300 to-sky-400",
