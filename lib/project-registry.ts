@@ -39,7 +39,6 @@ const PROJECT_STATUS_OVERRIDES: Readonly<
   Partial<Record<number, ProjectStatus>>
 > = Object.freeze({
   18: "beta",
-  20: "paused",
   28: "beta",
 });
 

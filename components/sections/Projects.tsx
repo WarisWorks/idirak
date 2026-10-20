@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Suspense,
   useCallback,
   useMemo,
   useRef,
@@ -10,13 +11,13 @@ import {
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  ArrowUpRight,
   Command,
   Grid2x2,
   Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { projectRegistry } from "@/lib/project-registry";
 import {
   buildPageItems,
@@ -47,8 +48,8 @@ const PAGE_PARAM = "p";
  * small page that bounds its memory use, a desktop takes twice as many cards so
  * the catalogue spans a few pages instead of a long "Next" chain. Reading it
  * through `useSyncExternalStore` keeps the server and the first client render on
- * the mobile size, so hydration matches, and re-renders when the viewport
- * crosses the breakpoint.
+ * the same size (see readServerPageSize), so hydration matches, and re-renders
+ * when the viewport crosses the breakpoint.
  */
 function subscribeToDesktopQuery(onChange: () => void) {
   if (typeof window === "undefined" || !window.matchMedia) return () => {};
@@ -64,17 +65,26 @@ function readPageSize() {
     : MOBILE_PAGE_SIZE;
 }
 
+// The server renders a desktop page, and ProjectGrid hides the cards past a
+// phone's page below the desktop breakpoint, so a phone lays out the same 12
+// it will keep. Rendering the phone page instead made a desktop's directory
+// grow three rows once it hydrated, after a link to a section below it
+// (/ug#learn) had already been scrolled: the jump landed three rows short.
 function readServerPageSize() {
-  return MOBILE_PAGE_SIZE;
+  return DESKTOP_PAGE_SIZE;
 }
 
 /**
  * Filter state lives in the URL so a filtered view can be linked and shared.
- * It seeds the initial state through `useSearchParams`, which resolves the same
- * on the server and on the client, and is written back with
+ * It seeds the initial state from the query string and is written back with
  * `history.replaceState` rather than a router navigation: the filtering is
  * client-side, so navigating per keystroke would cost a server round-trip and
  * buy nothing.
+ *
+ * The homepage is prerendered, and a prerendered page has no query string, so
+ * `useSearchParams` sits behind a Suspense boundary whose fallback is the
+ * same directory, unfiltered. The static HTML therefore still carries every
+ * tool link; the browser then renders the URL's filters over it.
  */
 
 const copy = {
@@ -120,8 +130,22 @@ const copy = {
   },
 };
 
+type ParamReader = Pick<URLSearchParams, "get">;
+const NO_PARAMS: ParamReader = new URLSearchParams();
+
 export default function Projects() {
-  const searchParams = useSearchParams();
+  return (
+    <Suspense fallback={<ProjectDirectory searchParams={NO_PARAMS} />}>
+      <ProjectsFromUrl />
+    </Suspense>
+  );
+}
+
+function ProjectsFromUrl() {
+  return <ProjectDirectory searchParams={useSearchParams()} />;
+}
+
+function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
   const [page, setPage] = useState(() => {
     const requested = Number.parseInt(searchParams.get(PAGE_PARAM) ?? "", 10);
     return Number.isFinite(requested) ? Math.max(requested, 1) : 1;
@@ -375,7 +399,7 @@ export default function Projects() {
           className="mt-6 scroll-mt-28 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1"
           aria-label={`${content.results}: ${filteredTools.length}, ${content.page} ${currentPage} / ${pageCount}`}
         >
-          <ProjectGrid projects={visibleTools} />
+          <ProjectGrid projects={visibleTools} mobileLimit={MOBILE_PAGE_SIZE} />
         </div>
 
         {pageCount > 1 && (

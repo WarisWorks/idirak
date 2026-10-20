@@ -1,5 +1,147 @@
 [
   {
+    "id": "ai-hallucinations",
+    "title": {
+      "uy": "ئويدۇرما جاۋاب — نېمىشقا AI يالغان دەيدۇ؟",
+      "en": "Hallucinations — Why AI Says Things That Aren't True"
+    },
+    "description": {
+      "uy": "ئويدۇرما جاۋاب نېمە، نېمىشقا مودېل پەرەز قىلىدۇ، نېمىشقا باھالاش بۇنى مۇكاپاتلايدۇ، ۋە ئۇنى ئازايتىشنىڭ ئەمەلىي ئۇسۇللىرى.",
+      "en": "What hallucinations are, why accuracy-only evals reward guessing, and practical ways to reduce them — with OpenAI and Anthropic sources."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-19",
+    "image": "/articles/images/ai-hallucinations-art.webp",
+    "keywords": [
+      "ئويدۇرما جاۋاب",
+      "hallucination",
+      "AI hallucination",
+      "factuality",
+      "SimpleQA",
+      "بىلمەيمەن",
+      "مودېل خاتالىقى",
+      "سۈنئىي ئىدراك"
+    ]
+  },
+  {
+    "id": "context-window",
+    "title": {
+      "uy": "Context Window — AI نىڭ خىزمەت ئەستە ساقلىشى",
+      "en": "Context Window — An AI Model's Working Memory"
+    },
+    "description": {
+      "uy": "Context window نېمە، ئۇنىڭغا نېمىلەر كىرىدۇ، نېمىشقا چوڭ كۆزنەك ھەممىنى ئەسلىمەيدۇ («Lost in the Middle»)، ۋە ئۇنى ئەقىللىق ئىشلىتىشنىڭ ئەمەلىي ئۇسۇللىرى.",
+      "en": "What a context window is, what fills it, why a bigger window doesn't mean better recall (\"lost in the middle\"), and practical ways to use it well."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-16",
+    "image": "/articles/images/context-window-art.webp",
+    "keywords": [
+      "context window",
+      "مەزمۇن كۆزنىكى",
+      "token",
+      "lost in the middle",
+      "context rot",
+      "context engineering",
+      "long context",
+      "سۈنئىي ئىدراك"
+    ]
+  },
+  {
+    "id": "reasoning-models-chain-of-thought",
+    "title": {
+      "uy": "ئويلىنىش مودېللىرى — Chain of Thought نېمە؟",
+      "en": "Reasoning Models — What Is Chain of Thought?"
+    },
+    "description": {
+      "uy": "ئويلاش زەنجىرى (Chain of Thought)، ئويلىنىش مودېللىرى ۋە test-time compute نى ئاددىي ئۇيغۇرچە چۈشەندۈرۈش: قاچان ئىشلىتىش، قاچان ئىشلەتمەسلىك.",
+      "en": "A plain Uyghur guide to chain-of-thought prompting, reasoning models, and test-time compute — when they help and when to skip them."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-16",
+    "image": "/articles/images/reasoning-models-chain-of-thought-art.webp",
+    "keywords": [
+      "ئويلىنىش مودېلى",
+      "ئويلاش زەنجىرى",
+      "Chain of Thought",
+      "CoT",
+      "reasoning model",
+      "test-time compute",
+      "o1",
+      "DeepSeek-R1",
+      "سۈنئىي ئىدراك"
+    ]
+  },
+  {
+    "id": "putuk-uyghur-workspace",
+    "title": {
+      "uy": "پۈتۈك — ئۇيغۇرچە خىزمەت بوشلۇقى",
+      "en": "Pütük — A Uyghur Workspace"
+    },
+    "description": {
+      "uy": "پۈتۈكتە ئۇيغۇرچە خاتىرە، ھۆججەت، ۋەزىپە ۋە سانداننى بىر يەردە باشقۇرۇڭ. ئوڭدىن سولغا يېزىش، قېلىپ ۋە بەت ھەمبەھىرلەش بىلەن تونۇشۇڭ.",
+      "en": "Meet Pütük, a Uyghur workspace for notes, documents, tasks and databases, with right-to-left editing, templates and page sharing."
+    },
+    "category": {
+      "uy": "قوللىنىشچان قوراللار",
+      "en": "Productivity"
+    },
+    "icon": "book",
+    "date": "2026-10-15",
+    "image": "/shots/putuk.jpg",
+    "keywords": [
+      "پۈتۈك",
+      "ئۇيغۇرچە خىزمەت بوشلۇقى",
+      "ئۇيغۇرچە خاتىرە",
+      "ئۇيغۇرچە ھۆججەت",
+      "Pütük",
+      "Putuk",
+      "Uyghur workspace",
+      "Uyghur notes"
+    ]
+  },
+  {
+    "id": "build-your-own-agent",
+    "title": {
+      "uy": "ئۆز AI ئاگېنتىڭىزنى قانداق قۇرىسىز",
+      "en": "How to Build Your Own AI Agent"
+    },
+    "description": {
+      "uy": "ئاگېنتقا كومپيۇتېر بېرىڭ: مېڭە، ئورتاق خىزمەت مۇھىتى ۋە قول. Cloudflare نىڭ @cloudflare/computer كۇتۇپخانىسى بىلەن قەدەممۇقەدەم",
+      "en": "Give your agent a computer: a brain, a shared workspace, and hands. A step-by-step guide with Cloudflare's @cloudflare/computer"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-14",
+    "updatedAt": "2026-10-14",
+    "image": "/articles/images/build-your-own-agent-art.webp",
+    "keywords": [
+      "ئاگېنت قۇرۇش",
+      "ئۆز AI ئاگېنتى",
+      "سۈنئىي ئىدراك ئاگېنتى",
+      "build your own AI agent",
+      "@cloudflare/computer",
+      "Cloudflare agents",
+      "agent workspace",
+      "isolate vs container"
+    ]
+  },
+  {
     "id": "how-a-language-model-answers",
     "title": {
       "uy": "چوڭ تىل مودېلى قانداق جاۋاب بېرىدۇ",

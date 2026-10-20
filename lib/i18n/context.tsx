@@ -11,7 +11,7 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { setCookie } from "cookies-next";
-import { fixedLanguageRoute } from "./routes";
+import { fixedLanguageDestination, fixedLanguageRoute } from "./routes";
 
 export type Language = "uy" | "en";
 
@@ -24,6 +24,14 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
+
+function rememberLanguage(lang: Language) {
+  setCookie("lang", lang, {
+    maxAge: 60 * 60 * 24 * 365,
+    path: "/",
+    sameSite: "lax",
+  });
+}
 
 export function LanguageProvider({
   children,
@@ -44,27 +52,45 @@ export function LanguageProvider({
   }, [pathname]);
   const language = routeLanguage ?? selectedLanguage;
 
-  // Keep client navigations between localized routes in sync with the
-  // server-rendered <html> attributes.
+  // Keep <html> in step with the language on screen. Pages are prerendered
+  // per language (app/[locale]), and a page prefetched before the visitor
+  // switched arrives with the other language's attributes, so this re-runs
+  // whenever the server-rendered language changes as well.
+  // Only write what differs: Chrome treats any write to these attributes as a
+  // change of direction and language, and restyles the whole page (half a
+  // second on a mid-range phone for /tools) even when the value is the same.
   useEffect(() => {
-    document.documentElement.lang = language === "uy" ? "ug" : "en";
-    document.documentElement.dir = language === "uy" ? "rtl" : "ltr";
-  }, [language]);
+    const root = document.documentElement;
+    const lang = language === "uy" ? "ug" : "en";
+    const dir = language === "uy" ? "rtl" : "ltr";
+    if (root.lang !== lang) root.lang = lang;
+    if (root.dir !== dir) root.dir = dir;
+  }, [language, initialLanguage]);
+
+  // Opening /ug or /en is a choice of language for the pages that follow.
+  // It is recorded here, once the page is really shown, rather than in the
+  // proxy, which cannot tell a visit from the router prefetching the link.
+  const homepageLanguage = /^\/(ug|en)\/?$/.test(pathname) ? routeLanguage : null;
+  const [seenHomepage, setSeenHomepage] = useState(homepageLanguage);
+  if (homepageLanguage !== seenHomepage) {
+    setSeenHomepage(homepageLanguage);
+    if (homepageLanguage) setSelectedLanguage(homepageLanguage);
+  }
+  useEffect(() => {
+    if (homepageLanguage) rememberLanguage(homepageLanguage);
+  }, [homepageLanguage]);
 
   const setLanguage = useCallback(
     (lang: Language) => {
       setSelectedLanguage(lang);
-      setCookie("lang", lang, {
-        maxAge: 60 * 60 * 24 * 365,
-        path: "/",
-        sameSite: "lax",
-      });
+      rememberLanguage(lang);
 
       // A single-language page cannot change its text, so switching opens
       // its translation instead.
       const fixedRoute = fixedLanguageRoute(pathname);
       if (fixedRoute) {
-        if (lang !== fixedRoute.language) router.push(fixedRoute.counterpart);
+        const destination = fixedLanguageDestination(pathname, lang);
+        if (destination) router.push(destination);
         return;
       }
 

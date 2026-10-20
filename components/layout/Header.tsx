@@ -6,17 +6,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowLeft,
-  ArrowUpRight,
   Bot,
   Command,
   Menu,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";
-import GlobalSearch, { openGlobalSearch } from "@/components/ui/GlobalSearch";
+import { openGlobalSearch } from "@/lib/open-search";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import InstallAppButton from "@/components/ui/InstallAppButton";
 import { projectUrl } from "@/lib/project-registry";
@@ -129,8 +128,11 @@ export default function Header() {
 
           <Link
             href={localeHomePath}
-            className="group flex min-w-0 items-center gap-2 sm:gap-3"
-            aria-label="Idirak home"
+            className="group flex shrink-0 items-center gap-2 sm:gap-3"
+            // Starts with the visible wordmark and tagline (the space between
+            // their spans keeps them two words), so speech control users can
+            // say what they see (WCAG 2.5.3).
+            aria-label="Idirak Uyghur AI Ecosystem, home"
           >
             <span className="v2-logo-mark v2-header-logo">
               <Image
@@ -145,15 +147,15 @@ export default function Header() {
             <span className="min-w-0 max-[419px]:hidden">
               <span className="block text-[1.05rem] font-semibold leading-none tracking-[-0.02em] text-n-1">
                 Idirak
-              </span>
-              <span className="mt-1 hidden text-[0.6rem] font-medium uppercase tracking-[0.18em] text-n-3 sm:block">
+              </span>{" "}
+              <span className="mt-1 hidden whitespace-nowrap text-[0.6rem] font-medium uppercase tracking-[0.18em] text-n-3 sm:block">
                 Uyghur AI Ecosystem
               </span>
             </span>
           </Link>
 
           <nav
-            className="v2-desktop-nav mx-auto items-center rounded-full border border-n-1/10 bg-n-8/45 p-1.5 backdrop-blur-xl"
+            className="v2-desktop-nav mx-auto shrink-0 items-center rounded-full border border-n-1/10 bg-n-8/45 p-1.5 backdrop-blur-xl"
             aria-label="Primary navigation"
           >
             {items.map((item) => (
@@ -167,7 +169,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="ms-auto flex items-center gap-1.5">
+          <div className="ms-auto flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={openGlobalSearch}
@@ -326,8 +328,6 @@ export default function Header() {
           </div>
         </div>
       </div>
-
-      <GlobalSearch />
     </>
   );
 }

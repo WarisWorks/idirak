@@ -19,7 +19,7 @@ function readSource(relativePath) {
   return readFileSync(path.join(repoRoot, relativePath), "utf8");
 }
 
-const page = readSource("app/tools/page.tsx");
+const page = readSource("app/[locale]/tools/page.tsx");
 
 test("the tools index is a server component so its metadata is emitted", () => {
   assert.doesNotMatch(page, /^"use client"/m);
@@ -86,7 +86,7 @@ test("the tools index is reachable from the rest of the site", () => {
     /href=\{TOOLS_INDEX_PATH\}/,
   );
   assert.match(
-    readSource("app/tools/category/page.tsx"),
+    readSource("app/[locale]/tools/category/page.tsx"),
     /href=\{TOOLS_INDEX_PATH\}/,
   );
 });

@@ -2,20 +2,42 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { previewLanguage } from "./lib/preview-language.mjs";
+import { readProjectCatalogue } from "./lib/project-data.mjs";
 import { loadTypeScript } from "./lib/load-typescript.mjs";
 const { projectPreviewUrl } = await loadTypeScript(new URL("../lib/project-preview.ts", import.meta.url));
 
-test("Uyghur directory suppresses English previews while preserving English view and health", () => {
-  const entry = {ok: true, shot: "/shots/english.jpg", shotLanguage: "en"};
-  assert.equal(projectPreviewUrl(entry), undefined);
-  assert.equal(projectPreviewUrl(entry, "en"), "/shots/english.jpg");
-  assert.equal(entry.ok, true);
-  assert.equal(projectPreviewUrl({...entry,ok:false}, "en"), undefined);
+test("healthy previews remain available regardless of screenshot content language", () => {
+  for (const shotLanguage of ["ug", "en", undefined]) {
+    const entry = {ok: true, shot: "/shots/preview.jpg", shotLanguage};
+    assert.equal(projectPreviewUrl(entry), "/shots/preview.jpg");
+    assert.equal(entry.shotLanguage, shotLanguage);
+  }
+});
+
+test("unhealthy projects and missing screenshots still use the fallback", () => {
+  assert.equal(projectPreviewUrl({ok:false,shot:"/shots/english.jpg",shotLanguage:"en"}), undefined);
+  assert.equal(projectPreviewUrl({ok:true}), undefined);
+  assert.equal(projectPreviewUrl(undefined), undefined);
+});
+
+test("Writers, Uyghur English and Characters resolve to their saved previews", () => {
+  const catalogue = readProjectCatalogue();
+  const manifest = JSON.parse(readFileSync(new URL("../public/project-health.json", import.meta.url)));
+  for (const [id, slug] of [[62, "writers"], [64, "english"], [33, "characters"]]) {
+    assert.equal(catalogue.find(project => project.id === id)?.slug, slug);
+    const entry = manifest.projects[slug];
+    const shot = projectPreviewUrl(entry);
+    assert.ok(shot, `${slug} should show its preview in the directory and detail page`);
+    assert.equal(new URL(shot, "https://www.idirak.com").pathname, entry.shot);
+    const bytes = readFileSync(new URL("../public" + entry.shot, import.meta.url));
+    assert.equal(bytes.readUInt16BE(0), 0xffd8);
+  }
 });
 
 test("new preview bytes invalidate stale image caches without breaking old manifest entries", () => {
   assert.equal(projectPreviewUrl({ok:true,shot:"/shots/voice.jpg",shotLanguage:"ug",shotVersion:"abc123"}), "/shots/voice.jpg?v=abc123");
   assert.equal(projectPreviewUrl({ok:true,shot:"/shots/quran.jpg"}), "/shots/quran.jpg");
+  assert.equal(projectPreviewUrl({ok:true,shot:"/shots/english.jpg?size=640",shotLanguage:"en",shotVersion:"def456"}), "/shots/english.jpg?size=640&v=def456");
   assert.equal(projectPreviewUrl(undefined), undefined);
 });
 

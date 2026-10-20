@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import PricingList from "./PricingList";
 import styles from "./Pricing.module.css";

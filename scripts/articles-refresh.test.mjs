@@ -29,7 +29,7 @@ test("all article links resolve to registered articles or secure official source
       else {
         const url = new URL(block.href);
         assert.equal(url.protocol, "https:");
-        assert.ok(["developers.openai.com", "learn.chatgpt.com", "platform.claude.com", "www.anthropic.com"].includes(url.hostname), block.href);
+        assert.ok(["developers.openai.com", "openai.com", "learn.chatgpt.com", "platform.claude.com", "www.anthropic.com", "blog.cloudflare.com", "putuk.idirak.com", "arxiv.org"].includes(url.hostname), block.href);
       }
     }
   }

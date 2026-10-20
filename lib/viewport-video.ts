@@ -61,3 +61,27 @@ export function bindViewportVideo(video: HTMLVideoElement, src: string) {
     release();
   };
 }
+
+/**
+ * Browsers fetch a <video poster> as soon as they parse it, however far down
+ * the page the video sits, so the homepage's seven previews (about 200 KB)
+ * downloaded ahead of its scripts. The poster is set once the video comes
+ * within a screen or so of the viewport instead, like a lazy image.
+ */
+export function bindLazyPoster(video: HTMLVideoElement, poster: string) {
+  if (!("IntersectionObserver" in window)) {
+    video.poster = poster;
+    return () => {};
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      video.poster = poster;
+      observer.disconnect();
+    },
+    { rootMargin: "800px 0px" },
+  );
+  observer.observe(video);
+  return () => observer.disconnect();
+}

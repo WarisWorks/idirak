@@ -4,7 +4,6 @@ import { useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
-  ArrowUpRight,
   Bot,
   Gamepad2,
   ImageIcon,
@@ -13,8 +12,8 @@ import {
   Network,
   ScanText,
   Search,
-  Sparkles,
 } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
 import { projectRegistry, projectUrl } from "@/lib/project-registry";
@@ -24,7 +23,7 @@ import {
   QUICK_PERSONA_ID,
   findPersona,
 } from "@/lib/start-here";
-import { openGlobalSearch } from "@/components/ui/GlobalSearch";
+import { openGlobalSearch } from "@/lib/open-search";
 import AnnouncementBar from "@/components/ui/AnnouncementBar";
 
 const copy = {

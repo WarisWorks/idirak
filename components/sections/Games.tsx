@@ -3,15 +3,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import Link from "next/link";
 import {
-  Gamepad2,
   Languages,
   MousePointer2,
-  Play,
-  Sparkles,
-  Star,
   Trophy,
-  Zap,
 } from "lucide-react";
+import { Gamepad2, Play, Sparkles, Star, Zap } from "@/components/ui/SpriteIcon";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import { useLanguage } from "@/lib/i18n/context";

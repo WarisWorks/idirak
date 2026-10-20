@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { ArrowUpRight, Brain, Grid2x2, Sparkles } from "lucide-react";
+import { Brain, Grid2x2 } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import VisibleNameLoop from "@/components/ui/VisibleNameLoop";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";

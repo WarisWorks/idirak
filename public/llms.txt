@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 98 free tools for the Uyghur language community across 22 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 99 free tools for the Uyghur language community across 21 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -31,10 +31,10 @@
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
 - [Design](https://www.idirak.com/tools/category/design): 6 tools
 - [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
+- [Language](https://www.idirak.com/tools/category/language): 4 tools
+- [Utility](https://www.idirak.com/tools/category/utility): 4 tools
 - [Culture](https://www.idirak.com/tools/category/culture): 3 tools
 - [Faith](https://www.idirak.com/tools/category/faith): 3 tools
-- [Language](https://www.idirak.com/tools/category/language): 3 tools
-- [Utility](https://www.idirak.com/tools/category/utility): 3 tools
 - [Hero](https://www.idirak.com/tools/category/hero): 2 tools
 - [Intelligence](https://www.idirak.com/tools/category/intelligence): 2 tools
 - [Service](https://www.idirak.com/tools/category/service): 2 tools
@@ -46,9 +46,8 @@
 - [Recipe](https://www.idirak.com/tools/category/recipe): 1 tool
 - [Research](https://www.idirak.com/tools/category/research): 1 tool
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
-- [Technology](https://www.idirak.com/tools/category/technology): 1 tool
 
-## All Tools (98)
+## All Tools (99)
 
 ### Education
 
@@ -56,12 +55,12 @@
 - [Trace & Write](https://depter.idirak.com/) (ئىزلاپ يېزىش) — Designed for children and Uyghur learners.
 - [Wisdom Treasury](https://hekimet.idirak.com/) (ھېكىمەت خەزىنىسى) — Collection of proverbs and sayings.
 - [KeyDrill](https://konupka.idirak.com/) (كونۇپكا - قول كۆندۈرۈش) — Uyghur typing practice utility.
-- [Tilim](https://www.tilim.net/) (تىلىم) — Uyghur learning platform (in progress).
+- [Tilim](https://tilim.idirak.com/) (تىلىم) — Uyghur learning platform (in progress).
 - [Fairy Tale Treasury](https://chochek.idirak.com/) (چۆچەكلەر خەزىنىسى) — Uyghur folk tales for children, plus an AI tale writer that uses your own API key.
 - [Learn Uyghur](https://ogen.idirak.com/) (ئۇيغۇر تىلى ئۆگىنىش) — Learn Uyghur through other languages.
-- [Science Hub](https://ilimpen.tilim.net/) (ئىلمپەن) — Uyghur science learning hub.
-- [Children](https://sheir.tilim.net/) (بالىلار) — Poems, songs, and games for kids.
-- [Uyghur Words for Kids](https://sozluk.tilim.net/) (سۆزلۈكلەر) — Picture words in Uyghur for children: 21 topics and 250+ words with audio and games.
+- [Science Hub](https://ilimpen.idirak.com/) (ئىلمپەن) — Uyghur science learning hub.
+- [Children](https://sheir.idirak.com/) (بالىلار) — Poems, songs, and games for kids.
+- [Uyghur Words for Kids](https://sozluk.idirak.com/) (سۆزلۈكلەر) — Picture words in Uyghur for children: 21 topics and 250+ words with audio and games.
 - [Kitaphumar](https://kitaphumar.idirak.com/) (كىتابخۇمار) — Resources for Uyghur book lovers.
 - [Dunyarim](https://dunyarim.idirak.com/) (دۇنيارىم) — Creative education platform for children.
 - [Uyghur English](https://english.idirak.com/) (ئىنگلىزچە ئۆگىنىش) — AI-powered English learning platform for Uyghur speakers.
@@ -75,9 +74,9 @@
 
 ### Games
 
-- [Word Chain Game](https://zenjirsoz.tilim.net/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
+- [Word Chain Game](https://zenjirsoz.idirak.com/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
 - [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
-- [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Family or friends game to test mother tongue skills.
+- [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Read Uyghur words aloud to a metronome: a rhythm practice game with 60 levels.
 - [Snake](https://yilan.idirak.com/) (يىلان) — A neon Uyghur snake game with five modes and eight power-ups.
 - [Bazar](https://bazar.idirak.com/) (بازار) — Build your own Kashgar bazaar in a city-building game.
 - [Oyun Idirak](https://oyun.idirak.com/) (ئويۇن ئىدراك) — Uyghur games hub — all games in one place.
@@ -101,7 +100,7 @@
 - [Idirak Search](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — AI search that answers questions in Uyghur directly.
 - [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
 - [Ulan AI](https://ulan-ai.vercel.app/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
-- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — 3D Uyghur cultural characters and professions.
+- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — Uyghur family characters, illustrated stories and architecture in one collection.
 - [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
 - [Zerre +](https://zerre.idirak.com/) (زەررە) — Interactive 3D particle art with Uyghur cultural and cosmic forms.
 - [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
@@ -117,7 +116,7 @@
 - [Power QR](https://qr.idirak.com/) (Power QR) — Create Uyghur QR codes and tools.
 - [Heads Up!](https://tap.idirak.com/) (تېپىڭ) — Family & Party Game.
 - [Speed Test](https://speed.idirak.com/) (تېزلىك سىنىقى) — Test your internet speed - Download, Upload & Ping.
-- [Kelgusi](https://kelgusi.idirak.com/) (كەلگۈسى) — Future platform.
+- [Kelgusi](https://kelgusi.idirak.com/) (كەلگۈسى) — A Uyghur workspace for building image prompts to copy into any AI image tool.
 - [Generate](https://generate.idirak.com/) (رەسىم ھاسىللىغۇچ) — Content generation platform.
 
 ### Design
@@ -138,6 +137,20 @@
 - [Paint](https://boyash.idirak.com/) (بوياش) — Free colouring pages for children to colour online or print.
 - [Uyghur Sketchbook](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan.
 
+### Language
+
+- [Translation Hub](https://terjime.idirak.com/) (تەرجىمە تىللار) — Translate across all languages.
+- [Imla](https://imla.idirak.com/) (ئىملا) — Quickly and safely check spelling errors in Uyghur text.
+- [Uyghur Names Dictionary](https://isim.idirak.com/) (ئۇيغۇرچە ئىسىملار لۇغىتى) — Search 7,132 Uyghur names and explore their meanings, variants, and origins.
+- [Lughet Dictionary](https://lughet.idirak.com/) (لۇغەت) — Search Uyghur and Chagatai words, explore English, Chinese and Turkish meanings, save vocabulary and share words as images.
+
+### Utility
+
+- [Planets Explorer](https://planit.idirak.com/) (پىلانىتلار تور بېتى) — Learn the solar system in Uyghur with a 3D model, calculators and a daily quiz.
+- [Memory](https://note.idirak.com/) (خاتىرە) — Memory and plan writing platform.
+- [Simple Notes](https://write.idirak.com/) (ئاددى خاتىرە) — Simple and fast note-taking platform.
+- [Pütük](https://putuk.idirak.com/) (پۈتۈك) — A Uyghur-first workspace for notes, documents, tasks and databases, with real-time co-editing, Uyghur-aware search and publish-to-web.
+
 ### Culture
 
 - [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
@@ -150,18 +163,6 @@
 - [Ramadan Assistant](https://ramizan.idirak.com/) (رامىزان ياردەمچىسى) — Stay on top of Ramadan schedules and Islamic resources.
 - [Iman Noor Quran](https://quran.idirak.com/) (ئىمان نۇرى · قۇرئان) — Read the Quran like a printed Mushaf with Uyghur translation, tafsir, and recitation, plus offline reading and memorization tools.
 
-### Language
-
-- [Translation Hub](https://terjime.idirak.com/) (تەرجىمە تىللار) — Translate across all languages.
-- [Imla](https://imla.idirak.com/) (ئىملا) — Quickly and safely check spelling errors in Uyghur text.
-- [Uyghur Names Dictionary](https://isim.idirak.com/) (ئۇيغۇرچە ئىسىملار لۇغىتى) — Search 7,132 Uyghur names and explore their meanings, variants, and origins.
-
-### Utility
-
-- [Planets Explorer](https://planit.idirak.com/) (پىلانىتلار تور بېتى) — Learn the solar system in Uyghur with a 3D model, calculators and a daily quiz.
-- [Memory](https://note.idirak.com/) (خاتىرە) — Memory and plan writing platform.
-- [Simple Notes](https://write.idirak.com/) (ئاددى خاتىرە) — Simple and fast note-taking platform.
-
 ### Hero
 
 - [Palwan](https://palwan.idirak.com/) (پالۋان) — Heroes and historical figures platform.
@@ -170,11 +171,11 @@
 ### Intelligence
 
 - [AI Chat](https://chat.idirak.com/) (AI پاراڭ) — Currently in internal testing.
-- [Hashtag Generator](https://teswir.vercel.app/) (ھەشتەگ ھاسىللىغۇچ) — Generate social media hashtags.
+- [Hashtag Generator](https://teswir.vercel.app/) (ھەشتەگ ھاسىللىغۇچ) — Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key.
 
 ### Service
 
-- [Qolay](https://qolay.idirak.com/) (قولاي) — Easy-to-use Uyghur service platform.
+- [Qolay](https://qolay.idirak.com/) (قولاي) — A Uyghur to-do list: lists, due dates, a Today view and backups, all kept in your browser.
 - [Forum](https://munber.idirak.com/) (مۇنبەر) — A writing space and discussion forum for the Uyghur diaspora.
 
 ### Software
@@ -200,7 +201,7 @@
 
 ### Recipe
 
-- [Uyghur Cuisine](https://risale.netlify.app/) (ئۇيغۇر تائاملىرى) — Traditional recipe collection.
+- [Uyghur Cuisine](https://recipe.idirak.com/) (ئۇيغۇر تائاملىرى) — 24 traditional Uyghur recipes in Uyghur and English, with a cooking timer and a weekly meal planner.
 
 ### Research
 
@@ -209,10 +210,6 @@
 ### Smart Home
 
 - [Makanim](https://makanim.idirak.com/) (ماكانىم) — A Uyghur smart-home dashboard design: rooms, devices, weather and energy, with sample data.
-
-### Technology
-
-- [Danishmen AI](https://danishmenai.vercel.app/) (دانىشمەن AI) — Concept assistant to explore new ideas.
 
 ## Features
 
@@ -232,8 +229,13 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (45)
+## Articles (50)
 
+- [Hallucinations — Why AI Says Things That Aren't True](https://www.idirak.com/articles/ai-hallucinations): What hallucinations are, why accuracy-only evals reward guessing, and practical ways to reduce them — with OpenAI and Anthropic sources.
+- [Context Window — An AI Model's Working Memory](https://www.idirak.com/articles/context-window): What a context window is, what fills it, why a bigger window doesn't mean better recall ("lost in the middle"), and practical ways to use it well.
+- [Reasoning Models — What Is Chain of Thought?](https://www.idirak.com/articles/reasoning-models-chain-of-thought): A plain Uyghur guide to chain-of-thought prompting, reasoning models, and test-time compute — when they help and when to skip them.
+- [Pütük — A Uyghur Workspace](https://www.idirak.com/articles/putuk-uyghur-workspace): Meet Pütük, a Uyghur workspace for notes, documents, tasks and databases, with right-to-left editing, templates and page sharing.
+- [How to Build Your Own AI Agent](https://www.idirak.com/articles/build-your-own-agent): Give your agent a computer: a brain, a shared workspace, and hands. A step-by-step guide with Cloudflare's @cloudflare/computer
 - [How a Language Model Answers](https://www.idirak.com/articles/how-a-language-model-answers): A model does not look up an answer. It splits text into tokens and picks the next one. Temperature and hallucination come from that
 - [How to Prompt in Uyghur](https://www.idirak.com/articles/uyghur-prompting): A Uyghur prompt needs a task, a language, and a shape. Keep the English term the first time, and do not trust a smooth sentence
 - [OpenAI dots — An Always-on AI Agent](https://www.idirak.com/articles/openai-dots): How to start with dots, connect apps, distinguish Work and Codex, and assign ongoing responsibilities

@@ -1014,7 +1014,15 @@ body:has(.v2-mobile-nav-open, .v2-search-backdrop)
   position: relative;
   isolation: isolate;
   min-height: 100svh;
+  /*
+    `clip`, not `hidden`: a hidden box is still a scroll container, and in RTL
+    a scroll container's origin follows how far its content overflows to the
+    left. The dark theme's rotating orbits change that every frame, so the
+    Uyghur homepage repainted its whole hero continuously (a third of a phone's
+    main thread, idle). `hidden` stays for browsers without `clip`.
+  */
   overflow: hidden;
+  overflow: clip;
   border-bottom: 1px solid rgb(var(--n-1) / 0.08);
   background: rgb(var(--n-8));
 }
@@ -1123,6 +1131,20 @@ body:has(.v2-mobile-nav-open, .v2-search-backdrop)
 .v2-home-main > :nth-child(n + 3) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
+}
+
+/*
+  Opened at a section (/ug#faq), the browser scrolled using the 900px
+  estimates above it, then drifted as those sections rendered at their real
+  heights: #faq landed some 11,000px past the top of the screen on a phone.
+  The target section, or the one holding the target, and every section before
+  it are laid out for real instead, so the jump lands where it stays.
+*/
+.v2-home-main > :target,
+.v2-home-main > :has(:target),
+.v2-home-main > :has(~ :target),
+.v2-home-main > :has(~ * :target) {
+  content-visibility: visible;
 }
 
 .v2-hero-title {
@@ -1669,6 +1691,48 @@ body:has(.v2-mobile-nav-open, .v2-search-backdrop)
   }
 }
 
+/*
+  Effects only the main thread can animate — gradients moving inside text,
+  glowing text shadows, a caret blinking through `border-color` — repaint
+  every frame they run, and keep the main thread restyling every other
+  animation on screen with them. On a mid-range phone one of them kept a
+  third to half of the main thread busy while it was on screen. Phones and
+  tablets hold the first frame, which is how the effect starts;
+  desktop-class devices, the ones that also autoplay the video previews
+  (lib/viewport-video.ts), keep them moving.
+*/
+@media not all and (hover: hover) and (pointer: fine) {
+  .v2-gradient-text,
+  .ai-glow,
+  .collab-title-beam,
+  .services-title-sheen,
+  .benefits-heading-glow {
+    animation-play-state: paused !important;
+  }
+
+  /* The text still types out once; only the endless caret blink holds. */
+  .typewriter {
+    animation-play-state: running, paused !important;
+  }
+}
+
+/*
+  Animations stop while their section is scrolled out of view
+  (components/ui/OffscreenMotion.tsx marks it). Off screen they show nothing,
+  yet Chrome kept working on them every frame: with the hero scrolled past,
+  pausing its animations took a mid-range phone's idle main thread from
+  about 70% to 3%. It comes after the rules above so it wins over them (the
+  phones' typewriter rule has the same weight).
+*/
+[data-offscreen],
+[data-offscreen]::before,
+[data-offscreen]::after,
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1865,7 +1929,12 @@ blockquote,
   }
 }
 
-/* Mobile header polish ----------------------------------------------------- */
+/* Responsive header: reserve space for the brand, links and utility controls. */
+.container.v2-header-inner {
+  max-width: 100rem;
+  padding-inline: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
 .v2-header-inner {
   height: 4rem;
 }

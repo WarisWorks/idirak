@@ -121,8 +121,8 @@ test("the guard measures Uyghur, proven by a label that differs by script", () =
   assert.ok(uyghur.length > english.length);
 });
 
-test("the registry still yields the 22 categories the cards were built for", () => {
-  assert.equal(categories.size, 22);
+test("the registry yields 21 categories after retiring Danishmen AI", () => {
+  assert.equal(categories.size, 21);
 });
 
 test("no two categories would produce the same card description", () => {
@@ -150,14 +150,14 @@ test("the category card is described per category, not by one shared string", ()
   // A static `alt` export on the image route can only carry one string for all
   // 22 cards, which is the regression this guards. The page names the image
   // itself so the alt can come from the category record.
-  const image = readSource("app/tools/category/[slug]/opengraph-image.tsx");
+  const image = readSource("app/[locale]/tools/category/[slug]/opengraph-image.tsx");
   assert.doesNotMatch(
     image,
     /^export const alt\b/m,
     "a static alt export would describe every category identically",
   );
 
-  const page = readSource("app/tools/category/[slug]/page.tsx");
+  const page = readSource("app/[locale]/tools/category/[slug]/page.tsx");
   assert.match(
     page,
     /alt: describeCategoryCard\(category\)/,
@@ -206,7 +206,7 @@ test("the count wording reaches the version as rendered text", () => {
   // The card draws categoryToolCount(category), so rewording it changes the
   // picture while every raw count stays put. Passing the number alone would
   // leave those URLs frozen.
-  const page = readSource("app/tools/category/[slug]/page.tsx");
+  const page = readSource("app/[locale]/tools/category/[slug]/page.tsx");
   assert.match(
     page,
     /categoryToolCount\(category\),/,
@@ -257,5 +257,5 @@ test("no two categories share a card version", () => {
     );
     versions.set(version, slug);
   }
-  assert.equal(versions.size, 22);
+  assert.equal(versions.size, categories.size);
 });

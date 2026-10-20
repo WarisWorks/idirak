@@ -7,22 +7,14 @@ function canonicalUrl(path: `/${string}`) {
   return `${CANONICAL_SITE_ORIGIN}${path}`;
 }
 
+// The proxy owns extensionless /en/articles and /ug/articles redirects.
+// Config rules for them also matched internal rewrites and redirected public articles to themselves.
 const canonicalArticleRedirects = articleIndex.flatMap(({ id }) => {
   const destination = canonicalUrl(`/articles/${id}`);
 
   return [
     {
-      source: `/en/articles/${id}`,
-      destination,
-      permanent: true,
-    },
-    {
       source: `/en/articles/${id}.html`,
-      destination,
-      permanent: true,
-    },
-    {
-      source: `/ug/articles/${id}`,
       destination,
       permanent: true,
     },
@@ -61,9 +53,16 @@ const canonicalArticleRedirects = articleIndex.flatMap(({ id }) => {
 
 // Keep indexed directory links working when a project's hostname changes.
 const legacyToolSlugs: Partial<Record<number, readonly string[]>> = {
+  // Moved from tilim.net (8, 32, 34) and risale.netlify.app (1), where their
+  // slugs came from their names.
+  1: ["uyghur-cuisine"],
+  8: ["word-chain-game"],
   15: ["uyghur-scholar"],
   // Descriptive aliases for language tools whose canonical slug is the subdomain label.
   31: ["learn-uyghur"],
+  32: ["science-hub"],
+  34: ["children"],
+  36: ["uyghur-words-for-kids"],
   50: ["voice-to-text"],
   52: ["text-to-speech", "uyghur-tts"],
   85: ["uyghur-spell-checker"],
@@ -144,17 +143,7 @@ const legacyStaticPageRedirects = [
     permanent: true,
   },
   {
-    source: "/en/articles",
-    destination: canonicalUrl("/articles"),
-    permanent: true,
-  },
-  {
     source: "/en/articles.html",
-    destination: canonicalUrl("/articles"),
-    permanent: true,
-  },
-  {
-    source: "/ug/articles",
     destination: canonicalUrl("/articles"),
     permanent: true,
   },

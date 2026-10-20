@@ -9,7 +9,6 @@ import {
 } from "react";
 import Link from "next/link";
 import {
-  ArrowUpRight,
   BookOpen,
   Bot,
   FileText,
@@ -18,10 +17,12 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { tools } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";
 import { searchContent } from "@/lib/search-content";
+import { OPEN_SEARCH_EVENT } from "@/lib/open-search";
 
 type SearchArticle = (typeof import("@/public/articles/index.json"))[number];
 
@@ -48,10 +49,6 @@ const pages = [
     icon: FileText,
   },
 ];
-
-export function openGlobalSearch() {
-  window.dispatchEvent(new CustomEvent("idirak:open-search"));
-}
 
 const RESULTS_ID = "global-search-results";
 const optionId = (index: number) => `global-search-option-${index}`;
@@ -96,10 +93,10 @@ export default function GlobalSearch() {
     const handleOpen = () => openSearch();
 
     window.addEventListener("keydown", handleKeyboard);
-    window.addEventListener("idirak:open-search", handleOpen);
+    window.addEventListener(OPEN_SEARCH_EVENT, handleOpen);
     return () => {
       window.removeEventListener("keydown", handleKeyboard);
-      window.removeEventListener("idirak:open-search", handleOpen);
+      window.removeEventListener(OPEN_SEARCH_EVENT, handleOpen);
     };
   }, []);
 

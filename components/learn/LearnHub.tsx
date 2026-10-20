@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, HeartHandshake } from "lucide-react";
+import { ArrowRight, HeartHandshake } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { getProjectShot } from "@/lib/project-health";
 import { serializeJsonLd } from "@/lib/seo";
+import { learningLaunchUrl, ogenPracticeLinks } from "@/lib/learning-links";
 import {
   LEARN_HUB_PATHS,
   getLearnCopy,
@@ -86,7 +88,7 @@ export default function LearnHub({ language }: { language: LearnLanguage }) {
               </h2>
               <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {learnSteps.map(({ stage, project }, index) => {
-                  const shot = getProjectShot(project.slug, language);
+                  const shot = getProjectShot(project.slug);
                   return (
                     <li key={stage.toolId} className="v2-product-card">
                       <div className="v2-product-preview aspect-[16/10]">
@@ -123,7 +125,7 @@ export default function LearnHub({ language }: { language: LearnLanguage }) {
                           {stage.text[language]}
                         </p>
                         <a
-                          href={project.canonicalUrl}
+                          href={learningLaunchUrl(project.id, project.canonicalUrl, language)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-color-1 hover:underline"
@@ -211,7 +213,7 @@ export default function LearnHub({ language }: { language: LearnLanguage }) {
                                 {copy.details}
                               </Link>
                               <a
-                                href={tool.canonicalUrl}
+                                href={learningLaunchUrl(tool.id, tool.canonicalUrl, language)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-n-2 transition-colors hover:text-color-1"
@@ -230,6 +232,14 @@ export default function LearnHub({ language }: { language: LearnLanguage }) {
                   </section>
                 ))}
               </div>
+
+              <nav aria-label={language === "uy" ? "ئۇيغۇرچە مەشىق" : "Uyghur practice"} className="mt-8 flex flex-wrap gap-5 text-sm font-semibold">
+                {ogenPracticeLinks(language).map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="text-color-1 hover:underline">
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
 
               <Link
                 href="/tools/category/education"

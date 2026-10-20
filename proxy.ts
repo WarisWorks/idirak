@@ -1,47 +1,76 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { fixedLanguageRoute } from "@/lib/i18n/routes";
+import { fixedLanguageRoute, type RouteLanguage } from "@/lib/i18n/routes";
+
+/**
+ * Every page lives under app/[locale] and is prerendered once per language,
+ * so it can be served from the CDN instead of rendered per request. Public
+ * URLs never show that segment; this proxy maps each request onto it:
+ *
+ * - /ug and /en are the localized homepages and are served as they are.
+ * - Any other /ug/… or /en/… path is the internal form of a public page, so it
+ *   redirects to that page and remembers the language it asked for.
+ * - The single-language hubs (lib/i18n/routes.ts) always use their own
+ *   language, whatever the visitor chose elsewhere.
+ * - Every other page follows the visitor's `lang` cookie, Uyghur by default —
+ *   which is also what a crawler, carrying no cookie, receives.
+ */
+const SEGMENT: Readonly<Record<RouteLanguage, string>> = { uy: "ug", en: "en" };
+
+/**
+ * Set on the rewritten request. A host that ran this proxy a second time on
+ * the rewritten path would otherwise redirect it back to the public URL and
+ * loop; with the marker it is served. Spoofing it only shows the internal
+ * page, whose canonical tag still names the public one.
+ */
+const INTERNAL_HEADER = "x-idirak-internal";
+
+/**
+ * An internal /ug/… or /en/… link carries a language choice, so the redirect
+ * records it. Opening /ug or /en does too, but that is recorded in the browser
+ * (lib/i18n/context.tsx): Next strips the prefetch headers from requests the
+ * proxy sees, so here a visit and the router's background prefetch of the same
+ * homepage link look identical, and remembering both flipped the cookie.
+ */
+function remember(response: NextResponse, language: RouteLanguage) {
+  response.cookies.set("lang", language, {
+    maxAge: 60 * 60 * 24 * 365,
+    path: "/",
+    sameSite: "lax",
+  });
+  return response;
+}
 
 export function proxy(request: NextRequest) {
-  const localeSegment = request.nextUrl.pathname.split("/")[1];
-  const langCookie = request.cookies.get("lang")?.value;
-  const language =
-    localeSegment === "en"
-      ? "en"
-      : localeSegment === "ug"
-        ? "uy"
-        : langCookie === "en"
-          ? "en"
-          : "uy";
+  const { pathname } = request.nextUrl;
+  const [, first = "", ...rest] = pathname.split("/");
 
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-idirak-language", language);
+  if (first === "ug" || first === "en") {
+    const language: RouteLanguage = first === "en" ? "en" : "uy";
+    const subpath = rest.join("/");
+    if (!subpath) return NextResponse.next();
+    if (request.headers.get(INTERNAL_HEADER)) return NextResponse.next();
 
-  // A single-language page declares its own language on <html> without
-  // overriding the visitor's preference for the pages they open next. Always
-  // overwrite the header so a client cannot supply its own.
-  const fixedRoute = fixedLanguageRoute(request.nextUrl.pathname);
-  if (fixedRoute) {
-    requestHeaders.set("x-idirak-page-language", fixedRoute.language);
-  } else {
-    requestHeaders.delete("x-idirak-page-language");
+    // Next names a page's share image by its internal path, so those
+    // requests are served directly rather than bounced through a redirect.
+    if (/(^|\/)(opengraph-image|twitter-image)$/.test(subpath)) {
+      return NextResponse.next();
+    }
+
+    const url = request.nextUrl.clone();
+    url.pathname = `/${subpath}`;
+    return remember(NextResponse.redirect(url, 308), language);
   }
 
-  const response = NextResponse.next({
-    request: {
-      headers: requestHeaders,
-    },
-  });
+  const language: RouteLanguage =
+    fixedLanguageRoute(pathname)?.language ??
+    (request.cookies.get("lang")?.value === "en" ? "en" : "uy");
 
-  if (localeSegment === "en" || localeSegment === "ug") {
-    response.cookies.set("lang", language, {
-      maxAge: 60 * 60 * 24 * 365,
-      path: "/",
-      sameSite: "lax",
-    });
-  }
-
-  return response;
+  const url = request.nextUrl.clone();
+  url.pathname = `/${SEGMENT[language]}${pathname === "/" ? "" : pathname}`;
+  const headers = new Headers(request.headers);
+  headers.set(INTERNAL_HEADER, "1");
+  return NextResponse.rewrite(url, { request: { headers } });
 }
 
 export const config = {

@@ -24,7 +24,7 @@ test("Rocket has a unique education catalogue entry and bilingual copy", () => {
   assert.equal(new Set(catalogue.map((project) => project.url)).size, catalogue.length);
 });
 
-test("Rocket preview has real versioned bytes in both languages and accurate health totals", () => {
+test("Rocket preview has real versioned bytes independent of UI language and accurate health totals", () => {
   const manifest = JSON.parse(readFileSync(new URL("../public/project-health.json", import.meta.url)));
   const entry = manifest.projects.rocket;
   const bytes = readFileSync(new URL("../public" + entry.shot, import.meta.url));
@@ -32,9 +32,7 @@ test("Rocket preview has real versioned bytes in both languages and accurate hea
   assert.equal(entry.shotSourceUrl, "https://rocket.idirak.com/learn#anatomy");
   assert.equal(entry.shotVersion, createHash("sha256").update(bytes).digest("hex").slice(0, 12));
   assert.equal(bytes.readUInt16BE(0), 0xffd8);
-  for (const language of ["uy", "en"]) {
-    assert.equal(projectPreviewUrl(entry, language), "/shots/rocket.jpg?v=" + entry.shotVersion);
-  }
+  assert.equal(projectPreviewUrl(entry), "/shots/rocket.jpg?v=" + entry.shotVersion);
   assert.equal(manifest.total, readProjectCatalogue().length);
   assert.equal(manifest.healthy, Object.values(manifest.projects).filter((project) => project.ok).length);
 });

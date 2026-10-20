@@ -286,17 +286,35 @@
     linear-gradient(0deg, rgb(var(--n-8) / 0.74), transparent 24%);
 }
 
+/*
+  The scan line is drawn by ::before at the top of a box as tall as the
+  stage, and the box slides down with `transform`, which the compositor runs
+  on its own. Animating the line's `top` instead re-laid out and repainted the
+  stage every frame.
+*/
 .scanSweep,
 .videoScan {
   position: absolute;
   z-index: 3;
+  top: 0;
+  bottom: 0;
   left: 8%;
   right: 3%;
+  opacity: 0;
+  pointer-events: none;
+  animation: servicesScan 6.5s ease-in-out infinite;
+}
+
+.scanSweep::before,
+.videoScan::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgb(var(--accent-blue) / 0.76), transparent);
   box-shadow: 0 0 16px rgb(var(--accent-blue) / 0.42);
-  opacity: 0;
-  animation: servicesScan 6.5s ease-in-out infinite;
+  content: "";
 }
 
 .visionHud {
@@ -505,10 +523,17 @@
   transition: transform 700ms cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
+/*
+  `clip` rather than `hidden` here and on the mask: a hidden box is a scroll
+  container, and the wipe's layers slide past its edges, so Chrome recomputed
+  its scrollable area on the main thread every frame. `hidden` stays for
+  browsers without `clip`.
+*/
 .compareStage {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  overflow: clip;
 }
 
 .compareLayer {
@@ -520,24 +545,51 @@
   filter: saturate(0.5) contrast(0.9) blur(2px);
 }
 
+/*
+  The wipe runs on the compositor. The mask slides in from the left with
+  `transform` and clips what it holds, while .compareHold inside slides the
+  "after" image the opposite way by the same amount, so the picture stays
+  still and only the clipped edge moves. Animating `clip-path` (and the
+  divider's `left`)
+  repainted and re-laid out the card every frame. The divider is a box the
+  size of the stage that moves with the mask; ::before draws the line at its
+  right edge, where the mask ends.
+*/
 .compareAfterMask {
   position: absolute;
   inset: 0;
-  clip-path: inset(0 100% 0 0);
+  overflow: hidden;
+  overflow: clip;
+  transform: translateX(-100%);
   animation: servicesCompareWipe 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  will-change: clip-path;
 }
 
 .compareAfter {
   filter: saturate(1.08) contrast(1.06);
 }
 
+/* A wrapper, so the card's hover zoom on the image still applies. */
+.compareHold {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  animation: servicesCompareHold 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
 .compareDivider {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform: translateX(-100%);
+  animation: servicesCompareWipe 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  pointer-events: none;
+}
+
+.compareDivider::before {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
-  z-index: 5;
+  left: 100%;
   width: 3px;
   background: linear-gradient(
     180deg,
@@ -549,14 +601,13 @@
   box-shadow:
     0 0 18px rgb(var(--accent-blue) / 0.55),
     0 0 32px rgb(var(--accent-violet) / 0.35);
-  animation: servicesCompareDivider 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  pointer-events: none;
+  content: "";
 }
 
 .compareDivider::after {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: calc(100% + 1.5px);
   width: 1.7rem;
   height: 1.7rem;
   border: 1px solid rgb(var(--accent-blue) / 0.5);
@@ -896,7 +947,7 @@
 @keyframes servicesScan {
   0%,
   18% {
-    top: 12%;
+    transform: translateY(12%);
     opacity: 0;
   }
   28% {
@@ -907,7 +958,7 @@
   }
   82%,
   100% {
-    top: 88%;
+    transform: translateY(88%);
     opacity: 0;
   }
 }
@@ -915,30 +966,30 @@
 @keyframes servicesCompareWipe {
   0%,
   6% {
-    clip-path: inset(0 100% 0 0);
+    transform: translateX(-100%);
   }
   46%,
   54% {
-    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
   }
   94%,
   100% {
-    clip-path: inset(0 100% 0 0);
+    transform: translateX(-100%);
   }
 }
 
-@keyframes servicesCompareDivider {
+@keyframes servicesCompareHold {
   0%,
   6% {
-    left: 0%;
+    transform: translateX(100%);
   }
   46%,
   54% {
-    left: 100%;
+    transform: translateX(0);
   }
   94%,
   100% {
-    left: 0%;
+    transform: translateX(100%);
   }
 }
 
@@ -957,13 +1008,14 @@
     transition: none;
   }
 
-  .compareAfterMask {
-    animation: none !important;
-    clip-path: inset(0 45% 0 0);
-  }
-
+  .compareAfterMask,
   .compareDivider {
     animation: none !important;
-    left: 55%;
+    transform: translateX(-45%);
+  }
+
+  .compareHold {
+    animation: none !important;
+    transform: translateX(45%);
   }
 }

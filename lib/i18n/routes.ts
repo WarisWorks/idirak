@@ -1,12 +1,13 @@
 /**
- * Pages written in one language only, each paired with its translation.
+ * Pages written in one language only, paired with a translation when one exists.
  *
- * Every other route renders in the visitor's chosen language, so `<html lang>`
- * follows the `lang` cookie. These pages cannot: their body text is fixed, and
- * a crawler without a cookie would otherwise be told an English page is Uyghur
- * and right-to-left. The proxy, the root layout and the language switcher all
- * read this one table so the declared language, the hreflang pair and the
- * toggle's destination cannot disagree.
+ * Every other route renders in the visitor's chosen language: the proxy
+ * serves the prerendered variant (app/[locale]) that matches the `lang`
+ * cookie. These pages cannot: their body text is fixed, and a crawler without
+ * a cookie would otherwise be told an English page is Uyghur and
+ * right-to-left. The proxy and the language switcher both read this one table
+ * so the served language, the hreflang pair and the toggle's destination
+ * cannot disagree.
  *
  * Kept free of imports: the proxy runs on every request and must not pull the
  * project catalogue in with it.
@@ -26,7 +27,7 @@ export const LEARN_HUB_PATHS = Object.freeze({
 interface FixedLanguageRoute {
   language: RouteLanguage;
   /** The same page in the other language. */
-  counterpart: string;
+  counterpart?: string;
 }
 
 const FIXED_LANGUAGE_ROUTES: ReadonlyMap<string, FixedLanguageRoute> = new Map([
@@ -34,10 +35,19 @@ const FIXED_LANGUAGE_ROUTES: ReadonlyMap<string, FixedLanguageRoute> = new Map([
   [UYGHUR_AI_HUB_PATHS.uy, { language: "uy", counterpart: UYGHUR_AI_HUB_PATHS.en }],
   [LEARN_HUB_PATHS.en, { language: "en", counterpart: LEARN_HUB_PATHS.uy }],
   [LEARN_HUB_PATHS.uy, { language: "uy", counterpart: LEARN_HUB_PATHS.en }],
+  // The explanatory article is English; /about is a different page, not its translation.
+  ["/what-is-idirak", { language: "en" }],
 ]);
 
 export function fixedLanguageRoute(
   pathname: string,
 ): FixedLanguageRoute | undefined {
   return FIXED_LANGUAGE_ROUTES.get(pathname.replace(/\/+$/, "") || "/");
+}
+
+/** A standalone article has no translation: switch to the chosen site's homepage. */
+export function fixedLanguageDestination(pathname: string, language: RouteLanguage) {
+  const route = fixedLanguageRoute(pathname);
+  if (!route || language === route.language) return undefined;
+  return route.counterpart ?? (language === "uy" ? "/ug" : "/en");
 }

@@ -130,6 +130,50 @@ for (const locale of ["en", "ug"]) {
   assert.ok(result.links.includes(locale === "en" ? learnPaths.en : learnPaths.ug), `/${locale}: links to the learning hub`);
 }
 
+// Catch nested metadata replacement and the standalone English article's language.
+for (const path of ["/what-is-idirak", "/workspace", "/privacy", "/privacy/namaztime", "/privacy/aether-newtab"]) {
+  for (const language of [undefined, "uy", "en"]) {
+    const result = await page(path, language);
+    const field = (key) => result.meta.find(tag => tag.property === key || tag.name === key)?.content;
+    assert.equal(field("og:image"), `${origin}/og-image.png`, `${path}: raster Open Graph image`);
+    assert.equal(field("twitter:image"), field("og:image"), `${path}: Twitter image`);
+    assert.equal(field("twitter:title"), field("og:title"), `${path}: page-specific share title`);
+    assert.equal(field("twitter:description"), field("og:description"), `${path}: page-specific share description`);
+    assert.ok(!tags(result.html, "link").some(tag => tag.hreflang), `${path}: no invented translation URLs`);
+    if (path === "/what-is-idirak") {
+      assert.equal(tags(result.html, "html")[0].lang, "en", `${path}: English article language`);
+      assert.equal(tags(result.html, "html")[0].dir, "ltr", `${path}: English article direction`);
+    }
+  }
+}
+for (const [language, paths, prefix] of [["uy", ["/uyghurche-oginish", "/tools/31"], "/ug"], ["en", ["/learn-uyghur", "/tools/31"], ""]]) {
+  for (const path of paths) {
+    const result = await page(path, language);
+    for (const route of [prefix || "/", `${prefix}/alphabet`, `${prefix}/phrases`]) {
+      assert.ok(result.links.includes(`https://ogen.idirak.com${route}`), `${path}: Ogen learning link ${route}`);
+    }
+  }
+}
+for (const language of ["uy", "en"]) {
+  assert.ok((await page("/tools/100", language)).links.includes("https://lughet.idirak.com/browse"), "dictionary guide: visible browse link");
+}
+for (const [language, hub, destination] of [["uy", "/uyghurche-oginish", "https://oyun.idirak.com/ug/"], ["en", "/learn-uyghur", projects.find(project => project.id === 63).url]]) {
+  for (const path of [hub, "/tools/63"]) {
+    const result = await page(path, language);
+    const oyunLinks = new Set(result.links.filter(href => href.startsWith("https://oyun.idirak.com")));
+    assert.deepEqual([...oyunLinks], [destination], `${path}: Oyun follows the visitor's language`);
+  }
+}
+for (const path of ["/seo-missing-20261010", "/tools/999999", "/articles/seo-missing-20261010"]) {
+  const response = await fetch(new URL(path, base), { redirect: "manual" });
+  assert.equal(response.status, 404, `${path}: real HTTP 404`);
+}
+for (const [path, target] of [["/en/articles", "/articles"], ["/ug/articles", "/articles"], ["/en/articles/uyghur-ai-glossary", "/articles/uyghur-ai-glossary"], ["/ug/articles/uyghur-ai-glossary.html", "/articles/uyghur-ai-glossary"], ["/en/tools/31", "/tools/31"], ["/ug/tools/31", "/tools/31"], ["/what-is-idirak.html", "/what-is-idirak"], ["/tools/learn-uyghur", "/tools/31"]]) {
+  const response = await fetch(new URL(path, base), { redirect: "manual" });
+  assert.equal(response.status, 308, `${path}: permanent legacy redirect`);
+  assert.equal(new URL(response.headers.get("location"), base).pathname, target, `${path}: preserved redirect destination`);
+}
+
 const index = await page("/tools");
 checkToolLinks(index, projects, "/tools");
 assert.ok(index.meta.some((tag) => tag.property === "og:image" && tag.content.endsWith(".png")), "tools index needs a raster share image");
@@ -162,7 +206,7 @@ for (const id of [7, 79, 94, 95, 96, 97]) {
 }
 
 // Every tool with a bilingual guide: the featured directory tools and the games.
-for (const id of [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 34, 35, 36, 37, 38, 40, 41, 45, 46, 48, 49, 50, 51, 52, 53, 58, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 87, 88, 89, 90, 92, 94, 95, 96, 97, 98]) {
+for (const id of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 45, 46, 48, 49, 50, 51, 52, 53, 58, 59, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 94, 95, 96, 97, 98, 99, 100]) {
   for (const language of ["uy", "en"]) {
     const result = await page(`/tools/${id}`, language);
     const faqs = result.jsonLd.filter((node) => node["@type"] === "FAQPage");
@@ -179,4 +223,4 @@ for (const id of [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15, 18, 19, 21, 22, 23, 24
 
 await page("/articles");
 for (const article of articleIndex) await page(`/articles/${article.id}`);
-console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, 74 bilingual tool guides, ${articleIndex.length} articles, robots, and sitemap (${sitemapUrls.length} URLs).`);
+console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, 85 bilingual tool guides, ${articleIndex.length} articles, robots, and sitemap (${sitemapUrls.length} URLs).`);

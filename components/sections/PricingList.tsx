@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { getProjectShot } from "@/lib/project-health";
 import { projectRegistry } from "@/lib/project-registry";
 import { useLanguage } from "@/lib/i18n/context";
@@ -60,7 +60,7 @@ export default function PricingList() {
     <div className={styles.cardGrid}>
       {coreProjects.map(({ project, purpose, description }) => {
         const Icon = project.icon;
-        const shot = getProjectShot(project.slug, language);
+        const shot = getProjectShot(project.slug);
 
         return (
           <a

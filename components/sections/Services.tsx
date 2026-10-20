@@ -5,9 +5,9 @@ import {
   Bot,
   CircuitBoard,
   ScanLine,
-  Sparkles,
   WandSparkles,
 } from "lucide-react";
+import { Sparkles } from "@/components/ui/SpriteIcon";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
 import Generating from "@/components/ui/Generating";
@@ -195,13 +195,15 @@ const Services: React.FC = () => {
                     sizes="(min-width: 1024px) 50vw, 100vw"
                   />
                   <div className={styles.compareAfterMask}>
-                    <Image
-                      src={serviceAfter}
-                      fill
-                      className={`${styles.compareLayer} ${styles.compareAfter}`}
-                      alt={copy.afterAlt}
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                    />
+                    <div className={styles.compareHold}>
+                      <Image
+                        src={serviceAfter}
+                        fill
+                        className={`${styles.compareLayer} ${styles.compareAfter}`}
+                        alt={copy.afterAlt}
+                        sizes="(min-width: 1024px) 50vw, 100vw"
+                      />
+                    </div>
                   </div>
                   <span aria-hidden="true" className={styles.compareDivider} />
                   <span

@@ -1029,6 +1029,21 @@
 .sparkOne { bottom: 24%; left: 25%; transform: rotate(20deg); }
 .sparkTwo { top: 24%; right: 36%; transform: rotate(45deg); }
 
+/*
+  Each card's pieces float out of step with the next card's (the
+  --float-delay stagger), and with that many separate phases Chrome restyles
+  them on the main thread every frame: almost half of a mid-range phone's main
+  thread while the grid is on screen. Phones and tablets hold the first frame;
+  desktop-class devices keep the float (see the same rule in app/globals.css).
+*/
+@media not all and (hover: hover) and (pointer: fine) {
+  .collectibleCoin,
+  .voxelCube,
+  .floatingKeycap {
+    animation-play-state: paused;
+  }
+}
+
 @keyframes coinFloat {
   0%, 100% { transform: translateY(0) rotate(-20deg) rotateY(-20deg); }
   50% { transform: translateY(-9px) rotate(-8deg) rotateY(18deg); }

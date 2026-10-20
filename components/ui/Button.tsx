@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 
 interface ButtonProps {
   className?: string;

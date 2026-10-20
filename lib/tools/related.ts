@@ -39,7 +39,7 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
     // low-resource article is about.
     85: ["uyghur-nlp-low-resource"],
     27: ["uyghur-nlp-low-resource", "openai-chatgpt", "google-gemini", "uyghur-prompting"],
-    28: ["openai-chatgpt", "anthropic-claude", "ai-models-2026-comparison", "how-a-language-model-answers"],
+    28: ["openai-chatgpt", "anthropic-claude", "ai-models-2026-comparison", "how-a-language-model-answers", "reasoning-models-chain-of-thought", "context-window", "ai-hallucinations"],
     49: ["ocr-text-recognition", "object-detection"],
     50: ["speech-ai-asr-tts", "ai-encyclopedia"],
     // Adapting a speech model to Uyghur audio is a fine-tuning problem.
@@ -57,8 +57,9 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
       "ai-models-2026-comparison",
       "how-a-language-model-answers",
     ],
-    71: ["ai-agents", "mcp-model-context-protocol", "langchain", "llm-wiki"],
+    71: ["ai-agents", "build-your-own-agent", "mcp-model-context-protocol", "langchain", "llm-wiki"],
     81: ["vibe-coding", "hosting-platforms"],
+    101: ["putuk-uyghur-workspace"],
   });
 
 /**
