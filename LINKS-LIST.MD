@@ -55,7 +55,7 @@ All 98 websites from the tools catalogue, including games, in catalogue source o
 | 43 | Children | بالىلار | <https://sheir.idirak.com/> |
 | 44 | Power QR | Power QR | <https://qr.idirak.com/> |
 | 45 | Uyghur Words for Kids | سۆزلۈكلەر | <https://sozluk.idirak.com/> |
-| 46 | Kitaphumar | كىتابخۇمار | <https://kitaphumar.idirak.com/> |
+| 46 | Kitaphumar | كىتابخۇمار | <https://kitabhumar.idirak.com/> |
 | 47 | Ramadan Assistant | رامىزان ياردەمچىسى | <https://ramizan.idirak.com/> |
 | 48 | Paint | بوياش | <https://boyash.idirak.com/> |
 | 49 | Design | لايىھە | <https://design.idirak.com/> |

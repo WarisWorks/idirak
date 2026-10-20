@@ -608,7 +608,7 @@ export const tools: Tool[] = [
     id: 37,
     name: { uy: "كىتابخۇمار", en: "Kitaphumar" },
     description: { uy: "ئۇيغۇرچە كىتاب مەزمۇنلىرىغا قىزىققانلار ئۈچۈن", en: "Resources for Uyghur book lovers." },
-    url: "https://kitaphumar.idirak.com/",
+    url: "https://kitabhumar.idirak.com/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },
