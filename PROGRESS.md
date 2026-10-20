@@ -1512,3 +1512,11 @@ Resolve the article URL's HTTP 404 and retry Google Search Console indexing afte
 
 **Next**
 - Check Search Console after Google processes the queued URL. Do not resubmit repeatedly; the confirmation notes that repeated submissions do not change queue priority.
+
+
+### 2026-10-20 — Resolve PR #98 conflicts with current main
+
+- Updated the Atlas AI repair branch with current main, preserving newer articles, catalogue entries, domains and progress notes.
+- Retained main's regenerated llms.txt and bilingual hub fix; removed the obsolete commented Atlas article mapping.
+- Kept the hub catalogue-membership regression test. Targeted membership and generated-catalogue checks pass; hosted preview checks remain the release gate.
+- PR #98 remains open for explicit merge approval.
