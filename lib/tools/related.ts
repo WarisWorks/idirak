@@ -44,10 +44,11 @@ export const toolArticleLinks: Readonly<Record<number, readonly string[]>> =
     50: ["speech-ai-asr-tts", "ai-encyclopedia"],
     // Adapting a speech model to Uyghur audio is a fine-tuning problem.
     51: ["speech-ai-asr-tts", "fine-tuning"],
-    52: ["speech-ai-asr-tts"],
+    // Synthetic speech is also what voice-clone scams are made of.
+    52: ["speech-ai-asr-tts", "ai-deepfakes"],
     // A speed test is what a reader reaches for while reading about VPNs.
     53: ["vpn-virtual-private-network"],
-    60: ["ai-image-video-generation", "prompt-engineering"],
+    60: ["ai-image-video-generation", "prompt-engineering", "ai-deepfakes"],
     68: ["ocr-text-recognition", "object-detection", "detection-models-yolo"],
     70: [
       "uyghur-nlp-low-resource",
