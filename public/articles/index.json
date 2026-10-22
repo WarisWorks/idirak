@@ -1,5 +1,34 @@
 [
   {
+    "id": "ai-deepfakes",
+    "title": {
+      "uy": "Deepfake — ساختا رەسىم، ۋىدېيو ۋە ئاۋازنى قانداق تونۇيمىز؟",
+      "en": "Deepfakes — How to Spot Fake Images, Video and Voices"
+    },
+    "description": {
+      "uy": "Deepfake نېمە، ئاۋاز كۆچۈرۈش ئالدامچىلىقى قانداق ئىشلەيدۇ، ۋە C2PA، SynthID ھەم ئاددىي تەكشۈرۈش بىلەن ئۆزىڭىزنى قانداق قوغدايسىز.",
+      "en": "What deepfakes are, how voice-clone and video-call scams work, why spotting them by eye fails, and how C2PA, SynthID and simple verification habits help — with FTC and NIST sources."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "shield",
+    "date": "2026-10-22",
+    "image": "/articles/images/ai-deepfakes-art.webp",
+    "keywords": [
+      "deepfake",
+      "ساختا ۋىدېيو",
+      "ئاۋاز كۆچۈرۈش",
+      "voice cloning",
+      "C2PA",
+      "Content Credentials",
+      "SynthID",
+      "ئالدامچىلىق",
+      "سۈنئىي ئىدراك"
+    ]
+  },
+  {
     "id": "ai-hallucinations",
     "title": {
       "uy": "ئويدۇرما جاۋاب — نېمىشقا AI يالغان دەيدۇ؟",
