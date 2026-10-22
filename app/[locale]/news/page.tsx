@@ -8,8 +8,9 @@ import {
   pageSocialMetadata,
   serializeJsonLd,
 } from "@/lib/seo";
-import { NEWS_PATH, getNewsPosts } from "@/lib/news";
-import { CategoryTag, NewsDate, newsPostPath } from "./NewsParts";
+import { NEWS_PATH, getNewsPosts, toNewsCard } from "@/lib/news";
+import { newsPostPath } from "./NewsParts";
+import NewsIndex from "./NewsIndex";
 
 const TITLE = "ئۇچۇر تېخنىكىسى خەۋەرلىرى | IT News";
 const DESCRIPTION =
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 
 export default function NewsIndexPage() {
   const posts = getNewsPosts();
+  const cards = posts.map(toNewsCard);
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
@@ -55,44 +57,60 @@ export default function NewsIndexPage() {
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
         <main dir="rtl" lang="ug" className="font-uyghur">
-          <section className="container mx-auto max-w-4xl px-5 py-14 md:py-20">
-            <p className="mb-3 text-xs font-code uppercase tracking-tagline text-color-1" dir="ltr">
-              IT News
-            </p>
-            <h1 className="font-uyghur text-3xl font-semibold leading-[1.6] text-n-1 md:text-5xl">
-              ئۇچۇر تېخنىكىسى خەۋەرلىرى
-            </h1>
-            <p className="mt-5 max-w-2xl font-uyghur text-lg leading-[2] text-n-3">
-              سۈنئىي ئىدراك، پروگرامما، يېڭى مودېللار ۋە تور بىخەتەرلىكى ساھەسىدىكى
-              مۇھىم خەۋەرلەر — ھەر كۈنى ئۇيغۇرچە، ئىشەنچلىك مەنبەلەر بىلەن.
-            </p>
-
-            {posts.length === 0 ? (
-              <p className="mt-12 text-n-3">تېخى خەۋەر يوق.</p>
-            ) : (
-              <ol className="mt-12 space-y-5">
-                {posts.map((post) => (
-                  <li key={post.slug}>
-                    <article className="group relative rounded-2xl border border-n-1/10 bg-n-7/40 p-6 transition-colors hover:border-color-1/40 md:p-8">
-                      <div className="mb-4 flex flex-wrap items-center gap-3">
-                        <CategoryTag category={post.category} />
-                        <NewsDate date={post.date} />
-                      </div>
-                      <h2 className="font-uyghur text-xl font-semibold leading-[1.8] text-n-1 md:text-2xl">
-                        <Link
-                          href={newsPostPath(post.slug)}
-                          className="after:absolute after:inset-0 group-hover:text-color-1"
-                        >
-                          {post.title}
-                        </Link>
-                      </h2>
-                      <p className="mt-3 font-uyghur leading-[2] text-n-3">{post.summary}</p>
-                    </article>
+          <div className="relative">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(60%_100%_at_70%_0%,rgb(var(--accent-violet)/0.16),transparent_70%)]"
+            />
+            <section className="container relative mx-auto max-w-5xl px-5 pb-20 pt-10 md:pt-16">
+              <nav aria-label="Breadcrumb" className="mb-8 font-uyghur text-sm text-n-4">
+                <ol className="flex flex-wrap items-center gap-2">
+                  <li>
+                    <Link href="/" className="hover:text-color-1">
+                      باش بەت
+                    </Link>
                   </li>
-                ))}
-              </ol>
-            )}
-          </section>
+                  <li aria-hidden>‹</li>
+                  <li aria-current="page" className="text-n-2">
+                    خەۋەرلەر
+                  </li>
+                </ol>
+              </nav>
+
+              <header className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p
+                    className="mb-3 font-code text-xs uppercase tracking-tagline text-color-1"
+                    dir="ltr"
+                  >
+                    Idirak · IT News
+                  </p>
+                  <h1 className="font-uyghur text-[2.1rem] font-semibold leading-[1.5] text-n-1 md:text-5xl">
+                    ئۇچۇر تېخنىكىسى خەۋەرلىرى
+                  </h1>
+                  <p className="mt-4 max-w-2xl font-uyghur text-lg leading-[2] text-n-3">
+                    سۈنئىي ئىدراك، پروگرامما، يېڭى مودېللار ۋە تور بىخەتەرلىكى ساھەسىدىكى
+                    مۇھىم خەۋەرلەر — ھەر كۈنى ئۇيغۇرچە، ئىشەنچلىك مەنبەلەر بىلەن.
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-6 font-uyghur text-sm text-n-3">
+                  <span>
+                    <span dir="ltr" className="block font-code text-2xl text-n-1">
+                      {posts.length}
+                    </span>
+                    خەۋەر
+                  </span>
+                  <span className="h-10 w-px bg-n-1/10" aria-hidden />
+                  <span>
+                    <span className="block font-uyghur text-2xl text-n-1">ھەر كۈنى</span>
+                    يېڭىلىنىدۇ
+                  </span>
+                </div>
+              </header>
+
+              <NewsIndex posts={cards} />
+            </section>
+          </div>
         </main>
         <Footer />
       </div>

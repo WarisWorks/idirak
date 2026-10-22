@@ -6,7 +6,7 @@ import {
   parseNewsBody,
   type NewsCategory,
   type NewsInline,
-} from "@/lib/news";
+} from "@/lib/news-meta";
 
 const CATEGORY_STYLES: Record<NewsCategory, string> = {
   ai: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:border-sky-400/25 dark:bg-sky-400/10 dark:text-sky-200",
@@ -79,15 +79,22 @@ function Inline({ parts }: { parts: NewsInline[] }) {
 }
 
 export function NewsBody({ body }: { body: string }) {
+  const blocks = parseNewsBody(body);
+  // Same numbering as newsHeadings(), which builds the table of contents.
+  const headingIds = new Map<number, string>();
+  blocks.forEach((block, index) => {
+    if (block.type === "heading") headingIds.set(index, `section-${headingIds.size + 1}`);
+  });
   return (
-    <div className="space-y-5 font-uyghur text-lg leading-[2.1] text-n-2">
-      {parseNewsBody(body).map((block, index) => {
+    <div className="news-prose space-y-6 font-uyghur text-[1.075rem] leading-[2.15] text-n-2 md:text-lg">
+      {blocks.map((block, index) => {
         if (block.type === "heading") {
           const Tag = block.level === 2 ? "h2" : "h3";
           return (
             <Tag
               key={index}
-              className={`pt-4 font-uyghur font-semibold text-n-1 ${block.level === 2 ? "text-2xl" : "text-xl"}`}
+              id={headingIds.get(index)}
+              className={`scroll-mt-28 pt-6 font-uyghur font-semibold leading-[1.7] text-n-1 ${block.level === 2 ? "text-[1.6rem]" : "text-xl"}`}
             >
               <Inline parts={block.inline} />
             </Tag>
@@ -98,7 +105,7 @@ export function NewsBody({ body }: { body: string }) {
           return (
             <List
               key={index}
-              className={`space-y-2 ps-6 ${block.ordered ? "list-decimal" : "list-disc"}`}
+              className={`space-y-3 ps-6 marker:text-color-1 ${block.ordered ? "list-decimal" : "list-disc"}`}
             >
               {block.items.map((item, itemIndex) => (
                 <li key={itemIndex}>
@@ -115,6 +122,45 @@ export function NewsBody({ body }: { body: string }) {
         );
       })}
     </div>
+  );
+}
+
+export function ReadingTime({ minutes }: { minutes: number }) {
+  return (
+    <span className="font-uyghur text-sm text-n-3">
+      {minutes} مىنۇتلۇق ئوقۇش
+    </span>
+  );
+}
+
+export function MetaDot() {
+  return <span aria-hidden className="h-1 w-1 rounded-full bg-n-4" />;
+}
+
+export function TableOfContents({
+  headings,
+}: {
+  headings: { id: string; level: 2 | 3; text: string }[];
+}) {
+  if (headings.length < 2) return null;
+  return (
+    <nav aria-labelledby="news-toc" className="rounded-2xl border border-n-1/10 bg-n-7/40 p-5">
+      <h2 id="news-toc" className="font-uyghur text-sm font-semibold text-n-1">
+        مەزمۇن تىزىملىكى
+      </h2>
+      <ol className="mt-3 space-y-1.5">
+        {headings.map((heading) => (
+          <li key={heading.id} className={heading.level === 3 ? "ps-4" : ""}>
+            <a
+              href={`#${heading.id}`}
+              className="block rounded-lg px-2 py-1.5 font-uyghur text-sm leading-relaxed text-n-3 transition-colors hover:bg-n-1/5 hover:text-color-1"
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 

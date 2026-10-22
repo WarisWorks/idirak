@@ -2,10 +2,29 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { loadTypeScript } from "./lib/load-typescript.mjs";
+import os from "node:os";
+import { pathToFileURL } from "node:url";
+import ts from "typescript";
 
-// lib/news.ts resolves content/news from the working directory, as the build does.
-const news = await loadTypeScript(new URL("../lib/news.ts", import.meta.url));
+// lib/news.ts imports ./news-meta, which a data: URL module cannot resolve, so
+// both are transpiled into a temporary folder side by side. lib/news.ts
+// resolves content/news from the working directory, as the build does.
+async function loadNews() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "idirak-news-"));
+  for (const name of ["news-meta", "news"]) {
+    const source = fs.readFileSync(new URL(`../lib/${name}.ts`, import.meta.url), "utf8");
+    const { outputText } = ts.transpileModule(source, {
+      compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+    });
+    fs.writeFileSync(
+      path.join(dir, `${name}.mjs`),
+      outputText.replace(/from "\.\/news-meta"/g, 'from "./news-meta.mjs"'),
+    );
+  }
+  return import(pathToFileURL(path.join(dir, "news.mjs")).href);
+}
+
+const news = await loadNews();
 const NEWS_DIR = path.join(process.cwd(), "content", "news");
 
 test("every news file is named YYYY-MM-DD-slug.md and parses", () => {
@@ -51,4 +70,17 @@ test("the body parser handles the documented Markdown subset", () => {
   assert.equal(blocks[3].ordered, false);
   assert.equal(blocks[4].ordered, true);
   assert.equal(news.formatUyghurDate("2026-10-22"), "2026-يىلى 10-ئاينىڭ 22-كۈنى");
+  assert.deepEqual(
+    news.newsHeadings("Intro.\n\n## One\n\nText\n\n### Two").map((h) => h.id),
+    ["section-1", "section-2"],
+  );
+});
+
+test("index cards carry a preview and a reading time", () => {
+  for (const post of news.getNewsPosts()) {
+    const card = news.toNewsCard(post);
+    assert.ok(card.preview.length > 40, `${post.slug}: preview`);
+    assert.ok(card.minutes >= 1);
+    assert.equal("body" in card, false);
+  }
 });

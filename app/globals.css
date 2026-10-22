@@ -2706,3 +2706,23 @@ html.dark .v2-path-stage {
 .v2-announcement:focus-visible {
   border-color: rgb(var(--accent-gold) / 0.65);
 }
+
+/* News quick preview (app/[locale]/news/NewsIndex.tsx). */
+@keyframes news-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.news-preview-in {
+  animation: news-preview-in 0.18s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-preview-in {
+    animation: none;
+  }
+}

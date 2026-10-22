@@ -1,5 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { NEWS_CATEGORIES, parseNewsBody, type NewsCategory } from "./news-meta";
+
+export * from "./news-meta";
 
 /**
  * Uyghur IT news (/news).
@@ -14,16 +17,6 @@ import path from "node:path";
  */
 
 export const NEWS_DIR = path.join(process.cwd(), "content", "news");
-export const NEWS_PATH = "/news";
-
-export const NEWS_CATEGORIES = {
-  ai: { uy: "AI", en: "AI" },
-  programming: { uy: "پروگرامما", en: "Programming" },
-  models: { uy: "يېڭى مودېل", en: "New models" },
-  security: { uy: "بىخەتەرلىك", en: "Security" },
-} as const;
-
-export type NewsCategory = keyof typeof NEWS_CATEGORIES;
 
 export interface NewsPost {
   slug: string;
@@ -139,83 +132,51 @@ export function getNewsPost(slug: string): NewsPost | undefined {
   return getNewsPosts().find((post) => post.slug === slug);
 }
 
-/** "2026-10-22" → "2026-يىلى 10-ئاينىڭ 22-كۈنى" */
-export function formatUyghurDate(date: string) {
-  const [year, month, day] = date.split("-").map(Number);
-  return `${year}-يىلى ${month}-ئاينىڭ ${day}-كۈنى`;
+/** Minutes to read the body at ~180 words a minute, never less than one. */
+export function readingMinutes(body: string) {
+  const words = newsPlainTextOf(body).split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 180));
 }
 
-export type NewsInline =
-  | { type: "text"; text: string }
-  | { type: "strong"; text: string }
-  | { type: "code"; text: string }
-  | { type: "link"; text: string; href: string };
-
-export type NewsBlock =
-  | { type: "heading"; level: 2 | 3; inline: NewsInline[] }
-  | { type: "paragraph"; inline: NewsInline[] }
-  | { type: "list"; ordered: boolean; items: NewsInline[][] };
-
-export function parseInline(text: string): NewsInline[] {
-  const out: NewsInline[] = [];
-  const pattern = /(\*\*([^*]+)\*\*)|(`([^`]+)`)|(\[([^\]]+)\]\((https?:\/\/[^)\s]+)\))/g;
-  let last = 0;
-  for (const match of text.matchAll(pattern)) {
-    const index = match.index ?? 0;
-    if (index > last) out.push({ type: "text", text: text.slice(last, index) });
-    if (match[2]) out.push({ type: "strong", text: match[2] });
-    else if (match[4]) out.push({ type: "code", text: match[4] });
-    else out.push({ type: "link", text: match[6], href: match[7] });
-    last = index + match[0].length;
-  }
-  if (last < text.length) out.push({ type: "text", text: text.slice(last) });
-  return out;
-}
-
-/** Paragraphs, ## / ### headings, and - or 1. lists. */
-export function parseNewsBody(body: string): NewsBlock[] {
-  const blocks: NewsBlock[] = [];
-  for (const chunk of body.split(/\r?\n\s*\r?\n/)) {
-    const lines = chunk.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-    if (!lines.length) continue;
-
-    // A heading may sit directly above its paragraph without a blank line.
-    let heading = lines[0]?.match(/^#{2,3}\s+(.+)$/);
-    while (heading) {
-      blocks.push({
-        type: "heading",
-        level: lines[0].startsWith("###") ? 3 : 2,
-        inline: parseInline(heading[1]),
-      });
-      lines.shift();
-      heading = lines[0]?.match(/^#{2,3}\s+(.+)$/);
-    }
-    if (!lines.length) continue;
-
-    if (lines.every((line) => /^[-*]\s+/.test(line))) {
-      blocks.push({
-        type: "list",
-        ordered: false,
-        items: lines.map((line) => parseInline(line.replace(/^[-*]\s+/, ""))),
-      });
-      continue;
-    }
-
-    if (lines.every((line) => /^\d+[.)]\s+/.test(line))) {
-      blocks.push({
-        type: "list",
-        ordered: true,
-        items: lines.map((line) => parseInline(line.replace(/^\d+[.)]\s+/, ""))),
-      });
-      continue;
-    }
-
-    blocks.push({ type: "paragraph", inline: parseInline(lines.join(" ")) });
-  }
-  return blocks;
-}
-
-/** Plain text of the body, for word counts and search. */
-export function newsPlainText(body: string) {
+function newsPlainTextOf(body: string) {
   return body.replace(/[#*`]/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
+/** The first paragraph of the body as plain text, for previews. */
+export function firstParagraph(body: string) {
+  const block = parseNewsBody(body).find((item) => item.type === "paragraph");
+  if (!block || block.type !== "paragraph") return "";
+  return block.inline.map((part) => part.text).join("");
+}
+
+/** What the index needs per post: no body, so the page payload stays small. */
+export interface NewsCard {
+  slug: string;
+  title: string;
+  date: string;
+  category: NewsCategory;
+  summary: string;
+  preview: string;
+  minutes: number;
+}
+
+export function toNewsCard(post: NewsPost): NewsCard {
+  return {
+    slug: post.slug,
+    title: post.title,
+    date: post.date,
+    category: post.category,
+    summary: post.summary,
+    preview: firstParagraph(post.body),
+    minutes: readingMinutes(post.body),
+  };
+}
+
+/** Same category first, then the newest of the rest. */
+export function relatedNewsPosts(post: NewsPost, limit = 3): NewsPost[] {
+  const others = getNewsPosts().filter((item) => item.slug !== post.slug);
+  return [
+    ...others.filter((item) => item.category === post.category),
+    ...others.filter((item) => item.category !== post.category),
+  ].slice(0, limit);
 }
