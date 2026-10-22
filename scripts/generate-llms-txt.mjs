@@ -80,6 +80,7 @@ const MAIN_PAGES = [
   ["Learn Uyghur", "/learn-uyghur", "English guide for families and learners: a four-step path from games to conversation, learning tools by age, parent tips and FAQ"],
   ["ئۇيغۇرچە ئۆگىنىش (Learn Uyghur in Uyghur)", "/uyghurche-oginish", "The same learning guide written in Uyghur"],
   ["Articles", "/articles", "Technical articles and educational content in Uyghur"],
+  ["IT News (Uyghur)", "/news", "Daily news in Uyghur about AI, programming, new AI models and security, each post citing its sources"],
   ["Tool categories", "/tools/category", "Every tool grouped by category"],
 ];
 

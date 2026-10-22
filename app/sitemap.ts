@@ -8,6 +8,7 @@ import {
 } from "@/lib/categories";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 import { LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
+import { NEWS_PATH, getNewsPosts } from "@/lib/news";
 
 interface ArticleSitemapData {
   id: string;
@@ -119,6 +120,11 @@ const mainPages: MetadataRoute.Sitemap = [
     priority: 0.8,
   },
   {
+    url: siteUrl(NEWS_PATH),
+    changeFrequency: "daily",
+    priority: 0.8,
+  },
+  {
     url: siteUrl(TOOLS_INDEX_PATH),
     changeFrequency: "weekly",
     priority: 0.9,
@@ -146,6 +152,14 @@ const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
   priority: 0.7,
 }));
 
+// One entry per file in content/news; adding a post adds its URL here.
+const newsPages: MetadataRoute.Sitemap = getNewsPosts().map((post) => ({
+  url: siteUrl(`${NEWS_PATH}/${post.slug}`),
+  lastModified: post.date,
+  changeFrequency: "monthly",
+  priority: 0.6,
+}));
+
 const projectDirectoryPages: MetadataRoute.Sitemap = projectRegistry
   .filter(
     (project) =>
@@ -162,6 +176,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...mainPages,
     ...categoryPages,
     ...articlePages,
+    ...newsPages,
     ...projectDirectoryPages,
   ];
 }

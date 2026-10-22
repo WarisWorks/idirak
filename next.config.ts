@@ -183,6 +183,14 @@ const nextConfig: NextConfig = {
   // Standalone output for Netlify
   output: "standalone",
 
+  // News posts are read from content/news at build time; ship them with the
+  // server bundle too so an on-demand render can read them.
+  outputFileTracingIncludes: {
+    "/\\[locale\\]/news": ["./content/news/**/*.md"],
+    "/\\[locale\\]/news/\\[slug\\]": ["./content/news/**/*.md"],
+    "/sitemap.xml": ["./content/news/**/*.md"],
+  },
+
   // Allow local dev access via 127.0.0.1 (in addition to localhost)
   allowedDevOrigins: ["127.0.0.1"],
 

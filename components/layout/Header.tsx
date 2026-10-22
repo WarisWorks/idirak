@@ -31,6 +31,7 @@ const navigation = {
     { title: "ئاچقۇچىلار", url: "#ecosystem" },
     { title: "تەتقىقات", url: "#research" },
     { title: "ماقالىلەر", url: "/articles" },
+    { title: "خەۋەرلەر", url: "/news" },
     { title: "جەمئىيەت", url: "#community" },
   ],
   en: [
@@ -43,6 +44,7 @@ const navigation = {
     { title: "Developers", url: "#ecosystem" },
     { title: "Research", url: "#research" },
     { title: "Blog", url: "/articles" },
+    { title: "News", url: "/news" },
     { title: "Community", url: "#community" },
   ],
 };
@@ -162,7 +164,7 @@ export default function Header() {
               <Link
                 key={item.url}
                 href={hrefFor(item.url)}
-                className={`v2-nav-link ${["/workspace", "#products", "/tools/category/games", "#learn", "/articles"].includes(item.url) ? "" : "v2-nav-secondary"}`}
+                className={`v2-nav-link ${["/workspace", "#products", "/tools/category/games", "#learn", "/articles", "/news"].includes(item.url) ? "" : "v2-nav-secondary"}`}
               >
                 {item.title}
               </Link>
