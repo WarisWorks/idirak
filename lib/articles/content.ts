@@ -14272,7 +14272,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   "google-gemini": [
     {
       "type": "paragraph",
-      "text": "// MULTIMODAL · NATIVE · EFFICIENT"
+      "text": "// MULTIMODAL · AGENTIC · LONG CONTEXT"
     },
     {
       "type": "heading",
@@ -14281,33 +14281,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "گۈگىلنىڭ يېڭى نەسىل AI مودېل ئائىلىسى",
+      "text": "گۈگىلنىڭ multimodal AI مودېل ئائىلىسى — 2026-يىلى ئۆكتەبىر ھالىتى",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Gemini بولسا Google DeepMind تەرىپىدىن قۇرۇلغان multimodal AI مودېل ئائىلىسى. تېكىست، رەسىم، ۋىدىيو ۋە كودنى native ھالدا چۈشىنىدۇ. Ultra، Pro ۋە Flash ۋارىيانتلىرى بار. بۇ ماقالىدە Gemini نىڭ قابىلىيەتلىرى، API ئىشلىتىش ۋە ئەمەلىي قوللىنىشلىرى بار."
+      "text": "Gemini — Google DeepMind ياسىغان multimodal AI مودېل ئائىلىسى. ئۇ تېكىست، رەسىم، ۋىدېيو، ئاۋاز، PDF ۋە كودنى بىرلا مودېلدا چۈشىنىدۇ. 2026-يىلى 13-ئۆكتەبىر Google ئەڭ كۈچلۈك يېڭى مودېلى Gemini 4 Argon نى ئېلان قىلدى. بۇ ماقالە 2026-يىلى 23-ئۆكتەبىر يېڭىلاندى: ھازىرقى مودېللار، توختىتىلغان كونا مودېللار، يېڭى Interactions API ۋە ئەمەلىي ئىشلىتىش ئۇسۇللىرى بار."
     },
     {
       "type": "paragraph",
-      "text": "01 — Gemini نېمە 02 — مودېللار 03 — Multimodal 04 — API 05 — Vertex AI 06 — ئىشلىتىش 07 — مۇقايىسە"
-    },
-    {
-      "type": "heading",
-      "text": "gemini-models",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "ئەڭ كۈچلۈك، مۇرەككەپ مەسىلىلەر"
-    },
-    {
-      "type": "paragraph",
-      "text": "تەڭپۇڭلۇق، كۆپ خىل ۋەزىپە"
-    },
-    {
-      "type": "paragraph",
-      "text": "تېز، ئۈنۈملۈك، ئارزان"
+      "text": "01 — Gemini نېمە 02 — ھازىرقى مودېللار 03 — كونا مودېللار 04 — Multimodal 05 — API 06 — Google Cloud 07 — ئىشلىتىش 08 — تاللاش"
     },
     {
       "type": "heading",
@@ -14316,106 +14299,213 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Google DeepMind نىڭ يېڭى نەسىل multimodal AI مودېلى"
+      "text": "Google DeepMind نىڭ multimodal AI مودېل ئائىلىسى"
     },
     {
       "type": "paragraph",
-      "text": "Gemini — Google DeepMind تەرىپىدىن 2023-يىلى دېكابىردا ئېلان قىلىنغان AI مودېل ئائىلىسى. ئەڭ چوڭ ئالاھىدىلىكى شۇكى، ئۇ باشتىنلا multimodal قىلىپ قۇرۇلغان — تېكىست، رەسىم، ۋىدىيو، ئاۋاز ۋە كودنى بىرلىكتە native ھالدا بىر تەرەپ قىلالايدۇ. ئىلگىرىكى مودېللاردەك ئايرىم-ئايرىم encoder نى بىرىكتۈرگەن ئەمەس."
+      "text": "Gemini — Google DeepMind تەرىپىدىن 2023-يىلى دېكابىردا ئېلان قىلىنغان AI مودېل ئائىلىسى. ئەڭ چوڭ ئالاھىدىلىكى شۇكى، ئۇ باشتىنلا multimodal قىلىپ قۇرۇلغان — تېكىست، رەسىم، ۋىدېيو، ئاۋاز ۋە كودنى بىرلىكتە native ھالدا بىر تەرەپ قىلالايدۇ. ئىلگىرىكى مودېللاردەك ئايرىم-ئايرىم encoder نى بىرىكتۈرگەن ئەمەس. شۇندىن بۇيان Google ھەر بىر نەچچە ئايدا يېڭى نەشر چىقىرىپ كەلدى؛ ھازىر Gemini 4 ئەۋلادى باشلاندى."
     },
     {
       "type": "heading",
-      "text": "ئىلگىرىكى يول",
-      "level": 2
-    },
-    {
-      "type": "heading",
-      "text": "Gemini يولى",
-      "level": 2
-    },
-    {
-      "type": "heading",
-      "text": "ئەۋزەللىكى",
-      "level": 2
-    },
-    {
-      "type": "heading",
-      "text": "Gemini مودېل ئائىلىسى",
+      "text": "ھازىرقى Gemini مودېللىرى",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Ultra، Pro، Flash ۋە Nano — ھەر ئىشقا ماس مودېل"
+      "text": "2026-يىلى ئۆكتەبىر — ھەر ئىشقا ماس مودېل"
     },
     {
       "type": "table",
       "rows": [
         [
           "مودېل",
-          "ئالاھىدىلىكى",
-          "Context",
+          "API ID",
+          "چىقىرىلغان ۋاقتى",
           "ماس ئىشلار"
         ],
         [
-          "Gemini 2.0 Ultra",
-          "ئەڭ كۈچلۈك",
-          "2M tokens",
-          "research، complex reasoning"
+          "Gemini 4 Argon",
+          "gemini-4-argon",
+          "2026-10-13",
+          "ئەڭ مۇرەككەپ كود، ئىلمىي تەتقىقات ۋە ئۇزۇن agent ۋەزىپىلىرى"
         ],
         [
-          "Gemini 2.0 Pro",
-          "تەڭپۇڭ",
-          "2M tokens",
-          "general purpose، coding"
+          "Gemini 3.8 Flash",
+          "gemini-3.8-flash",
+          "2026-09-02",
+          "كۈندىلىك ئىش، كود ۋە agent؛ تېز ۋە ئەرزان"
         ],
         [
-          "Gemini 2.0 Flash",
-          "تېز ۋە ئارزان",
-          "1M tokens",
-          "chat، summarization"
+          "Gemini 3.6 Flash",
+          "gemini-3.6-flash",
+          "2026-07-21",
+          "ئالدىنقى ئەۋلاد Flash، ئومۇمىي ۋەزىپىلەر"
         ],
         [
-          "Gemini Nano",
-          "on-device",
-          "32K tokens",
-          "mobile، edge"
+          "Gemini 3.5 Flash-Lite",
+          "gemini-3.5-flash-lite",
+          "2026-07-21",
+          "ئەڭ تېز ۋە ئەڭ ئەرزان؛ كۆپ مىقداردىكى ئاددىي ئىش"
+        ],
+        [
+          "Gemini 3.1 Pro (preview)",
+          "gemini-3.1-pro-preview",
+          "2026-02-19",
+          "Gemini 3 ئەۋلادىنىڭ Pro مودېلى"
+        ],
+        [
+          "Gemini Nano 4",
+          "Android AICore / ML Kit",
+          "2026",
+          "تېلېفوندا، تورسىز"
         ]
       ]
     },
     {
       "type": "heading",
-      "text": "ئەڭ كۈچلۈك",
+      "text": "Gemini 4 Argon — ئەڭ كۈچلۈك",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "مۇرەككەپ reasoning، ئىلمىي تەھلىل، كۆپ قەدەملىك مەسىلە ھەل قىلىش. Gemini Advanced دا ئىشلىتىلىدۇ."
+      "text": "Argon — Gemini 4 ئائىلىسىنىڭ تۇنجى مودېلى. Google نىڭ ئېيتىشىچە، ئۇ كود، مالىيە، قانۇن، تور بىخەتەرلىكى ۋە ئىلىم-پەن ساھەلىرىدىكى كۆپ قەدەملىك مۇرەككەپ ئىشلار ئۈچۈن ياسالغان. Google بۇ ئائىلىنىڭ قالغان مودېللىرىنىمۇ كېيىن چىقىرىدىغانلىقىنى ئېيتتى."
+    },
+    {
+      "type": "list-item",
+      "text": "بىرلىككە كەلگەن 1M token چېكى: كىرگۈزۈش، ئويلىنىش ۋە چىقىرىش بىرلا 1,048,576 token لىق كۆزنەكنى ئورتاق ئىشلىتىدۇ."
+    },
+    {
+      "type": "list-item",
+      "text": "Long decode: ئادەتتە بىر جاۋاب 64K token غىچە بولىدۇ؛ background ئىجرا بىلەن بىر جاۋابنى 1M token غىچە (كىرگۈزۈش token لىرىنى چىقىرىۋەتكەندە) ئۇزارتقىلى بولىدۇ."
+    },
+    {
+      "type": "list-item",
+      "text": "ئويلىنىش دەرىجىسى: thinking_level نى low، medium (سۈكۈتتىكى) ياكى high قىلىپ تەڭشەيسىز."
+    },
+    {
+      "type": "list-item",
+      "text": "API باھاسى: 2026-يىلى 30-نويابىرغىچە ھەر 1M token كىرگۈزۈش $2، چىقىرىش $10؛ 1-دېكابىردىن باشلاپ $4 ۋە $20. ھەقسىز قەۋەتتە يوق."
+    },
+    {
+      "type": "list-item",
+      "text": "قەيەردە بار: Gemini API (Google AI Studio)، Google Cloud، Google Antigravity، شۇنداقلا Google AI Pro ۋە Ultra ئابونتلىرى ئۈچۈن Gemini ئەپى ۋە Search دىكى AI Mode."
     },
     {
       "type": "heading",
-      "text": "تەڭپۇڭلۇق",
+      "text": "Gemini 3.8 Flash — كۈندىلىك ئاساسىي مودېل",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "كۈندىلىك ۋەزىپىلەر ئۈچۈن ماس. سۈپەت بىلەن سۈرئەت ئوتتۇرىسىدا ياخشى تەڭپۇڭلۇق."
+      "text": "Google ئۇنى «ئەڭ ئەقىللىق Flash مودېلى» دەپ تونۇشتۇرىدۇ: ئۇزۇن مۇددەتلىك يۇمشاق دېتال ئىشلىرى، ئاپتونوم agent ۋە مۇرەككەپ كارخانا ئىش ئېقىمى ئۈچۈن ياسالغان، لېكىن Flash نىڭ تېزلىكى ۋە ئەرزانلىقىنى ساقلىغان. كىرگۈزۈش چېكى 1,048,576 token، چىقىرىش چېكى 65,536 token. تېكىست، رەسىم، ۋىدېيو، ئاۋاز ۋە PDF قوبۇل قىلىدۇ. Google نىڭ API باشلاش قوللانمىسىدىكى مىساللار ھازىر شۇ مودېلنى ئىشلىتىدۇ."
     },
     {
       "type": "heading",
-      "text": "تېز ۋە ئۈنۈملۈك",
+      "text": "Flash-Lite ۋە Pro",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "يۇقىرى throughput، ئاز latency، تۆۋەن باھا. كۆپ چىقىم چاقىرىش لازىم بولغاندا ئەۋزەل."
+      "text": "Gemini 3.5 Flash-Lite — 3.5 ئەۋلادىدىكى ئەڭ تېز ۋە ئەڭ ئەرزان مودېل، كۆپ مىقداردىكى ئاددىي ۋەزىپىگە ماس. Gemini 3.1 Pro تېخى preview ھالىتىدە؛ Google Cloud نىڭ Gemini 4 قوللانمىسى 3.1 Pro دىن Argon غا كۆچۈشنى چۈشەندۈرىدۇ."
     },
     {
       "type": "heading",
-      "text": "ئۈسكۈنىدە",
+      "text": "ئۈسكۈنىدە: Gemini Nano 4",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Pixel تېلېفونلىرىدا ئىجرا بولىدۇ. تور باغلىنىشى تەلەپ قىلمايدۇ، شەخسىيەت ساقلىنىدۇ."
+      "text": "Gemini Nano تېلېفوندىكى Android AICore مۇلازىمىتىدە ئىجرا بولىدۇ: سانلىق مەلۇمات ئۈسكۈنىدىن چىقمايدۇ، تورسىزمۇ ئىشلەيدۇ. Android ئاچقۇچىلار بلوگىنىڭ 2026-يىلى ئىيۇلدىكى يازمىسىغا كۆرە، ئەڭ يېڭى نەشرى Gemini Nano 4 بولۇپ، Gemma 4 قۇرۇلمىسى ئاساسىدا ياسالغان. ئەپ ياسىغۇچىلار ئۇنى ML Kit GenAI API لىرى ئارقىلىق ئىشلىتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئاۋاز، رەسىم، ۋىدېيو ۋە مۇزىكا مودېللىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Gemini API دا تېكىست مودېللىرىدىن باشقا ئالاھىدە ۋەزىپە مودېللىرىمۇ بار:"
+    },
+    {
+      "type": "list-item",
+      "text": "Gemini 3.8 Live (2026-09-15): تۆۋەن كېچىكىشلىك ئاۋازلىق سۆھبەت agent لىرى ئۈچۈن؛ تېخىمۇ چوڭقۇر ئويلىنىدىغان Extended Thinking نۇسخىسىمۇ بار."
+    },
+    {
+      "type": "list-item",
+      "text": "Gemini 3.8 Flash TTS ۋە Flash-Lite TTS (2026-09-22): تېكىستنى ئاۋازغا ئايلاندۇرىدۇ؛ ئاۋاز لايىھەلەش ۋە رازىلىق تەكشۈرۈلگەن ئاۋاز كۆچۈرۈش ئىقتىدارى بار."
+    },
+    {
+      "type": "list-item",
+      "text": "Gemini 3.5 Transcribe (2026-08-26): ئاۋازنى تېكىستكە ئايلاندۇرىدۇ؛ 85 تىن ئارتۇق تىلنى بايقايدۇ، سۆزلىگۈچىلەرنى ئايرىيدۇ، ھەر سۆزگە ۋاقىت بەلگىسى قويىدۇ."
+    },
+    {
+      "type": "list-item",
+      "text": "Nano Banana 2.1 (2026-10-06): رەسىم ھاسىل قىلىش ۋە تەھرىرلەش؛ رەسىمدىكى خەت، كۆرسەتمىگە ئەمەل قىلىش ۋە پېرسوناژ ئىزچىللىقى ياخشىلاندى. 4K سۈپەتلىك لايىھە ئۈچۈن Nano Banana Pro بار."
+    },
+    {
+      "type": "list-item",
+      "text": "Gemini Omni Flash (2026-08-27): ئاۋازلىق ۋىدېيو ھاسىل قىلىش، تەھرىرلەش ۋە ئۇزارتىش."
+    },
+    {
+      "type": "list-item",
+      "text": "Lyria 3.5 (2026-09-03): تولۇق ناخشا ھاسىل قىلىدىغان مۇزىكا مودېلى."
+    },
+    {
+      "type": "list-item",
+      "text": "Deep Research ۋە Antigravity agent: يۈزلىگەن مەنبەدىن تەتقىقات دوكلاتى تەييارلايدىغان، ياكى ئايرىم Linux sandbox ئىچىدە كود ئىجرا قىلىپ ھۆججەت باشقۇرىدىغان تەييار agent لار."
+    },
+    {
+      "type": "heading",
+      "text": "كونا مودېللار: نېمە ئۆزگەردى؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بۇ ماقالىنىڭ ئىلگىرىكى نەشرى Gemini 2.0 ئەۋلادى ئاساسىدا يېزىلغانىدى. ھازىرقى ئەھۋال مۇنداق:"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "كونا مودېل",
+          "ھالىتى",
+          "ئورنىغا"
+        ],
+        [
+          "gemini-2.0-flash، gemini-2.0-flash-lite",
+          "توختىتىلدى (2026-يىلى 1-ئىيۇن)",
+          "gemini-3.6-flash / gemini-3.5-flash-lite"
+        ],
+        [
+          "gemini-3-pro-preview",
+          "توختىتىلدى (2026-يىلى 9-مارت)",
+          "gemini-3.1-pro-preview"
+        ],
+        [
+          "gemini-3.7-flash",
+          "2026-10-08 دىن باشلاپ deprecated؛ چاقىرىق ئاپتوماتىك 3.8 Flash غا يۆتكىلىدۇ",
+          "gemini-3.8-flash"
+        ],
+        [
+          "gemini-3.5-flash",
+          "2026-10-08 دىن باشلاپ deprecated؛ چاقىرىق ئاپتوماتىك 3.6 Flash غا يۆتكىلىدۇ",
+          "gemini-3.6-flash"
+        ],
+        [
+          "Gemini 2.5 Pro، Flash، Flash-Lite",
+          "توختىتىلمىدى، لېكىن 2026-09-18 دىن باشلاپ پەقەت ئىلگىرى ئىشلەتكەنلەرگە ئوچۇق",
+          "gemini-3.8-flash / gemini-3.5-flash-lite"
+        ],
+        [
+          "Imagen 4",
+          "توختىتىلدى",
+          "Nano Banana مودېللىرى"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەسكەرتىش: كودىڭىزدا gemini-2.0-flash قاتارلىق كونا 2.0 مودېل نامى بولسا، ئۇ ئەمدى ئىشلىمەيدۇ. مودېل نامىنى يېڭىلاڭ ۋە Google نىڭ deprecations بېتىنى دائىم تەكشۈرۈڭ."
     },
     {
       "type": "heading",
@@ -14424,11 +14514,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "تېكىست، رەسىم، ۋىدىيو ۋە ئاۋازنى بىرلىكتە چۈشىنىش"
+      "text": "تېكىست، رەسىم، ۋىدېيو، ئاۋاز ۋە PDF نى بىرلىكتە چۈشىنىش"
     },
     {
       "type": "paragraph",
-      "text": "Gemini نىڭ ئەڭ كۈچلۈك تەرىپى multimodal native بولۇشى. رەسىم ھەققىدە سوئال قويۇڭ، ۋىدىيودىن خۇلاسە چىقىرىڭ، diagram دىن كود يازدۇرۇڭ — ھەممىسى بىر API چاقىرىشتا."
+      "text": "Gemini نىڭ ئەڭ كۈچلۈك تەرىپى multimodal native بولۇشى. رەسىم ھەققىدە سوئال قويۇڭ، ۋىدېيودىن خۇلاسە چىقىرىڭ، diagram دىن كود يازدۇرۇڭ — ھەممىسى بىر API چاقىرىقىدا."
     },
     {
       "type": "heading",
@@ -14437,16 +14527,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "رەسىمدىكى ئوبيېكت، تېكىست، دىئاگرامما ۋە ئىحساسنى تونۇش. OCR، chart analysis، scene understanding."
+      "text": "رەسىمدىكى ئوبيېكت، تېكىست، دىئاگرامما ۋە سەھنىنى تونۇش. OCR، chart analysis، object detection."
     },
     {
       "type": "heading",
-      "text": "ۋىدىيو تەھلىلى",
+      "text": "ۋىدېيو تەھلىلى",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "ۋىدىيونى باشتىن ئاخىرىغىچە چۈشىنىش. سەھنە، ھەرىكەت، سۆز ۋە مەزمۇننى بايان قىلىش."
+      "text": "يېڭى: agentic ۋىدېيو چۈشىنىش. مودېل ئۇزۇن ۋىدېيونىڭ ۋاقىت سىزىقىدا ئۆزى يۆتكىلىپ، كېرەكلىك كادىر، سۆز خاتىرىسى ياكى ئاۋاز قىسمىنىلا سورايدۇ. Google نىڭ ئېيتىشىچە، بۇ ئۇسۇل ئۇزۇن ۋىدېيودا 88% غىچە ئاز token ئىشلىتىدۇ."
     },
     {
       "type": "heading",
@@ -14455,7 +14545,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "native audio understanding. سۆزنى تونۇش، ئاۋاز ئاھاڭىنى پەرقلەندۈرۈش، musika تەھلىلى."
+      "text": "native ئاۋاز چۈشىنىش: سۆزنى تونۇش، ئاۋاز ئاھاڭىنى پەرقلەندۈرۈش، مۇزىكا تەھلىلى. ئايرىم Transcribe ۋە Live مودېللىرىمۇ بار."
     },
     {
       "type": "heading",
@@ -14464,7 +14554,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "كۆپ خىل پروگرامما تىلىدا كود يېزىش، چۈشەندۈرۈش، debugging ۋە optimization."
+      "text": "كۆپ خىل پروگرامما تىلىدا كود يېزىش، چۈشەندۈرۈش، debugging ۋە optimization. Argon ۋە 3.8 Flash چوڭ codebase ئۈستىدىكى ئۇزۇن ئىشلار ئۈچۈن لايىھەلەنگەن."
     },
     {
       "type": "paragraph",
@@ -14476,7 +14566,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import  google.generativeai  as  genai\n from  PIL  import  Image\n\n # API ئاچقۇچىنى تەڭشەش \ngenai. configure (api_key= \"YOUR_API_KEY\" )\n\n # مودېلنى قۇرۇش \nmodel = genai. GenerativeModel ( \"gemini-2.0-flash\" )\n\n # رەسىم بىلەن سوئال \nimage = Image. open ( \"diagram.png\" )\nresponse = model. generate_content ([\n     \"بۇ diagram نى چۈشەندۈرۈپ، Python كودىغا ئايلاندۇر\" ,\n    image\n])\n\n print (response.text)"
+      "text": "from google import genai\n\nclient = genai.Client()  # GEMINI_API_KEY نى environment تىن ئوقۇيدۇ\n\n# رەسىمنى Files API غا يۈكلەش\nimage = client.files.upload(file=\"diagram.png\")\n\ninteraction = client.interactions.create(\n    model=\"gemini-3.8-flash\",\n    input=[\n        {\"type\": \"text\", \"text\": \"بۇ diagram نى چۈشەندۈرۈپ، Python كودىغا ئايلاندۇر\"},\n        {\"type\": \"image\", \"uri\": image.uri, \"mime_type\": image.mime_type},\n    ],\n)\nprint(interaction.output_text)"
     },
     {
       "type": "heading",
@@ -14485,7 +14575,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Google AI Studio ۋە Python SDK"
+      "text": "Google AI Studio، Gen AI SDK ۋە Interactions API"
+    },
+    {
+      "type": "paragraph",
+      "text": "مۇھىم ئۆزگىرىش: كونا google-generativeai كۇتۇپخانىسى ۋە GenerativeModel ئۇسۇلىنىڭ ئورنىغا، Google ھازىر google-genai SDK سى ۋە Interactions API نى تەۋسىيە قىلىدۇ. Interactions API دا سۆھبەت تارىخىنى server ساقلايدۇ؛ سىز پەقەت ئالدىنقى جاۋابنىڭ id سىنى بېرىسىز."
     },
     {
       "type": "paragraph",
@@ -14497,7 +14591,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# SDK ئورنىتىش \npip install google-generativeai\n\n # API key نى environment variable قىلىپ تەڭشەش \nexport GOOGLE_API_KEY=\"your-api-key\""
+      "text": "# SDK ئورنىتىش\npip install -U google-genai\n\n# API key نى environment variable قىلىپ تەڭشەش\nexport GEMINI_API_KEY=\"your-api-key\""
     },
     {
       "type": "paragraph",
@@ -14509,12 +14603,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import  google.generativeai  as  genai\n\ngenai. configure (api_key=os.environ[ \"GOOGLE_API_KEY\" ])\n\nmodel = genai. GenerativeModel ( \"gemini-2.0-flash\" )\n\n # ئاددىي سۆھبەت \nresponse = model. generate_content ( \"Python دا list comprehension نى چۈشەندۈر\" )\n print (response.text)\n\n # سۆھبەت تارىخى بىلەن \nchat = model. start_chat (history=[])\nresponse = chat. send_message ( \"سالام، ماڭا Python ئۆگەت\" )\n print (response.text)\n\nresponse = chat. send_message ( \"decorator نېمە؟\" )\n print (response.text)"
+      "text": "from google import genai\n\nclient = genai.Client()\n\n# ئاددىي سوئال\ninteraction = client.interactions.create(\n    model=\"gemini-3.8-flash\",\n    system_instruction=\"سەن ئۇيغۇرچە جاۋاب بېرىدىغان ياردەمچىسەن.\",\n    input=\"Python دا list comprehension نى چۈشەندۈر\",\n)\nprint(interaction.output_text)\n\n# سۆھبەتنى داۋاملاشتۇرۇش: تارىخنى server ساقلايدۇ\nfollow_up = client.interactions.create(\n    model=\"gemini-3.8-flash\",\n    input=\"ئەمدى بىر مىسال بەر\",\n    previous_interaction_id=interaction.id,\n)\nprint(follow_up.output_text)"
     },
     {
       "type": "heading",
       "text": "تەڭشەك تاللانمىلىرى",
       "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭى مودېللاردا ئەڭ مۇھىم تەڭشەك thinking_level: low تېز ۋە ئەرزان، high تېخىمۇ چوڭقۇر ئويلىنىدۇ. 3.8 Flash دا minimal دەرىجىسى يوق. Google Cloud ھۆججىتىگە كۆرە، Argon دا temperature، top_p ۋە top_k نىڭ ئۆزگەرتىلگەن قىممەتلىرى ئېتىبارغا ئېلىنمايدۇ. max_output_tokens ئويلىنىش بىلەن جاۋابنى بىرلىكتە چەكلەيدۇ، شۇڭا ئۇنى بەك كىچىك قويماڭ."
     },
     {
       "type": "paragraph",
@@ -14526,11 +14624,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "generation_config = {\n     \"temperature\" :  0.7 ,        # 0-2، يۇقىرى = تەخەييۇل كۆپ \n     \"top_p\" :  0.95 ,              # nucleus sampling \n     \"top_k\" :  40 ,                # top-k sampling \n     \"max_output_tokens\" :  8192 ,  # ئەڭ كۆپ چىقىرىش \n}\n\nsafety_settings = [\n    { \"category\" :  \"HARM_CATEGORY_HARASSMENT\" ,  \"threshold\" :  \"BLOCK_MEDIUM_AND_ABOVE\" },\n    { \"category\" :  \"HARM_CATEGORY_HATE_SPEECH\" ,  \"threshold\" :  \"BLOCK_MEDIUM_AND_ABOVE\" },\n]\n\nmodel = genai. GenerativeModel (\n     \"gemini-2.0-pro\" ,\n    generation_config=generation_config,\n    safety_settings=safety_settings\n)"
+      "text": "interaction = client.interactions.create(\n    model=\"gemini-4-argon\",\n    input=\"بۇ algorithm نىڭ ۋاقىت مۇرەككەپلىكىنى ئىسپاتلا\",\n    generation_config={\n        \"thinking_level\": \"high\",      # low، medium (سۈكۈتتىكى)، high\n        \"max_output_tokens\": 65536,    # ئويلىنىش + جاۋاب بىرلىكتە\n    },\n)\nprint(interaction.output_text)"
     },
     {
       "type": "heading",
-      "text": "Vertex AI Integration",
+      "text": "Google Cloud: Gemini Enterprise Agent Platform",
       "level": 2
     },
     {
@@ -14539,7 +14637,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Vertex AI بولسا Google Cloud نىڭ ML سۇپىسى. كارخانا سەۋىيىسىدىكى security، compliance ۋە scalability تەمىنلەيدۇ. Gemini نى production دا ئىشلەتمەكچى بولسىڭىز Vertex AI تەۋسىيە."
+      "text": "Google Cloud دا Gemini ھازىر Gemini Enterprise Agent Platform ئارقىلىق تەمىنلىنىدۇ. ئۇ كارخانا سەۋىيىسىدىكى بىخەتەرلىك، compliance ۋە scalability بېرىدۇ. دىققەت: Vertex AI SDK نىڭ 2026-يىلى ئىيۇندىن كېيىنكى نەشرىلىرى Gemini نى قوللىمايدۇ؛ يېڭى ئىقتىدارلار پەقەت Google Gen AI SDK (google-genai) دا بار. Argon global، us ۋە eu endpoint لىرىدا ئىشلىتىلىدۇ."
     },
     {
       "type": "paragraph",
@@ -14547,11 +14645,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "vertex_example.py"
+      "text": "enterprise_example.py"
     },
     {
       "type": "code",
-      "text": "import  vertexai\n from  vertexai.generative_models  import  GenerativeModel, Part\n\n # پروژىنى باشلاش \nvertexai. init (project= \"your-project-id\" , location= \"us-central1\" )\n\n # مودېلنى قۇرۇش \nmodel = GenerativeModel( \"gemini-2.0-pro\" )\n\n # تېكىست ھاسىل قىلىش \nresponse = model. generate_content (\n     \"Cloud architecture ھەققىدە تۈشەندۈر\" \n)\n\n # رەسىم بىلەن \nimage = Part. from_uri (\n     \"gs://bucket/image.jpg\" ,\n    mime_type= \"image/jpeg\" \n)\nresponse = model. generate_content ([ \"بۇ رەسىمنى تەھلىل قىل\" , image])"
+      "text": "# export GOOGLE_CLOUD_PROJECT=\"your-project-id\"\n# export GOOGLE_CLOUD_LOCATION=\"global\"\n# export GOOGLE_GENAI_USE_ENTERPRISE=True\n\nfrom google import genai\n\nclient = genai.Client()\n\nresponse = client.models.generate_content(\n    model=\"gemini-4-argon\",\n    contents=\"Cloud architecture ھەققىدە چۈشەندۈر\",\n)\nprint(response.text)"
     },
     {
       "type": "heading",
@@ -14560,16 +14658,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Google Search ياكى ئۆز سانلىق مەلۇماتىڭىز بىلەن grounding. Hallucination نى ئازايتىدۇ."
+      "text": "Google Search، Google Maps ياكى ئۆز سانلىق مەلۇماتىڭىز بىلەن grounding. جاۋابنى ئىشەنچلىك مەنبەگە باغلاپ، hallucination نى ئازايتىدۇ."
     },
     {
       "type": "heading",
-      "text": "Function Calling",
+      "text": "Function Calling ۋە Computer Use",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "سىرتقى API ۋە قوراللارنى چاقىرىش. Agent قۇرۇشقا ئاساس."
+      "text": "سىرتقى API ۋە قوراللارنى چاقىرىش — agent قۇرۇشنىڭ ئاساسى. Argon ۋە 3.8 Flash ئېكراندىكى UI نى كۆرۈپ چېكىش ۋە يېزىش (computer use) نى preview سۈپىتىدە قوللايدۇ."
     },
     {
       "type": "heading",
@@ -14596,16 +14694,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "كود يېزىش، چۈشەندۈرۈش، debugging. رەسىمدىكى UI دىن كود ھاسىل قىلىش."
+      "text": "كود يېزىش، چۈشەندۈرۈش، debugging. رەسىمدىكى UI دىن كود ھاسىل قىلىش. Google Antigravity دا Argon بىلەن agent ئۇسۇلىدا ئىشلەش."
     },
     {
       "type": "heading",
-      "text": "ۋىدىيو خۇلاسىسى",
+      "text": "ۋىدېيو خۇلاسىسى",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "ۋىدىيونى كۆرۈپ، مەزمۇنىنى خۇلاسىلەش، مۇھىم نۇقتىلارنى چىقىرىش، سوئاللارغا جاۋاب بېرىش."
+      "text": "ۋىدېيونى كۆرۈپ، مەزمۇنىنى خۇلاسىلەش، مۇھىم نۇقتىلارنى چىقىرىش، سوئاللارغا جاۋاب بېرىش."
     },
     {
       "type": "heading",
@@ -14614,7 +14712,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئىلمىي ماقالە، تەتقىقات نەتىجىسىنى ئوقۇش، خۇلاسىلەش ۋە سوئال-جاۋاب."
+      "text": "ئىلمىي ماقالە، تەتقىقات نەتىجىسىنى ئوقۇش، خۇلاسىلەش ۋە سوئال-جاۋاب. Deep Research agent كۆپ مەنبەلىك، نەقىللىك دوكلات تەييارلايدۇ."
     },
     {
       "type": "heading",
@@ -14631,61 +14729,68 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# چوڭ ھۆججەتنى ئوقۇش \n with   open ( \"large_document.txt\" ,  \"r\" )  as  f:\n    document = f. read ()\n\n # Gemini 1M+ token نى بىر تەرەپ قىلالايدۇ \nresponse = model. generate_content ([\n     f\"\"\"بۇ ھۆججەتنى ئوقۇپ، تۆۋەندىكى سوئاللارغا جاۋاب بەر:\n1. ئاساسىي تېما نېمە؟\n2. قانداق خۇلاسە چىقارغىلى بولىدۇ؟\n3. مۇھىم سانلىق مەلۇماتلار قايسىلار؟\n\nھۆججەت:\n {document} \"\"\" \n])"
+      "text": "# چوڭ ھۆججەتنى ئوقۇش\nwith open(\"large_document.txt\", \"r\", encoding=\"utf-8\") as f:\n    document = f.read()\n\n# 3.8 Flash 1M token غىچە كىرگۈزۈشنى قوبۇل قىلىدۇ\ninteraction = client.interactions.create(\n    model=\"gemini-3.8-flash\",\n    input=f\"\"\"بۇ ھۆججەتنى ئوقۇپ، تۆۋەندىكى سوئاللارغا جاۋاب بەر:\n1. ئاساسىي تېما نېمە؟\n2. قانداق خۇلاسە چىقارغىلى بولىدۇ؟\n3. مۇھىم سانلىق مەلۇماتلار قايسىلار؟\n\nھۆججەت:\n{document}\"\"\",\n)\nprint(interaction.output_text)"
     },
     {
       "type": "heading",
-      "text": "باشقا مودېللار بىلەن مۇقايىسە",
+      "text": "قايسى Gemini نى تاللاش كېرەك؟",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "GPT-4، Claude ۋە Gemini"
+      "text": "ئېھتىياجىڭىزغا قاراپ تاللاڭ"
     },
     {
       "type": "table",
       "rows": [
         [
-          "ئۆلچەم",
-          "Gemini 2.0",
-          "GPT-4o",
-          "Claude 3.5"
+          "ئېھتىياج",
+          "تەۋسىيە قىلىنغان مودېل"
         ],
         [
-          "Context Window",
-          "2M tokens",
-          "128K tokens",
-          "200K tokens"
+          "ئەڭ قىيىن كود، ئىلمىي ياكى ئۇزۇن agent ۋەزىپىسى",
+          "Gemini 4 Argon"
         ],
         [
-          "Multimodal",
-          "Native",
-          "Native",
-          "Vision only"
+          "كۈندىلىك سۆھبەت، كود ۋە agent",
+          "Gemini 3.8 Flash"
         ],
         [
-          "Video",
-          "Native",
-          "چەكلىك",
-          "يوق"
+          "كۆپ مىقداردىكى ئاددىي ۋە ئەرزان ئىش",
+          "Gemini 3.5 Flash-Lite"
         ],
         [
-          "On-device",
-          "Nano",
-          "يوق",
-          "يوق"
+          "ئاۋازلىق سۆھبەت ۋە ئاۋاز agent",
+          "Gemini 3.8 Live"
         ],
         [
-          "Grounding",
-          "Google Search",
-          "چەكلىك",
-          "يوق"
+          "رەسىم ھاسىل قىلىش ۋە تەھرىرلەش",
+          "Nano Banana 2.1"
+        ],
+        [
+          "تېلېفوندا، تورسىز",
+          "Gemini Nano"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "قاچان Gemini تاللاش: ئۇزۇن ھۆججەت، ۋىدىيو تەھلىلى، Google ecosystem بىلەن integration، ياكى تۆۋەن باھا كۆپ چىقىم لازىم بولغاندا Gemini ياخشى تاللاش. Reasoning ۋە coding دا ھەر ئۈچ مودېل ئوخشاش كۈچلۈك."
+      "text": "باشقا شىركەتلەرنىڭ يېڭى مودېللىرى بىلەن سېلىشتۇرماقچى بولسىڭىز، تۆۋەندىكى قوللانمىلارنى ئوقۇڭ. Benchmark نەتىجىسىگىلا ئەمەس، ئۆز ۋەزىپىڭىزدىكى سىناق نەتىجىسىگە ئىشىنىڭ."
+    },
+    {
+      "type": "link",
+      "text": "2026-يىلى 10-ئاي AI مودېللىرى — تاللاش قوللانمىسى",
+      "href": "/articles/ai-models-2026-comparison"
+    },
+    {
+      "type": "link",
+      "text": "GPT-6.1 Sol — ئىقتىدار ۋە تەننەرخ",
+      "href": "/articles/openai-gpt-6-1-sol"
+    },
+    {
+      "type": "link",
+      "text": "Claude Sonnet 5.5 — تېزلىك ۋە ئىقتىدار",
+      "href": "/articles/claude-sonnet-5-5"
     },
     {
       "type": "heading",
@@ -14712,7 +14817,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ھەر خىل prompt نى سىناش، temperature تەڭشەش، نەتىجىنى كۆرۈش."
+      "text": "ھەر خىل prompt نى سىناش، thinking_level ۋە باشقا تەڭشەكلەرنى ئۆزگەرتىپ، نەتىجىنى كۆرۈش."
     },
     {
       "type": "heading",
@@ -14730,15 +14835,55 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئۆگىنىش ۋە prototype ئۈچۈن ھەقسىز API چاقىرىش چەكلىمىسى بار."
+      "text": "ئۆگىنىش ۋە prototype ئۈچۈن ھەقسىز API قەۋىتى بار، لېكىن Gemini 4 Argon ھەقسىز قەۋەتتە يوق — ئۇنىڭغا پۇللۇق قەۋەت كېرەك."
     },
     {
       "type": "paragraph",
       "text": "aistudio.google.com — بۇ يەردە API key ئېلىش، مودېللارنى سىناش ۋە كود ئېكسپورت قىلىش. باشلاش ئۈچۈن ئەڭ تېز يول."
     },
     {
+      "type": "heading",
+      "text": "مەنبەلەر",
+      "level": 2
+    },
+    {
+      "type": "link",
+      "text": "Google — Gemini 4 Argon ئېلانى",
+      "href": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/"
+    },
+    {
+      "type": "link",
+      "text": "Gemini API — Gemini 4 Argon دىكى يېڭىلىقلار",
+      "href": "https://ai.google.dev/gemini-api/docs/latest-model"
+    },
+    {
+      "type": "link",
+      "text": "Gemini API — مودېللار تىزىملىكى",
+      "href": "https://ai.google.dev/gemini-api/docs/models"
+    },
+    {
+      "type": "link",
+      "text": "Gemini API — يېڭىلىنىش خاتىرىسى",
+      "href": "https://ai.google.dev/gemini-api/docs/changelog"
+    },
+    {
+      "type": "link",
+      "text": "Gemini API — توختىتىلغان مودېللار",
+      "href": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "type": "link",
+      "text": "Google Cloud — Gemini 4 Argon",
+      "href": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon"
+    },
+    {
+      "type": "link",
+      "text": "Android — Gemini Nano 4 بىلەن ئۈسكۈنىدە AI",
+      "href": "https://android-developers.googleblog.com/2026/07/android-on-device-inference.html"
+    },
+    {
       "type": "paragraph",
-      "text": "// Gemini_Guide v1.0 | idirak.com | 2026"
+      "text": "// Gemini_Guide v2.0 | idirak.com | 2026-10-23 يېڭىلاندى"
     },
     {
       "type": "paragraph",
@@ -14746,7 +14891,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Ultra · Pro · Flash · Multimodal · Long Context"
+      "text": "Argon · Flash · Flash-Lite · Nano · Multimodal · Long Context"
     }
   ],
   "open-source-llms": [

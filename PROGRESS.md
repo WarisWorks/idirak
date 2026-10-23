@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+`/articles/google-gemini` (updated 2026-10-23) now covers the current Gemini lineup — Gemini 4 Argon (2026-10-13), 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Pro preview and Gemini Nano 4 — plus the Live/TTS/Transcribe/Nano Banana/Omni/Lyria models, retired 2.0 and 3 Pro preview models, the google-genai Interactions API, Gemini Enterprise Agent Platform, FAQs and official Google sources. `updatedAt` set; hero art unchanged.
+
 `/articles/ai-deepfakes` (2026-10-22) adds a Uyghur guide to deepfakes (ساختا رەسىم، ۋىدېيو ۋە ئاۋاز): voice-clone and video-call scams, why human and automated detection fall short, and how C2PA Content Credentials, SynthID and call-back verification help, with hero art, FAQs, bilingual discovery text, and reciprocal links from tools 52 and 60. There are 51 registered articles.
 
 `/articles/ai-hallucinations` (2026-10-19) adds a Uyghur guide to AI hallucinations (ئويدۇرما جاۋاب): why next-token training and accuracy-only evals encourage guessing, and how to reduce confident errors, with hero art, FAQs, bilingual discovery text, and a reciprocal link from tool 28. There are 50 registered articles.
