@@ -382,5 +382,23 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
       "question": "AI بايقاش قورالى ياكى سۇ بەلگىسى بىلەن ئېنىق بىلگىلى بولامدۇ؟",
       "answer": "تولۇق ئەمەس. C2PA ۋە SynthID ياردەم بېرىدۇ، لېكىن NIST نىڭ ئېيتىشىچە metadata ھەمبەھىرلەنگەندە دائىم ئۆچۈرۈلىدۇ، سۇ بەلگىسىنىمۇ بەزىدە ئۆچۈرگىلى بولىدۇ. بەلگە يوق بولسا، ھەقىقىي دېگەنلىك ئەمەس."
     }
+  ],
+  "google-gemini": [
+    {
+      "question": "ھازىر ئەڭ كۈچلۈك Gemini مودېلى قايسى؟",
+      "answer": "Gemini 4 Argon (gemini-4-argon). Google ئۇنى 2026-يىلى 13-ئۆكتەبىر ئېلان قىلدى. كىرگۈزۈش ۋە چىقىرىش بىرلىكتە 1M token غىچە، ئويلىنىش دەرىجىسى low، medium ۋە high."
+    },
+    {
+      "question": "كۈندىلىك ئىش ئۈچۈن قايسى مودېلنى ئىشلىتىمەن؟",
+      "answer": "Gemini 3.8 Flash (gemini-3.8-flash). تېز ۋە ئەرزان، 1M token كىرگۈزۈش قوبۇل قىلىدۇ. بەك كۆپ ئاددىي ئىش ئۈچۈن Gemini 3.5 Flash-Lite تېخىمۇ ئەرزان."
+    },
+    {
+      "question": "gemini-2.0-flash ھازىرمۇ ئىشلەمدۇ؟",
+      "answer": "ياق. Gemini 2.0 Flash ۋە 2.0 Flash-Lite توختىتىلدى. كودىڭىزدىكى مودېل نامىنى gemini-3.8-flash، gemini-3.6-flash ياكى gemini-3.5-flash-lite غا ئالماشتۇرۇڭ."
+    },
+    {
+      "question": "Gemini 4 Argon نى ھەقسىز ئىشلەتكىلى بولامدۇ؟",
+      "answer": "API نىڭ ھەقسىز قەۋىتىدە يوق. 2026-يىلى 30-نويابىرغىچە ھەر 1M token كىرگۈزۈش $2، چىقىرىش $10؛ ئاندىن $4 ۋە $20. Gemini ئەپىدە Google AI Pro ۋە Ultra ئابونتلىرى ئىشلىتەلەيدۇ."
+    }
   ]
 };

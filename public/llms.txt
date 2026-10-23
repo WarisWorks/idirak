@@ -268,7 +268,7 @@
 - [Docker & Containers — Complete Guide](https://www.idirak.com/articles/docker-containers): Complete Uyghur guide to Docker, containers, images, volumes, networking, and deployment workflows
 - [Vibe Coding — Complete Guide](https://www.idirak.com/articles/vibe-coding): Guide to AI coding tools like Cursor, Claude Code, v0 and modern development workflow
 - [MCP — Model Context Protocol Guide](https://www.idirak.com/articles/mcp-model-context-protocol): Complete Uyghur guide to MCP — history, architecture, building servers, and usage
-- [Google Gemini — Complete Guide](https://www.idirak.com/articles/google-gemini): Guide to Google's multimodal AI model family including Ultra, Pro, Flash and API usage
+- [Google Gemini — Complete Guide](https://www.idirak.com/articles/google-gemini): Current Gemini lineup — Gemini 4 Argon, 3.8 Flash, Flash-Lite and Nano 4 — plus retired models and the Interactions API
 - [Open Source LLMs — DeepSeek, Qwen, Llama Guide](https://www.idirak.com/articles/open-source-llms): Guide to open source models like DeepSeek, Qwen, Llama, Mistral with deployment and fine-tuning
 - [AI Safety & Alignment — Complete Guide](https://www.idirak.com/articles/ai-safety-alignment): Guide to RLHF, Constitutional AI, Red Teaming, Guardrails and AI safety techniques
 - [Perplexity AI — Intelligent Search Engine](https://www.idirak.com/articles/perplexity-ai): Complete guide to Perplexity AI search engine, Pro Search, Q&A system and API

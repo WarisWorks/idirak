@@ -815,8 +815,8 @@
       "en": "Google Gemini — Complete Guide"
     },
     "description": {
-      "uy": "گۈگىلنىڭ multimodal AI مودېل ئائىلىسى، Ultra، Pro، Flash ۋە API ئىشلىتىش ھەققىدە",
-      "en": "Guide to Google's multimodal AI model family including Ultra, Pro, Flash and API usage"
+      "uy": "Gemini 4 Argon، 3.8 Flash، Flash-Lite ۋە Nano 4 — ھازىرقى مودېللار، توختىتىلغان كونا مودېللار ۋە Interactions API ئىشلىتىش",
+      "en": "Current Gemini lineup — Gemini 4 Argon, 3.8 Flash, Flash-Lite and Nano 4 — plus retired models and the Interactions API"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -825,6 +825,7 @@
     "icon": "brain",
     "logo": "/icons/gemini-color.svg",
     "date": "2026-04",
+    "updatedAt": "2026-10-23",
     "image": "/articles/images/google-gemini-art.webp"
   },
   {
