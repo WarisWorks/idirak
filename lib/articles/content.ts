@@ -4404,7 +4404,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-03. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "heading",
@@ -4426,7 +4426,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Anthropic 2021-يىلى OpenAI نىڭ سابىق خىزمەتچىلىرى تەرىپىدىن قۇرۇلغان. Dario Amodei (CEO) ۋە Daniela Amodei (President) ئىسىملىك قېرىنداشلار شىركەتنى باشقۇرىدۇ. باش ئىشخانىسى: San Francisco, California."
+      "text": "Anthropic 2021-يىلى OpenAI نىڭ سابىق خىزمەتچىلىرى تەرىپىدىن قۇرۇلغان. Dario Amodei (CEO) ۋە Daniela Amodei (President) ئىسىملىك قېرىنداشلار شىركەتنى باشقۇرىدۇ. باش ئىشخانىسى: San Francisco, California. Anthropic ئاممىۋى مەنپەئەت شىركىتى (Public Benefit Corporation) سۈپىتىدە تىزىملانغان."
     },
     {
       "type": "paragraph",
@@ -4452,7 +4452,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Google (2023-يىلى $300 مىليوندىن ئارتۇق)، Amazon ($4 مىليارد)، Spark Capital ۋە Salesforce Ventures قاتارلىقلار Anthropic قا مەبلەغ سالغان. شىركەت جەمئىي $7.7 مىلياردتىن ئارتۇق مەبلەغ توپلىغان."
+      "text": "Amazon ۋە Google Anthropic نىڭ مۇھىم دەسلەپكى مەبلەغ سالغۇچىلىرى. 2026-يىلى 12-فېۋرال Anthropic Series G ئايلانمىسىدا $30 مىليارد مەبلەغ توپلاپ، قىممىتى $380 مىليارد بولدى. 2026-يىلى 28-ماي Series H ئايلانمىسىدا يەنە $65 مىليارد توپلاپ، قىممىتى (مەبلەغدىن كېيىن) $965 مىلياردقا يەتتى. بۇ ئايلانما Amazon نىڭ $5 مىليارد مەبلىغىنى ئۆز ئىچىگە ئالغان، ئىلگىرى ۋەدە قىلىنغان $15 مىلياردلىق بۇلۇت شىركەتلىرى مەبلىغىنىمۇ ئۆز ئىچىگە ئالىدۇ."
     },
     {
       "type": "paragraph",
@@ -4465,7 +4465,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Anthropic نىڭ ئۆزگىچە تەتقىقات ئۇسۇلى. مودېلغا «ئاساسىي قانۇن» (Constitution) بېرىلگەندىن كېيىن، مودېل ئۆزىنى ئۆزى باھالاپ ياخشىلايدۇ. RLHF دىن يۇقىرى ئىقتىدارلىق."
+      "text": "Anthropic نىڭ ئۆزگىچە تەتقىقات ئۇسۇلى. مودېلغا «ئاساسىي قانۇن» (Constitution) بېرىلگەندىن كېيىن، مودېل ئۆز جاۋابلىرىنى شۇ پرىنسىپلار بويىچە باھالاپ ياخشىلايدۇ. بۇ ئۇسۇل پەقەت ئىنسان باھاسىغا (RLHF) تايىنىشنى ئازايتىدۇ."
     },
     {
       "type": "paragraph",
@@ -4473,12 +4473,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "AWS بىلەن شەرتنامە",
+      "text": "بۇلۇت ھەمكارلىقلىرى",
       "level": 3
     },
     {
       "type": "paragraph",
-      "text": "Amazon AWS Bedrock ئارقىلىق Claude نى تەمىنلەيدۇ. $4 مىلياردلىق مەبلەغ سېلىش كېلىشىمى تۈزۈلگەن. Claude مودېللىرى AWS Bedrock، Google Cloud Vertex AI ۋە API ئارقىلىق ئىشلىتىلىدۇ."
+      "text": "Claude مودېللىرى Claude API (Claude Platform)، Amazon Bedrock، Google Cloud ۋە Microsoft Foundry ئارقىلىق ئىشلىتىلىدۇ."
     },
     {
       "type": "paragraph",
@@ -4491,7 +4491,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ChatGPT (OpenAI) ۋە Gemini (Google) بىلەن بازاردا رەقابەت قىلىدۇ. كارخانا دەرىجىسىدە Claude نى ئىشلىتىش ناھايىتى تېز ئۆسۈشتە. 2024-يىلى تەخمىنەن $1 مىليارد يىللىق كىرىم مۆلچەرلەنگەن."
+      "text": "ChatGPT (OpenAI) ۋە Gemini (Google) بىلەن بازاردا رەقابەت قىلىدۇ؛ بولۇپمۇ كارخانا ۋە كودلاش ساھەسىدە كۈچلۈك. Anthropic نىڭ ئېلانىغا كۆرە، 2026-يىلى ماي ئېيىدا يىللىق كىرىم سۈرئىتى (run-rate) $47 مىلياردتىن ئاشقان."
     },
     {
       "type": "heading",
@@ -4526,24 +4526,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "$2 / $10"
         ],
         [
-          "Claude Haiku 4.5",
-          "claude-haiku-4-5",
+          "Claude Haiku 5.5",
+          "claude-haiku-5-5",
           "تېز، يېنىك ۋە كۆپ ھەجىملىك خىزمەت",
-          "$1 / $5"
+          "$0.10 / $0.50"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونىت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ Claude نىڭ ئايلىق ئابونت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
     },
     {
       "type": "paragraph",
-      "text": "Fable، Opus ۋە Sonnet نىڭ بۇ نەشرلىرىدە 1M context ۋە 128K چىقىرىش چېكى بار؛ Haiku 4.5 دە 200K context ۋە 64K چىقىرىش چېكى بار. بۇ چېكلەر بىر ئىلتىماسنىڭ ئىشلىتىشكە كېتىدىغان ھەقىقىي token سانى ئەمەس."
+      "text": "ھازىرقى تۆت مودېلنىڭ ھەممىسىدە 1M context ۋە 128K چىقىرىش چېكى بار. بۇ چەكلەر بىر ئىلتىماسنىڭ ھەقىقىي token سانى ئەمەس. Haiku 5.5 نىڭ باھاسى 100K token غىچە بولغان تەلەپ ئۈچۈن؛ ئۇنىڭدىن ئۇزۇن تەلەپتە $0.50 / $2.50. Haiku 4.5 ($1 / $5) ھازىر كونا (legacy) مودېل."
     },
     {
       "type": "paragraph",
-      "text": "Claude Mythos 5.1 نىڭ زىيارىتى چەكلىك؛ ئۇ ئادەتتىكى ئومۇمىي مودېل تىزىملىكىدىكى تاللاش ئەمەس. Fable 5.1 بىلەن Mythos 5.1 نى زىيارەت شەرتى جەھەتتىن ئايرىش كېرەك."
+      "text": "Claude Haiku 5.5 2026-يىلى 7-ئۆكتەبىر ئېلان قىلىندى. Claude Mythos 5.1 نىڭ زىيارىتى چەكلىك؛ ئۇ ئادەتتىكى ئومۇمىي مودېل تىزىملىكىدىكى تاللاش ئەمەس. Fable 5.1 بىلەن Mythos 5.1 نى زىيارەت شەرتى جەھەتتىن ئايرىش كېرەك."
     },
     {
       "type": "link",
@@ -4561,7 +4561,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "12 مۇلازىمەت"
+      "text": "11 مۇلازىمەت"
     },
     {
       "type": "table",
@@ -4573,75 +4573,69 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "تۈرى"
         ],
         [
-          "claude.ai",
-          "Claude تور ئارايۈزى",
-          "Claude بىلەن بىۋاسىتە سۆھبەتلىشىدىغان تور ئارايۈزى. Free, Pro, Team, Enterprise دەرىجىلىرى بار.",
+          "Claude (claude.ai)",
+          "Claude ئەپى",
+          "تور، desktop ۋە mobile دا Claude بىلەن سۆھبەت؛ تور ئىزدەش، ھۆججەت قۇرۇش، Artifacts، Projects ۋە ئەسلەش (memory).",
           "Free/Pro"
         ],
         [
-          "Claude API",
-          "تەرەققىياتچى API",
-          "Claude مودېللىرىنى ئۆز ئاپپلىكاتسىيىڭىزگە قىستۇرۇش ئۈچۈن REST API. ئىشلىتىلگىنى بويىچە تۆلەيسىز.",
-          "مەشھۇر"
-        ],
-        [
-          "Claude for Enterprise",
-          "كارخانا Claude",
-          "خۇسۇسىي سانلىق مەلۇمات، SSO، SAML، مۆلچەرلىك API تېزلىكى. كارخانا دەرىجىلىك بىخەتەرلىك.",
-          "كارخانا"
-        ],
-        [
-          "Claude for Teams",
-          "تىم Claude",
-          "كىچىك تىملار ئۈچۈن ئورتاقلىشىلىدىغان Projects، ئۇزۇن context كۆزنىكى، تېزلىتىلگەن API.",
+          "Free / Pro / Max",
+          "شەخسىي پىلانلار",
+          "Free $0؛ Pro ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17)؛ Max ئايلىق $100 دىن باشلىنىدۇ (Pro دىن 5 ياكى 20 ھەسسە كۆپ ئىشلىتىش).",
           "ھەقلىق"
         ],
         [
+          "Team / Enterprise",
+          "تىم ۋە كارخانا پىلانى",
+          "SSO، مەركەزلىك ھېسابات، ئىشلىتىش ئانالىزى؛ Enterprise دا SCIM، audit log ۋە سانلىق مەلۇمات ساقلاش كونتروللۇقى.",
+          "كارخانا"
+        ],
+        [
           "Claude Code",
-          "كود يېزىش ياردەمچىسى",
-          "تېرمىنالدا ئىشلەيدىغان، ھۆججەت سىستېمىسى بىلەن ئۇلىنىدىغان CLI Agent. تەرەققىياتچىلار ئۈچۈن.",
-          "يېڭى"
+          "كود يېزىش agent ى",
+          "تېرمىنال ۋە IDE دا ئىشلەيدىغان كودلاش agent ى. بارلىق ھەقلىق پىلانلاردا بار.",
+          "مەشھۇر"
         ],
         [
           "Claude in Chrome",
-          "Chrome توركۆرگۈ Agent",
-          "Chrome توركۆرگۈسىدە بىۋاسىتە Claude ئارقىلىق تور بەتلىرىنى ئوقۇش ۋە ۋەزىپىلەرنى ئىجرا قىلىش.",
+          "Chrome توركۆرگۈ agent ى",
+          "Chrome دا تور بەتلىرىنى ئوقۇش ۋە ۋەزىپە ئىجرا قىلىش. Pro ۋە ئۇنىڭدىن يۇقىرى پىلانلاردا.",
+          "ھەقلىق"
+        ],
+        [
+          "Claude Design / Slides / Docs",
+          "لايىھە، slide ۋە ھۆججەت",
+          "2026-يىلى 8-ئۆكتەبىردىن باشلاپ beta دىن چىقىپ، Free نى ئۆز ئىچىگە ئالغان بارلىق پىلانلاردا بار.",
           "يېڭى"
         ],
         [
-          "AWS Bedrock + Claude",
-          "AWS تا Claude",
-          "Amazon Bedrock ئارقىلىق Claude مودېللىرىنى AWS مۇھىتىدا بىخەتەر ئىشلىتىش.",
+          "Claude API (Claude Platform)",
+          "تەرەققىياتچى API",
+          "Claude مودېللىرىنى ئۆز ئەپىڭىزگە قىستۇرۇش؛ ئىشلەتكەن token بويىچە ھەق تۆلەيسىز.",
           "مەشھۇر"
         ],
         [
-          "Google Vertex AI + Claude",
-          "Google Cloud دا Claude",
-          "Google Cloud Vertex AI ئارقىلىق Claude مودېللىرىنى GCP مۇھىتىدا ئىشلىتىش.",
-          "مەشھۇر"
+          "Managed Agents",
+          "باشقۇرۇلىدىغان agent لار",
+          "Agent لارنى Anthropic نىڭ سۇپىسىدا قۇرۇش ۋە ئىجرا قىلىش؛ token ھەققىدىن باشقا، ئاكتىپ ۋاقىت ئۈچۈن سائىتىگە $0.08.",
+          "يېڭى"
         ],
         [
-          "Prompt Library",
-          "تەتكۈز كۇتۇپخانىسى",
-          "Anthropic نىڭ رەسمىي تەتكۈز ئۈلگىلىرى كۇتۇپخانىسى. ئىشلىتىش ئۈلگىلىرى ۋە باشقۇرۇش.",
-          "ھەقسىز"
+          "Amazon Bedrock / Google Cloud / Microsoft Foundry",
+          "بۇلۇت سۇپىلىرىدا Claude",
+          "Claude مودېللىرىنى AWS، Google Cloud ياكى Azure مۇھىتىدا ئىشلىتىش.",
+          "مەشھۇر"
         ],
         [
           "Model Context Protocol (MCP)",
           "مودېل مەزمۇن (context) كېلىشىمى",
-          "Claude نى تاشقى مۇلازىمەتلەر (GitHub, Notion, Slack…) بىلەن باغلاش ئۈچۈن ئوچۇق ئۆلچەم.",
-          "يېڭى"
+          "Claude نى تاشقى مۇلازىمەتلەر (GitHub، Notion، Slack…) بىلەن ئۇلاش ئۈچۈن ئوچۇق ئۆلچەم.",
+          "ئوچۇق"
         ],
         [
-          "Workspaces",
-          "تەشكىلات خىزمەت بوشلۇقى",
-          "تەشكىلات ئىچىدە API ئاچقۇچى، خىراجەت ۋە ئىشلىتىش سانلىق مەلۇماتلىرىنى باشقۇرۇش.",
-          "كارخانا"
-        ],
-        [
-          "Anthropic Docs",
+          "Claude Docs (platform.claude.com)",
           "رەسمىي ھۆججەتلەر",
-          "docs.anthropic.com — API يېتەكلىمىسى، تەتكۈز يېزىش قوللانمىسى، مودېللار ھەققىدىكى ئۇچۇرلار ۋە باشقا مەزمۇنلار.",
+          "API قوللانمىسى، تەتكۈز يېزىش يېتەكچىسى ۋە مودېل ئۇچۇرلىرى.",
           "ھەقسىز"
         ]
       ]
@@ -4657,7 +4651,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "14 ئىقتىدار"
+      "text": "13 ئىقتىدار"
     },
     {
       "type": "table",
@@ -4677,7 +4671,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Streaming",
           "ئېقىملىق جاۋاب",
-          "Server-Sent Events ئارقىلىق مودېل جاۋابىنى يېزىلىۋاتقان ھامان پارچە-پارچە ئەۋەتىش — ChatGPT ئۇسلۇبى.",
+          "Server-Sent Events ئارقىلىق مودېل جاۋابىنى يېزىلىۋاتقان ھامان پارچە-پارچە ئەۋەتىش.",
           "مەشھۇر"
         ],
         [
@@ -4699,16 +4693,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "يېڭى"
         ],
         [
-          "Extended Thinking",
-          "چوڭقۇر تەپەككۇر",
-          "Claude نىڭ جاۋاب بېرىشتىن بۇرۇن چوڭقۇر ئويلىنىشى — مۇرەككەپ ماتېماتىكا، مانتىق ئۈچۈن.",
+          "Adaptive thinking + effort",
+          "ماسلىشىشچان تەپەككۇر",
+          "مودېل قانچىلىك ئويلىنىشنى ئۆزى بەلگىلەيدۇ؛ effort پارامېتىرى (مەسىلەن medium، high) ئارقىلىق باشقۇرىسىز. كونا «extended thinking» (budget_tokens) يېڭى مودېللاردا قوبۇل قىلىنمايدۇ.",
           "يېڭى"
         ],
         [
           "Prompt Caching",
           "تەتكۈزنى غەملەش (Cache)",
-          "ئۇزۇن system prompt لارنى غەملەپ قايتا ئىشلىتىش. خىراجەتنى 90% گىچە ئازايتىپ، كۈتۈش ۋاقتىنى 85% گىچە قىسقارتىدۇ.",
-          "يېڭى"
+          "ئۇزۇن system prompt ۋە ھۆججەتلەرنى غەملەپ قايتا ئىشلىتىش. Cache ئوقۇش ئاساسىي كىرگۈزۈش باھاسىنىڭ 10% ى، Fable 5.1 دا 2.5%، Opus 5.5 ۋە Sonnet 5.5 تە 5%.",
+          "مەشھۇر"
         ],
         [
           "Batch API",
@@ -4720,12 +4714,6 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "System Prompts",
           "سىستېما تەتكۈزى",
           "Claude نىڭ شەخسىيىتى، رولى ۋە ئۆزگەرمەس قائىدىلىرىنى بەلگىلەيدىغان system بۆلىكى.",
-          "ئاساسلىق"
-        ],
-        [
-          "Temperature & Top-P",
-          "ئىجادىيلىق كونترولى",
-          "temperature (0-1) ۋە top_p ئارقىلىق مودېلنىڭ ئىجادىيلىق دەرىجىسىنى كونترول قىلىش.",
           "ئاساسلىق"
         ],
         [
@@ -4749,7 +4737,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Python / TypeScript SDK",
           "رەسمىي SDK",
-          "anthropic Python ۋە @anthropic-ai/sdk TypeScript كۈتۈپخانىلىرى — تولۇق type قوللىشى بار.",
+          "anthropic (Python) ۋە @anthropic-ai/sdk (TypeScript) كۇتۇپخانىلىرى — تولۇق type قوللىشى بار.",
           "مەشھۇر"
         ]
       ]
@@ -4823,16 +4811,23 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "Anthropic تارىخى يىلنامىسى",
+      "text": "مەنبەلەر",
       "level": 2
     },
     {
-      "type": "paragraph",
-      "text": "2021-يىلدىن بۈگۈنگىچە — OpenAI دىن چىقىپ دۇنيانىڭ ئالدىنقى AI شىركىتىگە"
+      "type": "link",
+      "text": "Anthropic — ھازىرقى مودېللار",
+      "href": "https://platform.claude.com/docs/en/models/overview"
     },
     {
-      "type": "paragraph",
-      "text": "🧠 تۈزگۈچى: سۈنئىي ئىدراك — idirak.com سۇپىسى ئۈچۈن ئۇيغۇرچە AI يىلنامىسى"
+      "type": "link",
+      "text": "Claude Haiku 5.5 نىڭ ئېلانى",
+      "href": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "type": "link",
+      "text": "Anthropic — Series H مەبلەغ (2026-05-28)",
+      "href": "https://www.anthropic.com/news/series-h"
     },
     {
       "type": "heading",
@@ -18594,11 +18589,15 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-03. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "paragraph",
       "text": "GPT-6 Astra — OpenAI نىڭ مۇرەككەپ تەپەككۇر، كودلاش، كومپيۇتېر ئىشلىتىش، تەتقىقات ۋە ھۆججەت تەييارلاشقا قارىتىلغان مودېلى. بىر مودېلنىڭ ئىقتىدارى بىلەن ئۇنى قورالغا ئۇلايدىغان runtime نى ئايرىپ چۈشىنىش كېرەك."
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI GPT-6 Astra نى 2026-يىلى 3-سېنتەبىر ئېلان قىلدى. ئۇ دەسلەپتە چەكلىك تەشكىلاتلارغا، كېيىن ChatGPT Plus، Pro، Business ۋە Enterprise، API، Microsoft Azure ۋە Amazon Bedrock قا ئېچىلدى."
     },
     {
       "type": "table",
@@ -18635,7 +18634,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "272K دىن ئارتۇق كىرگۈزۈش token ى بار ئىلتىماسقا باشقا باھا نىسبىتى قوللىنىلىدۇ. قورال ھەققى ۋە بىر تەرەپ قىلىش دەرىجىسىنى قوشۇپ ھېسابلاڭ؛ بۇ API باھاسى ئايلىق ئابونىت ھەققى ئەمەس."
+      "text": "272K دىن ئارتۇق كىرگۈزۈش token ى بار ئىلتىماسقا باشقا باھا نىسبىتى قوللىنىلىدۇ. قورال ھەققى ۋە بىر تەرەپ قىلىش دەرىجىسىنى قوشۇپ ھېسابلاڭ؛ بۇ API باھاسى ئايلىق ئابونت ھەققى ئەمەس."
     },
     {
       "type": "heading",
@@ -18690,6 +18689,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "link",
+      "text": "GPT-6 Astra نىڭ ئېلانى",
+      "href": "https://openai.com/index/gpt-6-astra/"
+    },
+    {
+      "type": "link",
       "text": "OpenAI مودېللىرى",
       "href": "https://developers.openai.com/api/docs/models"
     },
@@ -18707,7 +18711,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-03. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "paragraph",
@@ -18784,20 +18788,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "$2 / $10"
         ],
         [
-          "Claude Haiku 4.5",
-          "claude-haiku-4-5",
+          "Claude Haiku 5.5",
+          "claude-haiku-5-5",
           "تېز، يېنىك ۋە كۆپ ھەجىملىك خىزمەت",
-          "$1 / $5"
+          "$0.10 / $0.50"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونىت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
     },
     {
       "type": "paragraph",
-      "text": "Sonnet 5.5 ۋە Opus 5.5 مۇ يېڭى تاللاشلار. Fable نى ھەر بىر كىچىك ۋەزىپىگە ئاپتوماتىك تاللاشنىڭ ئورنىغا، نەتىجە بىلەن تەننەرخنى ئۆزىڭىزنىڭ سىناقلىرىدا سېلىشتۇرۇڭ."
+      "text": "Haiku 5.5 نىڭ باھاسى 100K token غىچە بولغان تەلەپ ئۈچۈن؛ ئۇنىڭدىن ئۇزۇن تەلەپتە $0.50 / $2.50. Haiku 4.5 ($1 / $5) ھازىر كونا (legacy) مودېل."
+    },
+    {
+      "type": "paragraph",
+      "text": "Opus 5.5، Sonnet 5.5 ۋە Haiku 5.5 مۇ ھازىرقى تاللاشلار. Fable نى ھەر بىر كىچىك ۋەزىپىگە ئاپتوماتىك تاللاشنىڭ ئورنىغا، نەتىجە بىلەن تەننەرخنى ئۆزىڭىزنىڭ سىناقلىرىدا سېلىشتۇرۇڭ."
     },
     {
       "type": "heading",
@@ -18842,7 +18850,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-03. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "paragraph",
@@ -18915,16 +18923,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "$2 / $10"
         ],
         [
-          "Claude Haiku 4.5",
-          "claude-haiku-4-5",
+          "Claude Haiku 5.5",
+          "claude-haiku-5-5",
           "تېز، يېنىك ۋە كۆپ ھەجىملىك خىزمەت",
-          "$1 / $5"
+          "$0.10 / $0.50"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونىت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Haiku 5.5 نىڭ باھاسى 100K token غىچە بولغان تەلەپ ئۈچۈن؛ ئۇنىڭدىن ئۇزۇن تەلەپتە $0.50 / $2.50. Haiku 4.5 ($1 / $5) ھازىر كونا (legacy) مودېل."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۆكتەبىردىكى يېڭىلىقلار: Anthropic 2026-يىلى 7-ئۆكتەبىر Claude Haiku 5.5 نى ئېلان قىلدى. OpenAI بولسا 7-ئۆكتەبىردىن باشلاپ ChatGPT نىڭ Chat بۆلىكىدە GPT-6 نى ئىشلىتىشكە باشلىدى: Plus ۋە ئۇنىڭدىن يۇقىرى پىلانلاردا GPT-6 Sol، Free ۋە Go دا GPT-6 Luna."
     },
     {
       "type": "heading",
@@ -18945,14 +18961,9 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "128,000 token"
         ],
         [
-          "Claude Fable 5.1 / Opus 5.5 / Sonnet 5.5",
+          "Claude Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5",
           "1,000,000 token",
           "128,000 token"
-        ],
-        [
-          "Claude Haiku 4.5",
-          "200,000 token",
-          "64,000 token"
         ]
       ]
     },
@@ -18984,7 +18995,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "API بىلەن ChatGPT / Claude ئابونىتى",
+      "text": "API بىلەن ChatGPT / Claude ئابونتى",
       "level": 2
     },
     {
@@ -19015,6 +19026,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "type": "link",
       "text": "Anthropic مودېل كاتالوگى",
       "href": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "type": "link",
+      "text": "Claude Haiku 5.5 نىڭ ئېلانى",
+      "href": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT دا GPT-6",
+      "href": "https://openai.com/index/gpt-6-for-everyone/"
     },
     {
       "type": "link",
@@ -20921,11 +20942,15 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-03. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "paragraph",
       "text": "GPT-6.1 Sol مۇرەككەپ كودلاش، كومپيۇتېر ئىشلىتىش ۋە كەسپىي خىزمەتتە Astra غا يېقىن ئىقتىدارنى تۆۋەنرەك تەننەرخ بىلەن تەمىنلەش ئۈچۈن قارىتىلغان. بۇ «ھەممە ۋەزىپىدە Astra بىلەن تەڭ» دېگەنلىك ئەمەس."
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI GPT-6.1 Sol نى 2026-يىلى 29-سېنتەبىر ئېلان قىلدى. API باھاسى Astra نىڭ بەشتىن بىرى."
     },
     {
       "type": "table",
@@ -21023,7 +21048,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونىت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
     },
     {
       "type": "paragraph",
@@ -21063,7 +21088,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-03. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "paragraph",
@@ -21090,9 +21115,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Cache ئوقۇش — 1M token",
-          "$0.20"
+          "$0.10"
         ]
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 7-ئۆكتەبىردىن باشلاپ Anthropic Sonnet 5.5 نىڭ cache ئوقۇش باھاسىنى يېرىمغا چۈشۈردى ($0.20 → $0.10). Anthropic نىڭ مۆلچەرىچە، بۇ كۆپ قىسىم agent خىزمىتىدە Sonnet 5.5 نى تەخمىنەن 20% ئەرزان قىلىدۇ."
     },
     {
       "type": "heading",
@@ -21127,16 +21156,20 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "$2 / $10"
         ],
         [
-          "Claude Haiku 4.5",
-          "claude-haiku-4-5",
+          "Claude Haiku 5.5",
+          "claude-haiku-5-5",
           "تېز، يېنىك ۋە كۆپ ھەجىملىك خىزمەت",
-          "$1 / $5"
+          "$0.10 / $0.50"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونىت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Haiku 5.5 نىڭ باھاسى 100K token غىچە بولغان تەلەپ ئۈچۈن؛ ئۇنىڭدىن ئۇزۇن تەلەپتە $0.50 / $2.50. Haiku 4.5 ($1 / $5) ھازىر كونا (legacy) مودېل."
     },
     {
       "type": "heading",
@@ -21177,6 +21210,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "link",
+      "text": "Haiku 5.5 ۋە Sonnet 5.5 باھا ئۆزگىرىشى",
+      "href": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "type": "link",
       "text": "Claude مودېللىرى",
       "href": "https://platform.claude.com/docs/en/models/overview"
     },
@@ -21194,7 +21232,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-03. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "paragraph",
@@ -21281,7 +21319,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "dots لاياقەتلىك ھېساباتلارغا تەدرىجىي ئېچىلىۋاتىدۇ. ھەر ھېسابات ياكى رايوندا بىرلا ۋاقىتتا كۆرۈنىدۇ دەپ ۋەدە بەرمەيمىز. باشلاش desktop دا؛ قوللايدىغان يېڭىلانما بار بولغاندا mobile ئەپىدە داۋاملاشتۇرغىلى بولىدۇ، mobile web قوللانمايدۇ."
+      "text": "OpenAI dots نى 2026-يىلى 29-سېنتەبىر ئېلان قىلدى. ئۇ Pro ۋە Business Premium ئابونتلىرىغا تەدرىجىي ئېچىلىۋاتىدۇ؛ Enterprise دا باشقۇرغۇچى قوزغاتقاندا beta سۈپىتىدە ئىشلىتىلىدۇ. ھەر ھېسابات ياكى رايوندا بىرلا ۋاقىتتا كۆرۈنىدۇ دەپ ۋەدە بەرمەيمىز. باشلاش desktop دا؛ قوللايدىغان يېڭىلانما بار بولغاندا mobile ئەپىدە داۋاملاشتۇرغىلى بولىدۇ، mobile web قوللانمايدۇ."
     },
     {
       "type": "heading",
@@ -21297,6 +21335,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "type": "link",
       "text": "Dot نى باشلاش",
       "href": "https://learn.chatgpt.com/docs/dots/getting-started"
+    },
+    {
+      "type": "link",
+      "text": "dots نىڭ ئېلانى",
+      "href": "https://openai.com/index/introducing-dots/"
     },
     {
       "type": "link",

@@ -234,6 +234,7 @@
       "uy": "dots — داۋاملىق ئىشلەيدىغان AI ۋاكالەتچى",
       "en": "OpenAI dots — An Always-on AI Agent"
     },
+    "showEnglishTitle": true,
     "description": {
       "uy": "dots نى باشلاش، Work ۋە Codex بىلەن پەرقى، ئەپ ئۇلىنىشى ۋە ئۇيغۇرچە تەلەپ ئۈلگىسى",
       "en": "How to start with dots, connect apps, distinguish Work and Codex, and assign ongoing responsibilities"
@@ -244,7 +245,7 @@
     },
     "icon": "brain",
     "date": "2026-10-03",
-    "updatedAt": "2026-10-03",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/openai-dots-art.webp",
     "keywords": [
       "dots",
@@ -261,6 +262,7 @@
       "uy": "GPT-6.1 Sol — ئىقتىدار ۋە تەننەرخ",
       "en": "GPT-6.1 Sol — Capability and Cost"
     },
+    "showEnglishTitle": true,
     "description": {
       "uy": "GPT-6.1 Sol نىڭ API نامى، باھاسى، قورال چاقىرىش پەرقى ۋە زىيارەت قوللانمىسى",
       "en": "GPT-6.1 Sol model ID, API pricing, tool-calling requirements, and Work/Codex availability"
@@ -271,7 +273,7 @@
     },
     "icon": "brain",
     "date": "2026-10-03",
-    "updatedAt": "2026-10-03",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/openai-gpt-6-1-sol-art.webp",
     "keywords": [
       "GPT-6.1 Sol",
@@ -287,6 +289,7 @@
       "uy": "Claude Sonnet 5.5 — تېزلىك ۋە ئىقتىدار",
       "en": "Claude Sonnet 5.5 — Speed and Capability"
     },
+    "showEnglishTitle": true,
     "description": {
       "uy": "Sonnet 5.5 نىڭ باھاسى، context، Fable ۋە Opus بىلەن پەرقى ۋە كۆچۈش نۇقتىلىرى",
       "en": "Sonnet 5.5 pricing, context limits, Fable/Opus comparison, and migration considerations"
@@ -297,7 +300,7 @@
     },
     "icon": "brain",
     "date": "2026-10-03",
-    "updatedAt": "2026-10-03",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/claude-sonnet-5-5-art.webp",
     "keywords": [
       "Claude Sonnet 5.5",
@@ -313,6 +316,7 @@
       "uy": "2026-يىلى 10-ئاي AI مودېللىرى — تاللاش قوللانمىسى",
       "en": "October 2026 AI Models — Selection Guide"
     },
+    "showEnglishTitle": true,
     "description": {
       "uy": "Astra، Sol، Luna ۋە Claude مودېللىرىنىڭ رەسمىي باھاسى، context چېكى ۋە ئىشلىتىش پەرقى",
       "en": "Verified OpenAI and Claude model IDs, API prices, context limits, and practical selection advice"
@@ -341,7 +345,7 @@
       "Claude Sonnet 5.5",
       "Claude Opus 5.5"
     ],
-    "updatedAt": "2026-10-03"
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "openai-gpt-6-astra",
@@ -349,6 +353,7 @@
       "uy": "GPT-6 Astra — OpenAI نىڭ يېڭى ئەۋلاد مودېللىرى",
       "en": "GPT-6 Astra — OpenAI's New Model Generation"
     },
+    "showEnglishTitle": true,
     "description": {
       "uy": "GPT-6 Astra نىڭ ئىقتىدارى، رەسمىي API باھاسى، context چېكى ۋە Sol، Luna بىلەن پەرقى",
       "en": "GPT-6 Astra capabilities, official API pricing, context limits, and comparison with Sol and Luna"
@@ -369,7 +374,7 @@
       "OpenAI models Uyghur guide",
       "GPT-6 Astra pricing"
     ],
-    "updatedAt": "2026-10-03",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/openai-gpt-6-astra-art.webp"
   },
   {
@@ -378,6 +383,7 @@
       "uy": "Claude Fable 5.1 ۋە Mythos 5.1 — Anthropic نىڭ يېڭى مودېللىرى",
       "en": "Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models"
     },
+    "showEnglishTitle": true,
     "description": {
       "uy": "Claude Fable 5.1 نىڭ رەسمىي ئۆلچىمى، باھاسى، زىيارىتى ۋە Mythos 5.1 بىلەن پەرقى",
       "en": "Claude Fable 5.1 specifications, pricing, availability, and the restricted Mythos 5.1 program"
@@ -398,7 +404,7 @@
       "Claude pricing",
       "Claude ئۇيغۇرچە"
     ],
-    "updatedAt": "2026-10-03",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/claude-fable-mythos-5-1-art.webp"
   },
   {
