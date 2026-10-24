@@ -271,9 +271,9 @@
 - [Google Gemini — Complete Guide](https://www.idirak.com/articles/google-gemini): Current Gemini lineup — Gemini 4 Argon, 3.8 Flash, Flash-Lite and Nano 4 — plus retired models and the Interactions API
 - [Open Source LLMs — DeepSeek, Qwen, Llama Guide](https://www.idirak.com/articles/open-source-llms): Guide to open source models like DeepSeek, Qwen, Llama, Mistral with deployment and fine-tuning
 - [AI Safety & Alignment — Complete Guide](https://www.idirak.com/articles/ai-safety-alignment): Guide to RLHF, Constitutional AI, Red Teaming, Guardrails and AI safety techniques
-- [Perplexity AI — Intelligent Search Engine](https://www.idirak.com/articles/perplexity-ai): Complete guide to Perplexity AI search engine, Pro Search, Q&A system and API
+- [Perplexity AI — AI Search Engine Guide](https://www.idirak.com/articles/perplexity-ai): Perplexity features, Free/Pro/Max pricing, Comet, and the Agent API that replaced Sonar. October 2026
 - [Grok and xAI — 2026 Guide](https://www.idirak.com/articles/grok-xai): October 2026 guide to grok-4.7 pricing, the API, X search, and the open Grok-1 weights
-- [AI Search Engines — The New Era](https://www.idirak.com/articles/ai-search-engines): Comparison of AI search engines including Perplexity, Google AI, Bing Copilot, You.com
+- [AI Search Engines — The New Era](https://www.idirak.com/articles/ai-search-engines): Comparing Perplexity, Google AI Overviews and AI Mode, Bing Copilot Search, and ChatGPT search. October 2026
 - [VPN — Virtual Private Network Complete Guide](https://www.idirak.com/articles/vpn-virtual-private-network): Complete Uyghur guide to VPN - what it is, how it works, types, usage, security and privacy
 - [Object Detection — Complete Guide](https://www.idirak.com/articles/object-detection): Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP
 - [Detection Models — YOLO, R-CNN, SSD Guide](https://www.idirak.com/articles/detection-models-yolo): Comparison and selection guide for YOLO (v5, v8, v11), Faster R-CNN, SSD, RetinaNet, and DETR detection models

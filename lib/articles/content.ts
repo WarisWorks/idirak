@@ -16248,24 +16248,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Perplexity بولسا ئەنئەنىۋى ئىزدەش ماتورىدىن پەرقلىق، AI بىلەن ھەرىكەتلەندۈرۈلگەن «جاۋاب ماتورى». ئۇ سوئالىڭىزغا بىۋاسىتە جاۋاب بېرىدۇ، مەنبە كۆرسىتىدۇ ۋە تور بەتلەرنى real-time تور سىيرىش ئارقىلىق تەكشۈرىدۇ."
+      "text": "Perplexity — ئەنئەنىۋى ئىزدەش ماتورىدىن پەرقلىق، AI ئارقىلىق ئىشلەيدىغان «جاۋاب ماتورى» (answer engine). ئۇ سوئالىڭىزغا بىۋاسىتە جاۋاب بېرىدۇ، تورنى ھەقىقىي ۋاقىتتا ئىزدەيدۇ ۋە ھەر جاۋابتا مەنبە كۆرسىتىدۇ."
     },
     {
       "type": "paragraph",
-      "text": "01 — Perplexity نېمە 02 — Pro Search 03 — مەنبە ۋە Citation 04 — API 05 — مۇقايىسە"
-    },
-    {
-      "type": "heading",
-      "text": "perplexity.ai",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "🔍"
-    },
-    {
-      "type": "paragraph",
-      "text": "سوئالىڭىزنى يېزىڭ..."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مەھسۇلات، باھا ۋە API ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "heading",
@@ -16274,149 +16261,121 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭى نەسىل AI ئىزدەش ماتورى"
-    },
-    {
-      "type": "paragraph",
-      "text": "Perplexity AI — 2022-يىلى قۇرۇلغان AI ئىزدەش شىركىتى. ئەنئەنىۋى ئىزدەش ماتورى (Google، Bing) ئۇلانما تىزىملىكى قايتۇرىدۇ، Perplexity بولسا سوئالغا بىۋاسىتە جاۋاب بېرىدۇ. ھەر بىر جاۋابنىڭ مەنبىسى كۆرسىتىلىدۇ."
+      "text": "Perplexity AI 2022-يىلى قۇرۇلغان AI ئىزدەش شىركىتى. ئەنئەنىۋى ئىزدەش ماتورى (Google، Bing) ئۇلانما تىزىملىكى قايتۇرىدۇ، Perplexity بولسا سوئالغا بىۋاسىتە جاۋاب بېرىدۇ ۋە جاۋابنىڭ مەنبىسىنى [1][2] شەكلىدە كۆرسىتىدۇ."
     },
     {
       "type": "heading",
       "text": "جاۋاب ماتورى",
-      "level": 2
+      "level": 3
     },
     {
       "type": "paragraph",
-      "text": "ئۇلانما تىزىملىكى ئەمەس، بەلكى سوئالغا بىۋاسىتە جاۋاب. AI مەزمۇننى خۇلاسىلەيدۇ."
+      "text": "ئۇلانما تىزىملىكى ئەمەس، بەلكى سوئالغا بىۋاسىتە جاۋاب. AI تاپقان مەزمۇننى خۇلاسىلەيدۇ."
     },
     {
       "type": "heading",
       "text": "مەنبە كۆرسىتىش",
-      "level": 2
+      "level": 3
     },
     {
       "type": "paragraph",
-      "text": "ھەر جاۋابنىڭ مەنبىسى كۆرسىتىلىدۇ. ئىشەنچلىكلىك ۋە تەكشۈرۈش ئاسان."
-    },
-    {
-      "type": "heading",
-      "text": "Real-time ئىزدەش",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "تورنى real-time ئىزدەيدۇ. ئەڭ يېڭى مەلۇماتلارنى تاپالايدۇ."
+      "text": "ھەر جاۋابنىڭ مەنبىسى كۆرسىتىلىدۇ. شۇڭا مۇھىم پاكىتنى ئەسلى مەنبەدىن ئۆزىڭىز تەكشۈرەلەيسىز."
     },
     {
       "type": "heading",
       "text": "داۋاملىق سوئال",
-      "level": 2
+      "level": 3
     },
     {
       "type": "paragraph",
-      "text": "بىر سوئالدىن كېيىن داۋاملىق سوئال قويۇشقا بولىدۇ. context ساقلىنىدۇ."
+      "text": "بىر سوئالدىن كېيىن داۋاملىق سوئال قويالايسىز؛ سۆھبەتنىڭ مەزمۇنى (context) ساقلىنىدۇ."
     },
     {
       "type": "heading",
-      "text": "Pro Search vs Quick Search",
+      "text": "ئاساسلىق ئىقتىدارلار",
       "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "ئىككى خىل ئىزدەش ھالىتى"
     },
     {
       "type": "table",
       "rows": [
         [
-          "ئۆلچەم",
-          "Quick Search",
-          "Pro Search"
+          "ئىقتىدار",
+          "نېمە قىلىدۇ"
         ],
         [
-          "تېزلىك",
-          "تېز",
-          "ئاستا (5-10 سېكۇنت)"
+          "Search",
+          "ئادەتتىكى ئىزدەش: تېز جاۋاب ۋە مەنبەلەر."
         ],
         [
-          "چوڭقۇرلۇق",
-          "ئاساسىي",
-          "چوڭقۇر تەھلىل"
+          "Research",
+          "مۇرەككەپ سوئالنى كۆپ باسقۇچتا تەتقىق قىلىپ، تەپسىلىي دوكلات تەييارلايدۇ."
         ],
         [
-          "مەنبە سانى",
-          "3-5",
-          "10-20+"
+          "Create files and apps",
+          "دوكلات، جەدۋەل، slide، dashboard ۋە كىچىك تور ئەپلىرىنى ياسايدۇ."
         ],
         [
-          "باھاسى",
-          "ھەقسىز",
-          "Pro ئەزالىق ($20/ئاي)"
+          "Computer",
+          "ۋەزىپىنى ئۆزى ئىجرا قىلىدىغان agent؛ Pro دا چەكلىك، Max تا ئەڭ كۆپ ئىشلىتىش چېكى بار."
         ],
         [
-          "ماس ئىشلار",
-          "تېز سوئال",
-          "تەتقىقات، تەھلىل"
+          "Spaces",
+          "مەلۇم تېمىدىكى ئىزدەش، ھۆججەت ۋە كۆرسەتمىلەرنى بىر يەرگە توپلاپ، باشقىلار بىلەن ئورتاقلىشىش."
+        ],
+        [
+          "Comet",
+          "Perplexity نىڭ AI توركۆرگۈسى؛ 2025-يىلى ئۆكتەبىردىن باشلاپ ھەممە ئادەمگە ھەقسىز."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "پىلانلار ۋە باھا",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "پىلان",
+          "باھا (ئامېرىكا دوللىرى)",
+          "ئاساسلىق پەرقى"
+        ],
+        [
+          "Free",
+          "$0",
+          "چەكلىك كۈندىلىك ئىشلىتىش، ھەر جاۋابتا مەنبە، ئاساسىي مودېللار"
+        ],
+        [
+          "Pro",
+          "ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17)",
+          "Research، ئالدىنقى قاتاردىكى مودېللار، Computer نى چەكلىك ئىشلىتىش"
+        ],
+        [
+          "Max",
+          "ئايلىق $200 ياكى يىللىق $2,000",
+          "ئەڭ يۇقىرى ئىشلىتىش چېكى، Computer، Brain، Comet تىكى Max Assistant"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "Pro Search كۈچەيتىلگەن ئىزدەش. مۇرەككەپ سوئاللارنى بىر قانچە قەدەمدە بىر تەرەپ قىلىدۇ. كۆپ مەنبىنى تەكشۈرۈپ، تېخىمۇ تولۇق جاۋاب بېرىدۇ."
+      "text": "Max نىڭ يىللىق تۆلەش تاللىشى پەقەت تور بەتتە بار. تىم ۋە كارخانىلار ئۈچۈن ئايرىم Enterprise پىلانلىرى بار."
+    },
+    {
+      "type": "link",
+      "text": "Perplexity — پىلان ۋە باھالار",
+      "href": "https://www.perplexity.ai/hub/pricing"
+    },
+    {
+      "type": "link",
+      "text": "Perplexity Max ھەققىدە",
+      "href": "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max"
     },
     {
       "type": "heading",
-      "text": "ئالاھىدىلىكلىرى",
+      "text": "باشقا ئىزدەش قوراللىرى بىلەن سېلىشتۇرۇش",
       "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "Perplexity نىڭ ئاساسىي ئىقتىدارلىرى"
-    },
-    {
-      "type": "heading",
-      "text": "توپلاملار",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "ئىزدەش نەتىجىلىرىنى ساقلاش ۋە تەشكىللەش. تەتقىقات پروژىسى ئۈچۈن قولايلىق."
-    },
-    {
-      "type": "heading",
-      "text": "فوكۇس ھالىتى",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "Academic، Writing، Math، Video قاتارلىق ئالاھىدە ھالەتلەر. مەقسەتكە ماس ئىزدەش."
-    },
-    {
-      "type": "heading",
-      "text": "ھۆججەت يۈكلەش",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "PDF، رەسىم يۈكلەپ سوئال سوراش. ھۆججەتتىن مەلۇمات ئېلىش."
-    },
-    {
-      "type": "heading",
-      "text": "بوشلۇقلار",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "گۇرۇپپا ھەمكارلىقى ئۈچۈن. تەتقىقات نەتىجىلىرىنى ئورتاقلىشىش."
-    },
-    {
-      "type": "heading",
-      "text": "باشقا ئىزدەش قوراللىرى بىلەن مۇقايىسە",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "Google، ChatGPT ۋە Perplexity"
     },
     {
       "type": "table",
@@ -16424,38 +16383,32 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "ئۆلچەم",
           "Perplexity",
-          "Google",
-          "ChatGPT"
+          "Google (AI Overviews / AI Mode)",
+          "ChatGPT search"
         ],
         [
           "جاۋاب شەكلى",
-          "بىۋاسىتە جاۋاب",
-          "ئۇلانما تىزىملىكى",
-          "سۆھبەت جاۋابى"
+          "بىۋاسىتە جاۋاب + مەنبە",
+          "ئادەتتىكى نەتىجە + AI خۇلاسىسى",
+          "سۆھبەت ئىچىدە جاۋاب + مەنبە"
         ],
         [
           "مەنبە",
           "ھەر جاۋابتا",
-          "يوق",
-          "چەكلىك"
+          "AI جاۋابى ئىچىدە ئۇلانما",
+          "ئىزدىگەندە كۆرسىتىلىدۇ"
         ],
         [
-          "Real-time",
-          "ھەئە",
-          "ھەئە",
-          "Browse (Plus)"
-        ],
-        [
-          "ھەقسىز",
-          "ھەئە (چەكلىك)",
-          "ھەئە",
-          "ھەئە (چەكلىك)"
+          "ھەقسىز نۇسخا",
+          "بار (چەكلىك)",
+          "بار",
+          "بار (چەكلىك)"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "قاچان Perplexity تاللاش: تېز، ئىشەنچلىك مەلۇمات لازىم بولغاندا. مەنبە تەكشۈرۈش مۇھىم بولغاندا. تەتقىقات ۋە ئۆگىنىش ئۈچۈن."
+      "text": "قاچان Perplexity نى تاللاش كېرەك: مەنبەنى تېز كۆرۈش، تەتقىقات ۋە بىر تېمىنى چوڭقۇر ئۆگىنىش لازىم بولغاندا. AI جاۋابى خاتا بولۇشى مۇمكىن، مۇھىم پاكىتنى ھامان ئەسلى مەنبەدىن تەكشۈرۈڭ."
     },
     {
       "type": "heading",
@@ -16464,50 +16417,68 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئاچقۇچىلار ئۈچۈن"
+      "text": "ئاچقۇچىلار ئۈچۈن ئەمدى ئاساسلىق API — Agent API. كونا Sonar Chat Completions نىڭ قوللىشى 2026-يىلى 27-سېنتەبىر ئاخىرلاشتى؛ قەدەمداش (synchronous) ۋە streaming تەلەپلىرى Agent API غا ئاپتوماتىك ئايلاندۇرۇلىدۇ، ئەمما يېڭى پروگراممىلاردا Agent API نى بىۋاسىتە ئىشلىتىڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent API بىر ئاچقۇچ بىلەن Perplexity نىڭ ئۆز sonar مودېلى ۋە OpenAI، Anthropic، Google، xAI قاتارلىق شىركەتلەرنىڭ مودېللىرىنى چاقىرالايدۇ. ئۇنىڭدا تور ئىزدەش، URL ئوقۇش، كود ئىجرا قىلىش sandbox ى ۋە MCP قاتارلىق ئىچكى قوراللار بار. perplexity/sonar نىڭ باھاسى ھەر 1M token كىرگۈزۈش $0.25، چىقىرىش $2.50."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "كونا Sonar مودېلى",
+          "Agent API دىكى effort دەرىجىسى"
+        ],
+        [
+          "Sonar، Sonar Pro",
+          "fast"
+        ],
+        [
+          "Sonar Reasoning Pro",
+          "low"
+        ],
+        [
+          "Sonar Deep Research",
+          "high (ئەڭ چوڭقۇر تەتقىقات ئۈچۈن xhigh)"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "code",
+      "text": "pip install perplexityai\nexport PERPLEXITY_API_KEY=\"your_api_key_here\""
+    },
+    {
+      "type": "paragraph",
+      "text": "perplexity_agent.py"
+    },
+    {
+      "type": "code",
+      "text": "from perplexity import Perplexity\n\nclient = Perplexity()  # PERPLEXITY_API_KEY نى environment تىن ئوقۇيدۇ\n\nresponse = client.responses.create(\n    effort=\"fast\",   # fast، low، medium، high، xhigh\n    input=\"سۈنئىي ئىدراك agent لىرىدىكى ئەڭ يېڭى ئۆزگىرىشلەر نېمە؟\",\n)\nprint(response.output_text)"
+    },
+    {
+      "type": "link",
+      "text": "Agent API مودېللىرى ۋە باھاسى",
+      "href": "https://docs.perplexity.ai/docs/agent-api/models"
+    },
+    {
+      "type": "link",
+      "text": "Sonar دىن Agent API غا كۆچۈش",
+      "href": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview"
     },
     {
       "type": "heading",
-      "text": "Sonar Small",
+      "text": "داۋاملىق ئوقۇش",
       "level": 2
     },
     {
-      "type": "paragraph",
-      "text": "تېز، ئارزان. ئاددىي سوئاللار ئۈچۈن."
-    },
-    {
-      "type": "heading",
-      "text": "Sonar Medium",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "تەڭپۇڭلۇق. كۆپىنچە ئىشلارغا ماس."
-    },
-    {
-      "type": "heading",
-      "text": "Sonar Large",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "ئەڭ كۈچلۈك. مۇرەككەپ تەتقىقات ئۈچۈن."
-    },
-    {
-      "type": "paragraph",
-      "text": "Perplexity API OpenAI-compatible فورماتتا. ئۆزگەرتىش ئاسان. Real-time ئىزدەش بىلەن بىرگە LLM قابىلىيىتى بار."
-    },
-    {
-      "type": "paragraph",
-      "text": "// Perplexity_Guide v1.0 | idirak.com | 2026"
-    },
-    {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Perplexity AI ئۇيغۇرچە قوللانمىسى"
-    },
-    {
-      "type": "paragraph",
-      "text": "Answer Engine · Citations · Real-time Search"
+      "type": "link",
+      "text": "AI ئىزدەش ماتورلىرى",
+      "href": "/articles/ai-search-engines"
     }
   ],
   "grok-xai": [
@@ -16526,7 +16497,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بۇ ماقالە 2026-يىلى ئۆكتەبىردىكى رەسمىي ھۆججەتكە تايىنىدۇ. باھا ۋە مودېل نامى تېز ئۆزگىرىدۇ، شۇڭا كود يېزىشتىن بۇرۇن docs.x.ai نى بىر قېتىم ئېچىڭ. 2026-يىلى سېنتەبىردە بۇ ھۆججەت بېتى SpaceXAI Docs دېگەن ماۋزۇ بىلەن تۇرىدۇ. API ئادرېسى يەنىلا api.x.ai."
+      "text": "بۇ ماقالە 2026-يىلى ئۆكتەبىردىكى رەسمىي ھۆججەتكە تايىنىدۇ (ئاخىرقى تەكشۈرۈش: 2026-10-24). باھا ۋە مودېل نامى تېز ئۆزگىرىدۇ، شۇڭا كود يېزىشتىن بۇرۇن docs.x.ai نى بىر قېتىم ئېچىڭ. API ئادرېسى api.x.ai."
     },
     {
       "type": "image",
@@ -16594,7 +16565,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "قوراللار: function calling، تور ئىزدىشى، X ئىزدىشى، كود ئىجرا قىلىش. Responses API دا grok-4.7 ئويلىنىش مەزمۇنىنى شىفىرلانغان ھالەتتە قايتۇرىدۇ. كۆپ نۆۋەتلىك سۆھبەتتە ئۇنى كېيىنكى سورۇنغا ئۆزگەرتمەي قايتۇرۇش كېرەك. Chat Completions بۇ جەھەتتە ئۆزگەرمىگەن."
+      "text": "قوراللار: function calling، تور ئىزدىشى، X ئىزدىشى، كود ئىجرا قىلىش. Responses API دا grok-4.7 ئويلىنىش مەزمۇنىنى شىفىرلانغان ھالەتتە قايتۇرىدۇ. كۆپ نۆۋەتلىك سۆھبەتتە ئۇنى كېيىنكى ئىلتىماسقا ئۆزگەرتمەي قايتۇرۇش كېرەك. Chat Completions بۇ جەھەتتە ئۆزگەرمىگەن."
     },
     {
       "type": "heading",
@@ -16612,6 +16583,10 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
+      "text": "2026-يىلى ئۆكتەبىردە ئاۋازلىق سۆھبەت مودېلى grok-voice-3.0 چىقتى؛ باھاسى Grok Voice 2.0 بىلەن ئوخشاش، grok-voice-2.0 بولسا ئەمەلدىن قالدۇرۇلدى (deprecated)."
+    },
+    {
+      "type": "paragraph",
       "text": "كود ئاگېنتى ئايرىم: grok-build-0.1. 2026-يىلى مايدا بالدۇر زىيارەتتە چىققان. ئورنىتىش قۇرى رەسمىي ھۆججەتتە مۇنداق:"
     },
     {
@@ -16620,7 +16595,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بۇ قۇر توردىكى اسكرىپتنى بىۋاسىتە ئىجرا قىلىدۇ. ئىشلىتىشتىن بۇرۇن ئادرېسنى ئۆزىڭىز ئېچىپ كۆرۈڭ."
+      "text": "بۇ قۇر توردىكى ئىسكرىپتنى بىۋاسىتە ئىجرا قىلىدۇ. ئىشلىتىشتىن بۇرۇن ئادرېسنى ئۆزىڭىز ئېچىپ كۆرۈڭ."
     },
     {
       "type": "heading",
@@ -16668,7 +16643,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "2024-يىلى 17-مارتتا xAI، Grok-1 نىڭ ئاساس مودېل ئېغىرلىقى ۋە قۇرۇلمىسىنى Apache 2.0 بىلەن ئېلان قىلدى. بۇ 2023-يىلى ئۆكتەبىردە تەربىيەسى تۈگىگەن خام نۇقتا. سۆھبەتكە نازۇك تەڭشەلمىگەن. 314 مىليارد پارامېتىرلىق Mixture-of-Experts. ھەر token دا ئېغىرلىقنىڭ تەخمىنەن 25 پىرسەنتى قوزغىلىدۇ. ئىجرا كودى github.com/xai-org/grok-1 دا، ئېغىرلىق Hugging Face دىكى xai-org/grok-1 دا."
+      "text": "2024-يىلى 17-مارتتا xAI، Grok-1 نىڭ ئاساس مودېل ئېغىرلىقى ۋە قۇرۇلمىسىنى Apache 2.0 بىلەن ئېلان قىلدى. بۇ 2023-يىلى ئۆكتەبىردە تەربىيىسى تۈگىگەن خام نۇقتا. سۆھبەتكە نازۇك تەڭشەلمىگەن. 314 مىليارد پارامېتىرلىق Mixture-of-Experts. ھەر token دا ئېغىرلىقنىڭ تەخمىنەن 25 پىرسەنتى قوزغىلىدۇ. ئىجرا كودى github.com/xai-org/grok-1 دا، ئېغىرلىق Hugging Face دىكى xai-org/grok-1 دا."
     },
     {
       "type": "paragraph",
@@ -16763,7 +16738,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "2026-يىلى 21-سېنتەبر، grok-4.7 خاتىرىسى: https://docs.x.ai/developers/release-notes"
+      "text": "2026-يىلى 21-سېنتەبىر، grok-4.7 خاتىرىسى: https://docs.x.ai/developers/release-notes"
     },
     {
       "type": "list-item",
@@ -16803,32 +16778,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئەنئەنىۋى ئىزدەش ماتورلىرى ئۇلانما تىزىملىكى قايتۇرىدۇ. AI ئىزدەش ماتورلىرى بولسا سوئالغا بىۋاسىتە جاۋاب بېرىدۇ. بۇ ماقالىدە Perplexity، Google AI Overview، Bing Copilot، You.com قاتارلىق يېڭى نەسىل ئىزدەش قوراللىرىنى سېلىشتۇرىمىز."
+      "text": "ئەنئەنىۋى ئىزدەش ماتورلىرى ئۇلانما تىزىملىكى قايتۇرىدۇ. AI ئىزدەش قوراللىرى بولسا سوئالغا بىۋاسىتە جاۋاب بېرىدۇ. بۇ ماقالىدە Perplexity، Google نىڭ AI Overviews ۋە AI Mode، Microsoft نىڭ Copilot Search ۋە ChatGPT search نى سېلىشتۇرىمىز."
     },
     {
       "type": "paragraph",
-      "text": "01 — يېڭى دەۋر 02 — Perplexity 03 — Google AI 04 — Bing Copilot 05 — باشقىلار 06 — مۇقايىسە"
-    },
-    {
-      "type": "heading",
-      "text": "ai-search-2026",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "Answer Engine"
-    },
-    {
-      "type": "paragraph",
-      "text": "AI Overviews"
-    },
-    {
-      "type": "paragraph",
-      "text": "Chat + Search"
-    },
-    {
-      "type": "paragraph",
-      "text": "AI Modes"
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مەھسۇلات، باھا ۋە API ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "heading",
@@ -16837,29 +16791,25 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئىزدەش قانداق ئۆزگەردى"
-    },
-    {
-      "type": "paragraph",
-      "text": "2023-يىلدىن باشلاپ ئىزدەش سانائىتى چوڭ ئۆزگىرىشكە ئۇچرىدى. LLM تېخنىكىسى بىلەن، ئىزدەش ماتورلىرى ئەمدى پەقەت ئۇلانما تىزىملىكى قايتۇرماي، سوئالغا بىۋاسىتە جاۋاب بېرىدىغان «جاۋاب ماتورى» (Answer Engine) غا ئايلىنىۋاتىدۇ."
+      "text": "2023-يىلدىن باشلاپ ئىزدەش ساھەسى چوڭ ئۆزگىرىشكە ئۇچرىدى. LLM تېخنىكىسى بىلەن، ئىزدەش ماتورلىرى پەقەت ئۇلانما تىزىملىكى قايتۇرۇپلا قالماي، سوئالغا بىۋاسىتە جاۋاب بېرىدىغان «جاۋاب ماتورى» (answer engine) غا ئايلىنىۋاتىدۇ."
     },
     {
       "type": "heading",
       "text": "ئەنئەنىۋى ئىزدەش",
-      "level": 2
+      "level": 3
     },
     {
       "type": "paragraph",
-      "text": "ئاچقۇچلۇق سۆز يېزىڭ → 10 ئۇلانما تىزىملىكى → ھەر بىرىنى ئېچىپ كۆرۈڭ → جاۋابنى ئۆزىڭىز تېپىڭ."
+      "text": "ئاچقۇچلۇق سۆز يېزىڭ → ئۇلانما تىزىملىكى → ھەر بىرىنى ئېچىپ كۆرۈڭ → جاۋابنى ئۆزىڭىز تېپىڭ."
     },
     {
       "type": "heading",
       "text": "AI ئىزدەش",
-      "level": 2
+      "level": 3
     },
     {
       "type": "paragraph",
-      "text": "سوئالىڭىزنى يېزىڭ → AI تور ئىزدەيدۇ → نەتىجىلەرنى خۇلاسىلەيدۇ → بىۋاسىتە جاۋاب بېرىدۇ."
+      "text": "سوئالىڭىزنى يېزىڭ → AI تورنى ئىزدەيدۇ → نەتىجىلەرنى خۇلاسىلەيدۇ → مەنبىسى بىلەن بىۋاسىتە جاۋاب بېرىدۇ."
     },
     {
       "type": "heading",
@@ -16868,159 +16818,63 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئالدىنقى قاتاردىكى جاۋاب ماتورى"
+      "text": "2022-يىلى قۇرۇلغان، AI ئىزدەشنىڭ ئالدىنقى قاتاردىكى شىركەتلىرىدىن بىرى. ھەر جاۋابتا مەنبە كۆرسىتىدۇ؛ Research ھالىتى مۇرەككەپ سوئالنى كۆپ باسقۇچتا تەتقىق قىلىدۇ. Comet ناملىق AI توركۆرگۈسى ھەممە ئادەمگە ھەقسىز. Pro ئايلىق $20، Max ئايلىق $200."
+    },
+    {
+      "type": "link",
+      "text": "Perplexity AI قوللانمىسى",
+      "href": "/articles/perplexity-ai"
     },
     {
       "type": "heading",
-      "text": "مەنبە كۆرسىتىش",
+      "text": "Google: AI Overviews ۋە AI Mode",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "ھەر جاۋابنىڭ مەنبىسى كۆرسىتىلىدۇ. [1][2][3] شەكلىدە ئۇلانما بار."
+      "text": "Google AI Overviews نى 2024-يىلى ماي ئېيىدا ئامېرىكىدا ئىزدەش نەتىجىسىنىڭ ئۈستىگە قوشتى؛ 2025-يىلى سۆھبەت شەكلىدىكى AI Mode نى چىقاردى. ئىككىسى Gemini مودېللىرى بىلەن ئىشلەيدۇ. دەسلەپتە بەزى خاتا جاۋابلار سەۋەبىدىن تالاش-تارتىش بولغان."
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 15-ئۆكتەبىر Google AI Mode ۋە AI Overviews نى يېڭىلاپ، جاۋاب ئىچىدىكى ئۇلانمىلارنى تېخىمۇ ئۈستىدە ۋە كۆپرەك كۆرسىتىدىغان، رەسمىي تور بەتلەرنى ئايرىم بۆلەكتە كۆرسىتىشنى سىنايدىغان، يېڭى ماقالىلەر carousel نى تېخىمۇ كۆپ دۆلەت ۋە تىللارغا كېڭەيتىدىغانلىقىنى ئېلان قىلدى."
+    },
+    {
+      "type": "link",
+      "text": "Google — AI Mode ۋە AI Overviews يېڭىلىقى (2026-10-15)",
+      "href": "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/"
     },
     {
       "type": "heading",
-      "text": "چوڭقۇر ئىزدەش",
+      "text": "Microsoft: Bing دىكى Copilot Search",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "مۇرەككەپ سوئاللار ئۈچۈن كۆپ قەدەملىك تەتقىقات ئېلىپ بارىدۇ."
+      "text": "Microsoft 2025-يىلى 4-ئاپرېل Bing تا Copilot Search نى رەسمىي ئېلان قىلدى. ئۇ ئادەتتىكى ئىزدەش نەتىجىسى بىلەن مەنبەلىك AI جاۋابىنى بىرلەشتۈرىدۇ ۋە داۋاملىق سوئال قويۇشقا يول قويىدۇ."
+    },
+    {
+      "type": "link",
+      "text": "Microsoft — Copilot ئېلانى (2025-04-04)",
+      "href": "https://blogs.microsoft.com/blog/2025/04/04/your-ai-companion/"
     },
     {
       "type": "heading",
-      "text": "فوكۇس ھالىتى",
+      "text": "ChatGPT search",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Academic، Writing، Math قاتارلىق ئالاھىدە ھالەتلەر."
+      "text": "OpenAI 2024-يىلى 31-ئۆكتەبىر ChatGPT غا تور ئىزدەش ئىقتىدارىنى قوشتى. ChatGPT زۆرۈر تاپقاندا تورنى ئىزدەپ، جاۋاب بىلەن بىللە مەنبە ئۇلانمىلىرىنى كۆرسىتىدۇ. API دا بولسا Responses API نىڭ web_search قورالى ئارقىلىق ئىشلىتىلىدۇ."
     },
     {
-      "type": "paragraph",
-      "text": "Perplexity AI ئىزدەش مەيدانىنىڭ پىيونېرى. 2022-دە قۇرۇلغان، 2024-دە $1B+ باھالانغان. ھەر ئاي 100M+ زىيارەتچى."
-    },
-    {
-      "type": "heading",
-      "text": "Google AI Overview",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "گۈگىلنىڭ AI جاۋابى"
+      "type": "link",
+      "text": "OpenAI — ChatGPT search نىڭ ئېلانى",
+      "href": "https://openai.com/index/introducing-chatgpt-search/"
     },
     {
       "type": "heading",
-      "text": "AI خۇلاسىسى",
+      "text": "تولۇق سېلىشتۇرما",
       "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "ئىزدەش نەتىجىسىنىڭ ئۈستىدە AI ھاسىللىغان خۇلاسە. Gemini بىلەن قوزغىتىلىدۇ."
-    },
-    {
-      "type": "heading",
-      "text": "مەنبە بىرلەشتۈرۈش",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "ئەنئەنىۋى ئىزدەش نەتىجىسى بىلەن AI جاۋابى بىللە كۆرۈنىدۇ."
-    },
-    {
-      "type": "heading",
-      "text": "چوڭلۇقى",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "دۇنيادىكى ئەڭ چوڭ ئىزدەش ماتورى. مىليارد ئىشلەتكۈچى."
-    },
-    {
-      "type": "paragraph",
-      "text": "Google 2024-يىلى «AI Overviews» نى چىقاردى. بۇ Gemini مودېلى ئارقىلىق ئىزدەش نەتىجىسىنى خۇلاسىلەيدۇ. ئەمما بەزى خاتالىقلار سەۋەبىدىن تالاش-تارتىش بولدى."
-    },
-    {
-      "type": "heading",
-      "text": "Microsoft Bing Copilot",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "GPT بىلەن قوزغىتىلغان ئىزدەش"
-    },
-    {
-      "type": "heading",
-      "text": "سۆھبەت كۆرۈنمىسى",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "ئىزدەش بىلەن سۆھبەتنى بىرلەشتۈرىدۇ. ChatGPT ئۇسلۇبىدا جاۋاب."
-    },
-    {
-      "type": "heading",
-      "text": "GPT-4 قوزغىتىش",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "OpenAI نىڭ ئەڭ كۈچلۈك مودېلى بىلەن ئىشلەيدۇ."
-    },
-    {
-      "type": "heading",
-      "text": "رەسىم ھاسىللاش",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "DALL-E 3 بىلەن رەسىم ھاسىللاش قابىلىيىتى."
-    },
-    {
-      "type": "heading",
-      "text": "باشقا AI ئىزدەش قوراللىرى",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "You.com، Phind، Kagi ۋە باشقىلار"
-    },
-    {
-      "type": "heading",
-      "text": "كۆپ ھالەتلىك",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "Smart، Genius، Research، Create ھالىتلىرى. ھەر خىل ئىشقا ماس AI ئىزدەش."
-    },
-    {
-      "type": "heading",
-      "text": "ئاچقۇچىلار ئۈچۈن",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "پروگراممېرلار ئۈچۈن لايىھەلەنگەن. كود سوئاللىرىغا ئالاھىدە."
-    },
-    {
-      "type": "heading",
-      "text": "ھەقلىق ئىزدەش",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "ئېلان يوق، شەخسىيەت قوغداش. $5/ئاي دىن باشلاپ."
-    },
-    {
-      "type": "heading",
-      "text": "تولۇق مۇقايىسە",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "قايسىنى تاللاش كېرەك"
     },
     {
       "type": "table",
@@ -17028,14 +16882,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "ئۆلچەم",
           "Perplexity",
-          "Google AI",
-          "Bing Copilot",
-          "You.com"
+          "Google AI Mode",
+          "Copilot Search",
+          "ChatGPT search"
         ],
         [
-          "مەنبە",
+          "مەنبە كۆرسىتىش",
           "ھەر جاۋابتا",
-          "ھەئە",
+          "جاۋاب ئىچىدە ئۇلانما",
           "ھەئە",
           "ھەئە"
         ],
@@ -17044,46 +16898,37 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "ھەئە (چەكلىك)",
           "ھەئە",
           "ھەئە",
-          "ھەئە"
+          "ھەئە (چەكلىك)"
         ],
         [
-          "Pro باھاسى",
-          "$20/ئاي",
-          "—",
-          "Copilot Pro",
-          "$20/ئاي"
+          "ھەقلىق پىلان",
+          "Pro $20 / Max $200",
+          "Google AI Pro / Ultra",
+          "ھەقسىز ئىشلىتىلىدۇ",
+          "ChatGPT Go / Plus / Pro"
         ],
         [
-          "مودېل",
-          "Sonar + GPT/Claude",
-          "Gemini",
-          "GPT-4",
-          "كۆپ خىل"
-        ],
-        [
-          "ئۈستۈنلىكى",
-          "Citation",
-          "Scale",
-          "Integration",
-          "Modes"
+          "ئۈستۈنلۈكى",
+          "مەنبە ۋە تەتقىقات",
+          "ئىزدەش كۆلىمى",
+          "Windows / Edge بىلەن بىرلىشىش",
+          "سۆھبەت ۋە agent بىلەن بىرلىشىش"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "تەۋسىيە: تەتقىقات ۋە ئىشەنچلىك مەنبە لازىم بولسا → Perplexity . كۈندىلىك ئىزدەش → Google AI . Microsoft ecosystem ئىچىدە → Bing Copilot . كود سوئاللىرى → Phind ."
+      "text": "تەۋسىيە: مەنبە ۋە تەتقىقات مۇھىم بولسا → Perplexity. كۈندىلىك ئىزدەش → Google. Windows ۋە Edge ئىچىدە → Copilot Search. سۆھبەت ئارىسىدا ئىزدەش → ChatGPT search. قايسىسىنى ئىشلەتسىڭىزمۇ، AI جاۋابى خاتا بولۇشى مۇمكىن — مۇھىم پاكىتنى ئەسلى مەنبەدىن تەكشۈرۈڭ."
     },
     {
-      "type": "paragraph",
-      "text": "// AI_Search_Guide v1.0 | idirak.com | 2026"
+      "type": "heading",
+      "text": "داۋاملىق ئوقۇش",
+      "level": 2
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن AI ئىزدەش ماتورلىرى ئۇيغۇرچە قوللانمىسى"
-    },
-    {
-      "type": "paragraph",
-      "text": "Perplexity · Google AI · Bing Copilot · You.com"
+      "type": "link",
+      "text": "AI ئويدۇرما جاۋابلىرى",
+      "href": "/articles/ai-hallucinations"
     }
   ],
   "vpn-virtual-private-network": [
