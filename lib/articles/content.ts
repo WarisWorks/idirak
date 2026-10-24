@@ -10692,7 +10692,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# install \npip install vllm\n\n # start the server \nvllm serve meta-llama/Llama-3.1-8B-Instruct \\\n  --host 0.0.0.0 \\\n  --port 8000 \\\n  --dtype auto \\\n  --max-model-len 8192\n\n # call it like an OpenAI endpoint \ncurl http://localhost:8000/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"meta-llama/Llama-3.1-8B-Instruct\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"RAG نى قىسقا چۈشەندۈر\"}]\n  }'"
+      "text": "# install (Linux + NVIDIA GPU)\npip install -U vllm\n\n# start the server\nvllm serve Qwen/Qwen3-8B \\\n  --host 0.0.0.0 \\\n  --port 8000 \\\n  --dtype auto \\\n  --max-model-len 8192\n\n# call it like an OpenAI endpoint\ncurl http://localhost:8000/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"Qwen/Qwen3-8B\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"RAG نى قىسقا چۈشەندۈر\"}]\n  }'"
     },
     {
       "type": "heading",
@@ -10701,7 +10701,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئالدى بىلەن يەككە GPU، بىر مودېل، OpenAI-compatible endpoint بىلەن باشلاڭ. Benchmark نى كۆرۈپ ئاندىن tensor parallel، quantization ياكى autoscaling قا ئۆتۈڭ."
+      "text": "ئالدى بىلەن يەككە GPU، بىر مودېل، OpenAI-compatible endpoint بىلەن باشلاڭ. Benchmark نى كۆرۈپ ئاندىن tensor parallel، quantization ياكى autoscaling قا ئۆتۈڭ. 2026-يىلى ئۆكتەبىرگىچە ئەڭ يېڭى نەشرى vLLM 0.32.0 (2026-10-18)."
     },
     {
       "type": "heading",
@@ -10757,7 +10757,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "vllm serve mistralai/Mistral-7B-Instruct \\\n  --dtype bfloat16 \\\n  --tensor-parallel-size 2 \\\n  --gpu-memory-utilization 0.92 \\\n  --max-model-len 4096"
+      "text": "vllm serve mistralai/Mistral-7B-Instruct-v0.3 \\\n  --dtype bfloat16 \\\n  --tensor-parallel-size 2 \\\n  --gpu-memory-utilization 0.92 \\\n  --max-model-len 4096"
     },
     {
       "type": "heading",
@@ -10850,15 +10850,15 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "JSON"
+      "text": "CLI"
     },
     {
       "type": "paragraph",
-      "text": "benchmark_snapshot.json"
+      "text": "bench.sh"
     },
     {
       "type": "code",
-      "text": "{\n  \"model\": \"Llama-3.1-8B-Instruct\",\n  \"concurrency\": 16,\n  \"ttft_ms_p50\": 690,\n  \"ttft_ms_p95\": 1210,\n  \"tokens_per_second\": 154.2,\n  \"gpu_memory_gb\": 20.8,\n  \"notes\": \"8192 context, bf16, single node\"\n}"
+      "text": "# server ئىشلەپ تۇرغاندا، ئىككىنچى terminal دا:\nvllm bench serve \\\n  --model Qwen/Qwen3-8B \\\n  --dataset-name random \\\n  --random-input-len 1024 \\\n  --random-output-len 256 \\\n  --num-prompts 200 \\\n  --max-concurrency 16\n# نەتىجىدە TTFT، TPOT، throughput ۋە P99 latency كۆرسىتىلىدۇ"
     },
     {
       "type": "heading",
@@ -10867,11 +10867,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "چوڭ مودېللەرنى بىر قانچە GPU غا تارقىتىش"
+      "text": "چوڭ مودېللارنى بىر قانچە GPU غا تارقىتىش"
     },
     {
       "type": "paragraph",
-      "text": "70B+ مودېللەر بىر GPU غا سىغمايدۇ. vLLM نىڭ tensor parallelism ئىقتىدارى مودېلنى GPU لار ئارىسىدا پارچىلايدۇ. بۇ pipeline parallelism دىن پەرقلىق — batch بۆلۈنمەيدۇ، weight بۆلۈنىدۇ."
+      "text": "70B+ مودېللار بىر GPU غا سىغمايدۇ. vLLM نىڭ tensor parallelism ئىقتىدارى مودېلنى GPU لار ئارىسىدا پارچىلايدۇ. بۇ pipeline parallelism دىن پەرقلىق — batch بۆلۈنمەيدۇ، weight بۆلۈنىدۇ."
     },
     {
       "type": "paragraph",
@@ -10883,7 +10883,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# 2 GPU with tensor parallelism \nvllm serve meta-llama/Llama-3.1-70B-Instruct \\\n  --tensor-parallel-size 2 \\\n  --dtype bfloat16 \\\n  --max-model-len 4096 \\\n  --gpu-memory-utilization 0.90\n\n # 4 GPU for even larger models \nvllm serve mistralai/Mixtral-8x22B-Instruct-v0.1 \\\n  --tensor-parallel-size 4 \\\n  --dtype auto"
+      "text": "# 2 GPU with tensor parallelism\nvllm serve Qwen/Qwen3-32B \\\n  --tensor-parallel-size 2 \\\n  --dtype bfloat16 \\\n  --max-model-len 4096 \\\n  --gpu-memory-utilization 0.90\n\n# 8 GPU: tensor parallel 4 × pipeline parallel 2\nvllm serve <large-model> \\\n  --tensor-parallel-size 4 \\\n  --pipeline-parallel-size 2"
     },
     {
       "type": "heading",
@@ -10901,7 +10901,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "vLLM دا experimental. ئادەتتە TP كىفايە قىلىدۇ."
+      "text": "--pipeline-parallel-size بىلەن قوزغىتىلىدۇ؛ ئادەتتە بىر node ئىچىدە TP، كۆپ node دا TP + PP ئىشلىتىلىدۇ."
     },
     {
       "type": "heading",
@@ -10910,7 +10910,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "PCIe دىن 5-10x تېز. Multi-GPU setup دا NVLink بولسا latency پەرقى سىزىلارلىق."
+      "text": "NVLink نىڭ band width ى PCIe دىن خېلى يۇقىرى؛ TP دا GPU لار ھەر قەدەمدە سانلىق مەلۇمات ئالماشتۇرىدىغان بولغاچقا، NVLink بولسا پەرقى سىزىلارلىق."
     },
     {
       "type": "heading",
@@ -10936,7 +10936,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from  openai  import  OpenAI\n\nclient = OpenAI(\n    base_url= \"http://localhost:8000/v1\" ,\n    api_key= \"not-needed\" ,   # vLLM auth optional \n)\n\nresponse = client. chat . completions . create (\n    model= \"meta-llama/Llama-3.1-70B-Instruct\" ,\n    messages=[\n        { \"role\" :  \"system\" ,  \"content\" :  \"تېخنىكا ماھىرى سىز.\" },\n        { \"role\" :  \"user\" ,  \"content\" :  \"RAG نىڭ ئەۋزەللىكىنى قىسقا چۈشەندۈر.\" }\n    ],\n    max_tokens= 512 ,\n    temperature= 0.7 ,\n)\n\n print (response.choices[ 0 ].message.content)"
+      "text": "from  openai  import  OpenAI\n\nclient = OpenAI(\n    base_url= \"http://localhost:8000/v1\" ,\n    api_key= \"not-needed\" ,   # vLLM auth optional \n)\n\nresponse = client. chat . completions . create (\n    model= \"Qwen/Qwen3-32B\" ,\n    messages=[\n        { \"role\" :  \"system\" ,  \"content\" :  \"تېخنىكا ماھىرى سىز.\" },\n        { \"role\" :  \"user\" ,  \"content\" :  \"RAG نىڭ ئەۋزەللىكىنى قىسقا چۈشەندۈر.\" }\n    ],\n    max_tokens= 512 ,\n    temperature= 0.7 ,\n)\n\n print (response.choices[ 0 ].message.content)"
     },
     {
       "type": "heading",
@@ -10961,7 +10961,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from  openai  import  OpenAI\n\nclient = OpenAI(base_url= \"http://localhost:8000/v1\" , api_key= \"x\" )\n\nstream = client. chat . completions . create (\n    model= \"meta-llama/Llama-3.1-8B-Instruct\" ,\n    messages=[{ \"role\" :  \"user\" ,  \"content\" :  \"Python دا RAG pipeline چۈشەندۈر\" }],\n    stream= True ,\n)\n\n for  chunk  in  stream:\n    delta = chunk.choices[ 0 ].delta.content\n     if  delta:\n         print (delta, end= \"\" , flush= True )"
+      "text": "from  openai  import  OpenAI\n\nclient = OpenAI(base_url= \"http://localhost:8000/v1\" , api_key= \"x\" )\n\nstream = client. chat . completions . create (\n    model= \"Qwen/Qwen3-8B\" ,\n    messages=[{ \"role\" :  \"user\" ,  \"content\" :  \"Python دا RAG pipeline چۈشەندۈر\" }],\n    stream= True ,\n)\n\n for  chunk  in  stream:\n    delta = chunk.choices[ 0 ].delta.content\n     if  delta:\n         print (delta, end= \"\" , flush= True )"
     },
     {
       "type": "heading",
@@ -10978,7 +10978,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import  asyncio\n from  openai  import  AsyncOpenAI\n\nclient = AsyncOpenAI(base_url= \"http://localhost:8000/v1\" , api_key= \"x\" )\n\n async def   ask (question:  str ) ->  str :\n    resp =  await  client. chat . completions . create (\n        model= \"meta-llama/Llama-3.1-8B-Instruct\" ,\n        messages=[{ \"role\" :  \"user\" ,  \"content\" : question}],\n    )\n     return  resp.choices[ 0 ].message.content\n\n async def   main ():\n    questions = [ \"RAG نېمە؟\" ,  \"LangChain نېمە؟\" ,  \"vLLM نېمە؟\" ]\n    results =  await  asyncio. gather (*[ ask (q)  for  q  in  questions])\n     for  q, r  in   zip (questions, results):\n         print ( f\"Q:  {q} \\nA:  {r[:100]} ...\\n\" )\n\nasyncio. run ( main ())"
+      "text": "import  asyncio\n from  openai  import  AsyncOpenAI\n\nclient = AsyncOpenAI(base_url= \"http://localhost:8000/v1\" , api_key= \"x\" )\n\n async def   ask (question:  str ) ->  str :\n    resp =  await  client. chat . completions . create (\n        model= \"Qwen/Qwen3-8B\" ,\n        messages=[{ \"role\" :  \"user\" ,  \"content\" : question}],\n    )\n     return  resp.choices[ 0 ].message.content\n\n async def   main ():\n    questions = [ \"RAG نېمە؟\" ,  \"LangChain نېمە؟\" ,  \"vLLM نېمە؟\" ]\n    results =  await  asyncio. gather (*[ ask (q)  for  q  in  questions])\n     for  q, r  in   zip (questions, results):\n         print ( f\"Q:  {q} \\nA:  {r[:100]} ...\\n\" )\n\nasyncio. run ( main ())"
     },
     {
       "type": "paragraph",
@@ -10986,7 +10986,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "vLLM، Ollama ۋە TGI نىڭ پەرقى",
+      "text": "vLLM، SGLang، Ollama ۋە TGI نىڭ پەرقى",
       "level": 2
     },
     {
@@ -10999,32 +10999,38 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Runtime",
           "قەيەردە كۈچلۈك",
-          "ماس كىلىدىغان ئىش",
-          "نۇقتا"
+          "ماس كېلىدىغان ئىش",
+          "ھالىتى (2026-10)"
         ],
         [
           "vLLM",
-          "throughput + API compatibility",
+          "throughput + OpenAI-compatible API",
           "production serving, concurrent chat",
-          "high-traffic app"
+          "ئاكتىپ (0.32.0)"
+        ],
+        [
+          "SGLang",
+          "تېز serving، structured output",
+          "agent / كۆپ قەدەملىك تەلەپلەر",
+          "ئاكتىپ (0.5.22)"
         ],
         [
           "Ollama",
           "local simplicity",
           "developer laptop, local demos",
-          "easy start"
+          "ئاكتىپ"
         ],
         [
           "TGI",
-          "HF ecosystem integration",
-          "huggingface-centric stack",
-          "ops style پەرقى بار"
+          "HF ecosystem",
+          "كونا HF stack",
+          "maintenance mode — HF ئۆزى vLLM ۋە SGLang نى تەۋسىيە قىلىدۇ"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "Rule of thumb: laptop ياكى private offline demo ئۈچۈن Ollama ئاددىي. API-compatible serving ۋە concurrency ئۈچۈن vLLM كۈچلۈك. Existing Hugging Face ops stack بولسا TGI نى قاراپ بېقىڭ."
+      "text": "ئاددىي قائىدە: laptop ياكى offline demo ئۈچۈن Ollama. API-compatible serving ۋە concurrency ئۈچۈن vLLM ياكى SGLang. TGI ھازىر maintenance mode دا، يېڭى لايىھىدە ئىشلەتمەڭ."
     },
     {
       "type": "heading",
@@ -11081,16 +11087,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "High-speed inference دېگەن پەقەت GPU كۈچلۈك دېگەنلىك ئەمەس. Runtime architecture، batching behavior، memory planning ۋە client pattern نىڭ ھەممىسى بىرلىكتە performance نى بەلگىلەيدۇ."
     },
     {
-      "type": "paragraph",
-      "text": "// vLLM_Inference_Guide v1.0 | idirak.com | 2026"
+      "type": "link",
+      "text": "vLLM رەسمىي ھۆججىتى",
+      "href": "https://docs.vllm.ai/en/latest/"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن vLLM ۋە High-Speed Inference ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "vLLM — Parallelism ۋە Scaling",
+      "href": "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
     },
     {
-      "type": "paragraph",
-      "text": "PagedAttention · Throughput · TTFT · GPU Memory · Serving"
+      "type": "link",
+      "text": "TGI maintenance mode ئۇقتۇرۇشى (GitHub)",
+      "href": "https://github.com/huggingface/text-generation-inference"
+    },
+    {
+      "type": "link",
+      "text": "Ollama — يەرلىك LLM",
+      "href": "/articles/ollama-local-llm"
     }
   ],
   "fine-tuning": [
@@ -11642,7 +11656,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "برۇت-فورس ھەممىنى كۆرۈپ چىقىدۇ. ANN index بولسا نۇرغۇن vector ئارىسىدىن ناھايىتى تېز top-k قايتۇرىدۇ."
+      "text": "Brute-force ئىزدەش ھەممە vector نى بىر-بىرلەپ سېلىشتۇرىدۇ. ANN index (مەسىلەن HNSW) بولسا نۇرغۇن vector ئارىسىدىن ناھايىتى تېز top-k قايتۇرىدۇ."
     },
     {
       "type": "heading",
@@ -11736,7 +11750,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Platform",
           "كۈچلۈك تەرەپ",
-          "ماس كىلىدىغان ئىش",
+          "ماس كېلىدىغان ئىش",
           "ئىزاھ"
         ],
         [
@@ -11762,12 +11776,18 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "local simplicity",
           "prototype, laptop, dev",
           "lightweight"
+        ],
+        [
+          "pgvector",
+          "Postgres ئىچىدە vector",
+          "SQL بىلەن بىللە، Supabase/Neon",
+          "ئايرىم DB كېرەك ئەمەس"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "Simple rule: prototype ئۈچۈن Chroma، managed production ئۈچۈن Pinecone، self-hosted modern choice ئۈچۈن Qdrant، schema-heavy semantic platform ئۈچۈن Weaviate نى ئالدى بىلەن كۆرۈڭ."
+      "text": "ئاددىي قائىدە: prototype ئۈچۈن Chroma، managed production ئۈچۈن Pinecone، self-hosted ئۈچۈن Qdrant، schema-heavy semantic platform ئۈچۈن Weaviate، Postgres ئىشلىتىۋاتقان بولسىڭىز pgvector نى ئالدى بىلەن كۆرۈڭ."
     },
     {
       "type": "heading",
@@ -11953,16 +11973,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "Vector DB = retrieval infrastructure. ئۇنى database دەپلا ئەمەس، search quality system دەپ قۇرۇڭ."
     },
     {
-      "type": "paragraph",
-      "text": "// VectorDatabase_Guide v1.0 | idirak.com | 2026"
+      "type": "link",
+      "text": "pgvector (GitHub)",
+      "href": "https://github.com/pgvector/pgvector"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Vector Database ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "RAG ۋە AI ئالگورىتملىرى",
+      "href": "/articles/rag-ai-algorithms"
     },
     {
-      "type": "paragraph",
-      "text": "Embedding · Similarity Search · Metadata Filter · RAG · Production"
+      "type": "link",
+      "text": "Fine-tuning ياكى RAG؟",
+      "href": "/articles/fine-tuning-vs-rag"
     }
   ],
   "fine-tuning-vs-rag": [
@@ -12451,11 +12474,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "FROM  node:20-alpine\n WORKDIR  /app\n\n COPY  package*.json ./\n RUN  npm ci\n\n COPY  . .\n RUN  npm run build\n\n EXPOSE  3000\n CMD  [ \"npm\" ,  \"start\" ]"
+      "text": "FROM node:24-alpine\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci\n\nCOPY . .\nRUN npm run build\n\nEXPOSE 3000\nCMD [\"npm\", \"start\"]"
     },
     {
       "type": "paragraph",
-      "text": "Layer cache نى ياخشى ئىشلىتىش ئۈچۈن package manifest نى ئاۋۋال كۆچۈرۈپ، `npm ci` نى شۇنىڭدىن كېيىن ئىجرا قىلىڭ. Code نى ئەڭ ئاخىرىدا كۆچۈرسىڭىز rebuild تېز بولىدۇ."
+      "text": "Layer cache نى ياخشى ئىشلىتىش ئۈچۈن package manifest نى ئاۋۋال كۆچۈرۈپ، `npm ci` نى شۇنىڭدىن كېيىن ئىجرا قىلىڭ. Code نى ئەڭ ئاخىرىدا كۆچۈرسىڭىز rebuild تېز بولىدۇ. Node 20 نىڭ قوللىشى 2026-يىلى 30-ئاپرېلدا ئاخىرلاشتى؛ ھازىر LTS نەشرى Node 24 (Node 26 2026-يىلى 28-ئۆكتەبىردە LTS بولىدۇ)."
     },
     {
       "type": "heading",
@@ -12505,7 +12528,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "docker run -d \\\n  -p 5432:5432 \\\n  -v pgdata:/var/lib/postgresql/data \\\n  postgres:16"
+      "text": "docker run -d \\\n  -p 5432:5432 \\\n  -e POSTGRES_PASSWORD=secret \\\n  -v pgdata:/var/lib/postgresql \\\n  postgres:18"
+    },
+    {
+      "type": "paragraph",
+      "text": "دىققەت: postgres:18 دىن باشلاپ volume نى /var/lib/postgresql غا ئۇلاش كېرەك (17 ۋە ئۇنىڭدىن تۆۋەن نەشرىدە /var/lib/postgresql/data ئىدى). POSTGRES_PASSWORD بەرمىسىڭىز container قوزغالمايدۇ."
     },
     {
       "type": "heading",
@@ -12567,11 +12594,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "docker-compose.yml"
+      "text": "compose.yaml"
     },
     {
       "type": "code",
-      "text": "services:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - db\n\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n\nvolumes:\n  pgdata:"
+      "text": "services:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - db\n\n  db:\n    image: postgres:18\n    environment:\n      POSTGRES_PASSWORD: secret\n    volumes:\n      - pgdata:/var/lib/postgresql\n\nvolumes:\n  pgdata:"
     },
     {
       "type": "paragraph",
@@ -12689,16 +12716,29 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "Containerize first, orchestrate second. ئالدى بىلەن app نى بىر container دا توغرا يۈرگۈزۈپ چىقىڭ، ئاندىن compose، platform ياكى Kubernetes قا ئۆتۈڭ."
     },
     {
-      "type": "paragraph",
-      "text": "// Docker_Containers_Guide v1.0 | idirak.com | 2026"
+      "type": "link",
+      "text": "Docker — Multi-stage build",
+      "href": "https://docs.docker.com/build/building/multi-stage/"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Docker & Containers ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "Docker Compose ھۆججىتى",
+      "href": "https://docs.docker.com/compose/"
     },
     {
-      "type": "paragraph",
-      "text": "Image · Container · Volume · Network · Compose · Deployment"
+      "type": "link",
+      "text": "postgres رەسمىي image (PGDATA ئۆزگىرىشى)",
+      "href": "https://hub.docker.com/_/postgres"
+    },
+    {
+      "type": "link",
+      "text": "Node.js نەشر جەدۋىلى",
+      "href": "https://nodejs.org/en/about/previous-releases"
+    },
+    {
+      "type": "link",
+      "text": "Hosting ۋە Deploy سۇپىلىرى",
+      "href": "/articles/hosting-platforms"
     }
   ],
   "vibe-coding": [
