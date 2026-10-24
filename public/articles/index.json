@@ -595,12 +595,12 @@
   {
     "id": "python-ai",
     "title": {
-      "uy": "Python AI كودلاش — ئۇيغۇرچە تولۇق يىلنامە",
-      "en": "Python AI Coding — Complete Guide"
+      "uy": "Python AI كودلاش — ئۇيغۇرچە قوللانما",
+      "en": "Python AI Coding — Guide"
     },
     "description": {
-      "uy": "Python دىكى AI ۋە ماشىنا ئۆگىنىش كۈتۈپخانىلىرى ئۈچۈن تولۇق كود مىساللىرى ۋە قوللىنىش يوللىرى",
-      "en": "Complete guide to Python AI and machine learning libraries with practical code examples"
+      "uy": "PyTorch، TensorFlow، pandas، scikit-learn ۋە Transformers قاتارلىق Python AI كۇتۇپخانىلىرىنىڭ 2026-يىلى ئۆكتەبىرگە ماس كود مىساللىرى",
+      "en": "Python AI library code examples — PyTorch, TensorFlow, pandas, scikit-learn, Transformers — for October 2026 versions"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -608,7 +608,9 @@
     },
     "icon": "code",
     "date": "2026-04",
-    "image": "/articles/images/python-ai-art.webp"
+    "image": "/articles/images/python-ai-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "prompt-engineering",
@@ -672,12 +674,12 @@
   {
     "id": "hosting-platforms",
     "title": {
-      "uy": "Hosting & Deploy سۇپىلىرى — ئۇيغۇرچە يىلنامە",
-      "en": "Hosting & Deploy Platforms — Complete Guide"
+      "uy": "Hosting ۋە Deploy سۇپىلىرى — ئۇيغۇرچە مۇقايىسە",
+      "en": "Hosting & Deploy Platforms — Comparison"
     },
     "description": {
-      "uy": "Vercel، Netlify، Railway قاتارلىق ھوستىڭ سۇپىلىرىنىڭ مۇقايىسىسى",
-      "en": "Comparison of hosting platforms including Vercel, Netlify, Railway and more"
+      "uy": "Vercel، Netlify، Railway، Render، Fly.io، Cloudflare، GitHub Pages ۋە Supabase نىڭ ھەقسىز قەۋىتى، باھاسى ۋە قاچان قايسىنى تاللاش",
+      "en": "Free tiers, pricing and when to choose Vercel, Netlify, Railway, Render, Fly.io, Cloudflare, GitHub Pages and Supabase"
     },
     "category": {
       "uy": "تېخنىكا",
@@ -686,7 +688,8 @@
     "icon": "cloud",
     "date": "2026-04",
     "image": "/articles/images/hosting-platforms-art.webp",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "ai-agents",
@@ -800,12 +803,12 @@
   {
     "id": "vibe-coding",
     "title": {
-      "uy": "Vibe Coding — ئۇيغۇرچە تولۇق يىلنامە",
-      "en": "Vibe Coding — Complete Guide"
+      "uy": "Vibe Coding — AI بىلەن كودلاش قوللانمىسى",
+      "en": "Vibe Coding — AI Coding Guide"
     },
     "description": {
-      "uy": "Cursor، Claude Code، v0 قاتارلىق AI كودلاش قوراللىرى ۋە workflow ھەققىدە",
-      "en": "Guide to AI coding tools like Cursor, Claude Code, v0 and modern development workflow"
+      "uy": "Cursor، GitHub Copilot، Claude Code، v0، Bolt قاتارلىق AI كودلاش قوراللىرى، رەسمىي باھالىرى ۋە Vibe Coding جەريانى",
+      "en": "AI coding tools like Cursor, GitHub Copilot, Claude Code, v0 and Bolt — official pricing and a practical vibe coding workflow"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -814,7 +817,9 @@
     "icon": "code",
     "logo": "/icons/copilot-color.svg",
     "date": "2026-04",
-    "image": "/articles/images/vibe-coding-art.webp"
+    "image": "/articles/images/vibe-coding-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "mcp-model-context-protocol",
@@ -1198,6 +1203,8 @@
       "LLM wiki vs RAG",
       "Karpathy llm-wiki",
       "personal knowledge base LLM"
-    ]
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   }
 ]

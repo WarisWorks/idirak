@@ -295,6 +295,48 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
     { question: "2026-يىلى ئەڭ كۈچلۈك LLM لار قايسىلار؟", answer: "2026-يىلى ئۆكتەبىردىكى ئاساسلىق تىجارەت مودېللىرى OpenAI نىڭ GPT-6 ئائىلىسى، Anthropic نىڭ Claude 5.5 ۋە Fable 5.1، Google نىڭ Gemini 4 Argon. ئوچۇق ئېغىرلىقلىق مودېللاردا DeepSeek V4، Qwen3.8 ۋە Meta نىڭ Muse Spark Open ئالدىنقى قاتاردا." },
     { question: "Context window دېگەن نېمە؟", answer: "مودېل بىر قېتىمدا كۆرەلەيدىغان token لارنىڭ ئەڭ كۆپ سانى. GPT-6 ۋە Claude 5.5 ئائىلىلىرىدە تەخمىنەن 1M، Gemini 4 Argon دا 1,048,576 token." },
   ],
+  "python-ai": [
+    {
+      "question": "2026-يىلى PyTorch نى GPU بىلەن قانداق ئورنىتىمەن؟",
+      "answer": "pytorch.org/get-started/locally دىكى بۇيرۇقنى ئىشلىتىڭ. PyTorch 2.14 ئۈچۈن CUDA 12.6، 13.0 ۋە 13.2 نۇسخىلىرى بار، مەسىلەن: pip install torch --index-url https://download.pytorch.org/whl/cu130"
+    },
+    {
+      "question": "TensorFlow Windows دا GPU نى ئىشلىتەمدۇ؟",
+      "answer": "Windows دا بىۋاسىتە GPU قوللىشى TensorFlow 2.10 دىن كېيىن توختىغان. GPU ئۈچۈن Linux ياكى WSL2 دا pip install \"tensorflow[and-cuda]\" نى ئىشلىتىڭ؛ macOS دا TensorFlow پەقەت CPU دا ئىشلەيدۇ."
+    },
+    {
+      "question": "Transformers TensorFlow نى قوللامدۇ؟",
+      "answer": "ياق. Transformers v5 دىن باشلاپ TensorFlow ۋە Flax قوللىشى ئېلىپ تاشلاندى؛ كۇتۇپخانا ئەمدى PyTorch غا مەركەزلەشتى."
+    }
+  ],
+  "vibe-coding": [
+    {
+      "question": "Vibe Coding ئاتالغۇسىنى كىم، قاچان ئوتتۇرىغا قويغان؟",
+      "answer": "Andrej Karpathy 2025-يىلى 2-فېۋرال X تا ئوتتۇرىغا قويغان. Collins لۇغىتى ئۇنى 2025-يىلىنىڭ سۆزى قىلىپ تاللىغان."
+    },
+    {
+      "question": "Claude Code نى قانداق ئورنىتىمەن؟",
+      "answer": "macOS / Linux / WSL دا: curl -fsSL https://claude.ai/install.sh | bash. Windows PowerShell دا: irm https://claude.ai/install.ps1 | iex. Claude Code ھەقلىق Claude پىلانى (Pro دىن باشلاپ) ياكى API ھېساباتى بىلەن ئىشلەيدۇ."
+    },
+    {
+      "question": "ئەڭ ئەرزان AI كودلاش قورالى قايسى؟",
+      "answer": "GitHub Copilot، Cursor، v0، Bolt، Replit ۋە Windsurf نىڭ ھەقسىز قەۋىتى بار؛ Aider ئوچۇق كودلۇق، پەقەت مودېل API ھەققىنى تۆلەيسىز. باھالار 2026-يىلى ئۆكتەبىردە رەسمىي بەتلەردىن تەكشۈرۈلدى."
+    }
+  ],
+  "hosting-platforms": [
+    {
+      "question": "Next.js ئەپىنى قەيەرگە ھەقسىز يايدۇرىمەن؟",
+      "answer": "شەخسىي لايىھە ئۈچۈن Vercel نىڭ Hobby پىلانى ھەقسىز (ئايدا 100GB Fast Data Transfer). تىجارەت لايىھىسى ئۈچۈن Pro ($20/ئاي) كېرەك."
+    },
+    {
+      "question": "Render نىڭ ھەقسىز Web Service ى نېمىشقا ئاستا ئاچىلىدۇ؟",
+      "answer": "Render ھەقسىز Web Service نى 15 مىنۇت ھەرىكەتسىز قالسا توختىتىدۇ؛ قايتا ئويغىنىشقا تەخمىنەن 1 مىنۇت كېتىدۇ. ھەقسىز Postgres 30 كۈندە مۇددىتى توشىدۇ."
+    },
+    {
+      "question": "Railway نىڭ ھەقسىز قەۋىتى بارمۇ؟",
+      "answer": "يېڭى ئىشلەتكۈچىلەرگە 30 كۈنلۈك بىر قېتىملىق $5 سىناق كرېدىتى بېرىلىدۇ؛ ئاندىن Free پىلان ($1/ئاي ئىشلىتىش) ياكى Hobby ($5/ئاي) بار."
+    }
+  ],
   "perplexity-ai": [
     { question: "Perplexity نېمە؟", answer: "Perplexity — تورنى ھەقىقىي ۋاقىتتا ئىزدەپ، سوئالغا مەنبەلىك بىۋاسىتە جاۋاب بېرىدىغان AI ئىزدەش قورالى. 2022-يىلى قۇرۇلغان." },
     { question: "Perplexity نىڭ باھاسى قانچە؟", answer: "Free ھەقسىز. Pro ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17). Max ئايلىق $200 ياكى يىللىق $2,000. (2026-يىلى ئۆكتەبىر)" },
