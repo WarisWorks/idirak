@@ -6976,7 +6976,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AI ۋە ماشىنا ئۆگىنىشنىڭ ئاساسى بولغان Python كۈتۈپخانىلىرىنىڭ تولۇق كود مىسالى، نامۇنا ۋە ئىشلىتىش ئۇسۇللىرى — تەپسىلىي ئۇيغۇرچە چۈشەندۈرمە بىلەن"
+      "text": "AI ۋە ماشىنا ئۆگىنىشنىڭ ئاساسى بولغان Python كۇتۇپخانىلىرىنىڭ كود مىسالى ۋە ئىشلىتىش ئۇسۇللىرى — ئۇيغۇرچە چۈشەندۈرمە بىلەن. كودلار 2026-يىلى ئۆكتەبىردىكى نەشرلەر (NumPy 2.5، pandas 3.1، scikit-learn 1.9، PyTorch 2.14، TensorFlow 2.21، Keras 3) ئۈچۈن يېڭىلاندى."
     },
     {
       "type": "paragraph",
@@ -6984,16 +6984,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "NumPy — سانلىق ھىسابلاش",
+      "text": "NumPy — سانلىق ھېسابلاش",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Python AI دۇنياسىنىڭ ئاساسى. ۋېكتور، ماترىتسا ۋە يۇقىرى ئۆلچەملىك سانلىق ئامباللارنى ئاچقۇچ تىزلىكتە باشقۇرۇش"
+      "text": "Python AI دۇنياسىنىڭ ئاساسى. ۋېكتور، ماترىتسا ۋە كۆپ ئۆلچەملىك سانلىق ئامباللارنى يۇقىرى تېزلىكتە باشقۇرۇش"
     },
     {
       "type": "paragraph",
-      "text": "NumPy (Numerical Python) — Python AI / ML نىڭ ئاساسى. C تىلىدا يېزىلغان ئاچقۇچ تىزلىكلىك سانلىق ئامبال (ndarray) كۈتۈپخانىسى. PyTorch، TensorFlow، Pandas — ھەممىسى NumPy ئۈستىگە قۇرۇلغان. ئاددىي Python تىزىملىكىدىن 50–200 ھەسسە تېز."
+      "text": "NumPy (Numerical Python) — Python AI / ML نىڭ ئاساسى. يادروسى C تىلىدا يېزىلغان، يۇقىرى تېزلىكلىك سانلىق ئامبال (ndarray) كۇتۇپخانىسى. pandas، scikit-learn قاتارلىقلار NumPy ئۈستىگە قۇرۇلغان، PyTorch ۋە TensorFlow مۇ NumPy ئامباللىرى بىلەن بىۋاسىتە ئالماشتۇرالايدۇ. ۋېكتورلاشقان مەشغۇلاتلار ئاددىي Python تىزىملىكىدىكى سىكلدىن كۆپ ھەسسە تېز."
     },
     {
       "type": "paragraph",
@@ -7005,7 +7005,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import   numpy   as   np \n\n # ══ 1. ndarray قۇرۇش ══════════════════════════════════ \n a  =  np . array ([ 1 ,  2 ,  3 ,  4 ,  5 ])           # 1D ئامبال \n b  =  np . array ([[ 1 , 2 , 3 ],[ 4 , 5 , 6 ]])      # 2D ماترىتسا \n c  =  np . zeros (( 3 , 4 ))                   # 3×4 نۆل ماترىتسا \n d  =  np . ones (( 2 , 3 ))                    # 2×3 بىرلىك ماترىتسا \n e  =  np . eye ( 4 )                        # 4×4 كىملىك ماترىتسا \n f  =  np . random . randn ( 3 , 4 )             # نورمال تاساددۇپىي \n g  =  np . arange ( 0 ,  10 ,  0.5 )            # 0 دىن 10 غا 0.5 قەدەم \n h  =  np . linspace ( 0 ,  1 ,  100 )           # 0-1 ئارىسىدا 100 نومۇر \n\n # ══ 2. شەكىل ۋە تۈر ══════════════════════════════════ \n print ( b .shape)    # (2, 3) \n print ( b .dtype)    # int64 \n print ( b .ndim)     # 2 \n print ( b .size)     # 6 (ئومۇمىي ئېلېمېنت) \n\n b_f  =  b . astype ( np .float32)   # تۈر ئالماشتۇرۇش \n b_r  =  b . reshape ( 3 ,  2 )        # شەكىل ئۆزگەرتىش \n b_t  =  b .T                    # ئالماشتۇرۇش (transpose) \n b_f2  =  b . flatten ()           # 1D غا تارىلىش \n\n # ══ 3. سانلىق مەلۇمات ئالىش (Indexing / Slicing) ═════ \n x  =  np . array ([[ 10 , 20 , 30 ],[ 40 , 50 , 60 ],[ 70 , 80 , 90 ]])\n print ( x [ 1 ,  2 ])       # 60  — 2-قۇر، 3-ئىستون \n print ( x [ 0 , :])       # [10 20 30] — 1-قۇر \n print ( x [:,  1 ])       # [20 50 80] — 2-ئىستون \n print ( x [ 0 : 2 ,  1 :])    # [[20 30][50 60]] \n print ( x [ x  >  50 ])     # [60 70 80 90] — شەرت ئاساسلىق \n\n # ══ 4. ماتېماتىك مەشغۇلاتلار ════════════════════════ \n a  =  np . array ([ 1 , 2 , 3 ])\n b  =  np . array ([ 4 , 5 , 6 ])\n\n a  +  b                # [5 7 9]  — ئېلېمېنت ئاساسلىق \n a  *  b                # [4 10 18] \n a  **  2               # [1 4 9] \n np . dot ( a ,  b )       # 32  — نوقتا كۆپەيتىش \n np . cross ( a ,  b )     # چاتىشما كۆپەيتىش \n\n # ماترىتسا كۆپەيتىش \n A  =  np . random . rand ( 3 , 4 )\n B  =  np . random . rand ( 4 , 2 )\n C  =  np . matmul ( A ,  B )   # ياكى A @ B → (3,2) \n\n # ══ 5. ستاتىستىكا ════════════════════════════════════ \n data  =  np . random . randn ( 1000 )\n print ( data . mean ())        # ئوتتۇرا \n print ( data . std ())         # ئۆلچەملىك بۇرۇش \n print ( data . min (),  data . max ())\n print ( np . percentile ( data , [ 25 ,  50 ,  75 ]))   # كۋارتىل \n print ( np . corrcoef ( data [: 500 ],  data [ 500 :]))   # مۇناسىبەت \n\n # ══ 6. Broadcasting ══════════════════════════════════ \n matrix  =  np . ones (( 3 , 4 ))\n row     =  np . array ([ 1 , 2 , 3 , 4 ])\n result  =  matrix  +  row      # (3,4) + (4,) → (3,4) Broadcasting \n\n # ══ 7. AI دا ئىشلىتىش ════════════════════════════════ \n def   sigmoid ( x ):\n return   1  / ( 1  +  np . exp (- x ))\n\n def   relu ( x ):\n return   np . maximum ( 0 ,  x )\n\n def   softmax ( x ):\n e_x  =  np . exp ( x  -  x . max ())\n return   e_x  /  e_x . sum ()\n\n def   cosine_similarity ( a ,  b ):\n return   np . dot ( a ,  b ) / ( np . linalg . norm ( a ) *  np . linalg . norm ( b ))"
+      "text": "import numpy as np\n\n# ══ 1. ndarray قۇرۇش ══════════════════════════════════\na = np.array([1, 2, 3, 4, 5])   # 1D ئامبال\nb = np.array([[1, 2, 3], [4, 5, 6]])   # 2D ماترىتسا\nc = np.zeros((3, 4))   # 3×4 نۆل ماترىتسا\nd = np.ones((2, 3))   # 2×3 بىرلىك ماترىتسا\ne = np.eye(4)   # 4×4 كىملىك ماترىتسا\nf = np.random.randn(3, 4)   # نورمال تاساددۇپىي\ng = np.arange(0, 10, 0.5)   # 0 دىن 10 غا 0.5 قەدەم\nh = np.linspace(0, 1, 100)   # 0-1 ئارىسىدا 100 نومۇر\n\n# ══ 2. شەكىل ۋە تۈر ══════════════════════════════════\nprint(b.shape)   # (2, 3)\nprint(b.dtype)   # int64\nprint(b.ndim)   # 2\nprint(b.size)   # 6 (ئومۇمىي ئېلېمېنت)\n\nb_f = b.astype(np.float32)   # تۈر ئالماشتۇرۇش\nb_r = b.reshape(3, 2)   # شەكىل ئۆزگەرتىش\nb_t = b.T   # ئالماشتۇرۇش (transpose)\nb_f2 = b.flatten()   # 1D غا تارىلىش\n\n# ══ 3. سانلىق مەلۇمات ئېلىش (Indexing / Slicing) ═════\nx = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]])\nprint(x[1, 2])   # 60  — 2-قۇر، 3-ئىستون\nprint(x[0, :])   # [10 20 30] — 1-قۇر\nprint(x[:, 1])   # [20 50 80] — 2-ئىستون\nprint(x[0:2, 1:])   # [[20 30][50 60]]\nprint(x[x > 50])   # [60 70 80 90] — شەرت ئاساسلىق\n\n# ══ 4. ماتېماتىك مەشغۇلاتلار ════════════════════════\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\n\na + b   # [5 7 9]  — ئېلېمېنت ئاساسلىق\na * b   # [4 10 18]\na ** 2   # [1 4 9]\nnp.dot(a, b)   # 32  — نوقتا كۆپەيتىش\nnp.cross(a, b)   # چاتىشما كۆپەيتىش\n\n# ماترىتسا كۆپەيتىش\nA = np.random.rand(3, 4)\nB = np.random.rand(4, 2)\nC = np.matmul(A, B)   # ياكى A @ B → (3,2)\n\n# ══ 5. ستاتىستىكا ════════════════════════════════════\ndata = np.random.randn(1000)\nprint(data.mean())   # ئوتتۇرا\nprint(data.std())   # ئۆلچەملىك بۇرۇش\nprint(data.min(), data.max())\nprint(np.percentile(data, [25, 50, 75]))   # كۋارتىل\nprint(np.corrcoef(data[:500], data[500:]))   # مۇناسىبەت\n\n# ══ 6. Broadcasting ══════════════════════════════════\nmatrix = np.ones((3, 4))\nrow = np.array([1, 2, 3, 4])\nresult = matrix + row   # (3,4) + (4,) → (3,4) Broadcasting\n\n# ══ 7. AI دا ئىشلىتىش ════════════════════════════════\ndef sigmoid(x):\n    return 1 / (1 + np.exp(-x))\n\ndef relu(x):\n    return np.maximum(0, x)\n\ndef softmax(x):\n    e_x = np.exp(x - x.max())\n    return e_x / e_x.sum()\n\ndef cosine_similarity(a, b):\n    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))"
     },
     {
       "type": "heading",
@@ -7026,7 +7026,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import   pandas   as   pd \n import   numpy   as   np \n\n # ══ 1. DataFrame قۇرۇش ═══════════════════════════════ \n df  =  pd . DataFrame ({\n “ئىسمى” :   [ “ئىدراك” ,  “Dilnoza” ,  “Ablat” ,  “Mayram” ],\n “ياشى” :   [ 28 ,  25 ,  32 ,  22 ],\n “شەھەر” :  [ “ئۈرۈمچى” ,  “قەشقەر” ,  “ئۈرۈمچى” ,  “خوتەن” ],\n “مائاش” :  [ 8500 ,  7200 ,  9100 ,  6800 ],\n})\n\n # ══ 2. ئاساسلىق كۆزىتىش ═════════════════════════════ \n print ( df . head ( 3 ))     # تۇنجى 3 قۇر \n print ( df . tail ( 2 ))     # ئاخىرقى 2 قۇر \n print ( df . info ())       # تۈر، بوش ئورۇن \n print ( df . describe ())  # ستاتىستىكا خۇلاسىسى \n print ( df .shape)        # (4, 4) \n print ( df .columns)      # ئىستون ئىسملىرى \n print ( df .dtypes)       # سانلىق مەلۇمات تۈرلىرى \n\n # ══ 3. سانلىق مەلۇمات تاللاش ═══════════════════════ \n df [ “ياشى” ]                    # ئىستون \n df [[ “ئىسمى” ,  “مائاش” ]]         # كۆپ ئىستون \n df . iloc [ 0 ]                     # ئىندېكس بويىچە قۇر \n df . loc [ 1 ,  “ئىسمى” ]             # قۇر+ئىستون \n df [ df [ “ياشى” ] >  25 ]             # شەرتلىك تاللاش \n df [ df [ “شەھەر” ] ==  “ئۈرۈمچى” ]    # ئۈرۈمچى كىشىلەر \n df . query ( “مائاش > 8000 and ياشى  )   # query ئۇسۇلى \n\n # ══ 4. سانلىق مەلۇمات تازىلاش ══════════════════════ \n df2  =  df . copy ()\n df2 [ “مائاش” ]. fillna ( df2 [ “مائاش” ]. mean (), inplace= True )   # NaN تولدۇرۇش \n df2 . dropna (inplace= True )           # NaN قۇرلارنى ئۆچۈر \n df2 . drop_duplicates (inplace= True )  # تەكرارلارنى ئۆچۈر \n df2 . rename (columns={ “ياشى” :  “age” }, inplace= True )   # ئىسىم ئۆزگەرت \n\n # ══ 5. يىغىش ۋە گۇرۇپپىلاش ══════════════════════════ \n df . groupby ( “شەھەر” )[ “مائاش” ]. mean ()   # شەھەر بويىچە ئوتتۇرا مائاش \n df . groupby ( “شەھەر” ). agg ({           # كۆپ ئۆلچەم \n “مائاش” : [ “mean” ,  “max” ,  “count” ],\n “ياشى” :   “mean” \n})\n\n df . pivot_table (values= “مائاش” , index= “شەھەر” , aggfunc= “mean” )\n\n # ══ 6. يېڭى ئىستون قوشۇش ════════════════════════════ \n df [ “مائاش_نورمال” ] = ( df [ “مائاش” ] -  df [ “مائاش” ]. min ()) /   \n( df [ “مائاش” ]. max () -  df [ “مائاش” ]. min ())\n\n df [ “كاتېگورى” ] =  pd . cut ( df [ “مائاش” ],\nbins=[ 0 , 7000 , 9000 , float ( “inf” )],\nlabels=[ “تۆۋەن” ,  “ئوتتۇرا” ,  “يۇقىرى” ]\n)\n\n # ══ 7. ھۆججەت ئوقۇش/يېزىش ═══════════════════════════ \n df  =  pd . read_csv ( “data.csv” , encoding= “utf-8” )\n df  =  pd . read_excel ( “data.xlsx” , sheet_name= “Sheet1” )\n df  =  pd . read_json ( “data.json” )\n df . to_csv ( “output.csv” , index= False )\n df . to_excel ( “output.xlsx” , index= False )"
+      "text": "import pandas as pd\nimport numpy as np\n\n# ══ 1. DataFrame قۇرۇش ═══════════════════════════════\ndf = pd.DataFrame({\n    \"ئىسمى\": [\"ئىدراك\", \"Dilnoza\", \"Ablat\", \"Mayram\"],\n    \"ياشى\": [28, 25, 32, 22],\n    \"شەھەر\": [\"ئۈرۈمچى\", \"قەشقەر\", \"ئۈرۈمچى\", \"خوتەن\"],\n    \"مائاش\": [8500, 7200, 9100, 6800],\n})\n\n# ══ 2. ئاساسلىق كۆزىتىش ═════════════════════════════\nprint(df.head(3))   # تۇنجى 3 قۇر\nprint(df.tail(2))   # ئاخىرقى 2 قۇر\nprint(df.info())   # تۈر، بوش ئورۇن\nprint(df.describe())  # ستاتىستىكا خۇلاسىسى\nprint(df.shape)   # (4, 4)\nprint(df.columns)   # ئىستون ئىسملىرى\nprint(df.dtypes)   # سانلىق مەلۇمات تۈرلىرى\n\n# ══ 3. سانلىق مەلۇمات تاللاش ═══════════════════════\ndf[\"ياشى\"]   # ئىستون\ndf[[\"ئىسمى\", \"مائاش\"]]   # كۆپ ئىستون\ndf.iloc[0]   # ئىندېكس بويىچە قۇر\ndf.loc[1, \"ئىسمى\"]   # قۇر+ئىستون\ndf[df[\"ياشى\"] > 25]   # شەرتلىك تاللاش\ndf[df[\"شەھەر\"] == \"ئۈرۈمچى\"]   # ئۈرۈمچى كىشىلەر\ndf.query(\"مائاش > 8000 and ياشى > 25\")   # query ئۇسۇلى\n\n# ══ 4. سانلىق مەلۇمات تازىلاش ══════════════════════\ndf2 = df.copy()\ndf2[\"مائاش\"] = df2[\"مائاش\"].fillna(df2[\"مائاش\"].mean())   # NaN تولدۇرۇش (pandas 3 دا inplace زەنجىرى ئىشلىمەيدۇ)\ndf2.dropna(inplace=True)   # NaN قۇرلارنى ئۆچۈر\ndf2.drop_duplicates(inplace=True)  # تەكرارلارنى ئۆچۈر\ndf2.rename(columns={\"ياشى\": \"age\"}, inplace=True)   # ئىسىم ئۆزگەرت\n\n# ══ 5. يىغىش ۋە گۇرۇپپىلاش ══════════════════════════\ndf.groupby(\"شەھەر\")[\"مائاش\"].mean()   # شەھەر بويىچە ئوتتۇرا مائاش\ndf.groupby(\"شەھەر\").agg({   # كۆپ ئۆلچەم\n    \"مائاش\": [\"mean\", \"max\", \"count\"],\n    \"ياشى\": \"mean\"\n})\n\ndf.pivot_table(values=\"مائاش\", index=\"شەھەر\", aggfunc=\"mean\")\n\n# ══ 6. يېڭى ئىستون قوشۇش ════════════════════════════\ndf[\"مائاش_نورمال\"] = (df[\"مائاش\"] - df[\"مائاش\"].min()) / (\n    df[\"مائاش\"].max() - df[\"مائاش\"].min()\n)\n\ndf[\"كاتېگورى\"] = pd.cut(df[\"مائاش\"],\n    bins=[0, 7000, 9000, float(\"inf\")],\n    labels=[\"تۆۋەن\", \"ئوتتۇرا\", \"يۇقىرى\"]\n)\n\n# ══ 7. ھۆججەت ئوقۇش/يېزىش ═══════════════════════════\ndf = pd.read_csv(\"data.csv\", encoding=\"utf-8\")\ndf = pd.read_excel(\"data.xlsx\", sheet_name=\"Sheet1\")\ndf = pd.read_json(\"data.json\")\ndf.to_csv(\"output.csv\", index=False)\ndf.to_excel(\"output.xlsx\", index=False)"
     },
     {
       "type": "heading",
@@ -7047,7 +7047,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import   matplotlib.pyplot   as   plt \n import   seaborn   as   sns \n import   numpy   as   np \n\n # ══ 1. ئاساسلىق سىزىق گرافىك ════════════════════════ \n x  =  np . linspace ( 0 ,  2 * np .pi,  100 )\n plt . figure (figsize=( 10 ,  4 ))\n plt . plot ( x ,  np . sin ( x ), label= “sin(x)” , color= “blue” , linewidth= 2 )\n plt . plot ( x ,  np . cos ( x ), label= “cos(x)” , color= “red” ,  linestyle= ”–” )\n plt . xlabel ( “x قىممىتى” );   plt . ylabel ( “y قىممىتى” )\n plt . title ( “sin ۋە cos گرافىكى” )\n plt . legend ();   plt . grid ( True )\n plt . savefig ( “sin_cos.png” , dpi= 150 )\n plt . show ()\n\n # ══ 2. Subplot — كۆپ گرافىك ══════════════════════════ \n fig ,  axes  =  plt . subplots ( 2 ,  2 , figsize=( 12 ,  8 ))\n\n data  =  np . random . randn ( 500 )\n\n axes [ 0 , 0 ]. hist ( data , bins= 30 , color= “steelblue” )\n axes [ 0 , 0 ]. set_title ( “تارقىلىش گرافىكى” )\n\n axes [ 0 , 1 ]. scatter ( np . random . rand ( 100 ),  np . random . rand ( 100 ),\nalpha= 0.6 , c= “coral” )\n axes [ 0 , 1 ]. set_title ( “نوقتا گرافىكى” )\n\n cats    = [ “ئۈرۈمچى” ,  “قەشقەر” ,  “خوتەن” ]\n values  = [ 4500 ,  2800 ,  1900 ]\n axes [ 1 , 0 ]. bar ( cats ,  values , color=[ ”#3B6FE8” ,  ”#EE4C2C” ,  ”#16A34A” ])\n axes [ 1 , 0 ]. set_title ( “تىك بالداق گرافىكى” )\n\n axes [ 1 , 1 ]. boxplot ([ np . random . randn ( 100 )  for  _  in   range ( 4 )])\n axes [ 1 , 1 ]. set_title ( “صندوق گرافىكى” )\n\n plt . tight_layout ()\n plt . show ()\n\n # ══ 3. Seaborn — گۈزەل گرافىكلار ════════════════════ \n sns . set_theme (style= “whitegrid” )\n\n df  =  sns . load_dataset ( “tips” )\n\n # مۇناسىۋەت ماترىتساسى \n plt . figure (figsize=( 8 , 6 ))\n sns . heatmap ( df . corr (numeric_only= True ), annot= True , cmap= “coolwarm” )\n plt . title ( “مۇناسىۋەت ماترىتساسى” )\n plt . show ()\n\n sns . pairplot ( df , hue= “sex” )   # ئومۇمىي مۇناسىۋەت \n sns . violinplot (x= “day” , y= “total_bill” , data= df )"
+      "text": "import matplotlib.pyplot as plt\nimport seaborn as sns\nimport numpy as np\n\n# ══ 1. ئاساسلىق سىزىق گرافىك ════════════════════════\nx = np.linspace(0, 2 * np.pi, 100)\nplt.figure(figsize=(10, 4))\nplt.plot(x, np.sin(x), label=\"sin(x)\", color=\"blue\", linewidth=2)\nplt.plot(x, np.cos(x), label=\"cos(x)\", color=\"red\", linestyle=\"--\")\nplt.xlabel(\"x قىممىتى\"); plt.ylabel(\"y قىممىتى\")\nplt.title(\"sin ۋە cos گرافىكى\")\nplt.legend(); plt.grid(True)\nplt.savefig(\"sin_cos.png\", dpi=150)\nplt.show()\n\n# ══ 2. Subplot — كۆپ گرافىك ══════════════════════════\nfig, axes = plt.subplots(2, 2, figsize=(12, 8))\n\ndata = np.random.randn(500)\n\naxes[0, 0].hist(data, bins=30, color=\"steelblue\")\naxes[0, 0].set_title(\"تارقىلىش گرافىكى\")\n\naxes[0, 1].scatter(np.random.rand(100), np.random.rand(100),\n    alpha=0.6, c=\"coral\")\naxes[0, 1].set_title(\"نوقتا گرافىكى\")\n\ncats =[\"ئۈرۈمچى\", \"قەشقەر\", \"خوتەن\"]\nvalues =[4500, 2800, 1900]\naxes[1, 0].bar(cats, values, color=[\"#3B6FE8\", \"#EE4C2C\", \"#16A34A\"])\naxes[1, 0].set_title(\"تىك بالداق گرافىكى\")\n\naxes[1, 1].boxplot([np.random.randn(100) for _ in range(4)])\naxes[1, 1].set_title(\"ساندۇق گرافىكى\")\n\nplt.tight_layout()\nplt.show()\n\n# ══ 3. Seaborn — گۈزەل گرافىكلار ════════════════════\nsns.set_theme(style=\"whitegrid\")\n\ndf = sns.load_dataset(\"tips\")\n\n# مۇناسىۋەت ماترىتساسى\nplt.figure(figsize=(8, 6))\nsns.heatmap(df.corr(numeric_only=True), annot=True, cmap=\"coolwarm\")\nplt.title(\"مۇناسىۋەت ماترىتساسى\")\nplt.show()\n\nsns.pairplot(df, hue=\"sex\")   # ئومۇمىي مۇناسىۋەت\nsns.violinplot(x=\"day\", y=\"total_bill\", data=df)"
     },
     {
       "type": "heading",
@@ -7068,7 +7068,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   sklearn   import   datasets ,  preprocessing ,  metrics \n from   sklearn.model_selection      import   train_test_split ,  cross_val_score ,  GridSearchCV \n from   sklearn.pipeline             import   Pipeline \n from   sklearn.preprocessing        import   StandardScaler ,  LabelEncoder ,  OneHotEncoder \n from   sklearn.linear_model         import   LogisticRegression ,  LinearRegression \n from   sklearn.ensemble             import   RandomForestClassifier ,  GradientBoostingClassifier \n from   sklearn.svm                  import   SVC \n from   sklearn.neighbors           import   KNeighborsClassifier \n from   sklearn.tree                 import   DecisionTreeClassifier \n from   sklearn.cluster              import   KMeans \n import   numpy   as   np \n\n # ══ 1. سانلىق مەلۇمات تەييارلاش ═════════════════════ \n iris  =  datasets . load_iris ()\n X ,  y  =  iris .data,  iris .target\n\n X_train ,  X_test ,  y_train ,  y_test  =  train_test_split (\n X ,  y , test_size= 0.2 , random_state= 42 , stratify= y \n)\n\n # ══ 2. Pipeline قۇرۇش ════════════════════════════════ \n pipe  =  Pipeline ([\n( “scaler” ,  StandardScaler ()),\n( “model” ,   RandomForestClassifier (n_estimators= 100 , random_state= 42 ))\n])\n\n pipe . fit ( X_train ,  y_train )\n y_pred  =  pipe . predict ( X_test )\n\n # ══ 3. باھالاش ═══════════════════════════════════════ \n print ( f”Accuracy:  {metrics.accuracy_score(y_test, y_pred):.4f}” )\n print ( f”F1-Score:  {metrics.f1_score(y_test, y_pred, average=‘weighted’):.4f}” )\n print ( metrics . classification_report ( y_test ,  y_pred , target_names= iris .target_names))\n\n # Confusion Matrix \n cm  =  metrics . confusion_matrix ( y_test ,  y_pred )\n\n # ══ 4. Cross-Validation ══════════════════════════════ \n cv_scores  =  cross_val_score ( pipe ,  X ,  y , cv= 5 , scoring= “accuracy” )\n print ( f”CV Mean: {cv_scores.mean():.4f} ± {cv_scores.std():.4f}” )\n\n # ══ 5. GridSearchCV — ئەڭ ياخشى پارامېتر ════════════ \n param_grid  = {\n “model__n_estimators” : [ 50 ,  100 ,  200 ],\n “model__max_depth” :    [ 3 ,  5 ,  None ],\n}\n grid  =  GridSearchCV ( pipe ,  param_grid , cv= 5 , n_jobs= -1 , verbose= 1 )\n grid . fit ( X_train ,  y_train )\n print ( f”ئەڭ ياخشى: {grid.best_params_}” )\n\n # ══ 6. مودېل ساقلاش ══════════════════════════════════ \n import   joblib \n joblib . dump ( grid .best_estimator_,  “best_model.pkl” )\n loaded  =  joblib . load ( “best_model.pkl” )\n\n # ══ 7. K-Means توپلاشتۇرۇش ══════════════════════════ \n km  =  KMeans (n_clusters= 3 , random_state= 42 , n_init= 10 )\n km . fit ( X )\n print ( f”توپ بەلگىلەر: {km.labels_[:10]}” )\n print ( f”توپ مەركەزلىرى:\\n{km.cluster_centers_}” )"
+      "text": "from sklearn import datasets, preprocessing, metrics\nfrom sklearn.model_selection import train_test_split, cross_val_score, GridSearchCV\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler, LabelEncoder, OneHotEncoder\nfrom sklearn.linear_model import LogisticRegression, LinearRegression\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nfrom sklearn.svm import SVC\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.cluster import KMeans\nimport numpy as np\n\n# ══ 1. سانلىق مەلۇمات تەييارلاش ═════════════════════\niris = datasets.load_iris()\nX, y = iris.data, iris.target\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\n\n# ══ 2. Pipeline قۇرۇش ════════════════════════════════\npipe = Pipeline([\n    (\"scaler\", StandardScaler()),\n    (\"model\", RandomForestClassifier(n_estimators=100, random_state=42))\n])\n\npipe.fit(X_train, y_train)\ny_pred = pipe.predict(X_test)\n\n# ══ 3. باھالاش ═══════════════════════════════════════\nprint(f\"Accuracy: {metrics.accuracy_score(y_test, y_pred):.4f}\")\nprint(f\"F1-Score: {metrics.f1_score(y_test, y_pred, average='weighted'):.4f}\")\nprint(metrics.classification_report(y_test, y_pred, target_names=iris.target_names))\n\n# Confusion Matrix\ncm = metrics.confusion_matrix(y_test, y_pred)\n\n# ══ 4. Cross-Validation ══════════════════════════════\ncv_scores = cross_val_score(pipe, X, y, cv=5, scoring=\"accuracy\")\nprint(f\"CV Mean: {cv_scores.mean():.4f} ± {cv_scores.std():.4f}\")\n\n# ══ 5. GridSearchCV — ئەڭ ياخشى پارامېتر ════════════\nparam_grid = {\n    \"model__n_estimators\": [50, 100, 200],\n    \"model__max_depth\": [3, 5, None],\n}\ngrid = GridSearchCV(pipe, param_grid, cv=5, n_jobs=-1, verbose=1)\ngrid.fit(X_train, y_train)\nprint(f\"ئەڭ ياخشى: {grid.best_params_}\")\n\n# ══ 6. مودېل ساقلاش ══════════════════════════════════\nimport joblib\njoblib.dump(grid.best_estimator_, \"best_model.pkl\")\nloaded = joblib.load(\"best_model.pkl\")\n\n# ══ 7. K-Means توپلاشتۇرۇش ══════════════════════════\nkm = KMeans(n_clusters=3, random_state=42, n_init=10)\nkm.fit(X)\nprint(f\"توپ بەلگىلەر: {km.labels_[:10]}\")\nprint(f\"توپ مەركەزلىرى:\\n{km.cluster_centers_}\")"
     },
     {
       "type": "heading",
@@ -7089,7 +7089,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import   torch \n import   torch.nn   as   nn \n import   torch.optim   as   optim \n from   torch.utils.data   import   Dataset ,  DataLoader \n import   torch.nn.functional   as   F \n\n # ══ 1. Tensor ئاساسلىرى ══════════════════════════════ \n x  =  torch . tensor ([[ 1.0 ,  2.0 ],[ 3.0 ,  4.0 ]])\n y  =  torch . zeros ( 3 ,  4 )\n z  =  torch . randn ( 3 ,  4 )\n\n # GPU غا يوللاش \n device  =  “cuda”   if   torch . cuda . is_available ()  else   “mps”   if   torch . backends . mps . is_available ()  else   “cpu” \n x  =  x . to ( device )\n print ( f”ئىشلىتىلىدىغان: {device}” )\n\n # ══ 2. Autograd (ئاپتوماتىك گرادىيېنت) ══════════════ \n w  =  torch . tensor ( 2.0 , requires_grad= True )\n b  =  torch . tensor ( 1.0 , requires_grad= True )\n x  =  torch . tensor ( 3.0 )\n\n y  =  w  *  x  +  b     # y = 7.0 \n y . backward ()      # گرادىيېنت ھىسابلاش \n print ( w .grad)      # dy/dw = 3.0 \n print ( b .grad)      # dy/db = 1.0 \n\n # ══ 3. نېيرون تارماق ئانىقلاش ════════════════════════ \n class   TextClassifier ( nn . Module ):\n def   **init** ( self ,  input_dim ,  hidden_dim ,  num_classes ):\n super (). **init** ()\n self .layers =  nn . Sequential (\n nn . Linear ( input_dim ,  hidden_dim ),\n nn . BatchNorm1d ( hidden_dim ),\n nn . ReLU (),\n nn . Dropout ( 0.3 ),\n nn . Linear ( hidden_dim ,  hidden_dim  //  2 ),\n nn . ReLU (),\n nn . Linear ( hidden_dim  //  2 ,  num_classes )\n)\n\n```\n def   forward ( self ,  x ):\n     return   self .layers( x )\n```\n\n model  =  TextClassifier ( 768 ,  256 ,  3 ). to ( device )\n print ( model )\n\n # ══ 4. تەربىيىلەش تىزىمى ════════════════════════════ \n criterion  =  nn . CrossEntropyLoss ()\n optimizer  =  optim . AdamW ( model . parameters (), lr= 1e-3 , weight_decay= 0.01 )\n scheduler  =  optim . lr_scheduler . CosineAnnealingLR ( optimizer , T_max= 50 )\n\n def   train_epoch ( model ,  loader ,  optimizer ,  criterion ):\n model . train ()\n total_loss ,  correct  =  0 ,  0 \n\n```\n for   X_batch ,  y_batch   in   loader :\n     X_batch ,  y_batch  =  X_batch . to ( device ),  y_batch . to ( device )\n\n     optimizer . zero_grad ()\n     outputs  =  model ( X_batch )\n     loss     =  criterion ( outputs ,  y_batch )\n     loss . backward ()\n     torch . nn.utils.clip_grad_norm_ ( model . parameters (),  1.0 )   # Gradient clipping \n     optimizer . step ()\n\n     total_loss  +=  loss . item ()\n     correct     += ( outputs . argmax ( 1 ) ==  y_batch ). sum (). item ()\n\n return   total_loss  /  len ( loader ),  correct \n```\n\n def   eval_epoch ( model ,  loader ,  criterion ):\n model . eval ()\n total_loss ,  correct  =  0 ,  0 \n with   torch . no_grad ():\n for   X_batch ,  y_batch   in   loader :\n X_batch ,  y_batch  =  X_batch . to ( device ),  y_batch . to ( device )\n outputs     =  model ( X_batch )\n total_loss  +=  criterion ( outputs ,  y_batch ). item ()\n correct     += ( outputs . argmax ( 1 ) ==  y_batch ). sum (). item ()\n return   total_loss  /  len ( loader ),  correct \n\n # ── تەربىيىلەش دەۋرى ──────────────────────────────── \n EPOCHS  =  50 \n for   epoch   in   range ( EPOCHS ):\n tr_loss ,  tr_acc  =  train_epoch ( model ,  train_loader ,  optimizer ,  criterion )\n va_loss ,  va_acc  =  eval_epoch ( model ,  val_loader ,  criterion )\n scheduler . step ()\n if   epoch  %  10  ==  0 :\n print ( f”[{epoch:3d}] Loss: {tr_loss:.4f} | Val Loss: {va_loss:.4f}” )\n\n # ── مودېل ساقلاش / يوللاش ────────────────────────── \n torch . save ( model . state_dict (),  “model.pt” )\n model . load_state_dict ( torch . load ( “model.pt” , map_location= device ))"
+      "text": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\nfrom torch.utils.data import TensorDataset, DataLoader\nimport torch.nn.functional as F\n\n# ══ 1. Tensor ئاساسلىرى ══════════════════════════════\nx = torch.tensor([[1.0, 2.0], [3.0, 4.0]])\ny = torch.zeros(3, 4)\nz = torch.randn(3, 4)\n\n# GPU غا يوللاش\ndevice = \"cuda\" if torch.cuda.is_available() else \"mps\" if torch.backends.mps.is_available() else \"cpu\"\nx = x.to(device)\nprint(f\"ئىشلىتىلىدىغان: {device}\")\n\n# ══ 2. Autograd (ئاپتوماتىك گرادىيېنت) ══════════════\nw = torch.tensor(2.0, requires_grad=True)\nb = torch.tensor(1.0, requires_grad=True)\nx = torch.tensor(3.0)\n\ny = w * x + b   # y = 7.0\ny.backward()   # گرادىيېنت ھېسابلاش\nprint(w.grad)   # dy/dw = 3.0\nprint(b.grad)   # dy/db = 1.0\n\n# ══ 3. نېيرون تارماق ئانىقلاش ════════════════════════\nclass TextClassifier(nn.Module):\n    def __init__(self, input_dim, hidden_dim, num_classes):\n        super().__init__()\n        self.layers = nn.Sequential(\n            nn.Linear(input_dim, hidden_dim),\n            nn.BatchNorm1d(hidden_dim),\n            nn.ReLU(),\n            nn.Dropout(0.3),\n            nn.Linear(hidden_dim, hidden_dim // 2),\n            nn.ReLU(),\n            nn.Linear(hidden_dim // 2, num_classes)\n        )\n\n    def forward(self, x):\n        return self.layers(x)\n\nmodel = TextClassifier(768, 256, 3).to(device)\nprint(model)\n\n# ══ 4. تەربىيىلەش تىزىمى ════════════════════════════\ncriterion = nn.CrossEntropyLoss()\noptimizer = optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)\nscheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=50)\n\ndef train_epoch(model, loader, optimizer, criterion):\n    model.train()\n    total_loss, correct = 0, 0\n\n    for X_batch, y_batch in loader:\n        X_batch, y_batch = X_batch.to(device), y_batch.to(device)\n\n        optimizer.zero_grad()\n        outputs = model(X_batch)\n        loss = criterion(outputs, y_batch)\n        loss.backward()\n        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)   # Gradient clipping\n        optimizer.step()\n\n        total_loss += loss.item()\n        correct += (outputs.argmax(1) == y_batch).sum().item()\n\n    return total_loss / len(loader), correct\n\ndef eval_epoch(model, loader, criterion):\n    model.eval()\n    total_loss, correct = 0, 0\n    with torch.no_grad():\n        for X_batch, y_batch in loader:\n            X_batch, y_batch = X_batch.to(device), y_batch.to(device)\n            outputs = model(X_batch)\n            total_loss += criterion(outputs, y_batch).item()\n            correct += (outputs.argmax(1) == y_batch).sum().item()\n    return total_loss / len(loader), correct\n\n# ── مىسال سانلىق مەلۇمات (768 ئۆلچەملىك ۋېكتور، 3 تۈر) ──\nX_all = torch.randn(512, 768)\ny_all = torch.randint(0, 3, (512,))\ntrain_loader = DataLoader(TensorDataset(X_all[:400], y_all[:400]), batch_size=32, shuffle=True)\nval_loader = DataLoader(TensorDataset(X_all[400:], y_all[400:]), batch_size=32)\n\n# ── تەربىيىلەش دەۋرى ────────────────────────────────\nEPOCHS = 50\nfor epoch in range(EPOCHS):\n    tr_loss, tr_acc = train_epoch(model, train_loader, optimizer, criterion)\n    va_loss, va_acc = eval_epoch(model, val_loader, criterion)\n    scheduler.step()\n    if epoch % 10 == 0:\n        print(f\"[{epoch:3d}] Loss: {tr_loss:.4f} | Val Loss: {va_loss:.4f}\")\n\n# ── مودېل ساقلاش / يوللاش ──────────────────────────\ntorch.save(model.state_dict(), \"model.pt\")\nmodel.load_state_dict(torch.load(\"model.pt\", map_location=device))"
     },
     {
       "type": "heading",
@@ -7110,7 +7110,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import   tensorflow   as   tf \n from   tensorflow   import   keras \n from   tensorflow.keras   import   layers ,  callbacks \n\n print ( tf . **version** )\n print ( f”GPU: {tf.config.list_physical_devices(‘GPU’)}” )\n\n # ══ 1. ئاددىي Keras مودېلى ═══════════════════════════ \n model  =  keras . Sequential ([\n layers . Dense ( 256 , activation= “relu” , input_shape=( 784 ,)),\n layers . BatchNormalization (),\n layers . Dropout ( 0.3 ),\n layers . Dense ( 128 , activation= “relu” ),\n layers . Dropout ( 0.2 ),\n layers . Dense ( 10 ,  activation= “softmax” )\n])\n\n model . compile (\noptimizer =  keras . optimizers . AdamW (learning_rate= 1e-3 ),\nloss      =  “sparse_categorical_crossentropy” ,\nmetrics   = [ “accuracy” ]\n)\n model . summary ()\n\n # ══ 2. Functional API (مۇرەككەپ ئارخىتىكتۇرا) ═══════ \n inputs   =  keras . Input (shape=( 784 ,))\n x        =  layers . Dense ( 256 , activation= “relu” )( inputs )\n x        =  layers . BatchNormalization ()( x )\n skip     =  layers . Dense ( 64 )( inputs )   # Skip connection \n x        =  layers . Dense ( 64 , activation= “relu” )( x )\n merged   =  layers . Add ()([ x ,  skip ])\n outputs  =  layers . Dense ( 10 , activation= “softmax” )( merged )\n func_model  =  keras . Model ( inputs ,  outputs )\n\n # ══ 3. Callbacks — تەربىيىلەش كونترولى ══════════════ \n cb_list  = [\n callbacks . EarlyStopping (            # ئاشىرا ئۆگىنىشتا توختا \nmonitor   =  “val_loss” ,\npatience  =  10 ,\nrestore_best_weights =  True \n),\n callbacks . ModelCheckpoint (           # ئەڭ ياخشى مودېلنى ساقلا \n “best_model.keras” ,\nsave_best_only =  True ,\nmonitor        =  “val_accuracy” \n),\n callbacks . ReduceLROnPlateau (         # ئۆگىنىش سۈرئىتىنى ئازايت \nmonitor  =  “val_loss” ,\nfactor   =  0.5 ,\npatience =  5 \n),\n callbacks . TensorBoard (               # كۆزىتىش تاختىسى \nlog_dir  =  ”./logs” \n),\n]\n\n history  =  model . fit (\n X_train ,  y_train ,\nepochs          =  100 ,\nbatch_size      =  32 ,\nvalidation_split =  0.2 ,\ncallbacks       =  cb_list ,\n)\n\n # ══ 4. Transfer Learning ═════════════════════════════ \n base  =  keras . applications . EfficientNetB0 (\nweights     =  “imagenet” ,\ninclude_top =  False ,\ninput_shape = ( 224 ,  224 ,  3 )\n)\n base .trainable =  False     # ئاساسلىق مودېلنى بەكىت \n\n x    =  layers . GlobalAveragePooling2D ()( base .output)\n x    =  layers . Dense ( 256 , activation= “relu” )( x )\n out  =  layers . Dense ( 5 ,   activation= “softmax” )( x )\n transfer_model  =  keras . Model ( base .input,  out )"
+      "text": "import tensorflow as tf\nfrom tensorflow import keras\nfrom tensorflow.keras import layers, callbacks\n\nprint(tf.__version__)\nprint(f\"GPU: {tf.config.list_physical_devices('GPU')}\")\n\n# ══ 1. ئاددىي Keras مودېلى ═══════════════════════════\nmodel = keras.Sequential([\n    keras.Input(shape=(784,)),\n    layers.Dense(256, activation=\"relu\"),\n    layers.BatchNormalization(),\n    layers.Dropout(0.3),\n    layers.Dense(128, activation=\"relu\"),\n    layers.Dropout(0.2),\n    layers.Dense(10, activation=\"softmax\")\n])\n\nmodel.compile(\n    optimizer=keras.optimizers.AdamW(learning_rate=1e-3),\n    loss=\"sparse_categorical_crossentropy\",\n    metrics=[\"accuracy\"]\n)\nmodel.summary()\n\n# ══ 2. Functional API (مۇرەككەپ ئارخىتىكتۇرا) ═══════\ninputs = keras.Input(shape=(784,))\nx = layers.Dense(256, activation=\"relu\")(inputs)\nx = layers.BatchNormalization()(x)\nskip = layers.Dense(64)(inputs)   # Skip connection\nx = layers.Dense(64, activation=\"relu\")(x)\nmerged = layers.Add()([x, skip])\noutputs = layers.Dense(10, activation=\"softmax\")(merged)\nfunc_model = keras.Model(inputs, outputs)\n\n# ══ 3. Callbacks — تەربىيىلەش كونترولى ══════════════\ncb_list = [\n    callbacks.EarlyStopping(  # ئاشىرا ئۆگىنىشتا توختا\n        monitor=\"val_loss\",\n        patience=10,\n        restore_best_weights=True\n    ),\n    callbacks.ModelCheckpoint(  # ئەڭ ياخشى مودېلنى ساقلا\n        \"best_model.keras\",\n        save_best_only=True,\n        monitor=\"val_accuracy\"\n    ),\n    callbacks.ReduceLROnPlateau(  # ئۆگىنىش سۈرئىتىنى ئازايت\n        monitor=\"val_loss\",\n        factor=0.5,\n        patience=5\n    ),\n    callbacks.TensorBoard(  # كۆزىتىش تاختىسى\n        log_dir=\"./logs\"\n    ),\n]\n\nhistory=model.fit(\n    X_train, y_train,\n    epochs=100,\n    batch_size=32,\n    validation_split=0.2,\n    callbacks=cb_list,\n)\n\n# ══ 4. Transfer Learning ═════════════════════════════\nbase = keras.applications.EfficientNetB0(\n    weights=\"imagenet\",\n    include_top=False,\n    input_shape=(224, 224, 3)\n)\nbase.trainable = False   # ئاساسلىق مودېلنى بەكىت\n\nx=layers.GlobalAveragePooling2D()(base.output)\nx = layers.Dense(256, activation=\"relu\")(x)\nout = layers.Dense(5, activation=\"softmax\")(x)\ntransfer_model = keras.Model(base.input, out)"
     },
     {
       "type": "heading",
@@ -7131,7 +7131,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── ئۇيغۇرچە تىل تۈرلەش تولۇق مىسالى ───────────────── \n import   numpy   as   np \n import   torch \n import   torch.nn   as   nn \n from   transformers   import   AutoTokenizer ,  AutoModel \n from   sklearn.model_selection   import   train_test_split \n from   sklearn.metrics   import   classification_report \n\n # ── 1. سانلىق مەلۇمات تەييارلاش ──────────────────────── \n texts   = [\n “بۇ مەھسۇلات ناھايىتى ياخشى” ,      # مۇسبەت \n “خىزمەت ناچار ئىدى” ,               # مەنپى \n “ئوتتۇراچە بىر تەجرىبە” ,           # بىتەرەپ \n]\n labels  = [ 2 ,  0 ,  1 ]   # 0=مەنپى، 1=بىتەرەپ، 2=مۇسبەت \n\n X_train ,  X_test ,  y_train ,  y_test  =  train_test_split (\n texts ,  labels , test_size= 0.2 , random_state= 42 \n)\n\n # ── 2. Tokenizer + Embedding ───────────────────────────── \n tokenizer  =  AutoTokenizer . from_pretrained ( “bert-base-multilingual-cased” )\n bert       =  AutoModel . from_pretrained ( “bert-base-multilingual-cased” )\n\n def   encode_texts ( texts ,  max_len = 128 ):\n encoded  =  tokenizer (\n texts , padding= True , truncation= True ,\nmax_length= max_len , return_tensors= “pt” \n)\n with   torch . no_grad ():\n outputs  =  bert (** encoded )\n return   outputs .last_hidden_state[:,  0 , :]   # CLS token \n\n X_train_emb  =  encode_texts ( X_train )   # (N, 768) \n X_test_emb   =  encode_texts ( X_test )\n\n # ── 3. Sklearn بىلەن تۈرلەش ───────────────────────────── \n from   sklearn.linear_model   import   LogisticRegression \n\n clf  =  LogisticRegression (max_iter= 1000 )\n clf . fit ( X_train_emb . numpy (),  y_train )\n y_pred  =  clf . predict ( X_test_emb . numpy ())\n print ( classification_report ( y_test ,  y_pred ,\ntarget_names=[ “مەنپى” ,  “بىتەرەپ” ,  “مۇسبەت” ]))\n\n # ── 4. يايدۇرۇش ───────────────────────────────────────── \n import   joblib \n joblib . dump ( clf ,  “sentiment_clf.pkl” )\n\n def   predict_sentiment ( text :  str ) ->  str :\n emb   =  encode_texts ([ text ])\n pred  =  clf . predict ( emb . numpy ())[ 0 ]\n return  [ “مەنپى” ,  “بىتەرەپ” ,  “مۇسبەت” ][ pred ]\n\n print ( predict_sentiment ( “بۇ كىتاب ناھايىتى پايدىلىق ئىدى” ))\n # → “مۇسبەت”"
+      "text": "# ── ئۇيغۇرچە تىل تۈرلەش تولۇق مىسالى ─────────────────\nimport numpy as np\nimport torch\nimport torch.nn as nn\nfrom transformers import AutoTokenizer, AutoModel\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import classification_report\n\n# ── 1. سانلىق مەلۇمات تەييارلاش ────────────────────────\n# ئەمەلىيەتتە ھەر بىر تۈر ئۈچۈن يۈزلىگەن مىسال كېرەك\ntexts = [\n    \"بۇ مەھسۇلات ناھايىتى ياخشى\", \"مۇلازىمەت ئالاھىدە ياخشى ئىكەن\", \"بەك رازى بولدۇم\",   # مۇسبەت\n    \"خىزمەت ناچار ئىدى\", \"مەھسۇلات بۇزۇق كەلدى\", \"ھەرگىز تەۋسىيە قىلمايمەن\",          # مەنپى\n    \"ئوتتۇراچە بىر تەجرىبە\", \"يامان ئەمەس، بىراق ئالاھىدە ئەمەس\", \"نورمال\",            # بىتەرەپ\n]\nlabels = [2, 2, 2, 0, 0, 0, 1, 1, 1]   # 0=مەنپى، 1=بىتەرەپ، 2=مۇسبەت\n\nX_train, X_test, y_train, y_test = train_test_split(\n    texts, labels, test_size=3, random_state=42, stratify=labels\n)\n\n# ── 2. Tokenizer + Embedding ─────────────────────────────\ntokenizer = AutoTokenizer.from_pretrained(\"bert-base-multilingual-cased\")\nbert = AutoModel.from_pretrained(\"bert-base-multilingual-cased\")\n\ndef encode_texts(texts, max_len=128):\n    encoded = tokenizer(\n        texts, padding=True, truncation=True,\n        max_length=max_len, return_tensors=\"pt\"\n    )\n    with torch.no_grad():\n        outputs = bert(**encoded)\n    return outputs.last_hidden_state[:, 0, :]   # CLS token\n\nX_train_emb = encode_texts(X_train)   # (N, 768)\nX_test_emb = encode_texts(X_test)\n\n# ── 3. Sklearn بىلەن تۈرلەش ─────────────────────────────\nfrom sklearn.linear_model import LogisticRegression\n\nclf = LogisticRegression(max_iter=1000)\nclf.fit(X_train_emb.numpy(), y_train)\ny_pred = clf.predict(X_test_emb.numpy())\nprint(classification_report(y_test, y_pred, labels=[0, 1, 2],\n    target_names=[\"مەنپى\", \"بىتەرەپ\", \"مۇسبەت\"]))\n\n# ── 4. يايدۇرۇش ─────────────────────────────────────────\nimport joblib\njoblib.dump(clf, \"sentiment_clf.pkl\")\n\ndef predict_sentiment(text: str) -> str:\n    emb = encode_texts([text])\n    pred = clf.predict(emb.numpy())[0]\n    return [\"مەنپى\", \"بىتەرەپ\", \"مۇسبەت\"][pred]\n\nprint(predict_sentiment(\"بۇ كىتاب ناھايىتى پايدىلىق ئىدى\"))\n# → \"مۇسبەت\""
     },
     {
       "type": "heading",
@@ -7152,7 +7152,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── ئاساسلىق AI توپلىمى ───────────────────────────────── \npip install numpy pandas matplotlib seaborn scikit-learn\n\n # ── PyTorch (CUDA 12.1) ────────────────────────────────── \npip install torch torchvision torchaudio –index-url https://download.pytorch.org/whl/cu121\n\n # ── PyTorch (CPU فەقەت / Mac) ──────────────────────────── \npip install torch torchvision torchaudio\n\n # ── TensorFlow ─────────────────────────────────────────── \npip install tensorflow           # Linux/Windows GPU \npip install tensorflow-macos     # Mac \npip install tensorflow-metal     # Mac GPU \n\n # ── Hugging Face ───────────────────────────────────────── \npip install transformers datasets accelerate peft trl\n\n # ── يۆتكەلمە ئاپپارات تەكشۈرۈش ───────────────────────── \npython -c “import torch; print(torch.cuda.is_available())”\npython -c “import torch; print(torch.backends.mps.is_available())”\npython -c “import tensorflow as tf; print(tf.config.list_physical_devices())”"
+      "text": "# ── ئاساسلىق AI توپلىمى (Python 3.12+ تەۋسىيە قىلىنىدۇ) ──\npip install numpy pandas matplotlib seaborn scikit-learn\n\n# ── PyTorch (NVIDIA GPU، CUDA 13.0) ──\n# باشقا CUDA نەشرى ئۈچۈن: https://pytorch.org/get-started/locally/\npip install torch torchvision --index-url https://download.pytorch.org/whl/cu130\n\n# ── PyTorch (CPU / Mac) ──\npip install torch torchvision\n\n# ── TensorFlow ──\npip install \"tensorflow[and-cuda]\"   # Linux ياكى Windows WSL2 دىكى NVIDIA GPU\npip install tensorflow               # CPU، Mac (GPU يوق)؛ Windows دا GPU ئۈچۈن WSL2 ئىشلىتىڭ\n\n# ── Hugging Face ──\npip install transformers datasets accelerate peft trl\n\n# ── ئاپپارات (GPU) تەكشۈرۈش ──\npython -c \"import torch; print(torch.cuda.is_available())\"\npython -c \"import torch; print(torch.backends.mps.is_available())\"\npython -c \"import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))\""
     },
     {
       "type": "heading",
@@ -7171,26 +7171,26 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "ئىشلىتىش ئاسانلىقى",
           "Python ئۇسلۇبىدا",
-          "Keras ئارقىلىق ئاسان",
+          "Keras 3 ئارقىلىق ئاسان",
           "ئىككىسىمۇ ياخشى"
         ],
         [
           "تەتقىقات",
-          "ئامماۋى — 70%+",
-          "كەمىيىدى",
+          "ئاساسلىق تاللاش",
+          "ئازراق ئىشلىتىلىدۇ",
           "PyTorch"
         ],
         [
           "Production",
-          "TorchServe، ONNX",
-          "TFServing، TFLite",
-          "TensorFlow"
+          "ONNX، torch.export؛ (TorchServe ئارخىپلاندى)",
+          "TF Serving",
+          "ئىككىسىمۇ بولىدۇ"
         ],
         [
-          "موبىل يايدۇرۇش",
-          "TorchScript",
-          "TFLite، TF.js",
-          "TensorFlow"
+          "موبىل / Edge",
+          "ExecuTorch",
+          "LiteRT (بۇرۇنقى TFLite)، TF.js",
+          "ئىككىسىمۇ بولىدۇ"
         ],
         [
           "Dynamic Graph",
@@ -7201,13 +7201,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Debugging",
           "ئاسان (Python)",
-          "قىيىنرەق",
+          "قىيىنراق",
           "PyTorch"
         ],
         [
           "Hugging Face",
           "✅ ئاساسلىق",
-          "✅ قوللانغان",
+          "⚠️ Transformers v5 دە TF قوللىشى ئېلىپ تاشلاندى",
           "PyTorch"
         ],
         [
@@ -7274,16 +7274,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       ]
     },
     {
-      "type": "paragraph",
-      "text": "// PythonAI_Encyclopedia v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2026-2026"
+      "type": "link",
+      "text": "PyTorch ئورنىتىش (رەسمىي)",
+      "href": "https://pytorch.org/get-started/locally/"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Python AI كودلاش ئۇيغۇرچە يىلنامىسى"
+      "type": "link",
+      "text": "TensorFlow ئورنىتىش (رەسمىي)",
+      "href": "https://www.tensorflow.org/install/pip"
     },
     {
-      "type": "paragraph",
-      "text": "NumPy · Pandas · Matplotlib · Scikit-learn · PyTorch · TensorFlow · NLP Pipeline"
+      "type": "link",
+      "text": "Hugging Face — ئۇيغۇرچە قوللانما",
+      "href": "/articles/huggingface"
+    },
+    {
+      "type": "link",
+      "text": "RAG ۋە ئىلغار AI ئالگورىزملىرى",
+      "href": "/articles/rag-ai-algorithms"
     }
   ],
   "prompt-engineering": [
@@ -9038,7 +9046,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئەڭ ياخشى ھەقسىز ۋە تۆلەملىك Hosting سۇپىلىرىنىڭ تولۇق ئۇيغۇرچە مۇقايىسە يىلنامىسى — قاچان قايسىنى تاللاش كېرەك؟"
+      "text": "ئەڭ ياخشى ھەقسىز ۋە تۆلەملىك Hosting سۇپىلىرىنىڭ تولۇق ئۇيغۇرچە مۇقايىسىسى (2026-يىلى ئۆكتەبىر ھالىتى) — قاچان قايسىنى تاللاش كېرەك؟"
     },
     {
       "type": "paragraph",
@@ -9046,16 +9054,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "نىمىشقا Hosting سۇپىسى مۇھىم؟",
+      "text": "نېمىشقا Hosting سۇپىسى مۇھىم؟",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "ئۆز سېرۋىرىڭىزنى باشقۇرماي لايىھىڭىزنى دۇنياغا چىقىرىش"
+      "text": "ئۆز سېرۋېرىڭىزنى باشقۇرماي لايىھىڭىزنى دۇنياغا چىقىرىش"
     },
     {
       "type": "paragraph",
-      "text": "Modern Hosting سۇپىلىرى — كود يوللاشتىلا ئېپىڭىز ئاپتوماتىك قۇرۇلىدۇ، سىنالىدۇ ۋە دۇنياغا چىقىرىلىدۇ. SSL سەنەد، CDN، مىقياسلاش، يىلتىز ئۆرتۈك بايقاش — ھەممىسى ئاپتوماتىك. ئەڭ ياخشىسى: كۆپىنچىسى ھەقسىز قەۋەت تەمىنلەيدۇ، كىچىك ۋە ئوتتۇرا لايىھىلەر ئۈچۈن $0 دا يايدۇرۇش مۇمكىن."
+      "text": "Modern Hosting سۇپىلىرى — كود يوللاشتىلا ئېپىڭىز ئاپتوماتىك قۇرۇلىدۇ، سىنالىدۇ ۋە دۇنياغا چىقىرىلىدۇ. SSL سەنەد، CDN، مىقياسلاش، خاتالىق كۆزىتىش — ھەممىسى ئاپتوماتىك. ئەڭ ياخشىسى: كۆپىنچىسى ھەقسىز قەۋەت تەمىنلەيدۇ، كىچىك ۋە ئوتتۇرا لايىھىلەر ئۈچۈن $0 دا يايدۇرۇش مۇمكىن."
     },
     {
       "type": "table",
@@ -9069,7 +9077,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Static Hosting",
           "ئۆزگەرمەس ساھىپخانىلىق",
-          "HTML، CSS، JS ھۆججەتلىرى. DB ياكى سېرۋىر يوق.",
+          "HTML، CSS، JS ھۆججەتلىرى. DB ياكى سېرۋېر يوق.",
           "GitHub Pages، Netlify"
         ],
         [
@@ -9080,19 +9088,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Serverless",
-          "سېرۋىرسىز",
+          "سېرۋېرسىز",
           "API Function لار. سوئال كەلگەندىلا ئىجرا.",
           "Vercel، Cloudflare"
         ],
         [
           "PaaS",
           "سۇپا مۇلازىمىتى",
-          "Docker، Python، Node.js سېرۋىرلار.",
+          "Docker، Python، Node.js سېرۋېرلار.",
           "Railway، Render، Fly.io"
         ],
         [
           "Edge Computing",
-          "چەت ھىسابلاش",
+          "Edge ھېسابلاش",
           "ئىشلەتكۈچىگە يېقىن جايدا كود ئىجرا.",
           "Cloudflare Workers"
         ],
@@ -9111,7 +9119,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Next.js نىڭ قۇرغۇچىسى. Frontend ۋە Serverless ئۈچۈن ئالەمسالغان سۇپا."
+      "text": "Next.js نى ياراتقان شىركەت. Frontend، Serverless ۋە AI ئەپلىرى ئۈچۈن سۇپا."
     },
     {
       "type": "paragraph",
@@ -9119,7 +9127,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Next.js نى قۇرغان شىركەت. GitHub، GitLab، Bitbucket دىن ئاپتوماتىك يايدۇرۇش. Edge Network ئارقىلىق دۇنيا كۆلىمىدە CDN. ھەر Pull Request دا Preview URL ھاسىللايدۇ. Serverless Functions، Edge Functions قوللايدۇ."
+      "text": "Next.js نى قۇرغان شىركەت. GitHub، GitLab، Bitbucket دىن ئاپتوماتىك يايدۇرۇش. Edge Network ئارقىلىق دۇنيا كۆلىمىدە CDN. ھەر Pull Request دا Preview URL ھاسىللايدۇ. Vercel Functions (Fluid compute) دا Node.js ۋە Python (FastAPI قاتارلىق) Backend لارنىمۇ ئىجرا قىلالايدۇ."
     },
     {
       "type": "heading",
@@ -9132,7 +9140,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✓ GitHub → 30s دا يايدۇرۇش"
+      "text": "✓ GitHub → ئاپتوماتىك يايدۇرۇش"
     },
     {
       "type": "list-item",
@@ -9157,27 +9165,27 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✗ تىجارەت لايىھىسى تۆلەملىك"
+      "text": "✗ تىجارەت لايىھىسى ئۈچۈن Pro ($20/ئاي) كېرەك"
     },
     {
       "type": "list-item",
-      "text": "✗ Docker قوللانمايدۇ"
+      "text": "✗ ئۇزاق ئىجرا بولىدىغان Docker سېرۋېرى ئۈچۈن ئەمەس"
     },
     {
       "type": "list-item",
-      "text": "✗ Backend سېرۋىر ئۈچۈن يارامايدۇ"
+      "text": "✗ Function لار ۋاقىت ۋە CPU چەكلىمىسىگە ئۇچرايدۇ"
     },
     {
       "type": "list-item",
-      "text": "✗ ھەقسىزدە Hobby دەپ بەلگىلەنگەن"
+      "text": "✗ Hobby دا چەكتىن ئاشسا قوشۇمچە سېتىۋېلىش يوق"
     },
     {
       "type": "paragraph",
-      "text": "ھەقسىز قەۋەت JAMstack"
+      "text": "ھەقسىز (ئايدا 300 كرېدىت) JAMstack"
     },
     {
       "type": "paragraph",
-      "text": "JAMstack ھەرىكىتىنىڭ قۇرغۇچىسى. React، Vue، Svelte، Gatsby — ھەر قانداق Framework. Forms، Identity، Functions ئىچىدە. Vercel غا ئوخشاش ئەمما React غا باغلانمىغان."
+      "text": "JAMstack ھەرىكىتىنىڭ قۇرغۇچىسى. React، Vue، Svelte، Gatsby — ھەر قانداق Framework. Forms، Functions، Blob ۋە Netlify Database ئىچىدە. Vercel غا ئوخشاش ئەمما React غا باغلانمىغان."
     },
     {
       "type": "heading",
@@ -9198,7 +9206,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✓ Identity & Auth ئىچىدە"
+      "text": "✓ Blob ساقلاش ۋە Netlify Database"
     },
     {
       "type": "list-item",
@@ -9206,7 +9214,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✓ Split Testing"
+      "text": "✓ چەكسىز Deploy Preview"
     },
     {
       "type": "heading",
@@ -9215,19 +9223,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✗ Vercel دىن ئاستارەق Build"
+      "text": "✗ كرېدىت ئارقىلىق ھېسابلاش (Production deploy = 15 كرېدىت)"
     },
     {
       "type": "list-item",
-      "text": "✗ Build minutes چەكلىك"
+      "text": "✗ ھەقسىزدە ئايدا 300 كرېدىت چېكى"
     },
     {
       "type": "list-item",
-      "text": "✗ Backend ئۈچۈن يارامايدۇ"
+      "text": "✗ Docker قوللىمايدۇ"
     },
     {
       "type": "list-item",
-      "text": "✗ Next.js بىلەن يارىم ماسلىشىش"
+      "text": "✗ ئۇزاق ئىجرا بولىدىغان Backend ئۈچۈن ئەمەس"
     },
     {
       "type": "heading",
@@ -9244,7 +9252,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── Vercel CLI ──────────────────────────────────────────── \nnpm install -g vercel\nvercel login\nvercel                     # بىرىنچى قېتىم (سوئال سورايدۇ) \nvercel --prod              # Production يايدۇرۇش \nvercel env add SECRET_KEY  # مۇھىت ئۆزگەرگۈچى قوشۇش \n\n # vercel.json — Next.js تەڭشىكى \n{\n   \"buildCommand\" :  \"npm run build\" ,\n   \"outputDirectory\" :  \".next\" ,\n   \"framework\" :  \"nextjs\" ,\n   \"regions\" : [ \"nrt1\" ],\n   \"headers\" : [{\n     \"source\" :  \"/(.*)\" ,\n     \"headers\" : [{ \"key\" :  \"X-Content-Type-Options\" ,  \"value\" :  \"nosniff\" }]\n  }]\n}\n\n # ── Netlify CLI ─────────────────────────────────────────── \nnpm install -g netlify-cli\nnetlify login\nnetlify deploy             # سىناق يايدۇرۇش \nnetlify deploy --prod      # Production يايدۇرۇش \n\n # netlify.toml \n[build]\n  command     =  \"npm run build\" \n  publish     =  \"out\"         # Next.js ئۈچۈن \"out\"، CRA ئۈچۈن \"build\" \n\n[build.environment]\n  NODE_VERSION =  \"20\" \n\n[[redirects]]\n  from   =  \"/*\" \n  to     =  \"/index.html\" \n  status =  200 \n\n[[headers]]\n  for =  \"/*\" \n  [headers.values]\n    X-Frame-Options =  \"DENY\""
+      "text": "# ── Vercel CLI ──────────────────────────────────────────── \nnpm install -g vercel\nvercel login\nvercel                     # بىرىنچى قېتىم (سوئال سورايدۇ) \nvercel --prod              # Production يايدۇرۇش \nvercel env add SECRET_KEY  # مۇھىت ئۆزگەرگۈچى قوشۇش \n\n # vercel.json — Next.js تەڭشىكى (hnd1 = Tokyo) \n{\n   \"buildCommand\" :  \"npm run build\" ,\n   \"outputDirectory\" :  \".next\" ,\n   \"framework\" :  \"nextjs\" ,\n   \"regions\" : [ \"hnd1\" ],\n   \"headers\" : [{\n     \"source\" :  \"/(.*)\" ,\n     \"headers\" : [{ \"key\" :  \"X-Content-Type-Options\" ,  \"value\" :  \"nosniff\" }]\n  }]\n}\n\n # ── Netlify CLI ─────────────────────────────────────────── \nnpm install -g netlify-cli\nnetlify login\nnetlify deploy             # سىناق يايدۇرۇش \nnetlify deploy --prod      # Production يايدۇرۇش \n\n # netlify.toml \n[build]\n  command     =  \"npm run build\" \n  publish     =  \"out\"         # Next.js ئۈچۈن \"out\"، CRA ئۈچۈن \"build\" \n\n[build.environment]\n  NODE_VERSION =  \"22\" \n\n[[redirects]]\n  from   =  \"/*\" \n  to     =  \"/index.html\" \n  status =  200 \n\n[[headers]]\n  for =  \"/*\" \n  [headers.values]\n    X-Frame-Options =  \"DENY\""
     },
     {
       "type": "heading",
@@ -9257,11 +9265,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "$5 ھەقسىز كرېدىت Full-Stack"
+      "text": "$5 سىناق كرېدىتى Full-Stack"
     },
     {
       "type": "paragraph",
-      "text": "Backend، Database، Cron Jobs، Workers ھەممىسىنى بىر جايدا باشقۇرۇش. PostgreSQL، Redis، MongoDB ئىچىدە تەمىنلىنىدۇ. Docker ۋە GitHub ئارقىلىق يايدۇرۇش. Heroku 2022-يىلى ھەقسىز قەۋەتنى تاشلىغاندا Railway ئەڭ ياخشى ئالماشتۇرغۇچى بولدى."
+      "text": "Backend، Database، Cron Jobs، Workers ھەممىسىنى بىر جايدا باشقۇرۇش. PostgreSQL، Redis، MongoDB ئىچىدە تەمىنلىنىدۇ. Docker ۋە GitHub ئارقىلىق يايدۇرۇش. Heroku 2022-يىلى ھەقسىز قەۋەتنى تاشلىغاندا Railway ئەڭ ياخشى ئالماشتۇرغۇچىلارنىڭ بىرى بولدى. ھازىر: بىر قېتىملىق $5 سىناق كرېدىتى (30 كۈن)، ئاندىن Free ($1/ئاي ئىشلىتىش) ياكى Hobby ($5/ئاي، $5 ئىشلىتىش بىلەن)."
     },
     {
       "type": "heading",
@@ -9299,15 +9307,15 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✗ ھەقسىز $5 تىز تۈگىيىدۇ"
+      "text": "✗ سىناق كرېدىتى 30 كۈندە تۈگەيدۇ"
     },
     {
       "type": "list-item",
-      "text": "✗ Cold Start مۇمكىن"
+      "text": "✗ ئىشلىتىش ھەققى يۈككە قاراپ ئۆزگىرىدۇ"
     },
     {
       "type": "list-item",
-      "text": "✗ بىرلا مىنتاقە"
+      "text": "✗ Free پىلاندا 0.5GB RAM چېكى"
     },
     {
       "type": "paragraph",
@@ -9315,7 +9323,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Web Services، Background Workers، Cron Jobs، Static Sites، PostgreSQL — ھەممىسى بىر جايدا. ھەقسىز قەۋەتتە Web Service بار ئەمما 15 دەق كۈتۈشتىن كېيىن «ئۇخلايدۇ». Starter $7/ئايدا ئۇخلىماسلىق تەمىنلىنىدۇ."
+      "text": "Web Services، Background Workers، Cron Jobs، Static Sites، PostgreSQL — ھەممىسى بىر جايدا. ھەقسىز قەۋەتتە Web Service بار ئەمما 15 مىنۇت ھەرىكەتسىز قالسا «ئۇخلايدۇ». ئەڭ ئەرزان ھەقلىق instance ($7/ئاي، 512MB) ئۇخلىمايدۇ."
     },
     {
       "type": "heading",
@@ -9353,11 +9361,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✗ ئاچۇلۇقتا 30s+ كۈتۈش"
+      "text": "✗ ئويغىنىشقا تەخمىنەن 1 مىنۇت كېتىدۇ"
     },
     {
       "type": "list-item",
-      "text": "✗ Railway دىن ئاستارەق"
+      "text": "✗ ھەقسىز Postgres 30 كۈندە مۇددىتى توشىدۇ"
     },
     {
       "type": "heading",
@@ -9374,7 +9382,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── Railway CLI ─────────────────────────────────────────── \nnpm install -g @railway/cli\nrailway login\nrailway init               # لايىھە قۇرۇش \nrailway up                 # يايدۇرۇش \nrailway logs               # تىزىم كۆرۈش \nrailway variables set PORT=8000\n\n # railway.toml — FastAPI ئۈچۈن \n[build]\n  builder       =  \"NIXPACKS\" \n  buildCommand  =  \"pip install -r requirements.txt\" \n\n[deploy]\n  startCommand  =  \"uvicorn app.main:app --host 0.0.0.0 --port $PORT\" \n  healthcheckPath =  \"/health\" \n  restartPolicyType =  \"ON_FAILURE\" \n\n # ── Render render.yaml ──────────────────────────────────── \nservices:\n  - type: web\n    name: idirak-api\n    runtime: python\n    buildCommand: pip install -r requirements.txt\n    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT\n    envVars:\n      - key: OPENAI_API_KEY\n        sync: false         # Dashboard دا قوشۇش \n\ndatabases:\n  - name: idirak-db\n    plan: free             # 90 كۈن ھەقسىز \n    databaseName: idirak"
+      "text": "# ── Railway CLI ─────────────────────────────────────────── \nnpm install -g @railway/cli\nrailway login\nrailway init               # لايىھە قۇرۇش \nrailway up                 # يايدۇرۇش \nrailway logs               # تىزىم كۆرۈش \nrailway variable set PORT=8000\n\n # railway.toml — FastAPI ئۈچۈن \n[build]\n  builder       =  \"RAILPACK\" \n  buildCommand  =  \"pip install -r requirements.txt\" \n\n[deploy]\n  startCommand  =  \"uvicorn app.main:app --host 0.0.0.0 --port $PORT\" \n  healthcheckPath =  \"/health\" \n  restartPolicyType =  \"ON_FAILURE\" \n\n # ── Render render.yaml ──────────────────────────────────── \nservices:\n  - type: web\n    name: idirak-api\n    runtime: python\n    buildCommand: pip install -r requirements.txt\n    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT\n    envVars:\n      - key: OPENAI_API_KEY\n        sync: false         # Dashboard دا قوشۇش \n\ndatabases:\n  - name: idirak-db\n    plan: free             # 30 كۈندىن كېيىن مۇددىتى توشىدۇ \n    databaseName: idirak"
     },
     {
       "type": "heading",
@@ -9387,11 +9395,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ھەقسىز قەۋەت Docker Native"
+      "text": "7 كۈنلۈك سىناق Docker Native"
     },
     {
       "type": "paragraph",
-      "text": "Docker كونتاينىرلىرىنى دۇنيانىڭ 30+ شەھىرىدە ئىجرا قىلىش. ئىشلەتكۈچىگە يېقىن جايدا ئىجرا — Latency تۆۋەن. Postgres، Redis ئىچىدە. Python، Node، Ruby، Go — ھەر قانداق تىل."
+      "text": "Docker كونتاينىرلىرىنى دۇنيانىڭ نۇرغۇن مىنتاقىلىرىدا ئىجرا قىلىش. ئىشلەتكۈچىگە يېقىن جايدا ئىجرا — Latency تۆۋەن. Postgres، Redis ئىچىدە. Python، Node، Ruby، Go — ھەر قانداق تىل."
     },
     {
       "type": "heading",
@@ -9404,7 +9412,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✓ دۇنيا 30+ مىنتاقە"
+      "text": "✓ كۆپ مىنتاقىلىق يايدۇرۇش"
     },
     {
       "type": "list-item",
@@ -9429,7 +9437,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✗ ھۆججەتلىرى چۈشىنىش قىيىن"
+      "text": "✗ ھەقسىز قەۋەت يوق — سىناقتىن كېيىن كارتا كېرەك"
     },
     {
       "type": "list-item",
@@ -9437,11 +9445,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "تولۇق ھەقسىز Edge Network"
+      "text": "ھەقسىز قەۋەت Edge Network"
     },
     {
       "type": "paragraph",
-      "text": "Cloudflare نىڭ 300+ PoP تورى ئۈستىدە Static Site ۋە Serverless Functions يايدۇرۇش. Vercel/Netlify دىن تېزرەك. Cloudflare Workers، D1 (SQLite)، R2 (S3 ماسلاشقان) بىلەن بىرلەشتۈرۈلگەن."
+      "text": "Cloudflare نىڭ دۇنيا كۆلىمىدىكى تورى ئۈستىدە Static Site ۋە Serverless Functions يايدۇرۇش. Cloudflare ھازىر يېڭى لايىھىلەرنى Workers (Static Assets بىلەن) دىن باشلاشنى تەۋسىيە قىلىدۇ؛ Pages يەنىلا ئىشلەيدۇ. D1 (SQLite)، R2 (S3 ماسلاشقان) بىلەن بىرلەشتۈرۈلگەن."
     },
     {
       "type": "heading",
@@ -9454,7 +9462,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✓ 300+ PoP — ئەڭ تېز CDN"
+      "text": "✓ دۇنيا كۆلىمىدىكى CDN"
     },
     {
       "type": "list-item",
@@ -9475,7 +9483,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✗ Node.js ئەمەس — Workers API"
+      "text": "✗ تولۇق Node.js مۇھىتى ئەمەس (nodejs_compat بىلەن قىسمەن)"
     },
     {
       "type": "list-item",
@@ -9483,7 +9491,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✗ D1 ئۈستىدە تەتقىقات مەرھىلىدە"
+      "text": "✗ D1 — SQLite، چوڭ ساندان ئۈچۈن چەكلىك"
     },
     {
       "type": "heading",
@@ -9500,7 +9508,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── Fly.io ──────────────────────────────────────────────── \ncurl -L https://fly.io/install.sh | sh\nfly auth login\nfly launch             # ئاپتوماتىك Dockerfile بايقايدۇ \nfly deploy             # يايدۇرۇش \nfly logs               # تىزىم \nfly scale count 2      # 2 VM غا كۆپەيتىش \n\n # fly.toml — FastAPI ئۈچۈن \napp            =  \"idirak-api\" \nprimary_region =  \"nrt\"       # Tokyo \n\n[http_service]\n  internal_port       =  8000 \n  force_https         =  true \n  auto_stop_machines  =  true \n  auto_start_machines =  true \n  min_machines_running =  0 \n\n[[vm]]\n  memory =  \"256mb\" \n  cpus   =  1 \n\n # ── Cloudflare Pages ───────────────────────────────────── \nnpm install -g wrangler\nwrangler login\nwrangler pages deploy ./out      # Next.js static export \n\n # wrangler.toml — Workers + Pages \nname            =  \"idirak-api\" \ncompatibility_date =  \"2024-01-01\" \n\n[[d1_databases]]\n  binding      =  \"DB\" \n  database_name =  \"idirak-db\" \n  database_id  =  \"...\" \n\n[[r2_buckets]]\n  binding =  \"BUCKET\" \n  bucket_name =  \"idirak-files\""
+      "text": "# ── Fly.io ──────────────────────────────────────────────── \ncurl -L https://fly.io/install.sh | sh\nfly auth login\nfly launch             # ئاپتوماتىك Dockerfile بايقايدۇ \nfly deploy             # يايدۇرۇش \nfly logs               # تىزىم \nfly scale count 2      # 2 VM غا كۆپەيتىش \n\n # fly.toml — FastAPI ئۈچۈن \napp            =  \"idirak-api\" \nprimary_region =  \"nrt\"       # Tokyo \n\n[http_service]\n  internal_port       =  8000 \n  force_https         =  true \n  auto_stop_machines  =  true \n  auto_start_machines =  true \n  min_machines_running =  0 \n\n[[vm]]\n  memory =  \"256mb\" \n  cpus   =  1 \n\n # ── Cloudflare Pages (يېڭى لايىھە ئۈچۈن Workers تەۋسىيە) ───────────────────────────────────── \nnpm install -g wrangler\nwrangler login\nwrangler pages deploy ./out      # Next.js static export \n\n # wrangler.toml — Workers + Pages \nname            =  \"idirak-api\" \ncompatibility_date =  \"2026-10-01\" \n\n[[d1_databases]]\n  binding      =  \"DB\" \n  database_name =  \"idirak-db\" \n  database_id  =  \"...\" \n\n[[r2_buckets]]\n  binding =  \"BUCKET\" \n  bucket_name =  \"idirak-files\""
     },
     {
       "type": "heading",
@@ -9609,7 +9617,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✗ ھەقسىزدە 7 كۈن ئۇخلايدۇ"
+      "text": "✗ ھەقسىزدە 1 ھەپتە ئاكتىپسىز بولسا توختىتىلىدۇ"
     },
     {
       "type": "list-item",
@@ -9634,7 +9642,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── GitHub Actions — GitHub Pages يايدۇرۇش ────────────── \nname: Deploy to GitHub Pages\non:\n  push:\n    branches: [main]\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: {node-version: '20'}\n      - run: npm ci\n      - run: npm run build       # next build && next export \n      - uses: peaceiris/actions-gh-pages@v4\n        with:\n          github_token: ${{ secrets.GITHUB_TOKEN }}\n          publish_dir: ./out\n\n # ── Supabase JavaScript ئىشلىتىش ───────────────────────── \n import  { createClient }  from   '@supabase/supabase-js' \n\n const  supabase = createClient(\n  process.env.NEXT_PUBLIC_SUPABASE_URL,\n  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY\n)\n\n // Auth — كىرىش \n await  supabase.auth.signInWithOAuth({ provider:  'github'  })\n\n // سانلىق مەلۇمات ئوقۇش \n const  { data, error } =  await  supabase\n  .from( 'posts' )\n  .select( '*' )\n  .order( 'created_at' , { ascending:  false  })\n\n // يىلتىز ئاڭلاش (Realtime) \nsupabase.channel( 'messages' )\n  .on( 'postgres_changes' , { event:  'INSERT' , schema:  'public' , table:  'messages'  },\n    payload => console.log(payload)\n  ).subscribe()"
+      "text": "# ── GitHub Actions — GitHub Pages يايدۇرۇش ────────────── \nname: Deploy to GitHub Pages\non:\n  push:\n    branches: [main]\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: {node-version: '22'}\n      - run: npm ci\n      - run: npm run build       # next.config دا output: 'export' \n      - uses: peaceiris/actions-gh-pages@v4\n        with:\n          github_token: ${{ secrets.GITHUB_TOKEN }}\n          publish_dir: ./out\n\n # ── Supabase JavaScript ئىشلىتىش ───────────────────────── \n import  { createClient }  from   '@supabase/supabase-js' \n\n const  supabase = createClient(\n  process.env.NEXT_PUBLIC_SUPABASE_URL,\n  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY\n)\n\n // Auth — كىرىش \n await  supabase.auth.signInWithOAuth({ provider:  'github'  })\n\n // سانلىق مەلۇمات ئوقۇش \n const  { data, error } =  await  supabase\n  .from( 'posts' )\n  .select( '*' )\n  .order( 'created_at' , { ascending:  false  })\n\n // يىلتىز ئاڭلاش (Realtime) \nsupabase.channel( 'messages' )\n  .on( 'postgres_changes' , { event:  'INSERT' , schema:  'public' , table:  'messages'  },\n    payload => console.log(payload)\n  ).subscribe()"
     },
     {
       "type": "heading",
@@ -9656,62 +9664,62 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "سۇپا",
           "ھەقسىز نېمە؟",
-          "چەكلىمى",
+          "چەكلىمىسى",
           "ئەڭ ياخشى ئۈچۈن"
         ],
         [
           "▲ Vercel",
-          "Hobby قەۋەت",
-          "100GB Bandwidth، تىجارەت لايىھى ئەمەس",
+          "Hobby ($0)",
+          "ئايدا 100GB Fast Data Transfer؛ پەقەت شەخسىي، تىجارەتسىز",
           "Next.js، Frontend"
         ],
         [
           "◆ Netlify",
-          "Starter قەۋەت",
-          "100GB BW، 300 Build دەق/ئاي",
+          "Free ($0)",
+          "ئايدا 300 كرېدىت (deploy، bandwidth، compute)",
           "JAMstack، Static"
         ],
         [
           "🚂 Railway",
-          "$5 كرېدىت",
-          "$5/ئاي ھەقسىز ئىشلىتىش",
+          "$5 سىناق / Free",
+          "سىناق 30 كۈن؛ Free: $1/ئاي، 0.5GB RAM",
           "Backend، Full-Stack"
         ],
         [
           "◉ Render",
-          "Static + Web Service",
-          "Web Service 15دەق ئۇخلايدۇ",
+          "Static + Web Service + Postgres",
+          "Web Service 15 مىنۇتتا ئۇخلايدۇ؛ Postgres 30 كۈن",
           "Backend، API"
         ],
         [
           "✈ Fly.io",
-          "3 VM ھەقسىز",
-          "256MB × 3، ئىشلىتىشكە قاراپ",
+          "7 كۈنلۈك سىناق",
+          "2 VM سائىتى؛ ئاندىن كارتا كېرەك",
           "Docker، Global"
         ],
         [
-          "☁ Cloudflare Pages",
-          "چەكسىز BW",
-          "500 Build/ئاي، Workers 100K/كۈن",
+          "☁ Cloudflare",
+          "Workers / Pages ھەقسىز",
+          "Static Bandwidth چەكسىز؛ Workers ھەقسىزدە كۈنىگە 100K سوئال",
           "Static، Edge"
         ],
         [
           "🐙 GitHub Pages",
           "تولۇق ھەقسىز",
-          "Public ئامبار، Static پەقەت",
+          "Public ئامبار، پەقەت Static",
           "Portfolio، ھۆججەت"
         ],
         [
           "⚡ Supabase",
-          "2 لايىھە",
-          "500MB DB، 7 كۈن ئۇخلايدۇ",
+          "2 ئاكتىپ لايىھە",
+          "500MB DB؛ 1 ھەپتە ئاكتىپسىز بولسا توختىتىلىدۇ",
           "BaaS، Auth، DB"
         ]
       ]
     },
     {
       "type": "heading",
-      "text": "تىزلىك ۋە ئىقتىدار مۇقايىسىسى",
+      "text": "ئىقتىدار مۇقايىسىسى",
       "level": 3
     },
     {
@@ -9720,63 +9728,54 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "سۇپا",
           "CDN",
-          "Cold Start",
           "Docker",
           "DB ئىچىدە"
         ],
         [
           "Vercel",
-          "✅ Edge (دۇنيا)",
-          "~200ms",
+          "✅ دۇنيا CDN",
           "❌",
-          "❌ (Neon/PlanetScale)"
+          "❌ (Marketplace: Neon، Supabase…)"
         ],
         [
           "Netlify",
           "✅ CDN",
-          "~300ms",
           "❌",
-          "❌"
+          "✅ Netlify Database"
         ],
         [
           "Railway",
           "⚠️ يارىم",
-          "ئاز",
           "✅",
           "✅ PostgreSQL، Redis"
         ],
         [
           "Render",
-          "⚠️ يارىم",
-          "~500ms",
+          "⚠️ Static ئۈچۈن CDN",
           "✅",
-          "✅ PostgreSQL"
+          "✅ PostgreSQL، Key Value"
         ],
         [
           "Fly.io",
-          "✅ 30+ مىنتاقە",
-          "ئاز",
+          "✅ كۆپ مىنتاقە",
           "✅",
-          "✅ Postgres، Redis"
+          "✅ Managed Postgres"
         ],
         [
           "Cloudflare",
-          "✅ 300+ PoP",
-          "~5ms",
-          "❌",
+          "✅ دۇنيا تورى",
+          "⚠️ Containers (يېڭى)",
           "✅ D1 (SQLite)"
         ],
         [
           "GitHub Pages",
           "✅ CDN",
-          "يوق",
           "❌",
           "❌"
         ],
         [
           "Supabase",
-          "✅ CDN",
-          "~300ms",
+          "✅ Storage CDN",
           "❌",
           "✅ PostgreSQL"
         ]
@@ -9806,7 +9805,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# idirak.com ئۈچۈن ئەڭ ئىقتىساتلىق Stack \n\n ## Frontend (Next.js) \n▲ Vercel                      # ھەقسىز Hobby قەۋەت \n  - Next.js 15 App Router\n  - ھەر commit دا ئاپتوماتىك يايدۇرۇش\n  - Preview URL ھەر PR دا\n\n ## Backend (FastAPI + LangChain) \n🚂 Railway                    # $5 ھەقسىز كرېدىت \n  - FastAPI + Uvicorn\n  - LangChain + OpenAI API\n  - PostgreSQL ئىچىدە\n\n ## ياكى Backend ئۈچۈن \n◉ Render                      # ھەقسىز (ئاستارەق) \n  - FastAPI يايدۇرۇش\n  - PostgreSQL 90 كۈن ھەقسىز\n\n ## Auth + DB \n⚡ Supabase                   # ھەقسىز 2 لايىھە \n  - PostgreSQL (چەكسىز سوئال)\n  - Auth (Google، GitHub OAuth)\n  - Storage (رەسىم، ھۆججەت)\n\n ## جەمئىي خارجىيىتى: $0 — $5/ئاي"
+      "text": "# idirak.com ئۈچۈن ئەڭ ئىقتىساتلىق Stack \n\n ## Frontend (Next.js) \n▲ Vercel                      # ھەقسىز Hobby قەۋەت \n  - Next.js 16 App Router\n  - ھەر commit دا ئاپتوماتىك يايدۇرۇش\n  - Preview URL ھەر PR دا\n\n ## Backend (FastAPI + LangChain) \n🚂 Railway                    # Hobby $5/ئاي ($5 ئىشلىتىش بىلەن) \n  - FastAPI + Uvicorn\n  - LangChain + OpenAI API\n  - PostgreSQL ئىچىدە\n\n ## ياكى Backend ئۈچۈن \n◉ Render                      # ھەقسىز (15 مىنۇتتا ئۇخلايدۇ) \n  - FastAPI يايدۇرۇش\n  - PostgreSQL 30 كۈن ھەقسىز\n\n ## Auth + DB \n⚡ Supabase                   # ھەقسىز 2 ئاكتىپ لايىھە \n  - PostgreSQL (چەكسىز API سوئالى، 500MB)\n  - Auth (Google، GitHub OAuth)\n  - Storage (رەسىم، ھۆججەت)\n\n ## جەمئىي خىراجىتى: $0 — $5/ئاي"
     },
     {
       "type": "heading",
@@ -9832,7 +9831,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "خارجىيەتنى ئازايتىش، ئىقتىدارنى ئاشۇرۇش، ئورتاق خاتالىقلاردىن ساقلىنىش"
+      "text": "خىراجەتنى ئازايتىش، ئىقتىدارنى ئاشۇرۇش، ئورتاق خاتالىقلاردىن ساقلىنىش"
     },
     {
       "type": "table",
@@ -9844,22 +9843,22 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "مۇھىت ئۆزگەرگۈچى",
-          "API كىلىتى، DB URL نى ھەرگىز GitHub غا يۈكلىمەڭ. Dashboard دا Set قىلىڭ.",
+          "API ئاچقۇچى، DB URL نى ھەرگىز GitHub غا يۈكلىمەڭ. Dashboard دا Set قىلىڭ.",
           "ھەممىسى"
         ],
         [
           "Preview Deploy",
-          "ھەر PR دا ئايرىم URL ھاسىللاشقا ئىمكانىيەت بىرىدۇ — Vercel، Netlify بىلەن.",
+          "ھەر PR دا ئايرىم URL ھاسىللاشقا ئىمكانىيەت بېرىدۇ — Vercel، Netlify بىلەن.",
           "Vercel، Netlify"
         ],
         [
           "Cold Start",
-          "Render ھەقسىزدە 15 دەق ئەپ ئۇخلايدۇ. Cron job بىلەن 14 دەقىقىدە بىر ping يوللاپ ئۇيقۇدىن قالدۇرۇش.",
+          "Render ھەقسىز Web Service 15 مىنۇت ھەرىكەتسىز قالسا ئۇخلايدۇ. Production ئۈچۈن ھەقلىق instance ئىشلىتىڭ.",
           "Render"
         ],
         [
-          "Supabase ئۇخلاش",
-          "ھەقسىز قەۋەتتە 7 كۈن سوئال بولمىسا ئۇخلايدۇ. Cron job بىلەن ئويغىتىش.",
+          "Supabase توختىتىلىش",
+          "ھەقسىز لايىھە 1 ھەپتە ئاكتىپسىز بولسا توختىتىلىدۇ؛ Dashboard دىن قايتا قوزغىتالايسىز.",
           "Supabase"
         ],
         [
@@ -9869,12 +9868,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "ئاپتوماتىك مىقياسلاش",
-          "Vercel Serverless ئاپتوماتىك 0→∞ مىقياسلايدۇ. Railway/Render قولدا تەڭشەش كېرەك.",
+          "Vercel Functions ئاپتوماتىك مىقياسلىنىدۇ. Railway / Render دا Replica سانى ياكى Autoscaling نى تەڭشەيسىز.",
           "Vercel"
         ],
         [
           "Monorepo",
-          "بىر ئامبارداTurborepo بىلەن Frontend + Backend بىرگە باشقۇرۇش مۇمكىن.",
+          "بىر ئامباردا Turborepo بىلەن Frontend + Backend نى بىرگە باشقۇرۇش مۇمكىن.",
           "Railway، Vercel"
         ],
         [
@@ -9885,16 +9884,29 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       ]
     },
     {
-      "type": "paragraph",
-      "text": "// Hosting_Platforms v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2026-2026"
+      "type": "link",
+      "text": "Vercel باھاسى (رەسمىي)",
+      "href": "https://vercel.com/pricing"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Hosting سۇپىلىرى ئۇيغۇرچە مۇقايىسە يىلنامىسى"
+      "type": "link",
+      "text": "Railway باھاسى (رەسمىي)",
+      "href": "https://railway.com/pricing"
     },
     {
-      "type": "paragraph",
-      "text": "Vercel · Netlify · Railway · Render · Fly.io · Cloudflare · GitHub Pages · Supabase"
+      "type": "link",
+      "text": "Render ھەقسىز قەۋەت چەكلىمىلىرى",
+      "href": "https://render.com/docs/free"
+    },
+    {
+      "type": "link",
+      "text": "Supabase باھاسى (رەسمىي)",
+      "href": "https://supabase.com/pricing"
+    },
+    {
+      "type": "link",
+      "text": "Docker ۋە كونتاينېرلار",
+      "href": "/articles/docker-containers"
     }
   ],
   "ai-agents": [
@@ -12701,11 +12713,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "«كود بىلمىسەڭمۇ بولىدۇ» — AI غا نېمە ياساتقىڭىزنى بۇيرۇسىڭىز، شۇ چىقىدۇ. Cursor، Claude، GitHub Copilot، Bolt، v0 قاتارلىق قوراللار بىلەن ئىدىيىدىن ئىشلىتىشكە تاياق مەھسۇلاتقا چىقىش ئون مىنۇتتا."
+      "text": "«كود بىلمىسەڭمۇ بولىدۇ» — AI غا نېمە ياساتماقچى بولغانلىقىڭىزنى ئېيتسىڭىز، ئۇ كود يازىدۇ. Cursor، Claude Code، GitHub Copilot، Bolt، v0 قاتارلىق قوراللار بىلەن ئىدىيىدىن ئىشلەيدىغان پروتوتىپقىچە قىسقا ۋاقىتتا يېتىش مۇمكىن."
     },
     {
       "type": "paragraph",
-      "text": "💡 01 — Vibe Coding نىمە 🛠️ 02 — ئاساسلىق قوراللار ✍️ 03 — Prompt يېزىش سەنئىتى ⚡ 04 — Cursor IDE 🤖 05 — Claude Code 🌐 06 — v0 & Bolt 🔄 07 — Vibe Coding جەريانى 📐 08 — ئەمەلىي مىساللار ⚠️ 09 — كەملىكلىرى 🚀 10 — كەلگۈسى"
+      "text": "💡 01 — Vibe Coding نېمە 🛠️ 02 — ئاساسلىق قوراللار ✍️ 03 — Prompt يېزىش سەنئىتى ⚡ 04 — Cursor IDE 🤖 05 — Claude Code 🌐 06 — v0 & Bolt 🔄 07 — Vibe Coding جەريانى 📐 08 — ئەمەلىي مىساللار ⚠️ 09 — كەملىكلىرى 🚀 10 — كەلگۈسى"
     },
     {
       "type": "heading",
@@ -12714,15 +12726,15 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Andrej Karpathy تەرىپىدىن تەرەپكە چىقارىلغان يېڭى پروگرامما يېزىش ئۇسلۇبى"
+      "text": "Andrej Karpathy تەرىپىدىن ئوتتۇرىغا قويۇلغان يېڭى پروگرامما يېزىش ئۇسلۇبى"
     },
     {
       "type": "paragraph",
-      "text": "Vibe Coding — Tesla ۋە OpenAI دىن چىققان AI تەتقىقاتچىسى Andrej Karpathy 2026-يىلى فېۋرالدا تارقىتقان چۈشەنچە. مەنىسى: كودنىڭ تەپسىلاتى بىلەن ئارىلاشماي، پەقەت AI غا «بۇنى ياسا» دەپ ئەيتىشلا. كودنى چۈشەنمىسەڭمۇ بولىدۇ — «Vibe» (يۈرەك توقۇشى) بىلەن ئالغا ماڭالايسىز."
+      "text": "Vibe Coding — Tesla نىڭ سابىق AI مەسئۇلى ۋە OpenAI نىڭ قۇرغۇچىلىرىدىن بىرى Andrej Karpathy 2025-يىلى 2-فېۋرال X تا ئوتتۇرىغا قويغان ئاتالغۇ. مەنىسى: كودنىڭ تەپسىلاتىغا ئارىلاشماي، AI غا «بۇنى ياسا» دەپ ئېيتىپ، چىققان نەتىجىگە قاراپ ئالغا مېڭىش. Collins لۇغىتى «vibe coding» نى 2025-يىلىنىڭ سۆزى قىلىپ تاللىدى."
     },
     {
       "type": "paragraph",
-      "text": "Karpathy نىڭ ئەسلى سۆزى: «I mostly just see stuff appear, fix error messages, and it's working… barely, but working.» — ئۇ ئۆزىمۇ كودنى چۈشەنمەي پەقەت AI چىقىمىنى قوبۇل قىلىپ ئالغا ماڭغان. بۇ چۈشەنچە ئالەمدە تارىلىپ يېڭى نۆلچە ئىقتىسادىيات ئاچتى."
+      "text": "Karpathy نىڭ ئەسلى سۆزى: «There's a new kind of coding I call \"vibe coding\", where you fully give in to the vibes, embrace exponentials, and forget that the code even exists.» ئۇ بۇ ئۇسۇلنى «ھەپتە ئاخىرىدىكى تاشلىۋېتىلىدىغان لايىھىلەر» ئۈچۈن ماس دەپ ئەسكەرتكەن."
     },
     {
       "type": "heading",
@@ -12781,7 +12793,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "«مۇشۇ ئەپنى ياسا» دەپ ئىنگلىزچە ياكى ئۇيغۇرچە دەسسەڭلا AI مۇنداق كود يازىدۇ. پروگرامما تىلىنى ئۆگىنىشنىڭ ئورنىغا تەبىئىي تىل ئىشلىتىش."
+      "text": "«مۇشۇ ئەپنى ياسا» دەپ ئىنگلىزچە ياكى ئۇيغۇرچە دېسىڭىزلا AI مۇنداق كود يازىدۇ. پروگرامما تىلىنى ئۆگىنىشنىڭ ئورنىغا تەبىئىي تىل ئىشلىتىش."
     },
     {
       "type": "heading",
@@ -12799,7 +12811,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AI غا مەزمۇن قانچە تولۇق بولسا شۇنچە ياخشى نەتىجە چىقىدۇ. لايىھە تەسۋىرى، تىزىملىرى، مىساللار — ھەممىسىنى بىرىڭ."
+      "text": "AI غا مەزمۇن قانچە تولۇق بولسا شۇنچە ياخشى نەتىجە چىقىدۇ. لايىھە تەسۋىرى، تىزىملىرى، مىساللار — ھەممىسىنى بېرىڭ."
     },
     {
       "type": "heading",
@@ -12808,7 +12820,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AI نىڭ كودىنى كۆرۈنمە-كۆز قوبۇل قىلماڭ. ئىشلىتىپ سىناڭ، كومەك تىل مىسالى ياساڭ، نەتىجىنى كۆزىتىڭ."
+      "text": "AI نىڭ كودىنى كۆرۈنمە-كۆز قوبۇل قىلماڭ. ئىشلىتىپ سىناڭ، سىناق (test) يېزىڭ، نەتىجىنى كۆزىتىڭ."
     },
     {
       "type": "heading",
@@ -12821,7 +12833,55 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "VS Code نىڭ AI كۈچلۈك نۇسخىسى. كودبازىڭىزنى تولۇق چۈشىنىدۇ. Composer بىلەن كۆپ ھۆججەت بىر ۋاقىتتا ئۆزگىرىدۇ. Claude، GPT-4o ئىچىدە."
+      "text": "Cursor — VS Code ئاساسىدىكى AI IDE. كودبازىڭىزنى ئىندېكسلاپ چۈشىنىدۇ؛ Agent بىرلا ۋاقىتتا كۆپ ھۆججەتنى ئۆزگەرتەلەيدۇ. Grok مودېللىرى ۋە API باھاسىدا Claude، GPT، Gemini."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز + Plus $8/ئاي (پەقەت Grok)، Premium $30/ئاي"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Copilot — GitHub (Microsoft) نىڭ AI ياردەمچىسى. VS Code، Visual Studio، JetBrains، Xcode، Neovim، Zed دا ئىشلەيدۇ. كود تاماملاش، Chat، Agent ھالىتى، CLI ۋە PR ياسايدىغان cloud agent بار."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز + Pro $10/ئاي، Pro+ $39/ئاي"
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude Code — Anthropic نىڭ تېرمىنال (CLI) Agent قورالى. ھۆججەتلەرنى ئوقۇيدۇ، يازىدۇ، بۇيرۇق ئىجرا قىلىدۇ. پۈتۈن لايىھىنى چۈشىنىپ ئۆزلۈكىدىن ئالغا ماڭىدۇ. Desktop ئەپ ۋە VS Code / JetBrains قىستۇرمىسىمۇ بار."
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude Pro ($20/ئاي؛ يىللىق $17/ئاي) ياكى Max ($100/ئايدىن)"
+    },
+    {
+      "type": "paragraph",
+      "text": "v0 (Vercel) — تەسۋىردىن React كومپونېنت ۋە پۈتۈن ئەپ ھاسىللاش. shadcn/ui، Tailwind CSS بىلەن. Vercel غا بىۋاسىتە يايدۇرۇش، GitHub بىلەن ماسلاشتۇرۇش."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز (كۈنىگە 7 ئۇچۇر) + ھەقلىق پىلانلار"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bolt.new (StackBlitz) — توركۆرگۈدىلا Full-Stack ئەپ قۇرۇش. Next.js، React، Vite قوللايدۇ. ئورنىتىش كېرەك ئەمەس؛ ساندان ۋە hosting ئىچىدە."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز (ئايدا 1M token) + Pro $25/ئاي (يىللىق $18/ئاي)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lovable — Supabase، Stripe بىلەن بىرلەشتۈرۈلگەن AI ئەپ قۇرغۇچى. Backend، Auth، DB — ھەممىسى بىر يەردە."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز (كۈنىگە 5 كرېدىت) + ھەقلىق پىلانلار"
+    },
+    {
+      "type": "paragraph",
+      "text": "Windsurf — ھازىر Cognition شىركىتىنىڭ Devin Desktop ى. Agent بىلەن پۈتۈن لايىھىنى چۈشىنىدۇ؛ ئۆزىنىڭ SWE-2 مودېلى بار."
     },
     {
       "type": "paragraph",
@@ -12829,67 +12889,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Microsoft + OpenAI بىرلىكتە چىقارغان. VS Code، JetBrains، Vim دا ئىشلەيدۇ. كودنى ئوتتۇرىدا تاماملاپ بىرىدۇ. Chat رەجىمى بار."
+      "text": "Replit — توركۆرگۈدە بىۋاسىتە كودلاش ۋە يايدۇرۇش. Replit Agent «مۇنداق ئەپ ياسا» دېسىڭىز قۇرۇپ يايدۇرىدۇ. ئورنىتىش يوق."
     },
     {
       "type": "paragraph",
-      "text": "ھەقسىز (سىناق) + $10/ئاي"
+      "text": "ھەقسىز + Core $20/ئاي (يىللىق $18/ئاي)"
     },
     {
       "type": "paragraph",
-      "text": "تىزىملىق قورال. ھۆججەتلەرنى ئوقۇيدۇ، يازىدۇ، تىزىملارنى ئىجرا قىلىدۇ. پۈتۈن لايىھىنى چۈشىنىپ ئاپتوماتىك ئالغا ماڭىدۇ."
+      "text": "Aider — ئوچۇق كودلۇق CLI قورال. Git بىلەن بىرلەشكەن. Claude، GPT، Gemini، Ollama قاتارلىق مودېللارنى قوللايدۇ. تەجرىبىلىك تەرەققىياتچىلار ئۈچۈن."
     },
     {
       "type": "paragraph",
-      "text": "Pro $20/ئاي كېرەك"
-    },
-    {
-      "type": "paragraph",
-      "text": "تەسۋىردىن React كومپونېنت ھاسىللاش. Shadcn UI، Tailwind CSS بىلەن. «مۇنداق كۆرۈنسۇن» دەسسەڭلا چىقىدۇ. Vercel غا بىۋاسىتە يايدۇرۇش."
-    },
-    {
-      "type": "paragraph",
-      "text": "ھەقسىز + Pro $20/ئاي"
-    },
-    {
-      "type": "paragraph",
-      "text": "توردا بىۋاسىتە Full-Stack ئەپ قۇرۇش. Next.js، React، Vite قوللايدۇ. ئورنىتىشسىز — توراقتىن ئاچقىلا بولىدۇ. StackBlitz ئاساسلىق."
-    },
-    {
-      "type": "paragraph",
-      "text": "ھەقسىز + Pro $20/ئاي"
-    },
-    {
-      "type": "paragraph",
-      "text": "Supabase، Stripe بىلەن بىرلەشتۈرۈلگەن AI ئەپ قۇرغۇچى. Backend، Auth، DB — ھەممىسى بىرگە. «GPT-4 بىلەن Bolt» دەپ ئاتالىدۇ."
-    },
-    {
-      "type": "paragraph",
-      "text": "ھەقسىز (چەكلىك) + $20/ئاي"
-    },
-    {
-      "type": "paragraph",
-      "text": "Cursor نىڭ رەقىبى. Cascade AI Agent بىلەن پۈتۈن لايىھىنى چۈشىنىدۇ. ھەقسىز قەۋىتى Cursor دىن يۇقىرى."
-    },
-    {
-      "type": "paragraph",
-      "text": "ھەقسىز + Pro $15/ئاي"
-    },
-    {
-      "type": "paragraph",
-      "text": "توراقتا بىۋاسىتە كودلاش ۋە يايدۇرۇش. «مۇنداق ئەپ ياسا» دەسسەڭلا قۇرۇپ يايدۇرىدۇ. ئورنىتىش يوق."
-    },
-    {
-      "type": "paragraph",
-      "text": "ھەقسىز + Core $25/ئاي"
-    },
-    {
-      "type": "paragraph",
-      "text": "ئوچۇق كودلۇق CLI قورال. Git بىلەن بىرلەشكەن. Claude، GPT-4، Ollama قوللايدۇ. تەجرىبىلىك تەرەققىياتچىلار ئۈچۈن."
-    },
-    {
-      "type": "paragraph",
-      "text": "تولۇق ھەقسىز"
+      "text": "ھەقسىز (مودېل API ھەققى ئايرىم)"
     },
     {
       "type": "heading",
@@ -12902,7 +12914,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Vibe Coding نىڭ ئىقتىدارى پەقەت قانداق Prompt يازغانلىقىڭىزغا باغلىق. «مۇنداق ئەپ ياسا» دىسىڭىز ئادەتتىكى نەتىجە. «مۇنداق ئەپنى، مۇنداق تىزىملا، مۇنداق كۆرۈنسۇن، مۇنداق ئىشلىسۇن» دىسىڭىز مۇكەممەل نەتىجە."
+      "text": "Vibe Coding نىڭ ئىقتىدارى پەقەت قانداق Prompt يازغانلىقىڭىزغا باغلىق. «مۇنداق ئەپ ياسا» دېسىڭىز ئادەتتىكى نەتىجە. «مۇنداق ئەپنى، مۇنداق تىزىملا، مۇنداق كۆرۈنسۇن، مۇنداق ئىشلىسۇن» دېسىڭىز مۇكەممەل نەتىجە."
     },
     {
       "type": "heading",
@@ -12920,12 +12932,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "مەزمۇن بىرىڭ",
+      "text": "مەزمۇن بېرىڭ",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "لايىھىنىڭ تەكنولوگىيە سانى، بار ھۆججەتلىرى، قايسى قەدەمدە ئىكەنلىكىنى ئېيتىڭ. AI ئالدىنقى مۇلازىمىتىنى چۈشىنىدۇ."
+      "text": "لايىھىنىڭ تېخنىكىلىرى، بار ھۆججەتلىرى، قايسى قەدەمدە ئىكەنلىكىنى ئېيتىڭ. شۇندا AI لايىھىنى تېخىمۇ ياخشى چۈشىنىدۇ."
     },
     {
       "type": "heading",
@@ -12934,7 +12946,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بىر Prompt دا ئون ئىش سوراماڭ. بىر ئانىق ۋەزىپە بىرىڭ، نەتىجىنى كۆرۈڭ، ئاندىن كېيىنكىسىنى قوشۇڭ."
+      "text": "بىر Prompt دا ئون ئىش سوراماڭ. بىر ئانىق ۋەزىپە بېرىڭ، نەتىجىنى كۆرۈڭ، ئاندىن كېيىنكىسىنى قوشۇڭ."
     },
     {
       "type": "heading",
@@ -12952,7 +12964,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "«Linear.app غا ئوخشاش، ئۈنۈمسىز قارا فون، ئاق تىل، كىچىك ئانىماتسىيە بىلەن» — Vibe نى يەتكۈزۈڭ."
+      "text": "«Linear.app غا ئوخشاش، ئاددىي قارا فون، ئاق تىل، كىچىك ئانىماتسىيە بىلەن» — Vibe نى يەتكۈزۈڭ."
     },
     {
       "type": "heading",
@@ -12978,7 +12990,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "❌ ناچار Prompt: \n \"login page ياسا\" \n\n ✅ ياخشى Prompt: \n \"\"\"\nNext.js 14 App Router، TypeScript، Tailwind CSS ئىشلىتىپ:\n- Email + Password login بىتى ياسا\n- Supabase Auth غا باغلانسۇن\n- خاتالىق بولغاندا ئىنگلىزچە + ئۇيغۇرچە ئۇچۇر چىقسۇن\n- يوللانغان چاغدا Loading spinner كۆرۈنسۇن\n- تولۇق بولغاندا /dashboard غا يۆتكىسۇن\n- دىزاين: قارا فون، ئاق تىل، يۇمۇلاق بۇلۇڭ، GitHub نىڭكىگە ئوخشاش\n\"\"\" \n\n ❌ ناچار خاتالىق تۈزىتىش: \n \"ئىشلىمىدى، تۈزەت\" \n\n ✅ ياخشى خاتالىق تۈزىتىش: \n \"\"\"\nمۇنداق خاتالىق چىقتى:\nError: Cannot read property 'user' of undefined at line 42\n\nauth/callback/route.ts ھۆججىتىدىكى session نى ئوقۇغاندا.\nSupabase session null بولۇپ قالىدۇ.\n\"\"\""
+      "text": "❌ ناچار Prompt: \n \"login page ياسا\" \n\n ✅ ياخشى Prompt: \n \"\"\"\nNext.js 16 App Router، TypeScript، Tailwind CSS ئىشلىتىپ:\n- Email + Password login بېتى ياسا\n- Supabase Auth غا باغلانسۇن\n- خاتالىق بولغاندا ئىنگلىزچە + ئۇيغۇرچە ئۇچۇر چىقسۇن\n- يوللانغان چاغدا Loading spinner كۆرۈنسۇن\n- تولۇق بولغاندا /dashboard غا يۆتكىسۇن\n- دىزاين: قارا فون، ئاق تىل، يۇمۇلاق بۇلۇڭ، GitHub نىڭكىگە ئوخشاش\n\"\"\" \n\n ❌ ناچار خاتالىق تۈزىتىش: \n \"ئىشلىمىدى، تۈزەت\" \n\n ✅ ياخشى خاتالىق تۈزىتىش: \n \"\"\"\nمۇنداق خاتالىق چىقتى:\nError: Cannot read property 'user' of undefined at line 42\n\nauth/callback/route.ts ھۆججىتىدىكى session نى ئوقۇغاندا.\nSupabase session null بولۇپ قالىدۇ.\n\"\"\""
     },
     {
       "type": "heading",
@@ -12991,16 +13003,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "Cursor نىمە؟",
+      "text": "Cursor نېمە؟",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "VS Code نىڭ AI كۈچلۈك بۆلۈنمىسى. VS Code نىڭ بارلىق كەڭەيتىلمىسى ۋە تەڭشىكى ئىشلەيدۇ، ئۈستىگە Claude 3.5/4، GPT-4o ئىچىدە. Composer بىلەن بىر تەتكۈزدە كۆپ ھۆججەت ئۆزگىرىدۇ. Chat بىلەن كودبازىڭىزغا سوئال سورالايسىز. Tab ئۇسۇلى بىلەن كودنى تاماملايدۇ."
+      "text": "VS Code تىن تارماقلانغان AI IDE. VS Code نىڭ كەڭەيتىلمىلىرى ۋە تەڭشەكلىرى ئىشلەيدۇ. Agent (Ctrl/Cmd+I) كۆپ ھۆججەتنى بىرلا ۋاقىتتا ئۆزگەرتىدۇ ۋە بۇيرۇق ئىجرا قىلىدۇ؛ Tab كودنى ئالدىن تاماملايدۇ؛ كودباز ئىندېكسى ئارقىلىق پۈتۈن لايىھىگە سوئال سورىيالايسىز."
     },
     {
       "type": "paragraph",
-      "text": "Composer"
+      "text": "Agent"
     },
     {
       "type": "paragraph",
@@ -13016,7 +13028,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Claude 4 ئىچىدە"
+      "text": "Grok / Claude / GPT / Gemini"
     },
     {
       "type": "heading",
@@ -13033,24 +13045,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "## Cursor ئاساسلىق تېزلەتكۈچلىرى \n\n Ctrl/Cmd + L    → Chat رەجىمىنى ئاچ (كودبازىغا سوئال سور)\n Ctrl/Cmd + K    → ئىنلىن كود تەھرىرلەش (تاللانغان كودنى تۈزەت)\n Ctrl/Cmd + I    → Composer ئاچ (كۆپ ھۆججەت ئۆزگەرتىش)\n Tab              → AI تەكلىپىنى قوبۇل قىل\n Esc              → AI تەكلىپىنى رەت قىل\n @filename        → Chat دا بەلگىلىك ھۆججەتنى تىلغا ئال\n @codebase        → پۈتۈن كودبازدىن ئىزدە\n @docs            → تاشقى ھۆججەت قوش (Next.js docs...)\n\n ## .cursorrules — لايىھى قائىدىلىرى (مۇھىم!) \n # لايىھىڭىزنىڭ يىلتىزىدا .cursorrules ھۆججىتى ياساڭ: \n\n \"\"\"\nسەن idirak.com نىڭ تەرەققىياتچىسىسەن.\nتىزىملار: Next.js 15، TypeScript، Tailwind CSS، Supabase، Prisma\nئۇسلۇب: كامپونېنت يازغاندا Server Component دەپ باشلا\nخاتالىق: ھەمىشە try-catch ئىشلىت\nئۈنۈم: Image كومپونېنتى، dynamic import ئىشلىت\nتىل: ئۇيغۇرچە كودلاش ئۇسۇلى قوللانسۇن\n\"\"\""
+      "text": "## Cursor ئاساسلىق تېزلەتكۈچلىرى\n\nCtrl/Cmd + I    → Agent پانىلىنى ئاچ (كۆپ ھۆججەت ئۆزگەرتىش، بۇيرۇق ئىجرا قىلىش)\nCtrl/Cmd + L    → تاللانغان كودنى Agent سۆھبىتىگە قوش\nCtrl/Cmd + K    → ئىنلاين كود تەھرىرلەش (تاللانغان كودنى تۈزەت)\nTab             → AI تەكلىپىنى قوبۇل قىل\nEsc             → AI تەكلىپىنى رەت قىل\n@filename       → سۆھبەتتە بەلگىلىك ھۆججەتنى تىلغا ئال\n@docs           → تاشقى ھۆججەت قوش (Next.js docs...)\n\n## لايىھە قائىدىلىرى (مۇھىم!)\n# لايىھىڭىزنىڭ يىلتىزىغا AGENTS.md ياكى .cursor/rules/*.mdc ھۆججىتى قوشۇڭ\n# (كونا .cursorrules ئورنىغا):\n\n\"\"\"\nسەن idirak.com نىڭ تەرەققىياتچىسىسەن.\nتېخنىكىلار: Next.js 16، TypeScript، Tailwind CSS، Supabase\nئۇسلۇب: كومپونېنتنى Server Component دىن باشلا\nخاتالىق: ھەمىشە try-catch ئىشلىت\nئۈنۈم: Image كومپونېنتى، dynamic import ئىشلىت\nتىل: ئىزاھاتلار ئۇيغۇرچە بولسۇن\n\"\"\""
     },
     {
       "type": "heading",
-      "text": "Cursor Composer — كۆپ ھۆججەت تۈزىتىش",
+      "text": "Cursor Agent — كۆپ ھۆججەت تۈزىتىش",
       "level": 3
     },
     {
       "type": "paragraph",
-      "text": "COMPOSER PROMPT"
+      "text": "AGENT PROMPT"
     },
     {
       "type": "paragraph",
-      "text": "composer_example.md"
+      "text": "agent_example.md"
     },
     {
       "type": "code",
-      "text": "# Composer دا (Ctrl+I) مۇنداق تەتكۈز يازسىڭىز: \n\n \"\"\"\nئىشلەتكۈچى تەستىقلاش تىزىمىنى قۇر:\n\n1. app/api/auth/route.ts — JWT تەستىقلاش API\n2. app/(auth)/login/page.tsx — كىرىش بىتى\n3. app/(auth)/register/page.tsx — تىزىملىشىش بىتى\n4. components/auth/AuthForm.tsx — ئورتاق Form كومپونېنت\n5. lib/auth.ts — Supabase Auth ياردەمچى فۇنكسىيىسى\n6. middleware.ts — قوغدىلىدىغان يوللارنى تەكشۈرۈش\n\nتىزىملار: Next.js 14، Supabase، Zod دەلىللىشى، Tailwind\n\"\"\" \n\n # Composer بارلىق 6 ھۆججەتنى بىرلا ۋاقىتتا ياسايدۇ!"
+      "text": "# Agent تا (Ctrl/Cmd+I) مۇنداق تەلەپ يازسىڭىز: \n\n \"\"\"\nئىشلەتكۈچى تەستىقلاش تىزىمىنى قۇر:\n\n1. app/api/auth/route.ts — JWT تەستىقلاش API\n2. app/(auth)/login/page.tsx — كىرىش بېتى\n3. app/(auth)/register/page.tsx — تىزىملىتىش بېتى\n4. components/auth/AuthForm.tsx — ئورتاق Form كومپونېنت\n5. lib/auth.ts — Supabase Auth ياردەمچى فۇنكسىيىسى\n6. proxy.ts — قوغدىلىدىغان يوللارنى تەكشۈرۈش\n\nتېخنىكىلار: Next.js 16، Supabase، Zod دەلىللىشى، Tailwind\n\"\"\" \n\n # Agent بارلىق 6 ھۆججەتنى ياساپ، سىزگە تەكشۈرۈشكە كۆرسىتىدۇ."
     },
     {
       "type": "heading",
@@ -13059,7 +13071,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "تىزىملىق ئارقىلىق پۈتۈن لايىھىنى چۈشىنىپ ئاپتوماتىك ئالغا ماڭىدىغان AI Agent"
+      "text": "تېرمىنال ئارقىلىق پۈتۈن لايىھىنى چۈشىنىپ ئاپتوماتىك ئالغا ماڭىدىغان AI Agent"
     },
     {
       "type": "paragraph",
@@ -13067,12 +13079,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "Claude Code نىمە؟",
+      "text": "Claude Code نېمە؟",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Anthropic نىڭ تىزىملىق (CLI) AI Agent قورالى. پۈتۈن لايىھىڭىزنىڭ ھۆججەتلىرىنى ئوقۇيدۇ، يازىدۇ، تىزىملارنى ئىجرا قىلىدۇ، Git ئىشلىتىدۇ — ھەممىسى ئۆزلۈكىدىن. «مۇنداق ئىقتىدار قوش» دەسسەڭلا ئانالىز قىلىپ كود يازىپ سىناپ تاماملايدۇ."
+      "text": "Anthropic نىڭ تېرمىنال (CLI) AI Agent قورالى. پۈتۈن لايىھىڭىزنىڭ ھۆججەتلىرىنى ئوقۇيدۇ، يازىدۇ، بۇيرۇقلارنى ئىجرا قىلىدۇ، Git ئىشلىتىدۇ. «مۇنداق ئىقتىدار قوش» دېسىڭىز تەھلىل قىلىپ، كود يېزىپ، سىناپ تاماملايدۇ. Claude Pro، Max، Team، Enterprise ياكى API (Console) ھېساباتى كېرەك."
     },
     {
       "type": "paragraph",
@@ -13104,7 +13116,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── ئورنىتىش ────────────────────────────────────────────── \nnpm install -g @anthropic-ai/claude-code\nclaude               # باشلاش \nclaude --version     # نۇسخىسىنى كۆرۈش \n\n # ── ئاساسلىق ئىشلىتىش ──────────────────────────────────── \nclaude  \"FastAPI بىلەن ئاددىي TODO API ياسا\" \nclaude  \"بۇ لايىھىنى چۈشەندۈر\" \nclaude  \"بارلىق Python ھۆججەتلىرىدىكى خاتالىقنى تاپ\" \nclaude  \"requirements.txt غا langchain قوش، ئورنات\" \n\n # ── ئىنتېراكتىپ رەجىم ──────────────────────────────────── \nclaude           # → سۆھبەت باشلانىدۇ \n > بۇ لايىھىدىكى auth تىزىمىنى چۈشەندۈر \n > login endpoint غا rate limiting قوش \n > /api/users نۇقتىسى ئۈچۈن test يازغىن \n\n # ── CLAUDE.md — لايىھى ئۇچۇرى (مۇھىم!) ───────────────── \n # لايىھىڭىزنىڭ يىلتىزىدا CLAUDE.md ياساڭ: \n \"\"\"\n# idirak.com\n\n## تىزىملار\n- Next.js 15 App Router + TypeScript\n- Supabase (PostgreSQL + Auth + Storage)\n- Tailwind CSS + Shadcn UI\n- LangChain + Anthropic Claude API\n\n## قائىدىلەر\n- ھەمىشە TypeScript ئىشلىت\n- Server Components ئالدى ئورۇنغا\n- خاتالىق يۈز بەرگەندە try-catch\n\n## ئورۇنلاشما\n- app/ — App Router بىتلىرى\n- components/ — قايتا ئىشلىتىلىدىغان كومپونېنتلار\n- lib/ — ياردەمچى فۇنكسىيىلەر\n- api/ — API نۇقتىلىرى\n\"\"\""
+      "text": "# ── ئورنىتىش ────────────────────────────────────────────── \ncurl -fsSL https://claude.ai/install.sh | bash   # macOS / Linux / WSL (تەۋسىيە)\n# Windows PowerShell: irm https://claude.ai/install.ps1 | iex\n# ياكى: npm install -g @anthropic-ai/claude-code  (Node.js 22+)\nclaude               # باشلاش \nclaude --version     # نۇسخىسىنى كۆرۈش \n\n # ── ئاساسلىق ئىشلىتىش ──────────────────────────────────── \nclaude -p \"FastAPI بىلەن ئاددىي TODO API ياسا\" \nclaude -p \"بۇ لايىھىنى چۈشەندۈر\" \nclaude -p \"بارلىق Python ھۆججەتلىرىدىكى خاتالىقنى تاپ\" \nclaude -p \"requirements.txt غا langchain قوش، ئورنات\" \n\n # ── ئىنتېراكتىپ رەجىم ──────────────────────────────────── \nclaude           # → سۆھبەت باشلانىدۇ \n > بۇ لايىھىدىكى auth تىزىمىنى چۈشەندۈر \n > login endpoint غا rate limiting قوش \n > /api/users نۇقتىسى ئۈچۈن test يازغىن \n\n # ── CLAUDE.md — لايىھە ئۇچۇرى (مۇھىم!) ───────────────── \n # لايىھىڭىزنىڭ يىلتىزىدا CLAUDE.md ياساڭ: \n \"\"\"\n# idirak.com\n\n## تېخنىكىلار\n- Next.js 16 App Router + TypeScript\n- Supabase (PostgreSQL + Auth + Storage)\n- Tailwind CSS + Shadcn UI\n- LangChain + Anthropic Claude API\n\n## قائىدىلەر\n- ھەمىشە TypeScript ئىشلىت\n- Server Components ئالدى ئورۇنغا\n- خاتالىق يۈز بەرگەندە try-catch\n\n## ئورۇنلاشما\n- app/ — App Router بەتلىرى\n- components/ — قايتا ئىشلىتىلىدىغان كومپونېنتلار\n- lib/ — ياردەمچى فۇنكسىيىلەر\n- api/ — API نۇقتىلىرى\n\"\"\""
     },
     {
       "type": "heading",
@@ -13113,7 +13125,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئورنىتىشسىز — توراقتا بىۋاسىتە ئەپ ياساش"
+      "text": "ئورنىتىشسىز — توركۆرگۈدە بىۋاسىتە ئەپ ياساش"
     },
     {
       "type": "paragraph",
@@ -13126,7 +13138,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "تەسۋىردىن React + Tailwind + Shadcn UI كومپونېنت ھاسىللاش. «مۇنداق Dashboard ياسا» دەسسەڭلا كود بىلەن بىرگە كۆرۈنۈشنى چىقىرىدۇ. Vercel غا بىۋاسىتە يايدۇرۇش مۇمكىن."
+      "text": "تەسۋىردىن React + Tailwind + shadcn/ui كومپونېنت ۋە پۈتۈن ئەپ ھاسىللاش. «مۇنداق Dashboard ياسا» دېسىڭىز كود بىلەن بىرگە كۆرۈنۈشنى چىقىرىدۇ. Vercel غا بىۋاسىتە يايدۇرۇش مۇمكىن."
     },
     {
       "type": "paragraph",
@@ -13151,7 +13163,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "توردا بىۋاسىتە Full-Stack ئەپ قۇرۇش. Next.js، Vite، Astro قاتارلىقلارنى قوللايدۇ. npm package ئورنىتىپ تىزىملارنى ئىجرا قىلالايدۇ. StackBlitz WebContainers ئاساسلىق."
+      "text": "توركۆرگۈدىلا Full-Stack ئەپ قۇرۇش. Next.js، Vite، Astro قاتارلىقلارنى قوللايدۇ. npm بوغچىلىرىنى ئورنىتىپ بۇيرۇقلارنى ئىجرا قىلالايدۇ. StackBlitz نىڭ WebContainers تېخنىكىسى ئاساسىدا."
     },
     {
       "type": "paragraph",
@@ -13179,7 +13191,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "## v0.dev دا ئىشلىتىش مىسالى \n\n \"ئىشلەتكۈچى باشقۇرۇش Dashboard ياسا:\n- Sidebar navigation\n- ئىشلەتكۈچى جەدۋىلى (ئىسمى، Email، ھالىتى)\n- ئۈستىدىكى Stats كارتىلىرى\n- قارا فون، ئاق تىل، Shadcn UI بىلەن\" \n\n ## Bolt.new دا ئىشلىتىش مىسالى \n\n \"Next.js 15 + Supabase بىلەن بلوگ سۇپىسى ياسا:\n- ماقالە تىزىملىكى بىتى\n- ماقالە تەپسىلات بىتى\n- ئاپتور تىزىملىشىش/كىرىش\n- Markdown تەھرىرلىگۈچ\n- Vercel غا يايدۇرۇشقا تەييار\" \n\n ## Lovable دا ئىشلىتىش مىسالى \n\n \"SaaS تۆلەم تىزىمى ياسا:\n- Stripe بىرلەشمىسى\n- ئايلىق/يىللىق تۆلەم رەجەملىرى\n- ئىشلەتكۈچى ئابونت باشقۇرۇش\n- Supabase Auth + DB\""
+      "text": "## v0 (v0.app) دا ئىشلىتىش مىسالى \n\n \"ئىشلەتكۈچى باشقۇرۇش Dashboard ياسا:\n- Sidebar navigation\n- ئىشلەتكۈچى جەدۋىلى (ئىسمى، Email، ھالىتى)\n- ئۈستىدىكى Stats كارتىلىرى\n- قارا فون، ئاق تىل، Shadcn UI بىلەن\" \n\n ## Bolt.new دا ئىشلىتىش مىسالى \n\n \"Next.js 16 + Supabase بىلەن بلوگ سۇپىسى ياسا:\n- ماقالە تىزىملىكى بېتى\n- ماقالە تەپسىلات بېتى\n- ئاپتور تىزىملىشىش/كىرىش\n- Markdown تەھرىرلىگۈچ\n- Vercel غا يايدۇرۇشقا تەييار\" \n\n ## Lovable دا ئىشلىتىش مىسالى \n\n \"SaaS تۆلەم تىزىمى ياسا:\n- Stripe بىرلەشمىسى\n- ئايلىق/يىللىق تۆلەم رەجەملىرى\n- ئىشلەتكۈچى ئابونت باشقۇرۇش\n- Supabase Auth + DB\""
     },
     {
       "type": "heading",
@@ -13200,7 +13212,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "## Vibe Coding تولۇق جەريانى \n\n قەدەم 1 — ئىدىيەنى ئانىقلاش (5 دەق) \n→ نېمە ياساماقچى? كىم ئىشلىتىدۇ? قانداق كۆرۈنسۇن?\n→ مۇشۇ 3 سوئالغا جاۋاپ تايار بولسا باشلاش مۇمكىن\n\n قەدەم 2 — تىزىملار تاللاش (2 دەق) \n→ Frontend: Next.js (تەۋسىيە) ياكى React/Vue\n→ Backend: Supabase (BaaS) ياكى FastAPI\n→ Hosting: Vercel + Railway/Supabase\n\n قەدەم 3 — لايىھە باشلاش (3 دەق) \n→ Bolt.new / Cursor دا: \"مۇنداق Stack بىلەن مۇنداق ئەپ باشلا\"\n→ .cursorrules / CLAUDE.md ھۆججىتى ياسا\n\n قەدەم 4 — ئاساسلىق ئىقتىدار قۇرۇش (30-60 دەق) \n→ ھەر ئىقتىدارنى ئايرىم Prompt بىلەن سور\n→ Auth → DB → UI → API → Deploy ئۈرگۈسىدە\n\n قەدەم 5 — سىناش ۋە تۈزىتىش (10-20 دەق) \n→ خاتالىق چىقسا تولۇق Error log نى AI غا بىر\n→ «مۇنداق ئىشلىمىدى، مۇنداق خاتالىق» دەپ ئېيت\n\n قەدەم 6 — يايدۇرۇش (2-5 دەق) \n→ Vercel: git push بىلەن ئاپتوماتىك\n→ Railway/Render: git push بىلەن ئاپتوماتىك\n\n جەمئىي ۋاقىت: 1-3 سائەت — ئىشلىتىشكە تاياق ئەپ!"
+      "text": "## Vibe Coding تولۇق جەريانى \n\n قەدەم 1 — ئىدىيەنى ئانىقلاش (5 دەق) \n→ نېمە ياساماقچى? كىم ئىشلىتىدۇ? قانداق كۆرۈنسۇن?\n→ مۇشۇ 3 سوئالغا جاۋاب تەييار بولسا باشلاش مۇمكىن\n\n قەدەم 2 — تېخنىكا تاللاش (2 دەق) \n→ Frontend: Next.js (تەۋسىيە) ياكى React/Vue\n→ Backend: Supabase (BaaS) ياكى FastAPI\n→ Hosting: Vercel + Railway/Supabase\n\n قەدەم 3 — لايىھە باشلاش (3 دەق) \n→ Bolt.new / Cursor دا: \"مۇنداق Stack بىلەن مۇنداق ئەپ باشلا\"\n→ .cursor/rules (ياكى AGENTS.md) / CLAUDE.md ھۆججىتى ياسا\n\n قەدەم 4 — ئاساسلىق ئىقتىدار قۇرۇش (30-60 دەق) \n→ ھەر ئىقتىدارنى ئايرىم Prompt بىلەن سور\n→ Auth → DB → UI → API → Deploy تەرتىپىدە\n\n قەدەم 5 — سىناش ۋە تۈزىتىش (10-20 دەق) \n→ خاتالىق چىقسا تولۇق Error log نى AI غا بېرىڭ\n→ «مۇنداق ئىشلىمىدى، مۇنداق خاتالىق» دەپ ئېيت\n\n قەدەم 6 — يايدۇرۇش (2-5 دەق) \n→ Vercel: git push بىلەن ئاپتوماتىك\n→ Railway / Render: git push بىلەن ئاپتوماتىك\n\n جەمئىي ۋاقىت: 1-3 سائەت — ئىشلىتىشكە تەييار ئەپ!"
     },
     {
       "type": "heading",
@@ -13217,7 +13229,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "## مىسال: idirak.com غا بلوگ قوشۇش \n\n ### Cursor Composer دا: \n \"idirak.com لايىھىسىگە بلوگ مودۇلى قوش:\n\n1. app/blog/page.tsx — بلوگ تىزىملىكى\n   - ماقالىلەرنى Supabase دىن ئال\n   - Thumbnail، سەرلەۋھا، چىقارلىق ۋاقتى كۆرۈنسۇن\n   - Pagination بار بولسۇن\n\n2. app/blog/[slug]/page.tsx — ماقالە تەپسىلاتى\n   - Markdown Render (next-mdx-remote)\n   - SEO metadata\n   - ئالدىنقى/كېيىنكى ماقالە ئۇلانمىسى\n\n3. app/admin/blog/page.tsx — باشقۇرۇش بىتى\n   - Auth بىلەن قوغدالسۇن\n   - Markdown تەھرىرلىگۈچ\n   - رەسىم يوللاش (Supabase Storage)\n\n4. supabase migration — posts جەدۋىلى\n   id، title، slug، content، thumbnail، published_at\n\nئۆيخانا كودبازىسىنى ئالدى بىلەن كۆر،\nئاندىن بار تىزىملار بىلەن ماسلاشتۇرۇپ ياز.\" \n\n ### نەتىجە: ~15 دەقىقىدە بارلىق ھۆججەت تاماملىنىدۇ!"
+      "text": "## مىسال: idirak.com غا بلوگ قوشۇش \n\n ### Cursor Agent تا: \n \"idirak.com لايىھىسىگە بلوگ مودۇلى قوش:\n\n1. app/blog/page.tsx — بلوگ تىزىملىكى\n   - ماقالىلەرنى Supabase دىن ئال\n   - Thumbnail، سەرلەۋھا، چىقارلىق ۋاقتى كۆرۈنسۇن\n   - Pagination بار بولسۇن\n\n2. app/blog/[slug]/page.tsx — ماقالە تەپسىلاتى\n   - Markdown Render (next-mdx-remote)\n   - SEO metadata\n   - ئالدىنقى/كېيىنكى ماقالە ئۇلانمىسى\n\n3. app/admin/blog/page.tsx — باشقۇرۇش بېتى\n   - Auth بىلەن قوغدالسۇن\n   - Markdown تەھرىرلىگۈچ\n   - رەسىم يوللاش (Supabase Storage)\n\n4. supabase migration — posts جەدۋىلى\n   id، title، slug، content، thumbnail، published_at\n\nمەۋجۇت كودبازىنى ئالدى بىلەن كۆر،\nئاندىن بار تېخنىكىلار بىلەن ماسلاشتۇرۇپ ياز.\" \n\n ### نەتىجە: ھۆججەتلەر ئاپتوماتىك ياسىلىدۇ — ئاندىن ئۆزىڭىز تەكشۈرۈپ سىناڭ."
     },
     {
       "type": "heading",
@@ -13315,7 +13327,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AI چوڭ كودبازنى تولۇق چۈشىنەلمەيدۇ. لايىھى 50+ ھۆججەتتىن ئاشقاندا AI نىڭ چۈشىنىشى ئاجىزلايدۇ."
+      "text": "AI چوڭ كودبازنى تولۇق چۈشىنەلمەيدۇ. لايىھە چوڭايغانسېرى مۇناسىۋەتلىك ھۆججەتلەرنى ئۆزىڭىز كۆرسىتىپ بېرىشىڭىز كېرەك."
     },
     {
       "type": "heading",
@@ -13333,7 +13345,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AI مەۋجۇت بولمىغان API، كۈتۈپخانە، فۇنكسىيىنى يېزىشى مۇمكىن. ھەمىشە سىناپ كۆرۈڭ."
+      "text": "AI مەۋجۇت بولمىغان API، كۇتۇپخانا، فۇنكسىيىنى يېزىشى مۇمكىن. ھەمىشە سىناپ كۆرۈڭ."
     },
     {
       "type": "heading",
@@ -13351,44 +13363,44 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "2026 — 2030 يىللارغىچە AI كودلاش دۇنياسى قانداق ئۆزگىرىدۇ؟"
+      "text": "AI كودلاش قانداق تەرەققىي قىلدى، قەيەرگە قاراپ كېتىۋاتىدۇ؟"
     },
     {
       "type": "paragraph",
-      "text": "Vibe Coding — يىرىقلاش ئەمەس، كۈچەيتىش. مۇتەخەسسىس تەرەققىياتچى + AI = سۈپەر تەرەققىياتچى. ئۆگىنىش توسقۇنلۇقلىرى چۈشۈپ، كۆپرەك ئادەم ئۆز ئىدىيىسىنى ئەمەلگە ئاشۇرالايدۇ. 2030-يىلغىچە بارلىق كودنىڭ 90%+ AI ياردىمىدە يازىلىشى مۆلچەرلەنگەن."
+      "text": "Vibe Coding — ئىنساننىڭ ئورنىنى ئېلىش ئەمەس، كۈچەيتىش. تەجرىبىلىك تەرەققىياتچى + AI = تېخىمۇ ئۈنۈملۈك تەرەققىياتچى. ئۆگىنىش توسقۇنلۇقلىرى تۆۋەنلەپ، كۆپرەك ئادەم ئۆز ئىدىيىسىنى ئەمەلگە ئاشۇرالايدۇ. ئەمما بىخەتەرلىك ۋە سۈپەتنى تەكشۈرۈش يەنىلا ئىنساننىڭ مەسئۇلىيىتى."
     },
     {
       "type": "table",
       "rows": [
         [
           "يىل",
-          "ئەھۋال",
+          "ۋەقە",
           "ئاساسلىق ئۆزگىرىش"
         ],
         [
+          "2021–2022",
+          "GitHub Copilot (2021-يىلى ئالدىن كۆرۈش، 2022-يىلى رەسمىي)",
+          "AI كود تاماملاش ئادەتكە ئايلاندى."
+        ],
+        [
           "2023",
-          "GitHub Copilot ئاممىلاشتى",
-          "كود تاماملاش ئادەتكە ئايلاندى. تەرەققىياتچى تېزلىكى 2x ئاشتى."
+          "Cursor، v0",
+          "AI IDE ۋە تەسۋىردىن UI ياساش."
         ],
         [
           "2024",
-          "Cursor، v0، Bolt چىقتى",
-          "Vibe Coding ئىستىلاھى تارىلدى. Non-developer لار ئەپ ياسىدى."
+          "Devin (مارت)، Bolt.new (ئۆكتەبىر)",
+          "AI Agent ۋە توركۆرگۈدە Full-Stack ئەپ."
+        ],
+        [
+          "2025",
+          "Karpathy «vibe coding» (فېۋرال)، Claude Code، OpenAI Codex",
+          "ئاتالغۇ ئاممىلاشتى؛ Collins نىڭ يىل سۆزى بولدى. تېرمىنال Agent لىرى كەڭ تارقالدى."
         ],
         [
           "2026",
-          "Claude Code، Devin Agent",
-          "AI Agent ئۆزلۈكىدىن پۈتۈن لايىھىنى ياسايدۇ. ئىنسان كۆزىتىدۇ."
-        ],
-        [
-          "2026+",
-          "AGI يىلتىزى",
-          "«كود يېزىش» ئورنىغا «نېمە ياساتقاندا ئېيتىش» ئاساسلىق ماھارەت."
-        ],
-        [
-          "2030",
-          "AI-Native دەۋرى",
-          "تەرەققىياتچى = ئارخىتېكتور + PM + AI باشقۇرغۇچى."
+          "Agent لار cloud دا ئۆزلۈكىدىن PR ياسايدۇ",
+          "ئىنسان پىلانلايدۇ، تەكشۈرىدۇ، قوبۇل قىلىدۇ."
         ]
       ]
     },
@@ -13403,11 +13415,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "IDE: Cursor Pro ($20/ئاي) — Claude 4 Sonnet بىلەن UI: v0.dev — React كومپونېنت ياساش Full-Stack: Bolt.new — تېز پروتوتىپ Agent: Claude Code — چوڭ ئۆزگىرىش ۋاقىتلىرىدا تىزىملار: Next.js + Supabase + Tailwind + Vercel جەريان: ئىدىيە → Bolt (پروتوتىپ) → Cursor (ياخشىلاش) → Claude Code (چوڭ ئىقتىدار) → Vercel (يايدۇرۇش)"
+      "text": "IDE: Cursor — Agent بىلەن كۈندىلىك كودلاش | UI: v0 — React كومپونېنت ياساش | Full-Stack: Bolt.new — تېز پروتوتىپ | Agent: Claude Code — چوڭ ئۆزگىرىشلەر ئۈچۈن | تېخنىكىلار: Next.js + Supabase + Tailwind + Vercel | جەريان: ئىدىيە → Bolt (پروتوتىپ) → Cursor (ياخشىلاش) → Claude Code (چوڭ ئىقتىدار) → Vercel (يايدۇرۇش)"
     },
     {
       "type": "paragraph",
-      "text": "Cursor $20"
+      "text": "Cursor ھەقسىز / $8+"
     },
     {
       "type": "paragraph",
@@ -13422,16 +13434,29 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "Vercel ھەقسىز"
     },
     {
-      "type": "paragraph",
-      "text": "// Vibe_Coding_Encyclopedia v1.0 | idirak.com | 2026-2026"
+      "type": "link",
+      "text": "Karpathy نىڭ ئەسلى يازمىسى (2025-يىلى 2-فېۋرال)",
+      "href": "https://x.com/karpathy/status/1886192184808149383"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Vibe Coding ئۇيغۇرچە يىلنامىسى"
+      "type": "link",
+      "text": "Claude Code ئورنىتىش (رەسمىي)",
+      "href": "https://code.claude.com/docs/en/setup"
     },
     {
-      "type": "paragraph",
-      "text": "Cursor · Claude Code · v0 · Bolt · GitHub Copilot · Prompt Engineering · Workflow · 2026"
+      "type": "link",
+      "text": "Cursor قائىدىلىرى (Rules)",
+      "href": "https://cursor.com/docs/context/rules"
+    },
+    {
+      "type": "link",
+      "text": "Hosting ۋە Deploy سۇپىلىرى",
+      "href": "/articles/hosting-platforms"
+    },
+    {
+      "type": "link",
+      "text": "MCP — Model Context Protocol",
+      "href": "/articles/mcp-model-context-protocol"
     }
   ],
   "mcp-model-context-protocol": [
@@ -20004,7 +20029,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "كۆپ كىشى ھۆججەتلىرىنى ChatGPT ياكى NotebookLM غا يۈكلەپ سوئال سورايدۇ. مودېل ھەر قېتىم خام پارچىلاردىن جاۋابنى قايتا يىغىدۇ، ئاندىن ئۇ خۇلاسىنى تاشلايدۇ. كېلەر قېتىم يەنە نۆلدىن باشلايدۇ. ھېچنىمە يىغىلمايدۇ."
+      "text": "كۆپ كىشى ھۆججەتلىرىنى ChatGPT ياكى NotebookLM غا يۈكلەپ سوئال سورايدۇ. مودېل ھەر قېتىم خام پارچىلاردىن جاۋابنى قايتا يىغىدۇ، ئاندىن ئۇ خۇلاسىنى تاشلايدۇ. كېلەر قېتىم يەنە نۆلدىن باشلايدۇ. ھېچنېمە يىغىلمايدۇ."
     },
     {
       "type": "paragraph",
@@ -20012,7 +20037,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بۇ ئۇسۇلنى Andrej Karpathy 2026-يىلى ئاپرېلنىڭ بېشىدا ئوتتۇرىغا قويغان. تولۇق چۈشەندۈرۈشى 4-ئاپرېلدىكى GitHub gist تا، ھۆججەت نامى llm-wiki.md. ئۇ بىر دېتال ياكى كۈتۈپخانا ئەمەس — coding agent قا چاپلاپ، ئۆز ساھەڭىزگە ماس قۇرۇلمىنى بىللە چىقىرىدىغان «پىكىر ھۆججىتى»."
+      "text": "بۇ ئۇسۇلنى Andrej Karpathy 2026-يىلى ئاپرېلنىڭ بېشىدا ئوتتۇرىغا قويغان. تولۇق چۈشەندۈرۈشى 4-ئاپرېلدىكى GitHub gist تا، ھۆججەت نامى llm-wiki.md. ئۇ بىر دېتال ياكى كۇتۇپخانا ئەمەس — coding agent قا چاپلاپ، ئۆز ساھەڭىزگە ماس قۇرۇلمىنى بىللە چىقىرىدىغان «پىكىر ھۆججىتى»."
     },
     {
       "type": "heading",
@@ -20039,7 +20064,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "RAG (Retrieval-Augmented Generation) — سوئال كەلگەندە ھۆججەت پارچىلىرىنى ئىزدەپ، شۇ پارچىلاردىن جاۋاب يېزىش. جاۋاب بىر ئابداندىلا تۇرسا بۇ يول كۈچلۈك. مەسىلەن: «بۇ توختامنىڭ 4-ماددىسى نېمە دەيدۇ؟»"
+      "text": "RAG (Retrieval-Augmented Generation) — سوئال كەلگەندە ھۆججەت پارچىلىرىنى ئىزدەپ، شۇ پارچىلاردىن جاۋاب يېزىش. جاۋاب بىر ئابزاستىلا تۇرسا بۇ يول كۈچلۈك. مەسىلەن: «بۇ توختامنىڭ 4-ماددىسى نېمە دەيدۇ؟»"
     },
     {
       "type": "paragraph",
@@ -20130,7 +20155,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "---\ntitle: RAG\ntype: concept\nupdated: 2026-10-03\nsources: 2\n---\n\n# RAG\n\nRAG — سوئال كەلگەندە ھۆججەت پارچىسىنى ئىزدەپ جاۋاب يېزىش.\nجاۋاب بىر ئابداندىلا تۇرسا كۈچلۈك. بىر نەچچە ھۆججەتنىڭ\nمۇناسىۋىتىدە تۇرسا، خۇلاسە ساقلىنىپ قالمايدۇ.\n\nبۇ ۋىكىنىڭ ئۆزى RAG ئەمەس. سېلىشتۇرما: [[concepts/llm-wiki]].\n\nمەنبە: [[sources/2026-04-karpathy-gist]]\n"
+      "text": "---\ntitle: RAG\ntype: concept\nupdated: 2026-10-03\nsources: 2\n---\n\n# RAG\n\nRAG — سوئال كەلگەندە ھۆججەت پارچىسىنى ئىزدەپ جاۋاب يېزىش.\nجاۋاب بىر ئابزاستىلا تۇرسا كۈچلۈك. بىر نەچچە ھۆججەتنىڭ\nمۇناسىۋىتىدە تۇرسا، خۇلاسە ساقلىنىپ قالمايدۇ.\n\nبۇ ۋىكىنىڭ ئۆزى RAG ئەمەس. سېلىشتۇرما: [[concepts/llm-wiki]].\n\nمەنبە: [[sources/2026-04-karpathy-gist]]\n"
     },
     {
       "type": "paragraph",
@@ -20138,7 +20163,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "- RAG ھەمىشە LLM Wiki دىن ياخشى.\n+ RAG بىر ئابزاننى تېپىشقا ياخشى. سىنتېزگە LLM Wiki ياخشى.\n+ زىددىيەت: [[sources/2026-09-notes]] بىلەن [[sources/2026-04-karpathy-gist]] بىر-بىرىگە زىت.\n"
+      "text": "- RAG ھەمىشە LLM Wiki دىن ياخشى.\n+ RAG بىر ئابزاسنى تېپىشقا ياخشى. سىنتېزگە LLM Wiki ياخشى.\n+ زىددىيەت: [[sources/2026-09-notes]] بىلەن [[sources/2026-04-karpathy-gist]] بىر-بىرىگە زىت.\n"
     },
     {
       "type": "heading",
@@ -20215,7 +20240,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "lint نى ھەمىشە مودېلدىن سوراش شەرت ئەمەس. ئۇلانمىسى يوق بەت ۋە مەنبەسى يوق بەتنى بىر كىچىك Python اسكرىپت تېپىدۇ. بۇ اسكرىپت مەزمۇننىڭ توغرا-خاتالىقىنى بىلمەيدۇ — پەقەت قۇرۇلمىنى تەكشۈرىدۇ."
+      "text": "lint نى ھەمىشە مودېلدىن سوراش شەرت ئەمەس. ئۇلانمىسى يوق بەت ۋە مەنبەسى يوق بەتنى بىر كىچىك Python سكرىپت تېپىدۇ. بۇ سكرىپت مەزمۇننىڭ توغرا-خاتالىقىنى بىلمەيدۇ — پەقەت قۇرۇلمىنى تەكشۈرىدۇ."
     },
     {
       "type": "code",
@@ -20270,13 +20295,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "نېمە ئۆزگىرىدۇ",
-          "ھېچنىمە ساقلىنىمايدۇ؛ ھەر سوئالدا پارچە ئىزدىلىدۇ",
+          "ھېچنېمە ساقلىنىمايدۇ؛ ھەر سوئالدا پارچە ئىزدىلىدۇ",
           "markdown بەتلەر يىغىلىپ ئاشىدۇ",
           "مودېلنىڭ ئېغىرلىقى ئۆزگىرىدۇ"
         ],
         [
           "ياخشى ئىشلەيدىغان يېرى",
-          "بىر ئابزاننىڭ ئىچىدىكى جاۋاب، چوڭ ئارخىپ",
+          "بىر ئابزاسنىڭ ئىچىدىكى جاۋاب، چوڭ ئارخىپ",
           "تاللانغان مەنبە ئۈستىدىكى سىنتېز",
           "مودېلنىڭ ئۇسلۇبى ياكى فورماتى"
         ],
@@ -20349,7 +20374,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "جاۋاب بىر ئابداندىلا ئەمەس، بىر نەچچە ھۆججەتنىڭ مۇناسىۋىتىدە تۇرىدۇ."
+      "text": "جاۋاب بىر ئابزاستىلا ئەمەس، بىر نەچچە ھۆججەتنىڭ مۇناسىۋىتىدە تۇرىدۇ."
     },
     {
       "type": "list-item",
@@ -20387,7 +20412,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "RAG دا خاتا جاۋاب بىر قېتىملىق. LLM Wiki دا خاتا خۇلاسە بەتكە يېزىلىدۇ، كېيىنكى بەتلەر شۇ بەتكە ئۇلىنىدۇ. سىز يازمىغان سىنتېزنى تەكشۈرۈش، ئەسلى ئابزاننى ئوقۇشتىن قىيىن."
+      "text": "RAG دا خاتا جاۋاب بىر قېتىملىق. LLM Wiki دا خاتا خۇلاسە بەتكە يېزىلىدۇ، كېيىنكى بەتلەر شۇ بەتكە ئۇلىنىدۇ. سىز يازمىغان سىنتېزنى تەكشۈرۈش، ئەسلى ئابزاسنى ئوقۇشتىن قىيىن."
     },
     {
       "type": "paragraph",
@@ -20457,7 +20482,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "شۇ gist تارقالغاندىن كېيىن جامائەت ئۇنى پروگرامما ۋە agent skill غا ئايلاندۇردى. ئەڭ كۆپ ئىشلىتىلىدىغان ئوچۇق مەنبە ئۈستەل ئىلتىماسى nashsu/llm_wiki. ئۇ ھۆججەتنى كىرگۈزۈش، گراف ۋە lint نى قۇرۇپ بېرىدۇ. 2026-يىلى ئۆكتەبىردە GitHub دا 20 مىڭدىن ئارتۇق يۇلتۇزى بار، ئىجازىتى GPL-3.0. پروگرامما پىكىرنىڭ ئورنىنى باسمايدۇ — gist نى بىر agent قا چاپلاپمۇ باشلىغىلى بولىدۇ."
+      "text": "شۇ gist تارقالغاندىن كېيىن جامائەت ئۇنى پروگرامما ۋە agent skill غا ئايلاندۇردى. ئەڭ كۆپ ئىشلىتىلىدىغان ئوچۇق مەنبە ئۈستەل يۈزى ئەپى nashsu/llm_wiki. ئۇ ھۆججەتنى كىرگۈزۈش، گراف ۋە lint نى قۇرۇپ بېرىدۇ. 2026-يىلى ئۆكتەبىردە GitHub دا 20 مىڭدىن ئارتۇق يۇلتۇزى بار، ئىجازىتى GPL-3.0. پروگرامما پىكىرنىڭ ئورنىنى باسمايدۇ — gist نى بىر agent قا چاپلاپمۇ باشلىغىلى بولىدۇ."
     },
     {
       "type": "list-item",
@@ -20500,14 +20525,6 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     {
       "type": "paragraph",
       "text": "LLM Wiki — مودېل ھەر سوئالدا بىلىمنى قايتا يىغمىسۇن، بىر قېتىم يېزىپ يېڭىلاپ تۇرسۇن، دېگەن ئۇسۇل. ئۈچ قاتلام بار: ئۆزگەرمەس خام مەنبە، مودېل يازىدىغان ۋىكى، ۋە قائىدە ھۆججىتى. ئۈچ مەشغۇلات بار: كىرگۈزۈش، سوراش، تەكشۈرۈش. سىز مەنبە تاللايسىز. مودېل كىتاب ساقلايدۇ. ۋىكى خاتا بولۇشى مۇمكىن، شۇڭا دەۋا ئەسلى ھۆججەتكە ئۇلىنىدۇ، خام مەنبەگە ھېچكىم يازمايدۇ."
-    },
-    {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن LLM Wiki ئۇيغۇرچە چۈشەندۈرۈشى"
-    },
-    {
-      "type": "paragraph",
-      "text": "LLM Wiki · Karpathy · ingest · query · lint · Obsidian"
     }
   ],
   "openai-gpt-6-1-sol": [
