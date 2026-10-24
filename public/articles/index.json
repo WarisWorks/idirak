@@ -632,7 +632,9 @@
     },
     "icon": "zap",
     "date": "2026-04",
-    "image": "/articles/images/prompt-engineering-art.webp"
+    "image": "/articles/images/prompt-engineering-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "gcp",
@@ -750,7 +752,9 @@
     },
     "icon": "zap",
     "date": "2026-04",
-    "image": "/articles/images/fine-tuning-art.webp"
+    "image": "/articles/images/fine-tuning-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "vector-database",
@@ -788,7 +792,9 @@
     },
     "icon": "brain",
     "date": "2026-04",
-    "image": "/articles/images/fine-tuning-vs-rag-art.webp"
+    "image": "/articles/images/fine-tuning-vs-rag-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "docker-containers",
