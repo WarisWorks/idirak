@@ -1810,7 +1810,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Amazon AppRunner",
-          "ئاپپ ئىجرا مۇلازىمىتى",
+          "ئەپ ئىجرا مۇلازىمىتى",
           "كونتاينىر ياكى كود ئامبىرىدىن بىۋاسىتە تور ئاپپلىكاتسىيە يايدۇرۇش.",
           "ئاددىي"
         ],
@@ -2086,7 +2086,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "AWS App Mesh",
-          "ئاپپ تور توقۇمى",
+          "ئەپ تور توقۇمى",
           "مىكروخىزمەتلەرنىڭ ئوتتۇرىسىدىكى ئالاقىنى كۆزىتىش ۋە كونترول قىلىش.",
           "كارخانا"
         ],
@@ -2266,7 +2266,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "AWS WAF",
-          "تور ئاپپ بوسۇغىسى",
+          "تور ئەپ بوسۇغىسى",
           "ھۇجۇم ۋە نورمىدىن چىققان تور ئېقىمىدىن قوغداش ئۈچۈن تور قۇرالى.",
           "مەشھۇر"
         ],
@@ -2398,7 +2398,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "AWS X-Ray",
-          "ئاپپ ئىز ئىزدىگۈچى",
+          "ئەپ ئىز ئىزدىگۈچى",
           "ئاپپلىكاتسىيەنىڭ ئىقتىدارىنى ئەزمە ئىزدىگۈچى بىلەن تەھلىل قىلىش.",
           "كارخانا"
         ],
@@ -2555,7 +2555,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Amazon EventBridge",
           "ئىش-ھەرىكەت شىنى",
-          "AWS، SaaS ئاپپ ۋە ئۆزگەرتكۈچى مۇلازىمەتلەر ئارىسىدىكى ۋەقە يۈرۈتكۈچى.",
+          "AWS، SaaS ئەپ ۋە ئۆزگەرتكۈچى مۇلازىمەتلەر ئارىسىدىكى ۋەقە يۈرۈتكۈچى.",
           "مەشھۇر"
         ],
         [
@@ -2861,7 +2861,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure App Service",
-          "ئاپپ ئىجرا سۇپىسى",
+          "ئەپ ئىجرا سۇپىسى",
           "تور ئاپپلىكاتسىيە، REST API ۋە موبىل ئارقا يۈزى ئۈچۈن يوقىرى ئىقتىدارلىق PaaS.",
           "مەشھۇر"
         ],
@@ -2915,7 +2915,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Static Web Apps",
-          "ئۆزگەرمەس تور ئاپپ",
+          "ئۆزگەرمەس تور ئەپ",
           "React، Vue، Angular قاتارلىق تور ئاپپلىكاتسىيىلىرىنى بىۋاسىتە GitHub دىن يايدۇرۇش.",
           "ئاددىي"
         ],
@@ -3137,7 +3137,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Application Gateway",
-          "ئاپپ دەرۋازىسى",
+          "ئەپ دەرۋازىسى",
           "HTTP/HTTPS يۈك تارقىتىش ۋە WAF بىلەن كېلىدىغان 7-قەۋەت يۈك تارقىتىش.",
           "مەشھۇر"
         ],
@@ -3371,7 +3371,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure WAF",
-          "تور ئاپپ تاملىقى",
+          "تور ئەپ تاملىقى",
           "OWASP قائىدىسىگە ئاساسەن تور ئاپپلىكاتسىيىلىرىنى ئورتاق ھۇجۇمدىن قوغداش.",
           "مەشھۇر"
         ],
@@ -3455,7 +3455,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Application Insights",
-          "ئاپپ كۆزىتىش",
+          "ئەپ كۆزىتىش",
           "ئاپپلىكاتسىيەنىڭ ئىقتىدارى، خاتالىق ۋە ئىشلەتكۈچى ھەرىكىتىنى كۆزىتىش.",
           "مەشھۇر"
         ],
@@ -3784,7 +3784,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "Spaces — ئاپپ يايدۇرۇش",
+      "text": "Spaces — ئەپ يايدۇرۇش",
       "level": 3
     },
     {
@@ -3888,7 +3888,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "🤗 Gradio",
-          "AI ئاپپ قۇرغۇچى",
+          "AI ئەپ قۇرغۇچى",
           "ML مودېلى ئۈچۈن ئاددىي Python كودى ئارقىلىق تور ئارايۈزى قۇرۇش. Spaces بىلەن تولۇق بىرلەشكەن.",
           "ئەڭ مەشھۇر"
         ],
@@ -4224,8 +4224,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "🌌 Spaces",
-          "ئاپپ يايدۇرۇش سۇپىسى",
-          "Gradio ياكى Streamlit ئارقىلىق ML ئاپپنى بىر نەچچە مىنۇتتا ئەتراپقا چىقىرىش. CPU ھەقسىز.",
+          "ئەپ يايدۇرۇش سۇپىسى",
+          "Gradio ياكى Streamlit ئارقىلىق ML ئەپنى بىر نەچچە مىنۇتتا ئەتراپقا چىقىرىش. CPU ھەقسىز.",
           "ھەقسىز/تۆلەملىك"
         ],
         [
@@ -4853,7 +4853,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   "openai-chatgpt": [
     {
       "type": "paragraph",
-      "text": "دۇنيانىڭ بىرىنچى AI شىركىتى"
+      "text": "OpenAI ۋە ChatGPT — 2026-يىلى ئۆكتەبىر ھالىتى"
     },
     {
       "type": "heading",
@@ -4866,7 +4866,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-03. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "heading",
@@ -4875,7 +4875,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بارلىق ئىنسانىيەتكە پايدىلىق AI قۇرۇش مەقسىتىدە قۇرۇلغان تەتقىقات ۋە مەھسۇلات شىركىتى"
+      "text": "«AGI (ئومۇمىي سۈنئىي ئىدراك) نىڭ پۈتۈن ئىنسانىيەتكە پايدا يەتكۈزۈشىگە كاپالەتلىك قىلىش» مەقسىتىدە قۇرۇلغان تەتقىقات ۋە مەھسۇلات شىركىتى."
     },
     {
       "type": "paragraph",
@@ -4888,7 +4888,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "OpenAI 2015-يىلى Sam Altman، Elon Musk، Greg Brockman قاتارلىقلار تەرىپىدىن San Francisco دا قۇرۇلغان. ئاساسلىق مەقسەت: «بارلىق ئىنسانىيەتكە پايدىلىق AGI قۇرۇش.»"
+      "text": "OpenAI 2015-يىلى San Francisco دا غەيرى تىجارەت تەشكىلات سۈپىتىدە قۇرۇلغان. قۇرغۇچىلار ئىچىدە Sam Altman، Elon Musk ۋە Greg Brockman قاتارلىقلار بار. 2019-يىلى تەتقىقات ۋە مەھسۇلاتنى كېڭەيتىش ئۈچۈن غەيرى تىجارەت تەشكىلاتنىڭ كونتروللۇقىدىكى تىجارەت شىركىتى قۇرۇلدى."
     },
     {
       "type": "paragraph",
@@ -4901,20 +4901,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "2022-يىل نويابىر ئېيىدا ChatGPT يايدۇرۇلغاندىن كېيىن 5 كۈندە 1 مىليون ئىشلەتكۈچىگە يەتتى. 2 ئايدا 100 مىليون ئىشلەتكۈچى — تارىختىكى ئەڭ تېز ئۆسكەن ئاپپ."
-    },
-    {
-      "type": "paragraph",
-      "text": "💰"
-    },
-    {
-      "type": "heading",
-      "text": "Microsoft بىلەن شەرتنامە",
-      "level": 3
-    },
-    {
-      "type": "paragraph",
-      "text": "Microsoft 2019-يىلى OpenAI غا $1 مىليارد مەبلەغ سالغان. 2023-يىلى $10 مىلياردلىق شەرتنامە تۈزۈلگەن. Azure OpenAI Service ئارقىلىق كارخانا بازىرىغا كىردى."
+      "text": "ChatGPT 2022-يىلى 30-نويابىر ئېلان قىلىنىپ، 5 كۈن ئىچىدە 1 مىليون ئىشلەتكۈچىگە يەتتى. OpenAI نىڭ 2026-يىلى 7-ئۆكتەبىردىكى ئېلانىغا كۆرە، ھازىر ChatGPT نى ھەر ھەپتىدە 1.2 مىلياردتىن ئارتۇق ئادەم ئىشلىتىدۇ."
     },
     {
       "type": "paragraph",
@@ -4927,37 +4914,42 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "OpenAI «Capped Profit» مودېلىدا — پايدا بۆلۈشكە چەك بار. OpenAI Inc (غەيرى تىجارەت) ئاساسى تەشكىلات. OpenAI Global LLC تىجارەت قوللىشى. CEO: Sam Altman."
+      "text": "2025-يىلى 28-ئۆكتەبىر ئېلان قىلىنغان يېڭى قۇرۇلما بويىچە، غەيرى تىجارەت تەشكىلات OpenAI Foundation دەپ ئاتالدى؛ تىجارەت قىسمى OpenAI Group PBC (ئاممىۋى مەنپەئەت شىركىتى) غا ئايلاندى. Foundation Group نى كونترول قىلىدۇ ۋە ئۇنىڭ مۇدىرىيەت ئەزالىرىنى تەيىنلەيدۇ. قايتا قۇرۇلما تاماملانغاندا Foundation Group نىڭ 26%، Microsoft تەخمىنەن 27% ئۈلۈشىگە ئىگە ئىدى. CEO: Sam Altman."
     },
     {
       "type": "paragraph",
-      "text": "🔬"
+      "text": "بىخەتەرلىك مەسىلىلىرىگە Foundation نىڭ بىخەتەرلىك كومىتېتى (Safety and Security Committee) نازارەت قىلىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "💰"
     },
     {
       "type": "heading",
-      "text": "AGI ئارزۇسى",
+      "text": "مەبلەغ ۋە ھەمكارلىقلار",
       "level": 3
     },
     {
       "type": "paragraph",
-      "text": "OpenAI نىڭ ئاخىرقى مەقسىتى AGI (Artificial General Intelligence) قۇرۇش. 2023-يىلى «بىز AGI يىلتىزىغا يېقىنلاشتۇق» دەپ ئاشكارىلانغان. Superalignment تىمى AGI بىخەتەرلىكىگە مەركەزلىشىدۇ."
+      "text": "Microsoft 2019-يىلى OpenAI غا $1 مىليارد مەبلەغ سالغان، كېيىن ھەمكارلىقنى كۆپ مىلياردلىق مەبلەغ بىلەن كېڭەيتكەن. 2026-يىلى 27-فېۋرال OpenAI $730 مىليارد قىممەت (مەبلەغدىن بۇرۇن) بويىچە $110 مىلياردلىق يېڭى مەبلەغنى ئېلان قىلدى: SoftBank $30 مىليارد، NVIDIA $30 مىليارد، Amazon $50 مىليارد."
     },
     {
       "type": "paragraph",
-      "text": "📊"
+      "text": "2026-يىلى 31-مارت بۇ مەبلەغ توپلاش ئايلانمىسى $122 مىليارد ۋەدە قىلىنغان مەبلەغ بىلەن تاماملاندى؛ شىركەتنىڭ قىممىتى (مەبلەغدىن كېيىن) $852 مىليارد بولدى. بۇ قېتىم بانكا يولى ئارقىلىق شەخسىي مەبلەغ سالغۇچىلاردىنمۇ $3 مىلياردتىن ئارتۇق مەبلەغ توپلاندى."
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — تەشكىلات قۇرۇلمىسى",
+      "href": "https://openai.com/our-structure/"
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — $122 مىلياردلىق مەبلەغ (2026-03-31)",
+      "href": "https://openai.com/index/accelerating-the-next-phase-ai/"
     },
     {
       "type": "heading",
-      "text": "بازار ئورنى",
-      "level": 3
-    },
-    {
-      "type": "paragraph",
-      "text": "دۇنيادىكى ئەڭ مەشھۇر AI مۇلازىمىتى. 2024-يىلى $3.7 مىلياردلىق كىرىم مۆلچەرلىنىدۇ. API ئارقىلىق مىليوندىن ئارتۇق تەرەققىياتچى ئىشلىتىدۇ."
-    },
-    {
-      "type": "heading",
-      "text": "ھازىرقى GPT مودېللىرى",
+      "text": "ھازىرقى GPT-6 مودېللىرى (API)",
       "level": 2
     },
     {
@@ -4972,13 +4964,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "GPT-6 Astra",
           "gpt-6-astra",
-          "مۇرەككەپ تەپەككۇر، كودلاش ۋە قوراللىق خىزمەت",
+          "ئەڭ كۈچلۈك مودېل: مۇرەككەپ تەپەككۇر، كودلاش ۋە قوراللىق خىزمەت",
           "$10 / $50"
         ],
         [
           "GPT-6.1 Sol",
           "gpt-6.1-sol",
-          "كود، ھۆججەت ۋە كۆپ باسقۇچلۇق خىزمەتتە ئىقتىدار بىلەن تەننەرخنى تەڭپۇڭلاشتۇرۇش",
+          "Astra غا يېقىن ئىقتىدار، تەننەرخى تۆۋەنرەك؛ كود، ھۆججەت ۋە ئۇزۇن خىزمەت",
+          "$2 / $10"
+        ],
+        [
+          "GPT-6 Sol",
+          "gpt-6-sol",
+          "كۈندىلىك خىزمەت ئۈچۈن تەڭپۇڭ مودېل",
           "$2 / $10"
         ],
         [
@@ -4991,15 +4989,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونىت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT نىڭ ئايلىق ئابونت ھەققى ئەمەس. Cache، قورال چاقىرىش ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
     },
     {
       "type": "paragraph",
-      "text": "Terra دېگەن نام GPT-5.6 Terra گە تەۋە. GPT-5.6 Sol، Terra ۋە Luna تارقىتىش جەريانىدا يەنىلا بار؛ ئۇلارنى GPT-6 ئائىلىسىنىڭ يېڭى مودېللىرى بىلەن ئارىلاشتۇرماسلىق كېرەك."
+      "text": "ئېلان قىلىنغان ۋاقتى: GPT-6 Astra — 2026-يىلى 3-سېنتەبىر؛ GPT-6 Sol ۋە Luna — 22-سېنتەبىر؛ GPT-6.1 Sol — 29-سېنتەبىر. Astra، 6.1 Sol ۋە Luna نىڭ context چېكى 1.05M token، ئەڭ كۆپ چىقىرىشى 128K token. ھەممىسى function calling، web search، file search ۋە computer use نى قوللايدۇ."
     },
     {
       "type": "paragraph",
-      "text": "GPT-6.1 Sol، GPT-6 Sol ۋە GPT-6 Luna ChatGPT نىڭ Work ۋە Codex مۇھىتىدا بار؛ ئادەتتىكى Chat مۇھىتىدا ئەمەس. كۆرۈنىدىغان تاللاشلار ھېسابات، خېرىدار پروگراممىسى ۋە workspace تەڭشىكىگە باغلىق."
+      "text": "ئويلىنىش دەرىجىسى (reasoning effort): Astra ۋە 6.1 Sol دا low دىن max غىچە؛ Luna دا none دىن max غىچە."
+    },
+    {
+      "type": "paragraph",
+      "text": "GPT-5.6 Sol، Terra ۋە Luna يەنىلا بار، لېكىن ئۇلار ئالدىنقى ئەۋلاد. Terra دېگەن نام پەقەت GPT-5.6 Terra غا تەۋە؛ GPT-6 ئائىلىسىدە Terra يوق."
     },
     {
       "type": "link",
@@ -5008,26 +5010,127 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "link",
-      "text": "ChatGPT — مودېللار ۋە زىيارەت شەرتلىرى",
-      "href": "https://learn.chatgpt.com/docs/models"
+      "text": "GPT-6 Sol ۋە Luna نىڭ ئېلانى",
+      "href": "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+    },
+    {
+      "type": "heading",
+      "text": "ئالاھىدە مودېللار",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "نېمە ئۈچۈن"
+        ],
+        [
+          "GPT-Image-2.5 Sunburst / Flare",
+          "رەسىم ھاسىل قىلىش ۋە تەھرىرلەش. Sunburst ئەڭ كۈچلۈك، Flare تېز ۋە كۈندىلىك."
+        ],
+        [
+          "GPT-Live 1",
+          "تەبىئىي ئاۋازلىق سۆھبەت (API دا 2026-يىلى 10-سېنتەبىردىن باشلاپ)."
+        ],
+        [
+          "GPT-Realtime-2.1",
+          "ھەقىقىي ۋاقىتلىق ئاۋاز ۋە تەرجىمە."
+        ],
+        [
+          "GPT-Transcribe",
+          "ئاۋازنى تېكىستكە ئايلاندۇرۇش. whisper-1 ۋە gpt-4o-transcribe 2027-يىلى 26-فېۋرال توختىتىلىدۇ."
+        ],
+        [
+          "GPT-5.6 Cyber",
+          "ھوقۇق بېرىلگەن بىخەتەرلىك تەتقىقاتى ۋە سىناق ئۈچۈن تور بىخەتەرلىك مودېلى."
+        ],
+        [
+          "GPT-Rosalind",
+          "تەستىقلانغان تەشكىلاتلار ئۈچۈن ھاياتلىق پەنلىرى تەتقىقاتى."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Decisions API: 2026-يىلى 22-ئۆكتەبىر ئومۇمىي ئىشلىتىشكە ئېچىلدى. GPT-6 Luna ئاساسىدا تۈرلەش، يۆنىلىش تاللاش قاتارلىق جاۋابى چەكلىك سوئاللارغا ناھايىتى تېز جاۋاب بېرىدۇ. باھاسى ھەر 1 مىليون كىرگۈزۈش token ئۈچۈن $0.10، چىقىرىش ئۈچۈن ھەق ئېلىنمايدۇ."
     },
     {
       "type": "link",
-      "text": "GPT-5.6 Terra ۋە باشقا ئىلگىرىكى مودېللار",
-      "href": "https://developers.openai.com/api/docs/models/all"
+      "text": "Decisions API ھەققىدە",
+      "href": "https://openai.com/index/decisions-api/"
+    },
+    {
+      "type": "heading",
+      "text": "ChatGPT دىكى مودېللار ۋە پىلانلار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 7-ئۆكتەبىردىن باشلاپ ChatGPT نىڭ Chat بۆلىكىدە GPT-6 ئىشلىتىلىدۇ. يېڭى Intelligent UI ئىقتىدارى جاۋابقا رەسىم، جەدۋەل، كۇنۇپكا ۋە فورما قاتارلىق ئۆز-ئارا تەسىرلىشىدىغان ئېلېمېنتلارنى قوشالايدۇ. Plus، Pro، Business ۋە Enterprise دا GPT-6 Sol، Free ۋە Go دا GPT-6 Luna ئىشلىتىلىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Work ۋە Codex بۆلىكىدە GPT-6 Astra، GPT-6.1 Sol، GPT-6 Sol ۋە GPT-6 Luna بار. كۆرۈنىدىغان تاللاشلار پىلان، ئەپ ۋە workspace تەڭشىكىگە باغلىق."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "پىلان",
+          "ئايلىق باھا (ئامېرىكا)",
+          "ئاساسلىق ئالاھىدىلىك"
+        ],
+        [
+          "Free",
+          "$0",
+          "GPT-6 Luna بىلەن سۆھبەت؛ Codex ۋە Work چەكلىك"
+        ],
+        [
+          "Go",
+          "$8",
+          "Free دىن كۆپرەك ئىشلىتىش چېكى؛ ئېلان كۆرۈنۈشى مۇمكىن"
+        ],
+        [
+          "Plus",
+          "$20",
+          "Chat تا GPT-6 Sol؛ Work ۋە Codex تا GPT-6 Astra، GPT-6.1 Sol، GPT-6 Sol ۋە Luna"
+        ],
+        [
+          "Pro",
+          "$100 / $200 / $500",
+          "ئەڭ يۇقىرى ئىشلىتىش چېكى ۋە dots؛ $500 پىلانىدا Ultrafast"
+        ],
+        [
+          "Business / Enterprise / Edu",
+          "تەشكىلات باھاسى",
+          "تىم، بىخەتەرلىك ۋە باشقۇرۇش ئىقتىدارلىرى"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "باھالار ئامېرىكا دوللىرىدا؛ باشقا دۆلەتلەردە يەرلىك پۇل بىلەن پەرقلىق بولۇشى مۇمكىن. Pro نىڭ ئۈچ پىلانى پەقەت ئايلىق تۆلىنىدۇ."
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT — پىلان ۋە باھالار",
+      "href": "https://openai.com/chatgpt/pricing/"
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT Pro نىڭ ئۈچ پىلانى",
+      "href": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT — Work ۋە Codex مودېللىرى",
+      "href": "https://learn.chatgpt.com/docs/models"
     },
     {
       "type": "heading",
       "text": "مەھسۇلاتلار ۋە مۇلازىمەتلەر — Products",
       "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "OpenAI نىڭ بارلىق رەسمىي مەھسۇلاتلىرى ۋە API مۇلازىمەتلىرى"
-    },
-    {
-      "type": "paragraph",
-      "text": "// 15 مۇلازىمەت"
     },
     {
       "type": "table",
@@ -5037,30 +5140,111 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "نېمە ئۈچۈن"
         ],
         [
-          "ChatGPT",
-          "سۆھبەت، سوئال-جاۋاب ۋە مەزمۇن بىلەن ئىشلەش؛ مودېل ۋە ئىقتىدار زىيارىتى پىلانغا باغلىق."
+          "ChatGPT (Chat)",
+          "سۆھبەت، سوئال-جاۋاب، ئىزدەش، رەسىم ۋە ئاۋاز؛ GPT-6 ۋە Intelligent UI."
         ],
         [
-          "ChatGPT Work / Codex",
-          "قورال، ھۆججەت ۋە كود ئارقىلىق ۋەزىپە تاماملاش."
+          "ChatGPT Work",
+          "قورال، ھۆججەت ۋە ئەپلەر ئارقىلىق ۋەزىپە تاماملاش؛ Free ۋە Go دا پەقەت desktop تا."
+        ],
+        [
+          "Codex",
+          "كود يېزىش agent ى. CLI دا: codex --model gpt-6.1-sol"
         ],
         [
           "dots",
-          "داۋاملىق مەسئۇلىيەت ئېلىپ، ئۇلانغان ئەپلەر ۋە تۈرلەر بىلەن ئىشلەيدىغان agent."
+          "2026-يىلى 29-سېنتەبىر ئېلان قىلىنغان، GPT-6 Astra ئاساسىدىكى، ئۆزىنىڭ بۇلۇت كومپيۇتېرى بار، توختىماي ئىشلەيدىغان agent. Pro، Business Premium ۋە Enterprise دا."
         ],
         [
           "Responses API",
-          "مودېل جاۋابى ۋە قورال چاقىرىشنى ئۆز ئىلتىماسىڭىزدا باشقۇرۇش."
-        ],
-        [
-          "Agents API",
-          "OpenAI باشقۇرىدىغان Codex runtime ئارقىلىق ئۇزۇن ۋەزىپىلەرنى ئىجرا قىلىش."
+          "مودېل جاۋابى، قورال چاقىرىش ۋە agent خىزمىتىنى ئۆز پروگراممىڭىزدا باشقۇرۇشنىڭ ئاساسلىق API سى."
         ],
         [
           "Agents SDK",
           "Agent loop، قورال ۋە workflow نى ئۆز پروگراممىڭىزدا باشقۇرۇش."
+        ],
+        [
+          "Realtime API / GPT-Live",
+          "ئاۋازلىق ۋە ھەقىقىي ۋاقىتلىق ئەپلەر."
+        ],
+        [
+          "Decisions API",
+          "GPT-6 Luna ئارقىلىق تېز ۋە ئەرزان قارار چىقىرىش."
         ]
       ]
+    },
+    {
+      "type": "link",
+      "text": "dots نىڭ ئېلانى",
+      "href": "https://openai.com/index/introducing-dots/"
+    },
+    {
+      "type": "heading",
+      "text": "توختىتىلغان مودېل ۋە مەھسۇلاتلار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI كونا مودېللارنى دائىم توختىتىپ تۇرىدۇ. كودىڭىزدا تۆۋەندىكى ناملار بولسا، يېڭى مودېلغا ئالماشتۇرۇڭ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "توختىتىلغان ۋاقتى",
+          "مودېل / مەھسۇلات",
+          "ئورنىغا"
+        ],
+        [
+          "2026-04-26",
+          "Sora ئەپى ۋە تور بېتى",
+          "يوق"
+        ],
+        [
+          "2026-05-12",
+          "dall-e-2، dall-e-3",
+          "gpt-image-2"
+        ],
+        [
+          "2026-07-23",
+          "gpt-5-codex، gpt-5.1-codex، computer-use-preview قاتارلىقلار",
+          "gpt-5.6-sol / gpt-5.6-terra"
+        ],
+        [
+          "2026-08-26",
+          "Assistants API",
+          "Responses API + Conversations API"
+        ],
+        [
+          "2026-09-24",
+          "Sora 2 ۋە Videos API",
+          "يوق"
+        ],
+        [
+          "2026-10-14",
+          "GPT-5.5 (ChatGPT بىلەن كىرگەندىكى Codex تا)",
+          "GPT-6.1 Sol / GPT-6 Luna"
+        ],
+        [
+          "2026-10-23",
+          "gpt-4-turbo، gpt-4، gpt-3.5-turbo، o1، o3-mini، o4-mini، gpt-image-1",
+          "gpt-5.6-sol / terra / luna، gpt-image-2.5-sunburst / flare"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "پات ئارىدا توختىتىلىدىغانلار: 2026-يىلى 11-دېكابىر — gpt-5، gpt-5-mini، gpt-5-nano، o3 ۋە o3-pro. 2027-يىلى 14-يانۋار — gpt-4o، gpt-4o-mini، gpt-4.1 ۋە gpt-4.1-mini (ئورنىغا gpt-6-luna). Agent Builder ۋە Evals سۇپىسى 2026-يىلى 30-نويابىر يېپىلىدۇ."
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — توختىتىلغان مودېللار (Deprecations)",
+      "href": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "type": "link",
+      "text": "Sora نىڭ توختىتىلىشى ھەققىدە",
+      "href": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation"
     },
     {
       "type": "heading",
@@ -5068,123 +5252,162 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "level": 2
     },
     {
-      "type": "paragraph",
-      "text": "OpenAI API نىڭ ئاساسلىق تېخنىكىلىق ئىقتىدارلىرى ۋە ئىشلىتىش ئۇسۇللىرى"
-    },
-    {
-      "type": "paragraph",
-      "text": "// 13 ئىقتىدار"
-    },
-    {
       "type": "table",
       "rows": [
         [
           "ئىقتىدار ئىسمى",
           "ئۇيغۇرچە ئىسمى",
-          "تەپسىلاتى",
-          "تۈرى"
+          "تەپسىلاتى"
         ],
         [
-          "Chat Completions",
-          "سۆھبەت تاماملاش",
-          "ئاساسلىق API. system/user/assistant رولى بىلەن JSON شەكلىدە كۆپ مەرتىبىلىك سۆھبەت.",
-          "ئاساسلىق"
+          "Responses API",
+          "جاۋاب API سى",
+          "يېڭى مودېللارنىڭ ئاساسلىق API سى. input بېرىپ، output_text ئالىسىز."
         ],
         [
           "Streaming",
-          "ئاقىملىق جاۋاپ",
-          "stream=true ئارقىلىق جاۋابنى ئاقىملىق شەكىلدە ئالىش — ئىشلەتكۈچى تەجرىبىسىنى ياخشىلايدۇ.",
-          "مەشھۇر"
+          "ئېقىملىق جاۋاب",
+          "stream=True ئارقىلىق جاۋابنى يېزىلىۋاتقان ھامان پارچە-پارچە ئېلىش."
         ],
         [
           "Function Calling",
-          "ئىقتىدار چاقىرىش",
-          "GPT غا تاشقى قوراللار بىرىش — DB سوئالى، API چاقىرىش، ھىسابلاش قاتارلىقلار.",
-          "مەشھۇر"
+          "فۇنكسىيە چاقىرىش",
+          "مودېلغا ئۆزىڭىزنىڭ فۇنكسىيەلىرىنى چاقىرىش ئىمكانىيىتى بېرىش."
         ],
         [
-          "JSON Mode",
-          "JSON چىقىم",
-          "response_format: json_object بىلەن مودېل چوقۇم JSON قايتۇرىدۇ. تۈزۈملۈك مەزمۇن ئۈچۈن.",
-          "مەشھۇر"
+          "Built-in tools",
+          "ئىچكى قوراللار",
+          "web_search، file_search، code_interpreter ۋە computer use."
+        ],
+        [
+          "Remote MCP",
+          "يىراقتىكى MCP",
+          "سىرتقى MCP مۇلازىمېتىرىنى قورال سۈپىتىدە ئۇلاش."
         ],
         [
           "Structured Outputs",
-          "قۇرۇلمىلىق چىقىم",
-          "JSON Schema بىلەن مودېل جاۋابىنىڭ قۇرۇلمىسىنى ئېنىق بەلگىلەش. JSON Mode دىن كۈچلۈك.",
-          "يېڭى"
+          "قۇرۇلمىلىق چىقىرىش",
+          "JSON Schema ئارقىلىق جاۋابنىڭ شەكلىنى ئېنىق بەلگىلەش."
         ],
         [
-          "Vision",
-          "رەسىم چۈشىنىش",
-          "رەسىمنى URL ياكى base64 شەكلىدە يوللاپ تەھلىل قىلدۇرۇش. GPT-4o قوللايدۇ.",
-          "مەشھۇر"
+          "Vision / File input",
+          "رەسىم ۋە ھۆججەت كىرگۈزۈش",
+          "رەسىم، PDF ۋە باشقا ھۆججەتلەرنى بىۋاسىتە ئەۋەتىش."
         ],
         [
-          "Predicted Outputs",
-          "مۆلچەرلىك چىقىم",
-          "ئالدىن مۆلچەرلەنگەن مەزمۇن بىلەن API تېزلىكىنى ئاشۇرۇش — كود تۈزىتىش ئۈچۈن.",
-          "يېڭى"
+          "Reasoning effort",
+          "ئويلىنىش دەرىجىسى",
+          "مودېلغا قاراپ none/low دىن max غىچە؛ يۇقىرى دەرىجە تېخىمۇ چوڭقۇر، لېكىن ئاستا ۋە قىممەت."
         ],
         [
-          "Prompt Caching",
-          "تەتكۈز يادرولاش",
-          "ئۇزۇن تەتكۈزلەرنى يادروپلاش. خارجىيەتنى 50% ئاشۇرۇش، تېزلىكنى 80% كۆپەيتىش.",
-          "يېڭى"
+          "Prompt caching",
+          "تەتكۈزنى غەملەش",
+          "قايتا ئىشلىتىلىدىغان تەتكۈزنى غەملەپ خىراجەتنى ئازايتىش؛ 2026-يىلى 20-ئۆكتەبىردىن باشلاپ 12 سائەتلىك تاللاشمۇ بار."
         ],
         [
-          "Temperature / Top-P",
-          "ئىجادىيلىق كونترولى",
-          "0-2 ئارىسىدا temperature بىلەن مودېل جاۋابىنىڭ ئىجادىيلىق دەرىجىسىنى كونترول.",
-          "ئاساسلىق"
-        ],
-        [
-          "Logprobs",
-          "تامغا ئىقتىمالىيىتى",
-          "ھەر تامغانىڭ ئىقتىمالىيەت قىممىتىنى قايتۇرۇش — تەھلىل ۋە بىنجىمار ئۆلچىمى ئۈچۈن.",
-          "ئالغا"
-        ],
-        [
-          "Seed",
-          "بەلگىلىك چىقىم",
-          "بىر خىل seed بىلەن ئوخشاش جاۋاپ ئالىش — تەكرارلانغۇچىلىق سىنامىسى ئۈچۈن.",
-          "ئاساسلىق"
-        ],
-        [
-          "Python / Node SDK",
-          "رەسمىي SDK",
-          "openai Python ۋە openai Node.js كۈتۈپخانىلىرى — تولۇق type ئىپادىلىمىسى.",
-          "مەشھۇر"
-        ],
-        [
-          "Usage Dashboard",
-          "ئىشلىتىش كۆرسەتكۈچى",
-          "API ئىشلىتىش تارىخى، خارجىيەت ئانالىزى ۋە تېزلىك چەك كۆزىتىش تاختىسى.",
-          "ھەقسىز"
+          "Agents SDK",
+          "Agent قورالى",
+          "Python (openai-agents) ۋە JavaScript (@openai/agents) دا agent قۇرۇش."
         ]
       ]
     },
     {
       "type": "heading",
-      "text": "OpenAI تارىخى يىلنامىسى",
-      "level": 2
+      "text": "كود مىساللىرى",
+      "level": 3
     },
     {
       "type": "paragraph",
-      "text": "2015-يىلدىن بۈگۈنگىچە — دۇنيانى ئۆزگەرتكەن AI ئىنقىلابى"
+      "text": "رەسمىي openai SDK نى ئورنىتىپ، OPENAI_API_KEY نى environment ئۆزگەرگۈچىسىگە يېزىڭ."
     },
     {
       "type": "paragraph",
-      "text": "// SYSTEM: initialized | USER: سۈنئىي ئىدراك | PLATFORM: idirak.com"
+      "text": "PYTHON"
+    },
+    {
+      "type": "code",
+      "text": "pip install openai\nexport OPENAI_API_KEY=\"your_api_key_here\""
     },
     {
       "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com سۇپىسى ئۈچۈن ئۇيغۇرچە AI يىلنامىسى توپلىمى"
+      "text": "hello_openai.py"
+    },
+    {
+      "type": "code",
+      "text": "from openai import OpenAI\n\nclient = OpenAI()  # OPENAI_API_KEY نى environment تىن ئوقۇيدۇ\n\nresponse = client.responses.create(\n    model=\"gpt-6.1-sol\",\n    input=\"سۈنئىي ئىدراكنى ئۈچ جۈملىدە چۈشەندۈرۈپ بەر\",\n)\nprint(response.output_text)"
+    },
+    {
+      "type": "paragraph",
+      "text": "reasoning_and_search.py"
+    },
+    {
+      "type": "code",
+      "text": "from openai import OpenAI\n\nclient = OpenAI()\n\nresponse = client.responses.create(\n    model=\"gpt-6-astra\",\n    reasoning={\"effort\": \"high\"},      # low دىن max غىچە\n    tools=[{\"type\": \"web_search\"}],    # تورنى ئىزدەش قورالى\n    input=\"بۈگۈنكى AI خەۋەرلىرىدىن بىرىنى قىسقىچە سۆزلەپ بەر\",\n)\nprint(response.output_text)"
+    },
+    {
+      "type": "paragraph",
+      "text": "JAVASCRIPT"
+    },
+    {
+      "type": "paragraph",
+      "text": "stream.mjs"
+    },
+    {
+      "type": "code",
+      "text": "import OpenAI from \"openai\";\n\nconst client = new OpenAI();\n\nconst stream = await client.responses.create({\n  model: \"gpt-6-luna\",\n  input: \"Uyghur تىلىدا بىر قىسقا شېئىر يېزىپ بەر\",\n  stream: true,\n});\n\nfor await (const event of stream) {\n  if (event.type === \"response.output_text.delta\") process.stdout.write(event.delta);\n}"
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — Developer quickstart",
+      "href": "https://developers.openai.com/api/docs/quickstart"
     },
     {
       "type": "heading",
-      "text": "يېڭى قوللانمىلار ۋە مەنبەلەر",
+      "text": "قايسى مودېلنى تاللاش كېرەك؟",
       "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ۋەزىپە",
+          "تەۋسىيە"
+        ],
+        [
+          "ئەڭ قىيىن تەتقىقات، كود ۋە ئۇزۇن agent خىزمىتى",
+          "GPT-6 Astra"
+        ],
+        [
+          "دائىملىق كود ۋە ھۆججەت خىزمىتى، تەننەرخ مۇھىم",
+          "GPT-6.1 Sol"
+        ],
+        [
+          "تۈرلەش، خۇلاسە، ئۇچۇر ئايرىش، كۆپ ھەجىملىك ئىش",
+          "GPT-6 Luna"
+        ],
+        [
+          "ناھايىتى تېز، جاۋابى چەكلىك قارارلار",
+          "Decisions API (GPT-6 Luna)"
+        ],
+        [
+          "رەسىم ھاسىل قىلىش",
+          "GPT-Image-2.5 Sunburst ياكى Flare"
+        ],
+        [
+          "ئاۋازلىق سۆھبەت",
+          "GPT-Live 1 ياكى GPT-Realtime-2.1"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "داۋاملىق ئوقۇش",
+      "level": 2
+    },
+    {
+      "type": "link",
+      "text": "GPT-6 Astra قوللانمىسى",
+      "href": "/articles/openai-gpt-6-astra"
     },
     {
       "type": "link",
@@ -7934,7 +8157,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "App Engine",
-          "ئاپپ ئىجرا سۇپىسى",
+          "ئەپ ئىجرا سۇپىسى",
           "تولۇق باشقۇرۇلىدىغان PaaS. Standard ۋە Flexible مودى.",
           "AWS Beanstalk"
         ],
@@ -8041,13 +8264,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Firestore",
           "NoSQL ھۆججەت بازىسى",
-          "يىلتىز ماسقەدەملىشىدىغان NoSQL. موبىل ۋە تور ئاپپ ئۈچۈن ئىدىئال.",
+          "يىلتىز ماسقەدەملىشىدىغان NoSQL. موبىل ۋە تور ئەپ ئۈچۈن ئىدىئال.",
           "NoSQL"
         ],
         [
           "Firebase Realtime DB",
           "يىلتىز JSON بازىسى",
-          "JSON ئاساسلىق يىلتىز بازىس. موبىل ئاپپ، چات، ئويۇن ئۈچۈن.",
+          "JSON ئاساسلىق يىلتىز بازىس. موبىل ئەپ، چات، ئويۇن ئۈچۈن.",
           "NoSQL"
         ],
         [
@@ -8187,7 +8410,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Vertex AI Agent Builder",
           "Agent قۇرغۇچ",
-          "RAG ۋە Agent ئاساسلىق ئاپپ قۇرۇش. يوللاشتا كودسىز.",
+          "RAG ۋە Agent ئاساسلىق ئەپ قۇرۇش. يوللاشتا كودسىز.",
           "GCP ئالاھىدە"
         ],
         [
@@ -8761,7 +8984,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئاساسلىق ئاپپ قۇرۇلمىسى، Middleware، Router تىزىملىشى"
+      "text": "ئاساسلىق ئەپ قۇرۇلمىسى، Middleware، Router تىزىملىشى"
     },
     {
       "type": "paragraph",
@@ -8773,7 +8996,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   fastapi   import   FastAPI \n from   fastapi.middleware.cors   import   CORSMiddleware \n from   contextlib   import   asynccontextmanager \n from   app.api.v1   import   chat ,  rag ,  agent ,  stream \n from   app.core.middleware   import   LoggingMiddleware \n from   app.config   import   get_settings \n\n settings  =  get_settings ()\n\n # ── Startup / Shutdown ──────────────────────────────────── \n @asynccontextmanager \n async def   lifespan ( app :  FastAPI ):\n     # باشلانغاندا \n     print ( \"🚀 AI API باشلاندى\" )\n     yield \n     # توختىغاندا \n     print ( \"🛑 AI API توختىدى\" )\n\n # ── FastAPI ئاپپ ───────────────────────────────────────── \n app  =  FastAPI (\n    title       =  \"idirak.com AI API\" ,\n    description =  \"LangChain + FastAPI ئاساسلىق AI مۇلازىمەت API\" ,\n    version     =  \"1.0.0\" ,\n    lifespan    =  lifespan ,\n    docs_url    =  \"/docs\" ,     # Swagger UI \n    redoc_url   =  \"/redoc\" ,    # ReDoc UI \n)\n\n # ── CORS ───────────────────────────────────────────────── \n app . add_middleware (\n     CORSMiddleware ,\n    allow_origins     = [ \"https://idirak.com\" ,  \"http://localhost:3000\" ],\n    allow_credentials =  True ,\n    allow_methods     = [ \"*\" ],\n    allow_headers     = [ \"*\" ],\n)\n app . add_middleware ( LoggingMiddleware )\n\n # ── Router تىزىملىشى ───────────────────────────────────── \n app . include_router ( chat . router ,   prefix= \"/api/v1/chat\" ,   tags=[ \"chat\" ])\n app . include_router ( rag . router ,    prefix= \"/api/v1/rag\" ,    tags=[ \"rag\" ])\n app . include_router ( agent . router ,  prefix= \"/api/v1/agent\" ,  tags=[ \"agent\" ])\n app . include_router ( stream . router , prefix= \"/api/v1/stream\" , tags=[ \"stream\" ])\n\n # ── ئاساسلىق نۇقتا ─────────────────────────────────────── \n @app.get ( \"/\" )\n async def   root ():\n     return  { \"message\" :  \"idirak.com AI API\" ,  \"version\" :  \"1.0.0\" ,  \"status\" :  \"running\" }\n\n @app.get ( \"/health\" )\n async def   health ():\n     return  { \"status\" :  \"healthy\" }\n\n # ── ئىجرا ──────────────────────────────────────────────── \n # uvicorn app.main:app --reload --port 8000"
+      "text": "from   fastapi   import   FastAPI \n from   fastapi.middleware.cors   import   CORSMiddleware \n from   contextlib   import   asynccontextmanager \n from   app.api.v1   import   chat ,  rag ,  agent ,  stream \n from   app.core.middleware   import   LoggingMiddleware \n from   app.config   import   get_settings \n\n settings  =  get_settings ()\n\n # ── Startup / Shutdown ──────────────────────────────────── \n @asynccontextmanager \n async def   lifespan ( app :  FastAPI ):\n     # باشلانغاندا \n     print ( \"🚀 AI API باشلاندى\" )\n     yield \n     # توختىغاندا \n     print ( \"🛑 AI API توختىدى\" )\n\n # ── FastAPI ئەپ ───────────────────────────────────────── \n app  =  FastAPI (\n    title       =  \"idirak.com AI API\" ,\n    description =  \"LangChain + FastAPI ئاساسلىق AI مۇلازىمەت API\" ,\n    version     =  \"1.0.0\" ,\n    lifespan    =  lifespan ,\n    docs_url    =  \"/docs\" ,     # Swagger UI \n    redoc_url   =  \"/redoc\" ,    # ReDoc UI \n)\n\n # ── CORS ───────────────────────────────────────────────── \n app . add_middleware (\n     CORSMiddleware ,\n    allow_origins     = [ \"https://idirak.com\" ,  \"http://localhost:3000\" ],\n    allow_credentials =  True ,\n    allow_methods     = [ \"*\" ],\n    allow_headers     = [ \"*\" ],\n)\n app . add_middleware ( LoggingMiddleware )\n\n # ── Router تىزىملىشى ───────────────────────────────────── \n app . include_router ( chat . router ,   prefix= \"/api/v1/chat\" ,   tags=[ \"chat\" ])\n app . include_router ( rag . router ,    prefix= \"/api/v1/rag\" ,    tags=[ \"rag\" ])\n app . include_router ( agent . router ,  prefix= \"/api/v1/agent\" ,  tags=[ \"agent\" ])\n app . include_router ( stream . router , prefix= \"/api/v1/stream\" , tags=[ \"stream\" ])\n\n # ── ئاساسلىق نۇقتا ─────────────────────────────────────── \n @app.get ( \"/\" )\n async def   root ():\n     return  { \"message\" :  \"idirak.com AI API\" ,  \"version\" :  \"1.0.0\" ,  \"status\" :  \"running\" }\n\n @app.get ( \"/health\" )\n async def   health ():\n     return  { \"status\" :  \"healthy\" }\n\n # ── ئىجرا ──────────────────────────────────────────────── \n # uvicorn app.main:app --reload --port 8000"
     },
     {
       "type": "heading",
@@ -8920,7 +9143,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "WebSocket ئارقىلىق يىلتىز سۆھبەت — چات ئاپپ ئۈچۈن"
+      "text": "WebSocket ئارقىلىق يىلتىز سۆھبەت — چات ئەپ ئۈچۈن"
     },
     {
       "type": "paragraph",
@@ -9378,7 +9601,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "✗ 15 دەق ئاپپ «ئۇخلايدۇ»"
+      "text": "✗ 15 دەق ئەپ «ئۇخلايدۇ»"
     },
     {
       "type": "list-item",
@@ -9883,7 +10106,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Cold Start",
-          "Render ھەقسىزدە 15 دەق ئاپپ ئۇخلايدۇ. Cron job بىلەن 14 دەقىقىدە بىر ping يوللاپ ئۇيقۇدىن قالدۇرۇش.",
+          "Render ھەقسىزدە 15 دەق ئەپ ئۇخلايدۇ. Cron job بىلەن 14 دەقىقىدە بىر ping يوللاپ ئۇيقۇدىن قالدۇرۇش.",
           "Render"
         ],
         [
@@ -12810,7 +13033,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "«مۇشۇ ئاپپنى ياسا» دەپ ئىنگلىزچە ياكى ئۇيغۇرچە دەسسەڭلا AI مۇنداق كود يازىدۇ. پروگرامما تىلىنى ئۆگىنىشنىڭ ئورنىغا تەبىئىي تىل ئىشلىتىش."
+      "text": "«مۇشۇ ئەپنى ياسا» دەپ ئىنگلىزچە ياكى ئۇيغۇرچە دەسسەڭلا AI مۇنداق كود يازىدۇ. پروگرامما تىلىنى ئۆگىنىشنىڭ ئورنىغا تەبىئىي تىل ئىشلىتىش."
     },
     {
       "type": "heading",
@@ -12882,7 +13105,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "توردا بىۋاسىتە Full-Stack ئاپپ قۇرۇش. Next.js، React، Vite قوللايدۇ. ئورنىتىشسىز — توراقتىن ئاچقىلا بولىدۇ. StackBlitz ئاساسلىق."
+      "text": "توردا بىۋاسىتە Full-Stack ئەپ قۇرۇش. Next.js، React، Vite قوللايدۇ. ئورنىتىشسىز — توراقتىن ئاچقىلا بولىدۇ. StackBlitz ئاساسلىق."
     },
     {
       "type": "paragraph",
@@ -12890,7 +13113,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Supabase، Stripe بىلەن بىرلەشتۈرۈلگەن AI ئاپپ قۇرغۇچى. Backend، Auth، DB — ھەممىسى بىرگە. «GPT-4 بىلەن Bolt» دەپ ئاتالىدۇ."
+      "text": "Supabase، Stripe بىلەن بىرلەشتۈرۈلگەن AI ئەپ قۇرغۇچى. Backend، Auth، DB — ھەممىسى بىرگە. «GPT-4 بىلەن Bolt» دەپ ئاتالىدۇ."
     },
     {
       "type": "paragraph",
@@ -12906,7 +13129,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "توراقتا بىۋاسىتە كودلاش ۋە يايدۇرۇش. «مۇنداق ئاپپ ياسا» دەسسەڭلا قۇرۇپ يايدۇرىدۇ. ئورنىتىش يوق."
+      "text": "توراقتا بىۋاسىتە كودلاش ۋە يايدۇرۇش. «مۇنداق ئەپ ياسا» دەسسەڭلا قۇرۇپ يايدۇرىدۇ. ئورنىتىش يوق."
     },
     {
       "type": "paragraph",
@@ -12931,7 +13154,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Vibe Coding نىڭ ئىقتىدارى پەقەت قانداق Prompt يازغانلىقىڭىزغا باغلىق. «مۇنداق ئاپپ ياسا» دىسىڭىز ئادەتتىكى نەتىجە. «مۇنداق ئاپپنى، مۇنداق تىزىملا، مۇنداق كۆرۈنسۇن، مۇنداق ئىشلىسۇن» دىسىڭىز مۇكەممەل نەتىجە."
+      "text": "Vibe Coding نىڭ ئىقتىدارى پەقەت قانداق Prompt يازغانلىقىڭىزغا باغلىق. «مۇنداق ئەپ ياسا» دىسىڭىز ئادەتتىكى نەتىجە. «مۇنداق ئەپنى، مۇنداق تىزىملا، مۇنداق كۆرۈنسۇن، مۇنداق ئىشلىسۇن» دىسىڭىز مۇكەممەل نەتىجە."
     },
     {
       "type": "heading",
@@ -13142,7 +13365,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئورنىتىشسىز — توراقتا بىۋاسىتە ئاپپ ياساش"
+      "text": "ئورنىتىشسىز — توراقتا بىۋاسىتە ئەپ ياساش"
     },
     {
       "type": "paragraph",
@@ -13180,7 +13403,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "توردا بىۋاسىتە Full-Stack ئاپپ قۇرۇش. Next.js، Vite، Astro قاتارلىقلارنى قوللايدۇ. npm package ئورنىتىپ تىزىملارنى ئىجرا قىلالايدۇ. StackBlitz WebContainers ئاساسلىق."
+      "text": "توردا بىۋاسىتە Full-Stack ئەپ قۇرۇش. Next.js، Vite، Astro قاتارلىقلارنى قوللايدۇ. npm package ئورنىتىپ تىزىملارنى ئىجرا قىلالايدۇ. StackBlitz WebContainers ئاساسلىق."
     },
     {
       "type": "paragraph",
@@ -13229,7 +13452,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "## Vibe Coding تولۇق جەريانى \n\n قەدەم 1 — ئىدىيەنى ئانىقلاش (5 دەق) \n→ نېمە ياساماقچى? كىم ئىشلىتىدۇ? قانداق كۆرۈنسۇن?\n→ مۇشۇ 3 سوئالغا جاۋاپ تايار بولسا باشلاش مۇمكىن\n\n قەدەم 2 — تىزىملار تاللاش (2 دەق) \n→ Frontend: Next.js (تەۋسىيە) ياكى React/Vue\n→ Backend: Supabase (BaaS) ياكى FastAPI\n→ Hosting: Vercel + Railway/Supabase\n\n قەدەم 3 — لايىھە باشلاش (3 دەق) \n→ Bolt.new / Cursor دا: \"مۇنداق Stack بىلەن مۇنداق ئاپپ باشلا\"\n→ .cursorrules / CLAUDE.md ھۆججىتى ياسا\n\n قەدەم 4 — ئاساسلىق ئىقتىدار قۇرۇش (30-60 دەق) \n→ ھەر ئىقتىدارنى ئايرىم Prompt بىلەن سور\n→ Auth → DB → UI → API → Deploy ئۈرگۈسىدە\n\n قەدەم 5 — سىناش ۋە تۈزىتىش (10-20 دەق) \n→ خاتالىق چىقسا تولۇق Error log نى AI غا بىر\n→ «مۇنداق ئىشلىمىدى، مۇنداق خاتالىق» دەپ ئېيت\n\n قەدەم 6 — يايدۇرۇش (2-5 دەق) \n→ Vercel: git push بىلەن ئاپتوماتىك\n→ Railway/Render: git push بىلەن ئاپتوماتىك\n\n جەمئىي ۋاقىت: 1-3 سائەت — ئىشلىتىشكە تاياق ئاپپ!"
+      "text": "## Vibe Coding تولۇق جەريانى \n\n قەدەم 1 — ئىدىيەنى ئانىقلاش (5 دەق) \n→ نېمە ياساماقچى? كىم ئىشلىتىدۇ? قانداق كۆرۈنسۇن?\n→ مۇشۇ 3 سوئالغا جاۋاپ تايار بولسا باشلاش مۇمكىن\n\n قەدەم 2 — تىزىملار تاللاش (2 دەق) \n→ Frontend: Next.js (تەۋسىيە) ياكى React/Vue\n→ Backend: Supabase (BaaS) ياكى FastAPI\n→ Hosting: Vercel + Railway/Supabase\n\n قەدەم 3 — لايىھە باشلاش (3 دەق) \n→ Bolt.new / Cursor دا: \"مۇنداق Stack بىلەن مۇنداق ئەپ باشلا\"\n→ .cursorrules / CLAUDE.md ھۆججىتى ياسا\n\n قەدەم 4 — ئاساسلىق ئىقتىدار قۇرۇش (30-60 دەق) \n→ ھەر ئىقتىدارنى ئايرىم Prompt بىلەن سور\n→ Auth → DB → UI → API → Deploy ئۈرگۈسىدە\n\n قەدەم 5 — سىناش ۋە تۈزىتىش (10-20 دەق) \n→ خاتالىق چىقسا تولۇق Error log نى AI غا بىر\n→ «مۇنداق ئىشلىمىدى، مۇنداق خاتالىق» دەپ ئېيت\n\n قەدەم 6 — يايدۇرۇش (2-5 دەق) \n→ Vercel: git push بىلەن ئاپتوماتىك\n→ Railway/Render: git push بىلەن ئاپتوماتىك\n\n جەمئىي ۋاقىت: 1-3 سائەت — ئىشلىتىشكە تاياق ئەپ!"
     },
     {
       "type": "heading",
@@ -13304,7 +13527,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Mobile App",
-          "«React Native + Expo + Supabase بىلەن TODO ئاپپ. Push Notification، Offline قوللانغان.»",
+          "«React Native + Expo + Supabase بىلەن TODO ئەپ. Push Notification، Offline قوللانغان.»",
           "Cursor",
           "40 دەق"
         ]
@@ -13402,7 +13625,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "2024",
           "Cursor، v0، Bolt چىقتى",
-          "Vibe Coding ئىستىلاھى تارىلدى. Non-developer لار ئاپپ ياسىدى."
+          "Vibe Coding ئىستىلاھى تارىلدى. Non-developer لار ئەپ ياسىدى."
         ],
         [
           "2026",

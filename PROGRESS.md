@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+`/articles/openai-chatgpt` (updated 2026-10-24) now covers OpenAI's October 2026 state — GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol and Luna with API prices, specialized models, Decisions API, ChatGPT plans (Free/Go/Plus/Pro 100-200-500), Work, Codex and dots, retired/upcoming shutdowns (Sora, Assistants API, o-series, GPT-4 family), the OpenAI Foundation/Group PBC structure and 2026 funding, Responses API code samples, FAQs and official sources; Uyghur spelling proofread, English subtitle shown. Site-wide, ئاپپ was normalized to ئەپ.
+
 `/articles/google-gemini` (updated 2026-10-23) now covers the current Gemini lineup — Gemini 4 Argon (2026-10-13), 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Pro preview and Gemini Nano 4 — plus the Live/TTS/Transcribe/Nano Banana/Omni/Lyria models, retired 2.0 and 3 Pro preview models, the google-genai Interactions API, Gemini Enterprise Agent Platform, FAQs and official Google sources. `updatedAt` set; hero art unchanged.
 
 `/articles/ai-deepfakes` (2026-10-22) adds a Uyghur guide to deepfakes (ساختا رەسىم، ۋىدېيو ۋە ئاۋاز): voice-clone and video-call scams, why human and automated detection fall short, and how C2PA Content Credentials, SynthID and call-back verification help, with hero art, FAQs, bilingual discovery text, and reciprocal links from tools 52 and 60. There are 51 registered articles.
