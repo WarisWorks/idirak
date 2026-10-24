@@ -21349,373 +21349,378 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   }
 ],
   "build-your-own-agent": [
-  {
-    "type": "paragraph",
-    "text": "ئاگېنت دېگىنى پەقەت سۆزلىشىدىغان مودېل ئەمەس. ئۇ ئىش قىلىدۇ: ھۆججەت ئوقۇيدۇ، بۇيرۇق ئىجرا قىلىدۇ، نەتىجىنى تەكشۈرۈپ داۋاملاشتۇرىدۇ. ئۇنىڭ ئۈچۈن ئاگېنتقا بىر كومپيۇتېر كېرەك."
-  },
-  {
-    "type": "heading",
-    "text": "ئۆز AI ئاگېنتىڭىزنى قانداق قۇرىسىز",
-    "level": 1
-  },
-  {
-    "type": "paragraph",
-    "text": "Cloudflare 2026-يىلى 3-ئاۋغۇست «Your agent needs a computer, not a container» ناملىق ماقالىدە @cloudflare/computer ناملىق ئوچۇق كودلۇق كۇتۇپخانىنىڭ دەسلەپكى نۇسخىسى (early preview) نى ئېلان قىلدى. بۇ ماقالە شۇ مەنبەگە ئاساسلىنىپ، ئۆز ئاگېنتىڭىزنى قۇرۇشنىڭ قەدەملىرىنى ئۇيغۇرچە چۈشەندۈرىدۇ. كود مىساللىرى ئەسلى ماقالىدىن ئېلىندى."
-  },
-  {
-    "type": "image",
-    "src": "/articles/images/build-your-own-agent-art.webp",
-    "alt": "سولدا ئالتۇن رەڭلىك ئاگېنت دەۋرىيلىكى (مېڭە)، ئوتتۇرىدا ئورتاق خىزمەت مۇھىتى، ئوڭدا isolate ۋە container (قول)."
-  },
-  {
-    "type": "heading",
-    "text": "ئاساسىي ئىدىيە: مېڭە ۋە قول",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "ئەڭ ئىقتىدارلىق ئاگېنتلارنىڭ ئورتاق نۇقتىسى ئاددىي: ئۇلارغا ئۆز كومپيۇتېرى بېرىلگەن. كود يازىدىغان ئاگېنتلار ھۆججەت سىستېمىسى، shell، قورال ۋە بوغچىلار بىلەن ئىشلەيدۇ: مۇھىتنى كۆزىتىدۇ، ئۆزگەرتىدۇ، سىنايدۇ، ئاندىن داۋاملاشتۇرىدۇ."
-  },
-  {
-    "type": "paragraph",
-    "text": "Cloudflare نىڭ تەسۋىرىچە، ھازىرقى يۈزلىنىش «مېڭە» (ئاگېنت دەۋرىيلىكى، agent loop) بىلەن «قول» (ئىش قىلىنىدىغان sandbox) نى ئايرىش. ھەر بىر ئاگېنتقا بىر container بېرىش مىليونلىغان ئاگېنتقا يەتمەيدۇ، شۇڭا ئۇلار يېنىك isolate نى ئاساس قىلىپ، ئېغىر container نى پەقەت لازىم بولغاندا چاقىرىدۇ."
-  },
-  {
-    "type": "table",
-    "rows": [
-      [
-        "قىسىم",
-        "رولى",
-        "مىسال"
-      ],
-      [
-        "مېڭە (Agent loop)",
-        "مودېل + كۆرسەتمە + قوراللار، قارار چىقىرىدۇ",
-        "Durable Object ئىچىدىكى Think ئاگېنتى"
-      ],
-      [
-        "خىزمەت مۇھىتى (Workspace)",
-        "ئورتاق، داۋاملىق ھۆججەت سىستېمىسى",
-        "SQLite ئاساسىدىكى مەۋھۇم ھۆججەت سىستېمىسى"
-      ],
-      [
-        "Isolate",
-        "تېز، ئەرزان؛ ھۆججەت، سانلىق مەلۇمات، git",
-        "just-bash ئارقىلىق dynamic worker"
-      ],
-      [
-        "Container",
-        "تولۇق Linux؛ npm، native پروگرامما",
-        "Cloudflare Containers + FUSE"
+    {
+      "type": "paragraph",
+      "text": "ئاگېنت دېگىنى پەقەت سۆزلىشىدىغان مودېل ئەمەس. ئۇ ئىش قىلىدۇ: ھۆججەت ئوقۇيدۇ، بۇيرۇق ئىجرا قىلىدۇ، نەتىجىنى تەكشۈرۈپ داۋاملاشتۇرىدۇ. ئۇنىڭ ئۈچۈن ئاگېنتقا بىر كومپيۇتېر كېرەك."
+    },
+    {
+      "type": "heading",
+      "text": "ئۆز AI ئاگېنتىڭىزنى قانداق قۇرىسىز",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare 2026-يىلى 3-ئاۋغۇست «Your agent needs a computer, not a container» ناملىق ماقالىدە @cloudflare/computer ناملىق ئوچۇق كودلۇق كۇتۇپخانىنىڭ دەسلەپكى نۇسخىسى (early preview) نى ئېلان قىلدى. بۇ ماقالە شۇ مەنبەگە ئاساسلىنىپ، ئۆز ئاگېنتىڭىزنى قۇرۇشنىڭ قەدەملىرىنى ئۇيغۇرچە چۈشەندۈرىدۇ. كود مىساللىرى ئەسلى ماقالىدىن ئېلىندى. 2026-يىلى 24-ئۆكتەبىردىكى ھالىتى: npm دىكى ئەڭ يېڭى نەشرى 0.7.0 بولۇپ، Workspace، ھۆججەت سىستېمىسى، git ۋە قوراللار «Stable» دەپ بەلگىلەندى؛ container backend يەنىلا «Experimental». تۆۋەندىكى كودلار GitHub دىكى رەسمىي README ۋە examples/think غا ماسلاپ يېڭىلاندى."
+    },
+    {
+      "type": "image",
+      "src": "/articles/images/build-your-own-agent-art.webp",
+      "alt": "سولدا ئالتۇن رەڭلىك ئاگېنت دەۋرىيلىكى (مېڭە)، ئوتتۇرىدا ئورتاق خىزمەت مۇھىتى، ئوڭدا isolate ۋە container (قول)."
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسىي ئىدىيە: مېڭە ۋە قول",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ ئىقتىدارلىق ئاگېنتلارنىڭ ئورتاق نۇقتىسى ئاددىي: ئۇلارغا ئۆز كومپيۇتېرى بېرىلگەن. كود يازىدىغان ئاگېنتلار ھۆججەت سىستېمىسى، shell، قورال ۋە بوغچىلار بىلەن ئىشلەيدۇ: مۇھىتنى كۆزىتىدۇ، ئۆزگەرتىدۇ، سىنايدۇ، ئاندىن داۋاملاشتۇرىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare نىڭ تەسۋىرىچە، ھازىرقى يۈزلىنىش «مېڭە» (ئاگېنت دەۋرىيلىكى، agent loop) بىلەن «قول» (ئىش قىلىنىدىغان sandbox) نى ئايرىش. ھەر بىر ئاگېنتقا بىر container بېرىش مىليونلىغان ئاگېنتقا يەتمەيدۇ، شۇڭا ئۇلار يېنىك isolate نى ئاساس قىلىپ، ئېغىر container نى پەقەت لازىم بولغاندا چاقىرىدۇ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "قىسىم",
+          "رولى",
+          "مىسال"
+        ],
+        [
+          "مېڭە (Agent loop)",
+          "مودېل + كۆرسەتمە + قوراللار، قارار چىقىرىدۇ",
+          "Durable Object ئىچىدىكى Think ئاگېنتى"
+        ],
+        [
+          "خىزمەت مۇھىتى (Workspace)",
+          "ئورتاق، داۋاملىق ھۆججەت سىستېمىسى",
+          "SQLite ئاساسىدىكى مەۋھۇم ھۆججەت سىستېمىسى"
+        ],
+        [
+          "Isolate",
+          "تېز، ئەرزان؛ ھۆججەت، سانلىق مەلۇمات، git",
+          "just-bash ئارقىلىق dynamic worker"
+        ],
+        [
+          "Container",
+          "تولۇق Linux؛ npm، native پروگرامما",
+          "Cloudflare Containers + FUSE"
+        ]
       ]
-    ]
-  },
-  {
-    "type": "heading",
-    "text": "1-قەدەم: كۇتۇپخانىنى ئورنىتىش",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "@cloudflare/computer نى npm ئارقىلىق ئورنىتىسىز. ئۇنى ھەرقانداق Durable Object ئۈستىدە قۇرۇپ، مەۋھۇم ھۆججەت سىستېمىسى ۋە ئىجرا مۇھىتى ئالالايسىز."
-  },
-  {
-    "type": "code",
-    "text": "npm install @cloudflare/computer"
-  },
-  {
-    "type": "heading",
-    "text": "2-قەدەم: ئاگېنتنىڭ مېڭىسىنى يېزىش",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "ئاگېنت بىر سىنىپ. ئۇنىڭدا ئۈچ نەرسە بار: workspace (ھۆججەت سىستېمىسى)، getModel (قايسى مودېل)، ۋە getSystemPrompt (ئاگېنتنىڭ ۋەزىپىسى). تۆۋەندىكى مىسالدا خاتالىق دوكلاتلىرىنى رەتلەيدىغان (bug triage) ئاگېنت Workers AI ئارقىلىق مودېل ئىشلىتىدۇ."
-  },
-  {
-    "type": "code",
-    "text": "import { Think } from \"@cloudflare/think\";\nimport { Workspace } from \"@cloudflare/computer\";\nimport { createWorkersAI } from \"workers-ai-provider\";\n\nexport class Agent extends Think {\n  override workspaceBash = false;\n\n  override workspace = new Workspace({\n    storage: this.ctx.storage,\n    useThink: true,\n  });\n\n  override getModel() {\n    return createWorkersAI({ binding: this.env.AI })(\"@cf/zai-org/glm-5.2\");\n  }\n\n  override getSystemPrompt() {\n    return `You are a bug triage agent.\nUse the project in /workspace/repo to reproduce the bug, inspect the\ncode, make a focused fix when it is safe, and run verification.`;\n  }\n}"
-  },
-  {
-    "type": "paragraph",
-    "text": "كۆرسەتمىنى ئېنىق يېزىڭ: ئاگېنت نېمە قىلىدۇ، قەيەردە ئىشلەيدۇ، ئاخىرىدا نېمىنى دوكلات قىلىدۇ. ئەسلى مىسالدا ئاگېنتتىن نېمىنى ئۆزگەرتكەنلىكى، قايسى بۇيرۇقلارنى ئىجرا قىلغانلىقى ۋە تەكشۈرۈشنىڭ ئۆتكەن-ئۆتمىگەنلىكىنى يېزىش تەلەپ قىلىنىدۇ."
-  },
-  {
-    "type": "heading",
-    "text": "3-قەدەم: قول قوشۇش — ئىجرا مۇھىتى",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "بىر ئاددىي ئىش (ھۆججەت ئۆزگەرتىش، سانلىق مەلۇمات بىر تەرەپ قىلىش، git) isolate ئىچىدە ئىجرا بولالايدۇ. Linux، npm ياكى native پروگرامما كېرەك بولسا container ئىشلىتىلىدۇ. ئىككىلىسى ئوخشاش ھۆججەتلەر ئۈستىدە ئىشلەيدۇ. Container قوشۇش مۇنداق:"
-  },
-  {
-    "type": "code",
-    "text": "import { Workspace, WorkspaceProxy } from \"@cloudflare/computer\";\nimport {\n  CloudflareContainerBackend,\n  withWorkspaceContainer,\n} from \"@cloudflare/computer/backends/container\";\n\nexport { WorkspaceProxy };\n\nexport class Agent extends withWorkspaceContainer(Think) {\n  override workspace = new Workspace({\n    storage: this.ctx.storage,\n    useThink: true,\n    backends: [\n      new CloudflareContainerBackend({\n        container: () => this,\n        workspace: { binding: \"Agent\", id: this.ctx.id.toString() },\n      }),\n    ],\n  });\n}"
-  },
-  {
-    "type": "heading",
-    "text": "4-قەدەم: قوراللارنى بېرىش",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "createAITools ئاگېنتقا ئەڭ كۆپ ئىشلىتىلىدىغان قوراللارنى بېرىدۇ: read، write، edit، ls ۋە exec. exec قورالى backend پارامېتىرى ئارقىلىق isolate ياكى container نى تاللايدۇ. قورال چۈشەندۈرۈشى ئاگېنتنى توغرا تاللاشقا يېتەكلەيدۇ. ئۇنىڭ يېنىغا ئۆز مەھسۇلاتىڭىزغا خاس قورال قوشالايسىز، مەسىلەن GitHub مەسىلىسىگە جاۋاب يازىدىغان replyToIssue."
-  },
-  {
-    "type": "code",
-    "text": "import { createAITools } from \"@cloudflare/computer/tools\";\n\noverride getTools() {\n  return {\n    ...createAITools({\n      workspace: this.workspace,\n      shell: {\n        defaultBackend: \"container\",\n        backends: {\n          container: {\n            description: \"Full Linux userland: npm, node, test runners. \" +\n              \"Use it when a task needs more than file manipulation.\",\n          },\n        },\n      },\n    }),\n    replyToIssue,\n  };\n}"
-  },
-  {
-    "type": "paragraph",
-    "text": "Cloudflare نىڭ سىنىقىدا ئالدىنقى قاتاردىكى مودېللار توغرا مۇھىتنى ياخشى تاللايدىكەن ۋە container نى پەقەت لازىم بولغاندا ئىشلىتىدىكەن."
-  },
-  {
-    "type": "heading",
-    "text": "5-قەدەم: مۇھىتنى تەييارلاپ ۋەزىپە بېرىش",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "Workspace API نى ئاگېنتتىن بۇرۇن بىۋاسىتە ئىشلىتىپ مۇھىت تەييارلىيالايسىز: مۇندەرىجە قۇرۇش، دوكلات ھۆججىتى يېزىش، ئامبارنى clone قىلىش. ئاندىن ئاگېنتقا ۋەزىپە ئۇچۇرى ئەۋەتىسىز."
-  },
-  {
-    "type": "code",
-    "text": "async startTriage(report) {\n  await this.workspace.fs.mkdir(\"/workspace\", { recursive: true });\n  await this.workspace.fs.writeFile(\n    \"/workspace/BUG_REPORT.md\",\n    `# ${report.title}\\n\\n${report.body}\\n`,\n  );\n  await this.workspace.git.clone({ url: report.repoUrl, dir: \"/workspace/repo\" });\n\n  return this.submitMessages([{\n    id: crypto.randomUUID(),\n    role: \"user\",\n    parts: [{ type: \"text\", text: `Triage this bug: ${report.title}` }],\n  }]);\n}"
-  },
-  {
-    "type": "heading",
-    "text": "بىخەتەرلىك ۋە كونترول",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "ئاگېنتقا كومپيۇتېر بېرىش كۈچلۈك، شۇنداقلا خەتەرلىك. @cloudflare/computer دىكى بارلىق مەشغۇلاتلار تىزگىنلىنىدۇ، خاتىرىلىنىدۇ ۋە كۆزىتىلىدۇ (gated, audited, observed). شۇڭا ئاگېنتنىڭ نېمىنى ئۆزگەرتەلەيدىغانلىقىنى چەكلىيەلەيسىز ۋە ئۇنىڭ نېمە قىلغانلىقىنىڭ ئېنىق ئىزىنى كۆرەلەيسىز."
-  },
-  {
-    "type": "list-item",
-    "text": "ئاگېنتقا پەقەت ۋەزىپىگە كېرەكلىك ھۆججەت ۋە قوراللارنى بېرىڭ."
-  },
-  {
-    "type": "list-item",
-    "text": "ئاخىرقى جاۋابتا ئۆزگەرتىش ۋە ئىجرا قىلىنغان بۇيرۇقلارنى دوكلات قىلدۇرۇڭ."
-  },
-  {
-    "type": "list-item",
-    "text": "ئېغىر container نى ئاخىرقى تاللاش قىلىڭ؛ كۆپىنچە ئىش isolate دا تېز ۋە ئەرزان پۈتىدۇ."
-  },
-  {
-    "type": "heading",
-    "text": "ئېسىڭىزدە بولسۇن",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "@cloudflare/computer ھازىر دەسلەپكى نۇسخا، API ئۆزگىرىشى مۇمكىن (مىسال كودتىكى useThink تاللانمىسى يېقىندا كېرەك بولماسلىقى مۇمكىن دېيىلگەن). Cloudflare نىڭ نىشانى: ئاگېنت ئىشىنىڭ 10% تىن ئازىدا container ئىشلىتىلسۇن، قالغىنى isolate دا پۈتسۇن. ئىشلىتىشتىن بۇرۇن رەسمىي ھۆججەت ۋە ئامباردىكى قەدەممۇقەدەم دەرسلىكنى كۆرۈڭ."
-  },
-  {
-    "type": "link",
-    "text": "مەنبە: Cloudflare Blog — Your agent needs a computer, not a container",
-    "href": "https://blog.cloudflare.com/cloudflare-computer/"
-  },
-  {
-    "type": "link",
-    "text": "AI ئاگېنتلىرى نېمە",
-    "href": "/articles/ai-agents"
-  },
-  {
-    "type": "link",
-    "text": "MCP — Model Context Protocol",
-    "href": "/articles/mcp-model-context-protocol"
-  }
-],
+    },
+    {
+      "type": "heading",
+      "text": "1-قەدەم: كۇتۇپخانىنى ئورنىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "@cloudflare/computer نى npm ئارقىلىق ئورنىتىسىز. ئۇنى ھەرقانداق Durable Object ئۈستىدە قۇرۇپ، مەۋھۇم ھۆججەت سىستېمىسى ۋە ئىجرا مۇھىتى ئالالايسىز."
+    },
+    {
+      "type": "code",
+      "text": "npm install @cloudflare/computer"
+    },
+    {
+      "type": "heading",
+      "text": "2-قەدەم: ئاگېنتنىڭ مېڭىسىنى يېزىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاگېنت بىر سىنىپ. ئۇنىڭدا ئۈچ نەرسە بار: workspace (ھۆججەت سىستېمىسى)، getModel (قايسى مودېل)، ۋە getSystemPrompt (ئاگېنتنىڭ ۋەزىپىسى). تۆۋەندىكى مىسالدا خاتالىق دوكلاتلىرىنى رەتلەيدىغان (bug triage) ئاگېنت Workers AI ئارقىلىق مودېل ئىشلىتىدۇ."
+    },
+    {
+      "type": "code",
+      "text": "import { Think } from \"@cloudflare/think\";\nimport { Workspace } from \"@cloudflare/computer\";\nimport { createGitClient } from \"@cloudflare/computer/git\";\nimport { createWorkersAI } from \"workers-ai-provider\";\n\nclass AgentBase extends Think<Env> {}\n\nexport class Agent extends AgentBase {\n  override maxSteps = 20;\n\n  override workspace = new Workspace({\n    storage: this.ctx.storage,\n    git: createGitClient(),\n  });\n\n  override getModel() {\n    return createWorkersAI({ binding: this.env.AI })(\"@cf/zai-org/glm-5.2\");\n  }\n\n  override getSystemPrompt() {\n    return `You are a bug triage agent.\nUse the project in /workspace/repo to reproduce the bug, inspect the\ncode, make a focused fix when it is safe, and run verification.`;\n  }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "كۆرسەتمىنى ئېنىق يېزىڭ: ئاگېنت نېمە قىلىدۇ، قەيەردە ئىشلەيدۇ، ئاخىرىدا نېمىنى دوكلات قىلىدۇ. ئەسلى مىسالدا ئاگېنتتىن نېمىنى ئۆزگەرتكەنلىكى، قايسى بۇيرۇقلارنى ئىجرا قىلغانلىقى ۋە تەكشۈرۈشنىڭ ئۆتكەن-ئۆتمىگەنلىكىنى يېزىش تەلەپ قىلىنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "3-قەدەم: قول قوشۇش — ئىجرا مۇھىتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىر ئاددىي ئىش (ھۆججەت ئۆزگەرتىش، سانلىق مەلۇمات بىر تەرەپ قىلىش، git) isolate ئىچىدە ئىجرا بولالايدۇ. Linux، npm ياكى native پروگرامما كېرەك بولسا container ئىشلىتىلىدۇ. ئىككىلىسى ئوخشاش ھۆججەتلەر ئۈستىدە ئىشلەيدۇ. Container قوشۇش مۇنداق:"
+    },
+    {
+      "type": "code",
+      "text": "import { Workspace, WorkspaceProxy, WorkspaceServiceProxy } from \"@cloudflare/computer\";\nimport { ContainerBackend, withWorkspaceContainer } from \"@cloudflare/computer/backends/container\";\nimport { WorkerShellBackend } from \"@cloudflare/computer/backends/worker-shell\";\n\nexport { WorkspaceProxy, WorkspaceServiceProxy };\n\nconst ref = (ctx: DurableObjectState) => ({ binding: \"Agent\", id: ctx.id.toString() });\n\nexport class Agent extends withWorkspaceContainer(AgentBase) {\n  readonly #container = new ContainerBackend({\n    id: \"container\",\n    container: () => this,\n    workspace: ref(this.ctx),\n    egress: { mode: \"direct\" },\n    instance: \"standard-2\",\n  });\n\n  override workspace = new Workspace({\n    storage: this.ctx.storage,\n    backends: [\n      // بىرىنچىسى default: تېز just-bash shell (isolate)\n      new WorkerShellBackend({ id: \"shell\", loader: this.env.LOADER, workspace: ref(this.ctx), ctx: this.ctx }),\n      // تولۇق Linux: npm، node، test runner\n      this.#container,\n    ],\n  });\n\n  override async fetch(request: Request) {\n    if (new URL(request.url).pathname === \"/api\") return this.#container.handleFetch(request);\n    return super.fetch(request);\n  }\n}"
+    },
+    {
+      "type": "heading",
+      "text": "4-قەدەم: قوراللارنى بېرىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Think ئاگېنتى workspace قوراللىرىنى (read، write، edit، ls، find، grep، exec) ئۆزى قوشىدۇ. Think ئىشلەتمەي ئۆز loop ىڭىزنى يازسىڭىز، AI SDK ئۈچۈن createAITools نى ئىشلىتىسىز؛ exec قورالىدا قايسى backend نى ئىشلىتىشنى مودېل ئۆزى تاللايدۇ."
+    },
+    {
+      "type": "code",
+      "text": "import { createAITools } from \"@cloudflare/computer/tools/ai-sdk\";\n\nconst tools = createAITools({\n  workspace,\n  read: { maxBytes: 32 * 1024, maxLines: 800 },\n  exec: {\n    shell: { description: \"Try this first.\" },\n    container: { description: \"Full Linux userland: npm, node, test runners.\" },\n  },\n});"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare نىڭ سىنىقىدا ئالدىنقى قاتاردىكى مودېللار توغرا مۇھىتنى ياخشى تاللايدىكەن ۋە container نى پەقەت لازىم بولغاندا ئىشلىتىدىكەن."
+    },
+    {
+      "type": "heading",
+      "text": "5-قەدەم: مۇھىتنى تەييارلاپ ۋەزىپە بېرىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Workspace API نى ئاگېنتتىن بۇرۇن بىۋاسىتە ئىشلىتىپ مۇھىت تەييارلىيالايسىز: مۇندەرىجە قۇرۇش، دوكلات ھۆججىتى يېزىش، ئامبارنى clone قىلىش. ئاندىن ئاگېنتقا ۋەزىپە ئۇچۇرى ئەۋەتىسىز."
+    },
+    {
+      "type": "code",
+      "text": "async startTriage(report) {\n  await this.workspace.fs.mkdir(\"/workspace\", { recursive: true });\n  await this.workspace.fs.writeFile(\n    \"/workspace/BUG_REPORT.md\",\n    `# ${report.title}\\n\\n${report.body}\\n`,\n  );\n  // git: new Workspace({ git: createGitClient() }) بىلەن قوزغىتىلىدۇ\n  await this.workspace.git.clone({ url: report.repoUrl, dir: \"/workspace/repo\" });\n\n  return this.submitMessages([{\n    id: crypto.randomUUID(),\n    role: \"user\",\n    parts: [{ type: \"text\", text: `Triage this bug: ${report.title}` }],\n  }]);\n}"
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەرلىك ۋە كونترول",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاگېنتقا كومپيۇتېر بېرىش كۈچلۈك، شۇنداقلا خەتەرلىك. @cloudflare/computer دىكى بارلىق مەشغۇلاتلار تىزگىنلىنىدۇ، خاتىرىلىنىدۇ ۋە كۆزىتىلىدۇ (gated, audited, observed). شۇڭا ئاگېنتنىڭ نېمىنى ئۆزگەرتەلەيدىغانلىقىنى چەكلىيەلەيسىز ۋە ئۇنىڭ نېمە قىلغانلىقىنىڭ ئېنىق ئىزىنى كۆرەلەيسىز."
+    },
+    {
+      "type": "list-item",
+      "text": "ئاگېنتقا پەقەت ۋەزىپىگە كېرەكلىك ھۆججەت ۋە قوراللارنى بېرىڭ."
+    },
+    {
+      "type": "list-item",
+      "text": "ئاخىرقى جاۋابتا ئۆزگەرتىش ۋە ئىجرا قىلىنغان بۇيرۇقلارنى دوكلات قىلدۇرۇڭ."
+    },
+    {
+      "type": "list-item",
+      "text": "ئېغىر container نى ئاخىرقى تاللاش قىلىڭ؛ كۆپىنچە ئىش isolate دا تېز ۋە ئەرزان پۈتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئېسىڭىزدە بولسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "@cloudflare/computer نىڭ ئاساسىي قىسمى (Workspace، ھۆججەت سىستېمىسى، قوراللار، git) 0.7.0 دە Stable بولدى؛ container ۋە worker-shell backend لىرى Experimental، API ئۆزگىرىشى مۇمكىن. ئاگۇستتىكى early preview دىكى useThink تاللانمىسى ئەمدى ئىشلىتىلمەيدۇ. Cloudflare نىڭ نىشانى: ئاگېنت ئىشىنىڭ 10% تىن ئازىدا container ئىشلىتىلسۇن، قالغىنى isolate دا پۈتسۇن. ئىشلىتىشتىن بۇرۇن رەسمىي README ۋە examples نى كۆرۈڭ."
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Cloudflare Blog — Your agent needs a computer, not a container",
+      "href": "https://blog.cloudflare.com/cloudflare-computer/"
+    },
+    {
+      "type": "link",
+      "text": "@cloudflare/computer — GitHub (README ۋە examples)",
+      "href": "https://github.com/cloudflare/computer"
+    },
+    {
+      "type": "link",
+      "text": "AI ئاگېنتلىرى نېمە",
+      "href": "/articles/ai-agents"
+    },
+    {
+      "type": "link",
+      "text": "MCP — Model Context Protocol",
+      "href": "/articles/mcp-model-context-protocol"
+    }
+  ],
   "context-window": [
-  {
-    "type": "paragraph",
-    "text": "ئۇزۇن بىر پاراڭدىن كېيىن مودېل باشتا ئېيتقان گېپىڭىزنى «ئۇنتۇپ قالغاندەك» قىلامدۇ؟ ياكى ئۇزۇن ھۆججەت بەرسىڭىز، ئوتتۇرىسىدىكى مۇھىم بىر جۈملىنى كۆرمەي قالامدۇ؟ بۇنىڭ سەۋەبى كۆپىنچە بىر ئۇقۇمغا باغلىق: context window (مەزمۇن كۆزنىكى)."
-  },
-  {
-    "type": "heading",
-    "text": "Context Window — AI نىڭ خىزمەت ئەستە ساقلىشى",
-    "level": 1
-  },
-  {
-    "type": "paragraph",
-    "text": "بۇ بەت context window نىڭ نېمە ئىكەنلىكىنى، ئۇنىڭغا نېمىلەرنىڭ كىرىدىغانلىقىنى، «چوڭ كۆزنەك ھەمىشە ياخشى ئەمەس» دېگەننىڭ مەنىسىنى ۋە ئۇنى ئەقىللىق ئىشلىتىشنىڭ ئەمەلىي ئۇسۇللىرىنى ئۇيغۇرچە چۈشەندۈرىدۇ."
-  },
-  {
-    "type": "image",
-    "src": "/articles/images/context-window-art.webp",
-    "alt": "ئۇزۇن بىر قاتار token تاختىسى: سول ئۇچىدا سىستېما كۆرسەتمىسى، ئوتتۇرىدا پاراڭ تارىخى ۋە ھۆججەتلەر، ئوڭ ئۇچىدا يېڭى سوئال. ئاستىدىكى U شەكىللىك ئەگرى سىزىق ئەستە ساقلاشنىڭ ئىككى ئۇچتا كۈچلۈك، ئوتتۇرىدا ئاجىز ئىكەنلىكىنى كۆرسىتىدۇ."
-  },
-  {
-    "type": "heading",
-    "text": "Context window نېمە؟",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "Anthropic نىڭ رەسمىي ھۆججىتىدە مۇنداق چۈشەندۈرۈلگەن: context window — تىل مودېلى جاۋاب ھاسىل قىلغاندا پايدىلىنالايدىغان بارلىق تېكىست، جۈملىدىن جاۋابنىڭ ئۆزىمۇ. بۇ مودېل تەربىيەلەنگەن غايەت زور سانلىق مەلۇماتتىن پەرقلىق؛ ئۇ مودېلنىڭ «خىزمەت ئەستە ساقلىشى» (working memory)."
-  },
-  {
-    "type": "paragraph",
-    "text": "سىغىم token بىلەن ئۆلچىنىدۇ. Token — مودېل تېكىستنى بۆلىدىغان كىچىك پارچە (بۇ ھەقتە «چوڭ تىل مودېلى قانداق جاۋاب بېرىدۇ» ماقالىسىنى كۆرۈڭ). ئۇيغۇرچە تېكىست كۆپىنچە ئىنگلىزچىدىن كۆپرەك token غا بۆلۈنىدۇ، شۇڭا ئوخشاش مەزمۇن كۆزنەكتىن تېخىمۇ كۆپ ئورۇن ئالىدۇ."
-  },
-  {
-    "type": "heading",
-    "text": "ئۇنىڭغا نېمىلەر كىرىدۇ؟",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "پەقەت سىز يازغان سوئاللا ئەمەس. Anthropic ھۆججىتىگە كۆرە، تەلەپتىكى ھەممە نەرسە ھېسابقا كىرىدۇ:"
-  },
-  {
-    "type": "list-item",
-    "text": "سىستېما كۆرسەتمىسى (system prompt)"
-  },
-  {
-    "type": "list-item",
-    "text": "پۈتۈن پاراڭ تارىخى — ھەر بىر سوئال ۋە ھەر بىر جاۋاب"
-  },
-  {
-    "type": "list-item",
-    "text": "يوللانغان ھۆججەت، رەسىم ۋە قورال نەتىجىلىرى (tool results)"
-  },
-  {
-    "type": "list-item",
-    "text": "قورال تەرىپلىرى (tool definitions)"
-  },
-  {
-    "type": "list-item",
-    "text": "مودېلنىڭ يېڭى جاۋابى، ئويلىنىش (thinking) token لىرىمۇ قوشۇلۇپ"
-  },
-  {
-    "type": "paragraph",
-    "text": "API دا ھەر بىر نۆۋەتتە ئالدىنقى پاراڭ تولۇق ساقلىنىپ، كۆزنەك تەدرىجىي تولىدۇ. claude.ai غا ئوخشاش چات كۆرۈنمىلىرى بولسا كونا قىسىمنى «ئاۋۋال كىرگەن ئاۋۋال چىقىدۇ» ئۇسۇلىدا باشقۇرۇشى مۇمكىن — شۇڭا ئۇزۇن پاراڭدا باشتىكى گەپ ھەقىقەتەن كۆزنەكتىن چىقىپ كېتىشى مۇمكىن."
-  },
-  {
-    "type": "heading",
-    "text": "قانچىلىك چوڭ؟",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "2023-يىلىدىكى «Lost in the Middle» تەتقىقاتىدا تىلغا ئېلىنىشىچە، Transformer مودېللىرى بۇرۇن كۆپىنچە 512–2048 token لىق كىچىك كۆزنەك بىلەن تەربىيەلەنگەن، كېيىن 4K، 32K ھەتتا 100K غا يەتكەن. ھازىر Anthropic ھۆججىتىدە كۆرسىتىلىشىچە، Claude نىڭ يېڭى مودېللىرىدا 1 مىليون token لىق كۆزنەك بار، بىر قېتىمدا 128K غىچە چىقىش token ى ھاسىل قىلالايدۇ؛ بەزى كونا مودېللاردا 200K. (بۇ سانلار تېز ئۆزگىرىدۇ؛ ئىشلىتىشتىن بۇرۇن رەسمىي بەتنى تەكشۈرۈڭ.)"
-  },
-  {
-    "type": "paragraph",
-    "text": "كۆزنەك تولسا نېمە بولىدۇ؟ Anthropic API دا كىرگۈزۈشنىڭ ئۆزى كۆزنەكتىن ئېشىپ كەتسە، «prompt is too long» دېگەن خاتالىق قايتىدۇ. جاۋاب يېزىش جەريانىدا چەككە يەتسە، يېڭى مودېللاردا جاۋاب شۇ يەردە توختايدۇ."
-  },
-  {
-    "type": "heading",
-    "text": "چوڭ كۆزنەك ≠ ياخشى ئەستە ساقلاش",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "بۇ ماقالىنىڭ ئەڭ مۇھىم نۇقتىسى شۇ. Stanford قاتارلىق تەتقىقاتچىلار (Liu قاتارلىقلار، 2023) «Lost in the Middle» ماقالىسىدە، جاۋاب بار ھۆججەتنى كۆزنەكنىڭ باشقا، ئوتتۇرىغا ياكى ئاخىرىغا قويۇپ سىنىغان. نەتىجە U شەكىللىك ئەگرى سىزىق بولغان: مۇھىم ئۇچۇر ئەڭ باشتا ياكى ئەڭ ئاخىردا بولغاندا ئۈنۈم ئەڭ يۇقىرى، ئوتتۇرىدا بولغاندا كۆرۈنەرلىك تۆۋەنلىگەن."
-  },
-  {
-    "type": "paragraph",
-    "text": "مىسال: GPT-3.5-Turbo دا 20 ھۆججەتلىك سىناقتا، جاۋاب ھۆججىتى بىرىنچى ئورۇندا بولغاندا توغرىلىق 75.8%، ئوتتۇرىدا (10-ئورۇن) بولغاندا 53.8% گە چۈشكەن — بۇ ھەتتا ھېچقانداق ھۆججەت بەرمىگەندىكى 56.1% تىنمۇ تۆۋەن. يەنە: كۆزنىكى چوڭايتىلغان نۇسخىلار (مەسىلەن 16K) ئوخشاش ئۇزۇنلۇقتىكى تېكىستتە ئەسلى نۇسخىدىن ياخشى ئىشلىمىگەن."
-  },
-  {
-    "type": "paragraph",
-    "text": "Anthropic بۇ ھادىسىنى context rot (مەزمۇن چىرىشى) دەپ ئاتايدۇ: token سانى كۆپەيگەنسېرى توغرىلىق ۋە ئەسلەش ئاجىزلايدۇ. ئۇلارنىڭ «Effective context engineering» ماقالىسىدە، مودېلنىڭ چەكلىك «دىققەت بۇيۇجېتى» بارلىقى، ھەر يېڭى token ئۇنى ئازراق سەرپ قىلىدىغانلىقى، بۇ ھادىسىنىڭ بارلىق مودېللاردا كۆرۈلىدىغانلىقى يېزىلغان."
-  },
-  {
-    "type": "heading",
-    "text": "ئەمەلىي مەسلىھەتلەر",
-    "level": 2
-  },
-  {
-    "type": "list-item",
-    "text": "مۇھىم كۆرسەتمە ۋە سوئالنى باشقا ياكى ئاخىرغا قويۇڭ؛ ئوتتۇرىغا كۆمۈۋەتمەڭ. ئۇزۇن ھۆججەتتىن كېيىن سوئالنى قايتا يېزىش ياردەم بېرىدۇ."
-  },
-  {
-    "type": "list-item",
-    "text": "ھەممىنى تاشلىماڭ. RAG قىلغاندا 50 ھۆججەت ئەمەس، ئەڭ مۇناسىۋەتلىك ئازراقىنى بېرىڭ — تەتقىقاتتا 20 دىن 50 گە كۆپەيتىش توغرىلىقنى پەقەت ~1–1.5% ئاشۇرغان، لېكىن تەننەرخ ۋە كېچىكىش ئاشقان."
-  },
-  {
-    "type": "list-item",
-    "text": "پاراڭ ئۇزۇن بولسا، خۇلاسە قىلىپ يېڭى پاراڭ باشلاڭ. Anthropic بۇنى compaction (ئىخچاملاش) دەيدۇ: تولۇشقا يېقىن پاراڭنى خۇلاسىلەپ، يېڭى كۆزنەكنى شۇ خۇلاسە بىلەن باشلاش."
-  },
-  {
-    "type": "list-item",
-    "text": "ئاگېنتلاردا ئۇچۇرنى كۆزنەك سىرتىدا ساقلاڭ: خاتىرە ھۆججىتى (مەسىلەن NOTES.md)، ۋە لازىم بولغاندا ھۆججەتنى ئاندىن ئوقۇش (just-in-time)."
-  },
-  {
-    "type": "list-item",
-    "text": "كىچىك، تازا ۋەزىپىلەرنى تارماق ئاگېنتلارغا بېرىڭ؛ ئۇلار پەقەت قىسقا خۇلاسە قايتۇرسۇن."
-  },
-  {
-    "type": "paragraph",
-    "text": "Anthropic نىڭ يىغىنچاقلىشىچە، ياخشى context engineering — «مەقسەتلىك نەتىجىنىڭ ئېھتىماللىقىنى ئەڭ يۇقىرى قىلىدىغان، ئەڭ كىچىك، ئەڭ مەنىلىك token توپلىمىنى تېپىش»."
-  },
-  {
-    "type": "heading",
-    "text": "قىسقا مىسال تەلەپ",
-    "level": 2
-  },
-  {
-    "type": "code",
-    "text": "<document>\n... ئۇزۇن ھۆججەت ...\n</document>\n\nۋەزىپە: يۇقىرىدىكى ھۆججەتتىن پەقەت ئۈچ نەرسىنى تېپىڭ:\nۋاقىت، ئورۇن، مەسئۇل ئادەم.\nجاۋابنى ئۇيغۇرچە، ئۈچ قۇر قىلىپ يېزىڭ. ھۆججەتتە يوق بولسا «يوق» دەڭ."
-  },
-  {
-    "type": "paragraph",
-    "text": "بۇ يەردە ۋەزىپە ئۇزۇن ھۆججەتتىن كېيىن — ئاخىرىدا تۇرىدۇ، شۇڭا مودېل ئۇنى ئېنىق كۆرىدۇ."
-  },
-  {
-    "type": "heading",
-    "text": "ئېسىڭىزدە بولسۇن",
-    "level": 2
-  },
-  {
-    "type": "paragraph",
-    "text": "Context window — مودېلنىڭ بىر قېتىمدا كۆرەلەيدىغان خىزمەت ئەستە ساقلىشى. ئۇ چەكلىك، ئۇنىڭغا ھەممە نەرسە كىرىدۇ، چوڭ بولغىنى بىلەن ھەممىنى ئوخشاش ياخشى ئەسلىمەيدۇ. مۇھىمنى باش-ئاخىرغا قويۇڭ، ئارتۇقنى كېسىڭ، ئۇزۇن ئىشتا خۇلاسە ۋە خاتىرە ئىشلىتىڭ."
-  },
-  {
-    "type": "link",
-    "text": "مەنبە: Anthropic — Context windows",
-    "href": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
-  },
-  {
-    "type": "link",
-    "text": "مەنبە: Anthropic — Effective context engineering for AI agents",
-    "href": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
-  },
-  {
-    "type": "link",
-    "text": "مەنبە: Liu et al. — Lost in the Middle (arXiv:2307.03172)",
-    "href": "https://arxiv.org/abs/2307.03172"
-  },
-  {
-    "type": "link",
-    "text": "چوڭ تىل مودېلى قانداق جاۋاب بېرىدۇ",
-    "href": "/articles/how-a-language-model-answers"
-  },
-  {
-    "type": "link",
-    "text": "ئويلىنىش مودېللىرى — Chain of Thought",
-    "href": "/articles/reasoning-models-chain-of-thought"
-  },
-  {
-    "type": "link",
-    "text": "Fine-tuning بىلەن RAG",
-    "href": "/articles/fine-tuning-vs-rag"
-  },
-  {
-    "type": "link",
-    "text": "ئۆز AI ئاگېنتىڭىزنى قانداق قۇرىسىز",
-    "href": "/articles/build-your-own-agent"
-  },
-  {
-    "type": "link",
-    "text": "Prompt Engineering",
-    "href": "/articles/prompt-engineering"
-  }
-],
+    {
+      "type": "paragraph",
+      "text": "ئۇزۇن بىر پاراڭدىن كېيىن مودېل باشتا ئېيتقان گېپىڭىزنى «ئۇنتۇپ قالغاندەك» قىلامدۇ؟ ياكى ئۇزۇن ھۆججەت بەرسىڭىز، ئوتتۇرىسىدىكى مۇھىم بىر جۈملىنى كۆرمەي قالامدۇ؟ بۇنىڭ سەۋەبى كۆپىنچە بىر ئۇقۇمغا باغلىق: context window (مەزمۇن كۆزنىكى)."
+    },
+    {
+      "type": "heading",
+      "text": "Context Window — AI نىڭ خىزمەت ئەستە ساقلىشى",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "بۇ بەت context window نىڭ نېمە ئىكەنلىكىنى، ئۇنىڭغا نېمىلەرنىڭ كىرىدىغانلىقىنى، «چوڭ كۆزنەك ھەمىشە ياخشى ئەمەس» دېگەننىڭ مەنىسىنى ۋە ئۇنى ئەقىللىق ئىشلىتىشنىڭ ئەمەلىي ئۇسۇللىرىنى ئۇيغۇرچە چۈشەندۈرىدۇ."
+    },
+    {
+      "type": "image",
+      "src": "/articles/images/context-window-art.webp",
+      "alt": "ئۇزۇن بىر قاتار token تاختىسى: سول ئۇچىدا سىستېما كۆرسەتمىسى، ئوتتۇرىدا پاراڭ تارىخى ۋە ھۆججەتلەر، ئوڭ ئۇچىدا يېڭى سوئال. ئاستىدىكى U شەكىللىك ئەگرى سىزىق ئەستە ساقلاشنىڭ ئىككى ئۇچتا كۈچلۈك، ئوتتۇرىدا ئاجىز ئىكەنلىكىنى كۆرسىتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Context window نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Anthropic نىڭ رەسمىي ھۆججىتىدە مۇنداق چۈشەندۈرۈلگەن: context window — تىل مودېلى جاۋاب ھاسىل قىلغاندا پايدىلىنالايدىغان بارلىق تېكىست، جۈملىدىن جاۋابنىڭ ئۆزىمۇ. بۇ مودېل تەربىيەلەنگەن غايەت زور سانلىق مەلۇماتتىن پەرقلىق؛ ئۇ مودېلنىڭ «خىزمەت ئەستە ساقلىشى» (working memory)."
+    },
+    {
+      "type": "paragraph",
+      "text": "سىغىم token بىلەن ئۆلچىنىدۇ. Token — مودېل تېكىستنى بۆلىدىغان كىچىك پارچە (بۇ ھەقتە «چوڭ تىل مودېلى قانداق جاۋاب بېرىدۇ» ماقالىسىنى كۆرۈڭ). ئۇيغۇرچە تېكىست كۆپىنچە ئىنگلىزچىدىن كۆپرەك token غا بۆلۈنىدۇ، شۇڭا ئوخشاش مەزمۇن كۆزنەكتىن تېخىمۇ كۆپ ئورۇن ئالىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئۇنىڭغا نېمىلەر كىرىدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "پەقەت سىز يازغان سوئاللا ئەمەس. Anthropic ھۆججىتىگە كۆرە، تەلەپتىكى ھەممە نەرسە ھېسابقا كىرىدۇ:"
+    },
+    {
+      "type": "list-item",
+      "text": "سىستېما كۆرسەتمىسى (system prompt)"
+    },
+    {
+      "type": "list-item",
+      "text": "پۈتۈن پاراڭ تارىخى — ھەر بىر سوئال ۋە ھەر بىر جاۋاب"
+    },
+    {
+      "type": "list-item",
+      "text": "يوللانغان ھۆججەت، رەسىم ۋە قورال نەتىجىلىرى (tool results)"
+    },
+    {
+      "type": "list-item",
+      "text": "قورال تەرىپلىرى (tool definitions)"
+    },
+    {
+      "type": "list-item",
+      "text": "مودېلنىڭ يېڭى جاۋابى، ئويلىنىش (thinking) token لىرىمۇ قوشۇلۇپ"
+    },
+    {
+      "type": "paragraph",
+      "text": "API دا ھەر بىر نۆۋەتتە ئالدىنقى پاراڭ تولۇق ساقلىنىپ، كۆزنەك تەدرىجىي تولىدۇ. claude.ai غا ئوخشاش چات كۆرۈنمىلىرى بولسا كونا قىسىمنى «ئاۋۋال كىرگەن ئاۋۋال چىقىدۇ» ئۇسۇلىدا باشقۇرۇشى مۇمكىن — شۇڭا ئۇزۇن پاراڭدا باشتىكى گەپ ھەقىقەتەن كۆزنەكتىن چىقىپ كېتىشى مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "قانچىلىك چوڭ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2023-يىلىدىكى «Lost in the Middle» تەتقىقاتىدا تىلغا ئېلىنىشىچە، Transformer مودېللىرى بۇرۇن كۆپىنچە 512–2048 token لىق كىچىك كۆزنەك بىلەن تەربىيەلەنگەن، كېيىن 4K، 32K ھەتتا 100K غا يەتكەن. ھازىر Anthropic ھۆججىتىدە كۆرسىتىلىشىچە، Claude نىڭ يېڭى مودېللىرىدا 1 مىليون token لىق كۆزنەك بار، بىر قېتىمدا 128K غىچە چىقىش token ى ھاسىل قىلالايدۇ؛ بەزى كونا مودېللاردا 200K. (2026-يىلى 24-ئۆكتەبىردە تەكشۈرۈلدى: Claude Fable 5.1، Opus 5.5، Sonnet 5.5 ۋە Haiku 5.5 نىڭ ھەممىسىدە 1M كىرگۈزۈش، 128K چىقىرىش.) (بۇ سانلار تېز ئۆزگىرىدۇ؛ ئىشلىتىشتىن بۇرۇن رەسمىي بەتنى تەكشۈرۈڭ.)"
+    },
+    {
+      "type": "paragraph",
+      "text": "كۆزنەك تولسا نېمە بولىدۇ؟ Anthropic API دا كىرگۈزۈشنىڭ ئۆزى كۆزنەكتىن ئېشىپ كەتسە، «prompt is too long» دېگەن خاتالىق قايتىدۇ. جاۋاب يېزىش جەريانىدا چەككە يەتسە، يېڭى مودېللاردا جاۋاب شۇ يەردە توختايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "چوڭ كۆزنەك ≠ ياخشى ئەستە ساقلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بۇ ماقالىنىڭ ئەڭ مۇھىم نۇقتىسى شۇ. Stanford قاتارلىق تەتقىقاتچىلار (Liu قاتارلىقلار، 2023) «Lost in the Middle» ماقالىسىدە، جاۋاب بار ھۆججەتنى كۆزنەكنىڭ باشقا، ئوتتۇرىغا ياكى ئاخىرىغا قويۇپ سىنىغان. نەتىجە U شەكىللىك ئەگرى سىزىق بولغان: مۇھىم ئۇچۇر ئەڭ باشتا ياكى ئەڭ ئاخىردا بولغاندا ئۈنۈم ئەڭ يۇقىرى، ئوتتۇرىدا بولغاندا كۆرۈنەرلىك تۆۋەنلىگەن."
+    },
+    {
+      "type": "paragraph",
+      "text": "مىسال: GPT-3.5-Turbo دا 20 ھۆججەتلىك سىناقتا، جاۋاب ھۆججىتى بىرىنچى ئورۇندا بولغاندا توغرىلىق 75.8%، ئوتتۇرىدا (10-ئورۇن) بولغاندا 53.8% گە چۈشكەن — بۇ ھەتتا ھېچقانداق ھۆججەت بەرمىگەندىكى 56.1% تىنمۇ تۆۋەن. يەنە: كۆزنىكى چوڭايتىلغان نۇسخىلار (مەسىلەن 16K) ئوخشاش ئۇزۇنلۇقتىكى تېكىستتە ئەسلى نۇسخىدىن ياخشى ئىشلىمىگەن."
+    },
+    {
+      "type": "paragraph",
+      "text": "Anthropic بۇ ھادىسىنى context rot (مەزمۇن چىرىشى) دەپ ئاتايدۇ: token سانى كۆپەيگەنسېرى توغرىلىق ۋە ئەسلەش ئاجىزلايدۇ. ئۇلارنىڭ «Effective context engineering» ماقالىسىدە، مودېلنىڭ چەكلىك «دىققەت بۇيۇجېتى» بارلىقى، ھەر يېڭى token ئۇنى ئازراق سەرپ قىلىدىغانلىقى، بۇ ھادىسىنىڭ بارلىق مودېللاردا كۆرۈلىدىغانلىقى يېزىلغان."
+    },
+    {
+      "type": "heading",
+      "text": "ئەمەلىي مەسلىھەتلەر",
+      "level": 2
+    },
+    {
+      "type": "list-item",
+      "text": "مۇھىم كۆرسەتمە ۋە سوئالنى باشقا ياكى ئاخىرغا قويۇڭ؛ ئوتتۇرىغا كۆمۈۋەتمەڭ. ئۇزۇن ھۆججەتتىن كېيىن سوئالنى قايتا يېزىش ياردەم بېرىدۇ."
+    },
+    {
+      "type": "list-item",
+      "text": "ھەممىنى تاشلىماڭ. RAG قىلغاندا 50 ھۆججەت ئەمەس، ئەڭ مۇناسىۋەتلىك ئازراقىنى بېرىڭ — تەتقىقاتتا 20 دىن 50 گە كۆپەيتىش توغرىلىقنى پەقەت ~1–1.5% ئاشۇرغان، لېكىن تەننەرخ ۋە كېچىكىش ئاشقان."
+    },
+    {
+      "type": "list-item",
+      "text": "پاراڭ ئۇزۇن بولسا، خۇلاسە قىلىپ يېڭى پاراڭ باشلاڭ. Anthropic بۇنى compaction (ئىخچاملاش) دەيدۇ: تولۇشقا يېقىن پاراڭنى خۇلاسىلەپ، يېڭى كۆزنەكنى شۇ خۇلاسە بىلەن باشلاش."
+    },
+    {
+      "type": "list-item",
+      "text": "ئاگېنتلاردا ئۇچۇرنى كۆزنەك سىرتىدا ساقلاڭ: خاتىرە ھۆججىتى (مەسىلەن NOTES.md)، ۋە لازىم بولغاندا ھۆججەتنى ئاندىن ئوقۇش (just-in-time)."
+    },
+    {
+      "type": "list-item",
+      "text": "كىچىك، تازا ۋەزىپىلەرنى تارماق ئاگېنتلارغا بېرىڭ؛ ئۇلار پەقەت قىسقا خۇلاسە قايتۇرسۇن."
+    },
+    {
+      "type": "paragraph",
+      "text": "Anthropic نىڭ يىغىنچاقلىشىچە، ياخشى context engineering — «مەقسەتلىك نەتىجىنىڭ ئېھتىماللىقىنى ئەڭ يۇقىرى قىلىدىغان، ئەڭ كىچىك، ئەڭ مەنىلىك token توپلىمىنى تېپىش»."
+    },
+    {
+      "type": "heading",
+      "text": "قىسقا مىسال تەلەپ",
+      "level": 2
+    },
+    {
+      "type": "code",
+      "text": "<document>\n... ئۇزۇن ھۆججەت ...\n</document>\n\nۋەزىپە: يۇقىرىدىكى ھۆججەتتىن پەقەت ئۈچ نەرسىنى تېپىڭ:\nۋاقىت، ئورۇن، مەسئۇل ئادەم.\nجاۋابنى ئۇيغۇرچە، ئۈچ قۇر قىلىپ يېزىڭ. ھۆججەتتە يوق بولسا «يوق» دەڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "بۇ يەردە ۋەزىپە ئۇزۇن ھۆججەتتىن كېيىن — ئاخىرىدا تۇرىدۇ، شۇڭا مودېل ئۇنى ئېنىق كۆرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئېسىڭىزدە بولسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Context window — مودېلنىڭ بىر قېتىمدا كۆرەلەيدىغان خىزمەت ئەستە ساقلىشى. ئۇ چەكلىك، ئۇنىڭغا ھەممە نەرسە كىرىدۇ، چوڭ بولغىنى بىلەن ھەممىنى ئوخشاش ياخشى ئەسلىمەيدۇ. مۇھىمنى باش-ئاخىرغا قويۇڭ، ئارتۇقنى كېسىڭ، ئۇزۇن ئىشتا خۇلاسە ۋە خاتىرە ئىشلىتىڭ."
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Anthropic — Context windows",
+      "href": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Anthropic — Effective context engineering for AI agents",
+      "href": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Liu et al. — Lost in the Middle (arXiv:2307.03172)",
+      "href": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+      "type": "link",
+      "text": "چوڭ تىل مودېلى قانداق جاۋاب بېرىدۇ",
+      "href": "/articles/how-a-language-model-answers"
+    },
+    {
+      "type": "link",
+      "text": "ئويلىنىش مودېللىرى — Chain of Thought",
+      "href": "/articles/reasoning-models-chain-of-thought"
+    },
+    {
+      "type": "link",
+      "text": "Fine-tuning بىلەن RAG",
+      "href": "/articles/fine-tuning-vs-rag"
+    },
+    {
+      "type": "link",
+      "text": "ئۆز AI ئاگېنتىڭىزنى قانداق قۇرىسىز",
+      "href": "/articles/build-your-own-agent"
+    },
+    {
+      "type": "link",
+      "text": "Prompt Engineering",
+      "href": "/articles/prompt-engineering"
+    }
+  ],
   "ai-hallucinations": [
   {
     "type": "paragraph",
