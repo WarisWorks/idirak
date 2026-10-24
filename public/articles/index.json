@@ -499,12 +499,13 @@
   {
     "id": "openai-chatgpt",
     "title": {
-      "uy": "OpenAI & ChatGPT — ئۇيغۇرچە تولۇق يىلنامە",
+      "uy": "OpenAI & ChatGPT — ئۇيغۇرچە تولۇق قوللانما",
       "en": "OpenAI & ChatGPT — Complete Guide"
     },
+    "showEnglishTitle": true,
     "description": {
-      "uy": "OpenAI شىركىتى ۋە ChatGPT سۈنئىي ئىدراك مودېلى ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to OpenAI and ChatGPT AI assistant"
+      "uy": "OpenAI ۋە ChatGPT: GPT-6 Astra، 6.1 Sol ۋە Luna، ChatGPT پىلانلىرى، Codex، dots، توختىتىلغان مودېللار ۋە Responses API كود مىساللىرى",
+      "en": "OpenAI and ChatGPT in October 2026: GPT-6 Astra, 6.1 Sol and Luna, ChatGPT plans, Codex, dots, retired models and Responses API code samples"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -513,7 +514,7 @@
     "icon": "brain",
     "logo": "/icons/openai.svg",
     "date": "2026-04",
-    "updatedAt": "2026-10-03",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/openai-chatgpt-art.webp"
   },
   {

@@ -400,5 +400,27 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
       "question": "Gemini 4 Argon نى ھەقسىز ئىشلەتكىلى بولامدۇ؟",
       "answer": "API نىڭ ھەقسىز قەۋىتىدە يوق. 2026-يىلى 30-نويابىرغىچە ھەر 1M token كىرگۈزۈش $2، چىقىرىش $10؛ ئاندىن $4 ۋە $20. Gemini ئەپىدە Google AI Pro ۋە Ultra ئابونتلىرى ئىشلىتەلەيدۇ."
     }
+  ],
+  "openai-chatgpt": [
+    {
+      "question": "ھازىر OpenAI نىڭ ئەڭ كۈچلۈك مودېلى قايسى؟",
+      "answer": "GPT-6 Astra (gpt-6-astra). OpenAI ئۇنى 2026-يىلى 3-سېنتەبىر ئېلان قىلدى. API باھاسى ھەر 1M token كىرگۈزۈش $10، چىقىرىش $50. ئۇنىڭغا يېقىن، لېكىن ئەرزانراق تاللاش — GPT-6.1 Sol ($2 / $10)."
+    },
+    {
+      "question": "ChatGPT نىڭ ھەقسىز نۇسخىسىدا قايسى مودېل ئىشلىتىلىدۇ؟",
+      "answer": "2026-يىلى 7-ئۆكتەبىردىن باشلاپ Free ۋە Go پىلانلىرىنىڭ Chat بۆلىكىدە GPT-6 Luna، Plus، Pro، Business ۋە Enterprise دا GPT-6 Sol ئىشلىتىلىدۇ."
+    },
+    {
+      "question": "كودىمدىكى gpt-4o ياكى o4-mini ھازىرمۇ ئىشلەمدۇ؟",
+      "answer": "o4-mini، o1، o3-mini، gpt-4-turbo ۋە gpt-3.5-turbo 2026-يىلى 23-ئۆكتەبىر توختىتىلدى. gpt-4o، gpt-4o-mini، gpt-4.1 ۋە gpt-4.1-mini 2027-يىلى 14-يانۋار توختىتىلىدۇ. يېڭى كودتا GPT-6 مودېللىرىنى ئىشلىتىڭ."
+    },
+    {
+      "question": "Sora نى ھازىرمۇ ئىشلەتكىلى بولامدۇ؟",
+      "answer": "ياق. Sora ئەپى ۋە تور بېتى 2026-يىلى 26-ئاپرېل، Sora 2 API ۋە Videos API 2026-يىلى 24-سېنتەبىر توختىتىلدى."
+    },
+    {
+      "question": "Assistants API نىڭ ئورنىغا نېمە ئىشلىتىمەن؟",
+      "answer": "Assistants API 2026-يىلى 26-ئاۋغۇست توختىتىلدى. ئورنىغا Responses API ۋە Conversations API نى، agent ئۈچۈن Agents SDK نى ئىشلىتىڭ."
+    }
   ]
 };

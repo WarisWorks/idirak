@@ -251,7 +251,7 @@
 - [Microsoft Azure — Complete Guide](https://www.idirak.com/articles/azure): Complete guide to Microsoft's Azure cloud platform
 - [Hugging Face — Complete Guide](https://www.idirak.com/articles/huggingface): Complete guide to the AI models and NLP tools platform
 - [Anthropic & Claude — Complete Guide](https://www.idirak.com/articles/anthropic-claude): Complete guide to Anthropic and Claude AI assistant
-- [OpenAI & ChatGPT — Complete Guide](https://www.idirak.com/articles/openai-chatgpt): Complete guide to OpenAI and ChatGPT AI assistant
+- [OpenAI & ChatGPT — Complete Guide](https://www.idirak.com/articles/openai-chatgpt): OpenAI and ChatGPT in October 2026: GPT-6 Astra, 6.1 Sol and Luna, ChatGPT plans, Codex, dots, retired models and Responses API code samples
 - [RAG & AI Algorithms — Complete Guide](https://www.idirak.com/articles/rag-ai-algorithms): Complete guide to RAG and AI algorithms
 - [LangChain — Complete Guide](https://www.idirak.com/articles/langchain): Complete guide to LangChain framework and LLM applications
 - [Ollama & Local LLM — Complete Guide](https://www.idirak.com/articles/ollama-local-llm): Complete guide to Ollama and running local AI models
