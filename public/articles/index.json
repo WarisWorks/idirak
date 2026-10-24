@@ -1253,5 +1253,37 @@
     ],
     "showEnglishTitle": true,
     "updatedAt": "2026-10-24"
+  },
+  {
+    "id": "ai-agents-compare",
+    "title": {
+      "uy": "AI Agent تاللاش: Muse، dots، Grok Bot ۋە Claude Duet",
+      "en": "Choosing an AI Agent: Muse, dots, Grok Bot and Claude Duet"
+    },
+    "description": {
+      "uy": "ئۆز كومپيۇتېرى بار تۆت agent نى سېلىشتۇرۇش: كىم ياسىغان، قانداق ئىشلىتىلىدۇ، باھاسى، رۇخسەت ۋە بىخەتەرلىك، ۋە سىزگە قايسىسى ماس",
+      "en": "Meta Muse, OpenAI dots, Grok Bot and Anthropic's Claude Duet compared: who makes them, access, pricing, how to hand off work safely, and which one fits you"
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-24",
+    "image": "/articles/images/ai-agents-compare-art.webp",
+    "keywords": [
+      "AI agent تاللاش",
+      "AI agent سېلىشتۇرۇش",
+      "Muse agent",
+      "OpenAI dots",
+      "Grok Bot",
+      "Claude Duet",
+      "choose an AI agent",
+      "Muse vs dots",
+      "Grok Bot vs Claude Duet",
+      "personal AI agent comparison"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   }
 ]

@@ -441,6 +441,13 @@ const articleThemes: Record<string, ArticleTheme> = {
     chipClass: "border-amber-300/20 bg-amber-300/10 text-amber-100",
     glow: "linear-gradient(135deg, rgba(251, 191, 36, 0.18), transparent 50%)",
   },
+  "ai-agents-compare": {
+    badgeClass: "border-sky-300/25 bg-sky-300/10 text-sky-100",
+    iconClass: "from-sky-300 to-violet-400",
+    lineClass: "from-sky-300 via-teal-300 to-violet-300",
+    chipClass: "border-sky-300/20 bg-sky-300/10 text-sky-100",
+    glow: "linear-gradient(135deg, rgba(125, 211, 252, 0.18), transparent 50%)",
+  },
   "how-a-language-model-answers": {
     badgeClass: "border-cyan-300/25 bg-cyan-300/10 text-cyan-100",
     iconClass: "from-cyan-300 to-amber-300",
