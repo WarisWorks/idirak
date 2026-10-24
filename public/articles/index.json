@@ -723,7 +723,8 @@
     "icon": "brain",
     "date": "2026-04",
     "image": "/articles/images/ai-agents-art.webp",
-    "updatedAt": "2026-10-03"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "vllm-high-speed-inference",
@@ -1020,7 +1021,9 @@
     },
     "icon": "shield",
     "date": "2026-06",
-    "image": "/articles/images/vpn-virtual-private-network-art.webp"
+    "image": "/articles/images/vpn-virtual-private-network-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "object-detection",
@@ -1120,7 +1123,9 @@
       "Uyghur ASR TTS"
     ],
     "date": "2026-09",
-    "image": "/articles/images/speech-ai-asr-tts-art.webp"
+    "image": "/articles/images/speech-ai-asr-tts-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "ocr-text-recognition",
@@ -1149,7 +1154,9 @@
       "extract Uyghur text"
     ],
     "date": "2026-09",
-    "image": "/articles/images/ocr-text-recognition-art.webp"
+    "image": "/articles/images/ocr-text-recognition-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "uyghur-nlp-low-resource",

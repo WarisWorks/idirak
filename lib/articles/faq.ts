@@ -477,6 +477,34 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
       "answer": "Production دا OpenAI ياكى Anthropic API نىڭ structured outputs (JSON Schema) ئىقتىدارىنى ئىشلىتىڭ؛ پەقەت prompt قا تايانماڭ."
     }
   ],
+  "ai-agents": [
+    {
+      "question": "AI Agent بىلەن chatbot نىڭ پەرقى نېمە؟",
+      "answer": "Chatbot پەقەت جاۋاب بېرىدۇ؛ agent نىشاننى پىلانلاپ، قورال ئىشلىتىپ، ھالەتنى ساقلاپ، ئىش قىلىدۇ ۋە لازىم بولسا ئادەمدىن رۇخسەت سورايدۇ."
+    },
+    {
+      "question": "OpenAI دا agent قۇرۇش ئۈچۈن قايسىدىن باشلاش كېرەك؟",
+      "answer": "OpenAI باشقۇرىدىغان ئۇزۇن ۋەزىپە ئۈچۈن Agents API، loop نى ئۆزىڭىز باشقۇرۇش ئۈچۈن Agents SDK، نۆلدىن قۇرۇش ئۈچۈن Responses API، چات كۆرۈنۈشى ئۈچۈن ChatKit."
+    },
+    {
+      "question": "Agent نى قانداق بىخەتەر قىلىمەن؟",
+      "answer": "ئەڭ ئاز قورال ۋە رۇخسەت بېرىڭ، send/delete قاتارلىق ھەرىكەتكە ئادەم رۇخسىتى قويۇڭ، step ۋە تەننەرخ چېكى بەلگىلەڭ، ھەممە قەدەمنى trace قىلىڭ."
+    }
+  ],
+  "vpn-virtual-private-network": [
+    {
+      "question": "VPN مېنى تولۇق نامسىز قىلامدۇ؟",
+      "answer": "ياق. VPN ISP دىن مەزمۇننى يوشۇرىدۇ ۋە IP نى ئالماشتۇرىدۇ، ئەمما VPN تەمىنلىگۈچى traffic نى كۆرەلەيدۇ، تور بېكەتلەر cookie ۋە ھېسابات ئارقىلىق سىزنى يەنىلا تونۇيالايدۇ."
+    },
+    {
+      "question": "قايسى VPN protocol نى ئىشلىتىش كېرەك؟",
+      "answer": "ئادەتتە WireGuard (تېز، زامانىۋى) ياكى OpenVPN. PPTP ۋە L2TP نى ئىشلەتمەڭ."
+    },
+    {
+      "question": "بەپۇل VPN ئىشلىتىشكە بولامدۇ؟",
+      "answer": "Proton VPN غا ئوخشاش رەسمىي no-logs سىياسىتى ۋە مۇستەقىل تەكشۈرۈشى بار بەپۇل پىلانلار بار؛ نامەلۇم بەپۇل VPN لار سانلىق مەلۇماتىڭىزنى سېتىشى مۇمكىن."
+    }
+  ],
   "perplexity-ai": [
     { question: "Perplexity نېمە؟", answer: "Perplexity — تورنى ھەقىقىي ۋاقىتتا ئىزدەپ، سوئالغا مەنبەلىك بىۋاسىتە جاۋاب بېرىدىغان AI ئىزدەش قورالى. 2022-يىلى قۇرۇلغان." },
     { question: "Perplexity نىڭ باھاسى قانچە؟", answer: "Free ھەقسىز. Pro ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17). Max ئايلىق $200 ياكى يىللىق $2,000. (2026-يىلى ئۆكتەبىر)" },

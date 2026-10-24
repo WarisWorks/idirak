@@ -9933,7 +9933,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-03. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
     },
     {
       "type": "heading",
@@ -9948,26 +9948,26 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "باشلاش نۇقتىسى"
         ],
         [
-          "باشقۇرۇلىدىغان ئۇزۇن ۋەزىپە ۋە ساقلىنىدىغان session",
+          "OpenAI باشقۇرىدىغان ئۇزۇن ۋەزىپە (Codex harness)، ساقلىنىدىغان session ۋە sandbox",
           "Agents API"
         ],
         [
-          "Loop، storage ۋە قوراللارنى ئۆز پروگراممىڭىزدا باشقۇرۇش",
+          "Loop، قورال، handoff ۋە state نى ئۆز پروگراممىڭىزدا باشقۇرۇش",
           "Agents SDK"
         ],
         [
-          "مودېل جاۋابى ۋە قورال ئىشلىتىشنى ئۆزىڭىز قۇرۇش",
+          "مودېل جاۋابى ۋە قورال ئىشلىتىشنى ئۆزىڭىز نۆلدىن قۇرۇش",
           "Responses API"
         ],
         [
-          "تەييار مەھسۇلاتتا داۋاملىق مەسئۇلىيەت بېرىش",
-          "dots"
+          "تور بېتىڭىزگە سىڭدۈرۈلگەن چات كۆرۈنۈشى",
+          "ChatKit"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "بۇلار مودېل نامى ئەمەس، ئىجرا مۇھىتى ياكى مەھسۇلات تاللىشى. ئىشلىتىدىغان مودېل، قورال رۇخسىتى، تەننەرخ چېكى ۋە تەكشۈرۈش باسقۇچىنى ئايرىم بەلگىلەڭ."
+      "text": "بۇلار مودېل نامى ئەمەس، ئىجرا مۇھىتى ياكى مەھسۇلات تاللىشى. ئىشلىتىدىغان مودېل، قورال رۇخسىتى، تەننەرخ چېكى ۋە تەكشۈرۈش باسقۇچىنى ئايرىم بەلگىلەڭ. (جەدۋەل OpenAI نىڭ Agents قوللانمىسىدىكى «Choose your starting point» قىسمىغا ئاساسەن 2026-10-24 دە يېڭىلاندى؛ ChatGPT ئىچىدىكى تەييار ئاگېنت مەھسۇلاتى ئۈچۈن dots ماقالىسىنى كۆرۈڭ.)"
     },
     {
       "type": "link",
@@ -10229,7 +10229,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Single Agent",
           "ticket triage، report draft",
-          "ساده، تېز",
+          "ئاددىي، تېز",
           "باشلاشقا ياخشى"
         ],
         [
@@ -10551,16 +10551,29 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "Agent = software system. ئۇنى prompt experiment دەپلا قارىماڭ. API، policy، state، approval، tracing ۋە evaluation نى software engineering سۈپىتىدە قۇرۇڭ."
     },
     {
-      "type": "paragraph",
-      "text": "// AIAgents_Guide v1.0 | idirak.com | 2026"
+      "type": "heading",
+      "text": "مەنبەلەر",
+      "level": 2
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن AI Agents ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "OpenAI — Agents (runtime تاللاش)",
+      "href": "https://developers.openai.com/api/docs/guides/agents"
     },
     {
-      "type": "paragraph",
-      "text": "Goal · Tools · Memory · Guardrails · Monitoring · Production"
+      "type": "link",
+      "text": "Anthropic — Building effective agents",
+      "href": "https://www.anthropic.com/research/building-effective-agents"
+    },
+    {
+      "type": "link",
+      "text": "MCP — Model Context Protocol",
+      "href": "/articles/mcp-model-context-protocol"
+    },
+    {
+      "type": "link",
+      "text": "ئۆز AI ئاگېنتىڭىزنى قۇرۇش",
+      "href": "/articles/build-your-own-agent"
     }
   ],
   "vllm-high-speed-inference": [
@@ -16843,7 +16856,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ھەممە data ڭىز AES-256 قاتارلىق كۈچلۈك شىفىرلاش بىلەن قوغدىلىدۇ. ھەتتا ISP مۇ سىزنىڭ نېمە قىلىۋاتقانلىقىڭىزنى بىلەلمەيدۇ."
+      "text": "ھەممە data ڭىز AES-256 ياكى ChaCha20 (WireGuard) قاتارلىق كۈچلۈك شىفىرلاش بىلەن قوغدىلىدۇ. ISP سىزنىڭ VPN غا ئۇلانغانلىقىڭىزنى كۆرەلەيدۇ، ئەمما تۇنېل ئىچىدىكى مەزمۇننى كۆرەلمەيدۇ. ئەمما VPN تەمىنلىگۈچىنىڭ ئۆزى traffic نى كۆرەلەيدۇ — شۇڭا ئىشەنچلىك تەمىنلىگۈچى تاللاش مۇھىم."
     },
     {
       "type": "paragraph",
@@ -16939,7 +16952,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "سىزنىڭ ھەممە تور traffic ىڭىز AES-256 قاتارلىق ئالگورىزىم بىلەن شىفىرلىنىپ، تۇنېل ئارقىلىق يوللىنىدۇ."
+      "text": "سىزنىڭ ھەممە تور traffic ىڭىز AES-256 ياكى ChaCha20 قاتارلىق ئالگورىزىم بىلەن شىفىرلىنىپ، تۇنېل ئارقىلىق يوللىنىدۇ."
     },
     {
       "type": "paragraph",
@@ -17237,53 +17250,39 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "rows": [
         [
           "VPN",
-          "No-logs",
-          "تېزلىك",
-          "server سانى",
-          "باھا (ئايلىق)",
-          "ئالاھىدىلىكى"
+          "No-logs سىياسىتى",
+          "ئالاھىدىلىكى (رەسمىي بەتتىن)"
         ],
         [
-          "ProtonVPN",
-          "ھەئە",
-          "تېز",
-          "1900+",
-          "$0-9.99",
-          "بەپۇل نۇسخا بار، ئوچۇق كود، Switzerland دا جايلاشقان"
+          "Proton VPN",
+          "ھەئە (مۇستەقىل تەكشۈرۈلگەن)",
+          "بەپۇل پىلانى بار، ئەپلىرى ئوچۇق كودلۇق، Switzerland دا"
         ],
         [
           "Mullvad VPN",
           "ھەئە",
-          "تېز",
-          "700+",
-          "€5",
-          "ئانونىم تۆلەش، ھېسابات نومۇرسىز، WireGuard"
+          "ئايلىق €5 بىرلا باھا؛ ئېلخەت سورىمايدۇ، پەقەت ھېسابات نومۇرى؛ WireGuard"
         ],
         [
           "NordVPN",
           "ھەئە",
-          "تېز",
-          "5500+",
-          "$3.99-12.99",
-          "double VPN، ئاۋارە قاتلامى، CyberSec"
+          "Double VPN (ئىككى server ئارقىلىق ئۆتكۈزۈش)"
         ],
         [
           "ExpressVPN",
           "ھەئە",
-          "تېز",
-          "3000+",
-          "$8.32-12.95",
-          "ئەڭ تېز، 94 دۆلەت، Lightway protocol"
+          "ئۆزى ياسىغان Lightway protocol"
         ],
         [
           "IVPN",
           "ھەئە",
-          "تېز",
-          "100+",
-          "$6-10",
-          "privacy غا ئالاھىدە دىققەت، WireGuard، multi-hop"
+          "Multi-hop، WireGuard، privacy غا ئالاھىدە دىققەت"
         ]
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "server سانى ۋە باھا دائىم ئۆزگىرىدۇ (ئېتىبار باھالارمۇ كۆپ)، شۇڭا بۇ جەدۋەلدىن چىقىرىۋېتىلدى؛ سېتىۋېلىشتىن بۇرۇن رەسمىي بەتنى كۆرۈڭ. Mullvad نىڭ €5 باھاسى 2026-10-24 دە mullvad.net دىن تەكشۈرۈلدى."
     },
     {
       "type": "heading",
@@ -17399,7 +17398,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "WireGuard VPN قۇرۇش (Ubuntu 22.04)",
+      "text": "WireGuard VPN قۇرۇش (Ubuntu 24.04 LTS)",
       "level": 3
     },
     {
@@ -17422,12 +17421,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "level": 2
     },
     {
-      "type": "paragraph",
-      "text": "ئىدراك — ئۇيغۇر سۈنئىي ئىدراك سۇپىسى"
+      "type": "heading",
+      "text": "مەنبەلەر",
+      "level": 2
     },
     {
-      "type": "paragraph",
-      "text": "2026 • VPN تېخنىكىسى ھەققىدە تولۇق ئۇيغۇرچە قوللانما"
+      "type": "link",
+      "text": "WireGuard — Protocol & Cryptography",
+      "href": "https://www.wireguard.com/protocol/"
+    },
+    {
+      "type": "link",
+      "text": "Mullvad — Pricing",
+      "href": "https://mullvad.net/en/pricing"
+    },
+    {
+      "type": "link",
+      "text": "Proton VPN — Free VPN",
+      "href": "https://protonvpn.com/free-vpn"
     }
   ],
   "object-detection": [
@@ -19352,7 +19363,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ھازىرقى سىستېمىلار بۇ تۆت باسقۇچنى ئايرىم ئەمەس، بىر Transformer مودېلىدا بىرلەشتۈرۈپ ئىشلەيدۇ. OpenAI نىڭ Whisper مودېلى ۋە Meta نىڭ wav2vec 2.0 مودېلى ئەڭ كۆپ ئىشلىتىلىدىغان ئوچۇق ئاساسلار."
+      "text": "ھازىرقى سىستېمىلار بۇ تۆت باسقۇچنى ئايرىم ئەمەس، بىر Transformer مودېلىدا بىرلەشتۈرۈپ ئىشلەيدۇ. OpenAI نىڭ Whisper مودېلى ۋە Meta نىڭ wav2vec 2.0 مودېلى ئەڭ كۆپ ئىشلىتىلىدىغان ئوچۇق ئاساسلار. دىققەت: Whisper نىڭ رەسمىي تىل تىزىملىكىدە ئۇيغۇرچە يوق؛ Meta نىڭ MMS (Massively Multilingual Speech) مودېللىرى بولسا ئۇيغۇرچىنى (uig-script_arabic) ASR ۋە TTS دا قوللايدۇ."
     },
     {
       "type": "heading",
@@ -19390,7 +19401,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "دىققەت: ئىنگلىزچىدە %5 WER «ياخشى» دەپ قارىلىدۇ. ئۇيغۇرچىدەك تۆۋەن مەنبەلىك تىللاردا بۇ سان تېخىمۇ يۇقىرى بولىدۇ، شۇڭا ئىنگلىزچە نەتىجىسى بىلەن بىۋاسىتە سېلىشتۇرۇش خاتا."
+      "text": "دىققەت: ئىنگلىزچە benchmark لاردىكى تۆۋەن WER نەتىجىسى ئۇيغۇرچىدەك تۆۋەن مەنبەلىك تىللارغا ئۆتمەيدۇ. ئوخشاش مودېلنىڭ WER ى تىلغا، شېۋىگە ۋە ئاۋاز سۈپىتىگە قاراپ زور پەرقلىنىدۇ، شۇڭا ئىنگلىزچە نەتىجىسى بىلەن بىۋاسىتە سېلىشتۇرۇش خاتا."
     },
     {
       "type": "heading",
@@ -19445,7 +19456,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "30-50 سائەتلىك سۈپەتلىك ئاۋاز + توغرا كۆچۈرۈلگەن تېكىست بولسا سەزگۈر ياخشىلىنىش كۆرۈنىدۇ."
+      "text": "سانلىق مەلۇماتنىڭ سۈپىتى مىقدارىدىن مۇھىم. wav2vec 2.0 ماقالىسىدە ئالدىن تەربىيەلەنگەن مودېل پەقەت 10 مىنۇتلۇق بەلگىلەنگەن ئىنگلىزچە ئاۋاز بىلەن LibriSpeech تا 4.8/8.2 WER گە يەتكەن؛ ئۇيغۇرچىدە نەتىجە باشقىچە بولىدۇ، ئەمما ئاز سانلىق مەلۇماتتىمۇ fine-tuning دىن پايدا ئالغىلى بولىدۇ."
     },
     {
       "type": "list-item",
@@ -19500,24 +19511,29 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "level": 2
     },
     {
-      "type": "list-item",
-      "text": "OpenAI Whisper — ئوچۇق كودلۇق كۆپ تىللىق ASR مودېلى: https://github.com/openai/whisper"
+      "type": "link",
+      "text": "OpenAI Whisper — ئوچۇق كودلۇق كۆپ تىللىق ASR مودېلى",
+      "href": "https://github.com/openai/whisper"
     },
     {
-      "type": "list-item",
-      "text": "Meta wav2vec 2.0 — ئاز بەلگىلەنگەن سانلىق مەلۇمات بىلەن ئۆگىنىدىغان ئاۋاز مودېلى"
+      "type": "link",
+      "text": "wav2vec 2.0 ماقالىسى (arXiv)",
+      "href": "https://arxiv.org/abs/2006.11477"
     },
     {
-      "type": "list-item",
-      "text": "Hugging Face — ئاۋاز مودېللىرى توپلىمى: https://huggingface.co/models"
+      "type": "link",
+      "text": "Meta MMS — ئۇيغۇرچىنى قوللايدىغان ASR مودېلى",
+      "href": "https://huggingface.co/facebook/mms-1b-all"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن ئاۋاز AI ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "Meta MMS-TTS — ئۇيغۇرچە (ئەرەب يېزىقى) TTS",
+      "href": "https://huggingface.co/facebook/mms-tts-uig-script_arabic"
     },
     {
-      "type": "paragraph",
-      "text": "ASR · TTS · Whisper · wav2vec · WER"
+      "type": "link",
+      "text": "Hugging Face — ئاۋاز مودېللىرى",
+      "href": "https://huggingface.co/models"
     }
   ],
   "ocr-text-recognition": [
@@ -19682,6 +19698,10 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
+      "text": "Tesseract نىڭ رەسمىي tessdata_best ئامبىرىدا ئۇيغۇرچە مودېل (uig) بار؛ tesseract scan.png out -l uig دەپ سىناپ باقسىڭىز بولىدۇ."
+    },
+    {
+      "type": "paragraph",
       "text": "سىناش ئۇسۇلى ئاددىي: PDF دىكى بىر جۈملىنى چاشقىنەك بىلەن تاللاپ بېقىڭ. تاللانسا — تېكىست بار؛ تاللانمىسا — رەسىم، OCR كېرەك."
     },
     {
@@ -19690,20 +19710,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "level": 2
     },
     {
-      "type": "list-item",
-      "text": "Tesseract OCR — ئەڭ كەڭ تارقالغان ئوچۇق كودلۇق OCR ماتورى: https://github.com/tesseract-ocr/tesseract"
+      "type": "link",
+      "text": "Tesseract OCR — ئەڭ كەڭ تارقالغان ئوچۇق كودلۇق OCR ماتورى (ئەڭ يېڭى نەشرى 5.5.3)",
+      "href": "https://github.com/tesseract-ocr/tesseract"
     },
     {
-      "type": "list-item",
-      "text": "Idirak — نەرسە بايقاش ۋە كومپيۇتېر كۆرۈشى ئاساسلىرى: https://www.idirak.com/articles/object-detection"
+      "type": "link",
+      "text": "Tesseract — ئۇيغۇرچە تىل مودېلى (uig.traineddata)",
+      "href": "https://github.com/tesseract-ocr/tessdata_best/blob/main/uig.traineddata"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن OCR ئۇيغۇرچە قوللانمىسى"
-    },
-    {
-      "type": "paragraph",
-      "text": "OCR · CER · Tesseract · ئەرەب يېزىقى"
+      "type": "link",
+      "text": "نەرسە بايقاش ۋە كومپيۇتېر كۆرۈشى ئاساسلىرى",
+      "href": "/articles/object-detection"
     }
   ],
   "uyghur-nlp-low-resource": [
