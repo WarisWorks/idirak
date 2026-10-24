@@ -7541,9 +7541,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "JSON",
           "API / App",
           "ماشىنا ئوقۇشىغا ئەڭ ياخشى",
-          "ئەڭ مۇستەھكەم"
+          "پەقەت prompt بىلەن بۇزۇلۇشى مۇمكىن — API نىڭ structured output (JSON Schema) ئىقتىدارىنى ئىشلىتىڭ"
         ]
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەسكەرتىش: OpenAI ۋە Anthropic API لىرى JSON Schema بېرىپ چىقىرىشنى قاتتىق چەكلەيدىغان structured outputs ئىقتىدارىنى تەمىنلەيدۇ. Production دا «Return valid JSON only» دېگەن prompt قا تايانغاندىن كۆرە شۇنى ئىشلىتىڭ."
     },
     {
       "type": "heading",
@@ -7595,7 +7599,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "rows": [
         [
           "ئۆلچەم",
-          "نېمىنى كۆرۈمىز",
+          "نېمىنى كۆرىمىز",
           "مىسال سوئال",
           "تەۋسىيە"
         ],
@@ -7718,16 +7722,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       ]
     },
     {
-      "type": "paragraph",
-      "text": "// PromptEngineering_Guide v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2026"
+      "type": "link",
+      "text": "OpenAI — Structured model outputs",
+      "href": "https://developers.openai.com/api/docs/guides/structured-outputs"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Prompt Engineering ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "Claude — Prompt engineering overview",
+      "href": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
     },
     {
-      "type": "paragraph",
-      "text": "Prompt Design · Few-shot · System Prompt · Structured Output · RAG · Evaluation · Safety"
+      "type": "link",
+      "text": "ئۇيغۇرچە prompt يېزىش",
+      "href": "/articles/uyghur-prompting"
     }
   ],
   "gcp": [
@@ -11190,7 +11197,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "ئۇسلۇپنى مۇستەھكەملەش",
+      "text": "ئۇسلۇبنى مۇستەھكەملەش",
       "level": 2
     },
     {
@@ -11287,7 +11294,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from peft import LoraConfig\n\nlora_config = LoraConfig(\n    r=16,\n    lora_alpha=32,\n    lora_dropout=0.05,\n    target_modules=[\"q_proj\", \"v_proj\"],\n    bias=\"none\",\n    task_type=\"CAUSAL_LM\",\n)"
+      "text": "from peft import LoraConfig\n\nlora_config = LoraConfig(\n    r=16,\n    lora_alpha=32,\n    lora_dropout=0.05,\n    target_modules=\"all-linear\",  # ياكى [\"q_proj\", \"v_proj\"]\n    task_type=\"CAUSAL_LM\",\n)"
     },
     {
       "type": "heading",
@@ -11344,7 +11351,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "{\"messages\":[\n  {\"role\":\"system\",\"content\":\"You write concise Uyghur product summaries.\"},\n  {\"role\":\"user\",\"content\":\"مەزكۇر SaaS قورالىنى 4 bullet دا تونۇشتۇر\"},\n  {\"role\":\"assistant\",\"content\":\"- ...\"}\n]}\n{\"messages\":[\n  {\"role\":\"system\",\"content\":\"Return valid JSON only.\"},\n  {\"role\":\"user\",\"content\":\"Ticket نى category بويىچە classifiy قىلىڭ\"},\n  {\"role\":\"assistant\",\"content\":\"{\\\"label\\\":\\\"billing\\\",\\\"confidence\\\":0.93}\"}\n]}"
+      "text": "{\"messages\":[\n  {\"role\":\"system\",\"content\":\"You write concise Uyghur product summaries.\"},\n  {\"role\":\"user\",\"content\":\"مەزكۇر SaaS قورالىنى 4 bullet دا تونۇشتۇر\"},\n  {\"role\":\"assistant\",\"content\":\"- ...\"}\n]}\n{\"messages\":[\n  {\"role\":\"system\",\"content\":\"Return valid JSON only.\"},\n  {\"role\":\"user\",\"content\":\"Ticket نى category بويىچە classify قىلىڭ\"},\n  {\"role\":\"assistant\",\"content\":\"{\\\"label\\\":\\\"billing\\\",\\\"confidence\\\":0.93}\"}\n]}"
     },
     {
       "type": "heading",
@@ -11361,11 +11368,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "train_flow.py"
+      "text": "train_sft.py"
     },
     {
       "type": "code",
-      "text": "# high-level pipeline \ndataset =  load_jsonl ( \"dataset.jsonl\" )\ntrain_set, eval_set =  split_dataset (dataset, ratio=0.9)\n\nmodel =  load_base_model ( \"mistral-7b\" )\ntokenizer =  load_tokenizer ( \"mistral-7b\" )\n\nadapter =  attach_lora (model)\ntrainer =  build_trainer (\n    model=adapter,\n    train_dataset=train_set,\n    eval_dataset=eval_set,\n    batch_size=4,\n    learning_rate=2e-4,\n)\n\ntrainer. train ()\nmetrics = trainer. evaluate ()\n save_adapter (adapter,  \"./ft-output\" )"
+      "text": "# pip install -U trl peft datasets   (TRL 1.16, PEFT 0.21 — 2026-10)\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom trl import SFTConfig, SFTTrainer\n\ndata = load_dataset(\"json\", data_files=\"dataset.jsonl\", split=\"train\")\nsplit = data.train_test_split(test_size=0.1, seed=42)\n\ntrainer = SFTTrainer(\n    model=\"Qwen/Qwen3-0.6B\",          # كىچىك مودېلدا سىناپ، ئاندىن چوڭايتىڭ\n    train_dataset=split[\"train\"],\n    eval_dataset=split[\"test\"],\n    peft_config=LoraConfig(r=16, lora_alpha=32, target_modules=\"all-linear\"),\n    args=SFTConfig(\n        output_dir=\"uy-lora\",\n        per_device_train_batch_size=4,\n        learning_rate=2e-4,\n        num_train_epochs=2,\n        assistant_only_loss=True,     # پەقەت assistant جاۋابىدىن ئۆگىنىدۇ\n    ),\n)\ntrainer.train()\nprint(trainer.evaluate())\ntrainer.save_model(\"uy-lora\")      # adapter نىلا ساقلايدۇ"
     },
     {
       "type": "heading",
@@ -11390,7 +11397,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "rows": [
         [
           "Metric",
-          "نېمىنى كۆرۈدۇ",
+          "نېمىنى كۆرىدۇ",
           "قاچان مۇھىم",
           "تەۋسىيە"
         ],
@@ -11538,16 +11545,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "Fine-tuning = behavior engineering. Dataset، eval ۋە deployment discipline بولسالا پايدا بېرىدۇ. پەقەت training script نىڭ ئۆزى project ئەمەس."
     },
     {
-      "type": "paragraph",
-      "text": "// FineTuning_Guide v1.0 | idirak.com | 2026"
+      "type": "link",
+      "text": "TRL — SFT Trainer (رەسمىي)",
+      "href": "https://huggingface.co/docs/trl/sft_trainer"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Fine-tuning ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "PEFT / LoRA ھۆججىتى",
+      "href": "https://huggingface.co/docs/peft/index"
     },
     {
-      "type": "paragraph",
-      "text": "SFT · LoRA · QLoRA · Dataset · Evaluation · Deployment"
+      "type": "link",
+      "text": "Fine-tuning ياكى RAG؟",
+      "href": "/articles/fine-tuning-vs-rag"
+    },
+    {
+      "type": "link",
+      "text": "ئوچۇق مەنبە LLM لار",
+      "href": "/articles/open-source-llms"
     }
   ],
   "vector-database": [
@@ -12311,7 +12326,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Pragmatic rollout: 1) prompt + eval دىن باشلاڭ. 2) facts مسئلىسى بولسا RAG قوشۇڭ. 3) behavior gap قالسا fine-tuning نى سىناڭ. 4) metrics يۇقىرى بولغاندا ئاندىن hybrid غا ئۆتۈڭ."
+      "text": "Pragmatic rollout: 1) prompt + eval دىن باشلاڭ. 2) facts مەسىلىسى بولسا RAG قوشۇڭ. 3) behavior gap قالسا fine-tuning نى سىناڭ. 4) metrics يۇقىرى بولغاندا ئاندىن hybrid غا ئۆتۈڭ."
     },
     {
       "type": "paragraph",
@@ -12326,16 +12341,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "# Ask these first \n[ ] Is the problem missing knowledge or unstable behavior?\n[ ] Do we need citations?\n[ ] Does the source content change often?\n[ ] Do we need strict JSON or house style?\n[ ] What is the acceptable latency and ops burden?"
     },
     {
-      "type": "paragraph",
-      "text": "// FineTuning_vs_RAG v1.0 | idirak.com | 2026"
+      "type": "link",
+      "text": "Fine-tuning قوللانمىسى",
+      "href": "/articles/fine-tuning"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Fine-tuning vs RAG قارار قوللانمىسى"
+      "type": "link",
+      "text": "Vector Database",
+      "href": "/articles/vector-database"
     },
     {
-      "type": "paragraph",
-      "text": "Knowledge · Behavior · Cost · Latency · Hybrid Strategy"
+      "type": "link",
+      "text": "RAG ۋە AI ئالگورىتملىرى",
+      "href": "/articles/rag-ai-algorithms"
     }
   ],
   "docker-containers": [
