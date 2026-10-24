@@ -26,7 +26,9 @@
       "SynthID",
       "ئالدامچىلىق",
       "سۈنئىي ئىدراك"
-    ]
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "ai-hallucinations",
@@ -84,7 +86,9 @@
       "context engineering",
       "long context",
       "سۈنئىي ئىدراك"
-    ]
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "reasoning-models-chain-of-thought",
@@ -143,7 +147,9 @@
       "Putuk",
       "Uyghur workspace",
       "Uyghur notes"
-    ]
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "build-your-own-agent",
@@ -161,7 +167,7 @@
     },
     "icon": "brain",
     "date": "2026-10-14",
-    "updatedAt": "2026-10-14",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/build-your-own-agent-art.webp",
     "keywords": [
       "ئاگېنت قۇرۇش",
@@ -172,7 +178,8 @@
       "Cloudflare agents",
       "agent workspace",
       "isolate vs container"
-    ]
+    ],
+    "showEnglishTitle": true
   },
   {
     "id": "how-a-language-model-answers",
@@ -190,7 +197,7 @@
     },
     "icon": "brain",
     "date": "2026-10-03",
-    "updatedAt": "2026-10-03",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/how-a-language-model-answers-art.webp",
     "keywords": [
       "چوڭ تىل مودېلى قانداق ئىشلەيدۇ",
@@ -202,7 +209,8 @@
       "next token prediction",
       "what is a token",
       "LLM temperature"
-    ]
+    ],
+    "showEnglishTitle": true
   },
   {
     "id": "uyghur-prompting",
@@ -220,7 +228,7 @@
     },
     "icon": "book",
     "date": "2026-10-03",
-    "updatedAt": "2026-10-03",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/uyghur-prompting-art.webp",
     "keywords": [
       "ئۇيغۇرچە prompt",
@@ -230,7 +238,8 @@
       "how to prompt in Uyghur",
       "Uyghur prompt engineering",
       "check AI Uyghur answer"
-    ]
+    ],
+    "showEnglishTitle": true
   },
   {
     "id": "openai-dots",
@@ -875,8 +884,9 @@
     "icon": "brain",
     "logo": "/icons/gemini-color.svg",
     "date": "2026-04",
-    "updatedAt": "2026-10-23",
-    "image": "/articles/images/google-gemini-art.webp"
+    "updatedAt": "2026-10-24",
+    "image": "/articles/images/google-gemini-art.webp",
+    "showEnglishTitle": true
   },
   {
     "id": "open-source-llms",
