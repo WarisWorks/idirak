@@ -55,7 +55,7 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
     },
     {
       "question": "Astra نىڭ API باھاسى قانچە؟",
-      "answer": "ئۆلچەملىك ھەر 1M token كىرگۈزۈش $10، چىقىرىش $50. بۇ ئايلىق ChatGPT ئابونىت ھەققى ئەمەس؛ ئۇزۇن context ۋە قورال ھەققى ئايرىم."
+      "answer": "ئۆلچەملىك ھەر 1M token كىرگۈزۈش $10، چىقىرىش $50. بۇ ئايلىق ChatGPT ئابونت ھەققى ئەمەس؛ ئۇزۇن context ۋە قورال ھەققى ئايرىم."
     },
     {
       "question": "Terra GPT-6 مودېلىمۇ؟",
@@ -69,7 +69,7 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
     },
     {
       "question": "ھازىرقى Claude مودېللىرى قايسىلار؟",
-      "answer": "رەسمىي كاتالوگتا Fable 5.1، Opus 5.5، Sonnet 5.5 ۋە Haiku 4.5 كۆرسىتىلگەن."
+      "answer": "رەسمىي كاتالوگتا Fable 5.1، Opus 5.5، Sonnet 5.5 ۋە Haiku 5.5 كۆرسىتىلگەن. Haiku 5.5 2026-يىلى 7-ئۆكتەبىر ئېلان قىلىنغان؛ Haiku 4.5 ھازىر كونا (legacy) مودېل."
     },
     {
       "question": "Fable 5.1 نىڭ API باھاسى قانچە؟",
@@ -82,8 +82,8 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
       "answer": "ۋەزىپە، تەننەرخ ۋە سىناق نەتىجىسىگە باغلىق. ئوخشاش ئۇيغۇرچە ۋە كودلاش ۋەزىپىلىرىدە توغرىلىق، ۋاقىت ۋە token ئىشلىتىشنى سېلىشتۇرۇڭ."
     },
     {
-      "question": "API باھاسى ئايلىق ئابونىت ھەققىمۇ؟",
-      "answer": "ياق. بۇ بەتتىكى جەدۋەل ھەر 1 مىليون token نىڭ ئۆلچەملىك API باھاسىنى كۆرسىتىدۇ؛ ChatGPT ياكى Claude ئابونىتى ئايرىم."
+      "question": "API باھاسى ئايلىق ئابونت ھەققىمۇ؟",
+      "answer": "ياق. بۇ بەتتىكى جەدۋەل ھەر 1 مىليون token نىڭ ئۆلچەملىك API باھاسىنى كۆرسىتىدۇ؛ ChatGPT ياكى Claude ئابونتى ئايرىم."
     },
     {
       "question": "GPT-6.1 Sol ۋە Luna Chat تا بارمۇ؟",
@@ -227,7 +227,7 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
     },
     {
       "question": "Sonnet 5.5 نىڭ API باھاسى قانچە؟",
-      "answer": "ھەر 1M token ئۆلچەملىك كىرگۈزۈش $2، چىقىرىش $10، cache ئوقۇش $0.20. ئايلىق Claude ئابونىتى ئايرىم."
+      "answer": "ھەر 1M token ئۆلچەملىك كىرگۈزۈش $2، چىقىرىش $10، cache ئوقۇش $0.10 (2026-يىلى 7-ئۆكتەبىردىن باشلاپ). ئايلىق Claude ئابونتى ئايرىم."
     },
     {
       "question": "Sonnet 5 تىن model نامىنىلا ئالماشتۇرسام بولامدۇ؟",

@@ -39,7 +39,7 @@ test("new guides have bilingual discovery, source links, FAQs and verified revie
   for (const id of ["openai-dots", "openai-gpt-6-1-sol", "claude-sonnet-5-5"]) {
     const article = index.find((entry) => entry.id === id);
     assert.ok(article.title.uy && article.title.en && article.description.uy && article.description.en);
-    assert.equal(article.updatedAt, "2026-10-03");
+    assert.ok(article.updatedAt >= "2026-10-03");
     assert.ok(articleContent[id].filter((block) => block.type === "link" && block.href.startsWith("https:")).length >= 2);
     assert.ok(articleFaq[id]?.length >= 3);
   }

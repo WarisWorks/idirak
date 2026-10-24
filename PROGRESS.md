@@ -1,6 +1,8 @@
 # Project Progress
 
 ## Current Status
+Audit batch 1 (2026-10-24): `anthropic-claude`, `claude-sonnet-5-5`, `claude-fable-mythos-5-1`, `ai-models-2026-comparison`, `openai-gpt-6-astra`, `openai-gpt-6-1-sol` and `openai-dots` re-checked against official sources — Claude Haiku 5.5 (2026-10-07) replaces Haiku 4.5 in lineups, Sonnet 5.5 cache reads $0.10, Anthropic Series G/H funding and run-rate revenue, current Claude products/plans, adaptive thinking, GPT-6 in ChatGPT, release dates and dots availability; ئابونىت→ئابونت; English subtitles shown; `updatedAt` 2026-10-24.
+
 `/articles/openai-chatgpt` (updated 2026-10-24) now covers OpenAI's October 2026 state — GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol and Luna with API prices, specialized models, Decisions API, ChatGPT plans (Free/Go/Plus/Pro 100-200-500), Work, Codex and dots, retired/upcoming shutdowns (Sora, Assistants API, o-series, GPT-4 family), the OpenAI Foundation/Group PBC structure and 2026 funding, Responses API code samples, FAQs and official sources; Uyghur spelling proofread, English subtitle shown. Site-wide, ئاپپ was normalized to ئەپ.
 
 `/articles/google-gemini` (updated 2026-10-23) now covers the current Gemini lineup — Gemini 4 Argon (2026-10-13), 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Pro preview and Gemini Nano 4 — plus the Live/TTS/Transcribe/Nano Banana/Omni/Lyria models, retired 2.0 and 3 Pro preview models, the google-genai Interactions API, Gemini Enterprise Agent Platform, FAQs and official Google sources. `updatedAt` set; hero art unchanged.
