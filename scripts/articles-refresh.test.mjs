@@ -29,7 +29,7 @@ test("all article links resolve to registered articles or secure official source
       else {
         const url = new URL(block.href);
         assert.equal(url.protocol, "https:");
-        assert.ok(["developers.openai.com", "openai.com", "learn.chatgpt.com", "platform.claude.com", "www.anthropic.com", "blog.cloudflare.com", "putuk.idirak.com", "arxiv.org", "consumer.ftc.gov", "www.ftc.gov", "doi.org", "c2pa.org", "deepmind.google", "www.theguardian.com", "blog.google", "ai.google.dev", "docs.cloud.google.com", "android-developers.googleblog.com", "help.openai.com", "www.perplexity.ai", "docs.perplexity.ai", "blogs.microsoft.com"].includes(url.hostname), block.href);
+        assert.ok(["developers.openai.com", "huggingface.co", "mistral.ai", "research.meta.ai", "qwen.ai", "api-docs.deepseek.com", "openai.com", "learn.chatgpt.com", "platform.claude.com", "www.anthropic.com", "blog.cloudflare.com", "putuk.idirak.com", "arxiv.org", "consumer.ftc.gov", "www.ftc.gov", "doi.org", "c2pa.org", "deepmind.google", "www.theguardian.com", "blog.google", "ai.google.dev", "docs.cloud.google.com", "android-developers.googleblog.com", "help.openai.com", "www.perplexity.ai", "docs.perplexity.ai", "blogs.microsoft.com"].includes(url.hostname), block.href);
       }
     }
   }
