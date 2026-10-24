@@ -23,6 +23,8 @@ import { metaDescription, metaTitle } from "@/lib/meta-text";
 interface ArticleData {
   id: string;
   title: { uy: string; en: string };
+  /** Show the original English title under the Uyghur h1. */
+  showEnglishTitle?: boolean;
   description: { uy: string; en: string };
   category: { uy: string; en: string };
   icon: string;
