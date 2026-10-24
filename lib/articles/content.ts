@@ -1378,7 +1378,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "LangChain / LlamaIndex",
           "LLM ئۈستىدىكى قۇرۇلما",
-          "LLM ئاساسلىق ئاپپلىكاتسىيە قۇرۇش چارچۇۋىسى. RAG، Agent، Chain بىنا قىلىش",
+          "LLM ئاساسلىق ئەپ قۇرۇش چارچۇۋىسى. RAG، Agent، Chain بىنا قىلىش",
           "چارچۇۋا"
         ]
       ]
@@ -1805,13 +1805,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS Elastic Beanstalk",
           "ئاددىي يايدۇرۇش",
-          "كودنى يۈكلەش بىلەنلا ئاپپلىكاتسىيەنى ئاپتوماتىك يايدۇرۇش.",
+          "كودنى يۈكلەش بىلەنلا ئەپنى ئاپتوماتىك يايدۇرۇش.",
           "ئاددىي"
         ],
         [
           "Amazon AppRunner",
           "ئەپ ئىجرا مۇلازىمىتى",
-          "كونتاينىر ياكى كود ئامبىرىدىن بىۋاسىتە تور ئاپپلىكاتسىيە يايدۇرۇش.",
+          "كونتاينىر ياكى كود ئامبىرىدىن بىۋاسىتە تور ئەپلىرىنى يايدۇرۇش.",
           "ئاددىي"
         ],
         [
@@ -1823,7 +1823,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS Wavelength",
           "5G تور ھىسابلاش",
-          "5G تار مىنتاقىسىدا تۆۋەن كېچىكىشلىك ئاپپلىكاتسىيەلەرنى ئىجرا.",
+          "5G تار مىنتاقىسىدا تۆۋەن كېچىكىشلىك ئەپلەرنى ئىجرا.",
           "كارخانا"
         ],
         [
@@ -2075,7 +2075,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS Global Accelerator",
           "گلوبال تېزلەتكۈچ",
-          "AWS گلوبال تورى ئارقىلىق ئاپپلىكاتسىيەگە يولنى يۇقىرى ئىقتىدارغا ئۆتكۈزۈش.",
+          "AWS گلوبال تورى ئارقىلىق ئەپكە يولنى يۇقىرى ئىقتىدارغا ئۆتكۈزۈش.",
           "كارخانا"
         ],
         [
@@ -2327,7 +2327,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Amazon Cognito",
           "ئىشلەتكۈچى كىملىك سۇپىسى",
-          "ئاپپلىكاتسىيەگە ئىشلەتكۈچى تىزىملىتىش، كىرىش ۋە OAuth باشقۇرۇشى.",
+          "ئەپكە ئىشلەتكۈچى تىزىملىتىش، كىرىش ۋە OAuth باشقۇرۇشى.",
           "مەشھۇر"
         ],
         [
@@ -2399,7 +2399,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS X-Ray",
           "ئەپ ئىز ئىزدىگۈچى",
-          "ئاپپلىكاتسىيەنىڭ ئىقتىدارىنى ئەزمە ئىزدىگۈچى بىلەن تەھلىل قىلىش.",
+          "ئەپنىڭ ئىقتىدارىنى ئەزمە ئىزدىگۈچى بىلەن تەھلىل قىلىش.",
           "كارخانا"
         ],
         [
@@ -2410,7 +2410,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "AWS SAM",
-          "سېرۋىرسىز ئاپپلىكاتسىيە مودېلى",
+          "سېرۋىرسىز ئەپ مودېلى",
           "Lambda، API Gateway قاتارلىق سېرۋىرسىز مۇلازىمەتلەرنى يەرلىك سىناقلاش.",
           "مەشھۇر"
         ],
@@ -2862,7 +2862,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure App Service",
           "ئەپ ئىجرا سۇپىسى",
-          "تور ئاپپلىكاتسىيە، REST API ۋە موبىل ئارقا يۈزى ئۈچۈن يوقىرى ئىقتىدارلىق PaaS.",
+          "تور ئەپلىرى، REST API ۋە موبىل ئارقا يۈزى ئۈچۈن يوقىرى ئىقتىدارلىق PaaS.",
           "مەشھۇر"
         ],
         [
@@ -2879,7 +2879,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Container Apps",
-          "كونتاينىر ئاپپلىكاتسىيىسى",
+          "كونتاينىر ئەپلىرى",
           "مىكروخىزمەت ۋە سېرۋىرسىز كونتاينىرلارنى ئاسان يايدۇرۇش.",
           "يېڭى"
         ],
@@ -2892,7 +2892,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Spring Apps",
           "Spring Boot سۇپىسى",
-          "Java Spring Boot ئاپپلىكاتسىيىسىنى يايدۇرۇش ۋە باشقۇرۇشنى ئاسانلاشتۇرىدۇ.",
+          "Java Spring Boot ئەپلىرىنى يايدۇرۇش ۋە باشقۇرۇشنى ئاسانلاشتۇرىدۇ.",
           "كارخانا"
         ],
         [
@@ -2904,7 +2904,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Service Fabric",
           "مىكروخىزمەت سۇپىسى",
-          "يۇقىرى ئىشلىنىشلىك مىكروخىزمەت ۋە كونتاينىر ئاپپلىكاتسىيىلىرىنى يايدۇرۇش.",
+          "يۇقىرى ئىشلىنىشلىك مىكروخىزمەت ۋە كونتاينىر ئەپلىرىنى يايدۇرۇش.",
           "كارخانا"
         ],
         [
@@ -2916,7 +2916,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Static Web Apps",
           "ئۆزگەرمەس تور ئەپ",
-          "React، Vue، Angular قاتارلىق تور ئاپپلىكاتسىيىلىرىنى بىۋاسىتە GitHub دىن يايدۇرۇش.",
+          "React، Vue، Angular قاتارلىق تور ئەپلىرىنى بىۋاسىتە GitHub دىن يايدۇرۇش.",
           "ئاددىي"
         ],
         [
@@ -3312,7 +3312,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure AI Search",
           "AI ئىزدەش مۇلازىمىتى",
-          "RAG، ئىزدەش ئاپپلىكاتسىيىسى قۇرۇشقا ئىشلىتىلىدىغان AI ئاساسلىق ئىزدەش.",
+          "RAG، ئىزدەش ئەپلىرىنى قۇرۇشقا ئىشلىتىلىدىغان AI ئاساسلىق ئىزدەش.",
           "يېڭى"
         ]
       ]
@@ -3372,7 +3372,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure WAF",
           "تور ئەپ تاملىقى",
-          "OWASP قائىدىسىگە ئاساسەن تور ئاپپلىكاتسىيىلىرىنى ئورتاق ھۇجۇمدىن قوغداش.",
+          "OWASP قائىدىسىگە ئاساسەن تور ئەپلىرىنى ئورتاق ھۇجۇمدىن قوغداش.",
           "مەشھۇر"
         ],
         [
@@ -3456,7 +3456,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Application Insights",
           "ئەپ كۆزىتىش",
-          "ئاپپلىكاتسىيەنىڭ ئىقتىدارى، خاتالىق ۋە ئىشلەتكۈچى ھەرىكىتىنى كۆزىتىش.",
+          "ئەپنىڭ ئىقتىدارى، خاتالىق ۋە ئىشلەتكۈچى ھەرىكىتىنى كۆزىتىش.",
           "مەشھۇر"
         ],
         [
@@ -3480,7 +3480,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Migrate",
           "Azure غا كۆچۈرۈش",
-          "يەرلىك سېرۋىر، سانلىق مەلۇمات بازىسى ۋە ئاپپلىكاتسىيىلەرنى Azure غا كۆچۈرۈش.",
+          "يەرلىك سېرۋىر، سانلىق مەلۇمات بازىسى ۋە ئەپلەرنى Azure غا كۆچۈرۈش.",
           "كارخانا"
         ],
         [
@@ -3534,7 +3534,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Power BI Embedded",
           "BI ۋىزۇئالىزاتسىيە",
-          "ئاپپلىكاتسىيىڭىزگە Power BI دوكلات ۋە ۋىزۇئالىزاتسىيىسىنى قىستۇرۇش.",
+          "ئېپىڭىزگە Power BI دوكلات ۋە ۋىزۇئالىزاتسىيىسىنى قىستۇرۇش.",
           "مەشھۇر"
         ],
         [
@@ -3612,7 +3612,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure IoT Central",
           "IoT SaaS سۇپىسى",
-          "كودسىز IoT ئاپپلىكاتسىيە قۇرۇش ۋە ئۈسكۈنىلەرنى باشقۇرۇش.",
+          "كودسىز IoT ئېپى قۇرۇش ۋە ئۈسكۈنىلەرنى باشقۇرۇش.",
           "مەشھۇر"
         ],
         [
@@ -3682,8 +3682,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "Hugging Face — ئۇيغۇرچە يىلنامە",
-      "level": 1
+      "text": "Hugging Face — ئۇيغۇرچە قوللانما",
+      "level": 2
     },
     {
       "type": "paragraph",
@@ -3691,7 +3691,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "900K+"
+      "text": "3M+"
     },
     {
       "type": "paragraph",
@@ -3699,19 +3699,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "200K+"
+      "text": "1.1M+"
     },
     {
       "type": "paragraph",
-      "text": "سانلىق مەلۇمات"
-    },
-    {
-      "type": "paragraph",
-      "text": "300K+"
-    },
-    {
-      "type": "paragraph",
-      "text": "Spaces"
+      "text": "سانلىق مەلۇمات توپلىمى"
     },
     {
       "type": "paragraph",
@@ -3722,13 +3714,17 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "قۇرۇلغان يىل"
     },
     {
+      "type": "paragraph",
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24 (سانلار شۇ كۈنى huggingface.co دىن ئېلىندى)."
+    },
+    {
       "type": "heading",
       "text": "Hugging Face دېگەن نېمە؟",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "ئوچۇق كودلۇق AI سۇپىسى — كىچىك سىتارتاپتىن چوڭ كارخانىغىچە ئىشلىتىدۇ"
+      "text": "ئوچۇق كودلۇق AI سۇپىسى — كىچىك ستارتاپتىن چوڭ كارخانىغىچە ئىشلىتىدۇ"
     },
     {
       "type": "paragraph",
@@ -3741,7 +3737,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Hugging Face — AI مودېل، سانلىق مەلۇمات توپلىمى ۋە مىلىيونلارچە تەتقىقاتچى، مۇھەندىس يەر ئالالايدىغان، ئوچۇق كودلۇق AI سۇپىسى. GitHub قانداق كودقا خىزمەت قىلسا، Hugging Face ئاشۇنداق AI غا خىزمەت قىلىدۇ."
+      "text": "Hugging Face — AI مودېللىرى، سانلىق مەلۇمات توپلاملىرى ۋە دېمو ئەپلىرى (Spaces) ساقلىنىدىغان ۋە ئورتاقلىشىلىدىغان ئوچۇق سۇپا. GitHub كود ئۈچۈن قانداق خىزمەت قىلسا، Hugging Face AI مودېللىرى ئۈچۈن شۇنداق خىزمەت قىلىدۇ. شىركەت 2016-يىلى نيۇ-يوركتا قۇرۇلغان."
     },
     {
       "type": "paragraph",
@@ -3749,12 +3745,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "Transformers كۈتۈپخانىسى",
+      "text": "Transformers كۇتۇپخانىسى",
       "level": 3
     },
     {
       "type": "paragraph",
-      "text": "Hugging Face نىڭ `transformers` كۈتۈپخانىسى PyTorch، TensorFlow ۋە JAX نى قوللايدۇ. BERT، GPT-2، T5، LLaMA، Mistral قاتارلىق ئەڭ مەشھۇر مودېللەر شۇ ئارقىلىق ئاسان يوللانىدۇ."
+      "text": "Hugging Face نىڭ transformers كۇتۇپخانىسى ئوچۇق مودېللارنى يۈكلەش ۋە ئىشلىتىشنىڭ ئۆلچىمى. 2026-يىلى 26-يانۋار چىققان v5 دىن باشلاپ پەقەت PyTorch نى قوللايدۇ (TensorFlow ۋە JAX قوللىشى ئېلىپ تاشلاندى). 2025-يىلى دېكابىردىكى رەسمىي بلوگقا كۆرە، ئۇ كۈنىگە 3 مىليون قېتىمدىن ئارتۇق ئورنىتىلىدۇ."
     },
     {
       "type": "paragraph",
@@ -3767,7 +3763,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئاساسلىق مۇلازىمەتلەر تولۇق ھەقسىز. Pro ھېساباتى $9/ئاي، Enterprise $20/ئاي. Spaces GPU ئىجارىسى سائەتكە ھەسابلىنىدۇ. Inference API ئورتاق ئىشلىتىش ھەقسىز."
+      "text": "ئاساسىي ئىشلىتىش ھەقسىز. PRO ھېساباتى ئايلىق $9 (ھەر ئايدا $2 لىق inference ئىناۋىتى، ZeroGPU چېكى 8 ھەسسە). Team ھەر ئىشلەتكۈچى ئايلىق $20، Enterprise ھەر ئىشلەتكۈچى ئايلىق $50. Spaces نىڭ CPU Basic ۋە ZeroGPU سى ھەقسىز، ئايرىم GPU سائەت بويىچە ھېسابلىنىدۇ (مەسىلەن NVIDIA T4 small سائىتى $0.40)."
     },
     {
       "type": "paragraph",
@@ -3780,7 +3776,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "5 مىليوندىن ئارتۇق ئىشلەتكۈچى بولۇپ، Google، Meta، Microsoft، Amazon قاتارلىق ئىرىم شىركەتلەر مودېل ۋە قورالىنى Hugging Face تا ئوچۇقلايدۇ."
+      "text": "Google، Meta، Microsoft، Mistral، DeepSeek ۋە Qwen قاتارلىق شىركەتلەر ئوچۇق مودېللىرىنى Hugging Face تا ئېلان قىلىدۇ."
     },
     {
       "type": "heading",
@@ -3789,7 +3785,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Gradio ياكى Streamlit ئارقىلىق ML ئاپپلىكاتسىيىسىنى بىر نەچچە مىنۇتتا ئەتراپقا يايدۇرۇش مۇمكىن. ھەقسىز CPU Spaces مەۋجۇت، GPU كىرايىسى تۆلەملىك."
+      "text": "Gradio ياكى Docker ئارقىلىق ML ئېپىنى بىر نەچچە مىنۇتتا تورغا چىقىرالايسىز. CPU Basic ۋە ZeroGPU ھەقسىز، ئايرىم GPU ئىجارىسى ھەقلىق."
     },
     {
       "type": "paragraph",
@@ -3802,26 +3798,26 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ArXiv دىكى يىڭى تەتقىقات ئىشلىرىنىڭ 90% ي Hugging Face تا مودېل ۋە كودى بىلەن بىللە ئوچۇقلىنىدۇ. AI دۇنياسىدا ئوچۇق تەتقىقاتنىڭ مەركىزى."
+      "text": "Papers بېتى arXiv ماقالىلىرىنى مۇناسىۋەتلىك مودېل، سانلىق مەلۇمات ۋە دېمولار بىلەن باغلايدۇ. نۇرغۇن تەتقىقات گۇرۇپپىلىرى مودېل ۋە كودىنى Hub تا ئېلان قىلىدۇ."
     },
     {
       "type": "heading",
-      "text": "ئاساسلىق كۈتۈپخانىلار — Core Libraries",
+      "text": "ئاساسلىق كۇتۇپخانىلار — Core Libraries",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Python ئارقىلىق ئىشلىتىلىدىغان رەسمىي Hugging Face كۈتۈپخانىلىرى"
+      "text": "Python ئارقىلىق ئىشلىتىلىدىغان رەسمىي Hugging Face كۇتۇپخانىلىرى"
     },
     {
       "type": "paragraph",
-      "text": "12 كۈتۈپخانە"
+      "text": "12 كۇتۇپخانا"
     },
     {
       "type": "table",
       "rows": [
         [
-          "كۈتۈپخانە ئىسمى",
+          "كۇتۇپخانا ئىسمى",
           "ئۇيغۇرچە ئىسمى",
           "تەپسىلاتى",
           "تۈرى"
@@ -3829,19 +3825,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "🤗 transformers",
           "ئۆزگەرتكۈچلەر",
-          "NLP، CV، Audio ئۈچۈن 200,000+ ئالدىن تەربىيىلەنگەن مودېلنى يوللاش. PyTorch/TF/JAX قوللانغان.",
+          "تېكىست، رەسىم، ئاۋاز ۋە كۆپ ھالەتلىك مودېللارنىڭ ئاساسىي كۇتۇپخانىسى. v5 (2026-يىلى 26-يانۋار) دىن باشلاپ پەقەت PyTorch نى قوللايدۇ.",
           "ئەڭ مەشھۇر"
         ],
         [
           "🤗 datasets",
           "سانلىق مەلۇمات توپلىمى",
-          "200,000+ سانلىق مەلۇمات توپلىمىنى بىر قۇر كود بىلەن يوللاش. Apache Arrow ئاساسلىق، يۇقىرى ئىقتىدارلىق.",
+          "Hub دىكى سانلىق مەلۇمات توپلىمىنى بىر قۇر كود بىلەن چۈشۈرۈش ۋە بىر تەرەپ قىلىش. Apache Arrow ئاساسىدا.",
           "ئەڭ مەشھۇر"
         ],
         [
           "🤗 diffusers",
-          "تارقىتىش مودېلى",
-          "Stable Diffusion، SDXL، DALL-E قاتارلىق رەسىم ۋە ۋىدىيو ھاسىللاش مودېللىرى ئۈچۈن.",
+          "تارقىلىش (diffusion) مودېللىرى",
+          "Stable Diffusion، FLUX قاتارلىق رەسىم ۋە سىن ھاسىل قىلىش مودېللىرى ئۈچۈن.",
           "ئەڭ مەشھۇر"
         ],
         [
@@ -3853,7 +3849,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "🤗 accelerate",
           "تەربىيە تېزلەتكۈچى",
-          "GPU، TPU، Multi-GPU، مەۋزۇن يادروسىز تەربىيىلىشنى ئاددىي كود بىلەن ئىشلىتىش.",
+          "بىر GPU، كۆپ GPU ۋە TPU دا تەربىيىلەشنى ئاز ئۆزگەرتىش بىلەن ئىجرا قىلىش.",
           "مەشھۇر"
         ],
         [
@@ -3864,335 +3860,122 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "🤗 TRL",
-          "كۈچەيتىش ئۆگىنىش",
-          "RLHF، DPO، PPO ئارقىلىق LLM نى ئىنسان ياقتۇرۇشىغا ماسلاشتۇرۇش (SFT, ORPO قاتارلىق).",
-          "يېڭى"
+          "LLM نى كېيىنكى تەربىيىلەش",
+          "SFT، DPO، GRPO، PPO قاتارلىق ئۇسۇللار بىلەن LLM نى fine-tune قىلىش ۋە ئىنسان ياقتۇرۇشىغا ماسلاشتۇرۇش.",
+          "مەشھۇر"
         ],
         [
           "🤗 evaluate",
           "مودېل باھالاش",
-          "BLEU، ROUGE، Accuracy، F1 قاتارلىق 100+ باھالاش ئۆلچىمى. ML مودېلىنى ئۆلچەش ئۈچۈن.",
+          "BLEU، ROUGE، Accuracy، F1 قاتارلىق باھالاش ئۆلچەملىرى.",
           "ئاددىي"
         ],
         [
           "🤗 hub (huggingface_hub)",
-          "ئامبار API كۈتۈپخانىسى",
+          "ئامبار API كۇتۇپخانىسى",
           "Hugging Face Hub تا مودېل يوللاش، چۈشۈرۈش ۋە باشقۇرۇش ئۈچۈن رەسمىي Python API.",
           "مەشھۇر"
         ],
         [
           "🤗 safetensors",
           "بىخەتەر تەنسور",
-          "Pickle دىن بىخەتەر مودېل ئاغىرلىق ساقلاش ئۇسۇلى. تېز، ئاددىي، زىيانسىز.",
-          "يېڭى"
+          "مودېل ئېغىرلىقىنى pickle غا قارىغاندا بىخەتەر ۋە تېز ساقلاش فورماتى؛ ھازىر Hub تىكى ئۆلچەملىك فورمات.",
+          "مەشھۇر"
         ],
         [
           "🤗 Gradio",
           "AI ئەپ قۇرغۇچى",
-          "ML مودېلى ئۈچۈن ئاددىي Python كودى ئارقىلىق تور ئارايۈزى قۇرۇش. Spaces بىلەن تولۇق بىرلەشكەن.",
+          "ئاددىي Python كودى بىلەن ML مودېلى ئۈچۈن تور كۆرۈنمە يۈزى قۇرۇش. Spaces بىلەن تولۇق بىرلەشكەن.",
           "ئەڭ مەشھۇر"
         ],
         [
           "🤗 optimum",
           "مودېل ئەلالاشتۇرۇش",
-          "ONNX، OpenVINO، TensorRT ئارقىلىق مودېلنى تېزلىتىش ۋە ئۆلچىمىنى كىچىكلىتىش.",
+          "ONNX، OpenVINO، TensorRT ئارقىلىق مودېلنى تېزلىتىش ۋە كىچىكلىتىش.",
           "كارخانا"
         ]
       ]
     },
     {
       "type": "heading",
-      "text": "Pipeline ۋەزىپىلىرى — Tasks",
+      "text": "Pipeline — بىر قۇر كود بىلەن AI ۋەزىپىسى",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "transformers.pipeline() ئارقىلىق بىر قۇر كودتا ئىشلىتىلىدىغان AI ۋەزىپىلىرى"
+      "text": "transformers.pipeline() ئارقىلىق تېكىست ھاسىل قىلىش، تەرجىمە، خۇلاسە، ھېسسىيات تەھلىلى، رەسىم تونۇش، ئاۋازنى تېكىستكە ئايلاندۇرۇش قاتارلىق ۋەزىپىلەرنى بىر نەچچە قۇر كود بىلەن ئىجرا قىلالايسىز."
     },
     {
       "type": "paragraph",
-      "text": "28 ۋەزىپە"
+      "text": "PYTHON"
     },
     {
       "type": "paragraph",
-      "text": "📝"
+      "text": "pipeline_example.py"
     },
     {
-      "type": "paragraph",
-      "text": "💬"
-    },
-    {
-      "type": "paragraph",
-      "text": "🔤"
-    },
-    {
-      "type": "paragraph",
-      "text": "📋"
-    },
-    {
-      "type": "paragraph",
-      "text": "🌐"
-    },
-    {
-      "type": "paragraph",
-      "text": "🏷️"
-    },
-    {
-      "type": "paragraph",
-      "text": "🔗"
-    },
-    {
-      "type": "paragraph",
-      "text": "🔍"
-    },
-    {
-      "type": "paragraph",
-      "text": "🧬"
-    },
-    {
-      "type": "paragraph",
-      "text": "🖼️"
-    },
-    {
-      "type": "paragraph",
-      "text": "🔲"
-    },
-    {
-      "type": "paragraph",
-      "text": "✂️"
-    },
-    {
-      "type": "paragraph",
-      "text": "🎨"
-    },
-    {
-      "type": "paragraph",
-      "text": "✏️"
-    },
-    {
-      "type": "paragraph",
-      "text": "🖌️"
-    },
-    {
-      "type": "paragraph",
-      "text": "🎭"
-    },
-    {
-      "type": "paragraph",
-      "text": "🎯"
-    },
-    {
-      "type": "paragraph",
-      "text": "🎙️"
-    },
-    {
-      "type": "paragraph",
-      "text": "🔊"
-    },
-    {
-      "type": "paragraph",
-      "text": "🎵"
-    },
-    {
-      "type": "paragraph",
-      "text": "🎤"
-    },
-    {
-      "type": "paragraph",
-      "text": "🤝"
-    },
-    {
-      "type": "paragraph",
-      "text": "🧩"
-    },
-    {
-      "type": "paragraph",
-      "text": "🎬"
-    },
-    {
-      "type": "paragraph",
-      "text": "🔢"
-    },
-    {
-      "type": "paragraph",
-      "text": "🧠"
-    },
-    {
-      "type": "paragraph",
-      "text": "🤖"
+      "type": "code",
+      "text": "# pip install transformers torch\nfrom transformers import pipeline\n\n# تېكىست ھاسىل قىلىش (كىچىك ئوچۇق مودېل)\ngenerator = pipeline(\"text-generation\", model=\"Qwen/Qwen3-0.6B\")\nprint(generator(\"Hugging Face is\", max_new_tokens=40)[0][\"generated_text\"])\n\n# ئاۋازنى تېكىستكە ئايلاندۇرۇش\nasr = pipeline(\"automatic-speech-recognition\", model=\"openai/whisper-large-v3\")\nprint(asr(\"audio.mp3\")[\"text\"])"
     },
     {
       "type": "heading",
-      "text": "مەشھۇر مودېللار — Popular Models",
+      "text": "Hub تىكى مەشھۇر ئوچۇق مودېللار (2026-يىلى ئۆكتەبىر)",
       "level": 2
     },
     {
-      "type": "paragraph",
-      "text": "Hugging Face Hub تا ئەڭ كۆپ چۈشۈرۈلگەن ۋە ئىشلىتىلگەن AI مودېللىرى"
+      "type": "table",
+      "rows": [
+        [
+          "مودېل (Hub ئادرېسى)",
+          "شىركەت",
+          "ئىزاھات"
+        ],
+        [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "DeepSeek",
+          "1.6T / 49B ئاكتىپ، 1M context، MIT"
+        ],
+        [
+          "Qwen/Qwen3.8-27B",
+          "Alibaba Qwen",
+          "27B، Apache 2.0"
+        ],
+        [
+          "meta-models/Muse-Spark-Open-816B-A42B",
+          "Meta",
+          "816B / 42B ئاكتىپ، كۆپ ھالەتلىك، 1M context"
+        ],
+        [
+          "meta-models/Muse-Glimmer-30B",
+          "Meta",
+          "30B، Apache 2.0، ئادەتتىكى كومپيۇتېرغا ماس"
+        ],
+        [
+          "mistralai/Mistral-Small-4-119B-2603",
+          "Mistral",
+          "119B، Apache 2.0"
+        ],
+        [
+          "openai/whisper-large-v3",
+          "OpenAI",
+          "ئاۋازنى تېكىستكە ئايلاندۇرۇش، كۆپ تىللىق"
+        ],
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          "Sentence Transformers",
+          "جۈملە embedding؛ RAG ئۈچۈن كۆپ ئىشلىتىلىدۇ"
+        ],
+        [
+          "google-bert/bert-base-uncased",
+          "Google",
+          "2018-يىلدىكى تارىخىي BERT مودېلى"
+        ]
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "20 مودېل"
-    },
-    {
-      "type": "paragraph",
-      "text": "NLP"
-    },
-    {
-      "type": "paragraph",
-      "text": "Meta نىڭ ئوچۇق كودلۇق چوڭ تىل مودېلى. 8B, 70B, 405B دەرىجىلىرى بار."
-    },
-    {
-      "type": "paragraph",
-      "text": "NLP"
-    },
-    {
-      "type": "paragraph",
-      "text": "يۇقىرى ئىقتىدارلىق 7B مودېل. Sliding Window Attention ئىشلىتىدۇ."
-    },
-    {
-      "type": "paragraph",
-      "text": "NLP"
-    },
-    {
-      "type": "paragraph",
-      "text": "Google نىڭ ئوچۇق كودلۇق Gemma مودېلى. 2B, 9B, 27B."
-    },
-    {
-      "type": "paragraph",
-      "text": "NLP"
-    },
-    {
-      "type": "paragraph",
-      "text": "Microsoft نىڭ كىچىك ئەمما كۈچلۈك مودېلى. 3.8B ئۆلچىمىدە."
-    },
-    {
-      "type": "paragraph",
-      "text": "NLP"
-    },
-    {
-      "type": "paragraph",
-      "text": "Alibaba نىڭ كۆپ تىللىق مودېلى. 0.5B دىن 72B غىچە."
-    },
-    {
-      "type": "paragraph",
-      "text": "CV"
-    },
-    {
-      "type": "paragraph",
-      "text": "يۇقىرى سۈپەتلىك رەسىم ھاسىللاش. SDXL ئەڭ مەشھۇر رەسىم مودېلى."
-    },
-    {
-      "type": "paragraph",
-      "text": "CV"
-    },
-    {
-      "type": "paragraph",
-      "text": "رەسىم ۋە تېكىستنى بىرلەشتۈرۈپ چۈشىنىدىغان CLIP مودېلى."
-    },
-    {
-      "type": "paragraph",
-      "text": "CV"
-    },
-    {
-      "type": "paragraph",
-      "text": "Meta نىڭ «Segment Anything Model» — رەسىمدىن ھەرنەرسىنى بۆلىدۇ."
-    },
-    {
-      "type": "paragraph",
-      "text": "Audio"
-    },
-    {
-      "type": "paragraph",
-      "text": "OpenAI نىڭ ئاۋاز تونۇش مودېلى. 100+ تىل، يۇقىرى توغرىلىق."
-    },
-    {
-      "type": "paragraph",
-      "text": "Audio"
-    },
-    {
-      "type": "paragraph",
-      "text": "يۇقىرى سۈپەتلىك TTS مودېلى. كۈلكە، ئەخلاق قاتارلىقنى تەقلىد قىلالايدۇ."
-    },
-    {
-      "type": "paragraph",
-      "text": "NLP"
-    },
-    {
-      "type": "paragraph",
-      "text": "جۈملە Embedding ئۈچۈن ئەڭ مەشھۇر مودېل. RAG سىستېمىسى ئۈچۈن ئاساس."
-    },
-    {
-      "type": "paragraph",
-      "text": "NLP"
-    },
-    {
-      "type": "paragraph",
-      "text": "2018-يىلدا چىققان تارىخىي BERT مودېلى. تۆۋەنكى ئاقىمدا تەربىيىلەشكە ئاساس."
-    },
-    {
-      "type": "paragraph",
-      "text": "Code"
-    },
-    {
-      "type": "paragraph",
-      "text": "كود ھاسىللاش ئۈچۈن ئالاھىدە تەربىيىلەنگەن 15B مودېل. 600+ پروگرام تىلى."
-    },
-    {
-      "type": "paragraph",
-      "text": "Code"
-    },
-    {
-      "type": "paragraph",
-      "text": "Alibaba نىڭ كود مودېلى. GPT-4o سىناق ئۆلچىمىدە ناھايىتى يۇقىرى نومۇر."
-    },
-    {
-      "type": "paragraph",
-      "text": "Multimodal"
-    },
-    {
-      "type": "paragraph",
-      "text": "رەسىم ۋە تېكىست ئىككىسىنى چۈشىنىدىغان كۆپ مۇھىتلىق مودېل."
-    },
-    {
-      "type": "paragraph",
-      "text": "Multimodal"
-    },
-    {
-      "type": "paragraph",
-      "text": "رەسىم، ۋىدىيو ۋە تېكىستنى بىرلىكتە چۈشىنىدىغان يۇقىرى ئىقتىدارلىق مودېل."
-    },
-    {
-      "type": "paragraph",
-      "text": "NLP"
-    },
-    {
-      "type": "paragraph",
-      "text": "DeepSeek نىڭ ئوچۇق كودلۇق 671B MoE مودېلى. ھەقسىز ئىشلىتىش مۇمكىن."
-    },
-    {
-      "type": "paragraph",
-      "text": "CV"
-    },
-    {
-      "type": "paragraph",
-      "text": "ئەڭ يۇقىرى سۈپەتلىك رەسىم ھاسىللاش مودېلى. SD نىڭ ئالماشتۇرغۇچىسى."
-    },
-    {
-      "type": "paragraph",
-      "text": "NLP"
-    },
-    {
-      "type": "paragraph",
-      "text": "مەتىن خۇلاسىلىمىسى (summarization) ئۈچۈن ئەڭ مەشھۇر BART مودېلى."
-    },
-    {
-      "type": "paragraph",
-      "text": "Audio"
-    },
-    {
-      "type": "paragraph",
-      "text": "Meta نىڭ 1000+ تىلنى قوللايدىغان كۆپ تىللىق ئاۋاز مودېلى (MMS)."
+      "type": "link",
+      "text": "ئوچۇق مەنبە LLM لار ھەققىدە تەپسىلىي",
+      "href": "/articles/open-source-llms"
     },
     {
       "type": "heading",
@@ -4219,86 +4002,86 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "🤗 Hub (Model Hub)",
           "مودېل ئامبىرى",
-          "900,000+ ئالدىن تەربىيىلەنگەن مودېلنى ئاممىۋى ياكى خۇسۇسىي شەكىلدە ساقلاش ۋە ئورتاقلىشىش.",
+          "3 مىليوندىن ئارتۇق مودېلنى ئاممىۋى ياكى خۇسۇسىي ساقلاش ۋە ئورتاقلىشىش.",
           "ھەقسىز"
         ],
         [
           "🌌 Spaces",
           "ئەپ يايدۇرۇش سۇپىسى",
-          "Gradio ياكى Streamlit ئارقىلىق ML ئەپنى بىر نەچچە مىنۇتتا ئەتراپقا چىقىرىش. CPU ھەقسىز.",
+          "Gradio ياكى Docker ئارقىلىق ML ئېپىنى بىر نەچچە مىنۇتتا تورغا چىقىرىش. CPU Basic ھەقسىز.",
           "ھەقسىز/تۆلەملىك"
         ],
         [
           "📊 Datasets Hub",
           "سانلىق مەلۇمات ئامبىرى",
-          "200,000+ سانلىق مەلۇمات توپلىمىنى بايقاش، كۆرۈش ۋە ئورتاقلىشىش سۇپىسى.",
+          "1.1 مىليوندىن ئارتۇق سانلىق مەلۇمات توپلىمى؛ Dataset Viewer بىلەن تور بەتتىلا كۆرگىلى بولىدۇ.",
           "ھەقسىز"
         ],
         [
-          "⚡ Inference API",
-          "مودېل ئىجرا API",
-          "ھەر قانداق مودېلنى API ئارقىلىق بىۋاسىتە سىناق قىلالايسىز. ئورتاق ئىشلىتىش ھەقسىز.",
-          "ھەقسىز"
+          "⚡ Inference Providers",
+          "مودېل ئىجرا API سى",
+          "بىر API ۋە بىر ئاچقۇچ بىلەن نۇرغۇن ھەمكارلاشقۇچى شىركەتلەرنىڭ مۇلازىمېتىرىدا مودېل چاقىرىش. PRO دا ھەر ئايدا $2 لىق ھەقسىز ئىناۋەت بار.",
+          "ئىشلەتكەنچە تۆلەش"
         ],
         [
           "🔒 Inference Endpoints",
           "خۇسۇسىي API مۇلازىمىتى",
-          "ئۆز مودېلىڭىزنى خۇسۇسىي، مىقياسلانغان API ئارقىلىق يايدۇرۇش. AWS/Azure/GCP تاللانمىسى.",
+          "ئۆز مودېلىڭىزنى ئايرىم، ئاپتوماتىك كېڭىيىدىغان مۇلازىمېتىردا يايدۇرۇش. سائىتى $0.033 دىن باشلىنىدۇ؛ AWS، Azure، GCP.",
           "تۆلەملىك"
         ],
         [
           "🏢 Organizations",
-          "تەشكىلات ھېسابىتى",
-          "تىم شەكلىدە مودېل، Spaces، سانلىق مەلۇماتلارنى باشقۇرۇش. Google، Meta، Microsoft قاتارلىقلار ئىشلىتىدۇ.",
+          "تەشكىلات ھېساباتى",
+          "گۇرۇپپا بولۇپ مودېل، Spaces ۋە سانلىق مەلۇماتلارنى باشقۇرۇش. Google، Meta، Microsoft قاتارلىقلار ئىشلىتىدۇ.",
           "ھەقسىز"
         ],
         [
-          "🔐 Private Hub",
-          "خۇسۇسىي ئامبار",
-          "كارخانا ئىچىدە خۇسۇسىي Hugging Face Hub. ئاخىرقى بىخەتەرلىك ۋە مەخپىيەت تاللانمىسى.",
-          "كارخانا"
+          "🔐 Team / Enterprise",
+          "كارخانا ھېساباتى",
+          "SSO، ئاۋدىت خاتىرىسى، ئىلغار بىخەتەرلىك ۋە ئىجازەت باشقۇرۇش.",
+          "تۆلەملىك"
         ],
         [
           "🖥️ AutoTrain",
           "ئاپتوماتىك تەربىيە",
-          "كوددىن باشقا ئۇسۇلدا مودېل fine-tuning ئۈچۈن. سانلىق مەلۇماتنى يۈكلەپ ئاپپلىكاتسىيە تاللاسىلا بولىدۇ.",
-          "تۆلەملىك"
+          "ئەمدى ئاسراپ-يېڭىلانمايدۇ (no longer maintained). Hugging Face ئورنىغا TRL، Axolotl ياكى transformers.Trainer نى تەۋسىيە قىلىدۇ.",
+          "توختىغان"
         ],
         [
           "📈 Model Cards",
-          "مودېل ئۇچۇر بىتى",
-          "مودېل توغرىسىدا مەزمۇن، ئىشلىتىش، تەربىيە ئۇچۇرى ۋە ئەخلاق تەھلىلى يازما بىتى.",
+          "مودېل ئۇچۇر بېتى",
+          "مودېلنىڭ مەقسىتى، ئىشلىتىلىشى، تەربىيە ئۇچۇرى، چەكلىمىسى ۋە ئىجازەتنامىسى يېزىلىدىغان بەت.",
           "ھەقسىز"
         ],
         [
           "🏅 Leaderboards",
-          "مودېل رەتلىك تاختىسى",
-          "MMLU، HumanEval، MT-Bench قاتارلىق ئۆلچەملەر بويىچە مودېل رەتلىمىسى.",
+          "مودېل رەت تاختىسى",
+          "Spaces تىكى ھەر خىل ئۆلچەم (benchmark) بويىچە مودېللارنى سېلىشتۇرىدىغان رەت تاختىلىرى.",
           "ھەقسىز"
         ],
         [
           "🔬 Papers",
           "تەتقىقات ماقالىلىرى",
-          "ArXiv تەتقىقات ماقالىلىرى بىلەن مۇناسىۋەتلىك مودېل ۋە كودنى باغلاش سۇپىسى.",
+          "arXiv ماقالىلىرىنى مۇناسىۋەتلىك مودېل، سانلىق مەلۇمات ۋە Spaces بىلەن باغلايدىغان بەت (Daily Papers).",
           "ھەقسىز"
         ],
         [
-          "🎓 Hugging Face Course",
-          "ھەقسىز ئوقۇش ماتېرىيالى",
-          "NLP، Diffusers، RL قاتارلىق تېمىلاردا تولۇق ھەقسىز ML كۇرسلىرى.",
+          "🎓 Hugging Face Learn",
+          "ھەقسىز كۇرسلار",
+          "LLM، agent، diffusion قاتارلىق تېمىلاردا ھەقسىز كۇرسلار.",
           "ھەقسىز"
         ],
         [
           "💬 Discussions",
-          "مۇزاكىرە سۇپىسى",
-          "ھەر مودېل ياكى سانلىق مەلۇمات توپلىمىدا ئامما مۇزاكىرىسى ئېچىش ۋە سوئال سوراش.",
+          "مۇزاكىرە",
+          "ھەر مودېل ياكى سانلىق مەلۇمات بېتىدە سوئال سوراش ۋە Pull Request ئېچىش.",
           "ھەقسىز"
         ],
         [
-          "🔗 ZeroGPU / Free GPU",
-          "ھەقسىز GPU Spaces",
-          "Spaces دا كۆپ ئىشلىتىلىدىغان مودېللار ئۈچۈن ئورتاق GPU ئىجارىسى (A100). Pro ئابونتلارغا مۇقىم GPU.",
-          "يېڭى"
+          "🔗 ZeroGPU",
+          "ھەقسىز GPU",
+          "Spaces ئۈچۈن ئورتاق GPU (NVIDIA RTX Pro 6000 Blackwell، 96GB غىچە). ھەقسىز؛ PRO ئابونتلىرىنىڭ چېكى 8 ھەسسە.",
+          "ھەقسىز"
         ]
       ]
     },
@@ -4325,59 +4108,66 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "تۈرى"
         ],
         [
-          "AWS SageMaker + HF",
+          "Amazon SageMaker AI + HF",
           "AWS بىرلەشمىسى",
-          "Hugging Face مودېللىرىنى AWS SageMaker تا بىۋاسىتە تەربىيىلەش ۋە يايدۇرۇش.",
+          "Hugging Face مودېللىرىنى SageMaker AI دا تەربىيىلەش ۋە يايدۇرۇش.",
           "AWS"
         ],
         [
-          "Azure ML + HF",
+          "Microsoft Foundry + HF",
           "Azure بىرلەشمىسى",
-          "Hugging Face مودېللىرىنى Azure Machine Learning تا ئىشلىتىش ۋە يايدۇرۇش.",
+          "Hugging Face مودېللىرىنى Microsoft Foundry دا ئىشلىتىش ۋە يايدۇرۇش.",
           "Azure"
         ],
         [
           "Google Cloud + HF",
           "GCP بىرلەشمىسى",
-          "Vertex AI تا Hugging Face مودېللىرىنى يايدۇرۇش. TPU تەربىيىسى مەۋجۇت.",
+          "Vertex AI Model Garden دا Hugging Face مودېللىرىنى يايدۇرۇش.",
           "GCP"
         ],
         [
-          "HF Hub Enterprise",
-          "خۇسۇسىي كارخانا ھۇبى",
-          "SSO، SAML، ئۆلچەملىك بىخەتەرلىك، ئاۋدىت تىزىمى بار كارخانا دەرىجىلىك ھۇب.",
+          "Enterprise Hub",
+          "كارخانا Hub ى",
+          "SSO، SCIM، ئاۋدىت خاتىرىسى ۋە ئىلغار ئىجازەت باشقۇرۇش بار كارخانا پىلانى (ھەر ئىشلەتكۈچى ئايلىق $50).",
           "كارخانا"
         ],
         [
           "Inference Endpoints (Dedicated)",
           "خۇسۇسىي API مۇلازىمىتى",
-          "ئۆز مودېلىڭىزنى خۇسۇسىي GPU تا يايدۇرۇش. AWS/Azure/GCP مىنتاقىسىنى تاللالايسىز.",
+          "ئۆز مودېلىڭىزنى ئايرىم GPU دا يايدۇرۇش. AWS/Azure/GCP رايونىنى تاللىيالايسىز.",
           "كارخانا"
         ],
         [
           "Expert Support",
           "مۇتەخەسسىس ياردىمى",
-          "Hugging Face مۇتەخەسسىسلىرىدىن بىۋاسىتە تېخنىك ياردەم ۋە ML مەسلىھەت خىزمىتى.",
+          "Hugging Face مۇتەخەسسىسلىرىدىن بىۋاسىتە تېخنىكىلىق ياردەم.",
           "كارخانا"
         ]
       ]
     },
     {
       "type": "heading",
-      "text": "Hugging Face تارىخى يىلنامىسى",
+      "text": "قىسقىچە تارىخ",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "چاتبوت سىتارتاپتىن دۇنيانىڭ ئەڭ چوڭ AI سۇپىسىغا"
+      "text": "2016 — Clément Delangue، Julien Chaumond ۋە Thomas Wolf نيۇ-يوركتا Hugging Face نى قۇردى؛ دەسلەپتە ياشلار ئۈچۈن chatbot ئەپ ئىدى. كېيىن transformers كۇتۇپخانىسى بىلەن ئوچۇق AI نىڭ مەركىزىگە ئايلاندى. 2026-يىلى 26-يانۋار transformers v5 چىقتى."
     },
     {
-      "type": "paragraph",
-      "text": "🤗 تۈزگۈچى: سۈنئىي ئىدراك — idirak.com سۇپىسى ئۈچۈن ئۇيغۇرچە AI يىلنامىسى"
+      "type": "link",
+      "text": "Hugging Face — پىلان ۋە باھالار",
+      "href": "https://huggingface.co/pricing"
     },
     {
-      "type": "paragraph",
-      "text": "Hugging Face ئۇچۇرلىرى رەسمىي ئاچكۆللۈك مەنبەلەرگە ئاساسلانغان. 2026-2026"
+      "type": "link",
+      "text": "Transformers v5 ئېلانى",
+      "href": "https://huggingface.co/blog/transformers-v5"
+    },
+    {
+      "type": "link",
+      "text": "Inference Providers ھۆججىتى",
+      "href": "https://huggingface.co/docs/inference-providers/index"
     }
   ],
   "anthropic-claude": [
@@ -5714,7 +5504,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import   anthropic \n\n tools  = [{\n     \"name\" :  \"get_weather\" ,\n     \"description\" :  \"شەھەرنىڭ ھاۋارايى ئۇچۇرىنى ئالىش\" ,\n     \"input_schema\" : {\n         \"type\" :  \"object\" ,\n         \"properties\" : {\n             \"city\" : { \"type\" :  \"string\" ,  \"description\" :  \"شەھەر ئىسمى\" }\n        },\n         \"required\" : [ \"city\" ]\n    }\n}]\n\n client    =  anthropic . Anthropic ()\n response  =  client . messages . create (\n    model    =  \"claude-sonnet-4-6\" ,\n    max_tokens =  1024 ,\n    tools    =  tools ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"Oyama شەھىرىنىڭ ھاۋارايى?\" }]\n)\n\n # Claude قورال چاقىرىش قارارى قىلىدۇ \n if   response . stop_reason  ==  \"tool_use\" :\n     tool_call  =  response . content [ 0 ]\n     # → {\"name\": \"get_weather\", \"input\": {\"city\": \"Oyama\"}} \n     result  =  get_weather ( tool_call . input [ \"city\" ])\n     # نەتىجىنى Claude غا قايتۇر"
+      "text": "import   anthropic \n\n tools  = [{\n     \"name\" :  \"get_weather\" ,\n     \"description\" :  \"شەھەرنىڭ ھاۋارايى ئۇچۇرىنى ئالىش\" ,\n     \"input_schema\" : {\n         \"type\" :  \"object\" ,\n         \"properties\" : {\n             \"city\" : { \"type\" :  \"string\" ,  \"description\" :  \"شەھەر ئىسمى\" }\n        },\n         \"required\" : [ \"city\" ]\n    }\n}]\n\n client    =  anthropic . Anthropic ()\n response  =  client . messages . create (\n    model    =  \"claude-sonnet-5-5\" ,\n    max_tokens =  1024 ,\n    tools    =  tools ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"Oyama شەھىرىنىڭ ھاۋارايى?\" }]\n)\n\n # Claude قورال چاقىرىش قارارى قىلىدۇ \n if   response . stop_reason  ==  \"tool_use\" :\n     tool_call  =  response . content [ 0 ]\n     # → {\"name\": \"get_weather\", \"input\": {\"city\": \"Oyama\"}} \n     result  =  get_weather ( tool_call . input [ \"city\" ])\n     # نەتىجىنى Claude غا قايتۇر"
     },
     {
       "type": "heading",
@@ -6048,11 +5838,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "LLM ئاساسلىق ئاپپلىكاتسىيە قۇرۇشنىڭ ئەڭ مەشھۇر Python / TypeScript چارچۇۋىسى"
+      "text": "LLM ئاساسلىق ئەپ قۇرۇشنىڭ ئەڭ مەشھۇر Python / TypeScript چارچۇۋىسى"
     },
     {
       "type": "paragraph",
-      "text": "LangChain — LLM (GPT، Claude، Gemini…) نى تاشقى سانلىق مەلۇمات مەنبىلىرى، قوراللار ۋە مۇرەككەپ تىزىملار بىلەن باغلاپ ئەمەلىي AI ئاپپلىكاتسىيە قۇرۇشقا ياردەم بىرىدىغان ئوچۇق كودلۇق Python / TypeScript چارچۇۋىسى. 2022-يىلى Harrison Chase تەرىپىدىن قۇرۇلغان."
+      "text": "LangChain — LLM (GPT، Claude، Gemini…) نى تاشقى سانلىق مەلۇمات مەنبىلىرى، قوراللار ۋە مۇرەككەپ تىزىملار بىلەن باغلاپ ئەمەلىي AI ئەپلىرىنى قۇرۇشقا ياردەم بىرىدىغان ئوچۇق كودلۇق Python / TypeScript چارچۇۋىسى. 2022-يىلى Harrison Chase تەرىپىدىن قۇرۇلغان."
     },
     {
       "type": "heading",
@@ -6149,7 +5939,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── OpenAI ─────────────────────────────────────────────── \n from   langchain_openai   import   ChatOpenAI \n\n gpt  =  ChatOpenAI (\n    model       =  \"gpt-4o\" ,\n    temperature =  0.7 ,        # 0=جامع، 2=ئىجادىيچان \n    max_tokens  =  2048 ,\n)\n\n # ── Anthropic Claude ───────────────────────────────────── \n from   langchain_anthropic   import   ChatAnthropic \n\n claude  =  ChatAnthropic (\n    model       =  \"claude-sonnet-4-6\" ,\n    temperature =  0 ,\n    max_tokens  =  4096 ,\n)\n\n # ── Google Gemini ───────────────────────────────────────── \n from   langchain_google_genai   import   ChatGoogleGenerativeAI \n\n gemini  =  ChatGoogleGenerativeAI (\n    model =  \"gemini-2.0-flash\" ,\n)\n\n # ── Ollama (يەرلىك ھەقسىز) ─────────────────────────────── \n from   langchain_ollama   import   ChatOllama \n\n llama  =  ChatOllama (model= \"llama3.1:8b\" )   # ollama run llama3.1 \n\n # ── بىرلىككە كەلتۈرۈلگەن چاقىرىش ──────────────────────── \n from   langchain_core.messages   import   HumanMessage ,  SystemMessage \n\n messages  = [\n     SystemMessage (content= \"سەن ئۇيغۇرچە ياردەمچىسەن.\" ),\n     HumanMessage (content= \"LangChain نىمە ئۈچۈن ئىشلىتىلىدۇ؟\" ),\n]\n\n response  =  claude . invoke ( messages )\n print ( response .content)          # AIMessage.content \n print ( response .usage_metadata)    # تامغا ئىشلىتىش"
+      "text": "# ── OpenAI ─────────────────────────────────────────────── \n from   langchain_openai   import   ChatOpenAI \n\n gpt  =  ChatOpenAI (\n    model       =  \"gpt-4o\" ,\n    temperature =  0.7 ,        # 0=جامع، 2=ئىجادىيچان \n    max_tokens  =  2048 ,\n)\n\n # ── Anthropic Claude ───────────────────────────────────── \n from   langchain_anthropic   import   ChatAnthropic \n\n claude  =  ChatAnthropic (\n    model       =  \"claude-sonnet-5-5\" ,\n    temperature =  0 ,\n    max_tokens  =  4096 ,\n)\n\n # ── Google Gemini ───────────────────────────────────────── \n from   langchain_google_genai   import   ChatGoogleGenerativeAI \n\n gemini  =  ChatGoogleGenerativeAI (\n    model =  \"gemini-2.0-flash\" ,\n)\n\n # ── Ollama (يەرلىك ھەقسىز) ─────────────────────────────── \n from   langchain_ollama   import   ChatOllama \n\n llama  =  ChatOllama (model= \"llama3.1:8b\" )   # ollama run llama3.1 \n\n # ── بىرلىككە كەلتۈرۈلگەن چاقىرىش ──────────────────────── \n from   langchain_core.messages   import   HumanMessage ,  SystemMessage \n\n messages  = [\n     SystemMessage (content= \"سەن ئۇيغۇرچە ياردەمچىسەن.\" ),\n     HumanMessage (content= \"LangChain نىمە ئۈچۈن ئىشلىتىلىدۇ؟\" ),\n]\n\n response  =  claude . invoke ( messages )\n print ( response .content)          # AIMessage.content \n print ( response .usage_metadata)    # تامغا ئىشلىتىش"
     },
     {
       "type": "table",
@@ -6385,7 +6175,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── 1. Caching — يادروپلاش ─────────────────────────────── \n from   langchain.globals         import   set_llm_cache \n from   langchain_community.cache   import   InMemoryCache ,  RedisCache \n\n set_llm_cache ( InMemoryCache ())    # ئوخشاش سوئال API غا قايتا بارمايدۇ \n set_llm_cache ( RedisCache . from_client ( redis_client ))   # Production \n\n # Semantic Cache — مەنالىق ئوخشاشتا يادروپلا \n from   langchain_community.cache   import   GPTCache \n set_llm_cache ( GPTCache ())   # ~ئوخشاش سوئاللارنى يادروپلايدۇ \n\n # ── 2. خاتالىق بوستۇرۇش ───────────────────────────────── \n from   langchain_core.runnables   import   RunnableWithFallbacks \n\n robust_chain  = (\n     chain \n    . with_retry (stop_after_attempt= 3 )           # قايتا سىناش \n    . with_fallbacks ([ backup_chain ])             # زاپاس \n    . with_config ({\"timeout\":  30 })                # ۋاقىت چەكى \n)\n\n # ── 3. تامغا ئىشلىتىشنى كۆزىتىش ──────────────────────── \n from   langchain_community.callbacks   import   get_openai_callback \n\n with   get_openai_callback ()  as   cb :\n     chain . invoke ({ \"سوئال\" :  \"Python لامبدا فۇنكسىيىسى نىمە؟\" })\n     print ( f\"تامغا: {cb.total_tokens}, خارجىيەت: ${cb.total_cost:.4f}\" )\n\n # ── 4. Prompt Caching (Claude) — 90% ئارزانلىق ─────────── \n claude_cached  =  ChatAnthropic (\n    model      =  \"claude-sonnet-4-6\" ,\n    extra_headers = { \"anthropic-beta\" :  \"prompt-caching-2024-07-31\" }\n)\n\n # ئۇزۇن system prompt نى يادروپلاش \n system_with_cache  = {\n     \"type\" :  \"text\" ,\n     \"text\" :  \"...ئۇزۇن system prompt...\" ,\n     \"cache_control\" : { \"type\" :  \"ephemeral\" }   # ← يادروپلا! \n}\n\n # ── 5. Async + Semaphore (يۈك كونترولى) ───────────────── \n import   asyncio \n\n async def   batch_process ( queries :  list [ str ],  max_concurrent = 5 ):\n     sem  =  asyncio . Semaphore ( max_concurrent )\n\n     async def   process_one ( q ):\n         async with   sem :\n             return   await   chain . ainvoke ({ \"سوئال\" :  q })\n\n     tasks  = [ process_one ( q )  for   q   in   queries ]\n     return   await   asyncio . gather (* tasks )"
+      "text": "# ── 1. Caching — يادروپلاش ─────────────────────────────── \n from   langchain.globals         import   set_llm_cache \n from   langchain_community.cache   import   InMemoryCache ,  RedisCache \n\n set_llm_cache ( InMemoryCache ())    # ئوخشاش سوئال API غا قايتا بارمايدۇ \n set_llm_cache ( RedisCache . from_client ( redis_client ))   # Production \n\n # Semantic Cache — مەنالىق ئوخشاشتا يادروپلا \n from   langchain_community.cache   import   GPTCache \n set_llm_cache ( GPTCache ())   # ~ئوخشاش سوئاللارنى يادروپلايدۇ \n\n # ── 2. خاتالىق بوستۇرۇش ───────────────────────────────── \n from   langchain_core.runnables   import   RunnableWithFallbacks \n\n robust_chain  = (\n     chain \n    . with_retry (stop_after_attempt= 3 )           # قايتا سىناش \n    . with_fallbacks ([ backup_chain ])             # زاپاس \n    . with_config ({\"timeout\":  30 })                # ۋاقىت چەكى \n)\n\n # ── 3. تامغا ئىشلىتىشنى كۆزىتىش ──────────────────────── \n from   langchain_community.callbacks   import   get_openai_callback \n\n with   get_openai_callback ()  as   cb :\n     chain . invoke ({ \"سوئال\" :  \"Python لامبدا فۇنكسىيىسى نىمە؟\" })\n     print ( f\"تامغا: {cb.total_tokens}, خارجىيەت: ${cb.total_cost:.4f}\" )\n\n # ── 4. Prompt Caching (Claude) — 90% ئارزانلىق ─────────── \n claude_cached  =  ChatAnthropic (\n    model      =  \"claude-sonnet-5-5\" ,\n    extra_headers = { \"anthropic-beta\" :  \"prompt-caching-2024-07-31\" }\n)\n\n # ئۇزۇن system prompt نى يادروپلاش \n system_with_cache  = {\n     \"type\" :  \"text\" ,\n     \"text\" :  \"...ئۇزۇن system prompt...\" ,\n     \"cache_control\" : { \"type\" :  \"ephemeral\" }   # ← يادروپلا! \n}\n\n # ── 5. Async + Semaphore (يۈك كونترولى) ───────────────── \n import   asyncio \n\n async def   batch_process ( queries :  list [ str ],  max_concurrent = 5 ):\n     sem  =  asyncio . Semaphore ( max_concurrent )\n\n     async def   process_one ( q ):\n         async with   sem :\n             return   await   chain . ainvoke ({ \"سوئال\" :  q })\n\n     tasks  = [ process_one ( q )  for   q   in   queries ]\n     return   await   asyncio . gather (* tasks )"
     },
     {
       "type": "heading",
@@ -6794,7 +6584,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   langchain_ollama              import   ChatOllama ,  OllamaEmbeddings \n from   langchain_core.prompts         import   ChatPromptTemplate \n from   langchain_core.output_parsers   import   StrOutputParser \n\n # ── 1. ChatOllama مودېل ────────────────────────────────── \n llm  =  ChatOllama (\n    model       =  \"llama3.1:8b\" ,\n    temperature =  0.7 ,\n    num_ctx     =  8192 ,          # مەزمۇن دەرىچىسى \n    num_gpu     =  1 ,              # GPU سانى \n    base_url    =  \"http://localhost:11434\" ,\n)\n\n # ── 2. ئاددىي زەنجىر ───────────────────────────────────── \n chain  = (\n     ChatPromptTemplate . from_template ( \"{سوئال} ھەققىدە ئۇيغۇرچە چۈشەندۈر.\" )\n    |  llm \n    |  StrOutputParser ()\n)\n\n ans  =  chain . invoke ({ \"سوئال\" :  \"RAG\" })\n print ( ans )\n\n # ── 3. Ollama Embedding + Chroma RAG ───────────────────── \n from   langchain_chroma              import   Chroma \n from   langchain.text_splitter       import   RecursiveCharacterTextSplitter \n from   langchain_community.document_loaders   import   TextLoader \n\n # ھەقسىز Embedding (Ollama ئارقىلىق) \n embed  =  OllamaEmbeddings (model= \"nomic-embed-text\" )\n\n # ھۆججەت يوللاش + بۆلۈش \n docs    =  TextLoader ( \"uyghur_knowledge.txt\" ). load ()\n chunks  =  RecursiveCharacterTextSplitter (chunk_size= 500 ). split_documents ( docs )\n\n # Vector DB قۇرۇش (تولۇق ھەقسىز!) \n vectordb  =  Chroma . from_documents ( chunks ,  embed )\n\n # RAG زەنجىرى \n from   langchain.chains   import   create_retrieval_chain \n from   langchain.chains.combine_documents   import   create_stuff_documents_chain \n\n qa_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"پەقەت بىرىلگەن مەزمۇنغا ئاساسلانغان جاۋاپ بەر:\\n{context}\" ),\n    ( \"human\" ,   \"{input}\" ),\n])\n\n rag_chain  =  create_retrieval_chain (\n     vectordb . as_retriever (search_kwargs={ \"k\" :  4 }),\n     create_stuff_documents_chain ( llm ,  qa_prompt )\n)\n\n result  =  rag_chain . invoke ({ \"input\" :  \"ئۇيغۇر تىلى قانداق تىل؟\" })\n print ( result [ \"answer\" ])\n\n # ── 4. Hybrid: Ollama يەرلىك + Claude ئالىي ───────────── \n from   langchain_anthropic   import   ChatAnthropic \n from   langchain_core.runnables   import   RunnableBranch \n\n def   is_complex ( x ):\n     # مۇرەككەپ سوئاللارنى Claude غا يوللا \n     return   len ( x [ \"input\" ]) >  100 \n\n smart_chain  =  RunnableBranch (\n    ( is_complex ,  ChatAnthropic (model= \"claude-haiku-4-5-20261001\" )),\n     llm     # ئاددىي → يەرلىك Ollama \n) |  StrOutputParser ()"
+      "text": "from   langchain_ollama              import   ChatOllama ,  OllamaEmbeddings \n from   langchain_core.prompts         import   ChatPromptTemplate \n from   langchain_core.output_parsers   import   StrOutputParser \n\n # ── 1. ChatOllama مودېل ────────────────────────────────── \n llm  =  ChatOllama (\n    model       =  \"llama3.1:8b\" ,\n    temperature =  0.7 ,\n    num_ctx     =  8192 ,          # مەزمۇن دەرىچىسى \n    num_gpu     =  1 ,              # GPU سانى \n    base_url    =  \"http://localhost:11434\" ,\n)\n\n # ── 2. ئاددىي زەنجىر ───────────────────────────────────── \n chain  = (\n     ChatPromptTemplate . from_template ( \"{سوئال} ھەققىدە ئۇيغۇرچە چۈشەندۈر.\" )\n    |  llm \n    |  StrOutputParser ()\n)\n\n ans  =  chain . invoke ({ \"سوئال\" :  \"RAG\" })\n print ( ans )\n\n # ── 3. Ollama Embedding + Chroma RAG ───────────────────── \n from   langchain_chroma              import   Chroma \n from   langchain.text_splitter       import   RecursiveCharacterTextSplitter \n from   langchain_community.document_loaders   import   TextLoader \n\n # ھەقسىز Embedding (Ollama ئارقىلىق) \n embed  =  OllamaEmbeddings (model= \"nomic-embed-text\" )\n\n # ھۆججەت يوللاش + بۆلۈش \n docs    =  TextLoader ( \"uyghur_knowledge.txt\" ). load ()\n chunks  =  RecursiveCharacterTextSplitter (chunk_size= 500 ). split_documents ( docs )\n\n # Vector DB قۇرۇش (تولۇق ھەقسىز!) \n vectordb  =  Chroma . from_documents ( chunks ,  embed )\n\n # RAG زەنجىرى \n from   langchain.chains   import   create_retrieval_chain \n from   langchain.chains.combine_documents   import   create_stuff_documents_chain \n\n qa_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"پەقەت بىرىلگەن مەزمۇنغا ئاساسلانغان جاۋاپ بەر:\\n{context}\" ),\n    ( \"human\" ,   \"{input}\" ),\n])\n\n rag_chain  =  create_retrieval_chain (\n     vectordb . as_retriever (search_kwargs={ \"k\" :  4 }),\n     create_stuff_documents_chain ( llm ,  qa_prompt )\n)\n\n result  =  rag_chain . invoke ({ \"input\" :  \"ئۇيغۇر تىلى قانداق تىل؟\" })\n print ( result [ \"answer\" ])\n\n # ── 4. Hybrid: Ollama يەرلىك + Claude ئالىي ───────────── \n from   langchain_anthropic   import   ChatAnthropic \n from   langchain_core.runnables   import   RunnableBranch \n\n def   is_complex ( x ):\n     # مۇرەككەپ سوئاللارنى Claude غا يوللا \n     return   len ( x [ \"input\" ]) >  100 \n\n smart_chain  =  RunnableBranch (\n    ( is_complex ,  ChatAnthropic (model= \"claude-haiku-5-5\" )),\n     llm     # ئاددىي → يەرلىك Ollama \n) |  StrOutputParser ()"
     },
     {
       "type": "heading",
@@ -8671,7 +8461,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Cloud Trace",
           "ئەزمە ئىزدەش",
-          "ئاپپلىكاتسىيە ئىقتىدارى ۋە Latency تەھلىلى.",
+          "ئەپ ئىقتىدارى ۋە Latency تەھلىلى.",
           "AWS X-Ray"
         ],
         [
@@ -8758,7 +8548,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "2008",
           "App Engine ئوچۇقلاندى",
-          "GCP نىڭ تۇنجى مۇلازىمىتى. Python تور ئاپپلىكاتسىيىسى ئۈچۈن."
+          "GCP نىڭ تۇنجى مۇلازىمىتى. Python تور ئەپلىرى ئۈچۈن."
         ],
         [
           "2010",
@@ -9012,7 +8802,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   pydantic   import   BaseModel ,  Field ,  field_validator \n from   typing    import   Optional ,  List ,  Literal \n from   enum      import   Enum \n\n # ── مودېل تاللانمىلىرى ──────────────────────────────────── \n class   ModelChoice ( str ,  Enum ):\n    GPT4O       =  \"gpt-4o\" \n    GPT4O_MINI  =  \"gpt-4o-mini\" \n    CLAUDE      =  \"claude-sonnet-4-6\" \n    OLLAMA      =  \"llama3.1:8b\" \n\n # ── سۆھبەت مۇناسىۋەت ───────────────────────────────────── \n class   Message ( BaseModel ):\n    role:     Literal [ \"system\" ,  \"user\" ,  \"assistant\" ]\n    content:  str  =  Field (..., min_length= 1 , max_length= 32000 )\n\n # ── Chat سوئال ─────────────────────────────────────────── \n class   ChatRequest ( BaseModel ):\n    messages:     List [ Message ]\n    model:        ModelChoice  =  ModelChoice .GPT4O_MINI\n    temperature:  float         =  Field ( 0.7 , ge= 0 , le= 2 )\n    max_tokens:   int           =  Field ( 1024 , ge= 1 , le= 4096 )\n    stream:       bool          =  False \n    session_id:   Optional [ str ] =  None \n\n     @field_validator ( \"messages\" )\n     @classmethod \n     def   validate_messages ( cls ,  v ):\n         if not   v :\n             raise   ValueError ( \"messages بوش بولمىسۇن\" )\n         return   v \n\n # ── Chat جاۋاپ ─────────────────────────────────────────── \n class   ChatResponse ( BaseModel ):\n    id:            str \n    content:       str \n    model:         str \n    tokens_used:   int \n    created_at:    str \n\n # ── RAG سوئال ──────────────────────────────────────────── \n class   RAGRequest ( BaseModel ):\n    query:         str    =  Field (..., min_length= 1 )\n    collection:    str    =  \"default\" \n    top_k:         int    =  Field ( 5 , ge= 1 , le= 20 )\n    model:         ModelChoice  =  ModelChoice .GPT4O_MINI\n    with_sources:  bool  =  True \n\n class   RAGResponse ( BaseModel ):\n    answer:     str \n    sources:    List [ dict ]\n    tokens:     int \n\n # ── JWT Token ──────────────────────────────────────────── \n class   Token ( BaseModel ):\n    access_token:   str \n    token_type:     str  =  \"bearer\" \n    expires_in:     int \n\n class   TokenData ( BaseModel ):\n    user_id:    Optional [ str ] =  None \n    scopes:     List [ str ]     = []"
+      "text": "from   pydantic   import   BaseModel ,  Field ,  field_validator \n from   typing    import   Optional ,  List ,  Literal \n from   enum      import   Enum \n\n # ── مودېل تاللانمىلىرى ──────────────────────────────────── \n class   ModelChoice ( str ,  Enum ):\n    GPT4O       =  \"gpt-4o\" \n    GPT4O_MINI  =  \"gpt-4o-mini\" \n    CLAUDE      =  \"claude-sonnet-5-5\" \n    OLLAMA      =  \"llama3.1:8b\" \n\n # ── سۆھبەت مۇناسىۋەت ───────────────────────────────────── \n class   Message ( BaseModel ):\n    role:     Literal [ \"system\" ,  \"user\" ,  \"assistant\" ]\n    content:  str  =  Field (..., min_length= 1 , max_length= 32000 )\n\n # ── Chat سوئال ─────────────────────────────────────────── \n class   ChatRequest ( BaseModel ):\n    messages:     List [ Message ]\n    model:        ModelChoice  =  ModelChoice .GPT4O_MINI\n    temperature:  float         =  Field ( 0.7 , ge= 0 , le= 2 )\n    max_tokens:   int           =  Field ( 1024 , ge= 1 , le= 4096 )\n    stream:       bool          =  False \n    session_id:   Optional [ str ] =  None \n\n     @field_validator ( \"messages\" )\n     @classmethod \n     def   validate_messages ( cls ,  v ):\n         if not   v :\n             raise   ValueError ( \"messages بوش بولمىسۇن\" )\n         return   v \n\n # ── Chat جاۋاپ ─────────────────────────────────────────── \n class   ChatResponse ( BaseModel ):\n    id:            str \n    content:       str \n    model:         str \n    tokens_used:   int \n    created_at:    str \n\n # ── RAG سوئال ──────────────────────────────────────────── \n class   RAGRequest ( BaseModel ):\n    query:         str    =  Field (..., min_length= 1 )\n    collection:    str    =  \"default\" \n    top_k:         int    =  Field ( 5 , ge= 1 , le= 20 )\n    model:         ModelChoice  =  ModelChoice .GPT4O_MINI\n    with_sources:  bool  =  True \n\n class   RAGResponse ( BaseModel ):\n    answer:     str \n    sources:    List [ dict ]\n    tokens:     int \n\n # ── JWT Token ──────────────────────────────────────────── \n class   Token ( BaseModel ):\n    access_token:   str \n    token_type:     str  =  \"bearer\" \n    expires_in:     int \n\n class   TokenData ( BaseModel ):\n    user_id:    Optional [ str ] =  None \n    scopes:     List [ str ]     = []"
     },
     {
       "type": "heading",
@@ -9302,7 +9092,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Modern Hosting سۇپىلىرى — كود يوللاشتىلا ئاپپلىكاتسىيىڭىز ئاپتوماتىك قۇرۇلىدۇ، سىنالىدۇ ۋە دۇنياغا چىقىرىلىدۇ. SSL سەنەد، CDN، مىقياسلاش، يىلتىز ئۆرتۈك بايقاش — ھەممىسى ئاپتوماتىك. ئەڭ ياخشىسى: كۆپىنچىسى ھەقسىز قەۋەت تەمىنلەيدۇ، كىچىك ۋە ئوتتۇرا لايىھىلەر ئۈچۈن $0 دا يايدۇرۇش مۇمكىن."
+      "text": "Modern Hosting سۇپىلىرى — كود يوللاشتىلا ئېپىڭىز ئاپتوماتىك قۇرۇلىدۇ، سىنالىدۇ ۋە دۇنياغا چىقىرىلىدۇ. SSL سەنەد، CDN، مىقياسلاش، يىلتىز ئۆرتۈك بايقاش — ھەممىسى ئاپتوماتىك. ئەڭ ياخشىسى: كۆپىنچىسى ھەقسىز قەۋەت تەمىنلەيدۇ، كىچىك ۋە ئوتتۇرا لايىھىلەر ئۈچۈن $0 دا يايدۇرۇش مۇمكىن."
     },
     {
       "type": "table",
@@ -15124,16 +14914,20 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "DeepSeek، Qwen، Llama، Mistral — ئەركىنلىك بىلەن ئىشلىتىڭ",
+      "text": "DeepSeek، Qwen، Meta Muse ۋە Llama، Mistral — ئەركىن ئىشلىتىڭ",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "ئوچۇق مەنبە LLM لار AI نى دېموكراتىيەلەشتۈردى. ئۆز مۇلازىمېتىرىڭىزدا ئىجرا قىلىڭ، fine-tune قىلىڭ، ئۆزگەرتىڭ. بۇ ماقالىدە DeepSeek، Qwen، Llama ۋە Mistral نىڭ قابىلىيەتلىرى، deployment ئۇسۇللىرى ۋە ئەمەلىي كود مىساللىرى بار."
+      "text": "ئوچۇق ئېغىرلىقلىق (open-weight) LLM لارنى ئۆز كومپيۇتېرىڭىز ياكى مۇلازىمېتىرىڭىزدا ئىجرا قىلالايسىز، fine-tune قىلالايسىز. بۇ ماقالىدە DeepSeek، Qwen، Meta (Muse ۋە Llama) ۋە Mistral نىڭ 2026-يىلى ئۆكتەبىردىكى ئەڭ يېڭى مودېللىرى، ئىجرا قىلىش ئۇسۇللىرى ۋە كود مىساللىرى بار."
     },
     {
       "type": "paragraph",
-      "text": "01 — نېمىشقا ئوچۇق 02 — DeepSeek 03 — Qwen 04 — Llama 05 — Mistral 06 — Deployment 07 — Fine-tuning"
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. ئوچۇق مودېللار ناھايىتى تېز يېڭىلىنىدۇ؛ چۈشۈرۈشتىن بۇرۇن Hugging Face دىكى مودېل كارتىسى ۋە ئىجازەتنامىنى (license) تەكشۈرۈڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — نېمىشقا ئوچۇق 02 — DeepSeek 03 — Qwen 04 — Meta 05 — Mistral 06 — يەرلىك ئىجرا 07 — Fine-tuning"
     },
     {
       "type": "heading",
@@ -15142,19 +14936,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "reasoning، code، R1 MoE"
+      "text": "DeepSeek — V4 ۋە V4.1، 1M context"
     },
     {
       "type": "paragraph",
-      "text": "Alibaba، multilingual، vision"
+      "text": "Qwen — Alibaba، Qwen3.5 ۋە Qwen3.8"
     },
     {
       "type": "paragraph",
-      "text": "Meta، general purpose"
+      "text": "Meta — Muse Spark Open، Muse Glimmer، Llama 4"
     },
     {
       "type": "paragraph",
-      "text": "France، efficient، MoE"
+      "text": "Mistral — فرانسىيە، Large 4، Small 4"
     },
     {
       "type": "heading",
@@ -15203,7 +14997,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "API تۆختىسە ياكى باھا ئۆزگەرسە تەسىر قىلمايدۇ. تولۇق ئەركىنلىك."
+      "text": "API توختىسا ياكى باھا ئۆزگەرسە تەسىر قىلمايدۇ. تولۇق ئەركىنلىك."
     },
     {
       "type": "heading",
@@ -15256,7 +15050,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "✓ بىخەتەر تاللاش: كۈندىلىك ئىشلىتىش، شەخسىي سوئاللار ۋە مەخپىي ئۇچۇرلار ئۈچۈن Claude (claude.ai) ياكى ChatGPT (chat.openai.com) نى ئىشلىتىڭ. بۇ شىركەتلەر سانلىق مەلۇمات بىخەتەرلىكى ۋە شەخسىيەت قوغداش جەھەتتە ئېنىق سىياسەتكە ئىگە."
+      "text": "✓ بىخەتەر تاللاش: كۈندىلىك ئىشلىتىش، شەخسىي سوئاللار ۋە مەخپىي ئۇچۇرلار ئۈچۈن Claude (claude.ai) ياكى ChatGPT (chatgpt.com) نى ئىشلىتىڭ. بۇ شىركەتلەر سانلىق مەلۇمات بىخەتەرلىكى ۋە شەخسىيەت قوغداش جەھەتتە ئېنىق سىياسەتكە ئىگە."
     },
     {
       "type": "heading",
@@ -15273,71 +15067,50 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "DeepSeek خىتايدىكى AI ستارتاپ تەرىپىدىن قۇرۇلغان. DeepSeek-R1 بولسا reasoning دا GPT-4 ۋە Claude بىلەن رىقابەتلىشەلەيدىغان ئوچۇق مەنبە مودېل. MoE (Mixture of Experts) قۇرۇلمىسى بىلەن ئۈنۈملۈك."
+      "text": "DeepSeek 2026-يىلى 24-ئاپرېل DeepSeek-V4 نىڭ ئالدىن كۆرۈش نۇسخىسىنى ئوچۇق ئېغىرلىق (MIT ئىجازەتنامىسى) بىلەن ئېلان قىلدى. ئىككى مودېلنىڭ ھەر ئىككىسى 1M token context ۋە ئويلىنىش (thinking) / ئويلانماسلىق ھالەتلىرىنى قوللايدۇ. V4-Pro نىڭ رەسمىي (GA) نۇسخىسى 2026-يىلى 13-ئاۋغۇست چىقتى. 2026-يىلى 10-سېنتەبىر V4.1-Flash چىقتى (رەسىمنى تونۇيدىغان كۆپ ھالەتلىك)، 17-ئۆكتەبىر V4.1-Flash-1017 گە يېڭىلاندى."
     },
     {
       "type": "table",
       "rows": [
         [
           "مودېل",
-          "ئالاھىدىلىكى",
-          "چوڭلۇقى",
-          "ماس ئىشلار"
+          "ئومۇمىي / ئاكتىپ پارامېتىر",
+          "Context",
+          "ئىزاھات"
         ],
         [
-          "DeepSeek-R1",
-          "Reasoning، math، coding",
-          "671B MoE",
-          "complex reasoning"
+          "DeepSeek-V4-Pro",
+          "1.6T / 49B (MoE)",
+          "1M",
+          "ئەڭ كۈچلۈك؛ ئوچۇق ئېغىرلىق، MIT"
         ],
         [
-          "DeepSeek-V3",
-          "General purpose",
-          "671B MoE",
-          "chat، coding"
+          "DeepSeek-V4-Flash",
+          "284B / 13B (MoE)",
+          "1M",
+          "تېز ۋە ئەرزان؛ ئوچۇق ئېغىرلىق، MIT. API دا V4.1-Flash بىلەن ئالماشتۇرۇلدى"
         ],
         [
-          "DeepSeek-Coder",
-          "Code specialized",
-          "33B",
-          "programming"
+          "DeepSeek-V4.1-Flash-1017",
+          "ئېلان قىلىنمىغان",
+          "—",
+          "API دا deepseek-flash نامى بىلەن"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "PYTHON"
+      "text": "كونا deepseek-chat ۋە deepseek-reasoner (R1) ناملىرى 2026-يىلى 24-ئىيۇل تولۇق توختىتىلدى. V4 مودېللىرى ناھايىتى چوڭ؛ ئۇلارنى يەرلىك ئىجرا قىلىش كۆپ GPU لىق مۇلازىمېتىر تەلەپ قىلىدۇ، ئادەتتىكى كومپيۇتېردا ئىجرا قىلغىلى بولمايدۇ."
     },
     {
-      "type": "paragraph",
-      "text": "deepseek_example.py"
+      "type": "link",
+      "text": "DeepSeek-V4 ئېلانى (api-docs.deepseek.com)",
+      "href": "https://api-docs.deepseek.com/news/news260424"
     },
     {
-      "type": "code",
-      "text": "from  openai  import  OpenAI\n\n # DeepSeek API ئىشلىتىش (OpenAI compatible) \nclient = OpenAI(\n    api_key= \"your-deepseek-key\" ,\n    base_url= \"https://api.deepseek.com\" \n)\n\nresponse = client.chat.completions. create (\n    model= \"deepseek-reasoner\" ,   # R1 مودېلى \n    messages=[\n        { \"role\" :  \"user\" ,  \"content\" :  \"بۇ ماتېماتىكا مەسىلىسىنى قەدەممۇ-قەدەم ھەل قىل...\" }\n    ]\n)\n\n print (response.choices[ 0 ].message.content)"
-    },
-    {
-      "type": "heading",
-      "text": "DeepSeek R1 ئالاھىدىلىكى",
-      "level": 3
-    },
-    {
-      "type": "heading",
-      "text": "قەدەممۇ-قەدەم ئويلاش",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "مۇرەككەپ مەسىلىنى قەدەمگە ئايرىپ ھەل قىلىش. Math، logic ۋە coding دا كۈچلۈك."
-    },
-    {
-      "type": "heading",
-      "text": "MoE قۇرۇلمىسى",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "671B پارامېتىر، لېكىن ھەر چاقىرىشتا 37B نىلا ئىشلىتىدۇ. ئۈنۈملۈك."
+      "type": "link",
+      "text": "DeepSeek API ئۆزگىرىش خاتىرىسى",
+      "href": "https://api-docs.deepseek.com/updates/"
     },
     {
       "type": "heading",
@@ -15354,123 +15127,105 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Qwen Alibaba Cloud تەرىپىدىن قۇرۇلغان. كۆپ تىللىق قوللاش، vision، audio ۋە code قابىلىيەتلىرى بار. Apache 2.0 ئىجازەتنامىسى بىلەن تولۇق ئوچۇق."
+      "text": "Qwen ئائىلىسىنى Alibaba نىڭ Qwen گۇرۇپپىسى ياسىغان. 2026-يىلى Qwen3.5، ئاندىن Qwen3.6، Qwen3.7 ۋە Qwen3.8 چىقتى. Qwen3.8-Max (2.4T پارامېتىر، 95B ئاكتىپ) 2026-يىلى 2-ئاۋغۇست ئېلان قىلىندى؛ بۇ Max دەرىجىلىك Qwen مودېلىنىڭ ئېغىرلىقى تۇنجى قېتىم ئېچىلىشى. ھەر مودېلنىڭ ئىجازەتنامىسى ئوخشاش ئەمەس: كىچىك مودېللار Apache 2.0، چوڭلىرى ئۆزگىچە ئىجازەتنامە."
     },
     {
       "type": "table",
       "rows": [
         [
           "مودېل",
-          "ئالاھىدىلىكى",
           "چوڭلۇقى",
+          "ئىجازەتنامە",
           "ماس ئىشلار"
         ],
         [
-          "Qwen2.5",
-          "General、multilingual",
-          "0.5B-72B",
-          "chat، reasoning"
+          "Qwen3.5 (0.8B–122B)",
+          "0.8B، 2B، 4B، 9B، 27B، 35B، 122B",
+          "كىچىكلىرى Apache 2.0",
+          "تېلېفون، نوتبۇك، يەرلىك سىناق"
         ],
         [
-          "Qwen2.5-Coder",
-          "Code specialized",
-          "1.5B-32B",
-          "programming"
+          "Qwen3.8-27B",
+          "27B",
+          "Apache 2.0",
+          "بىر GPU لۇق يەرلىك ئىشلىتىش، coding"
         ],
         [
-          "Qwen2-VL",
-          "Vision-Language",
-          "2B-72B",
-          "image understanding"
+          "Qwen3.8-Flash-Next",
+          "125B + 51B N-gram embedding، 6B ئاكتىپ",
+          "ئۆزگىچە",
+          "Qwen4 قۇرۇلمىسىنىڭ ئالدىن كۆرۈشى؛ 262K context (YaRN بىلەن 1M)"
         ],
         [
-          "Qwen2-Audio",
-          "Audio understanding",
-          "7B",
-          "speech، music"
+          "Qwen3.8-Max (2.4T-A95B)",
+          "2.4T، 95B ئاكتىپ",
+          "ئۆزگىچە",
+          "ئەڭ كۈچلۈك؛ چوڭ مۇلازىمېتىر تەلەپ قىلىدۇ"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "PYTHON"
+      "text": "BASH"
     },
     {
       "type": "paragraph",
-      "text": "qwen_local.py"
+      "text": "qwen_local.sh"
     },
     {
       "type": "code",
-      "text": "from  transformers  import  AutoModelForCausalLM, AutoTokenizer\n\n # Qwen مودېلىنى يۈكلەش \nmodel_name =  \"Qwen/Qwen2.5-7B-Instruct\" \n\ntokenizer = AutoTokenizer. from_pretrained (model_name)\nmodel = AutoModelForCausalLM. from_pretrained (\n    model_name,\n    torch_dtype= \"auto\" ,\n    device_map= \"auto\" \n)\n\n # سوئال سوراش \nmessages = [\n    { \"role\" :  \"user\" ,  \"content\" :  \"Python دىكى decorator نى چۈشەندۈر\" }\n]\n\ntext = tokenizer. apply_chat_template (messages, tokenize= False , add_generation_prompt= True )\ninputs = tokenizer([text], return_tensors= \"pt\" ). to (model.device)\n\noutputs = model. generate (**inputs, max_new_tokens= 512 )\n print (tokenizer. decode (outputs[ 0 ], skip_special_tokens= True ))"
+      "text": "# Ollama بىلەن Qwen نى يەرلىك ئىجرا قىلىش\nollama run qwen3.5:2b     # كىچىك، نوتبۇكقا ماس\nollama run qwen3.8:27b    # كۈچلۈكرەك، چوڭ GPU / ئىچكى ساقلىغۇچ لازىم"
+    },
+    {
+      "type": "link",
+      "text": "Qwen3.8-Max ئېلانى (qwen.ai)",
+      "href": "https://qwen.ai/blog?id=qwen3.8"
     },
     {
       "type": "heading",
-      "text": "Qwen ئالاھىدىلىكى",
-      "level": 3
-    },
-    {
-      "type": "heading",
-      "text": "كۆپ تىللىق",
+      "text": "Meta: Muse ۋە Llama",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "ئىنگلىزچە، خىتايچە ۋە باشقا تىللاردا كۈچلۈك. ئازلىق تىللاردا قايتا تەربىيىلىگىلى بولىدۇ."
-    },
-    {
-      "type": "heading",
-      "text": "چوڭلۇق تاللاش",
-      "level": 2
+      "text": "Meta نىڭ ئوچۇق مودېللىرى"
     },
     {
       "type": "paragraph",
-      "text": "0.5B دىن 72B گىچە. تېلېفوندىن مۇلازىمېتىرغىچە ماسلاشتۇرغىلى بولىدۇ."
-    },
-    {
-      "type": "heading",
-      "text": "Llama",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "Meta نىڭ ئوچۇق مەنبە LLM ئائىلىسى"
-    },
-    {
-      "type": "paragraph",
-      "text": "Llama Meta تەرىپىدىن قۇرۇلغان، ئوچۇق مەنبە LLM ھەرىكىتىنىڭ ئاساسىي مودېللىرىدىن بىرى. Llama 3 ئۆلچەمدە state-of-the-art سەۋىيىسىگە يەتتى. كۆپ قۇرۇلما ۋە قوراللار Llama ئۈستىگە قۇرۇلغان."
+      "text": "Meta نىڭ ئەڭ يېڭى ئوچۇق مودېلى — Muse Spark Open (2026-يىلى 15-ئۆكتەبىر). ئۇ 816B پارامېتىرلىق (42B ئاكتىپ) MoE مودېل، 1M token context، تېكىست، رەسىم، ئاۋاز ۋە سىننى كىرگۈزۈش سۈپىتىدە قوبۇل قىلىدۇ، تېكىست چىقىرىدۇ. ئىجازەتنامىسى Muse Model License. ئۆز مۇلازىمېتىرىڭىزدا ئىجرا قىلىش ئۈچۈن NVFP4 نۇسخىسىغا كەم دېگەندە 700GB، BF16 غا 2TB GPU ئىچكى ساقلىغۇچى كېرەك."
     },
     {
       "type": "table",
       "rows": [
         [
           "مودېل",
-          "ئالاھىدىلىكى",
           "چوڭلۇقى",
-          "ماس ئىشلار"
+          "ئىجازەتنامە",
+          "ئىزاھات"
         ],
         [
-          "Llama 3.3",
-          "Latest، general",
-          "70B",
-          "production ready"
+          "Muse Spark Open",
+          "816B / 42B ئاكتىپ، 1M context",
+          "Muse Model License",
+          "coding ۋە agent ئىشلىرى ئۈچۈن؛ كۆپ ھالەتلىك"
         ],
         [
-          "Llama 3.2",
-          "Vision، edge",
-          "1B-90B",
-          "multimodal"
+          "Muse Glimmer 30B",
+          "29.6B، 131K context",
+          "Apache 2.0",
+          "2026-يىلى ئاۋغۇست؛ Muse Spark تىن تاۋلانغان، ئادەتتىكى كومپيۇتېردا ئىجرا قىلىشقا لايىھەلەنگەن"
         ],
         [
-          "Llama 3.1",
-          "Long context",
-          "8B-405B",
-          "128K context"
+          "Llama 4 Scout",
+          "17B ئاكتىپ، 16 expert",
+          "Llama 4 Community License",
+          "2025-يىلى 5-ئاپرېل؛ Llama ئائىلىسىنىڭ ئەڭ يېڭىسى"
         ],
         [
-          "Code Llama",
-          "Code specialized",
-          "7B-70B",
-          "programming"
+          "Llama 4 Maverick",
+          "17B ئاكتىپ، 128 expert",
+          "Llama 4 Community License",
+          "2025-يىلى 5-ئاپرېل"
         ]
       ]
     },
@@ -15484,7 +15239,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# Ollama بىلەن Llama نى ئىجرا قىلىش \nollama pull llama3.3\n\n # سۆھبەت باشلاش \nollama run llama3.3\n\n # API سۈپىتىدە ئىشلىتىش \ncurl http://localhost:11434/api/generate -d '{\n  \"model\": \"llama3.3\",\n  \"prompt\": \"Explain quantum computing\"\n}'"
+      "text": "# Ollama بىلەن Llama 4 Scout نى ئىجرا قىلىش (چوڭ ئىچكى ساقلىغۇچ لازىم)\nollama pull llama4:scout\nollama run llama4:scout\n\n# API سۈپىتىدە ئىشلىتىش\ncurl http://localhost:11434/api/generate -d '{\n  \"model\": \"llama4:scout\",\n  \"prompt\": \"Explain quantum computing\"\n}'"
+    },
+    {
+      "type": "link",
+      "text": "Muse Spark Open ئېلانى (research.meta.ai)",
+      "href": "https://research.meta.ai/blog/muse-spark-open"
     },
     {
       "type": "heading",
@@ -15497,39 +15257,45 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Mistral AI فرانسىيە ستارتاپى. ئۈنۈملۈك، تېز مودېللار بىلەن تونۇلغان. Mixtral MoE قۇرۇلمىسى بىلەن يۇقىرى سۈپەتنى تۆۋەن باھادا تەمىنلەيدۇ."
+      "text": "Mistral AI — فرانسىيە شىركىتى. 2026-يىلى 6-ئۆكتەبىر Mistral Large 4 نىڭ ئالدىن كۆرۈش API سىنى ئېلان قىلدى: 1T ئەتراپىدا پارامېتىر (52B ئاكتىپ)، كۆپ ھالەتلىك، 1M context. Mistral ئېغىرلىقىنى «ئاي ئاخىرىغىچە» ئېچىشنى ۋەدە قىلدى؛ 2026-يىلى 24-ئۆكتەبىرگىچە تېخى ئېچىلمىدى."
     },
     {
       "type": "table",
       "rows": [
         [
           "مودېل",
-          "ئالاھىدىلىكى",
           "چوڭلۇقى",
+          "ئىجازەتنامە",
           "ماس ئىشلار"
         ],
         [
-          "Mistral Large",
-          "Flagship",
-          "123B",
-          "enterprise"
+          "Mistral Large 4",
+          "1.05T / 52B ئاكتىپ",
+          "ئېغىرلىقى تېخى ئېچىلمىدى (ئالدىن كۆرۈش API)",
+          "ئەڭ كۈچلۈك، كارخانا"
         ],
         [
-          "Mixtral 8x22B",
-          "MoE، efficient",
-          "141B MoE",
-          "high throughput"
+          "Mistral Medium 3.5",
+          "128B",
+          "ئۆزگىچە",
+          "كارخانا"
         ],
         [
-          "Mistral Small",
-          "Fast، cheap",
-          "22B",
-          "latency sensitive"
+          "Mistral Small 4",
+          "119B",
+          "Apache 2.0",
+          "ئۈنۈملۈك، ئۆز مۇلازىمېتىرىدا"
         ],
         [
-          "Codestral",
-          "Code specialized",
-          "22B",
+          "Ministral 3",
+          "3B، 14B قاتارلىق",
+          "Apache 2.0",
+          "نوتبۇك ۋە كىچىك ئۈسكۈنە"
+        ],
+        [
+          "Devstral 2",
+          "123B ۋە Small 2 (24B)",
+          "—",
           "programming"
         ]
       ]
@@ -15551,6 +15317,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     {
       "type": "paragraph",
       "text": "EU دا قۇرۇلغان، GDPR ۋە AI Act تەلەپلىرىگە ماس."
+    },
+    {
+      "type": "link",
+      "text": "Mistral Large 4 ئېلانى (mistral.ai)",
+      "href": "https://mistral.ai/news/mistral-large-4/"
     },
     {
       "type": "heading",
@@ -15590,12 +15361,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "Text Generation Inference",
+      "text": "SGLang",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Hugging Face نىڭ inference server. Docker بىلەن ئاسان deployment."
+      "text": "يۇقىرى throughput لىق inference server. Meta ۋە Qwen نىڭ چوڭ مودېللىرى ئۈچۈن رەسمىي قوللىنىدۇ."
     },
     {
       "type": "paragraph",
@@ -15607,7 +15378,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# === Ollama بىلەن === \n # ئورنىتىش \ncurl -fsSL https://ollama.com/install.sh | sh\n\n # مودېل ئىجرا \nollama run qwen2.5:7b\n\n # === vLLM بىلەن === \npip install vllm\n\n # API server قوزغىتىش \npython -m vllm.entrypoints.openai.api_server \\\n    --model Qwen/Qwen2.5-7B-Instruct \\\n    --port 8000\n\n # === Docker TGI بىلەن === \ndocker run --gpus all -p 8080:80 \\\n    ghcr.io/huggingface/text-generation-inference:latest \\\n    --model-id meta-llama/Llama-3.3-70B-Instruct"
+      "text": "# === Ollama بىلەن ===\n# ئورنىتىش\ncurl -fsSL https://ollama.com/install.sh | sh\n\n# مودېل ئىجرا\nollama run qwen3.5:4b\n\n# === vLLM بىلەن (OpenAI غا ماس API server) ===\npip install vllm\nvllm serve Qwen/Qwen3.8-27B --port 8000"
     },
     {
       "type": "heading",
@@ -15632,7 +15403,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from  unsloth  import  FastLanguageModel\n from  trl  import  SFTTrainer\n\n # مودېلنى يۈكلەش (4-bit quantized) \nmodel, tokenizer = FastLanguageModel. from_pretrained (\n    model_name= \"unsloth/Qwen2.5-7B-Instruct\" ,\n    max_seq_length= 2048 ,\n    load_in_4bit= True ,\n)\n\n # LoRA adapter قوشۇش \nmodel = FastLanguageModel. get_peft_model (\n    model,\n    r= 16 ,                     # LoRA rank \n    target_modules=[ \"q_proj\" ,  \"k_proj\" ,  \"v_proj\" ,  \"o_proj\" ],\n    lora_alpha= 16 ,\n    lora_dropout= 0 ,\n    bias= \"none\" ,\n)\n\n # تەربىيىلەش \ntrainer = SFTTrainer(\n    model=model,\n    tokenizer=tokenizer,\n    train_dataset=dataset,\n    max_seq_length= 2048 ,\n    dataset_text_field= \"text\" ,\n)\n\ntrainer. train ()"
+      "text": "from unsloth import FastLanguageModel\nfrom trl import SFTConfig, SFTTrainer\n\n# مودېلنى يۈكلەش (4-bit quantized)\nmodel, tokenizer = FastLanguageModel.from_pretrained(\n    model_name=\"unsloth/Qwen3-4B-Instruct-2507\",\n    max_seq_length=2048,\n    load_in_4bit=True,\n)\n\n# LoRA adapter قوشۇش\nmodel = FastLanguageModel.get_peft_model(\n    model,\n    r=16,                     # LoRA rank\n    target_modules=[\"q_proj\", \"k_proj\", \"v_proj\", \"o_proj\"],\n    lora_alpha=16,\n    lora_dropout=0,\n    bias=\"none\",\n)\n\n# تەربىيىلەش (dataset — ئۆزىڭىزنىڭ \"text\" ستونلۇق سانلىق مەلۇماتى)\ntrainer = SFTTrainer(\n    model=model,\n    processing_class=tokenizer,\n    train_dataset=dataset,\n    args=SFTConfig(max_length=2048, dataset_text_field=\"text\"),\n)\n\ntrainer.train()"
     },
     {
       "type": "heading",
@@ -15669,7 +15440,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "type": "table",
       "rows": [
         [
-          "ئىشلەتىش سىنارىيەسى",
+          "ئىشلىتىش سىنارىيەسى",
           "بىخەتەر تەۋسىيە",
           "سەۋەب"
         ],
@@ -15708,46 +15479,43 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "type": "table",
       "rows": [
         [
-          "ئىشلەتىش سىنارىيەسى",
+          "ئىشلىتىش سىنارىيەسى",
           "مودېل (يەرلىك ئىجرا)",
           "ئەسكەرتىش"
         ],
         [
           "مۇرەككەپ reasoning",
-          "DeepSeek-R1",
-          "⚠️ پەقەت يەرلىك، API ئەمەس"
+          "DeepSeek-V4",
+          "⚠️ پەقەت يەرلىك، API ئەمەس؛ چوڭ مۇلازىمېتىر لازىم"
         ],
         [
-          "كۆپ تىللىق",
-          "Qwen2.5",
+          "كۆپ تىللىق، كىچىك ئۈسكۈنە",
+          "Qwen3.5 (كىچىك نۇسخىلىرى)",
           "⚠️ پەقەت يەرلىك، API ئەمەس"
         ],
         [
           "coding",
-          "DeepSeek-Coder",
+          "Qwen3.8-27B",
           "⚠️ پەقەت يەرلىك، API ئەمەس"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "ئەسكەرتىش: ھەر مودېلنىڭ license ئۆزگىچە. تىجارەت ئىشلىتىش ئۈچۈن Apache 2.0 ياكى MIT license بولغانلارنى تاللاڭ. بەزى مودېللار (مەسىلەن Llama) تىجارەت چەكلىمىسى بار."
+      "text": "خىتايدىن سىرتتىكى ئوچۇق تاللاشلار: Meta نىڭ Muse Glimmer 30B (Apache 2.0) ۋە Mistral نىڭ Ministral 3، Mistral Small 4 (Apache 2.0)."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەسكەرتىش: ھەر مودېلنىڭ ئىجازەتنامىسى ئۆزگىچە. تىجارەتتە ئىشلىتىش ئۈچۈن Apache 2.0 ياكى MIT ئىجازەتنامىلىكلەرنى تاللاڭ. Llama ۋە Muse Spark Open قاتارلىق مودېللارنىڭ ئۆز ئىجازەتنامىسىدە شەرت ۋە چەكلىمىلەر بار."
     },
     {
       "type": "paragraph",
       "text": "⚠️ ئاخىرقى ئەسكەرتىش: شەخسىي، مەخپىي ياكى سەزگۈر ئۇچۇرلارنى خىتاي AI مودېللىرىنىڭ API لىرىغا ئەۋەتمەڭ. ئەگەر بۇ مودېللارنى ئىشلىتىشنى خالىسىڭىز، چوقۇم ئۆز مۇلازىمېتىرىڭىزدا يەرلىك ئىجرا قىلىڭ ."
     },
     {
-      "type": "paragraph",
-      "text": "// OpenSource_LLM_Guide v1.0 | idirak.com | 2026"
-    },
-    {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن ئوچۇق مەنبە LLM ئۇيغۇرچە قوللانمىسى"
-    },
-    {
-      "type": "paragraph",
-      "text": "DeepSeek · Qwen · Llama · Mistral · Self-Host · Fine-tune"
+      "type": "link",
+      "text": "Hugging Face دا ئوچۇق مودېللارنى ئىزدەش",
+      "href": "https://huggingface.co/models"
     }
   ],
   "ai-safety-alignment": [

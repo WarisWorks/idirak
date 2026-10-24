@@ -423,7 +423,8 @@
     },
     "icon": "brain",
     "date": "2026-04",
-    "image": "/articles/images/ai-encyclopedia-art.webp"
+    "image": "/articles/images/ai-encyclopedia-art.webp",
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "aws",
@@ -442,7 +443,8 @@
     "icon": "cloud",
     "logo": "/icons/aws-color.svg",
     "date": "2026-04",
-    "image": "/articles/images/aws-art.webp"
+    "image": "/articles/images/aws-art.webp",
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "azure",
@@ -460,17 +462,18 @@
     },
     "icon": "cloud",
     "date": "2026-04",
-    "image": "/articles/images/azure-art.webp"
+    "image": "/articles/images/azure-art.webp",
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "huggingface",
     "title": {
-      "uy": "Hugging Face — ئۇيغۇرچە تولۇق يىلنامە",
-      "en": "Hugging Face — Complete Guide"
+      "uy": "Hugging Face — ئۇيغۇرچە قوللانما",
+      "en": "Hugging Face — Guide"
     },
     "description": {
-      "uy": "سۈنئىي ئىدراك مودېللىرى ۋە NLP قوراللىرىنىڭ ئاچقۇچى سۇپىسى ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to the AI models and NLP tools platform"
+      "uy": "Hugging Face Hub، Spaces، transformers v5، Inference Providers ۋە باھالار ھەققىدە قوللانما (2026)",
+      "en": "Guide to the Hugging Face Hub, Spaces, transformers v5, Inference Providers and pricing (2026)"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -479,7 +482,9 @@
     "icon": "brain",
     "logo": "/icons/huggingface-color.svg",
     "date": "2026-04",
-    "image": "/articles/images/huggingface-art.webp"
+    "image": "/articles/images/huggingface-art.webp",
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "anthropic-claude",
@@ -539,7 +544,8 @@
     },
     "icon": "cpu",
     "date": "2026-04",
-    "image": "/articles/images/rag-ai-algorithms-art.webp"
+    "image": "/articles/images/rag-ai-algorithms-art.webp",
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "langchain",
@@ -557,7 +563,8 @@
     },
     "icon": "code",
     "date": "2026-04",
-    "image": "/articles/images/langchain-art.webp"
+    "image": "/articles/images/langchain-art.webp",
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "ollama-local-llm",
@@ -576,7 +583,8 @@
     "icon": "cpu",
     "logo": "/icons/ollama.svg",
     "date": "2026-04",
-    "image": "/articles/images/ollama-local-llm-art.webp"
+    "image": "/articles/images/ollama-local-llm-art.webp",
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "python-ai",
@@ -631,7 +639,8 @@
     "icon": "cloud",
     "logo": "/icons/googlecloud-color.svg",
     "date": "2026-04",
-    "image": "/articles/images/gcp-art.webp"
+    "image": "/articles/images/gcp-art.webp",
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "fastapi-langchain",
@@ -649,7 +658,8 @@
     },
     "icon": "code",
     "date": "2026-04",
-    "image": "/articles/images/fastapi-langchain-art.webp"
+    "image": "/articles/images/fastapi-langchain-art.webp",
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "hosting-platforms",
@@ -667,7 +677,8 @@
     },
     "icon": "cloud",
     "date": "2026-04",
-    "image": "/articles/images/hosting-platforms-art.webp"
+    "image": "/articles/images/hosting-platforms-art.webp",
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "ai-agents",
@@ -839,12 +850,12 @@
   {
     "id": "open-source-llms",
     "title": {
-      "uy": "ئوچۇق مەنبە LLM لار — DeepSeek، Qwen، Llama",
-      "en": "Open Source LLMs — DeepSeek, Qwen, Llama Guide"
+      "uy": "ئوچۇق ئېغىرلىقلىق LLM لار — DeepSeek، Qwen، Meta، Mistral (2026)",
+      "en": "Open-Weight LLMs — DeepSeek, Qwen, Meta, Mistral (2026)"
     },
     "description": {
-      "uy": "DeepSeek، Qwen، Llama، Mistral قاتارلىق ئوچۇق مەنبە مودېللار، deployment ۋە fine-tuning",
-      "en": "Guide to open source models like DeepSeek, Qwen, Llama, Mistral with deployment and fine-tuning"
+      "uy": "DeepSeek V4، Qwen3.8، Meta Muse Spark Open ۋە Mistral نىڭ ئوچۇق مودېللىرى، Ollama/vLLM بىلەن يايدۇرۇش ۋە fine-tuning (2026-يىلى ئۆكتەبىر)",
+      "en": "DeepSeek V4, Qwen3.8, Meta Muse Spark Open and Mistral open models, deploying with Ollama/vLLM, and fine-tuning (October 2026)"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -853,7 +864,9 @@
     "icon": "code",
     "logo": "/icons/deepseek-color.svg",
     "date": "2026-04",
-    "image": "/articles/images/open-source-llms-art.webp"
+    "image": "/articles/images/open-source-llms-art.webp",
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "ai-safety-alignment",

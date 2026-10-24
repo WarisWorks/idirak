@@ -249,7 +249,7 @@
 - [AI World — Complete Uyghur Encyclopedia](https://www.idirak.com/articles/ai-encyclopedia): Complete Uyghur encyclopedia and guide to the world of artificial intelligence
 - [AWS — Amazon Web Services](https://www.idirak.com/articles/aws): Comprehensive guide to Amazon's cloud computing platform
 - [Microsoft Azure — Complete Guide](https://www.idirak.com/articles/azure): Complete guide to Microsoft's Azure cloud platform
-- [Hugging Face — Complete Guide](https://www.idirak.com/articles/huggingface): Complete guide to the AI models and NLP tools platform
+- [Hugging Face — Guide](https://www.idirak.com/articles/huggingface): Guide to the Hugging Face Hub, Spaces, transformers v5, Inference Providers and pricing (2026)
 - [Anthropic & Claude — Complete Guide](https://www.idirak.com/articles/anthropic-claude): Complete guide to Anthropic and Claude AI assistant
 - [OpenAI & ChatGPT — Complete Guide](https://www.idirak.com/articles/openai-chatgpt): OpenAI and ChatGPT in October 2026: GPT-6 Astra, 6.1 Sol and Luna, ChatGPT plans, Codex, dots, retired models and Responses API code samples
 - [RAG & AI Algorithms — Complete Guide](https://www.idirak.com/articles/rag-ai-algorithms): Complete guide to RAG and AI algorithms
@@ -269,7 +269,7 @@
 - [Vibe Coding — Complete Guide](https://www.idirak.com/articles/vibe-coding): Guide to AI coding tools like Cursor, Claude Code, v0 and modern development workflow
 - [MCP — Model Context Protocol Guide](https://www.idirak.com/articles/mcp-model-context-protocol): Complete Uyghur guide to MCP — history, architecture, building servers, and usage
 - [Google Gemini — Complete Guide](https://www.idirak.com/articles/google-gemini): Current Gemini lineup — Gemini 4 Argon, 3.8 Flash, Flash-Lite and Nano 4 — plus retired models and the Interactions API
-- [Open Source LLMs — DeepSeek, Qwen, Llama Guide](https://www.idirak.com/articles/open-source-llms): Guide to open source models like DeepSeek, Qwen, Llama, Mistral with deployment and fine-tuning
+- [Open-Weight LLMs — DeepSeek, Qwen, Meta, Mistral (2026)](https://www.idirak.com/articles/open-source-llms): DeepSeek V4, Qwen3.8, Meta Muse Spark Open and Mistral open models, deploying with Ollama/vLLM, and fine-tuning (October 2026)
 - [AI Safety & Alignment — Complete Guide](https://www.idirak.com/articles/ai-safety-alignment): Guide to RLHF, Constitutional AI, Red Teaming, Guardrails and AI safety techniques
 - [Perplexity AI — AI Search Engine Guide](https://www.idirak.com/articles/perplexity-ai): Perplexity features, Free/Pro/Max pricing, Comet, and the Agent API that replaced Sonar. October 2026
 - [Grok and xAI — 2026 Guide](https://www.idirak.com/articles/grok-xai): October 2026 guide to grok-4.7 pricing, the API, X search, and the open Grok-1 weights
