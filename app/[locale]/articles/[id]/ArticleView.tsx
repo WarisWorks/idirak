@@ -28,6 +28,8 @@ interface ArticleData {
   id: string;
   file?: string;
   title: { uy: string; en: string };
+  /** Show the original English title under the Uyghur h1. */
+  showEnglishTitle?: boolean;
   description: { uy: string; en: string };
   category: { uy: string; en: string };
   icon: string;
@@ -244,6 +246,11 @@ export default function ArticleView({
                   {article.updatedAt && <span className="text-xs text-n-4">{language === "uy" ? "يېڭىلانغان" : "Updated"}: <time dateTime={article.updatedAt} dir="ltr">{article.updatedAt}</time></span>}
                 </div>
                 <h1 className="max-w-4xl text-2xl font-semibold tracking-tight text-n-1 min-[380px]:text-3xl sm:text-5xl">{article.title[language]}</h1>
+                {language === "uy" && article.showEnglishTitle ? (
+                  <p className="mt-3 max-w-4xl text-base font-medium text-n-3 sm:text-xl">
+                    <bdi lang="en" dir="ltr">({article.title.en})</bdi>
+                  </p>
+                ) : null}
                 <p className="mt-5 max-w-3xl text-base leading-8 text-n-3 sm:text-lg">{article.description[language]}</p>
               </div>
               {article.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-n-1/10"><Image src={article.image} alt="" fill className="object-cover" sizes="21rem" /></div> : null}

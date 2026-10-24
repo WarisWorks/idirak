@@ -465,7 +465,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئىنسان ئىدراكىدىن كۆپ ھەسسە يۇقىرى. ئىلمى، ئىجادىيلىق، ئىجتىمائى كۆندۈرۈش قاتارلىق بارلىق ساھەدە ئەڭ ئاقىللىق ئىنساندىنمۇ ئۈستۈن. Nick Bostrom نىڭ «Superintelligence» كىتابىدا چوڭقۇر تەھلىل قىلىنغان. Stephen Hawking، Elon Musk ASI نى ئىنسانىيەتنىڭ ئاخىرقى ئىختىرا قىلغۇچىسى ياكى ئەڭ چوڭ خەتىرى دەپ ئاتىغان. ئاگاھلاندۇرۇش: ASI نىڭ ماقسىتى ئىنسانلارنىڭ ماقسىتىغا ماسلاشتۇرۇلمىسا «Alignment Problem» كەلتۈرىپ چىقىرىدۇ — Anthropic، DeepMind نىڭ ئەڭ ئاساسلىق تەتقىقات مەسىلىسى شۇ."
+      "text": "ئىنسان ئىدراكىدىن كۆپ ھەسسە يۇقىرى. ئىلمى، ئىجادىيلىق، ئىجتىمائى كۆندۈرۈش قاتارلىق بارلىق ساھەدە ئەڭ ئاقىللىق ئىنساندىنمۇ ئۈستۈن. Nick Bostrom نىڭ «Superintelligence» كىتابىدا چوڭقۇر تەھلىل قىلىنغان. Stephen Hawking، Elon Musk ASI نى ئىنسانىيەتنىڭ ئاخىرقى ئىختىرا قىلغۇچىسى ياكى ئەڭ چوڭ خەتىرى دەپ ئاتىغان. ئاگاھلاندۇرۇش: ASI نىڭ مەقسىتى ئىنسانلارنىڭ مەقسىتىگە ماسلاشتۇرۇلمىسا «Alignment Problem» كەلتۈرىپ چىقىرىدۇ — Anthropic، DeepMind نىڭ ئەڭ ئاساسلىق تەتقىقات مەسىلىسى شۇ."
     },
     {
       "type": "paragraph",
@@ -1408,7 +1408,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AI نىڭ ئىنسان قىممەتلىرى ۋە ماقسىتىغا ماسلىشىشى. Anthropic نىڭ Constitutional AI شۇنىڭغا مەركەزلىشىدۇ."
+      "text": "AI نىڭ ئىنسان قىممەتلىرى ۋە مەقسىتىگە ماسلىشىشى. Anthropic نىڭ Constitutional AI شۇنىڭغا مەركەزلىشىدۇ."
     },
     {
       "type": "heading",
@@ -2810,7 +2810,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Microsoft OpenAI غا 13 مىلىيارد دوللار سالمىدا ئالغان. Azure OpenAI Service ئارقىلىق GPT-4, DALL-E, Codex قاتارلىق مودېللەرنى API ئارقىلىق ئىشلىتەلەيسىز."
+      "text": "Microsoft OpenAI غا 13 مىليارد دوللار مەبلەغ سالغان. Azure OpenAI Service ئارقىلىق GPT-4, DALL-E, Codex قاتارلىق مودېللەرنى API ئارقىلىق ئىشلىتەلەيسىز."
     },
     {
       "type": "paragraph",
@@ -4392,7 +4392,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بىخەتەر، پايدىلىق ۋە ئادالەتلىك AI قۇرۇش ئۈچۈن قۇرۇلغان — دۇنيانىڭ ئىلگىرىلىمىچى AI تەتقىقات شىركىتى"
+      "text": "بىخەتەر، پايدىلىق ۋە ئادالەتلىك AI قۇرۇش ئۈچۈن قۇرۇلغان — دۇنيادىكى ئالدىنقى قاتاردىكى AI تەتقىقات شىركىتى"
     },
     {
       "type": "paragraph",
@@ -4426,7 +4426,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Anthropic 2021-يىلى OpenAI نىڭ سابىق خىزمەتچىلىرى تەرىپىدىن قۇرۇلغان. Dario Amodei (CEO) ۋە Daniela Amodei (President) قارەندىشلەر شىركەتنى باشقۇرىدۇ. مەنزىل: San Francisco, California."
+      "text": "Anthropic 2021-يىلى OpenAI نىڭ سابىق خىزمەتچىلىرى تەرىپىدىن قۇرۇلغان. Dario Amodei (CEO) ۋە Daniela Amodei (President) ئىسىملىك قېرىنداشلار شىركەتنى باشقۇرىدۇ. باش ئىشخانىسى: San Francisco, California."
     },
     {
       "type": "paragraph",
@@ -4434,12 +4434,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "ئاساسلىق ماقسەت",
+      "text": "ئاساسلىق مەقسەت",
       "level": 3
     },
     {
       "type": "paragraph",
-      "text": "«بىخەتەر AI قۇرۇش» — AI بىخەتەرلىكى تەتقىقاتى (Alignment, Interpretability) ۋە يۇقىرى ئىقتىدارلىق AI مودېل قۇرۇش ئوتتۇرىسىدىكى توغرا تازلاپ. ئاشۇنىڭ بىلەن بىرلا ۋاقىتتا ئۈستۈنلۈكلۈك AI قۇرۇش."
+      "text": "«بىخەتەر AI قۇرۇش» — AI بىخەتەرلىكى تەتقىقاتى (Alignment, Interpretability) بىلەن يۇقىرى ئىقتىدارلىق AI مودېللىرىنى قۇرۇش ئوتتۇرىسىدا توغرا تەڭپۇڭلۇق ساقلاش، شۇنىڭ بىلەن بىرگە ئالدىنقى قاتاردىكى AI مودېللىرىنى ياساش."
     },
     {
       "type": "paragraph",
@@ -4447,12 +4447,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "سالمىدا ئالغانلار",
+      "text": "مەبلەغ سالغۇچىلار",
       "level": 3
     },
     {
       "type": "paragraph",
-      "text": "Google $300M+ (2023), Amazon $4 مىلياردلىق سالمىدا، Spark Capital, Salesforce Ventures قاتارلىقلار سالمىدا ئالغان. جەمئىي $7.7 مىلياردتىن ئارتۇق مولىيە جەلپ قىلغان."
+      "text": "Google (2023-يىلى $300 مىليوندىن ئارتۇق)، Amazon ($4 مىليارد)، Spark Capital ۋە Salesforce Ventures قاتارلىقلار Anthropic قا مەبلەغ سالغان. شىركەت جەمئىي $7.7 مىلياردتىن ئارتۇق مەبلەغ توپلىغان."
     },
     {
       "type": "paragraph",
@@ -4465,7 +4465,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Anthropic نىڭ ئۆزگىچە تەتقىقات ئۇسۇلى. مودېلغا «قانۇن دەستۈرى» (Constitution) بەرگەندىن كېيىن، مودېل ئۆزىنى ئۆزى باھالاپ ياخشىلايدۇ. RLHF دىن يۇقىرى ئىقتىدارلىق."
+      "text": "Anthropic نىڭ ئۆزگىچە تەتقىقات ئۇسۇلى. مودېلغا «ئاساسىي قانۇن» (Constitution) بېرىلگەندىن كېيىن، مودېل ئۆزىنى ئۆزى باھالاپ ياخشىلايدۇ. RLHF دىن يۇقىرى ئىقتىدارلىق."
     },
     {
       "type": "paragraph",
@@ -4478,7 +4478,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Amazon AWS Bedrock ئارقىلىق Claude نى تەمىنلەيدۇ. $4 مىلياردلىق سالمىدا كېلىشىم. Claude مودېللىرى AWS Bedrock، Google Cloud Vertex AI ۋە API ئارقىلىق ئىشلىتىلىدۇ."
+      "text": "Amazon AWS Bedrock ئارقىلىق Claude نى تەمىنلەيدۇ. $4 مىلياردلىق مەبلەغ سېلىش كېلىشىمى تۈزۈلگەن. Claude مودېللىرى AWS Bedrock، Google Cloud Vertex AI ۋە API ئارقىلىق ئىشلىتىلىدۇ."
     },
     {
       "type": "paragraph",
@@ -4491,7 +4491,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ChatGPT (OpenAI) ۋە Gemini (Google) بىلەن بازاردا رەقابەت قىلىدۇ. كارخانا دەرىجىسىدە Claude نى ئىشلىتىش ناھايىتى تېز ئۆسۈشتە. 2024-يىلى دروي 1 مىلياردلىق كىرىم مۆلچەرلىنىدۇ."
+      "text": "ChatGPT (OpenAI) ۋە Gemini (Google) بىلەن بازاردا رەقابەت قىلىدۇ. كارخانا دەرىجىسىدە Claude نى ئىشلىتىش ناھايىتى تېز ئۆسۈشتە. 2024-يىلى تەخمىنەن $1 مىليارد يىللىق كىرىم مۆلچەرلەنگەن."
     },
     {
       "type": "heading",
@@ -4593,18 +4593,18 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Claude for Teams",
           "تىم Claude",
-          "كىچىك تىملار ئۈچۈن ئورتاقلىشىلىدىغان Projects، ئۇزۇن مەزمۇن دەرىچىسى، تېزلىتىلگەن API.",
-          "تۆلەملىك"
+          "كىچىك تىملار ئۈچۈن ئورتاقلىشىلىدىغان Projects، ئۇزۇن context كۆزنىكى، تېزلىتىلگەن API.",
+          "ھەقلىق"
         ],
         [
           "Claude Code",
           "كود يېزىش ياردەمچىسى",
-          "تولۇق كود تۈزەلگۈسى، ھۆججەت سىستېمىسى بىلەن ئۇلىنىدىغان CLI Agent. تەرەققىياتچىلار ئۈچۈن.",
+          "تېرمىنالدا ئىشلەيدىغان، ھۆججەت سىستېمىسى بىلەن ئۇلىنىدىغان CLI Agent. تەرەققىياتچىلار ئۈچۈن.",
           "يېڭى"
         ],
         [
           "Claude in Chrome",
-          "Chrome كۆرگۈ Agent",
+          "Chrome توركۆرگۈ Agent",
           "Chrome توركۆرگۈسىدە بىۋاسىتە Claude ئارقىلىق تور بەتلىرىنى ئوقۇش ۋە ۋەزىپىلەرنى ئىجرا قىلىش.",
           "يېڭى"
         ],
@@ -4616,32 +4616,32 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Google Vertex AI + Claude",
-          "Google Cloud تا Claude",
+          "Google Cloud دا Claude",
           "Google Cloud Vertex AI ئارقىلىق Claude مودېللىرىنى GCP مۇھىتىدا ئىشلىتىش.",
           "مەشھۇر"
         ],
         [
           "Prompt Library",
-          "تەتكۈز كۈتۈپخانىسى",
-          "Anthropic نىڭ رەسمىي تەتكۈز نۇسخىلىرى كۈتۈپخانىسى. ئىشلىتىش ئۈلگىلىرى ۋە باشقۇرۇش.",
+          "تەتكۈز كۇتۇپخانىسى",
+          "Anthropic نىڭ رەسمىي تەتكۈز ئۈلگىلىرى كۇتۇپخانىسى. ئىشلىتىش ئۈلگىلىرى ۋە باشقۇرۇش.",
           "ھەقسىز"
         ],
         [
           "Model Context Protocol (MCP)",
-          "مودېل مۇلازىمەت ئۇلىنىش",
+          "مودېل مەزمۇن (context) كېلىشىمى",
           "Claude نى تاشقى مۇلازىمەتلەر (GitHub, Notion, Slack…) بىلەن باغلاش ئۈچۈن ئوچۇق ئۆلچەم.",
           "يېڭى"
         ],
         [
           "Workspaces",
           "تەشكىلات خىزمەت بوشلۇقى",
-          "تەشكىلات ئىچىدە API كىلىتى، خارجىيەت ۋە ئىشلىتىش سانلىقلىرىنى باشقۇرۇش.",
+          "تەشكىلات ئىچىدە API ئاچقۇچى، خىراجەت ۋە ئىشلىتىش سانلىق مەلۇماتلىرىنى باشقۇرۇش.",
           "كارخانا"
         ],
         [
           "Anthropic Docs",
           "رەسمىي ھۆججەتلەر",
-          "docs.anthropic.com — API يېتەكلىمىسى، تەتكۈز يازغانلىرى، مودېل بىلدۈرمىلىرى ۋە كۆپ ئۇچۇر.",
+          "docs.anthropic.com — API يېتەكلىمىسى، تەتكۈز يېزىش قوللانمىسى، مودېللار ھەققىدىكى ئۇچۇرلار ۋە باشقا مەزمۇنلار.",
           "ھەقسىز"
         ]
       ]
@@ -4671,25 +4671,25 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Messages API",
           "ئۇچۇر API",
-          "ئاساسلىق API نۇقتىسى. system، user، assistant رولى بىلەن كۆپ مەرتىبىلىك سۆھبەت قۇرۇش.",
+          "ئاساسلىق API نۇقتىسى. system، user، assistant روللىرى ئارقىلىق كۆپ قېتىملىق سۆھبەت قۇرۇش.",
           "ئاساسلىق"
         ],
         [
           "Streaming",
-          "ئاقىملىق جاۋاپ",
-          "Server-Sent Events ئارقىلىق مودېل جاۋابىنى يىلتىز ئەۋەتىش — ChatGPT ئۇسلۇبى.",
+          "ئېقىملىق جاۋاب",
+          "Server-Sent Events ئارقىلىق مودېل جاۋابىنى يېزىلىۋاتقان ھامان پارچە-پارچە ئەۋەتىش — ChatGPT ئۇسلۇبى.",
           "مەشھۇر"
         ],
         [
           "Tool Use (Function Calling)",
           "قورال ئىشلىتىش",
-          "Claude غا تاشقى قوراللار (ئىزدەش، ھىسابلاش، API…) نى چاقىرىش ئىقتىدارىنى بىرىش.",
+          "Claude غا تاشقى قوراللار (ئىزدەش، ھېسابلاش، API…) نى چاقىرىش ئىقتىدارىنى بېرىش.",
           "مەشھۇر"
         ],
         [
           "Vision (Image Input)",
           "رەسىم چۈشىنىش",
-          "رەسىمنى base64 ياكى URL شەكلىدە يوللاپ Claude تىن تەھلىل، چۈشەندۈرۈش سورىيالايسىز.",
+          "رەسىمنى base64 ياكى URL شەكلىدە يوللاپ Claude دىن تەھلىل ۋە چۈشەندۈرۈش سورىيالايسىز.",
           "مەشھۇر"
         ],
         [
@@ -4701,25 +4701,25 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Extended Thinking",
           "چوڭقۇر تەپەككۇر",
-          "Claude نىڭ جاۋاب بەرمەستىن بۇرۇن كۆپ ئۆيلىنىشى — مۇرەككەپ ماتېماتىكا، مانتىق ئۈچۈن.",
+          "Claude نىڭ جاۋاب بېرىشتىن بۇرۇن چوڭقۇر ئويلىنىشى — مۇرەككەپ ماتېماتىكا، مانتىق ئۈچۈن.",
           "يېڭى"
         ],
         [
           "Prompt Caching",
-          "تەتكۈز يادرولاش",
-          "ئۇزۇن system prompt لارنى يادروپلاش. خارجىيەتنى 90% ئاشۇرۇش، تېزلىكنى 85% كۆپەيتىش.",
+          "تەتكۈزنى غەملەش (Cache)",
+          "ئۇزۇن system prompt لارنى غەملەپ قايتا ئىشلىتىش. خىراجەتنى 90% گىچە ئازايتىپ، كۈتۈش ۋاقتىنى 85% گىچە قىسقارتىدۇ.",
           "يېڭى"
         ],
         [
           "Batch API",
-          "تۈركۈمدىكى ئىجرا",
-          "كۆپ سورىيالارنى ئاپتوماتىك توپلاپ ئىجرا قىلىش — 50% ئارزانلىق، ئاستا تۈگىمىسى بار.",
+          "تۈركۈملەپ ئىجرا قىلىش",
+          "نۇرغۇن تەلەپلەرنى بىر تۈركۈم قىلىپ ئىجرا قىلىش — 50% ئەرزان، لېكىن نەتىجە ئاستاراق چىقىدۇ.",
           "يېڭى"
         ],
         [
           "System Prompts",
-          "سىستېم تەتكۈزى",
-          "Claude نىڭ شەخسىيىتى، رولى ۋە ئۆزگەرتكۈسىز قائىدىلەرنى بەلگىلەيدىغان system بۆلىكى.",
+          "سىستېما تەتكۈزى",
+          "Claude نىڭ شەخسىيىتى، رولى ۋە ئۆزگەرمەس قائىدىلىرىنى بەلگىلەيدىغان system بۆلىكى.",
           "ئاساسلىق"
         ],
         [
@@ -4730,26 +4730,26 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Max Tokens",
-          "ئەڭ ئۇزۇن جاۋاپ",
+          "ئەڭ ئۇزۇن جاۋاب",
           "Claude نىڭ بىر قېتىملىق جاۋابىدىكى ئەڭ ئۇزۇن تامغا سانىنى چەكلەش.",
           "ئاساسلىق"
         ],
         [
           "Stop Sequences",
           "توختاش بەلگىسى",
-          "Claude نىڭ مەلۇم بەلگىگە يەتكەندە جاۋاپنى توختىتىشى. قۇرۇلمىلىق مەزمۇن ھاسىللاش ئۈچۈن.",
+          "Claude نىڭ مەلۇم بەلگىگە يەتكەندە جاۋابنى توختىتىشى. قۇرۇلمىلىق مەزمۇن ھاسىللاش ئۈچۈن.",
           "ئاساسلىق"
         ],
         [
           "Metadata",
           "ئىشلەتكۈچى ئۇچۇرى",
-          "API سورىيىسىغا ئىشلەتكۈچى ID قاتارلىق metadata قوشۇش — ئابۇزى بايقاش ئۈچۈن.",
+          "API تەلىپىگە ئىشلەتكۈچى ID قاتارلىق metadata قوشۇش — قالايمىقان ئىشلىتىشنى بايقاش ئۈچۈن.",
           "ئاساسلىق"
         ],
         [
           "Python / TypeScript SDK",
           "رەسمىي SDK",
-          "anthropic Python ۋە @anthropic-ai/sdk TypeScript كۈتۈپخانىلىرى — تولۇق type سالاھىيىتى.",
+          "anthropic Python ۋە @anthropic-ai/sdk TypeScript كۈتۈپخانىلىرى — تولۇق type قوللىشى بار.",
           "مەشھۇر"
         ]
       ]
@@ -4774,7 +4774,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "مودېلغا «قانۇن دەستۈرى» بىرىپ ئۆزىنى ئۆزى باھالاشتا ئىشلىتىش. RLHF دىن ئىبارەت بولمىغان ئىنسان ياقتۇرۇشىغا ماسلىشىش ئۇسۇلى."
+      "text": "مودېلغا «ئاساسىي قانۇن» بېرىپ، ئۇنىڭ ئۆز جاۋابلىرىنى ئۆزى باھالىشىغا ئىشلىتىش. پەقەت RLHF غىلا تايانمايدىغان، ئىنسان قىممەت قارىشىغا ماسلاشتۇرۇش ئۇسۇلى."
     },
     {
       "type": "heading",
@@ -4783,7 +4783,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "نېيرون تارماق ئىچىدە مەلۇماتنىڭ قانداق ئىجرا بولىدىغانلىقىنى چۈشىنىش — «AI نىڭ ئىچىنى كۆرۈش» تەتقىقاتى."
+      "text": "نېيرون تورى ئىچىدە ئۇچۇرنىڭ قانداق بىر تەرەپ قىلىنىدىغانلىقىنى چۈشىنىش — «AI نىڭ ئىچىنى كۆرۈش» تەتقىقاتى."
     },
     {
       "type": "heading",
@@ -4801,7 +4801,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "مودېلنى يايدۇرۇشتىن بۇرۇن قىزىل تىم ئارقىلىق بىخەتەرلىك يوچۇقلىرىنى بايقاش ۋە ياپىش تەتقىقاتى."
+      "text": "مودېلنى يايدۇرۇشتىن بۇرۇن قىزىل تىم ئارقىلىق بىخەتەرلىك يوچۇقلىرىنى بايقاش ۋە ئېتىش تەتقىقاتى."
     },
     {
       "type": "heading",
@@ -4810,7 +4810,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Anthropic AI بىخەتەرلىك سىياسەتلىرىنى دۆلەت ۋە خەلقئارا سەۋىيىدە ئالدىنقى سەپتە ئالىپ بارىدۇ."
+      "text": "Anthropic دۆلەت ۋە خەلقئارا سەۋىيىدە AI بىخەتەرلىك سىياسىتىنى تەشەببۇس قىلىشتا ئالدىنقى سەپتە تۇرىدۇ."
     },
     {
       "type": "heading",
@@ -4819,7 +4819,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AI نىڭ ئىنسان قىممەتلىرى ۋە ماقسىتىغا ماسلىشىش (Alignment) تەتقىقاتى — Anthropic نىڭ ئاساسلىق ئىلمىي يۆنىلىشى."
+      "text": "AI نىڭ ئىنسان قىممەتلىرى ۋە مەقسىتىگە ماسلىشىش (Alignment) تەتقىقاتى — Anthropic نىڭ ئاساسلىق ئىلمىي يۆنىلىشى."
     },
     {
       "type": "heading",
@@ -4875,7 +4875,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بارلىق ئىنسانىيەتكە پايدىلىق AI قۇرۇش ماقسىتىدا قۇرۇلغان تەتقىقات ۋە مەھسۇلات شىركىتى"
+      "text": "بارلىق ئىنسانىيەتكە پايدىلىق AI قۇرۇش مەقسىتىدە قۇرۇلغان تەتقىقات ۋە مەھسۇلات شىركىتى"
     },
     {
       "type": "paragraph",
@@ -4914,7 +4914,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Microsoft 2019-يىلى $1 مىلياردلىق سالمىدا ئالغان. 2023-يىلى $10 مىلياردلىق شەرتنامە تۈزۈلگەن. Azure OpenAI Service ئارقىلىق كارخانا بازىرىغا كىردى."
+      "text": "Microsoft 2019-يىلى OpenAI غا $1 مىليارد مەبلەغ سالغان. 2023-يىلى $10 مىلياردلىق شەرتنامە تۈزۈلگەن. Azure OpenAI Service ئارقىلىق كارخانا بازىرىغا كىردى."
     },
     {
       "type": "paragraph",

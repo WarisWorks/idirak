@@ -478,9 +478,10 @@
   {
     "id": "anthropic-claude",
     "title": {
-      "uy": "Anthropic & Claude — ئۇيغۇرچە تولۇق يىلنامە",
+      "uy": "Anthropic & Claude — ئۇيغۇرچە تولۇق قوللانما",
       "en": "Anthropic & Claude — Complete Guide"
     },
+    "showEnglishTitle": true,
     "description": {
       "uy": "Anthropic شىركىتى ۋە Claude سۈنئىي ئىدراك مودېلى ھەققىدە تولۇق قوللانما",
       "en": "Complete guide to Anthropic and Claude AI assistant"
@@ -492,7 +493,7 @@
     "icon": "brain",
     "logo": "/icons/claude-color.svg",
     "date": "2026-04",
-    "updatedAt": "2026-10-03",
+    "updatedAt": "2026-10-24",
     "image": "/articles/images/anthropic-claude-art.webp"
   },
   {
