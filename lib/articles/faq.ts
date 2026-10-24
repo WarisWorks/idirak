@@ -393,6 +393,48 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
       "answer": "ياق. ChatGPT، Gemini، VS Code Copilot، Cursor قاتارلىق نۇرغۇن client لار MCP نى قوللايدۇ."
     }
   ],
+  "vllm-high-speed-inference": [
+    {
+      "question": "vLLM نېمە؟",
+      "answer": "LLM لارنى GPU دا تېز ئىجرا قىلىدىغان ئوچۇق مەنبە inference engine. PagedAttention، continuous batching ۋە OpenAI-compatible API بىلەن كۆپ ئىشلەتكۈچىگە بىرلا ۋاقىتتا خىزمەت قىلىدۇ."
+    },
+    {
+      "question": "vLLM بىلەن Ollama نىڭ پەرقى نېمە؟",
+      "answer": "Ollama laptop ۋە يەرلىك سىناق ئۈچۈن ئاددىي؛ vLLM كۆپ تەلەپلىك production serving ئۈچۈن لايىھەلەنگەن."
+    },
+    {
+      "question": "TGI نى ئىشلىتىشكە بولامدۇ؟",
+      "answer": "TGI ھازىر maintenance mode دا. Hugging Face ئۆزى يېڭى لايىھىلەر ئۈچۈن vLLM ياكى SGLang نى تەۋسىيە قىلىدۇ."
+    }
+  ],
+  "docker-containers": [
+    {
+      "question": "Image بىلەن container نىڭ پەرقى نېمە؟",
+      "answer": "Image ئۆزگەرمەيدىغان قېلىپ؛ container بولسا شۇ image دىن قوزغىتىلغان ئىجرا بولۇۋاتقان process."
+    },
+    {
+      "question": "Dockerfile دا قايسى Node نەشرىنى ئىشلىتىش كېرەك؟",
+      "answer": "LTS نەشرىنى. Node 20 نىڭ قوللىشى 2026-يىلى 30-ئاپرېلدا ئاخىرلاشتى؛ ھازىر node:24-alpine مۇۋاپىق."
+    },
+    {
+      "question": "postgres:18 دە data نېمىشقا ساقلانمايدۇ؟",
+      "answer": "18-نەشرىدىن باشلاپ volume نى /var/lib/postgresql غا ئۇلاش كېرەك؛ كونا /var/lib/postgresql/data يولى 17 ۋە ئۇنىڭدىن تۆۋەن نەشرىلەر ئۈچۈن."
+    }
+  ],
+  "vector-database": [
+    {
+      "question": "Vector database نېمە؟",
+      "answer": "Embedding vector لارنى ساقلاپ، مەنىسى يېقىن مەزمۇننى تېز تاپىدىغان سانلىق مەلۇمات ئامبىرى. RAG نىڭ ئاساسىي قىسمى."
+    },
+    {
+      "question": "قايسى vector DB نى تاللىسام بولىدۇ؟",
+      "answer": "Prototype ئۈچۈن Chroma، managed production ئۈچۈن Pinecone، self-hosted ئۈچۈن Qdrant ياكى Weaviate، Postgres بار بولسا pgvector."
+    },
+    {
+      "question": "Retrieval سۈپىتى نېمىشقا ناچار بولىدۇ؟",
+      "answer": "كۆپىنچە database ئەمەس، chunk، embedding model ياكى metadata filter مەسىلىسى. Gold سوئاللار بىلەن باھالاڭ."
+    }
+  ],
   "perplexity-ai": [
     { question: "Perplexity نېمە؟", answer: "Perplexity — تورنى ھەقىقىي ۋاقىتتا ئىزدەپ، سوئالغا مەنبەلىك بىۋاسىتە جاۋاب بېرىدىغان AI ئىزدەش قورالى. 2022-يىلى قۇرۇلغان." },
     { question: "Perplexity نىڭ باھاسى قانچە؟", answer: "Free ھەقسىز. Pro ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17). Max ئايلىق $200 ياكى يىللىق $2,000. (2026-يىلى ئۆكتەبىر)" },

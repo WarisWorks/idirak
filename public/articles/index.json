@@ -730,7 +730,9 @@
     },
     "icon": "cpu",
     "date": "2026-04",
-    "image": "/articles/images/vllm-high-speed-inference-art.webp"
+    "image": "/articles/images/vllm-high-speed-inference-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "fine-tuning",
@@ -766,7 +768,9 @@
     },
     "icon": "database",
     "date": "2026-04",
-    "image": "/articles/images/vector-database-art.webp"
+    "image": "/articles/images/vector-database-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "fine-tuning-vs-rag",
@@ -802,7 +806,9 @@
     },
     "icon": "cloud",
     "date": "2026-04",
-    "image": "/articles/images/docker-containers-art.webp"
+    "image": "/articles/images/docker-containers-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "vibe-coding",
