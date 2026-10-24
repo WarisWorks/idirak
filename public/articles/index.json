@@ -1093,7 +1093,9 @@
       "machine learning terms Uyghur"
     ],
     "date": "2026-09",
-    "image": "/articles/images/uyghur-ai-glossary-art.webp"
+    "image": "/articles/images/uyghur-ai-glossary-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "speech-ai-asr-tts",
@@ -1184,7 +1186,9 @@
       "Uyghur language technology"
     ],
     "date": "2026-09",
-    "image": "/articles/images/uyghur-nlp-low-resource-art.webp"
+    "image": "/articles/images/uyghur-nlp-low-resource-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "ai-image-video-generation",
@@ -1193,7 +1197,7 @@
       "en": "AI Image and Video Generation"
     },
     "description": {
-      "uy": "تارقىلىش مودېلى قانداق ئىشلەيدۇ، Veo، Kling، Midjourney قاتارلىق مودېللار ۋە ياخشى تەلەپ يېزىش ئۇسۇلى",
+      "uy": "تارقىلىش مودېلى قانداق ئىشلەيدۇ، Gemini Omni، Kling، Midjourney قاتارلىق مودېللار ۋە ياخشى تەلەپ يېزىش ئۇسۇلى",
       "en": "How diffusion models work, the current image and video models, and how to write prompts that land"
     },
     "category": {
@@ -1205,8 +1209,8 @@
       "AI رەسىم ھاسىللاش",
       "AI سىن ھاسىللاش",
       "Midjourney ئۇيغۇرچە",
-      "Veo 3.1",
-      "Kling 3.0",
+      "Gemini Omni Flash",
+      "Kling 4.0",
       "prompt يېزىش",
       "AI resim hasillash",
       "AI image generation Uyghur",
@@ -1214,7 +1218,9 @@
       "diffusion model Uyghur"
     ],
     "date": "2026-09",
-    "image": "/articles/images/ai-image-video-generation-art.webp"
+    "image": "/articles/images/ai-image-video-generation-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "llm-wiki",
