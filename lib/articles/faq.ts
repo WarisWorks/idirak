@@ -259,6 +259,28 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
     { question: "transformers v5 دا نېمە ئۆزگەردى؟", answer: "2026-يىلى 26-يانۋار چىققان transformers v5 پەقەت PyTorch نى قوللايدۇ؛ TensorFlow ۋە JAX قوللىشى ئېلىپ تاشلاندى." },
     { question: "AutoTrain تېخى ئىشلىتىشكە بولامدۇ؟", answer: "AutoTrain ئەمدى ئاسراپ-يېڭىلانمايدۇ. Hugging Face ئورنىغا TRL، Axolotl ياكى transformers.Trainer نى تەۋسىيە قىلىدۇ." },
   ],
+  "ollama-local-llm": [
+    { question: "Ollama دا قايسى مودېلدىن باشلىسام بولىدۇ؟", answer: "Ollama نىڭ ئۆز ھۆججىتىدىمۇ مىسال قىلىنغان gemma4 دىن باشلاش ئەڭ ئاسان. 8-16GB RAM بولسا gemma4:e4b، ئاجىز كومپيۇتېردا gemma4:e2b ياخشى. ئۇلار رەسىم كۆرۈش، قورال چاقىرىش ۋە تەپەككۇر ھالىتىنى قوللايدۇ." },
+    { question: "Ollama ھەقسىزمۇ؟", answer: "Ollama نىڭ ئۆزى ئوچۇق كودلۇق ۋە ھەقسىز. مودېللار ئۆز كومپيۇتېرىڭىزدا ئىجرا بولغاچقا API ھەققى يوق، سانلىق مەلۇمات سىرتقا چىقمايدۇ — پەقەت توك ۋە ئۈسكۈنە خىراجىتى بار." },
+    { question: "Ollama نى Python دىن قانداق ئىشلىتىمەن؟", answer: "pip install ollama قىلىپ ollama.chat(model=\"gemma4:e4b\", messages=[...]) ئارقىلىق چاقىرىسىز. Embedding ئۈچۈن ollama.embed(model, input) ئىشلىتىلىدۇ؛ REST API بولسا http://localhost:11434/api دا." },
+  ],
+  "gcp": [
+    { question: "Vertex AI قەيەرگە كەتتى؟", answer: "2026-يىلى ئاپرېلدىكى Google Cloud Next '26 دە Vertex AI نىڭ نامى Gemini Enterprise Agent Platform غا ئۆزگەرتىلدى. Vertex AI Studio ئەمدى Agent Studio، Vertex AI Search بولسا Agent Search دەپ ئاتىلىدۇ." },
+    { question: "Google Cloud نى ھەقسىز سىناپ باقسام بولامدۇ؟", answer: "بولىدۇ. يېڭى خېرىدارلار 90 كۈن ئىچىدە ئىشلىتىدىغان $300 ھەقسىز كرېدىت ئالىدۇ، ئۇنىڭدىن باشقا Free Tier دىكى بەزى مۇلازىمەتلەر (مەسىلەن BigQuery دا ئايلىق 1 TiB سوئال) ھەمىشە ھەقسىز." },
+    { question: "Google Cloud نىڭ بازار ئۈلۈشى قانچىلىك؟", answer: "Synergy Research Group نىڭ 2026-يىلى 2-پەسىللىك سانلىق مەلۇماتىدا AWS تەخمىنەن 28%، Microsoft 20%، Google 15% ئەتراپىدا." },
+  ],
+  "langchain": [
+    { question: "LangChain v1 دا نېمە ئۆزگەردى؟", answer: "LangChain v1 دا بوغچا ئاددىيلاشتۇرۇلدى: Agent قۇرۇش ئۈچۈن langchain.agents.create_agent تەۋسىيە قىلىنىدۇ، كونا chains، AgentExecutor ۋە memory API لىرى langchain-classic بوغچىسىغا يۆتكەلدى. Python 3.9 قوللىشى توختىتىلدى." },
+    { question: "LangChain بىلەن LangGraph نىڭ پەرقى نېمە؟", answer: "LangChain مودېل، Prompt، RAG ۋە قوراللارنى ئۇلاشنىڭ يۇقىرى دەرىجىلىك قورالى؛ LangGraph بولسا ھالەت ساقلايدىغان، تارماقلىق، ئىنسان تەستىقى بار مۇرەككەپ Agent ئېقىملىرى ئۈچۈن تۆۋەن دەرىجىلىك قۇرۇلما. LangChain v1 نىڭ Agent لىرى LangGraph ئۈستىگە قۇرۇلغان." },
+  ],
+  "fastapi-langchain": [
+    { question: "بۇ قوللانمىدىكى كودقا قايسى بوغچىلار كېرەك؟", answer: "fastapi، uvicorn، pydantic-settings، langchain، langchain-openai، langchain-anthropic، langchain-ollama، langchain-chroma، langchain-community ۋە كونا retrieval/agent API لىرى ئۈچۈن langchain-classic." },
+    { question: "قايسى مودېلنى سۈكۈتتىكى قىلىپ تاللىسام بولىدۇ؟", answer: "ئەرزان ۋە تېز جاۋاب ئۈچۈن gpt-6-luna (1M token غا $0.10/$0.50)، تېخىمۇ كۈچلۈك جاۋاب ئۈچۈن gpt-6-sol ياكى claude-sonnet-5-5 ($2/$10)، ھەقسىز يەرلىك ئىجرا ئۈچۈن Ollama دىكى gemma4:e4b." },
+  ],
+  "rag-ai-algorithms": [
+    { question: "RAG بىلەن Fine-tuning نىڭ پەرقى نېمە؟", answer: "RAG مودېلنى ئۆزگەرتمەي، سوئال سورالغاندا ھۆججەتلەردىن مۇناسىۋەتلىك بۆلەكنى تېپىپ Prompt قا قوشىدۇ — يېڭى ياكى شەخسىي بىلىم ئۈچۈن ماس. Fine-tuning بولسا مودېلنىڭ ئېغىرلىقىنى قايتا تەربىيىلەپ ئۇسلۇب ياكى ۋەزىپە ماھارىتىنى ئۆزگەرتىدۇ." },
+    { question: "RAG سىستېمىسىنى قانداق باھالايمەن؟", answer: "RAGAS قاتارلىق قوراللار ئارقىلىق Faithfulness (جاۋابنىڭ مەنبەگە سادىقلىقى)، Answer Relevancy، Context Recall ۋە Context Precision نى ئۆلچەيسىز." },
+  ],
   "perplexity-ai": [
     { question: "Perplexity نېمە؟", answer: "Perplexity — تورنى ھەقىقىي ۋاقىتتا ئىزدەپ، سوئالغا مەنبەلىك بىۋاسىتە جاۋاب بېرىدىغان AI ئىزدەش قورالى. 2022-يىلى قۇرۇلغان." },
     { question: "Perplexity نىڭ باھاسى قانچە؟", answer: "Free ھەقسىز. Pro ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17). Max ئايلىق $200 ياكى يىللىق $2,000. (2026-يىلى ئۆكتەبىر)" },

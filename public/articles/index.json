@@ -531,12 +531,12 @@
   {
     "id": "rag-ai-algorithms",
     "title": {
-      "uy": "RAG & AI ئالگورىزملىرى — ئۇيغۇرچە تولۇق يىلنامە",
-      "en": "RAG & AI Algorithms — Complete Guide"
+      "uy": "RAG ۋە ئىلغار AI ئالگورىزملىرى — ئۇيغۇرچە قوللانما",
+      "en": "RAG & Advanced AI Algorithms — Guide"
     },
     "description": {
-      "uy": "RAG (Retrieval-Augmented Generation) ۋە سۈنئىي ئىدراك ئالگورىزملىرى ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to RAG and AI algorithms"
+      "uy": "RAG، ۋېكتور ئىزدەش، Fine-tuning، Agent، GraphRAG، Prompt ئۇسۇللىرى، باھالاش ۋە خاتىرە سىستېمىسى — LangChain v1 كودلىرى بىلەن",
+      "en": "RAG, vector search, fine-tuning, agents, GraphRAG, prompting, evaluation and memory — with LangChain v1 code"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -545,17 +545,18 @@
     "icon": "cpu",
     "date": "2026-04",
     "image": "/articles/images/rag-ai-algorithms-art.webp",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "langchain",
     "title": {
-      "uy": "LangChain — ئۇيغۇرچە تولۇق يىلنامە",
-      "en": "LangChain — Complete Guide"
+      "uy": "LangChain — ئۇيغۇرچە قوللانما (v1)",
+      "en": "LangChain — Guide (v1)"
     },
     "description": {
-      "uy": "LangChain سۈنئىي ئىدراك قۇرۇلمىسى ۋە LLM ئىلتىماسلىرى ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to LangChain framework and LLM applications"
+      "uy": "LangChain v1 بىلەن LLM ئەپلىرى قۇرۇش: مودېللار، LCEL، RAG، Agent، LangGraph ۋە ئىشلەپچىقىرىش",
+      "en": "Building LLM apps with LangChain v1: models, LCEL, RAG, agents, LangGraph and production"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -564,17 +565,18 @@
     "icon": "code",
     "date": "2026-04",
     "image": "/articles/images/langchain-art.webp",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "ollama-local-llm",
     "title": {
-      "uy": "Ollama & يەرلىك LLM — ئۇيغۇرچە تولۇق يىلنامە",
-      "en": "Ollama & Local LLM — Complete Guide"
+      "uy": "Ollama ۋە يەرلىك LLM — Gemma 4، Qwen3.5",
+      "en": "Ollama & Local LLMs — Gemma 4, Qwen3.5"
     },
     "description": {
-      "uy": "Ollama قورالى ۋە يەرلىك سۈنئىي ئىدراك مودېللىرىنى ئىجرا قىلىش ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to Ollama and running local AI models"
+      "uy": "Ollama 0.40 بىلەن Gemma 4، Qwen3.5 قاتارلىق ئوچۇق مودېللارنى ئۆز كومپيۇتېرىڭىزدا ئىجرا قىلىش، Python، LangChain ۋە REST API",
+      "en": "Run open models like Gemma 4 and Qwen3.5 locally with Ollama 0.40 — Python, LangChain and REST API"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -584,7 +586,8 @@
     "logo": "/icons/ollama.svg",
     "date": "2026-04",
     "image": "/articles/images/ollama-local-llm-art.webp",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "python-ai",
@@ -625,12 +628,12 @@
   {
     "id": "gcp",
     "title": {
-      "uy": "Google Cloud Platform — ئۇيغۇرچە تولۇق يىلنامە",
-      "en": "Google Cloud Platform — Complete Guide"
+      "uy": "Google Cloud — ئۇيغۇرچە قوللانما (2026)",
+      "en": "Google Cloud — Guide (2026)"
     },
     "description": {
-      "uy": "گۈگىل بۇلۇت سۇپىسى (GCP) ھەققىدە تولۇق ئۇيغۇرچە قوللانما",
-      "en": "Complete Uyghur guide to Google Cloud Platform"
+      "uy": "Google Cloud مۇلازىمەتلىرى، Gemini Enterprise Agent Platform، TPU، باھا ۋە AWS/Azure بىلەن سېلىشتۇرۇش",
+      "en": "Google Cloud services, Gemini Enterprise Agent Platform, TPUs, pricing and AWS/Azure comparison"
     },
     "category": {
       "uy": "تېخنىكا",
@@ -640,17 +643,18 @@
     "logo": "/icons/googlecloud-color.svg",
     "date": "2026-04",
     "image": "/articles/images/gcp-art.webp",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "fastapi-langchain",
     "title": {
-      "uy": "FastAPI + LangChain — ئۇيغۇرچە تولۇق يىلنامە",
-      "en": "FastAPI + LangChain — Complete Guide"
+      "uy": "FastAPI + LangChain — AI API قۇرۇش",
+      "en": "FastAPI + LangChain — Building AI APIs"
     },
     "description": {
-      "uy": "FastAPI ۋە LangChain ئارقىلىق AI API قۇرۇش ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to building AI APIs with FastAPI and LangChain"
+      "uy": "FastAPI ۋە LangChain v1 بىلەن JWT، Streaming، RAG، Agent ۋە Docker بار AI API قۇرۇش",
+      "en": "Build an AI API with FastAPI and LangChain v1: JWT, streaming, RAG, agents and Docker"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -659,7 +663,8 @@
     "icon": "code",
     "date": "2026-04",
     "image": "/articles/images/fastapi-langchain-art.webp",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "hosting-platforms",

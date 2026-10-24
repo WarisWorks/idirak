@@ -252,13 +252,13 @@
 - [Hugging Face — Guide](https://www.idirak.com/articles/huggingface): Guide to the Hugging Face Hub, Spaces, transformers v5, Inference Providers and pricing (2026)
 - [Anthropic & Claude — Complete Guide](https://www.idirak.com/articles/anthropic-claude): Complete guide to Anthropic and Claude AI assistant
 - [OpenAI & ChatGPT — Complete Guide](https://www.idirak.com/articles/openai-chatgpt): OpenAI and ChatGPT in October 2026: GPT-6 Astra, 6.1 Sol and Luna, ChatGPT plans, Codex, dots, retired models and Responses API code samples
-- [RAG & AI Algorithms — Complete Guide](https://www.idirak.com/articles/rag-ai-algorithms): Complete guide to RAG and AI algorithms
-- [LangChain — Complete Guide](https://www.idirak.com/articles/langchain): Complete guide to LangChain framework and LLM applications
-- [Ollama & Local LLM — Complete Guide](https://www.idirak.com/articles/ollama-local-llm): Complete guide to Ollama and running local AI models
+- [RAG & Advanced AI Algorithms — Guide](https://www.idirak.com/articles/rag-ai-algorithms): RAG, vector search, fine-tuning, agents, GraphRAG, prompting, evaluation and memory — with LangChain v1 code
+- [LangChain — Guide (v1)](https://www.idirak.com/articles/langchain): Building LLM apps with LangChain v1: models, LCEL, RAG, agents, LangGraph and production
+- [Ollama & Local LLMs — Gemma 4, Qwen3.5](https://www.idirak.com/articles/ollama-local-llm): Run open models like Gemma 4 and Qwen3.5 locally with Ollama 0.40 — Python, LangChain and REST API
 - [Python AI Coding — Complete Guide](https://www.idirak.com/articles/python-ai): Complete guide to Python AI and machine learning libraries with practical code examples
 - [Prompt Engineering — Complete Guide](https://www.idirak.com/articles/prompt-engineering): Complete guide to prompt design, few-shot prompting, system prompts, structured output, evaluation, and safety for LLMs
-- [Google Cloud Platform — Complete Guide](https://www.idirak.com/articles/gcp): Complete Uyghur guide to Google Cloud Platform
-- [FastAPI + LangChain — Complete Guide](https://www.idirak.com/articles/fastapi-langchain): Complete guide to building AI APIs with FastAPI and LangChain
+- [Google Cloud — Guide (2026)](https://www.idirak.com/articles/gcp): Google Cloud services, Gemini Enterprise Agent Platform, TPUs, pricing and AWS/Azure comparison
+- [FastAPI + LangChain — Building AI APIs](https://www.idirak.com/articles/fastapi-langchain): Build an AI API with FastAPI and LangChain v1: JWT, streaming, RAG, agents and Docker
 - [Hosting & Deploy Platforms — Complete Guide](https://www.idirak.com/articles/hosting-platforms): Comparison of hosting platforms including Vercel, Netlify, Railway and more
 - [AI Agents — Build and Operate Guide](https://www.idirak.com/articles/ai-agents): Complete Uyghur guide to building, operating, and monitoring AI agents
 - [vLLM & High-Speed Inference — Complete Guide](https://www.idirak.com/articles/vllm-high-speed-inference): Complete Uyghur guide to fast LLM inference with vLLM, batching, KV cache, and deployment
