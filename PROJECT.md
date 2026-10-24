@@ -37,7 +37,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - Project preview captures prefer the live Uyghur interface, record screenshot language/source/date, and version image URLs by content hash. Every healthy saved preview is available in both UI languages, including English or mixed-content screenshots; screenshot language is descriptive capture metadata. Capture failures and language mismatches preserve previous good screenshots.
 
 ## Technical Decisions and Constraints
-- Consolidate all active tools under `idirak.com` subdomains. The catalogue has 98 tools after the owner retired Danishmen AI (ID 20). The owner disabled `tilim.net` automatic renewal and is retiring it; do not purchase or renew additional domains. This supersedes the earlier decision to retain Tilim's separate domain.
+- Consolidate all active tools under `idirak.com` subdomains. The catalogue has 99 tools: the owner retired Danishmen AI (ID 20) and Snake (ID 45, `yilan.idirak.com`), and Pütük (ID 101) and Teklimakan (ID 102, `teklimakan.idirak.com`) were added. The owner disabled `tilim.net` automatic renewal and is retiring it; do not purchase or renew additional domains. This supersedes the earlier decision to retain Tilim's separate domain.
 - Update catalogue URLs only after confirming the hosting project's production domain assignment, authoritative/public DNS, and valid HTTPS serving the correct application. Preserve working hosting URLs temporarily for applications without configured custom domains.
 - Extend the shared catalogue when adding a tool so directory, category, search, and metadata consumers stay consistent.
 - Preserve existing tool IDs and bilingual Uyghur/English content, including RTL support.

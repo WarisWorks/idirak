@@ -27,14 +27,14 @@
 ## Categories
 
 - [Education](https://www.idirak.com/tools/category/education): 20 tools
-- [Games](https://www.idirak.com/tools/category/games): 16 tools
 - [AI](https://www.idirak.com/tools/category/ai): 15 tools
+- [Games](https://www.idirak.com/tools/category/games): 15 tools
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
 - [Design](https://www.idirak.com/tools/category/design): 6 tools
 - [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
+- [Culture](https://www.idirak.com/tools/category/culture): 4 tools
 - [Language](https://www.idirak.com/tools/category/language): 4 tools
 - [Utility](https://www.idirak.com/tools/category/utility): 4 tools
-- [Culture](https://www.idirak.com/tools/category/culture): 3 tools
 - [Faith](https://www.idirak.com/tools/category/faith): 3 tools
 - [Hero](https://www.idirak.com/tools/category/hero): 2 tools
 - [Intelligence](https://www.idirak.com/tools/category/intelligence): 2 tools
@@ -73,25 +73,6 @@
 - [Kidsbook](https://aynuri.idirak.com/) (بالىلار كىتابلىرى) — Illustrated Uyghur bedtime stories for children to read before sleep.
 - [Rocket — Ascent](https://rocket.idirak.com/) (راكېتا · ئاسېنت) — Scroll through a rocket launch and explore rocket anatomy, engines, flight and staging with interactive Uyghur and English guides.
 
-### Games
-
-- [Word Chain Game](https://zenjirsoz.idirak.com/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
-- [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
-- [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Read Uyghur words aloud to a metronome: a rhythm practice game with 60 levels.
-- [Snake](https://yilan.idirak.com/) (يىلان) — A neon Uyghur snake game with five modes and eight power-ups.
-- [Bazar](https://bazar.idirak.com/) (بازار) — Build your own Kashgar bazaar in a city-building game.
-- [Oyun Idirak](https://oyun.idirak.com/) (ئويۇن ئىدراك) — Uyghur games hub — all games in one place.
-- [Meydan Battle Game](https://meydan.idirak.com/) (مەيدان سوقۇش ئويۇنى) — A colorful battle in a three-level Silk City.
-- [Motor Game](https://motor-game.idirak.com/) (موتور ئويۇنى) — An exciting motor racing game.
-- [Bulbulbagh](https://bulbulbagh.idirak.com/) (بۈلبۈلباغ) — Explore a hand-painted 3D Uyghur oasis town inspired by Kashgar, learn real Uyghur words, and climb the Idirak Tower.
-- [Chin Tömür Batur](https://batur.idirak.com/) (چىن تۆمۈر باتۇر) — Join the legendary Uyghur hero Chin Tömür Batur and his horse on an exciting 3D journey through a colorful garden courtyard inspired by Uyghur architecture.
-- [Car Race](https://race.idirak.com/) (ماشىنا مۇسابىقىسى) — Fast-paced car racing game.
-- [Descent](https://welspit.idirak.com/) (چۈشۈش) — Race down the cliffs of the Tianshan in a fast-paced Uyghur game.
-- [Operation Safe Return](https://mergen.idirak.com/) (بىخەتەر قايتىش ھەرىكىتى) — Explore a military base in Mergen, a first-person 3D game in Uyghur.
-- [Ink — Turf Battle](https://seyah.idirak.com/) (سىياھ — زېمىن توپىلىڭى) — Paint the arena, swim through your ink, and challenge the opposing team in Seyah, a 4-on-4 turf battle.
-- [Ink Wave](https://seyah-purkush.idirak.com/) (سىياھ دولقۇنى) — Claim territory in Seyah Purkush, a colorful 6-on-6 ink battle. Choose your loadout and paint the arena in your team's color.
-- [Journey to the Homeland](https://ziyaret.idirak.com/) (ۋەتەنگە ساياھەت) — Explore ancient streets, a bazaar, a Muqam courtyard, and vineyards on foot or from the air in Ziyaret.
-
 ### AI
 
 - [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
@@ -109,6 +90,24 @@
 - [ASR Voice Recognition](https://asr.idirak.com/) (ASR ئاۋاز تونۇش) — AI-powered automatic speech recognition system.
 - [Text to Speech](https://tts.idirak.com/) (تېكىستنى ئاۋازغا) — Convert Uyghur text to natural speech with AI.
 - [Betim](https://betim.idirak.com/) (بېتىم) — Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.
+
+### Games
+
+- [Word Chain Game](https://zenjirsoz.idirak.com/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
+- [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
+- [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Read Uyghur words aloud to a metronome: a rhythm practice game with 60 levels.
+- [Bazar](https://bazar.idirak.com/) (بازار) — Build your own Kashgar bazaar in a city-building game.
+- [Oyun Idirak](https://oyun.idirak.com/) (ئويۇن ئىدراك) — Uyghur games hub — all games in one place.
+- [Meydan Battle Game](https://meydan.idirak.com/) (مەيدان سوقۇش ئويۇنى) — A colorful battle in a three-level Silk City.
+- [Motor Game](https://motor-game.idirak.com/) (موتور ئويۇنى) — An exciting motor racing game.
+- [Bulbulbagh](https://bulbulbagh.idirak.com/) (بۈلبۈلباغ) — Explore a hand-painted 3D Uyghur oasis town inspired by Kashgar, learn real Uyghur words, and climb the Idirak Tower.
+- [Chin Tömür Batur](https://batur.idirak.com/) (چىن تۆمۈر باتۇر) — Join the legendary Uyghur hero Chin Tömür Batur and his horse on an exciting 3D journey through a colorful garden courtyard inspired by Uyghur architecture.
+- [Car Race](https://race.idirak.com/) (ماشىنا مۇسابىقىسى) — Fast-paced car racing game.
+- [Descent](https://welspit.idirak.com/) (چۈشۈش) — Race down the cliffs of the Tianshan in a fast-paced Uyghur game.
+- [Operation Safe Return](https://mergen.idirak.com/) (بىخەتەر قايتىش ھەرىكىتى) — Explore a military base in Mergen, a first-person 3D game in Uyghur.
+- [Ink — Turf Battle](https://seyah.idirak.com/) (سىياھ — زېمىن توپىلىڭى) — Paint the arena, swim through your ink, and challenge the opposing team in Seyah, a 4-on-4 turf battle.
+- [Ink Wave](https://seyah-purkush.idirak.com/) (سىياھ دولقۇنى) — Claim territory in Seyah Purkush, a colorful 6-on-6 ink battle. Choose your loadout and paint the arena in your team's color.
+- [Journey to the Homeland](https://ziyaret.idirak.com/) (ۋەتەنگە ساياھەت) — Explore ancient streets, a bazaar, a Muqam courtyard, and vineyards on foot or from the air in Ziyaret.
 
 ### Tools
 
@@ -138,6 +137,13 @@
 - [Paint](https://boyash.idirak.com/) (بوياش) — Free colouring pages for children to colour online or print.
 - [Uyghur Sketchbook](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan.
 
+### Culture
+
+- [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
+- [Classic Player](https://kuy.idirak.com/) (كىلاسسىك قويغۇچ) — Listen to Uyghur music with an interactive 3D vinyl record player.
+- [12 Muqam](https://muqam.idirak.com/) (12 مۇقام تورى) — A site dedicated to the Uyghur Twelve Muqam.
+- [Teklimakan](https://teklimakan.idirak.com/) (تەكلىماكان) — An interactive story of life in the Taklamakan Desert through its poplar, river, oasis and sand sections, with a plant-a-poplar community grove and an Ask the desert guide.
+
 ### Language
 
 - [Translation Hub](https://terjime.idirak.com/) (تەرجىمە تىللار) — Translate across all languages.
@@ -151,12 +157,6 @@
 - [Memory](https://note.idirak.com/) (خاتىرە) — Memory and plan writing platform.
 - [Simple Notes](https://write.idirak.com/) (ئاددى خاتىرە) — Simple and fast note-taking platform.
 - [Pütük](https://putuk.idirak.com/) (پۈتۈك) — A Uyghur-first workspace for notes, documents, tasks and databases, with real-time co-editing, Uyghur-aware search and publish-to-web.
-
-### Culture
-
-- [Writers](https://writers.idirak.com/) (يازغۇچىلار) — Digital archive of Uyghur writers, poets, and scholars.
-- [Classic Player](https://kuy.idirak.com/) (كىلاسسىك قويغۇچ) — Listen to Uyghur music with an interactive 3D vinyl record player.
-- [12 Muqam](https://muqam.idirak.com/) (12 مۇقام تورى) — A site dedicated to the Uyghur Twelve Muqam.
 
 ### Faith
 

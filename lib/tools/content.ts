@@ -2086,60 +2086,6 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur pronunciation practice",
     ],
   },
-  45: {
-    what: "يىلان (روبو-يىلان 2177) — نېئون رەڭلىك كىبېرپانك ئۇسلۇبىدىكى يىلان ئويۇنى. تور كۆرگۈچتە ئوينىلىدۇ، كۆرۈنمە يۈزى ئۇيغۇرچە؛ بەش خىل ئويۇن ھالىتى، سەككىز خىل كۈچ ۋە يەتتە نەتىجە بار.",
-    why: "كلاسسىك يىلان ئويۇنىنى ئۇيغۇرچە كۆرۈنمە يۈزدە ئويناش بالىلار ۋە ياشلارنىڭ ئانا تىلدا ئويۇن ئويناش ئىمكانىيىتىنى كېڭەيتىدۇ. قائىدىسى ئاددىي، ئەمما ھالەت ۋە كۈچلەر ئارقىلىق ھەر قېتىم يېڭىچە بولىدۇ.",
-    how: "يىلاننى يا كۇنۇپكىلىرى، WASD، بارماق سىيرىش ياكى ئېكراندىكى يۆنىلىش كۇنۇپكىسى بىلەن ماڭدۇرۇپ، تەڭگە ۋە گۆھەرلەرنى يىغىڭ. ھەر 8 شار يىغىلغاندا دەرىجە ئۆرلەپ، تېزلىك ۋە خەتەر كۆپىيىدۇ. ماگنىت، لېزىر، قالقان، ئارۋاھ ۋە پورتالغا ئوخشاش كۈچلەر ئۈستىدىن ئۆتكەندە ئۆزلۈكىدىن ئاكتىپلىنىدۇ. «ۋاقىت ھۇجۇم» ھالىتىدە 2 مىنۇت ۋاقىت بار، كۆك تەڭگىلەر ۋاقىت قوشىدۇ؛ «لابىرېنت» تا تاملار ئۆلتۈرىدۇ؛ «باش دۈشمەن» دە ئۈچ باسقۇچلۇق دۈشمەننى يېڭىسىز.",
-    who: "يىلان ئويۇنىنى ياخشى كۆرىدىغان بالىلار ۋە چوڭلار. ئاسان، ئوتتۇرا ۋە تەس دەرىجىلىرى بولغاچ، يېڭى باشلىغۇچىلارمۇ ئوينىيالايدۇ.",
-    steps: [
-      "ئويۇن ھالىتىنى تاللاڭ: چەكسىز، ۋاقىت ھۇجۇم، ھايات قېلىش، لابىرېنت ياكى باش دۈشمەن.",
-      "قىيىنلىق دەرىجىسىنى تاللاڭ — ئاساندا 4، ئوتتۇرىدا 3، تەستە 2 جان بار.",
-      "بوشلۇق ياكى Enter بىلەن باشلاڭ؛ يا كۇنۇپكىلىرى، WASD ياكى بارماق سىيرىش بىلەن يۆنىلىش بېرىڭ.",
-      "P ياكى Esc بىلەن توختىتىڭ، M بىلەن ئاۋازنى ئۆچۈرۈڭ.",
-    ],
-    faq: [
-      {
-        question: "تېلېفوندا ئوينىغىلى بولامدۇ؟",
-        answer:
-          "بولىدۇ. بارماق سىيرىش ياكى ئېكراندىكى يۆنىلىش كۇنۇپكىسى بىلەن ئوينايسىز، ئويۇننى تېلېفونغا ئەپ قىلىپ ئورنىتىشقىمۇ بولىدۇ.",
-      },
-      {
-        question: "نومۇر ۋە نەتىجىلەر ساقلىنامدۇ؟",
-        answer:
-          "ھەر بىر ھالەتنىڭ ئەڭ يۇقىرى نومۇرى ۋە ئېچىلغان نەتىجىلەر تور كۆرگۈچىڭىزدە ساقلىنىدۇ، ھېسابات كېرەك ئەمەس.",
-      },
-    ],
-    en: {
-      what: "Snake (Robo Snake 2177) is a neon, cyberpunk-style snake game. It plays in the browser with a Uyghur interface, and has five game modes, eight power-ups and seven achievements.",
-      why: "A classic snake game with a Uyghur interface gives children and young people one more game to play in their mother tongue. The rules are simple, and the modes and power-ups make every run different.",
-      how: "Steer the snake with the arrow keys, WASD, a swipe or the on-screen pad, and collect coins and gems. Every 8 orbs raise the level, with more speed and more hazards. Power-ups such as magnet, laser, shield, ghost and portal switch on when you drive over them. Time Attack gives you 2 minutes, with blue orbs adding time; walls kill in Maze; and Boss pits you against a three-phase enemy.",
-      who: "Children and adults who like snake games. With easy, medium and hard levels, beginners can play too.",
-      steps: [
-        "Choose a mode: Endless, Time Attack, Survival, Maze or Boss.",
-        "Choose a difficulty — easy gives 4 lives, medium 3 and hard 2.",
-        "Press Space or Enter to start, and steer with the arrow keys, WASD or a swipe.",
-        "Pause with P or Esc, and mute with M.",
-      ],
-      faq: [
-        {
-          question: "Can I play on a phone?",
-          answer:
-            "Yes. Swipe or use the on-screen pad, and you can install the game on your phone as an app.",
-        },
-        {
-          question: "Are scores and achievements saved?",
-          answer:
-            "Each mode's high score and the achievements you unlock are saved in your browser; no account is needed.",
-        },
-      ],
-    },
-    keywords: [
-      "ئۇيغۇرچە يىلان ئويۇنى",
-      "يىلان ئويۇنى",
-      "Uyghur snake game",
-      "Robo Snake 2177",
-    ],
-  },
   46: {
     what: "زامان ئىدراك — ئۇيغۇرچە AI قوراللىرى ۋە AI ھەققىدىكى ئۇيغۇرچە ماقالىلەر توپلانغان تور بېكەت. سۆھبەت، يېزىقچىلىق، تەرجىمە، رەسىم ھاسىللاش، رەسىم چوڭايتىش، گرامماتىكا، خەت سەنئىتى ۋە لوگو قوراللىرى بار.",
     why: "AI قوراللىرىنىڭ كۆپىنچىسى ئىنگلىزچە كۆرۈنمە يۈز ۋە ئىنگلىزچە يېتەكچىلىك بىلەن كېلىدۇ. زامان ئىدراك بۇ قوراللارنى ئۇيغۇرچە كۆرۈنمە يۈزدە بىر يەرگە توپلاپ، AI نىڭ تۇرمۇش ۋە خىزمەتكە كۆرسىتىدىغان تەسىرىنى ئۇيغۇرچە ماقالىلەر ئارقىلىق چۈشەندۈرىدۇ.",
@@ -4698,6 +4644,61 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "چاغاتايچە لۇغەت",
       "Uyghur dictionary online",
       "Uyghur Chagatai dictionary",
+    ],
+  },
+  102: {
+    what: "تەكلىماكان — تەكلىماكان چۆلىدىكى ھاياتنى ھېكايە قىلىدىغان ئۆزئارا تەسىرلىك تور بېكەت. توغراق، دەريا، بوستانلىقلار، قۇم، سۆزلەر ۋە توغراقلىق بۆلەكلىرى بار؛ كۆرۈنمە يۈزى ئۇيغۇرچە، ئىنگلىزچە ۋە ئۇيغۇرچە لاتىن (ULY) يېزىقىدا.",
+    why: "توغراقنىڭ يەر ئاستى سۈيىگە قانداق تايىنىدىغانلىقى، شامالنىڭ قۇمنى قانداق يۆتكەيدىغانلىقى ۋە دەريالارنىڭ بوستانلىقلارنى قانداق ئوزۇقلاندۇرىدىغانلىقىنى ئانا تىلدا، سىزما ۋە تەتقىقات مەنبەلىرى بىلەن چۈشەندۈرىدۇ. ئۇيغۇر ماقال-تەمسىللىرىمۇ چۆل ھېكايىسىگە توقۇلغان.",
+    how: "بەتنى تۆۋەنگە سىيرىپ، توغراقنىڭ ئۇرۇقتىن توغراقلىققىچە بولغان ھايات يولىغا، قۇم ئاستىدىكى يەر ئاستى سۈيىگە ۋە خوتەن دەرياسىنىڭ كۇئېنلۇندىن تارىمغىچە بولغان ئېقىنىغا ئەگىشىڭ. «تەكلىماكان، ھازىر» بۆلىكى خوتەن ئاسمىنىدىكى قۇياش، ئاي ۋە پەسىلنى ھازىرقى پەيت ئۈچۈن ھېسابلايدۇ. توغراقلىق بۆلىكىدە بىر نەچچە ئېغىز سۆز قالدۇرۇپ مەۋھۇم بىر تۈپ توغراق تىكەلەيسىز؛ «چۆلدىن سوراڭ» يولباشچىسى قۇم، سۇ ۋە توغراق ھەققىدىكى سوئاللارغا بېكەت ئارخىپىدىن، مەنبەلىرى بىلەن جاۋاب بېرىدۇ.",
+    who: "تەكلىماكان، تارىم ئويمانلىقى ۋە ئۇيغۇر يۇرتىنىڭ تەبىئىتىگە قىزىقىدىغان ئوقۇغۇچىلار، ئائىلىلەر ۋە ئوقۇرمەنلەر.",
+    steps: [
+      "«چۆلنى كېزىپ بېقىڭ» تىزىملىكىدىن توغراق، دەريا، بوستانلىقلار، قۇم، سۆزلەر ياكى توغراقلىق بۆلىكىنى تاللاڭ.",
+      "بەتنى تۆۋەنگە سىيرىپ، توغراقنىڭ ئۆسۈش يولى ۋە دەريانىڭ ئېقىنىغا ئەگىشىڭ.",
+      "توغراقلىق بۆلىكىدە بىر نەچچە ئېغىز سۆز يېزىپ، مەۋھۇم بىر تۈپ توغراق تىكىڭ.",
+      "«چۆلدىن سوراڭ» نى ئېچىپ، چۆل ھەققىدە سوئال سوراڭ.",
+    ],
+    faq: [
+      {
+        question: "توغراق تىكسەم ھەقىقىي دەرەخ تىكىلەمدۇ؟",
+        answer:
+          "ياق. بۇ مەۋھۇم توغراقلىق: زىيارەتچىلەر مۇشۇ بەتتە تىككەن دەرەخلەر، ھەقىقىي كۆچەت تىكىش ئەمەس.",
+      },
+      {
+        question: "بېكەت قايسى تىللاردا بار؟",
+        answer:
+          "ئۇيغۇرچە، ئىنگلىزچە ۋە ئۇيغۇرچە لاتىن (ULY) يېزىقىدا.",
+      },
+    ],
+    en: {
+      what: "Teklimakan is an interactive story of life in the Taklamakan Desert. It has sections on the poplar, the river, the oases, the sand, desert words and a community grove, in Uyghur, English and Latin-script Uyghur (ULY).",
+      why: "It explains, in the reader's own language and with diagrams and research sources, how the Euphrates poplar lives on groundwater, how wind moves sand and how rivers feed the oases. Uyghur proverbs are woven into the desert story.",
+      how: "Scroll to follow the poplar from seed to grove, the groundwater beneath the sand, and the Hotan River from the Kunlun to the Tarim. The Teklimakan, now panel calculates the sun, moon and season over Hotan for the present moment. In the grove you can leave a few words and plant a virtual poplar, and the Ask the desert guide answers questions about sand, water and the poplar from the site's archive, with sources.",
+      who: "Students, families and readers curious about the Taklamakan, the Tarim Basin and the nature of the Uyghur homeland.",
+      steps: [
+        "Choose a section from Explore the desert: the poplar, the river, the oases, the sand, words or the grove.",
+        "Scroll to follow the poplar's growth and the river's flow.",
+        "In the grove, write a few words and plant a virtual poplar.",
+        "Open Ask the desert and ask a question about the desert.",
+      ],
+      faq: [
+        {
+          question: "Does planting a poplar plant a real tree?",
+          answer:
+            "No. It is a virtual grove: trees planted by visitors on this page, not real plantings.",
+        },
+        {
+          question: "Which languages is the site in?",
+          answer:
+            "Uyghur, English and Latin-script Uyghur (ULY).",
+        },
+      ],
+    },
+    keywords: [
+      "تەكلىماكان",
+      "توغراق",
+      "Taklamakan Desert",
+      "Teklimakan",
+      "Euphrates poplar",
     ],
   },
 });

@@ -1524,3 +1524,20 @@ Resolve the article URL's HTTP 404 and retry Google Search Console indexing afte
 - Retained main's regenerated llms.txt and bilingual hub fix; removed the obsolete commented Atlas article mapping.
 - Kept the hub catalogue-membership regression test. Targeted membership and generated-catalogue checks pass; hosted preview checks remain the release gate.
 - PR #98 remains open for explicit merge approval.
+
+
+### 2026-10-24 — Retire Snake (yilan.idirak.com) and list Teklimakan
+
+**Goal**
+Retire the Snake game at the owner's request and list the new Teklimakan site (`teklimakan.idirak.com`) in its place.
+
+**Completed**
+- Removed stable tool ID 45 (Snake, `WarisWorks/robo-snake-arcade`, Vercel project `yilan`) from `lib/constants.ts`, its bilingual guide from `lib/tools/content.ts`, its health entry and `public/shots/yilan.jpg`. ID 45 is retired; its detail route uses the existing not-found behaviour.
+- Added Teklimakan as tool ID 102 (Culture, marked new) with a bilingual guide and FAQ covering the poplar, river, oasis and sand sections, the virtual plant-a-poplar grove and the Ask the desert guide. Descriptions were checked against the live Uyghur and English pages.
+- Added a 640×400 landing-page thumbnail and its health-manifest entry. The capture script reported the page as still loading, so the thumbnail was taken after a longer settle with the same viewport, scale and JPEG quality.
+- Regenerated `public/llms.txt`; replaced tool 45 with 102 in the bilingual-guide list of `scripts/check-seo-pages.mjs`; updated `LINKS-LIST.MD` (Snake removed, Teklimakan appended).
+- The `yilan.idirak.com` CNAME was deleted from Cloudflare DNS on the same day; the Vercel project and GitHub repository were kept.
+
+**Next**
+- After merge, verify `/tools/102` in both languages and that `/tools/45` returns not-found.
+
