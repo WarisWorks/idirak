@@ -230,7 +230,7 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (51)
+## Articles (52)
 
 - [Deepfakes — How to Spot Fake Images, Video and Voices](https://www.idirak.com/articles/ai-deepfakes): What deepfakes are, how voice-clone and video-call scams work, why spotting them by eye fails, and how C2PA, SynthID and simple verification habits help — with FTC and NIST sources.
 - [Hallucinations — Why AI Says Things That Aren't True](https://www.idirak.com/articles/ai-hallucinations): What hallucinations are, why accuracy-only evals reward guessing, and practical ways to reduce them — with OpenAI and Anthropic sources.
@@ -283,6 +283,7 @@
 - [Uyghur and AI — The Low-Resource Language Problem](https://www.idirak.com/articles/uyghur-nlp-low-resource): Why AI performs worse in Uyghur — tokenization, script, spelling and evaluation — and what can be done
 - [AI Image and Video Generation](https://www.idirak.com/articles/ai-image-video-generation): How diffusion models work, the current image and video models, and how to write prompts that land
 - [What Is an LLM Wiki?](https://www.idirak.com/articles/llm-wiki): A knowledge wiki a language model writes and maintains — not a wiki about LLMs. How it differs from RAG, and how to start one
+- [Choosing an AI Agent: Muse, dots, Grok Bot and Claude Duet](https://www.idirak.com/articles/ai-agents-compare): Meta Muse, OpenAI dots, Grok Bot and Anthropic's Claude Duet compared: who makes them, access, pricing, how to hand off work safely, and which one fits you
 
 ## Creator
 
