@@ -877,11 +877,11 @@
     "id": "perplexity-ai",
     "title": {
       "uy": "Perplexity AI — ئەقلىي ئىزدەش ماتورى",
-      "en": "Perplexity AI — Intelligent Search Engine"
+      "en": "Perplexity AI — AI Search Engine Guide"
     },
     "description": {
-      "uy": "Perplexity AI ئىزدەش ماتورى، Pro Search، سوئال-جاۋاب سىستېمىسى ۋە API ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to Perplexity AI search engine, Pro Search, Q&A system and API"
+      "uy": "Perplexity نىڭ ئىقتىدارلىرى، Free/Pro/Max باھاسى، Comet ۋە Sonar نىڭ ئورنىنى ئالغان Agent API. 2026-يىلى ئۆكتەبىر",
+      "en": "Perplexity features, Free/Pro/Max pricing, Comet, and the Agent API that replaced Sonar. October 2026"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -890,7 +890,9 @@
     "icon": "globe",
     "logo": "/icons/perplexity-color.svg",
     "date": "2026-05",
-    "image": "/articles/images/perplexity-ai-art.webp"
+    "image": "/articles/images/perplexity-ai-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "grok-xai",
@@ -922,7 +924,9 @@
       "grok-4.7 pricing",
       "xAI API Uyghur",
       "Grok-1 Apache 2.0"
-    ]
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "ai-search-engines",
@@ -931,8 +935,8 @@
       "en": "AI Search Engines — The New Era"
     },
     "description": {
-      "uy": "Perplexity، Google AI، Bing Copilot، You.com قاتارلىق AI ئىزدەش ماتورلىرىنىڭ سېلىشتۇرمىسى",
-      "en": "Comparison of AI search engines including Perplexity, Google AI, Bing Copilot, You.com"
+      "uy": "Perplexity، Google AI Overviews ۋە AI Mode، Bing Copilot Search ۋە ChatGPT search نىڭ سېلىشتۇرمىسى. 2026-يىلى ئۆكتەبىر",
+      "en": "Comparing Perplexity, Google AI Overviews and AI Mode, Bing Copilot Search, and ChatGPT search. October 2026"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -940,7 +944,9 @@
     },
     "icon": "globe",
     "date": "2026-05",
-    "image": "/articles/images/ai-search-engines-art.webp"
+    "image": "/articles/images/ai-search-engines-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "vpn-virtual-private-network",
