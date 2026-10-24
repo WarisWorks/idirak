@@ -5240,7 +5240,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "LLM نىڭ ئۆز بىلىمى يەتمىگەندە تاشقى بىلىم ئامبىرىدىن ئىزدەپ جاۋاپ ھاسىللاش ئۇسۇلى"
+      "text": "LLM نىڭ ئۆز بىلىمى يەتمىگەندە تاشقى بىلىم ئامبىرىدىن ئىزدەپ جاۋاب ھاسىللاش ئۇسۇلى"
     },
     {
       "type": "paragraph",
@@ -5248,7 +5248,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "🔄 RAG تولۇق جەريانى (Full Pipeline)",
+      "text": "RAG تولۇق جەريانى (Full Pipeline)",
       "level": 2
     },
     {
@@ -5276,7 +5276,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "تېپىلغان مەزمۇن + ئەسلى سوئالنى LLM غا يوللاپ جاۋاپ ھاسىللاش. مەنبىنى كۆرسىتىش."
+      "text": "تېپىلغان مەزمۇن + ئەسلى سوئالنى LLM غا يوللاپ جاۋاب ھاسىللاش. مەنبىنى كۆرسىتىش."
     },
     {
       "type": "heading",
@@ -5285,7 +5285,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── 1. ئىندېكسلاش (Indexing) ────────────────────────── \n from   langchain.document_loaders   import   PyPDFLoader \n from   langchain.text_splitter     import   RecursiveCharacterTextSplitter \n from   langchain_openai             import   OpenAIEmbeddings \n from   langchain_community.vectorstores   import   Chroma \n\n # ھۆججەت يوللاش \n loader  =  PyPDFLoader ( \"uyghur_docs.pdf\" )\n docs    =  loader . load ()\n\n # بۆلۈش \n splitter  =  RecursiveCharacterTextSplitter (\n    chunk_size    =  512 ,\n    chunk_overlap =  50 ,\n    separators    = [ \"\\n\\n\" ,  \"\\n\" ,  \".\" ,  \" \" ]\n)\n chunks  =  splitter . split_documents ( docs )\n\n # Vector DB غا ساقلاش \n vectordb  =  Chroma . from_documents (\n    documents  =  chunks ,\n    embedding  =  OpenAIEmbeddings (),\n    persist_directory =  \"./chroma_db\" \n)\n\n # ── 2. ئىزدەش + ھاسىللاش (RAG Chain) ──────────────── \n from   langchain_openai   import   ChatOpenAI \n from   langchain.chains   import   RetrievalQA \n\n llm        =  ChatOpenAI (model= \"gpt-4o\" , temperature= 0 )\n retriever  =  vectordb . as_retriever (search_kwargs={ \"k\" :  5 })\n\n rag_chain  =  RetrievalQA . from_chain_type (\n    llm       =  llm ,\n    retriever =  retriever ,\n    return_source_documents =  True \n)\n\n # سوئال سوراش \n result  =  rag_chain . invoke ({ \"query\" :  \"ئۇيغۇر تىلى قانداق تىل؟\" })\n print ( result [ \"result\" ])\n print ( result [ \"source_documents\" ])"
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \n# ── 1. ئىندېكسلاش (Indexing) ────────────────────────── \n from   langchain_community.document_loaders   import   PyPDFLoader \n from   langchain_text_splitters     import   RecursiveCharacterTextSplitter \n from   langchain_openai             import   OpenAIEmbeddings \n from   langchain_community.vectorstores   import   Chroma \n\n # ھۆججەت يوللاش \n loader  =  PyPDFLoader ( \"uyghur_docs.pdf\" )\n docs    =  loader . load ()\n\n # بۆلۈش \n splitter  =  RecursiveCharacterTextSplitter (\n    chunk_size    =  512 ,\n    chunk_overlap =  50 ,\n    separators    = [ \"\\n\\n\" ,  \"\\n\" ,  \".\" ,  \" \" ]\n)\n chunks  =  splitter . split_documents ( docs )\n\n # Vector DB غا ساقلاش \n vectordb  =  Chroma . from_documents (\n    documents  =  chunks ,\n    embedding  =  OpenAIEmbeddings (),\n    persist_directory =  \"./chroma_db\" \n)\n\n # ── 2. ئىزدەش + ھاسىللاش (RAG Chain) ──────────────── \n from   langchain_openai   import   ChatOpenAI \n from   langchain_classic.chains   import   RetrievalQA \n\n llm        =  ChatOpenAI (model= \"gpt-6-sol\" , temperature= 0 )\n retriever  =  vectordb . as_retriever (search_kwargs={ \"k\" :  5 })\n\n rag_chain  =  RetrievalQA . from_chain_type (\n    llm       =  llm ,\n    retriever =  retriever ,\n    return_source_documents =  True \n)\n\n # سوئال سوراش \n result  =  rag_chain . invoke ({ \"query\" :  \"ئۇيغۇر تىلى قانداق تىل؟\" })\n print ( result [ \"result\" ])\n print ( result [ \"source_documents\" ])"
     },
     {
       "type": "heading",
@@ -5304,7 +5304,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "HyDE",
           "مۆلچەرلىمە ھۆججەت Embedding",
-          "ئالدى بىلەن مۆلچەرلىمە جاۋاپ ھاسىللاپ ئاندىن ئىزدەش — توغرىلىق ئاشىدۇ",
+          "ئالدى بىلەن مۆلچەرلىمە جاۋاب ھاسىللاپ ئاندىن ئىزدەش — توغرىلىق ئاشىدۇ",
           "يۇقىرى"
         ],
         [
@@ -5445,7 +5445,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "🔍 RAG",
+      "text": "RAG",
       "level": 3
     },
     {
@@ -5454,7 +5454,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "🔧 Fine-tuning",
+      "text": "Fine-tuning",
       "level": 3
     },
     {
@@ -5486,7 +5486,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AI Agent — LLM ئاساسىدا Thought → Action → Observation دەۋرى ئارقىلىق ئۆز-ئۆزىگە مۇرەككەپ ۋەزىپىلەرنى ئادا قىلالايدىغان سىستېما. پەقەت جاۋاپ ھاسىللاش ئەمەس — دۇنيا بىلەن ئۆز-ئارا تەسىر كۆرسىتىدۇ."
+      "text": "AI Agent — LLM ئاساسىدا Thought → Action → Observation دەۋرى ئارقىلىق ئۆز-ئۆزىگە مۇرەككەپ ۋەزىپىلەرنى ئادا قىلالايدىغان سىستېما. پەقەت جاۋاب ھاسىللاش ئەمەس — دۇنيا بىلەن ئۆز-ئارا تەسىر كۆرسىتىدۇ."
     },
     {
       "type": "heading",
@@ -5495,7 +5495,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "Thought:  ئىشلەتكۈچى «idirak.com نىڭ ئالەكتىرون خەتى نېمە؟» دەپ سورىدى.\n          ئىلكى ئىزدەشىم كېرەك.\n\nAction:   web_search(\"idirak.com contact email\")\n\nObservation: نەتىجىدە info@idirak.com تېپىلدى.\n\nThought:  ئەمدى توغرا جاۋاپ بىرەلەيمەن.\n\nAction:   finish(\"idirak.com نىڭ ئالاقە خەتى: info@idirak.com\") \n\n ────────────────────────────────────────────────────── \n # Python بىلەن ReAct مىسالى (LangChain) \n from   langchain.agents   import   create_react_agent ,  AgentExecutor \n from   langchain.tools    import   DuckDuckGoSearchRun ,  PythonREPLTool \n\n tools  = [\n     DuckDuckGoSearchRun (),   # تور ئىزدەش \n     PythonREPLTool (),         # كود ئىجرا \n]\n\n agent     =  create_react_agent ( llm ,  tools ,  prompt )\n executor  =  AgentExecutor ( agent = agent ,  tools = tools , verbose= True )\n\n result  =  executor . invoke ({ \"input\" :  \"ئاخىرقى iPhone باھاسى نەچچە؟\" })"
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nThought:  ئىشلەتكۈچى «idirak.com نىڭ ئالەكتىرون خەتى نېمە؟» دەپ سورىدى.\n          ئىلكى ئىزدەشىم كېرەك.\n\nAction:   web_search(\"idirak.com contact email\")\n\nObservation: نەتىجىدە info@idirak.com تېپىلدى.\n\nThought:  ئەمدى توغرا جاۋاب بېرەلەيمەن.\n\nAction:   finish(\"idirak.com نىڭ ئالاقە خەتى: info@idirak.com\") \n\n ────────────────────────────────────────────────────── \n # Python بىلەن ReAct مىسالى (LangChain) \n from   langchain_classic.agents   import   create_react_agent ,  AgentExecutor \n from   langchain_community.tools   import   DuckDuckGoSearchRun \n from   langchain_experimental.tools   import   PythonREPLTool \n\n tools  = [\n     DuckDuckGoSearchRun (),   # تور ئىزدەش \n     PythonREPLTool (),         # كود ئىجرا \n]\n\n agent     =  create_react_agent ( llm ,  tools ,  prompt )\n executor  =  AgentExecutor ( agent = agent ,  tools = tools , verbose= True )\n\n result  =  executor . invoke ({ \"input\" :  \"ئاخىرقى iPhone باھاسى نەچچە؟\" })"
     },
     {
       "type": "heading",
@@ -5504,7 +5504,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import   anthropic \n\n tools  = [{\n     \"name\" :  \"get_weather\" ,\n     \"description\" :  \"شەھەرنىڭ ھاۋارايى ئۇچۇرىنى ئالىش\" ,\n     \"input_schema\" : {\n         \"type\" :  \"object\" ,\n         \"properties\" : {\n             \"city\" : { \"type\" :  \"string\" ,  \"description\" :  \"شەھەر ئىسمى\" }\n        },\n         \"required\" : [ \"city\" ]\n    }\n}]\n\n client    =  anthropic . Anthropic ()\n response  =  client . messages . create (\n    model    =  \"claude-sonnet-5-5\" ,\n    max_tokens =  1024 ,\n    tools    =  tools ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"Oyama شەھىرىنىڭ ھاۋارايى?\" }]\n)\n\n # Claude قورال چاقىرىش قارارى قىلىدۇ \n if   response . stop_reason  ==  \"tool_use\" :\n     tool_call  =  response . content [ 0 ]\n     # → {\"name\": \"get_weather\", \"input\": {\"city\": \"Oyama\"}} \n     result  =  get_weather ( tool_call . input [ \"city\" ])\n     # نەتىجىنى Claude غا قايتۇر"
+      "text": "import   anthropic \n\n tools  = [{\n     \"name\" :  \"get_weather\" ,\n     \"description\" :  \"شەھەرنىڭ ھاۋارايى ئۇچۇرىنى ئېلىش\" ,\n     \"input_schema\" : {\n         \"type\" :  \"object\" ,\n         \"properties\" : {\n             \"city\" : { \"type\" :  \"string\" ,  \"description\" :  \"شەھەر ئىسمى\" }\n        },\n         \"required\" : [ \"city\" ]\n    }\n}]\n\n client    =  anthropic . Anthropic ()\n response  =  client . messages . create (\n    model    =  \"claude-sonnet-5-5\" ,\n    max_tokens =  1024 ,\n    tools    =  tools ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"Oyama شەھىرىنىڭ ھاۋارايى?\" }]\n)\n\n # Claude قورال چاقىرىش قارارى قىلىدۇ \n if   response . stop_reason  ==  \"tool_use\" :\n     tool_call  =  response . content [ 0 ]\n     # → {\"name\": \"get_weather\", \"input\": {\"city\": \"Oyama\"}} \n     result  =  get_weather ( tool_call . input [ \"city\" ])\n     # نەتىجىنى Claude غا قايتۇر"
     },
     {
       "type": "heading",
@@ -5591,7 +5591,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "LLM دىن ئەڭ ياخشى نەتىجىنى ئالىش ئۈچۈن كونكرېت ئۇسۇللار ۋە نامۇنىلار"
+      "text": "LLM دىن ئەڭ ياخشى نەتىجىنى ئېلىش ئۈچۈن كونكرېت ئۇسۇللار ۋە نامۇنىلار"
     },
     {
       "type": "heading",
@@ -5609,7 +5609,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "1-5 مىسال كۆرسىتىپ ئاندىن سوئال. توغرىلىقنى 15-25% ئاشۇرىدۇ. مىساللارنىڭ سۈپىتى مۇھىم."
+      "text": "1-5 مىسال كۆرسىتىپ ئاندىن سوئال سوراش. مىساللارنىڭ سۈپىتى ۋە ئوخشاشلىقى نەتىجىگە زور تەسىر كۆرسىتىدۇ."
     },
     {
       "type": "heading",
@@ -5618,7 +5618,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "«قەدەممۇ-قەدەم ئويلاپ جاۋاپ بەر» دەپ قوش. ماتېماتىكا، مانتىقدا ئىقتىدارنى كۆپ ئاشۇرىدۇ."
+      "text": "«قەدەممۇ-قەدەم ئويلاپ جاۋاب بەر» دەپ قوش. ماتېماتىكا، مانتىقدا ئىقتىدارنى كۆپ ئاشۇرىدۇ."
     },
     {
       "type": "heading",
@@ -5627,7 +5627,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئوخشاش سوئالغا 3-7 قېتىم جاۋاپ ھاسىللاپ كۆپچىلىك تاللاشنى قايتۇر. توغرىلىق ئاشىدۇ."
+      "text": "ئوخشاش سوئالغا 3-7 قېتىم جاۋاب ھاسىللاپ كۆپچىلىك تاللاشنى قايتۇر. توغرىلىق ئاشىدۇ."
     },
     {
       "type": "heading",
@@ -5636,7 +5636,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "كۆپ تارماق تەپەككۇر يولىنى ئومۇملاشتۇرۇپ ئەڭ ياخشىسىنى تاللاش. GPT-4 + BFS/DFS."
+      "text": "كۆپ تارماق تەپەككۇر يولىنى سىناپ ئەڭ ياخشىسىنى تاللاش (BFS/DFS ئىزدەش). ئەسلىي 2023-يىلدىكى ماقالىدە GPT-4 ئىشلىتىلگەن."
     },
     {
       "type": "heading",
@@ -5654,11 +5654,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "SYSTEM_PROMPT  =  \"\"\"\nسەن idirak.com نىڭ AI ياردەمچىسىسەن.\n\n## ھويىتىڭ\n- ئىسمىڭ: Idirak AI\n- تىلىڭ: ئۇيغۇرچە (ئىشلەتكۈچى ئۇيغۇرچە يازسا ئۇيغۇرچە جاۋاپ)\n- ئۇسلۇبىڭ: كاسىپانە ۋە دوستانە\n\n## قائىدىلەرڭ\n1. پەقەت بىرىلگەن مەزمۇنغا ئاساسلانغان جاۋاپ بەر\n2. بىلمىسەڭ ئاچىقچىلىق بىلەن «بىلمەيمەن» دە\n3. جاۋابىڭنى ھەمىشە JSON شەكلىدە قايتۇر\n4. ئىشەنچ دەرىجىسىنى كۆرسەت (0.0-1.0)\n\n## چىقىم فورماتى\n{\n  \"جاۋاپ\": \"...\",\n  \"ئىشەنچ\": 0.95,\n  \"مەنبە\": [\"doc_1\", \"doc_3\"]\n}\n\"\"\" \n\n # Chain-of-Thought مىسالى \n CoT_PROMPT  =  \"\"\"\nتۆۋەندىكى مەسىلىنى ھەل قىل:\n\nمەسىلە: {problem}\n\nقەدەممۇ-قەدەم ئويلاپ جاۋاپ بەر:\n1. مەسىلىنى چۈش: ...\n2. مۇناسىۋەتلىك ئۇچۇر: ...\n3. ھەل قىلىش يولى: ...\n4. جاۋاپ: ...\n\"\"\""
+      "text": "SYSTEM_PROMPT  =  \"\"\"\nسەن idirak.com نىڭ AI ياردەمچىسىسەن.\n\n## ھويىتىڭ\n- ئىسمىڭ: Idirak AI\n- تىلىڭ: ئۇيغۇرچە (ئىشلەتكۈچى ئۇيغۇرچە يازسا ئۇيغۇرچە جاۋاب)\n- ئۇسلۇبىڭ: كاسىپانە ۋە دوستانە\n\n## قائىدىلەرڭ\n1. پەقەت بېرىلگەن مەزمۇنغا ئاساسلانغان جاۋاب بەر\n2. بىلمىسەڭ ئاچىقچىلىق بىلەن «بىلمەيمەن» دە\n3. جاۋابىڭنى ھەمىشە JSON شەكلىدە قايتۇر\n4. ئىشەنچ دەرىجىسىنى كۆرسەت (0.0-1.0)\n\n## چىقىم فورماتى\n{\n  \"جاۋاب\": \"...\",\n  \"ئىشەنچ\": 0.95,\n  \"مەنبە\": [\"doc_1\", \"doc_3\"]\n}\n\"\"\" \n\n # Chain-of-Thought مىسالى \n CoT_PROMPT  =  \"\"\"\nتۆۋەندىكى مەسىلىنى ھەل قىل:\n\nمەسىلە: {problem}\n\nقەدەممۇ-قەدەم ئويلاپ جاۋاب بەر:\n1. مەسىلىنى چۈش: ...\n2. مۇناسىۋەتلىك ئۇچۇر: ...\n3. ھەل قىلىش يولى: ...\n4. جاۋاب: ...\n\"\"\""
     },
     {
       "type": "code",
-      "text": "from   pydantic   import   BaseModel \n from   openai     import   OpenAI \n from   enum       import   Enum \n\n class   Sentiment ( Enum ):\n    POSITIVE =  \"مۇسبەت\" \n    NEGATIVE =  \"مەنپى\" \n    NEUTRAL  =  \"بىتەرەپ\" \n\n class   SentimentResult ( BaseModel ):\n    مۇناسىۋەت:     Sentiment \n    ئىشەنچ:        float       # 0.0 - 1.0 \n    سەۋەب:         str \n    ئاساسلىق_سۆز:  list [ str ]\n\n client    =  OpenAI ()\n response  =  client . beta . chat . completions . parse (\n    model           =  \"gpt-4o\" ,\n    messages        = [{ \"role\" :  \"user\" ,  \"content\" :  \"بۇ مەزمۇننى تەھلىل قىل: ...\" }],\n    response_format =  SentimentResult ,\n)\n result  =  response . choices [ 0 ]. message . parsed \n # SentimentResult(مۇناسىۋەت=POSITIVE, ئىشەنچ=0.92, ...)"
+      "text": "from   pydantic   import   BaseModel \n from   openai     import   OpenAI \n from   enum       import   Enum \n\n class   Sentiment ( Enum ):\n    POSITIVE =  \"مۇسبەت\" \n    NEGATIVE =  \"مەنپى\" \n    NEUTRAL  =  \"بىتەرەپ\" \n\n class   SentimentResult ( BaseModel ):\n    مۇناسىۋەت:     Sentiment \n    ئىشەنچ:        float       # 0.0 - 1.0 \n    سەۋەب:         str \n    ئاساسلىق_سۆز:  list [ str ]\n\n client    =  OpenAI ()\n response  =  client . beta . chat . completions . parse (\n    model           =  \"gpt-6-sol\" ,\n    messages        = [{ \"role\" :  \"user\" ,  \"content\" :  \"بۇ مەزمۇننى تەھلىل قىل: ...\" }],\n    response_format =  SentimentResult ,\n)\n result  =  response . choices [ 0 ]. message . parsed \n # SentimentResult(مۇناسىۋەت=POSITIVE, ئىشەنچ=0.92, ...)"
     },
     {
       "type": "heading",
@@ -5676,7 +5676,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   ragas           import   evaluate \n from   ragas.metrics   import  (\n     faithfulness ,        # جاۋاپ مەنبەگە ماسمۇ? \n     answer_relevancy ,    # جاۋاپ سوئالغا ماسمۇ? \n     context_recall ,      # مۇھىم ئۇچۇر تېپىلدىمۇ? \n     context_precision ,   # تېپىلغان مەزمۇن مۇناسىۋەتلىكمۇ? \n)\n\n dataset  = {\n     \"question\" : [ \"RAG دېگەن نېمە؟\" ],\n     \"answer\" :   [ \"RAG ئىزدەش كۈچەيتىلگەن ھاسىللاش...\" ],\n     \"contexts\" : [[ \"RAG (Retrieval-Augmented Generation)...\" ]],\n     \"ground_truth\" : [ \"RAG — LLM نى تاشقى مەنبەلەر بىلەن...\" ]\n}\n\n result  =  evaluate (\n     dataset ,\n    metrics = [ faithfulness ,  answer_relevancy ,\n                context_recall ,  context_precision ]\n)\n\n # نەتىجە مىسالى:\n# faithfulness:      0.92  ← يۇقىرى = ياخشى\n# answer_relevancy:  0.88\n# context_recall:    0.85\n# context_precision: 0.91"
+      "text": "from   ragas           import   evaluate \n from   ragas.metrics   import  (\n     faithfulness ,        # جاۋاب مەنبەگە ماسمۇ? \n     answer_relevancy ,    # جاۋاب سوئالغا ماسمۇ? \n     context_recall ,      # مۇھىم ئۇچۇر تېپىلدىمۇ? \n     context_precision ,   # تېپىلغان مەزمۇن مۇناسىۋەتلىكمۇ? \n)\n\n dataset  = {\n     \"question\" : [ \"RAG دېگەن نېمە؟\" ],\n     \"answer\" :   [ \"RAG ئىزدەش كۈچەيتىلگەن ھاسىللاش...\" ],\n     \"contexts\" : [[ \"RAG (Retrieval-Augmented Generation)...\" ]],\n     \"ground_truth\" : [ \"RAG — LLM نى تاشقى مەنبەلەر بىلەن...\" ]\n}\n\n result  =  evaluate (\n     dataset ,\n    metrics = [ faithfulness ,  answer_relevancy ,\n                context_recall ,  context_precision ]\n)\n\n # نەتىجە مىسالى:\n# faithfulness:      0.92  ← يۇقىرى = ياخشى\n# answer_relevancy:  0.88\n# context_recall:    0.85\n# context_precision: 0.91"
     },
     {
       "type": "heading",
@@ -5695,7 +5695,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "MMLU",
           "كۆپ ساھەلىك بىلىم",
-          "57 ساھەدىكى بىلىم سوئالى. كۆپ تاللاشلىق. GPT-4o: 87.2%",
+          "57 ساھەدىكى بىلىم سوئالى. كۆپ تاللاشلىق. ھازىر ئالدىنقى مودېللار ئۈچۈن تويۇنۇپ قالدى، شۇڭا MMLU-Pro قاتارلىق قىيىنراق نۇسخىلىرى ئىشلىتىلىدۇ",
           "ئومۇمىي"
         ],
         [
@@ -5707,25 +5707,25 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "MATH",
           "ماتېماتىكا",
-          "12,500 ئالىي دەرىجىلىك ماتېماتىكا مەسىلىسى. o3: 96.7%",
+          "12,500 مۇسابىقە دەرىجىلىك ماتېماتىكا مەسىلىسى",
           "ماتېماتىكا"
         ],
         [
           "MT-Bench",
           "كۆپ مەرتىبىلىك سۆھبەت",
-          "80 كۆپ مەرتىبىلىك سۆھبەت سوئالى. GPT-4 باھالايدۇ",
+          "80 كۆپ مەرتىبىلىك سۆھبەت سوئالى. كۈچلۈك LLM باھالىغۇچى (LLM-as-a-judge) سۈپىتىدە نومۇر بېرىدۇ",
           "سۆھبەت"
         ],
         [
-          "LMSYS Arena",
+          "Arena",
           "ئىنسان تاللاشى",
-          "chatbot.lmsys.org — ئىنسانلار ئىككى مودېلنى سېلىشتۇرىدۇ. ELO نومۇرى",
+          "ئىلگىرىكى LMSYS Chatbot Arena (LMArena). ئىنسانلار ئىككى مودېلنى سېلىشتۇرۇپ ئاۋاز بېرىدۇ. ELO نومۇرى",
           "ئىنسان"
         ],
         [
           "ARC-AGI",
           "AGI سىناق",
-          "ئىنسان ئىقتىدارى = 85%, o3: 87.5% — AGI يىلتىزى",
+          "ARC Prize فوندىنىڭ ئابستراكت تەپەككۇر سىنىقى. ARC-AGI-1، ARC-AGI-2 ۋە ARC-AGI-3 نۇسخىلىرى بار — ئىنسانغا ئاسان، AI غا قىيىن",
           "AGI"
         ],
         [
@@ -5747,12 +5747,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "🧠 تولۇق خاتىرە ئارخىتىكتۇرىسى",
+      "text": "تولۇق خاتىرە ئارخىتىكتۇرىسى",
       "level": 2
     },
     {
       "type": "code",
-      "text": "from   langchain.memory   import  (\n     ConversationBufferMemory ,      # قىسقا مۇددەتلىك \n     ConversationSummaryMemory ,      # خۇلاسىلىغان خاتىرە \n     VectorStoreRetrieverMemory ,    # ئۇزۇن مۇددەتلىك \n)\n\n # ── قىسقا مۇددەتلىك خاتىرە ────────────────────────── \n short_memory  =  ConversationBufferMemory (\n    max_token_limit =  2000 ,   # مەزمۇن دەرىچىسىنى چەكلە \n    return_messages =  True \n)\n\n # ── ئۇزۇن مۇددەتلىك خاتىرە (Vector DB) ───────────── \n long_memory  =  VectorStoreRetrieverMemory (\n    retriever =  vectordb . as_retriever (search_kwargs={ \"k\" :  3 }),\n    memory_key =  \"long_term_history\" \n)\n\n # ── ئىشلەتكۈچى ئۇچۇرى ساقلاش ────────────────────── \n class   UserMemory :\n     def   __init__ ( self ,  user_id ):\n         self . user_id   =  user_id \n         self . facts     = []\n\n     def   save_fact ( self ,  fact ):\n         self . facts . append ({\n             \"fact\" :  fact ,\n             \"user\" :  self . user_id \n        })\n         vectordb . add_texts ([ fact ])\n\n     def   recall ( self ,  query ):\n         return   vectordb . similarity_search ( query , k= 3 )\n\n # مىسال \n mem  =  UserMemory ( \"Idirak\" )\n mem . save_fact ( \"Idirak Next.js ۋە TypeScript ئىشلىتىدۇ\" )\n mem . save_fact ( \"Idirak Oyama, Japan دا تۇرىدۇ\" )\n\n # كېيىنكى سۆھبەتتە \n context  =  mem . recall ( \"Idirak قانداق تېخنىكا ئىشلىتىدۇ?\" )\n # → [\"Next.js ۋە TypeScript ئىشلىتىدۇ\"]"
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   langchain_classic.memory   import  (\n     ConversationBufferMemory ,      # قىسقا مۇددەتلىك \n     ConversationSummaryMemory ,      # خۇلاسىلىغان خاتىرە \n     VectorStoreRetrieverMemory ,    # ئۇزۇن مۇددەتلىك \n)\n\n # ── قىسقا مۇددەتلىك خاتىرە ────────────────────────── \n short_memory  =  ConversationBufferMemory (\n    max_token_limit =  2000 ,   # مەزمۇن دەرىچىسىنى چەكلە \n    return_messages =  True \n)\n\n # ── ئۇزۇن مۇددەتلىك خاتىرە (Vector DB) ───────────── \n long_memory  =  VectorStoreRetrieverMemory (\n    retriever =  vectordb . as_retriever (search_kwargs={ \"k\" :  3 }),\n    memory_key =  \"long_term_history\" \n)\n\n # ── ئىشلەتكۈچى ئۇچۇرى ساقلاش ────────────────────── \n class   UserMemory :\n     def   __init__ ( self ,  user_id ):\n         self . user_id   =  user_id \n         self . facts     = []\n\n     def   save_fact ( self ,  fact ):\n         self . facts . append ({\n             \"fact\" :  fact ,\n             \"user\" :  self . user_id \n        })\n         vectordb . add_texts ([ fact ])\n\n     def   recall ( self ,  query ):\n         return   vectordb . similarity_search ( query , k= 3 )\n\n # مىسال \n mem  =  UserMemory ( \"Idirak\" )\n mem . save_fact ( \"Idirak Next.js ۋە TypeScript ئىشلىتىدۇ\" )\n mem . save_fact ( \"Idirak Oyama, Japan دا تۇرىدۇ\" )\n\n # كېيىنكى سۆھبەتتە \n context  =  mem . recall ( \"Idirak قانداق تېخنىكا ئىشلىتىدۇ?\" )\n # → [\"Next.js ۋە TypeScript ئىشلىتىدۇ\"]"
     },
     {
       "type": "table",
@@ -5796,16 +5796,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       ]
     },
     {
-      "type": "paragraph",
-      "text": "// RAG_Encyclopedia v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2026-2026"
+      "type": "link",
+      "text": "LangChain v1 كۆچۈش قوللانمىسى (langchain-classic)",
+      "href": "https://docs.langchain.com/oss/python/migrate/langchain-v1"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Advanced AI Algorithms ئۇيغۇرچە يىلنامىسى"
+      "type": "link",
+      "text": "Microsoft GraphRAG رەسمىي ھۆججىتى",
+      "href": "https://microsoft.github.io/graphrag/"
     },
     {
-      "type": "paragraph",
-      "text": "RAG · Vector Search · Fine-tuning · Agents · Knowledge Graphs · Prompt Eng · Evaluation · Memory"
+      "type": "link",
+      "text": "ARC-AGI سىناقلىرى — ARC Prize",
+      "href": "https://arcprize.org/"
+    },
+    {
+      "type": "link",
+      "text": "LangChain — ئۇيغۇرچە قوللانما",
+      "href": "/articles/langchain"
     }
   ],
   "langchain": [
@@ -5842,7 +5850,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "LangChain — LLM (GPT، Claude، Gemini…) نى تاشقى سانلىق مەلۇمات مەنبىلىرى، قوراللار ۋە مۇرەككەپ تىزىملار بىلەن باغلاپ ئەمەلىي AI ئەپلىرىنى قۇرۇشقا ياردەم بىرىدىغان ئوچۇق كودلۇق Python / TypeScript چارچۇۋىسى. 2022-يىلى Harrison Chase تەرىپىدىن قۇرۇلغان."
+      "text": "LangChain — LLM (GPT، Claude، Gemini…) نى تاشقى سانلىق مەلۇمات مەنبىلىرى، قوراللار ۋە مۇرەككەپ تىزىملار بىلەن باغلاپ ئەمەلىي AI ئەپلىرىنى قۇرۇشقا ياردەم بېرىدىغان ئوچۇق كودلۇق Python / TypeScript چارچۇۋىسى. 2022-يىلى Harrison Chase تەرىپىدىن قۇرۇلغان."
     },
     {
       "type": "heading",
@@ -5851,7 +5859,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "ئاساسلىق كۈتۈپخانە",
+      "text": "ئاساسلىق كۇتۇپخانا",
       "level": 2
     },
     {
@@ -5939,7 +5947,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── OpenAI ─────────────────────────────────────────────── \n from   langchain_openai   import   ChatOpenAI \n\n gpt  =  ChatOpenAI (\n    model       =  \"gpt-4o\" ,\n    temperature =  0.7 ,        # 0=جامع، 2=ئىجادىيچان \n    max_tokens  =  2048 ,\n)\n\n # ── Anthropic Claude ───────────────────────────────────── \n from   langchain_anthropic   import   ChatAnthropic \n\n claude  =  ChatAnthropic (\n    model       =  \"claude-sonnet-5-5\" ,\n    temperature =  0 ,\n    max_tokens  =  4096 ,\n)\n\n # ── Google Gemini ───────────────────────────────────────── \n from   langchain_google_genai   import   ChatGoogleGenerativeAI \n\n gemini  =  ChatGoogleGenerativeAI (\n    model =  \"gemini-2.0-flash\" ,\n)\n\n # ── Ollama (يەرلىك ھەقسىز) ─────────────────────────────── \n from   langchain_ollama   import   ChatOllama \n\n llama  =  ChatOllama (model= \"llama3.1:8b\" )   # ollama run llama3.1 \n\n # ── بىرلىككە كەلتۈرۈلگەن چاقىرىش ──────────────────────── \n from   langchain_core.messages   import   HumanMessage ,  SystemMessage \n\n messages  = [\n     SystemMessage (content= \"سەن ئۇيغۇرچە ياردەمچىسەن.\" ),\n     HumanMessage (content= \"LangChain نىمە ئۈچۈن ئىشلىتىلىدۇ؟\" ),\n]\n\n response  =  claude . invoke ( messages )\n print ( response .content)          # AIMessage.content \n print ( response .usage_metadata)    # تامغا ئىشلىتىش"
+      "text": "# ── OpenAI ─────────────────────────────────────────────── \n from   langchain_openai   import   ChatOpenAI \n\n gpt  =  ChatOpenAI (\n    model       =  \"gpt-6-sol\" ,\n    temperature =  0.7 ,        # 0=جامع، 2=ئىجادىيچان \n    max_tokens  =  2048 ,\n)\n\n # ── Anthropic Claude ───────────────────────────────────── \n from   langchain_anthropic   import   ChatAnthropic \n\n claude  =  ChatAnthropic (\n    model       =  \"claude-sonnet-5-5\" ,\n    temperature =  0 ,\n    max_tokens  =  4096 ,\n)\n\n # ── Google Gemini ───────────────────────────────────────── \n from   langchain_google_genai   import   ChatGoogleGenerativeAI \n\n gemini  =  ChatGoogleGenerativeAI (\n    model =  \"gemini-3.8-flash\" ,\n)\n\n # ── Ollama (يەرلىك ھەقسىز) ─────────────────────────────── \n from   langchain_ollama   import   ChatOllama \n\n llama  =  ChatOllama (model= \"gemma4:e4b\" )   # ollama run gemma4:e4b \n\n # ── بىرلىككە كەلتۈرۈلگەن چاقىرىش ──────────────────────── \n from   langchain_core.messages   import   HumanMessage ,  SystemMessage \n\n messages  = [\n     SystemMessage (content= \"سەن ئۇيغۇرچە ياردەمچىسەن.\" ),\n     HumanMessage (content= \"LangChain نىمە ئۈچۈن ئىشلىتىلىدۇ؟\" ),\n]\n\n response  =  claude . invoke ( messages )\n print ( response .content)          # AIMessage.content \n print ( response .usage_metadata)    # تامغا ئىشلىتىش"
     },
     {
       "type": "table",
@@ -5953,7 +5961,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "temperature",
           "float 0-2",
-          "جاۋاپ تاساددۇپىيلىقى. 0=جامع، 1=ئورتا، 2=ئىجادىيچان",
+          "جاۋاب تاساددۇپىيلىقى. 0=جامع، 1=ئورتا، 2=ئىجادىيچان",
           "0.7"
         ],
         [
@@ -6007,7 +6015,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   langchain_core.prompts   import  (\n     PromptTemplate ,\n     ChatPromptTemplate ,\n     FewShotPromptTemplate ,\n     MessagesPlaceholder ,\n)\n\n # ── 1. PromptTemplate (ئاددىي تولدۇرۇش) ───────────────── \n pt  =  PromptTemplate (\n    input_variables = [ \"ئىشلەتكۈچى\" ,  \"سوئال\" ],\n    template =  \"{ئىشلەتكۈچى} نىڭ سوئالى: {سوئال}\\nجاۋاپ:\" \n)\n print ( pt . format (ئىشلەتكۈچى= \"Idirak\" , سوئال= \"RAG نىمە؟\" ))\n\n # ── 2. ChatPromptTemplate (كۆپ رول) ────────────────────── \n chat_pt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"سەن {رول} دىن {تىل}دا جاۋاپ بىرىدىغان ياردەمچىسەن.\" ),\n     MessagesPlaceholder (variable_name= \"chat_history\" ),   # سۆھبەت تارىخى \n    ( \"human\" ,  \"{سوئال}\" ),\n])\n\n formatted  =  chat_pt . format_messages (\n    رول          =  \"Python مۇتەخەسسىسى\" ,\n    تىل          =  \"ئۇيغۇرچە\" ,\n    chat_history = [],\n    سوئال        =  \"List comprehension نىمە؟\" \n)\n\n # ── 3. FewShotPromptTemplate (مىسال بىلەن) ─────────────── \n examples  = [\n    { \"كىرگۈزمە\" :  \"ياخشى مەھسۇلات\" ,  \"چىقىم\" :  \"مۇسبەت\" },\n    { \"كىرگۈزمە\" :  \"ناچار خىزمەت\" ,   \"چىقىم\" :  \"مەنپى\" },\n]\n\n example_pt  =  PromptTemplate (\n    input_variables = [ \"كىرگۈزمە\" ,  \"چىقىم\" ],\n    template        =  \"تېكىست: {كىرگۈزمە}\\nتويغۇ: {چىقىم}\" \n)\n\n few_shot  =  FewShotPromptTemplate (\n    examples         =  examples ,\n    example_prompt   =  example_pt ,\n    prefix           =  \"تۆۋەندىكى مىسالغا ئاساسەن تويغۇ بەلگىلە:\\n\" ,\n    suffix           =  \"تېكىست: {كىرگۈزمە}\\nتويغۇ:\" ,\n    input_variables  = [ \"كىرگۈزمە\" ]\n)\n\n # ── 4. Partial Variables ───────────────────────────────── \n partial_pt  =  chat_pt . partial (رول= \"SQL مۇتەخەسسىسى\" , تىل= \"ئۇيغۇرچە\" )\n # ئەمدى پەقەت سوئال يوللاش كېرەك"
+      "text": "from   langchain_core.prompts   import  (\n     PromptTemplate ,\n     ChatPromptTemplate ,\n     FewShotPromptTemplate ,\n     MessagesPlaceholder ,\n)\n\n # ── 1. PromptTemplate (ئاددىي تولدۇرۇش) ───────────────── \n pt  =  PromptTemplate (\n    input_variables = [ \"ئىشلەتكۈچى\" ,  \"سوئال\" ],\n    template =  \"{ئىشلەتكۈچى} نىڭ سوئالى: {سوئال}\\nجاۋاب:\" \n)\n print ( pt . format (ئىشلەتكۈچى= \"Idirak\" , سوئال= \"RAG نىمە؟\" ))\n\n # ── 2. ChatPromptTemplate (كۆپ رول) ────────────────────── \n chat_pt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"سەن {رول} دىن {تىل}دا جاۋاب بېرىدىغان ياردەمچىسەن.\" ),\n     MessagesPlaceholder (variable_name= \"chat_history\" ),   # سۆھبەت تارىخى \n    ( \"human\" ,  \"{سوئال}\" ),\n])\n\n formatted  =  chat_pt . format_messages (\n    رول          =  \"Python مۇتەخەسسىسى\" ,\n    تىل          =  \"ئۇيغۇرچە\" ,\n    chat_history = [],\n    سوئال        =  \"List comprehension نىمە؟\" \n)\n\n # ── 3. FewShotPromptTemplate (مىسال بىلەن) ─────────────── \n examples  = [\n    { \"كىرگۈزمە\" :  \"ياخشى مەھسۇلات\" ,  \"چىقىم\" :  \"مۇسبەت\" },\n    { \"كىرگۈزمە\" :  \"ناچار خىزمەت\" ,   \"چىقىم\" :  \"مەنپى\" },\n]\n\n example_pt  =  PromptTemplate (\n    input_variables = [ \"كىرگۈزمە\" ,  \"چىقىم\" ],\n    template        =  \"تېكىست: {كىرگۈزمە}\\nتويغۇ: {چىقىم}\" \n)\n\n few_shot  =  FewShotPromptTemplate (\n    examples         =  examples ,\n    example_prompt   =  example_pt ,\n    prefix           =  \"تۆۋەندىكى مىسالغا ئاساسەن تويغۇ بەلگىلە:\\n\" ,\n    suffix           =  \"تېكىست: {كىرگۈزمە}\\nتويغۇ:\" ,\n    input_variables  = [ \"كىرگۈزمە\" ]\n)\n\n # ── 4. Partial Variables ───────────────────────────────── \n partial_pt  =  chat_pt . partial (رول= \"SQL مۇتەخەسسىسى\" , تىل= \"ئۇيغۇرچە\" )\n # ئەمدى پەقەت سوئال يوللاش كېرەك"
     },
     {
       "type": "heading",
@@ -6024,7 +6032,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   langchain_core.output_parsers   import  (\n     StrOutputParser ,        # خام تېكىست \n     JsonOutputParser ,       # JSON dict \n     CommaSeparatedListOutputParser ,   # تىزىملىك \n)\n from   langchain.output_parsers   import   PydanticOutputParser \n from   pydantic   import   BaseModel ,  Field \n\n # ── 1. StrOutputParser ───────────────────────────────── \n chain  =  chat_pt  |  claude  |  StrOutputParser ()\n text  =  chain . invoke ({ \"سوئال\" :  \"سالام\" })   # → str \n\n # ── 2. Pydantic (تۈزۈملۈك) ──────────────────────────── \n class   Recipe ( BaseModel ):\n    ئىسمى:        str        =  Field (description= \"تاماق ئىسمى\" )\n    مىقدارى:     int        =  Field (description= \"ئادەم سانى\" )\n    قاداملار:    list[str]  =  Field (description= \"قاداملار تىزىملىكى\" )\n\n parser  =  PydanticOutputParser (pydantic_object= Recipe )\n\n prompt  =  ChatPromptTemplate . from_template (\n     \"{تاماق} نىڭ رېتسېپتىنى بىر.\\n{format_instructions}\" \n). partial (format_instructions= parser . get_format_instructions ())\n\n recipe_chain  =  prompt  |  gpt  |  parser \n recipe :  Recipe  =  recipe_chain . invoke ({ \"تاماق\" :  \"لاغمان\" })\n print ( recipe .ئىسمى)     # \"لاغمان\" \n print ( recipe .قاداملار)  # [\"ئۇن\", \"گۆش\", ...]"
+      "text": "from   langchain_core.output_parsers   import  (\n     StrOutputParser ,        # خام تېكىست \n     JsonOutputParser ,       # JSON dict \n     CommaSeparatedListOutputParser ,   # تىزىملىك \n)\n from   langchain_core.output_parsers   import   PydanticOutputParser \n from   pydantic   import   BaseModel ,  Field \n\n # ── 1. StrOutputParser ───────────────────────────────── \n chain  =  chat_pt  |  claude  |  StrOutputParser ()\n text  =  chain . invoke ({ \"سوئال\" :  \"سالام\" })   # → str \n\n # ── 2. Pydantic (تۈزۈملۈك) ──────────────────────────── \n class   Recipe ( BaseModel ):\n    ئىسمى:        str        =  Field (description= \"تاماق ئىسمى\" )\n    مىقدارى:     int        =  Field (description= \"ئادەم سانى\" )\n    قاداملار:    list[str]  =  Field (description= \"قاداملار تىزىملىكى\" )\n\n parser  =  PydanticOutputParser (pydantic_object= Recipe )\n\n prompt  =  ChatPromptTemplate . from_template (\n     \"{تاماق} نىڭ رېتسېپتىنى بىر.\\n{format_instructions}\" \n). partial (format_instructions= parser . get_format_instructions ())\n\n recipe_chain  =  prompt  |  gpt  |  parser \n recipe :  Recipe  =  recipe_chain . invoke ({ \"تاماق\" :  \"لاغمان\" })\n print ( recipe .ئىسمى)     # \"لاغمان\" \n print ( recipe .قاداملار)  # [\"ئۇن\", \"گۆش\", ...]"
     },
     {
       "type": "heading",
@@ -6049,7 +6057,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   langchain_core.prompts          import   ChatPromptTemplate \n from   langchain_core.output_parsers    import   StrOutputParser \n from   langchain_core.runnables         import   RunnablePassthrough ,  RunnableParallel \n from   langchain_openai                 import   ChatOpenAI \n\n model  =  ChatOpenAI (model= \"gpt-4o-mini\" )\n\n # ── 1. ئاددىي زەنجىر (| ئوپىراتورى) ───────────────────── \n simple_chain  = (\n     ChatPromptTemplate . from_template ( \"{سوئال} غا قىسقا جاۋاپ بەر.\" )\n    |  model \n    |  StrOutputParser ()\n)\n ans  =  simple_chain . invoke ({ \"سوئال\" :  \"Python دېگەن نېمە?\" })\n\n # ── 2. RunnableParallel (بىر ۋاقىتتا) ─────────────────── \n parallel  =  RunnableParallel (\n    ئۇيغۇرچە =  ChatPromptTemplate . from_template ( \"{x} نى ئۇيغۇرچە چۈشەندۈر\" ) |  model  |  StrOutputParser (),\n    ئىنگلىزچە =  ChatPromptTemplate . from_template ( \"explain {x} in English\" ) |  model  |  StrOutputParser (),\n)\n result  =  parallel . invoke ({ \"x\" :  \"RAG\" })\n # → {\"ئۇيغۇرچە\": \"...\", \"ئىنگلىزچە\": \"...\"} \n\n # ── 3. RunnablePassthrough (ئۆزگەرتمەي يوللاش) ───────── \n def   get_context ( query ):\n     return   vectordb . similarity_search ( query )\n\n rag_chain  = (\n    { \"context\" :  get_context ,  \"سوئال\" :  RunnablePassthrough ()}\n    |  ChatPromptTemplate . from_template ( \"{context}\\n\\nسوئال: {سوئال}\" )\n    |  model \n    |  StrOutputParser ()\n)\n\n # ── 4. Fallback (خاتالىقتا باشقىسى) ─────────────────── \n primary   =  ChatOpenAI (model= \"gpt-4o\" )\n fallback  =  ChatOpenAI (model= \"gpt-4o-mini\" )\n\n safe_model  =  primary . with_fallbacks ([ fallback ])\n\n # ── 5. Batch ئىجرا ────────────────────────────────────── \n questions  = [\n    { \"سوئال\" :  \"Python نىمە؟\" },\n    { \"سوئال\" :  \"JavaScript نىمە؟\" },\n    { \"سوئال\" :  \"Rust نىمە؟\" },\n]\n answers  =  simple_chain . batch ( questions , config={ \"max_concurrency\" :  3 })\n\n # ── 6. Async ئىجرا ────────────────────────────────────── \n import   asyncio \n\n async def   main ():\n     result  =  await   simple_chain . ainvoke ({ \"سوئال\" :  \"سالام!\" })\n     print ( result )\n\n asyncio . run ( main ())"
+      "text": "from   langchain_core.prompts          import   ChatPromptTemplate \n from   langchain_core.output_parsers    import   StrOutputParser \n from   langchain_core.runnables         import   RunnablePassthrough ,  RunnableParallel \n from   langchain_openai                 import   ChatOpenAI \n\n model  =  ChatOpenAI (model= \"gpt-6-luna\" )\n\n # ── 1. ئاددىي زەنجىر (| ئوپىراتورى) ───────────────────── \n simple_chain  = (\n     ChatPromptTemplate . from_template ( \"{سوئال} غا قىسقا جاۋاب بەر.\" )\n    |  model \n    |  StrOutputParser ()\n)\n ans  =  simple_chain . invoke ({ \"سوئال\" :  \"Python دېگەن نېمە?\" })\n\n # ── 2. RunnableParallel (بىر ۋاقىتتا) ─────────────────── \n parallel  =  RunnableParallel (\n    ئۇيغۇرچە =  ChatPromptTemplate . from_template ( \"{x} نى ئۇيغۇرچە چۈشەندۈر\" ) |  model  |  StrOutputParser (),\n    ئىنگلىزچە =  ChatPromptTemplate . from_template ( \"explain {x} in English\" ) |  model  |  StrOutputParser (),\n)\n result  =  parallel . invoke ({ \"x\" :  \"RAG\" })\n # → {\"ئۇيغۇرچە\": \"...\", \"ئىنگلىزچە\": \"...\"} \n\n # ── 3. RunnablePassthrough (ئۆزگەرتمەي يوللاش) ───────── \n def   get_context ( query ):\n     return   vectordb . similarity_search ( query )\n\n rag_chain  = (\n    { \"context\" :  get_context ,  \"سوئال\" :  RunnablePassthrough ()}\n    |  ChatPromptTemplate . from_template ( \"{context}\\n\\nسوئال: {سوئال}\" )\n    |  model \n    |  StrOutputParser ()\n)\n\n # ── 4. Fallback (خاتالىقتا باشقىسى) ─────────────────── \n primary   =  ChatOpenAI (model= \"gpt-6-sol\" )\n fallback  =  ChatOpenAI (model= \"gpt-6-luna\" )\n\n safe_model  =  primary . with_fallbacks ([ fallback ])\n\n # ── 5. Batch ئىجرا ────────────────────────────────────── \n questions  = [\n    { \"سوئال\" :  \"Python نىمە؟\" },\n    { \"سوئال\" :  \"JavaScript نىمە؟\" },\n    { \"سوئال\" :  \"Rust نىمە؟\" },\n]\n answers  =  simple_chain . batch ( questions , config={ \"max_concurrency\" :  3 })\n\n # ── 6. Async ئىجرا ────────────────────────────────────── \n import   asyncio \n\n async def   main ():\n     result  =  await   simple_chain . ainvoke ({ \"سوئال\" :  \"سالام!\" })\n     print ( result )\n\n asyncio . run ( main ())"
     },
     {
       "type": "heading",
@@ -6070,7 +6078,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   langchain_core.chat_history         import   BaseChatMessageHistory \n from   langchain_community.chat_message_histories   import  (\n     ChatMessageHistory ,        # RAM دا ساقلاش \n     RedisChatMessageHistory ,   # Redis دا ساقلاش \n     SQLChatMessageHistory ,     # SQL دا ساقلاش \n)\n from   langchain_core.runnables.history    import   RunnableWithMessageHistory \n\n # ── 1. ئاددىي RAM خاتىرىسى ─────────────────────────────── \n store  = {}   # session_id → ChatMessageHistory \n\n def   get_session ( session_id :  str ) ->  BaseChatMessageHistory :\n     if   session_id   not in   store :\n         store [ session_id ] =  ChatMessageHistory ()\n     return   store [ session_id ]\n\n prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"سەن ئۇيغۇرچە ياردەمچىسەن.\" ),\n     MessagesPlaceholder (variable_name= \"history\" ),\n    ( \"human\" ,  \"{input}\" ),\n])\n\n chain  =  prompt  |  model  |  StrOutputParser ()\n\n chain_with_history  =  RunnableWithMessageHistory (\n     chain ,\n     get_session ,\n    input_messages_key   =  \"input\" ,\n    history_messages_key =  \"history\" ,\n)\n\n # ئىشلىتىش \n config  = { \"configurable\" : { \"session_id\" :  \"Idirak_001\" }}\n\n r1  =  chain_with_history . invoke ({ \"input\" :  \"مېنىڭ ئىسمىم Idirak\" }, config= config )\n r2  =  chain_with_history . invoke ({ \"input\" :  \"مېنىڭ ئىسمىم نېمە؟\" }, config= config )\n print ( r2 )   # → \"سىزنىڭ ئىسمىڭىز Idirak.\" \n\n # ── 2. Redis دا ساقلاش (Production) ──────────────────── \n redis_history  =  RedisChatMessageHistory (\n    session_id =  \"Idirak_001\" ,\n    url        =  \"redis://localhost:6379\" \n)\n\n # ── 3. خۇلاسىلاش خاتىرىسى (ئۇزۇن سۆھبەت ئۈچۈن) ──────── \n from   langchain.memory   import   ConversationSummaryBufferMemory \n\n summary_memory  =  ConversationSummaryBufferMemory (\n    llm             =  model ,\n    max_token_limit =  1000 ,    # بۇ چەكتىن ئاشسا خۇلاسىلايدۇ \n    return_messages =  True \n)"
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   langchain_core.chat_history         import   BaseChatMessageHistory \n from   langchain_community.chat_message_histories   import  (\n     ChatMessageHistory ,        # RAM دا ساقلاش \n     RedisChatMessageHistory ,   # Redis دا ساقلاش \n     SQLChatMessageHistory ,     # SQL دا ساقلاش \n)\n from   langchain_core.runnables.history    import   RunnableWithMessageHistory \n\n # ── 1. ئاددىي RAM خاتىرىسى ─────────────────────────────── \n store  = {}   # session_id → ChatMessageHistory \n\n def   get_session ( session_id :  str ) ->  BaseChatMessageHistory :\n     if   session_id   not in   store :\n         store [ session_id ] =  ChatMessageHistory ()\n     return   store [ session_id ]\n\n prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"سەن ئۇيغۇرچە ياردەمچىسەن.\" ),\n     MessagesPlaceholder (variable_name= \"history\" ),\n    ( \"human\" ,  \"{input}\" ),\n])\n\n chain  =  prompt  |  model  |  StrOutputParser ()\n\n chain_with_history  =  RunnableWithMessageHistory (\n     chain ,\n     get_session ,\n    input_messages_key   =  \"input\" ,\n    history_messages_key =  \"history\" ,\n)\n\n # ئىشلىتىش \n config  = { \"configurable\" : { \"session_id\" :  \"Idirak_001\" }}\n\n r1  =  chain_with_history . invoke ({ \"input\" :  \"مېنىڭ ئىسمىم Idirak\" }, config= config )\n r2  =  chain_with_history . invoke ({ \"input\" :  \"مېنىڭ ئىسمىم نېمە؟\" }, config= config )\n print ( r2 )   # → \"سىزنىڭ ئىسمىڭىز Idirak.\" \n\n # ── 2. Redis دا ساقلاش (Production) ──────────────────── \n redis_history  =  RedisChatMessageHistory (\n    session_id =  \"Idirak_001\" ,\n    url        =  \"redis://localhost:6379\" \n)\n\n # ── 3. خۇلاسىلاش خاتىرىسى (ئۇزۇن سۆھبەت ئۈچۈن) ──────── \n from   langchain_classic.memory   import   ConversationSummaryBufferMemory \n\n summary_memory  =  ConversationSummaryBufferMemory (\n    llm             =  model ,\n    max_token_limit =  1000 ,    # بۇ چەكتىن ئاشسا خۇلاسىلايدۇ \n    return_messages =  True \n)"
     },
     {
       "type": "heading",
@@ -6091,7 +6099,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── Document Loaders ───────────────────────────────────── \n from   langchain_community.document_loaders   import  (\n     PyPDFLoader ,            # PDF \n     TextLoader ,             # .txt \n     WebBaseLoader ,          # تور بەت \n     UnstructuredWordDocumentLoader ,   # Word \n     CSVLoader ,              # CSV \n     DirectoryLoader ,        # پۈتۈن قىسىم \n)\n\n pdf_docs  =  PyPDFLoader ( \"uyghur_history.pdf\" ). load ()\n web_docs  =  WebBaseLoader ( \"https://idirak.com\" ). load ()\n\n # ── Text Splitters ──────────────────────────────────────── \n from   langchain.text_splitter   import  (\n     RecursiveCharacterTextSplitter ,   # سۈكۈتتىكى تاللاش \n     CharacterTextSplitter ,\n     TokenTextSplitter ,                # تامغا ئاساسلىق \n     MarkdownHeaderTextSplitter ,       # Markdown ئاساسلىق \n)\n\n splitter  =  RecursiveCharacterTextSplitter (\n    chunk_size    =  512 ,\n    chunk_overlap =  64 ,\n    separators    = [ \"\\n\\n\" ,  \"\\n\" ,  \".\" ,  \" \" ,  \"\" ]\n)\n chunks  =  splitter . split_documents ( pdf_docs )\n print ( f\" {len(chunks)}  بۆلۈك ھاسىللاندى\" )\n\n # ── Embeddings ──────────────────────────────────────────── \n from   langchain_openai             import   OpenAIEmbeddings \n from   langchain_community.embeddings   import   HuggingFaceEmbeddings \n\n embed_openai  =  OpenAIEmbeddings (model= \"text-embedding-3-small\" )\n embed_local   =  HuggingFaceEmbeddings (     # ھەقسىز \n    model_name =  \"sentence-transformers/all-MiniLM-L6-v2\" \n)\n\n # ── Vector Stores ───────────────────────────────────────── \n from   langchain_chroma     import   Chroma \n from   langchain_community.vectorstores   import   FAISS ,  Pinecone \n\n vectordb  =  Chroma . from_documents (\n    documents  =  chunks ,\n    embedding  =  embed_openai ,\n    persist_directory =  \"./my_vectordb\" \n)\n\n # ── Retrievers ──────────────────────────────────────────── \n basic_retriever  =  vectordb . as_retriever (\n    search_type   =  \"similarity\" ,   # \"mmr\" | \"similarity_score_threshold\" \n    search_kwargs = { \"k\" :  5 }\n)\n\n # MultiQueryRetriever — سوئالدىن كۆپ تۈرلۈك ئىزدەش \n from   langchain.retrievers   import   MultiQueryRetriever \n mq_retriever  =  MultiQueryRetriever . from_llm (\n    retriever =  basic_retriever ,\n    llm       =  model \n)\n\n # ContextualCompressionRetriever — ئالىنغان مەزمۇننى قىسقارت \n from   langchain.retrievers                         import   ContextualCompressionRetriever \n from   langchain.retrievers.document_compressors     import   LLMChainExtractor \n compressor      =  LLMChainExtractor . from_llm ( model )\n comp_retriever  =  ContextualCompressionRetriever (\n    base_compressor   =  compressor ,\n    base_retriever    =  basic_retriever \n)\n\n # ── Conversational RAG Chain ───────────────────────────── \n from   langchain.chains   import   create_retrieval_chain \n from   langchain.chains.combine_documents   import   create_stuff_documents_chain \n from   langchain.chains   import   create_history_aware_retriever \n\n qa_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"پەقەت بىرىلگەن مەزمۇنغا ئاساسلانغان جاۋاپ بەر:\\n{context}\" ),\n     MessagesPlaceholder ( \"chat_history\" ),\n    ( \"human\" ,  \"{input}\" ),\n])\n\n doc_chain  =  create_stuff_documents_chain ( model ,  qa_prompt )\n rag_chain  =  create_retrieval_chain ( basic_retriever ,  doc_chain )\n\n res  =  rag_chain . invoke ({ \"input\" :  \"ئۇيغۇر تارىخى قانداق؟\" ,  \"chat_history\" : []})\n print ( res [ \"answer\" ])\n print ( res [ \"context\" ])   # مەنبە ھۆججەتلىرى"
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \n# ── Document Loaders ───────────────────────────────────── \n from   langchain_community.document_loaders   import  (\n     PyPDFLoader ,            # PDF \n     TextLoader ,             # .txt \n     WebBaseLoader ,          # تور بەت \n     UnstructuredWordDocumentLoader ,   # Word \n     CSVLoader ,              # CSV \n     DirectoryLoader ,        # پۈتۈن قىسىم \n)\n\n pdf_docs  =  PyPDFLoader ( \"uyghur_history.pdf\" ). load ()\n web_docs  =  WebBaseLoader ( \"https://idirak.com\" ). load ()\n\n # ── Text Splitters ──────────────────────────────────────── \n from   langchain_text_splitters   import  (\n     RecursiveCharacterTextSplitter ,   # سۈكۈتتىكى تاللاش \n     CharacterTextSplitter ,\n     TokenTextSplitter ,                # تامغا ئاساسلىق \n     MarkdownHeaderTextSplitter ,       # Markdown ئاساسلىق \n)\n\n splitter  =  RecursiveCharacterTextSplitter (\n    chunk_size    =  512 ,\n    chunk_overlap =  64 ,\n    separators    = [ \"\\n\\n\" ,  \"\\n\" ,  \".\" ,  \" \" ,  \"\" ]\n)\n chunks  =  splitter . split_documents ( pdf_docs )\n print ( f\" {len(chunks)}  بۆلۈك ھاسىللاندى\" )\n\n # ── Embeddings ──────────────────────────────────────────── \n from   langchain_openai             import   OpenAIEmbeddings \n from   langchain_community.embeddings   import   HuggingFaceEmbeddings \n\n embed_openai  =  OpenAIEmbeddings (model= \"text-embedding-3-small\" )\n embed_local   =  HuggingFaceEmbeddings (     # ھەقسىز \n    model_name =  \"sentence-transformers/all-MiniLM-L6-v2\" \n)\n\n # ── Vector Stores ───────────────────────────────────────── \n from   langchain_chroma     import   Chroma \n from   langchain_community.vectorstores   import   FAISS \n\n vectordb  =  Chroma . from_documents (\n    documents  =  chunks ,\n    embedding  =  embed_openai ,\n    persist_directory =  \"./my_vectordb\" \n)\n\n # ── Retrievers ──────────────────────────────────────────── \n basic_retriever  =  vectordb . as_retriever (\n    search_type   =  \"similarity\" ,   # \"mmr\" | \"similarity_score_threshold\" \n    search_kwargs = { \"k\" :  5 }\n)\n\n # MultiQueryRetriever — سوئالدىن كۆپ تۈرلۈك ئىزدەش \n from   langchain_classic.retrievers   import   MultiQueryRetriever \n mq_retriever  =  MultiQueryRetriever . from_llm (\n    retriever =  basic_retriever ,\n    llm       =  model \n)\n\n # ContextualCompressionRetriever — ئالىنغان مەزمۇننى قىسقارت \n from   langchain_classic.retrievers                         import   ContextualCompressionRetriever \n from   langchain_classic.retrievers.document_compressors     import   LLMChainExtractor \n compressor      =  LLMChainExtractor . from_llm ( model )\n comp_retriever  =  ContextualCompressionRetriever (\n    base_compressor   =  compressor ,\n    base_retriever    =  basic_retriever \n)\n\n # ── Conversational RAG Chain ───────────────────────────── \n from   langchain_classic.chains   import   create_retrieval_chain \n from   langchain_classic.chains.combine_documents   import   create_stuff_documents_chain \n from   langchain_classic.chains   import   create_history_aware_retriever \n\n qa_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"پەقەت بېرىلگەن مەزمۇنغا ئاساسلانغان جاۋاب بەر:\\n{context}\" ),\n     MessagesPlaceholder ( \"chat_history\" ),\n    ( \"human\" ,  \"{input}\" ),\n])\n\n doc_chain  =  create_stuff_documents_chain ( model ,  qa_prompt )\n rag_chain  =  create_retrieval_chain ( basic_retriever ,  doc_chain )\n\n res  =  rag_chain . invoke ({ \"input\" :  \"ئۇيغۇر تارىخى قانداق؟\" ,  \"chat_history\" : []})\n print ( res [ \"answer\" ])\n print ( res [ \"context\" ])   # مەنبە ھۆججەتلىرى"
     },
     {
       "type": "heading",
@@ -6112,7 +6120,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   langchain.agents    import   AgentExecutor ,  create_tool_calling_agent \n from   langchain.tools     import   tool ,  StructuredTool \n from   langchain_community.tools   import  (\n     DuckDuckGoSearchRun ,\n     WikipediaQueryRun ,\n     PythonREPLTool ,\n)\n\n # ── 1. @tool دېكوراتورى بىلەن ئۆز قورال ──────────────── \n @tool \n def   calculate_area ( length :  float ,  width :  float ) ->  float :\n     \"\"\"تىك تۆت بۇلۇڭنىڭ مەيدانىنى ھىسابلا. بىرلىكى كۋادرات مېتىر.\"\"\" \n     return   length  *  width \n\n @tool \n def   get_uyghur_date () ->  str :\n     \"\"\"ھازىرقى ۋاقىت-كۈننى قايتۇر.\"\"\" \n     from   datetime   import   datetime \n     return   datetime . now (). strftime ( \"%Y-يىل %m-ئاي %d-كۈن\" )\n\n # ── 2. قوراللار تىزىملىكى ──────────────────────────────── \n tools  = [\n     DuckDuckGoSearchRun (),\n     WikipediaQueryRun (api_wrapper= WikipediaAPIWrapper ()),\n     calculate_area ,\n     get_uyghur_date ,\n]\n\n # ── 3. Tool Calling Agent (ئەڭ يېڭى ئۇسۇل) ────────────── \n agent_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"سەن ئۇيغۇرچە ياردەمچىسەن. قورالدىن ئىشلىت.\" ),\n    ( \"human\" ,   \"{input}\" ),\n     MessagesPlaceholder ( \"agent_scratchpad\" ),\n])\n\n agent     =  create_tool_calling_agent ( model ,  tools ,  agent_prompt )\n executor  =  AgentExecutor (\n    agent   =  agent ,\n    tools   =  tools ,\n    verbose =  True ,        # Thought/Action/Observation نى كۆرسەت \n    max_iterations     =  10 ,\n    handle_parsing_errors =  True \n)\n\n result  =  executor . invoke ({\n     \"input\" :  \"ئۇيغۇرستان ھەققىدە ئىزدەپ ئۇيغۇرچە خۇلاسىلا\" \n})\n print ( result [ \"output\" ])\n\n # ── 4. StructuredTool — مۇرەككەپ كىرگۈزمە ────────────── \n from   pydantic   import   BaseModel \n\n class   WeatherInput ( BaseModel ):\n    شەھەر:   str \n    كۈن:     int  =  3    # مۆلچەر كۈنى \n\n weather_tool  =  StructuredTool . from_function (\n    func        =  get_weather_api ,\n    name        =  \"get_weather\" ,\n    description =  \"شەھەرنىڭ ھاۋارايى مۆلچەرىنى ئال\" ,\n    args_schema =  WeatherInput ,\n)"
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   langchain_classic.agents    import   AgentExecutor ,  create_tool_calling_agent \n from   langchain.tools     import   tool \n from   langchain_community.tools   import  (\n     DuckDuckGoSearchRun ,\n     WikipediaQueryRun ,\n)\n from   langchain_community.utilities   import   WikipediaAPIWrapper \n\n # ── 1. @tool دېكوراتورى بىلەن ئۆز قورال ──────────────── \n @tool \n def   calculate_area ( length :  float ,  width :  float ) ->  float :\n     \"\"\"تىك تۆت بۇلۇڭنىڭ مەيدانىنى ھېسابلا. بىرلىكى كۋادرات مېتىر.\"\"\" \n     return   length  *  width \n\n @tool \n def   get_uyghur_date () ->  str :\n     \"\"\"ھازىرقى ۋاقىت-كۈننى قايتۇر.\"\"\" \n     from   datetime   import   datetime \n     return   datetime . now (). strftime ( \"%Y-يىل %m-ئاي %d-كۈن\" )\n\n # ── 2. قوراللار تىزىملىكى ──────────────────────────────── \n tools  = [\n     DuckDuckGoSearchRun (),\n     WikipediaQueryRun (api_wrapper= WikipediaAPIWrapper ()),\n     calculate_area ,\n     get_uyghur_date ,\n]\n\n # ── 3. Tool Calling Agent (ئەڭ يېڭى ئۇسۇل) ────────────── \n agent_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"سەن ئۇيغۇرچە ياردەمچىسەن. قورالدىن ئىشلىت.\" ),\n    ( \"human\" ,   \"{input}\" ),\n     MessagesPlaceholder ( \"agent_scratchpad\" ),\n])\n\n agent     =  create_tool_calling_agent ( model ,  tools ,  agent_prompt )\n executor  =  AgentExecutor (\n    agent   =  agent ,\n    tools   =  tools ,\n    verbose =  True ,        # Thought/Action/Observation نى كۆرسەت \n    max_iterations     =  10 ,\n    handle_parsing_errors =  True \n)\n\n result  =  executor . invoke ({\n     \"input\" :  \"ئۇيغۇرستان ھەققىدە ئىزدەپ ئۇيغۇرچە خۇلاسىلا\" \n})\n print ( result [ \"output\" ])\n\n # ── 4. StructuredTool — مۇرەككەپ كىرگۈزمە ────────────── \n from   pydantic   import   BaseModel \n\n class   WeatherInput ( BaseModel ):\n    شەھەر:   str \n    كۈن:     int  =  3    # مۆلچەر كۈنى \n\n weather_tool  =  StructuredTool . from_function (\n    func        =  get_weather_api ,\n    name        =  \"get_weather\" ,\n    description =  \"شەھەرنىڭ ھاۋارايى مۆلچەرىنى ئال\" ,\n    args_schema =  WeatherInput ,\n)"
     },
     {
       "type": "heading",
@@ -6163,7 +6171,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "خارجىيەت ئازايتىش، خاتالىق بوستۇرۇش، تىزلاشتۇرۇش ئۇسۇللىرى"
+      "text": "خىراجەت ئازايتىش، خاتالىق بوستۇرۇش، تىزلاشتۇرۇش ئۇسۇللىرى"
     },
     {
       "type": "paragraph",
@@ -6175,7 +6183,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── 1. Caching — يادروپلاش ─────────────────────────────── \n from   langchain.globals         import   set_llm_cache \n from   langchain_community.cache   import   InMemoryCache ,  RedisCache \n\n set_llm_cache ( InMemoryCache ())    # ئوخشاش سوئال API غا قايتا بارمايدۇ \n set_llm_cache ( RedisCache . from_client ( redis_client ))   # Production \n\n # Semantic Cache — مەنالىق ئوخشاشتا يادروپلا \n from   langchain_community.cache   import   GPTCache \n set_llm_cache ( GPTCache ())   # ~ئوخشاش سوئاللارنى يادروپلايدۇ \n\n # ── 2. خاتالىق بوستۇرۇش ───────────────────────────────── \n from   langchain_core.runnables   import   RunnableWithFallbacks \n\n robust_chain  = (\n     chain \n    . with_retry (stop_after_attempt= 3 )           # قايتا سىناش \n    . with_fallbacks ([ backup_chain ])             # زاپاس \n    . with_config ({\"timeout\":  30 })                # ۋاقىت چەكى \n)\n\n # ── 3. تامغا ئىشلىتىشنى كۆزىتىش ──────────────────────── \n from   langchain_community.callbacks   import   get_openai_callback \n\n with   get_openai_callback ()  as   cb :\n     chain . invoke ({ \"سوئال\" :  \"Python لامبدا فۇنكسىيىسى نىمە؟\" })\n     print ( f\"تامغا: {cb.total_tokens}, خارجىيەت: ${cb.total_cost:.4f}\" )\n\n # ── 4. Prompt Caching (Claude) — 90% ئارزانلىق ─────────── \n claude_cached  =  ChatAnthropic (\n    model      =  \"claude-sonnet-5-5\" ,\n    extra_headers = { \"anthropic-beta\" :  \"prompt-caching-2024-07-31\" }\n)\n\n # ئۇزۇن system prompt نى يادروپلاش \n system_with_cache  = {\n     \"type\" :  \"text\" ,\n     \"text\" :  \"...ئۇزۇن system prompt...\" ,\n     \"cache_control\" : { \"type\" :  \"ephemeral\" }   # ← يادروپلا! \n}\n\n # ── 5. Async + Semaphore (يۈك كونترولى) ───────────────── \n import   asyncio \n\n async def   batch_process ( queries :  list [ str ],  max_concurrent = 5 ):\n     sem  =  asyncio . Semaphore ( max_concurrent )\n\n     async def   process_one ( q ):\n         async with   sem :\n             return   await   chain . ainvoke ({ \"سوئال\" :  q })\n\n     tasks  = [ process_one ( q )  for   q   in   queries ]\n     return   await   asyncio . gather (* tasks )"
+      "text": "# ── 1. Caching — يادروپلاش ─────────────────────────────── \n from   langchain_core.globals         import   set_llm_cache \n from   langchain_community.cache   import   InMemoryCache ,  RedisCache \n\n set_llm_cache ( InMemoryCache ())    # ئوخشاش سوئال API غا قايتا بارمايدۇ \n set_llm_cache ( RedisCache . from_client ( redis_client ))   # Production \n\n # Semantic Cache — مەنالىق ئوخشاشتا يادروپلا \n from   langchain_community.cache   import   GPTCache \n set_llm_cache ( GPTCache ())   # ~ئوخشاش سوئاللارنى يادروپلايدۇ \n\n # ── 2. خاتالىق بوستۇرۇش ───────────────────────────────── \n from   langchain_core.runnables   import   RunnableWithFallbacks \n\n robust_chain  = (\n     chain \n    . with_retry (stop_after_attempt= 3 )           # قايتا سىناش \n    . with_fallbacks ([ backup_chain ])             # زاپاس \n    . with_config ({\"timeout\":  30 })                # ۋاقىت چەكى \n)\n\n # ── 3. تامغا ئىشلىتىشنى كۆزىتىش ──────────────────────── \n from   langchain_community.callbacks   import   get_openai_callback \n\n with   get_openai_callback ()  as   cb :\n     chain . invoke ({ \"سوئال\" :  \"Python لامبدا فۇنكسىيىسى نىمە؟\" })\n     print ( f\"تامغا: {cb.total_tokens}, خىراجەت: ${cb.total_cost:.4f}\" )\n\n # ── 4. Prompt Caching (Claude) — 90% ئارزانلىق ─────────── \n claude_cached  =  ChatAnthropic (\n    model      =  \"claude-sonnet-5-5\" ,\n    extra_headers = { \"anthropic-beta\" :  \"prompt-caching-2024-07-31\" }\n)\n\n # ئۇزۇن system prompt نى يادروپلاش \n system_with_cache  = {\n     \"type\" :  \"text\" ,\n     \"text\" :  \"...ئۇزۇن system prompt...\" ,\n     \"cache_control\" : { \"type\" :  \"ephemeral\" }   # ← يادروپلا! \n}\n\n # ── 5. Async + Semaphore (يۈك كونترولى) ───────────────── \n import   asyncio \n\n async def   batch_process ( queries :  list [ str ],  max_concurrent = 5 ):\n     sem  =  asyncio . Semaphore ( max_concurrent )\n\n     async def   process_one ( q ):\n         async with   sem :\n             return   await   chain . ainvoke ({ \"سوئال\" :  q })\n\n     tasks  = [ process_one ( q )  for   q   in   queries ]\n     return   await   asyncio . gather (* tasks )"
     },
     {
       "type": "heading",
@@ -6254,16 +6262,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       ]
     },
     {
-      "type": "paragraph",
-      "text": "// LangChain_Encyclopedia v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2026-2026"
+      "type": "link",
+      "text": "LangChain رەسمىي ھۆججىتى",
+      "href": "https://docs.langchain.com/oss/python/langchain/overview"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن LangChain ئۇيغۇرچە يىلنامىسى"
+      "type": "link",
+      "text": "LangChain v1 كۆچۈش قوللانمىسى (langchain-classic)",
+      "href": "https://docs.langchain.com/oss/python/migrate/langchain-v1"
     },
     {
-      "type": "paragraph",
-      "text": "Models · Prompts · LCEL · Memory · RAG · Agents · Streaming · LangGraph · Production"
+      "type": "link",
+      "text": "FastAPI + LangChain API قۇرۇش",
+      "href": "/articles/fastapi-langchain"
+    },
+    {
+      "type": "link",
+      "text": "RAG ۋە ئىلغار AI ئالگورىزملىرى",
+      "href": "/articles/rag-ai-algorithms"
     }
   ],
   "ollama-local-llm": [
@@ -6277,7 +6293,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ollama run llama3.1:8b"
+      "text": "ollama run gemma4"
     },
     {
       "type": "paragraph",
@@ -6303,11 +6319,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "GPU/CPU ئۈستىدە Llama، Mistral، Qwen، Phi قاتارلىق چوڭ تىل مودېللىرىنى API خارجىيىتىسىز، ئىنتېرنېتسىز ۋە مەخپىيەت قوغدالغان ھالدا ئىجرا قىلىش. idirak.com ئۈچۈن ئەڭ ئىقتىساتلىق تاللاش."
+      "text": "GPU/CPU ئۈستىدە Gemma، Llama، Mistral، Qwen قاتارلىق چوڭ تىل مودېللىرىنى API خىراجىتىسىز، ئىنتېرنېتسىز ۋە مەخپىيەتلىكنى قوغدىغان ھالدا ئىجرا قىلىش قوللانمىسى."
     },
     {
       "type": "paragraph",
-      "text": "⚙️ 01 — Ollama نىمە 📦 02 — ئورنىتىش 🦙 03 — مودېللار 💻 04 — CLI ئىشلىتىش 🐍 05 — Python API 🔗 06 — LangChain بىلەن 🌐 07 — REST API 🎨 08 — Open WebUI ⚡ 09 — ئىقتىدار تەڭشەش ☁️ 10 — بولۇت قارىشتۇرما"
+      "text": "⚙️ 01 — Ollama نېمە 📦 02 — ئورنىتىش 🦙 03 — مودېللار 💻 04 — CLI ئىشلىتىش 🐍 05 — Python API 🔗 06 — LangChain بىلەن 🌐 07 — REST API 🎨 08 — Open WebUI ⚡ 09 — ئىقتىدار تەڭشەش ☁️ 10 — بۇلۇت قارىشتۇرما"
     },
     {
       "type": "heading",
@@ -6320,16 +6336,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Ollama — Mac، Linux ۋە Windows تا چوڭ تىل مودېللىرىنى ئاسان ئورنىتىپ، ئىجرا قىلىشقا ياردەم بىرىدىغان ئوچۇق كودلۇق قورال. Docker نى مودېل ئۈچۈن ئويلاڭ — بىر قۇر كود بىلەن Llama، Mistral، Qwen قاتارلىق مودېللارنى چۈشۈرۈپ ئىجرا قىلالايسىز. API خارجىيىتى يوق. مەخپىيەت بۇزۇلمايدۇ. ئىنتېرنېت كېسىلگەندىمۇ ئىشلەيدۇ."
+      "text": "Ollama — Mac، Linux ۋە Windows تا چوڭ تىل مودېللىرىنى ئاسان ئورنىتىپ، ئىجرا قىلىشقا ياردەم بېرىدىغان ئوچۇق كودلۇق قورال. Docker نى مودېل ئۈچۈن ئويلاڭ — بىر قۇر كود بىلەن Llama، Mistral، Qwen قاتارلىق مودېللارنى چۈشۈرۈپ ئىجرا قىلالايسىز. API خىراجىتى يوق. مەخپىيەت بۇزۇلمايدۇ. ئىنتېرنېت كېسىلگەندىمۇ ئىشلەيدۇ."
     },
     {
       "type": "heading",
-      "text": "API خارجىيىتى يوق",
+      "text": "API خىراجىتى يوق",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "OpenAI API: $0.002/1K token. يەرلىك Ollama: $0. كۆپ ئىشلىتىشتە ئايلىق مىڭلارچە دوللار تېجەلىدۇ."
+      "text": "بۇلۇت API لىرى token بويىچە ھەق ئالىدۇ (مەسىلەن GPT-6 Luna: 1 مىليون كىرگۈزۈش token ى $0.10، چىقىرىش $0.50). يەرلىك Ollama دا token ھەققى يوق — پەقەت ئاپپارات ۋە توك خىراجىتى بار."
     },
     {
       "type": "heading",
@@ -6365,7 +6381,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "7B مودېل: 8GB RAM كەم دىگەندە. 70B مودېل: 48GB+ GPU VRAM. CPU دا ئاستا ئىجرا بولىدۇ."
+      "text": "4B ئەتراپىدىكى مودېل: كەم دېگەندە 8GB RAM. 70B مودېل: 48GB+ GPU VRAM. CPU دا ئاستا ئىجرا بولىدۇ."
     },
     {
       "type": "heading",
@@ -6374,7 +6390,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يەرلىك 7B مودېل GPT-4o دەرىجىسىگە يەتمەيدۇ. ئەمما Llama 3.1 70B GPT-3.5 دىن يۇقىرى."
+      "text": "يەرلىك كىچىك مودېللار GPT-6، Claude 5.5 ۋە Gemini 4 قاتارلىق ئەڭ يېڭى بۇلۇت مودېللىرى دەرىجىسىگە يەتمەيدۇ. ئەمما Gemma 4 ۋە Qwen3.5 قاتارلىق كىچىك مودېللار كۈندىلىك ۋەزىپىلەرگە كۆپىنچە يېتەرلىك."
     },
     {
       "type": "heading",
@@ -6391,7 +6407,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# يەرلىك Ollama تاللا ───────────────────────────────── \n ✓  شىركەت ئىچىدىكى سىر ھۆججەتلەرنى تەھلىل قىلغاندا\n ✓  كۆپ مىقداردىكى batch ئىجرا (API خارجىيىتى يۇقىرى بولغاندا)\n ✓  ئىنتېرنېت يوق مۇھىتتا (embedded، IoT، قىشلاق)\n ✓  GDPR / HIPAA ماسلىشىش تەلەپ بولغاندا\n ✓  تەجرىبە ۋە تەرەققىيات مۇھىتتا\n ✓  Fine-tuned مودېلنى يايدۇرغاندا\n\n # API (OpenAI/Claude) تاللا ────────────────────────── \n →  ئەڭ يۇقىرى ئىقتىدار تەلەپ بولغاندا (GPT-4o، Claude 4)\n →  ئىشلەتكۈچى كۆپ بولغاندا (مىقياسلاش ئاسان)\n →  Multimodal (رەسىم، ئاۋاز) ۋەزىپىلىرىدە\n →  ئاپپارات يوق، پەقەت كودنى يازغاندا\n\n # ئارلاش — ئەڭ ئاقىللىق ───────────────────────────── \n ★  ئاددىي ۋەزىپە → يەرلىك Ollama (ئارزان)\n ★  مۇرەككەپ ۋەزىپە → Claude/GPT-4o (كۈچلۈك)\n ★  LangChain ئارقىلىق ئىككىسىنى بىرگە باشقۇرۇش"
+      "text": "# يەرلىك Ollama تاللا ───────────────────────────────── \n ✓  شىركەت ئىچىدىكى سىر ھۆججەتلەرنى تەھلىل قىلغاندا\n ✓  كۆپ مىقداردىكى batch ئىجرا (API خىراجىتى يۇقىرى بولغاندا)\n ✓  ئىنتېرنېت يوق مۇھىتتا (embedded، IoT، قىشلاق)\n ✓  GDPR / HIPAA ماسلىشىش تەلەپ بولغاندا\n ✓  تەجرىبە ۋە تەرەققىيات مۇھىتتا\n ✓  Fine-tuned مودېلنى يايدۇرغاندا\n\n # API (OpenAI/Claude) تاللا ────────────────────────── \n →  ئەڭ يۇقىرى ئىقتىدار تەلەپ بولغاندا (GPT-6، Claude 5.5، Gemini 4)\n →  ئىشلەتكۈچى كۆپ بولغاندا (مىقياسلاش ئاسان)\n →  ئۇزۇن context ۋە مۇرەككەپ agent ۋەزىپىلىرىدە\n →  ئاپپارات يوق، پەقەت كودنى يازغاندا\n\n # ئارلاش — ئەڭ ئاقىللىق ───────────────────────────── \n ★  ئاددىي ۋەزىپە → يەرلىك Ollama (ئارزان)\n ★  مۇرەككەپ ۋەزىپە → Claude/GPT (كۈچلۈك)\n ★  LangChain ئارقىلىق ئىككىسىنى بىرگە باشقۇرۇش"
     },
     {
       "type": "heading",
@@ -6412,7 +6428,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── Mac / Linux (بىر قۇر) ────────────────────────────── \n curl -fsSL https://ollama.com/install.sh | sh \n\n # ── Windows ──────────────────────────────────────────── \n # https://ollama.com/download/OllamaSetup.exe چۈشۈرۈپ ئورنىت \n\n # ── Docker ───────────────────────────────────────────── \n # CPU فەقەت \ndocker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama\n\n # NVIDIA GPU بىلەن \ndocker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama\n\n # ── تەكشۈرۈش ─────────────────────────────────────────── \nollama --version           # → ollama version 0.4.x \ncurl http://localhost:11434   # → \"Ollama is running\" \n\n # ── تۇنجى مودېل چۈشۈرۈش ─────────────────────────────── \n ollama pull llama3.2:3b     # 2GB — تېز سىناق ئۈچۈن \n ollama pull llama3.1:8b     # 4.7GB — ئادەتتىكى ئىشلىتىش \n ollama run llama3.2:3b      # چۈشۈرۈپ بىۋاسىتە باشلا \n\n # ── مۇھىت ئۆزگەرگۈچلەر ───────────────────────────────── \n # Linux/Mac \nexport OLLAMA_HOST=0.0.0.0:11434     # تارماق ئارقىلىق كىرىشكە رۇخسەت \nexport OLLAMA_MODELS=/data/models    # مودېل ساقلاش يولى \nexport OLLAMA_NUM_PARALLEL=4         # بىر ۋاقىتتا نەچچە سوئال \nexport CUDA_VISIBLE_DEVICES=0,1      # GPU تاللاش"
+      "text": "# ── Mac / Linux (بىر قۇر) ────────────────────────────── \n curl -fsSL https://ollama.com/install.sh | sh \n\n # ── Windows ──────────────────────────────────────────── \n # https://ollama.com/download/OllamaSetup.exe چۈشۈرۈپ ئورنىتىڭ \n\n # ── Docker ───────────────────────────────────────────── \n # پەقەت CPU \ndocker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama\n\n # NVIDIA GPU بىلەن \ndocker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama\n\n # ── تەكشۈرۈش ─────────────────────────────────────────── \nollama --version           # → ollama version 0.40.x \ncurl http://localhost:11434   # → \"Ollama is running\" \n\n # ── تۇنجى مودېل چۈشۈرۈش ─────────────────────────────── \n ollama pull gemma4:e2b     # ~4.6GB — تېز سىناق ئۈچۈن \n ollama pull gemma4:e4b     # ~6.6GB — ئادەتتىكى ئىشلىتىش \n ollama run gemma4:e2b      # چۈشۈرۈپ بىۋاسىتە باشلاش \n\n # ── مۇھىت ئۆزگەرگۈچلەر ───────────────────────────────── \n # Linux/Mac \nexport OLLAMA_HOST=0.0.0.0:11434     # تارماق ئارقىلىق كىرىشكە رۇخسەت \nexport OLLAMA_MODELS=/data/models    # مودېل ساقلاش يولى \nexport OLLAMA_NUM_PARALLEL=4         # بىر ۋاقىتتا نەچچە سوئال \nexport CUDA_VISIBLE_DEVICES=0,1      # GPU تاللاش"
     },
     {
       "type": "heading",
@@ -6423,48 +6439,46 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "type": "table",
       "rows": [
         [
-          "مودېل ئۆلچىمى",
-          "RAM / VRAM",
-          "تېزلىك (token/s)",
+          "Ollama تەگى",
+          "ئەسلىمە (Ollama كۆرسەتكەن چوڭلۇق)",
+          "context",
           "تەۋسىيە ئاپپارات"
         ],
         [
-          "1B – 3B",
-          "4GB RAM",
-          "20-50 t/s CPU، 100+ GPU",
-          "ھەر قانداق MacBook"
+          "gemma4:e2b",
+          "4.6GB – 7.5GB",
+          "128K",
+          "8GB RAM لىق ھەر قانداق كومپيۇتېر"
         ],
         [
-          "7B – 8B",
-          "8GB RAM/VRAM",
-          "10-30 t/s CPU، 60-80 GPU",
-          "M1/M2 Mac، RTX 3060"
+          "gemma4:e4b",
+          "6.6GB – 9.5GB",
+          "128K",
+          "16GB RAM ياكى 8GB+ VRAM"
         ],
         [
-          "13B – 14B",
-          "16GB RAM/VRAM",
-          "5-15 t/s CPU، 40-60 GPU",
-          "M2 Pro، RTX 3080"
+          "gemma4:12b",
+          "7.7GB – 8.0GB",
+          "256K",
+          "16GB RAM ياكى 12GB+ VRAM"
         ],
         [
-          "30B – 34B",
-          "32GB RAM/VRAM",
-          "2-8 t/s CPU، 25-40 GPU",
-          "M2 Max، RTX 4090"
+          "gemma4:26b",
+          "16GB – 19GB",
+          "256K",
+          "32GB RAM ياكى 24GB VRAM"
         ],
         [
-          "70B",
-          "48GB+ VRAM",
-          "1-4 t/s CPU، 15-25 GPU",
-          "A100، 2× RTX 4090"
-        ],
-        [
-          "70B Q4",
-          "24GB VRAM",
-          "8-15 t/s GPU",
-          "Q4 سانلىق تۆۋەنلىتىلگەن"
+          "gemma4:31b",
+          "19GB – 20GB",
+          "256K",
+          "32GB+ RAM ياكى 24GB VRAM"
         ]
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "چوڭلۇقلار ollama.com/library/gemma4 دىن 2026-يىلى 24-ئۆكتەبىر ئېلىندى. context ئۇزارسا ئەسلىمە ئىشلىتىشمۇ ئاشىدۇ."
     },
     {
       "type": "heading",
@@ -6473,43 +6487,70 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ollama.com/library دا 200+ مودېل بار — ئەڭ مۇھىملىرى"
+      "text": "ollama.com/library دا نۇرغۇن ئوچۇق مودېل بار. 2026-يىلى ئۆكتەبىردىكى مۇھىملىرى (Ollama تەگ ئىسمى بىلەن):"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Ollama تەگى",
+          "شىركەت",
+          "چوڭلۇقلار",
+          "ئىزاھات"
+        ],
+        [
+          "gemma4",
+          "Google",
+          "e2b، e4b، 12b، 26b، 31b",
+          "تېكىست + رەسىم، tools، thinking؛ 128K–256K context. Ollama رەسمىي مىساللىرىدىكى سۈكۈتتىكى مودېل."
+        ],
+        [
+          "qwen3.5",
+          "Alibaba",
+          "0.8b، 2b، 4b، 9b، 27b، 35b، 122b",
+          "كۆپ تىللىق، چوڭلۇق تاللىشى كۆپ"
+        ],
+        [
+          "muse-glimmer",
+          "Meta",
+          "30b",
+          "Apache 2.0، Meta نىڭ يېڭى ئوچۇق مودېلى"
+        ],
+        [
+          "llama3.1 / llama3.2",
+          "Meta",
+          "8b، 70b، 405b / 1b، 3b",
+          "كونىراق ئەمما ھېلىھەم كەڭ ئىشلىتىلىدۇ"
+        ],
+        [
+          "mistral",
+          "Mistral",
+          "7b",
+          "يېنىك ۋە تېز"
+        ],
+        [
+          "qwen3-coder",
+          "Alibaba",
+          "—",
+          "كود يېزىش ئۈچۈن"
+        ],
+        [
+          "deepseek-r1",
+          "DeepSeek",
+          "—",
+          "قەدەممۇ-قەدەم ئويلىنىدىغان (reasoning) مودېل"
+        ],
+        [
+          "nomic-embed-text / embeddinggemma",
+          "Nomic / Google",
+          "137m / 300m",
+          "embedding (RAG ئۈچۈن ۋېكتور)"
+        ]
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Meta نىڭ ئەڭ مەشھۇر ئوچۇق مودېلى. ئۆگىتىش، يازما، كود — ھەممىسىدە ياخشى. Ollama نىڭ سۈكۈتتىكى تاللىشى."
-    },
-    {
-      "type": "paragraph",
-      "text": "GPT-3.5 دىن يۇقىرى ئىقتىدار. مۇرەككەپ تەھلىل، يازما، كوددا ئۇنىۋېرسال. Quantized نۇسخىسى 24GB VRAM."
-    },
-    {
-      "type": "paragraph",
-      "text": "600+ پروگرام تىلى قوللانغان. HumanEval بىنجىمارىدا GPT-4 نى ئاشتى. Copilot ئورنىغا ئىشلىتىش مۇمكىن."
-    },
-    {
-      "type": "paragraph",
-      "text": "Sliding Window Attention بىلەن ئەڭ تېز 7B مودېللىرىدىن. RAG، چاتبوت، تىل تەھلىلى ئۈچۈن ئىدىئال."
-    },
-    {
-      "type": "paragraph",
-      "text": "Microsoft نىڭ «كىچىك ئەمما ئاقىللىق» مودېلى. 14B دا 70B ئىقتىدارى. STEM ۋە كودتا ئالاھىدە."
-    },
-    {
-      "type": "paragraph",
-      "text": "ئەڭ تېز ئىجرا تېزلىكى. Edge AI ۋە embedded قۇرۇلمىلار ئۈچۈن. سىناق ۋە تەرەققىيات ئۈچۈن ياخشى."
-    },
-    {
-      "type": "paragraph",
-      "text": "تېكىست + رەسىمنى بىرلىكتە چۈشىنىدۇ. رەسىم تەسۋىرلەش، تېكىست چىقىرىش، سوئال جاۋاپلاش."
-    },
-    {
-      "type": "paragraph",
-      "text": "ئۇيغۇرچە قاتارلىق كۆپ تىلنى قوللايدۇ. ئالارابچە، تۈركچە، خىتايچە، ئىنگلىزچە — تىل ئۈستۈنلۈكلۈك."
-    },
-    {
-      "type": "paragraph",
-      "text": "Chain-of-Thought بىلەن چوڭقۇر ئويلىنىدۇ. ماتېماتىكا، مانتىق، تەتقىقاتتا o1 دەرىجىسىدە."
+      "text": "ئەسكەرتىش: خىتاي شىركەتلىرىنىڭ مودېللىرىنى Ollama دا يەرلىك ئىجرا قىلسىڭىز، سانلىق مەلۇماتىڭىز كومپيۇتېرىڭىزدىن چىقمايدۇ؛ خەتەر ئاساسەن ئۇلارنىڭ بۇلۇت API سىنى ئىشلەتكەندە بولىدۇ."
     },
     {
       "type": "heading",
@@ -6530,7 +6571,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ══ مودېل باشقۇرۇش ═══════════════════════════════════ \nollama pull llama3.1:8b        # چۈشۈرۈش \nollama pull qwen2.5:7b-q4_0   # Q4 سانلىق تۆۋەنلىتىلگەن \nollama list                    # بارلىق ئورنىتىلغان مودېللار \nollama show llama3.1:8b        # مودېل ئۇچۇرى \nollama rm llama3.1:8b          # ئۆچۈرۈش \nollama cp llama3.1:8b mymodel  # كۆچۈرۈش \nollama ps                      # ھازىر ئىجرادىكى مودېللار \n\n # ══ سۆھبەت ═══════════════════════════════════════════ \nollama run llama3.1:8b         # ئىنتېراكتىپ سۆھبەت \n # >>> سوئالىڭىزنى يېزىڭ\n# >>> /bye  — چىقىش\n# >>> /clear  — تارىخنى تازىلاش\n# >>> /set temperature 0.5  — تەڭشەش\n# >>> /show info  — مودېل ئۇچۇرى \n\n # ══ بىر قېتىملىق سوئال ════════════════════════════════ \necho  \"Python دا hello world يازغىن\"  | ollama run llama3.1:8b\n\nollama run llama3.1:8b  \"ئۇيغۇر تىلى ھەققىدە قىسقا چۈشەندۈر\" \n\n # ══ ھۆججەت بىلەن ══════════════════════════════════════ \ncat document.txt | ollama run llama3.1:8b  \"بۇ ھۆججەتنى خۇلاسىلا\" \n\n # ══ Modelfile بىلەن ئۆز مودېل ════════════════════════ \ncat > Modelfile  <<EOF\nFROM llama3.1:8b\n\nPARAMETER temperature 0.7\nPARAMETER top_p 0.9\nPARAMETER num_ctx 8192\n\nSYSTEM \"\"\"\nسەن idirak.com نىڭ AI ياردەمچىسىسەن.\nپەقەت ئۇيغۇرچە جاۋاپ بەر.\nكىسپانە ۋە دوستانە تونداش.\n\"\"\"\nEOF \n\nollama create idirak-ai -f Modelfile    # قۇرۇش \nollama run idirak-ai                    # ئىجرا \nollama push idirak-ai                   # Ollama Hub غا يوللاش \n\n # ══ سانلىق تۆۋەنلىتىش (Quantization) ════════════════ \n # q4_0  → ئەڭ كىچىك، ئەڭ ئاستا سۈپەت \n # q4_K_M → تەۋسىيە: باھا-ئىقتىدار توغرا تازلاپ \n # q8_0  → يۇقىرى سۈپەت، چوڭرەك ھۆججەت \n # fp16  → تولۇق توغرىلىق (VRAM كۆپ كېرەك) \nollama pull llama3.1:8b-q4_K_M   # تەۋسىيە"
+      "text": "# ══ مودېل باشقۇرۇش ═══════════════════════════════════ \nollama pull gemma4:e4b        # چۈشۈرۈش \nollama pull qwen3.5:4b        # باشقا بىر مودېل \nollama list                    # بارلىق ئورنىتىلغان مودېللار \nollama show gemma4:e4b        # مودېل ئۇچۇرى \nollama rm gemma4:e4b          # ئۆچۈرۈش \nollama cp gemma4:e4b mymodel  # كۆچۈرۈش \nollama ps                      # ھازىر ئىجرادىكى مودېللار \n\n # ══ سۆھبەت ═══════════════════════════════════════════ \nollama run gemma4:e4b         # ئىنتېراكتىپ سۆھبەت \n # >>> سوئالىڭىزنى يېزىڭ\n# >>> /bye  — چىقىش\n# >>> /clear  — تارىخنى تازىلاش\n# >>> /set parameter temperature 0.5  — تەڭشەش\n# >>> /show info  — مودېل ئۇچۇرى \n\n # ══ بىر قېتىملىق سوئال ════════════════════════════════ \necho  \"Python دا hello world يازغىن\"  | ollama run gemma4:e4b\n\nollama run gemma4:e4b  \"ئۇيغۇر تىلى ھەققىدە قىسقا چۈشەندۈر\" \n\n # ══ ھۆججەت بىلەن ══════════════════════════════════════ \ncat document.txt | ollama run gemma4:e4b  \"بۇ ھۆججەتنى خۇلاسىلا\" \n\n # ══ Modelfile بىلەن ئۆز مودېل ════════════════════════ \ncat > Modelfile  <<EOF\nFROM gemma4:e4b\n\nPARAMETER temperature 0.7\nPARAMETER top_p 0.9\nPARAMETER num_ctx 8192\n\nSYSTEM \"\"\"\nسەن idirak.com نىڭ AI ياردەمچىسىسەن.\nپەقەت ئۇيغۇرچە جاۋاب بەر.\nكەسپىي ۋە دوستانە بول.\n\"\"\"\nEOF \n\nollama create idirak-ai -f Modelfile    # قۇرۇش \nollama run idirak-ai                    # ئىجرا \nollama cp idirak-ai <username>/idirak-ai   # ollama.com ئىشلەتكۈچى ئىسمىڭىز \n ollama push <username>/idirak-ai         # ollama.com غا يوللاش \n\n # ══ سانلىق تۆۋەنلىتىش (Quantization) ════════════════ \n # q4_0  → ئەڭ كىچىك، ئەڭ تۆۋەن سۈپەت \n # q4_K_M → تەۋسىيە: سۈپەت بىلەن چوڭلۇق تەڭپۇڭ \n # q8_0  → يۇقىرى سۈپەت، چوڭرەك ھۆججەت \n # fp16  → تولۇق توغرىلىق (VRAM كۆپ كېرەك) \nollama pull llama3.1:8b-instruct-q4_K_M   # تەۋسىيە"
     },
     {
       "type": "heading",
@@ -6539,7 +6580,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ollama Python كۈتۈپخانىسىنىڭ تولۇق نامۇنىلىرى"
+      "text": "ollama Python كۇتۇپخانىسىنىڭ نەمۇنىلىرى"
     },
     {
       "type": "paragraph",
@@ -6563,7 +6604,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import   ollama \n\n # ── 1. ئاددىي سوئال ───────────────────────────────────── \n response  =  ollama . chat (\n    model    =  \"llama3.1:8b\" ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"ئۇيغۇر تىلى نىمە تىل؟\" }]\n)\n print ( response [ \"message\" ][ \"content\" ])\n\n # ── 2. System Prompt + كۆپ مەرتىبىلىك ────────────────── \n messages  = [\n    { \"role\" :  \"system\" ,     \"content\" :  \"سەن ئۇيغۇرچە مۇتەخەسسىسىسەن.\" },\n    { \"role\" :  \"user\" ,       \"content\" :  \"LangChain نىمە؟\" },\n    { \"role\" :  \"assistant\" ,  \"content\" :  \"LangChain — LLM چارچۇۋىسى...\" },\n    { \"role\" :  \"user\" ,       \"content\" :  \"ئۇنداقتا Ollama نىمە؟\" },\n]\n r  =  ollama . chat (model= \"llama3.1:8b\" , messages= messages )\n\n # ── 3. Streaming ───────────────────────────────────────── \n for   chunk   in   ollama . chat (\n    model    =  \"llama3.1:8b\" ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"ئۇيغۇرستان ھەققىدە يازغىن\" }],\n    stream   =  True \n):\n     print ( chunk [ \"message\" ][ \"content\" ], end= \"\" , flush= True )\n\n # ── 4. Generate (تامغا مۆلچەرى) ───────────────────────── \n r  =  ollama . generate (\n    model  =  \"llama3.1:8b\" ,\n    prompt =  \"print('hello') # Python دا\" ,\n    options = {\n         \"temperature\" :  0.2 ,    # كود ئۈچۈن تۆۋەن \n         \"top_p\" :        0.9 ,\n         \"num_ctx\" :      4096 ,   # مەزمۇن دەرىچىسى \n         \"num_predict\" :  512 ,    # ئەڭ ئۇزۇن چىقىم \n         \"stop\" :        [ \"```\" ,  \"###\" ],   # توختاش بەلگىسى \n    }\n)\n print ( r [ \"response\" ])\n\n # ── 5. Embedding ───────────────────────────────────────── \n embed  =  ollama . embeddings (\n    model  =  \"nomic-embed-text\" ,   # ollama pull nomic-embed-text \n    prompt =  \"ئۇيغۇر تىلى تۈركىي تىللار ئائىلىسىگە كىرىدۇ\" \n)\n vector  =  embed [ \"embedding\" ]   # → [0.12, -0.34, ...] (768 ئۆلچەم) \n print ( f\"ۋېكتور ئۆلچىمى: {len(vector)}\" )\n\n # ── 6. Async ───────────────────────────────────────────── \n import   asyncio \n from   ollama   import   AsyncClient \n\n async def   async_chat ():\n     client  =  AsyncClient ()\n     response  =  await   client . chat (\n        model    =  \"llama3.1:8b\" ,\n        messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"سالام!\" }]\n    )\n     return   response [ \"message\" ][ \"content\" ]\n\n asyncio . run ( async_chat ())\n\n # ── 7. رەسىم بىلەن (Vision) ────────────────────────────── \n import   base64 \n\n with   open ( \"image.jpg\" ,  \"rb\" )  as   f :\n     img_b64  =  base64 . b64encode ( f . read ()). decode ()\n\n r  =  ollama . chat (\n    model    =  \"llava:13b\" ,\n    messages = [{\n         \"role\" :    \"user\" ,\n         \"content\" :  \"بۇ رەسىمدە نېمە بار؟\" ,\n         \"images\" : [ img_b64 ]\n    }]\n)\n print ( r [ \"message\" ][ \"content\" ])"
+      "text": "import   ollama \n\n # ── 1. ئاددىي سوئال ───────────────────────────────────── \n response  =  ollama . chat (\n    model    =  \"gemma4:e4b\" ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"ئۇيغۇر تىلى نېمە تىل؟\" }]\n)\n print ( response [ \"message\" ][ \"content\" ])\n\n # ── 2. System Prompt + كۆپ مەرتىبىلىك ────────────────── \n messages  = [\n    { \"role\" :  \"system\" ,     \"content\" :  \"سەن ئۇيغۇرچە مۇتەخەسسىسىسەن.\" },\n    { \"role\" :  \"user\" ,       \"content\" :  \"LangChain نېمە؟\" },\n    { \"role\" :  \"assistant\" ,  \"content\" :  \"LangChain — LLM چارچۇۋىسى...\" },\n    { \"role\" :  \"user\" ,       \"content\" :  \"ئۇنداقتا Ollama نېمە؟\" },\n]\n r  =  ollama . chat (model= \"gemma4:e4b\" , messages= messages )\n\n # ── 3. Streaming ───────────────────────────────────────── \n for   chunk   in   ollama . chat (\n    model    =  \"gemma4:e4b\" ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"ئۇيغۇر مەدەنىيىتى ھەققىدە يازغىن\" }],\n    stream   =  True \n):\n     print ( chunk [ \"message\" ][ \"content\" ], end= \"\" , flush= True )\n\n # ── 4. Generate (تېكىست تولۇقلاش) ───────────────────────── \n r  =  ollama . generate (\n    model  =  \"gemma4:e4b\" ,\n    prompt =  \"print('hello') # Python دا\" ,\n    options = {\n         \"temperature\" :  0.2 ,    # كود ئۈچۈن تۆۋەن \n         \"top_p\" :        0.9 ,\n         \"num_ctx\" :      4096 ,   # context چوڭلۇقى \n         \"num_predict\" :  512 ,    # ئەڭ ئۇزۇن چىقىم \n         \"stop\" :        [ \"```\" ,  \"###\" ],   # توختاش بەلگىسى \n    }\n)\n print ( r [ \"response\" ])\n\n # ── 5. Embedding ───────────────────────────────────────── \n embed  =  ollama . embed (\n    model  =  \"nomic-embed-text\" ,   # ollama pull nomic-embed-text \n    input  =  \"ئۇيغۇر تىلى تۈركىي تىللار ئائىلىسىگە كىرىدۇ\" \n)\n vector  =  embed [ \"embeddings\" ][ 0 ]   # → [0.12, -0.34, ...] (768 ئۆلچەم) \n print ( f\"ۋېكتور ئۆلچىمى: {len(vector)}\" )\n\n # ── 6. Async ───────────────────────────────────────────── \n import   asyncio \n from   ollama   import   AsyncClient \n\n async def   async_chat ():\n     client  =  AsyncClient ()\n     response  =  await   client . chat (\n        model    =  \"gemma4:e4b\" ,\n        messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"سالام!\" }]\n    )\n     return   response [ \"message\" ][ \"content\" ]\n\n asyncio . run ( async_chat ())\n\n # ── 7. رەسىم بىلەن (Vision) ────────────────────────────── \n import   base64 \n\n with   open ( \"image.jpg\" ,  \"rb\" )  as   f :\n     img_b64  =  base64 . b64encode ( f . read ()). decode ()\n\n r  =  ollama . chat (\n    model    =  \"gemma4:e4b\" ,\n    messages = [{\n         \"role\" :    \"user\" ,\n         \"content\" :  \"بۇ رەسىمدە نېمە بار؟\" ,\n         \"images\" : [ img_b64 ]\n    }]\n)\n print ( r [ \"message\" ][ \"content\" ])"
     },
     {
       "type": "heading",
@@ -6584,7 +6625,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   langchain_ollama              import   ChatOllama ,  OllamaEmbeddings \n from   langchain_core.prompts         import   ChatPromptTemplate \n from   langchain_core.output_parsers   import   StrOutputParser \n\n # ── 1. ChatOllama مودېل ────────────────────────────────── \n llm  =  ChatOllama (\n    model       =  \"llama3.1:8b\" ,\n    temperature =  0.7 ,\n    num_ctx     =  8192 ,          # مەزمۇن دەرىچىسى \n    num_gpu     =  1 ,              # GPU سانى \n    base_url    =  \"http://localhost:11434\" ,\n)\n\n # ── 2. ئاددىي زەنجىر ───────────────────────────────────── \n chain  = (\n     ChatPromptTemplate . from_template ( \"{سوئال} ھەققىدە ئۇيغۇرچە چۈشەندۈر.\" )\n    |  llm \n    |  StrOutputParser ()\n)\n\n ans  =  chain . invoke ({ \"سوئال\" :  \"RAG\" })\n print ( ans )\n\n # ── 3. Ollama Embedding + Chroma RAG ───────────────────── \n from   langchain_chroma              import   Chroma \n from   langchain.text_splitter       import   RecursiveCharacterTextSplitter \n from   langchain_community.document_loaders   import   TextLoader \n\n # ھەقسىز Embedding (Ollama ئارقىلىق) \n embed  =  OllamaEmbeddings (model= \"nomic-embed-text\" )\n\n # ھۆججەت يوللاش + بۆلۈش \n docs    =  TextLoader ( \"uyghur_knowledge.txt\" ). load ()\n chunks  =  RecursiveCharacterTextSplitter (chunk_size= 500 ). split_documents ( docs )\n\n # Vector DB قۇرۇش (تولۇق ھەقسىز!) \n vectordb  =  Chroma . from_documents ( chunks ,  embed )\n\n # RAG زەنجىرى \n from   langchain.chains   import   create_retrieval_chain \n from   langchain.chains.combine_documents   import   create_stuff_documents_chain \n\n qa_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"پەقەت بىرىلگەن مەزمۇنغا ئاساسلانغان جاۋاپ بەر:\\n{context}\" ),\n    ( \"human\" ,   \"{input}\" ),\n])\n\n rag_chain  =  create_retrieval_chain (\n     vectordb . as_retriever (search_kwargs={ \"k\" :  4 }),\n     create_stuff_documents_chain ( llm ,  qa_prompt )\n)\n\n result  =  rag_chain . invoke ({ \"input\" :  \"ئۇيغۇر تىلى قانداق تىل؟\" })\n print ( result [ \"answer\" ])\n\n # ── 4. Hybrid: Ollama يەرلىك + Claude ئالىي ───────────── \n from   langchain_anthropic   import   ChatAnthropic \n from   langchain_core.runnables   import   RunnableBranch \n\n def   is_complex ( x ):\n     # مۇرەككەپ سوئاللارنى Claude غا يوللا \n     return   len ( x [ \"input\" ]) >  100 \n\n smart_chain  =  RunnableBranch (\n    ( is_complex ,  ChatAnthropic (model= \"claude-haiku-5-5\" )),\n     llm     # ئاددىي → يەرلىك Ollama \n) |  StrOutputParser ()"
+      "text": "from   langchain_ollama              import   ChatOllama ,  OllamaEmbeddings \n from   langchain_core.prompts         import   ChatPromptTemplate \n from   langchain_core.output_parsers   import   StrOutputParser \n\n # ── 1. ChatOllama مودېل ────────────────────────────────── \n llm  =  ChatOllama (\n    model       =  \"gemma4:e4b\" ,\n    temperature =  0.7 ,\n    num_ctx     =  8192 ,          # context چوڭلۇقى \n    num_gpu     =  1 ,              # GPU سانى \n    base_url    =  \"http://localhost:11434\" ,\n)\n\n # ── 2. ئاددىي زەنجىر ───────────────────────────────────── \n chain  = (\n     ChatPromptTemplate . from_template ( \"{سوئال} ھەققىدە ئۇيغۇرچە چۈشەندۈر.\" )\n    |  llm \n    |  StrOutputParser ()\n)\n\n ans  =  chain . invoke ({ \"سوئال\" :  \"RAG\" })\n print ( ans )\n\n # ── 3. Ollama Embedding + Chroma RAG ───────────────────── \n from   langchain_chroma              import   Chroma \n from   langchain_text_splitters      import   RecursiveCharacterTextSplitter \n from   langchain_community.document_loaders   import   TextLoader \n\n # ھەقسىز Embedding (Ollama ئارقىلىق) \n embed  =  OllamaEmbeddings (model= \"nomic-embed-text\" )\n\n # ھۆججەت يۈكلەش + بۆلۈش \n docs    =  TextLoader ( \"uyghur_knowledge.txt\" ). load ()\n chunks  =  RecursiveCharacterTextSplitter (chunk_size= 500 ). split_documents ( docs )\n\n # Vector DB قۇرۇش (تولۇق ھەقسىز!) \n vectordb   =  Chroma . from_documents ( chunks ,  embed )\n retriever  =  vectordb . as_retriever (search_kwargs={ \"k\" :  4 })\n\n # RAG زەنجىرى (LCEL) \n qa_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"پەقەت بېرىلگەن مەزمۇنغا ئاساسلىنىپ جاۋاب بەر:\\n{context}\" ),\n    ( \"human\" ,   \"{input}\" ),\n])\n\n def   format_docs ( docs ):\n     return   \"\\n\\n\" . join ( d . page_content   for   d   in   docs )\n\n question  =  \"ئۇيغۇر تىلى قانداق تىل؟\" \n context   =  format_docs ( retriever . invoke ( question ))\n answer    = ( qa_prompt  |  llm  |  StrOutputParser ()). invoke ({ \"context\" :  context ,  \"input\" :  question })\n print ( answer )\n\n # ── 4. Hybrid: Ollama يەرلىك + Claude ئالىي ───────────── \n from   langchain_anthropic   import   ChatAnthropic \n from   langchain_core.runnables   import   RunnableBranch \n\n def   is_complex ( x ):\n     # مۇرەككەپ سوئاللارنى Claude غا يوللا \n     return   len ( x [ \"input\" ]) >  100 \n\n smart_chain  =  RunnableBranch (\n    ( is_complex ,  ChatAnthropic (model= \"claude-haiku-5-5\" )),\n     llm     # ئاددىي → يەرلىك Ollama \n) |  StrOutputParser ()"
     },
     {
       "type": "heading",
@@ -6605,7 +6646,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── REST API ئۇچۇرى ───────────────────────────────────── \n # ئاساسلىق URL: http://localhost:11434 \n\n # ── 1. /api/chat ───────────────────────────────────────── \ncurl http://localhost:11434/api/chat -d  '{\n  \"model\": \"llama3.1:8b\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"سالام!\"}],\n  \"stream\": false\n}' \n\n # ── 2. /api/generate ───────────────────────────────────── \ncurl http://localhost:11434/api/generate -d  '{\n  \"model\":  \"llama3.1:8b\",\n  \"prompt\": \"Python دا Fibonacci يازغىن\",\n  \"stream\": false,\n  \"options\": {\"temperature\": 0.2, \"num_ctx\": 4096}\n}' \n\n # ── 3. /api/embeddings ─────────────────────────────────── \ncurl http://localhost:11434/api/embeddings -d  '{\n  \"model\":  \"nomic-embed-text\",\n  \"prompt\": \"ئۇيغۇر تىلى\"\n}' \n\n # ── 4. OpenAI ماسلاشقان API ───────────────────────────── \n # Ollama OpenAI API نى ماسلايدۇ! \n # base_url = \"http://localhost:11434/v1\" \n from   openai   import   OpenAI \n\n client  =  OpenAI (\n    base_url =  \"http://localhost:11434/v1\" ,\n    api_key  =  \"ollama\"         # ئىختىيارى \n)\n\n response  =  client . chat . completions . create (\n    model    =  \"llama3.1:8b\" ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"ئۇيغۇر تىلى ھەققىدە\" }],\n)\n print ( response . choices [ 0 ]. message . content )\n\n # ── 5. Python requests بىلەن ───────────────────────────── \n import   requests ,  json \n\n r  =  requests . post (\n     \"http://localhost:11434/api/chat\" ,\n    json = {\n         \"model\" :    \"llama3.1:8b\" ,\n         \"messages\" :[{ \"role\" :  \"user\" ,  \"content\" :  \"سالام!\" }],\n         \"stream\" :   False \n    }\n)\n print ( r . json ()[ \"message\" ][ \"content\" ])"
+      "text": "# ── REST API ئۇچۇرى ───────────────────────────────────── \n # ئاساسلىق URL: http://localhost:11434 \n\n # ── 1. /api/chat ───────────────────────────────────────── \ncurl http://localhost:11434/api/chat -d  '{\n  \"model\": \"gemma4:e4b\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"سالام!\"}],\n  \"stream\": false\n}' \n\n # ── 2. /api/generate ───────────────────────────────────── \ncurl http://localhost:11434/api/generate -d  '{\n  \"model\":  \"gemma4:e4b\",\n  \"prompt\": \"Python دا Fibonacci يازغىن\",\n  \"stream\": false,\n  \"options\": {\"temperature\": 0.2, \"num_ctx\": 4096}\n}' \n\n # ── 3. /api/embed ─────────────────────────────────── \ncurl http://localhost:11434/api/embed -d  '{\n  \"model\":  \"nomic-embed-text\",\n  \"input\": \"ئۇيغۇر تىلى\"\n}' \n\n # ── 4. OpenAI ماسلاشقان API ───────────────────────────── \n # Ollama OpenAI API شەكلىنى قوللايدۇ! \n # base_url = \"http://localhost:11434/v1\" \n from   openai   import   OpenAI \n\n client  =  OpenAI (\n    base_url =  \"http://localhost:11434/v1\" ,\n    api_key  =  \"ollama\"         # ئىختىيارى \n)\n\n response  =  client . chat . completions . create (\n    model    =  \"gemma4:e4b\" ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"ئۇيغۇر تىلى ھەققىدە\" }],\n)\n print ( response . choices [ 0 ]. message . content )\n\n # ── 5. Python requests بىلەن ───────────────────────────── \n import   requests ,  json \n\n r  =  requests . post (\n     \"http://localhost:11434/api/chat\" ,\n    json = {\n         \"model\" :    \"gemma4:e4b\" ,\n         \"messages\" :[{ \"role\" :  \"user\" ,  \"content\" :  \"سالام!\" }],\n         \"stream\" :   False \n    }\n)\n print ( r . json ()[ \"message\" ][ \"content\" ])"
     },
     {
       "type": "heading",
@@ -6630,13 +6671,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "/api/generate",
           "POST",
-          "بىر prompt دىن چىقىم — تامغا مۆلچەرى",
+          "بىر prompt دىن جاۋاب ھاسىل قىلىش",
           "ئاساسلىق"
         ],
         [
-          "/api/embeddings",
+          "/api/embed",
           "POST",
-          "تېكىستنى ۋېكتورغا ئايلاندۇرۇش",
+          "تېكىستنى ۋېكتورغا ئايلاندۇرۇش (/api/embeddings نىڭ ئورنىغا)",
           "RAG"
         ],
         [
@@ -6661,6 +6702,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "/api/show",
           "POST",
           "مودېل تەپسىلاتى، Modelfile، parameters",
+          "باشقۇرۇش"
+        ],
+        [
+          "/api/ps",
+          "GET",
+          "ھازىر ئىجرا بولۇۋاتقان مودېللار",
           "باشقۇرۇش"
         ],
         [
@@ -6690,7 +6737,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── Docker بىلەن (ئەڭ ئاددىي) ────────────────────────── \ndocker run -d -p 3000:8080 \\\n  --add-host=host.docker.internal:host-gateway \\\n  -v open-webui:/app/backend/data \\\n  --name open-webui \\\n  --restart always \\\n  ghcr.io/open-webui/open-webui:main\n\n # http://localhost:3000 ئارقىلىق كىرىڭ \n\n # ── pip بىلەن ─────────────────────────────────────────── \npip install open-webui\nopen-webui serve       # → http://localhost:8080 \n\n # ── Docker Compose (Ollama + WebUI بىرگە) ─────────────── \n # docker-compose.yml ھۆججىتى: \n version :  '3.8' \n services :\n   ollama :\n     image : ollama/ollama\n     volumes : [ 'ollama:/root/.ollama' ]\n     ports : [ '11434:11434' ]\n\n   webui :\n     image : ghcr.io/open-webui/open-webui:main\n     ports : [ '3000:8080' ]\n     environment :\n      -  OLLAMA_BASE_URL=http://ollama:11434 \n     depends_on : [ollama]\n\n volumes : {ollama:}"
+      "text": "# ── Docker بىلەن (ئەڭ ئاددىي) ────────────────────────── \ndocker run -d -p 3000:8080 \\\n  --add-host=host.docker.internal:host-gateway \\\n  -v open-webui:/app/backend/data \\\n  --name open-webui \\\n  --restart always \\\n  ghcr.io/open-webui/open-webui:main\n\n # http://localhost:3000 ئارقىلىق كىرىڭ \n\n # ── pip بىلەن ─────────────────────────────────────────── \npip install open-webui\nopen-webui serve       # → http://localhost:8080 \n\n # ── Docker Compose (Ollama + WebUI بىرگە) ─────────────── \n # docker-compose.yml ھۆججىتى: \n services :\n   ollama :\n     image : ollama/ollama\n     volumes : [ 'ollama:/root/.ollama' ]\n     ports : [ '11434:11434' ]\n\n   webui :\n     image : ghcr.io/open-webui/open-webui:main\n     ports : [ '3000:8080' ]\n     environment :\n      -  OLLAMA_BASE_URL=http://ollama:11434 \n     depends_on : [ollama]\n\n volumes : {ollama:}"
     },
     {
       "type": "heading",
@@ -6699,7 +6746,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "بىر ئارايۈزدە Llama، Mistral، Qwen نى ئالماشتۇرۇپ ئىشلىتىش. مودېللارنى سېلىشتۇرۇش."
+      "text": "بىر كۆرۈنمە يۈزدە Gemma، Llama، Qwen قاتارلىق مودېللارنى ئالماشتۇرۇپ ئىشلىتىش ۋە سېلىشتۇرۇش."
     },
     {
       "type": "heading",
@@ -6726,7 +6773,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "OpenAI API كىلىتىنى قوشۇش. يەرلىك ۋە بولۇت مودېللارنى بىرلا ئارايۈزدە ئىشلىتىش."
+      "text": "OpenAI API ئاچقۇچىنى قوشۇش. يەرلىك ۋە بۇلۇت مودېللارنى بىرلا ئارايۈزدە ئىشلىتىش."
     },
     {
       "type": "heading",
@@ -6735,7 +6782,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "SearXNG، Brave Search بىلەن بىرلەشتۈرۈش. مودېل يىلتىز تور ئىزدەپ جاۋاپ بىرىدۇ."
+      "text": "SearXNG، Brave Search قاتارلىقلار بىلەن بىرلەشتۈرۈش. مودېل توردىن ئىزدەپ جاۋاب بېرىدۇ."
     },
     {
       "type": "heading",
@@ -6744,7 +6791,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "تىم ئۈچۈن ئورتاق ئىشلىتىش. ئىشلەتكۈچى باشقۇرۇش، ھوقۇق بۆلۈش."
+      "text": "گۇرۇپپا ئۈچۈن ئورتاق ئىشلىتىش. ئىشلەتكۈچى باشقۇرۇش، ھوقۇق بۆلۈش."
     },
     {
       "type": "heading",
@@ -6765,169 +6812,21 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# ── GPU ئىشلىتىشنى تەكشۈرۈش ───────────────────────────── \nollama run llama3.1:8b   # ئىجرا دەۋرىدە \nnvidia-smi               # NVIDIA GPU كۆزىتىش \nollama ps                # VRAM ئىشلىتىشنى كۆرۈش \n\n # ── GPU قەۋەت سانى تەڭشەش ─────────────────────────────── \n # OLLAMA_NUM_GPU env: -1=ئاپتوماتىك، 0=CPU، 1+=GPU قەۋەت سانى \nOLLAMA_NUM_GPU=-1 ollama serve\n\n # ── Modelfile ئارقىلىق تەپسىلىي تەڭشەش ───────────────── \nFROM qwen2.5:7b\n\n # ئاساسلىق پارامېتىرلار \nPARAMETER temperature    0.7     # 0=جامع 2=ئىجادىيچان \nPARAMETER top_p          0.9     # Nucleus Sampling \nPARAMETER top_k          40      # Top-K Sampling \nPARAMETER num_ctx        8192    # مەزمۇن دەرىچىسى (RAM ئاشىدۇ) \nPARAMETER num_batch      512     # Batch ئۆلچىمى (GPU VRAM ئاشىدۇ) \nPARAMETER num_gpu        999     # بارلىق GPU قەۋەتلىرى \nPARAMETER num_thread     8       # CPU تىزمىسى سانى \nPARAMETER num_keep       24      # System Prompt تامغا سانى \nPARAMETER repeat_penalty 1.1    # تەكرارلىقنى بوستۇرۇش \n\nSYSTEM  \"\"\"سەن ئۇيغۇرچە AI ياردەمچىسىسەن.\"\"\" \n\n # ── Flash Attention (تېزلىك +30%) ─────────────────────── \nPARAMETER use_mmap       1     # RAM Mapping \nPARAMETER low_vram       0     # VRAM چەكلەنگەن بولسا 1 \n\n # ── Q4_K_M — تەۋسىيە سانلىق تۆۋەنلىتىش ───────────────── \n # q4_K_M: ئەڭ ياخشى باھا-ئىقتىدار تازلاپ \n # q5_K_M: بىر ئاز يۇقىرى سۈپەت، چوڭرەك \n # q8_0:   ئۇنىۋەرسال بولسا تەۋسىيە \nollama pull llama3.1:8b-instruct-q4_K_M"
+      "text": "# ── GPU ئىشلىتىشنى تەكشۈرۈش ───────────────────────────── \nollama run gemma4:e4b --verbose   # ھەر جاۋابتىن كېيىن eval rate (token/s) نى كۆرسىتىدۇ \nnvidia-smi                        # NVIDIA GPU كۆزىتىش \nollama ps                         # مودېل GPU دىمۇ ياكى CPU دىمۇ — كۆرۈش \n\n# ── مۇلازىمېتىر مۇھىت ئۆزگەرگۈچىلىرى ─────────────────── \nOLLAMA_CONTEXT_LENGTH=8192 \\\nOLLAMA_FLASH_ATTENTION=1 \\\nOLLAMA_KV_CACHE_TYPE=q8_0 \\\nOLLAMA_KEEP_ALIVE=30m \\\nollama serve\n# CONTEXT_LENGTH — سۈكۈتتىكى context چوڭلۇقى \n# FLASH_ATTENTION — ئەسلىمە ئىشلىتىشنى ئازايتىدۇ (قوللايدىغان ئاپپاراتتا ئاپتوماتىك) \n# KV_CACHE_TYPE  — q8_0: K/V cache نىڭ ئەسلىمىسىنى تەخمىنەن يېرىمغا چۈشۈرىدۇ \n# KEEP_ALIVE     — مودېل ئەسلىمىدە قانچە ۋاقىت تۇرىدۇ \n\n# ── Modelfile ئارقىلىق تەڭشەش ─────────────────────────── \nFROM gemma4:e4b\n\nPARAMETER temperature    0.7     # تۆۋەن = مۇقىم، يۇقىرى = ئىجادىي \nPARAMETER top_p          0.9 \nPARAMETER top_k          40 \nPARAMETER num_ctx        8192    # context چوڭلۇقى (ئەسلىمە ئاشىدۇ) \nPARAMETER repeat_penalty 1.1     # تەكرارلاشنى ئازايتىش \n\nSYSTEM \"\"\"سەن ئۇيغۇرچە AI ياردەمچىسىسەن.\"\"\""
     },
     {
       "type": "heading",
-      "text": "ئاپپارات مۇقايىسىسى (7B مودېل)",
-      "level": 3
-    },
-    {
-      "type": "table",
-      "rows": [
-        [
-          "ئاپپارات",
-          "token/s",
-          "RAM ئىشلىتىش",
-          "تەۋسىيە ئىشلىتىش"
-        ]
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Apple M3 Pro (18GB)"
-    },
-    {
-      "type": "paragraph",
-      "text": "~45 t/s"
-    },
-    {
-      "type": "paragraph",
-      "text": "~8 GB"
-    },
-    {
-      "type": "paragraph",
-      "text": "ئەڭ ياخشى يەرلىك"
-    },
-    {
-      "type": "paragraph",
-      "text": "Apple M2 (8GB)"
-    },
-    {
-      "type": "paragraph",
-      "text": "~25 t/s"
-    },
-    {
-      "type": "paragraph",
-      "text": "~7 GB"
-    },
-    {
-      "type": "paragraph",
-      "text": "ياخشى"
-    },
-    {
-      "type": "paragraph",
-      "text": "NVIDIA RTX 4090 (24GB)"
-    },
-    {
-      "type": "paragraph",
-      "text": "~80 t/s"
-    },
-    {
-      "type": "paragraph",
-      "text": "~6 GB VRAM"
-    },
-    {
-      "type": "paragraph",
-      "text": "ئەڭ تېز"
-    },
-    {
-      "type": "paragraph",
-      "text": "NVIDIA RTX 3080 (10GB)"
-    },
-    {
-      "type": "paragraph",
-      "text": "~55 t/s"
-    },
-    {
-      "type": "paragraph",
-      "text": "~6 GB VRAM"
-    },
-    {
-      "type": "paragraph",
-      "text": "ياخشى GPU"
-    },
-    {
-      "type": "paragraph",
-      "text": "Intel i9 CPU (32GB)"
-    },
-    {
-      "type": "paragraph",
-      "text": "~8 t/s"
-    },
-    {
-      "type": "paragraph",
-      "text": "~8 GB"
-    },
-    {
-      "type": "paragraph",
-      "text": "ئاستا"
-    },
-    {
-      "type": "paragraph",
-      "text": "Raspberry Pi 5 (8GB)"
-    },
-    {
-      "type": "paragraph",
-      "text": "~1 t/s"
-    },
-    {
-      "type": "paragraph",
-      "text": "~7 GB"
-    },
-    {
-      "type": "paragraph",
-      "text": "3B مودېل ئۈچۈن"
-    },
-    {
-      "type": "heading",
-      "text": "يەرلىك vs بولۇت — تولۇق مۇقايىسە",
+      "text": "ئاپپارات ۋە تېزلىك",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "قاچان قايسىنى تاللاش كېرەكلىكىنى بىلىش"
+      "text": "تېزلىك (token/s) ئاپپارات، مودېل چوڭلۇقى ۋە quantization غا قاراپ زور پەرقلىنىدۇ. ئۆز ماشىنىڭىزدا ollama run <مودېل> --verbose بىلەن ئۆلچەپ كۆرۈڭ. ئادەتتە Apple Silicon Mac ۋە NVIDIA GPU دا تېز، پەقەت CPU دا ئاستا بولىدۇ."
     },
     {
       "type": "heading",
-      "text": "🦙 Ollama (يەرلىك)",
+      "text": "خىراجەت سېلىشتۇرمىسى (1 مىليون token)",
       "level": 2
-    },
-    {
-      "type": "heading",
-      "text": "☁️ OpenAI API",
-      "level": 2
-    },
-    {
-      "type": "heading",
-      "text": "🧠 Anthropic Claude",
-      "level": 2
-    },
-    {
-      "type": "heading",
-      "text": "⭐ تەۋسىيە: ئارلاش",
-      "level": 2
-    },
-    {
-      "type": "paragraph",
-      "text": "ئاددىي ۋەزىپە"
-    },
-    {
-      "type": "paragraph",
-      "text": "مۇرەككەپ تەھلىل"
-    },
-    {
-      "type": "paragraph",
-      "text": "كود يېزىش"
-    },
-    {
-      "type": "paragraph",
-      "text": "رەسىم تەسۋىر"
-    },
-    {
-      "type": "heading",
-      "text": "خارجىيەت مۇقايىسىسى (1 مىليون token)",
-      "level": 3
     },
     {
       "type": "table",
@@ -6935,58 +6834,70 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "مۇلازىمەت",
           "مودېل",
-          "1M Token خارجىيىتى",
-          "مەخپىيەت"
+          "1M token باھاسى (كىرگۈزۈش / چىقىرىش)",
+          "مەخپىيەتلىك"
         ],
         [
           "Ollama (يەرلىك)",
-          "Llama 3.1 8B",
-          "$0.00 (پەقەت ئىلكتىر)",
-          "تولۇق مەخپىيەت"
+          "Gemma 4 E4B",
+          "$0 (پەقەت توك ۋە ئاپپارات)",
+          "سانلىق مەلۇمات ماشىنىڭىزدا قالىدۇ"
         ],
         [
           "Ollama (يەرلىك)",
-          "Qwen 2.5 7B",
-          "$0.00",
-          "تولۇق مەخپىيەت"
+          "Qwen3.5 4B",
+          "$0",
+          "سانلىق مەلۇمات ماشىنىڭىزدا قالىدۇ"
         ],
         [
           "OpenAI",
-          "GPT-4o-mini",
-          "$0.15 كىرگۈزمە / $0.60 چىقىم",
-          "ئورتا"
+          "GPT-6 Luna",
+          "$0.10 / $0.50",
+          "سىرتقى مۇلازىمېتىر"
         ],
         [
           "Anthropic",
-          "Claude Haiku",
-          "$0.25 كىرگۈزمە / $1.25 چىقىم",
-          "ئورتا"
+          "Claude Haiku 5.5",
+          "$0.10 / $0.50 (100K token غىچە)",
+          "سىرتقى مۇلازىمېتىر"
         ],
         [
           "OpenAI",
-          "GPT-4o",
-          "$2.50 كىرگۈزمە / $10 چىقىم",
-          "تاشقى سېرۋىر"
+          "GPT-6 Sol",
+          "$2 / $10",
+          "سىرتقى مۇلازىمېتىر"
         ],
         [
           "Anthropic",
-          "Claude Sonnet",
-          "$3.00 كىرگۈزمە / $15 چىقىم",
-          "تاشقى سېرۋىر"
+          "Claude Sonnet 5.5",
+          "$2 / $10",
+          "سىرتقى مۇلازىمېتىر"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "// Ollama_Encyclopedia v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2026-2026"
+      "text": "API باھالىرى 2026-يىلى 24-ئۆكتەبىردىكى رەسمىي باھا جەدۋىلىدىن ئېلىندى."
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Ollama & يەرلىك LLM ئۇيغۇرچە يىلنامىسى"
+      "type": "link",
+      "text": "Ollama ھۆججەتلىرى",
+      "href": "https://docs.ollama.com/"
     },
     {
-      "type": "paragraph",
-      "text": "ئورنىتىش · مودېللار · CLI · Python · LangChain · REST API · WebUI · تەڭشەش · بولۇت مۇقايىسىسى"
+      "type": "link",
+      "text": "Ollama مودېل كۇتۇپخانىسى",
+      "href": "https://ollama.com/library"
+    },
+    {
+      "type": "link",
+      "text": "Gemma 4 — Ollama",
+      "href": "https://ollama.com/library/gemma4"
+    },
+    {
+      "type": "link",
+      "text": "ئوچۇق ئېغىرلىقلىق LLM لار",
+      "href": "/articles/open-source-llms"
     }
   ],
   "python-ai": [
@@ -7788,36 +7699,36 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "GCP — Complete Uyghur Reference · 200+ Services",
+      "text": "GCP — Complete Uyghur Reference",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "دۇنيادىكى ئۈچىنچى چوڭ بولۇت ھىسابلاش سۇپىسى. Google Search، YouTube، Gmail نى ئىجرا قىلىدىغان ئوخشاش ئارخىتىكتۇرادا. AI/ML، BigQuery، Kubernetes نىڭ تۇغۇلغان يۇرتى."
+      "text": "بازار ئۈلۈشى بويىچە دۇنيادىكى ئۈچىنچى چوڭ بۇلۇت ھېسابلاش سۇپىسى. Google Search، YouTube، Gmail نى ئىجرا قىلىدىغان ئۇل ئەسلىھە ئۈستىگە قۇرۇلغان. AI/ML، BigQuery ۋە Kubernetes تا كۈچلۈك."
     },
     {
       "type": "paragraph",
-      "text": "200+"
+      "text": "43"
     },
     {
       "type": "paragraph",
-      "text": "مۇلازىمەت"
+      "text": "رايون (region)"
     },
     {
       "type": "paragraph",
-      "text": "40+"
+      "text": "130"
     },
     {
       "type": "paragraph",
-      "text": "مىنتاقە"
+      "text": "zone"
     },
     {
       "type": "paragraph",
-      "text": "%10"
+      "text": "%15"
     },
     {
       "type": "paragraph",
-      "text": "بازار ئورنى"
+      "text": "بازار ئۈلۈشى (2026-يىلى 2-پەسىل)"
     },
     {
       "type": "paragraph",
@@ -7829,7 +7740,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "🖥️ 01 — Compute 💾 02 — Storage 🗄️ 03 — Database 🌐 04 — Networking 🤖 05 — AI & ML (Vertex AI) 📊 06 — BigQuery & Analytics 🔐 07 — Security 🛠️ 08 — DevOps & CI/CD 📨 09 — Messaging 📅 10 — تارىخى يىلنامە"
+      "text": "🖥️ 01 — Compute 💾 02 — Storage 🗄️ 03 — Database 🌐 04 — Networking 🤖 05 — AI & ML (Agent Platform) 📊 06 — BigQuery & Analytics 🔐 07 — Security 🛠️ 08 — DevOps & CI/CD 📨 09 — Messaging 📅 10 — تارىخى يىلنامە"
     },
     {
       "type": "heading",
@@ -7838,11 +7749,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Google نىڭ بولۇت ھىسابلاش سۇپىسى — AWS ۋە Azure دىن كېيىنكى ئۈچىنچى چوڭ سۇپا"
+      "text": "Google نىڭ بۇلۇت ھېسابلاش سۇپىسى — AWS ۋە Microsoft Azure دىن كېيىنكى ئۈچىنچى چوڭ سۇپا"
     },
     {
       "type": "paragraph",
-      "text": "Google Cloud Platform (GCP) — Google LLC تەرىپىدىن تەمىنلىنىدىغان بولۇت ھىسابلاش مۇلازىمەتلىرى توپلىمى. Google Search، YouTube، Gmail قاتارلىق دۇنيانىڭ ئەڭ چوڭ ئىنتېرنېت خىزمەتلىرىنى ئىجرا قىلىدىغان ئوخشاش ئارخىتىكتۇرادا قۇرۇلغان. AI/ML (Vertex AI، Gemini)، چوڭ سانلىق (BigQuery)، Kubernetes (GKE) ساھەلىرىدە دۇنيا لىدىرى."
+      "text": "Google Cloud Platform (GCP) — Google تەمىنلەيدىغان بۇلۇت ھېسابلاش مۇلازىمەتلىرى توپلىمى. Google Search، YouTube، Gmail قاتارلىق خىزمەتلەرنى ئىجرا قىلىدىغان ئۇل ئەسلىھە ئۈستىگە قۇرۇلغان. AI/ML (Gemini Enterprise Agent Platform، Gemini)، چوڭ سانلىق مەلۇمات (BigQuery) ۋە Kubernetes (GKE) ساھەلىرىدە ئالاھىدە كۈچلۈك."
     },
     {
       "type": "heading",
@@ -7851,16 +7762,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "TensorFlow، TPU، Vertex AI — Google DeepMind بىلەن بىرلىكتە. Gemini API ئارقىلىق ئەڭ يۇقىرى ئىقتىدارلىق AI."
+      "text": "TPU، Gemini Enterprise Agent Platform (ئىلگىرىكى Vertex AI) ۋە Gemini مودېللىرى — Google DeepMind بىلەن بىرلىكتە."
     },
     {
       "type": "heading",
-      "text": "چوڭ سانلىق تەھلىلى",
+      "text": "چوڭ سانلىق مەلۇمات تەھلىلى",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "BigQuery — دۇنيانىڭ ئەڭ كۈچلۈك سانلىق ئامبارى. پېتابايتلارچە سانلىقنى سانىيىلەردە تەھلىل قىلىدۇ."
+      "text": "BigQuery — serverless سانلىق مەلۇمات ئامبىرى. پېتابايتلارچە سانلىق مەلۇماتنى SQL بىلەن تېز تەھلىل قىلىدۇ."
     },
     {
       "type": "heading",
@@ -7869,25 +7780,25 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "GKE (Google Kubernetes Engine) — Kubernetes نى Google قۇرغان. AWS، Azure گىچە مۇۋاپىق."
+      "text": "GKE (Google Kubernetes Engine) — Kubernetes نى ئەسلىدە Google ياراتقان (2014). Autopilot ھالىتى node باشقۇرۇشنى ئاپتوماتلاشتۇرىدۇ."
     },
     {
       "type": "heading",
-      "text": "ئۆز تور ئارقىلىق",
+      "text": "Google نىڭ ئۆز تورى",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Google نىڭ ئۆز سۇمدېن سۇمغا ئۆتىدىغان تېز تور. 40+ Point of Presence. AWS دىن 33% تېز."
+      "text": "Google نىڭ ئۆزىگە تەۋە دۇنيا كۆلەملىك تورى ئارقىلىق سانلىق مەلۇمات رايونلار ئارا يۆتكىلىدۇ. 2026-يىلى ئۆكتەبىر ھالىتىدە 43 رايون ۋە 130 zone بار."
     },
     {
       "type": "heading",
-      "text": "بازار ئورنى ئاز",
+      "text": "بازار ئۈلۈشى",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "AWS 32%، Azure 23%، GCP 10% — كارخانا بازىرىدا AWS/Azure دىن كەم. ئەمما تېز ئۆسۈشتە."
+      "text": "Synergy Research نىڭ 2026-يىلى 2-پەسىل سانلىق مەلۇماتىغا كۆرە: AWS %28، Microsoft %20، Google %15. Google ئۈلۈشى ئەڭ تېز ئۆسۈۋاتقانلارنىڭ بىرى (2024-يىلى 4-پەسىلدە %12 ئىدى)."
     },
     {
       "type": "heading",
@@ -7896,16 +7807,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Kubernetes، TensorFlow، Apache Beam — Google دۇنيانىڭ ئەڭ مۇھىم ئوچۇق كود تۆھپىلىرىنى بەردى."
+      "text": "Kubernetes، TensorFlow، JAX، Apache Beam — Google مۇھىم ئوچۇق كود تۈرلىرىنى ياراتقان ياكى قوللىغان."
     },
     {
       "type": "heading",
-      "text": "ھىسابلاش مۇلازىمەتلىرى",
+      "text": "ھېسابلاش مۇلازىمەتلىرى",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "VM، Kubernetes، Serverless، Container — بارلىق ھىسابلاش تۈرلىرى"
+      "text": "VM، Kubernetes، Serverless، Container — بارلىق ھېسابلاش تۈرلىرى"
     },
     {
       "type": "table",
@@ -7930,14 +7841,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Cloud Run",
-          "سېرۋىرسىز كونتاينىر",
-          "كونتاينىرنى HTTP سوئالى كەلگەندىلا ئىجرا قىلىدۇ. ئاپتوماتىك مىقياسلاش. 0-غا كىچىك.",
-          "AWS Fargate"
+          "سېرۋېرسىز كونتاينىر",
+          "كونتاينىرنى HTTP تەلىپى كەلگەندىلا ئىجرا قىلىدۇ. ئاپتوماتىك كېڭىيىدۇ، 0 گىچە كىچىكلەيدۇ.",
+          "AWS Fargate / App Runner"
         ],
         [
-          "Cloud Functions",
-          "سېرۋىرسىز ئىجرا",
-          "ۋەقە ئاساسلىق كود ئىجرا. Python، Node.js، Go، Java قوللانغان.",
+          "Cloud Run functions",
+          "سېرۋېرسىز فۇنكسىيە",
+          "ۋەقەگە ئاساسلانغان كود ئىجراسى (ئىلگىرىكى نامى Cloud Functions). Python، Node.js، Go، Java قاتارلىقلار.",
           "AWS Lambda"
         ],
         [
@@ -7949,20 +7860,20 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Cloud Batch",
           "توپلام ۋەزىپىسى",
-          "HPC ۋە چوڭ كۆلەملىك ھىسابلاش ۋەزىپىلىرى ئۈچۈن.",
+          "HPC ۋە چوڭ كۆلەملىك ھېسابلاش ۋەزىپىلىرى ئۈچۈن.",
           "AWS Batch"
         ],
         [
           "Bare Metal Solution",
-          "خام مېتال سېرۋىرى",
-          "Oracle قاتارلىق يۇقىرى ئىقتىدار تەلەپ قىلىدىغان خاسلاشتۇرۇلغان سېرۋىر.",
+          "خام مېتال سېرۋېرى",
+          "Oracle قاتارلىق يۇقىرى ئىقتىدار تەلەپ قىلىدىغان خاسلاشتۇرۇلغان سېرۋېر.",
           "AWS Outposts"
         ],
         [
           "Cloud TPU",
-          "AI ئالاھىدە چىپ",
-          "TensorFlow/PyTorch ئۈچۈن Google نىڭ ئالاھىدە AI چىپى. v4/v5p دەرىجىلىرى.",
-          "GCP ئالاھىدە"
+          "AI ئۈچۈن خاس چىپ",
+          "Google نىڭ AI چىپى. ھازىر Ironwood (7-ئەۋلاد)؛ 8-ئەۋلاد TPU 8t (تەربىيە) ۋە TPU 8i (inference) 2026-يىلى ئېلان قىلىندى.",
+          "GCP غا خاس"
         ]
       ]
     },
@@ -8005,8 +7916,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Cloud Storage Archive",
           "ئارخىپ ساقلاش",
-          "$0.004/GB/ئاي — ئەڭ ئارزان. يىلدا بىر قېتىم ئىلىنىدىغان سانلىقلار ئۈچۈن.",
-          "S3 Glacier"
+          "ئامېرىكا رايونلىرىدا تەخمىنەن $0.0012/GB/ئاي — ئەڭ ئەرزان دەرىجە. يىلدا بىر قېتىمدىن ئاز ئوقۇلىدىغان سانلىق مەلۇمات ئۈچۈن.",
+          "S3 Glacier Deep Archive"
         ],
         [
           "Transfer Appliance",
@@ -8073,7 +7984,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AlloyDB",
           "يۇقىرى ئىقتىدارلىق PostgreSQL",
-          "PostgreSQL غا 4x تېز. OLTP ۋە OLAP ئىككىسىنى بىرلەشتۈرگەن.",
+          "PostgreSQL غا ماس، يۇقىرى ئىقتىدارلىق باشقۇرۇلىدىغان ساندان. OLTP ۋە تەھلىلىي سوئاللارنى بىرلەشتۈرىدۇ.",
           "GCP ئالاھىدە"
         ],
         [
@@ -8148,16 +8059,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "سۈنئىي ئىدراك ۋە Vertex AI",
+      "text": "سۈنئىي ئىدراك ۋە Gemini Enterprise Agent Platform",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Google DeepMind بىلەن بىرلەشكەن دۇنيانىڭ ئەڭ كۈچلۈك AI سۇپىسى"
+      "text": "Google DeepMind نىڭ Gemini مودېللىرى بىلەن بىرلەشكەن AI ۋە agent سۇپىسى"
     },
     {
       "type": "paragraph",
-      "text": "Vertex AI — Google نىڭ بىرلەشتۈرۈلگەن ML سۇپىسى. AutoML، Custom Training، Model Garden، Gemini API — ھەممىسى بىر جايدا. AWS SageMaker + Azure ML غا ئوخشاش، ئەمما Gemini + TPU بىلەن كۈچلۈكرەك."
+      "text": "Gemini Enterprise Agent Platform — Vertex AI نىڭ 2026-يىلى Google Cloud Next '26 دە ئېلان قىلىنغان يېڭى نامى ۋە كېڭەيتىلگەن نۇسخىسى. Model Garden، Agent Studio (ئىلگىرىكى Vertex AI Studio)، Agent Search (ئىلگىرىكى Vertex AI Search)، Agent Runtime (ئىلگىرىكى Agent Engine)، تەربىيە ۋە يايدۇرۇش بىر جايدا. API ۋە SDK دىكى vertexai ئىسىملىرى ئىلگىرىكىدەك ئىشلەيدۇ."
     },
     {
       "type": "table",
@@ -8166,85 +8077,85 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "مۇلازىمەت",
           "ئۇيغۇرچە ئىسمى",
           "تەپسىلاتى",
-          "تۈرى"
+          "ئوخشىشى"
         ],
         [
-          "Vertex AI Platform",
-          "ML تولۇق سۇپىسى",
-          "مودېل تەربىيىلەش، يايدۇرۇش، كۆزىتىش. AutoML ۋە Custom Training.",
-          "AWS SageMaker"
+          "Gemini Enterprise Agent Platform",
+          "AI ۋە agent سۇپىسى",
+          "ئىلگىرىكى Vertex AI. مودېل تەربىيىلەش، يايدۇرۇش، agent قۇرۇش ۋە باشقۇرۇش.",
+          "Amazon SageMaker AI / Bedrock"
         ],
         [
-          "Gemini API (Vertex)",
-          "Gemini مودېل API",
-          "Gemini 2.0 Flash، Gemini 1.5 Pro ئارقىلىق تېكىست، رەسىم، ئاۋاز، ۋىدىيو.",
-          "GCP ئالاھىدە"
+          "Gemini مودېللىرى",
+          "Gemini API",
+          "Gemini 4 Argon، Gemini 3.8 Flash، Gemini 3.5 Flash-Lite قاتارلىقلار؛ تېكىست، رەسىم، ئاۋاز، سىن.",
+          "GCP غا خاس"
         ],
         [
           "Model Garden",
           "مودېل باغچىسى",
-          "Llama، Mistral، Stable Diffusion قاتارلىق 100+ ئوچۇق مودېلنى بىۋاسىتە يايدۇرۇش.",
-          "GCP ئالاھىدە"
+          "Google، Anthropic Claude ۋە Gemma قاتارلىق ئوچۇق مودېللارنى تاللاش ۋە يايدۇرۇش (200 دىن ئارتۇق مودېل ۋە قورال).",
+          "Amazon Bedrock"
         ],
         [
-          "Vertex AI Search",
+          "Agent Search",
           "AI ئىزدەش",
-          "شىركەت ئىچىدىكى سانلىقلارغا Google سۈپىتىدىكى ئىزدەش قوشۇش.",
-          "AWS Kendra"
+          "ئىلگىرىكى Vertex AI Search. شىركەت سانلىق مەلۇماتى ئۈستىدە Google سۈپىتىدىكى ئىزدەش.",
+          "Amazon Kendra"
         ],
         [
-          "Vertex AI Agent Builder",
-          "Agent قۇرغۇچ",
-          "RAG ۋە Agent ئاساسلىق ئەپ قۇرۇش. يوللاشتا كودسىز.",
-          "GCP ئالاھىدە"
+          "Agent Studio",
+          "agent ۋە prompt لايىھىلەش",
+          "ئىلگىرىكى Vertex AI Studio. Gemini مودېللىرىنى سىناش، tune قىلىش ۋە agent لايىھىلەش.",
+          "GCP غا خاس"
         ],
         [
-          "Cloud Vision AI",
+          "Cloud Vision API",
           "كومپيۇتېر كۆرۈشى",
-          "رەسىمدىن ئوبيېكت، يۈز، تىل، مەزمۇن بايقاش API.",
-          "AWS Rekognition"
+          "رەسىمدىن ئوبيېكت، يۈز، تېكىست بايقاش API سى.",
+          "Amazon Rekognition"
         ],
         [
           "Cloud Speech-to-Text",
           "ئاۋازنى تېكىستكە",
-          "125+ تىل قوللانغان. يىلتىز ئاۋاز تونۇش API.",
-          "AWS Transcribe"
+          "نۇرغۇن تىللارنى قوللايدىغان ئاۋاز تونۇش API سى.",
+          "Amazon Transcribe"
         ],
         [
           "Cloud Text-to-Speech",
-          "تېكىستتىن ئاۋازغا",
-          "380+ ئاۋاز، 50+ تىل. WaveNet نېيرونلۇق ئاۋاز.",
-          "AWS Polly"
+          "تېكىستنى ئاۋازغا",
+          "نېيرون تورلۇق تەبىئىي ئاۋازلار.",
+          "Amazon Polly"
         ],
         [
           "Cloud Translation",
-          "تىل تەرجىمىسى",
-          "135+ تىل. Google Translate نىڭ ئوخشاش تېخنىكىسى API ئارقىلىق.",
-          "AWS Translate"
+          "تەرجىمە",
+          "Google Translate تېخنىكىسى API ئارقىلىق.",
+          "Amazon Translate"
         ],
         [
           "Cloud Natural Language",
           "تىل تەھلىلى",
-          "سىز تەھلىلى، ئوبيېكت تونۇش (NER)، مۇناسىۋەت تەھلىلى.",
-          "AWS Comprehend"
+          "ھېسسىيات تەھلىلى، ئاتالغۇ تونۇش (NER)، تۈرگە ئايرىش.",
+          "Amazon Comprehend"
         ],
         [
           "Document AI",
           "ھۆججەت تەھلىلى",
-          "PDF، رەسىم ھۆججەتلەردىن ئاپتوماتىك سانلىق چىقىرىش.",
-          "AWS Textract"
+          "PDF ۋە رەسىم ھۆججەتلەردىن سانلىق مەلۇماتنى ئاپتوماتىك چىقىرىش.",
+          "Amazon Textract"
         ],
         [
           "Cloud TPU",
-          "AI ئالاھىدە چىپ",
-          "Google نىڭ ئالاھىدە AI چىپى. LLM تەربىيىلەشتە GPU دىن 10x تېز.",
-          "GCP ئالاھىدە"
+          "AI ئۈچۈن خاس چىپ",
+          "Ironwood (7-ئەۋلاد)؛ TPU 8t ۋە TPU 8i (8-ئەۋلاد) ئېلان قىلىندى.",
+          "GCP غا خاس"
         ]
       ]
     },
     {
       "type": "heading",
-      "text": "Gemini API كود مىسالى",
+      "text": "Gemini API كود مىسالى (google-genai SDK)",
       "level": 3
     },
     {
@@ -8257,7 +8168,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "import   google.generativeai   as   genai \n\n genai . configure (api_key= \"AIza...\" )\n\n # ── Gemini 2.0 Flash (تېز ۋە ئارزان) ──────────────────── \n model  =  genai . GenerativeModel ( \"gemini-2.0-flash\" )\n\n response  =  model . generate_content ( \"ئۇيغۇر تىلى ھەققىدە قىسقا چۈشەندۈر\" )\n print ( response .text)\n\n # ── كۆپ مەرتىبىلىك سۆھبەت ──────────────────────────────── \n chat  =  model . start_chat (history=[])\n r1  =  chat . send_message ( \"مېنىڭ ئىسمىم ئىدراك\" )\n r2  =  chat . send_message ( \"مېنىڭ ئىسمىم نېمە؟\" )\n print ( r2 .text)   # → \"سىزنىڭ ئىسمىڭىز ئىدراك.\" \n\n # ── رەسىم + تېكىست ─────────────────────────────────────── \n import   PIL.Image \n img    =  PIL . Image . open ( \"photo.jpg\" )\n resp   =  model . generate_content ([ img ,  \"بۇ رەسىمدە نېمە بار؟\" ])\n\n # ── Vertex AI ئارقىلىق (Production) ───────────────────── \n import   vertexai \n from   vertexai.generative_models   import   GenerativeModel \n\n vertexai . init (project= \"my-project\" , location= \"us-central1\" )\n model  =  GenerativeModel ( \"gemini-2.0-flash-001\" )\n resp   =  model . generate_content ( \"RAG دېگەن نېمە؟\" )\n\n # ── LangChain بىلەن ────────────────────────────────────── \n from   langchain_google_genai   import   ChatGoogleGenerativeAI \n\n llm  =  ChatGoogleGenerativeAI (\n    model       =  \"gemini-2.0-flash\" ,\n    temperature =  0.7 ,\n    google_api_key =  \"AIza...\" \n)\n result  =  llm . invoke ( \"ئۇيغۇرچە شىئىر يازغىن\" )"
+      "text": "# pip install google-genai \nfrom google import genai\n\nclient = genai.Client()   # GEMINI_API_KEY مۇھىت ئۆزگەرگۈچىسىنى ئوقۇيدۇ \n\n# ── Gemini 3.8 Flash (تېز ۋە ئەرزان) ──────────────────── \nresponse = client.models.generate_content(\n    model=\"gemini-3.8-flash\",\n    contents=\"ئۇيغۇر تىلى ھەققىدە قىسقا چۈشەندۈر\",\n)\nprint(response.text)\n\n# ── كۆپ قېتىملىق سۆھبەت ──────────────────────────────── \nchat = client.chats.create(model=\"gemini-3.8-flash\")\nchat.send_message(\"مېنىڭ ئىسمىم ئىدراك\")\nr2 = chat.send_message(\"مېنىڭ ئىسمىم نېمە؟\")\nprint(r2.text)\n\n# ── رەسىم + تېكىست ─────────────────────────────────────── \nfrom PIL import Image\nimg = Image.open(\"photo.jpg\")\nresp = client.models.generate_content(\n    model=\"gemini-3.8-flash\",\n    contents=[img, \"بۇ رەسىمدە نېمە بار؟\"],\n)\n\n# ── Gemini Enterprise Agent Platform (ئىلگىرىكى Vertex AI) ئارقىلىق ── \nclient = genai.Client(vertexai=True, project=\"my-project\", location=\"us-central1\")\nresp = client.models.generate_content(model=\"gemini-3.8-flash\", contents=\"RAG دېگەن نېمە؟\")\n\n# ── LangChain بىلەن ────────────────────────────────────── \n# pip install langchain-google-genai \nfrom langchain_google_genai import ChatGoogleGenerativeAI\n\nllm = ChatGoogleGenerativeAI(model=\"gemini-3.8-flash\", temperature=0.7)\nresult = llm.invoke(\"ئۇيغۇرچە شېئىر يازغىن\")"
     },
     {
       "type": "heading",
@@ -8284,7 +8195,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "BigQuery",
           "چوڭ سانلىق ئامبىرى",
-          "Serverless SQL ئانالىز. 1TB/ئاي ھەقسىز سوئال. ML مودېل تەربىيىلەش ئىچىدە.",
+          "Serverless SQL تەھلىلى. ھەر ئايدا 1 TiB سوئال ۋە 10 GiB ساقلاش ھەقسىز. ML ۋە AI ئىقتىدارلىرى ئىچىدە.",
           "GCP ئالاھىدە"
         ],
         [
@@ -8307,8 +8218,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Cloud Dataproc",
-          "Hadoop/Spark بولۇت",
-          "Apache Spark، Hadoop، Flink نى بولۇتتا ئىجرا. AWS EMR غا ئوخشاش.",
+          "Hadoop/Spark بۇلۇت",
+          "Apache Spark، Hadoop، Flink نى بۇلۇتتا ئىجرا. AWS EMR غا ئوخشاش.",
           "AWS EMR"
         ],
         [
@@ -8368,8 +8279,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Cloud KMS",
-          "مەخپىي كىلىت باشقۇرۇش",
-          "شىفىرلاش كىلىتلىرىنى قۇرۇش، باشقۇرۇش ۋە ئايلاندۇرۇش.",
+          "مەخپىي ئاچقۇچ باشقۇرۇش",
+          "شىفىرلاش ئاچقۇچلىرىنى قۇرۇش، باشقۇرۇش ۋە ئايلاندۇرۇش.",
           "AWS KMS"
         ],
         [
@@ -8387,14 +8298,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Secret Manager",
           "مەخپىيات ساقلاش",
-          "API كىلىتى، پارول قاتارلىق مەخپىيەتلەرنى بىخەتەر ساقلاش.",
+          "API ئاچقۇچى، پارول قاتارلىق مەخپىيەتلەرنى بىخەتەر ساقلاش.",
           "AWS Secrets Manager"
         ],
         [
-          "Chronicle",
-          "SIEM مۇلازىمىتى",
-          "Google نىڭ بولۇت SIEM. تەھدىت ئانالىزى ۋە تەتقىقاتى.",
-          "Azure Sentinel"
+          "Google Security Operations",
+          "SIEM/SOAR مۇلازىمىتى",
+          "ئىلگىرىكى نامى Chronicle. Google نىڭ بۇلۇت SIEM ۋە تەھدىت تەھلىلى سۇپىسى.",
+          "Microsoft Sentinel"
         ],
         [
           "Certificate Manager",
@@ -8441,10 +8352,10 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "AWS CodeDeploy"
         ],
         [
-          "Cloud Source Repositories",
+          "Secure Source Manager",
           "Git ئامبىرى",
-          "GCP تا بارلىغان Git كود ئامبىرى. GitHub بىلەن ماسلاشقان.",
-          "AWS CodeCommit"
+          "GCP دىكى باشقۇرۇلىدىغان Git ئامبىرى. (Cloud Source Repositories 2024-يىلى 17-ئىيۇندىن باشلاپ يېڭى خېرىدارلارغا تاقالدى.)",
+          "GitHub / GitLab"
         ],
         [
           "Cloud Monitoring",
@@ -8466,14 +8377,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Cloud Shell",
-          "بولۇت تىزىم",
-          "توراقتىن بىۋاسىتە ئىشلىتىلىدىغان Linux مۇھىتى. gcloud CLI قۇرۇلغان.",
+          "بۇلۇت تېرمىنالى",
+          "توركۆرگۈدىن بىۋاسىتە ئىشلىتىلىدىغان Linux مۇھىتى. gcloud CLI ئورنىتىلغان.",
           "AWS CloudShell"
         ],
         [
           "Terraform on GCP",
           "IaC قورالى",
-          "GCP مۇلازىمەتلىرىنى Terraform بىلەن كود شەكلىدە ئانىقلاش.",
+          "GCP مۇلازىمەتلىرىنى Terraform بىلەن كود شەكلىدە بەلگىلەش.",
           "ئوچۇق كود"
         ]
       ]
@@ -8552,8 +8463,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "2010",
-          "Cloud Storage & BigQuery",
-          "BigQuery دۇنيا بولۇت ئانالىزىنى ئۆزگەرتتى."
+          "Cloud Storage ۋە BigQuery ئېلان قىلىندى",
+          "BigQuery serverless تەھلىل ئۇسۇلىنى ئومۇملاشتۇردى."
         ],
         [
           "2012",
@@ -8567,13 +8478,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "2016",
-          "TPU v1 ئوچۇقلاندى",
-          "AI/ML ئۈچۈن ئالاھىدە چىپ. AlphaGo شۇ يىل Go دا ئىنسانغا يەڭدى."
+          "TPU ئاشكارىلاندى",
+          "AI/ML ئۈچۈن خاس چىپ. AlphaGo شۇ يىلى Go دا Lee Sedol نى يەڭدى."
         ],
         [
           "2019",
-          "Anthos ئوچۇقلاندى",
-          "Hybrid+Multi-Cloud باشقۇرۇش. AWS، Azure دا GCP خىزمىتى."
+          "Anthos ئېلان قىلىندى",
+          "Hybrid ۋە multi-cloud باشقۇرۇش (كېيىن GKE Enterprise غا قوشۇلدى)."
         ],
         [
           "2021",
@@ -8582,24 +8493,29 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "2023",
-          "Gemini API + Duet AI",
-          "ChatGPT غا رەقىب. GCP ئىچىدە AI ياردەمچىسى."
+          "Gemini ۋە Duet AI",
+          "Gemini مودېللىرى ئېلان قىلىندى؛ Duet AI كېيىن «Gemini for Google Cloud» دەپ ئۆزگەرتىلدى."
         ],
         [
           "2024",
-          "Gemini 2.0 + Veo + Imagen 3",
-          "تېكىست، رەسىم، ۋىدىيو — Google AI ئىنقىلابى داۋاملاشتى."
+          "Gemini 2.0، Veo، Imagen 3",
+          "تېكىست، رەسىم ۋە سىن ھاسىل قىلىش مودېللىرى."
+        ],
+        [
+          "2025",
+          "Ironwood TPU",
+          "7-ئەۋلاد TPU، inference ئۈچۈن لايىھىلەنگەن."
         ],
         [
           "2026",
-          "Agent Builder + Ironwood TPU",
-          "Agent AI دەۋرى. Ironwood TPU (6. نەسىل) — 10x تېز."
+          "Gemini Enterprise Agent Platform ۋە TPU 8t/8i",
+          "Google Cloud Next '26 دە Vertex AI يېڭى نام بىلەن agent سۇپىسىغا ئايلاندى؛ 8-ئەۋلاد TPU ئېلان قىلىندى."
         ]
       ]
     },
     {
       "type": "heading",
-      "text": "3 چوڭ بولۇت سۇپىسى سېلىشتۇرۇشى",
+      "text": "3 چوڭ بۇلۇت سۇپىسى سېلىشتۇرۇشى",
       "level": 3
     },
     {
@@ -8612,62 +8528,66 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "GCP"
         ],
         [
-          "بازار ئورنى",
-          "%32 🥇",
-          "%23 🥈",
-          "%10 🥉"
+          "بازار ئۈلۈشى (Synergy، 2026-يىلى 2-پەسىل)",
+          "%28 🥇",
+          "%20 🥈",
+          "%15 🥉"
         ],
         [
           "AI/ML",
-          "SageMaker، Bedrock",
-          "Azure OpenAI، Copilot",
-          "Vertex AI، Gemini 🏆"
+          "SageMaker AI، Bedrock",
+          "Microsoft Foundry، Copilot",
+          "Gemini Enterprise Agent Platform، Gemini"
         ],
         [
-          "چوڭ سانلىق",
+          "چوڭ سانلىق مەلۇمات",
           "Redshift، EMR",
-          "Synapse، Fabric",
-          "BigQuery 🏆"
+          "Microsoft Fabric، Synapse",
+          "BigQuery"
         ],
         [
           "Kubernetes",
           "EKS",
           "AKS",
-          "GKE (تۇغۇلغان يۇرت) 🏆"
-        ],
-        [
-          "كارخانا",
-          "ئەڭ كۈچلۈك 🏆",
-          "Microsoft 365 بىلەن",
-          "ئۆسۈشتە"
+          "GKE (Kubernetes نىڭ ئەسلى ياراتقۇچىسى)"
         ],
         [
           "Hybrid",
           "Outposts",
-          "Arc 🏆",
-          "Anthos"
+          "Azure Arc",
+          "GKE Enterprise"
         ],
         [
-          "مۇلازىمەت سانى",
-          "200+",
-          "200+",
-          "200+"
-        ],
-        [
-          "ھەقسىز قەۋەت",
-          "12 ئاي + $300",
-          "12 ئاي + $200",
-          "$300 كرېدىت"
+          "ھەقسىز سىناق",
+          "$200 غىچە كرېدىت",
+          "30 كۈنلۈك $200 كرېدىت + ھەمىشە ھەقسىز مۇلازىمەتلەر",
+          "90 كۈنلۈك $300 كرېدىت"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن GCP ئۇيغۇرچە يىلنامىسى"
+      "text": "مەنبەلەر 2026-يىلى 24-ئۆكتەبىر تەكشۈرۈلدى."
     },
     {
-      "type": "paragraph",
-      "text": "Compute · Storage · Database · Networking · Vertex AI · BigQuery · Security · DevOps · 2026-2026"
+      "type": "link",
+      "text": "Gemini Enterprise Agent Platform — Vertex AI نام ئۆزگىرىشلىرى",
+      "href": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
+    },
+    {
+      "type": "link",
+      "text": "Google Cloud رايونلىرى",
+      "href": "https://cloud.google.com/about/locations"
+    },
+    {
+      "type": "link",
+      "text": "8-ئەۋلاد TPU (TPU 8t / 8i)",
+      "href": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/"
+    },
+    {
+      "type": "link",
+      "text": "Google Gemini ماقالىسى",
+      "href": "/articles/google-gemini"
     }
   ],
   "fastapi-langchain": [
@@ -8760,7 +8680,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   pydantic_settings   import   BaseSettings \n from   functools   import   lru_cache \n\n class   Settings ( BaseSettings ):\n     # LLM \n    openai_api_key:      str \n    anthropic_api_key:   str  =  \"\" \n    default_model:       str  =  \"gpt-4o-mini\" \n\n     # JWT \n    secret_key:          str \n    algorithm:           str  =  \"HS256\" \n    access_token_expire_minutes:  int  =  30 \n\n     # Redis \n    redis_url:           str  =  \"redis://localhost:6379\" \n\n     # Vector DB \n    chroma_path:         str  =  \"./chroma_db\" \n\n     # تېزلىك چەك \n    rate_limit_per_minute:  int  =  60 \n\n     class   Config :\n        env_file =  \".env\" \n\n @lru_cache ()\n def   get_settings () ->  Settings :\n     return   Settings ()"
+      "text": "from   pydantic_settings   import   BaseSettings \n from   functools   import   lru_cache \n\n class   Settings ( BaseSettings ):\n     # LLM \n    openai_api_key:      str \n    anthropic_api_key:   str  =  \"\" \n    default_model:       str  =  \"gpt-6-luna\" \n\n     # JWT \n    secret_key:          str \n    algorithm:           str  =  \"HS256\" \n    access_token_expire_minutes:  int  =  30 \n\n     # Redis \n    redis_url:           str  =  \"redis://localhost:6379\" \n\n     # Vector DB \n    chroma_path:         str  =  \"./chroma_db\" \n\n     # تېزلىك چەك \n    rate_limit_per_minute:  int  =  60 \n\n     class   Config :\n        env_file =  \".env\" \n\n @lru_cache ()\n def   get_settings () ->  Settings :\n     return   Settings ()"
     },
     {
       "type": "heading",
@@ -8802,7 +8722,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   pydantic   import   BaseModel ,  Field ,  field_validator \n from   typing    import   Optional ,  List ,  Literal \n from   enum      import   Enum \n\n # ── مودېل تاللانمىلىرى ──────────────────────────────────── \n class   ModelChoice ( str ,  Enum ):\n    GPT4O       =  \"gpt-4o\" \n    GPT4O_MINI  =  \"gpt-4o-mini\" \n    CLAUDE      =  \"claude-sonnet-5-5\" \n    OLLAMA      =  \"llama3.1:8b\" \n\n # ── سۆھبەت مۇناسىۋەت ───────────────────────────────────── \n class   Message ( BaseModel ):\n    role:     Literal [ \"system\" ,  \"user\" ,  \"assistant\" ]\n    content:  str  =  Field (..., min_length= 1 , max_length= 32000 )\n\n # ── Chat سوئال ─────────────────────────────────────────── \n class   ChatRequest ( BaseModel ):\n    messages:     List [ Message ]\n    model:        ModelChoice  =  ModelChoice .GPT4O_MINI\n    temperature:  float         =  Field ( 0.7 , ge= 0 , le= 2 )\n    max_tokens:   int           =  Field ( 1024 , ge= 1 , le= 4096 )\n    stream:       bool          =  False \n    session_id:   Optional [ str ] =  None \n\n     @field_validator ( \"messages\" )\n     @classmethod \n     def   validate_messages ( cls ,  v ):\n         if not   v :\n             raise   ValueError ( \"messages بوش بولمىسۇن\" )\n         return   v \n\n # ── Chat جاۋاپ ─────────────────────────────────────────── \n class   ChatResponse ( BaseModel ):\n    id:            str \n    content:       str \n    model:         str \n    tokens_used:   int \n    created_at:    str \n\n # ── RAG سوئال ──────────────────────────────────────────── \n class   RAGRequest ( BaseModel ):\n    query:         str    =  Field (..., min_length= 1 )\n    collection:    str    =  \"default\" \n    top_k:         int    =  Field ( 5 , ge= 1 , le= 20 )\n    model:         ModelChoice  =  ModelChoice .GPT4O_MINI\n    with_sources:  bool  =  True \n\n class   RAGResponse ( BaseModel ):\n    answer:     str \n    sources:    List [ dict ]\n    tokens:     int \n\n # ── JWT Token ──────────────────────────────────────────── \n class   Token ( BaseModel ):\n    access_token:   str \n    token_type:     str  =  \"bearer\" \n    expires_in:     int \n\n class   TokenData ( BaseModel ):\n    user_id:    Optional [ str ] =  None \n    scopes:     List [ str ]     = []"
+      "text": "from   pydantic   import   BaseModel ,  Field ,  field_validator \n from   typing    import   Optional ,  List ,  Literal \n from   enum      import   Enum \n\n # ── مودېل تاللانمىلىرى ──────────────────────────────────── \n class   ModelChoice ( str ,  Enum ):\n    GPT6_SOL       =  \"gpt-6-sol\" \n    GPT6_LUNA  =  \"gpt-6-luna\" \n    CLAUDE      =  \"claude-sonnet-5-5\" \n    OLLAMA      =  \"gemma4:e4b\" \n\n # ── سۆھبەت مۇناسىۋەت ───────────────────────────────────── \n class   Message ( BaseModel ):\n    role:     Literal [ \"system\" ,  \"user\" ,  \"assistant\" ]\n    content:  str  =  Field (..., min_length= 1 , max_length= 32000 )\n\n # ── Chat سوئال ─────────────────────────────────────────── \n class   ChatRequest ( BaseModel ):\n    messages:     List [ Message ]\n    model:        ModelChoice  =  ModelChoice .GPT6_LUNA\n    temperature:  float         =  Field ( 0.7 , ge= 0 , le= 2 )\n    max_tokens:   int           =  Field ( 1024 , ge= 1 , le= 4096 )\n    stream:       bool          =  False \n    session_id:   Optional [ str ] =  None \n\n     @field_validator ( \"messages\" )\n     @classmethod \n     def   validate_messages ( cls ,  v ):\n         if not   v :\n             raise   ValueError ( \"messages بوش بولمىسۇن\" )\n         return   v \n\n # ── Chat جاۋاب ─────────────────────────────────────────── \n class   ChatResponse ( BaseModel ):\n    id:            str \n    content:       str \n    model:         str \n    tokens_used:   int \n    created_at:    str \n\n # ── RAG سوئال ──────────────────────────────────────────── \n class   RAGRequest ( BaseModel ):\n    query:         str    =  Field (..., min_length= 1 )\n    collection:    str    =  \"default\" \n    top_k:         int    =  Field ( 5 , ge= 1 , le= 20 )\n    model:         ModelChoice  =  ModelChoice .GPT6_LUNA\n    with_sources:  bool  =  True \n\n class   RAGResponse ( BaseModel ):\n    answer:     str \n    sources:    List [ dict ]\n    tokens:     int \n\n # ── JWT Token ──────────────────────────────────────────── \n class   Token ( BaseModel ):\n    access_token:   str \n    token_type:     str  =  \"bearer\" \n    expires_in:     int \n\n class   TokenData ( BaseModel ):\n    user_id:    Optional [ str ] =  None \n    scopes:     List [ str ]     = []"
     },
     {
       "type": "heading",
@@ -8844,7 +8764,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   langchain_openai      import   ChatOpenAI \n from   langchain_anthropic   import   ChatAnthropic \n from   langchain_ollama     import   ChatOllama \n from   langchain_core.messages          import   HumanMessage ,  SystemMessage ,  AIMessage \n from   langchain_core.output_parsers    import   StrOutputParser \n from   app.models.schemas   import   ModelChoice ,  Message \n from   app.config           import   get_settings \n from   typing               import   AsyncGenerator \n\n settings  =  get_settings ()\n\n def   get_llm ( model :  ModelChoice ,  temperature :  float  =  0.7 ,  streaming :  bool  =  False ):\n     match   model :\n         case   ModelChoice .GPT4O |  ModelChoice .GPT4O_MINI:\n             return   ChatOpenAI (model= model .value, temperature= temperature , streaming= streaming )\n         case   ModelChoice .CLAUDE:\n             return   ChatAnthropic (model= model .value, temperature= temperature , streaming= streaming )\n         case   ModelChoice .OLLAMA:\n             return   ChatOllama (model= model .value, temperature= temperature )\n\n def   convert_messages ( messages :  list [ Message ]):\n     result  = []\n     for   m   in   messages :\n         match   m .role:\n             case   \"system\" :     result . append ( SystemMessage (content= m .content))\n             case   \"user\" :       result . append ( HumanMessage (content= m .content))\n             case   \"assistant\" :  result . append ( AIMessage (content= m .content))\n     return   result \n\n async def   stream_response ( messages ,  model ,  temperature ) ->  AsyncGenerator [ str ,  None ]:\n     llm       =  get_llm ( model ,  temperature , streaming= True )\n     lc_msgs   =  convert_messages ( messages )\n     async for   chunk   in   llm . astream ( lc_msgs ):\n         yield   chunk .content"
+      "text": "from   langchain_openai      import   ChatOpenAI \n from   langchain_anthropic   import   ChatAnthropic \n from   langchain_ollama     import   ChatOllama \n from   langchain_core.messages          import   HumanMessage ,  SystemMessage ,  AIMessage \n from   langchain_core.output_parsers    import   StrOutputParser \n from   app.models.schemas   import   ModelChoice ,  Message \n from   app.config           import   get_settings \n from   typing               import   AsyncGenerator \n\n settings  =  get_settings ()\n\n def   get_llm ( model :  ModelChoice ,  temperature :  float  =  0.7 ,  streaming :  bool  =  False ):\n     match   model :\n         case   ModelChoice .GPT6_SOL |  ModelChoice .GPT6_LUNA:\n             return   ChatOpenAI (model= model .value, temperature= temperature , streaming= streaming )\n         case   ModelChoice .CLAUDE:\n             return   ChatAnthropic (model= model .value, temperature= temperature , streaming= streaming )\n         case   ModelChoice .OLLAMA:\n             return   ChatOllama (model= model .value, temperature= temperature )\n\n def   convert_messages ( messages :  list [ Message ]):\n     result  = []\n     for   m   in   messages :\n         match   m .role:\n             case   \"system\" :     result . append ( SystemMessage (content= m .content))\n             case   \"user\" :       result . append ( HumanMessage (content= m .content))\n             case   \"assistant\" :  result . append ( AIMessage (content= m .content))\n     return   result \n\n async def   stream_response ( messages ,  model ,  temperature ) ->  AsyncGenerator [ str ,  None ]:\n     llm       =  get_llm ( model ,  temperature , streaming= True )\n     lc_msgs   =  convert_messages ( messages )\n     async for   chunk   in   llm . astream ( lc_msgs ):\n         yield   chunk .content"
     },
     {
       "type": "paragraph",
@@ -8865,7 +8785,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "تامغا-تامغا ئاقىملىق جاۋاپ — ChatGPT ئۇسلۇبى"
+      "text": "تامغا-تامغا ئاقىملىق جاۋاب — ChatGPT ئۇسلۇبى"
     },
     {
       "type": "paragraph",
@@ -8886,7 +8806,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ھۆججەت يوللاش، Vector DB، سوئال-جاۋاپ نۇقتىلىرى"
+      "text": "ھۆججەت يوللاش، Vector DB، سوئال-جاۋاب نۇقتىلىرى"
     },
     {
       "type": "paragraph",
@@ -8898,7 +8818,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   fastapi    import   APIRouter ,  UploadFile ,  File ,  Depends ,  HTTPException \n from   langchain_community.document_loaders   import   PyPDFLoader ,  TextLoader \n from   langchain.text_splitter               import   RecursiveCharacterTextSplitter \n from   langchain_openai                      import   OpenAIEmbeddings \n from   langchain_chroma                      import   Chroma \n from   langchain.chains                      import   create_retrieval_chain \n from   langchain.chains.combine_documents    import   create_stuff_documents_chain \n from   langchain_core.prompts                import   ChatPromptTemplate \n from   app.models.schemas    import   RAGRequest ,  RAGResponse \n from   app.services.llm_service   import   get_llm \n from   app.core.auth          import   get_current_user \n import   tempfile ,  os \n\n router      =  APIRouter ()\n embeddings  =  OpenAIEmbeddings (model= \"text-embedding-3-small\" )\n\n # ── ھۆججەت يوللاش ──────────────────────────────────────── \n @router.post ( \"/upload\" )\n async def   upload_document (\n     file :          UploadFile  =  File (...),\n     collection :    str         =  \"default\" ,\n     current_user :  dict        =  Depends ( get_current_user ),\n):\n     # ھۆججەت تۈرى تەكشۈرۈش \n     if not   file .filename. endswith (( \".pdf\" ,  \".txt\" ,  \".md\" )):\n         raise   HTTPException (status_code= 400 , detail= \"PDF، TXT، MD قوبۇل قىلىنىدۇ\" )\n\n     # ۋاقىتلىق ھۆججەت ساقلاش \n     with   tempfile . NamedTemporaryFile (delete= False , suffix= file .filename)  as   tmp :\n         tmp . write ( await   file . read ())\n         tmp_path  =  tmp .name\n\n     try :\n         # يوللاش ۋە بۆلۈش \n         loader    =  PyPDFLoader ( tmp_path )  if   file .filename. endswith ( \".pdf\" )  else   TextLoader ( tmp_path )\n         docs      =  loader . load ()\n         splitter  =  RecursiveCharacterTextSplitter (chunk_size= 512 , chunk_overlap= 64 )\n         chunks    =  splitter . split_documents ( docs )\n\n         # Vector DB غا قوشۇش \n         db  =  Chroma (collection_name= collection , embedding_function= embeddings , persist_directory= \"./chroma\" )\n         db . add_documents ( chunks )\n\n         return  { \"message\" :  f\"{len(chunks)} بۆلۈك قوشۇلدى\" ,  \"collection\" :  collection }\n     finally :\n         os . unlink ( tmp_path )\n\n # ── RAG سوئال ──────────────────────────────────────────── \n @router.post ( \"/query\" , response_model= RAGResponse )\n async def   rag_query (\n     request :       RAGRequest ,\n     current_user :  dict  =  Depends ( get_current_user ),\n):\n     db         =  Chroma (collection_name= request .collection, embedding_function= embeddings , persist_directory= \"./chroma\" )\n     retriever  =  db . as_retriever (search_kwargs={ \"k\" :  request .top_k})\n     llm        =  get_llm ( request .model)\n\n     qa_prompt  =  ChatPromptTemplate . from_messages ([\n        ( \"system\" ,  \"پەقەت بىرىلگەن مەزمۇنغا ئاساسلانغان جاۋاپ بەر:\\n{context}\" ),\n        ( \"human\" ,   \"{input}\" ),\n    ])\n\n     chain   =  create_retrieval_chain ( retriever ,  create_stuff_documents_chain ( llm ,  qa_prompt ))\n     result  =  await   chain . ainvoke ({ \"input\" :  request .query})\n\n     sources  = []\n     if   request .with_sources:\n         sources  = [{\n             \"content\" :  d .page_content[: 200 ],\n             \"source\" :   d .metadata. get ( \"source\" ,  \"نامەلۇم\" ),\n        }  for   d   in   result [ \"context\" ]]\n\n     return   RAGResponse (answer= result [ \"answer\" ], sources= sources , tokens= 0 )"
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   fastapi    import   APIRouter ,  UploadFile ,  File ,  Depends ,  HTTPException \n from   langchain_community.document_loaders   import   PyPDFLoader ,  TextLoader \n from   langchain_text_splitters               import   RecursiveCharacterTextSplitter \n from   langchain_openai                      import   OpenAIEmbeddings \n from   langchain_chroma                      import   Chroma \n from   langchain_classic.chains                      import   create_retrieval_chain \n from   langchain_classic.chains.combine_documents    import   create_stuff_documents_chain \n from   langchain_core.prompts                import   ChatPromptTemplate \n from   app.models.schemas    import   RAGRequest ,  RAGResponse \n from   app.services.llm_service   import   get_llm \n from   app.core.auth          import   get_current_user \n import   tempfile ,  os \n\n router      =  APIRouter ()\n embeddings  =  OpenAIEmbeddings (model= \"text-embedding-3-small\" )\n\n # ── ھۆججەت يوللاش ──────────────────────────────────────── \n @router.post ( \"/upload\" )\n async def   upload_document (\n     file :          UploadFile  =  File (...),\n     collection :    str         =  \"default\" ,\n     current_user :  dict        =  Depends ( get_current_user ),\n):\n     # ھۆججەت تۈرى تەكشۈرۈش \n     if not   file .filename. endswith (( \".pdf\" ,  \".txt\" ,  \".md\" )):\n         raise   HTTPException (status_code= 400 , detail= \"PDF، TXT، MD قوبۇل قىلىنىدۇ\" )\n\n     # ۋاقىتلىق ھۆججەت ساقلاش \n     with   tempfile . NamedTemporaryFile (delete= False , suffix= file .filename)  as   tmp :\n         tmp . write ( await   file . read ())\n         tmp_path  =  tmp .name\n\n     try :\n         # يوللاش ۋە بۆلۈش \n         loader    =  PyPDFLoader ( tmp_path )  if   file .filename. endswith ( \".pdf\" )  else   TextLoader ( tmp_path )\n         docs      =  loader . load ()\n         splitter  =  RecursiveCharacterTextSplitter (chunk_size= 512 , chunk_overlap= 64 )\n         chunks    =  splitter . split_documents ( docs )\n\n         # Vector DB غا قوشۇش \n         db  =  Chroma (collection_name= collection , embedding_function= embeddings , persist_directory= \"./chroma\" )\n         db . add_documents ( chunks )\n\n         return  { \"message\" :  f\"{len(chunks)} بۆلۈك قوشۇلدى\" ,  \"collection\" :  collection }\n     finally :\n         os . unlink ( tmp_path )\n\n # ── RAG سوئال ──────────────────────────────────────────── \n @router.post ( \"/query\" , response_model= RAGResponse )\n async def   rag_query (\n     request :       RAGRequest ,\n     current_user :  dict  =  Depends ( get_current_user ),\n):\n     db         =  Chroma (collection_name= request .collection, embedding_function= embeddings , persist_directory= \"./chroma\" )\n     retriever  =  db . as_retriever (search_kwargs={ \"k\" :  request .top_k})\n     llm        =  get_llm ( request .model)\n\n     qa_prompt  =  ChatPromptTemplate . from_messages ([\n        ( \"system\" ,  \"پەقەت بېرىلگەن مەزمۇنغا ئاساسلانغان جاۋاب بەر:\\n{context}\" ),\n        ( \"human\" ,   \"{input}\" ),\n    ])\n\n     chain   =  create_retrieval_chain ( retriever ,  create_stuff_documents_chain ( llm ,  qa_prompt ))\n     result  =  await   chain . ainvoke ({ \"input\" :  request .query})\n\n     sources  = []\n     if   request .with_sources:\n         sources  = [{\n             \"content\" :  d .page_content[: 200 ],\n             \"source\" :   d .metadata. get ( \"source\" ,  \"نامەلۇم\" ),\n        }  for   d   in   result [ \"context\" ]]\n\n     return   RAGResponse (answer= result [ \"answer\" ], sources= sources , tokens= 0 )"
     },
     {
       "type": "heading",
@@ -8907,7 +8827,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "قورال ئىشلىتىدىغان Agent — تور ئىزدەش، ھىسابلاش، ھۆججەت"
+      "text": "قورال ئىشلىتىدىغان Agent — تور ئىزدەش، ھېسابلاش، ھۆججەت"
     },
     {
       "type": "paragraph",
@@ -8919,7 +8839,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   fastapi             import   APIRouter ,  Depends \n from   pydantic            import   BaseModel \n from   langchain.agents    import   AgentExecutor ,  create_tool_calling_agent \n from   langchain.tools     import   tool \n from   langchain_community.tools   import   DuckDuckGoSearchRun \n from   langchain_core.prompts      import   ChatPromptTemplate ,  MessagesPlaceholder \n from   app.services.llm_service    import   get_llm \n from   app.models.schemas          import   ModelChoice \n from   app.core.auth               import   get_current_user \n\n router  =  APIRouter ()\n\n class   AgentRequest ( BaseModel ):\n    task:   str \n    model:  ModelChoice  =  ModelChoice .GPT4O_MINI\n\n # ── قوراللار تارىفى ────────────────────────────────────── \n @tool \n def   calculate ( expression :  str ) ->  str :\n     \"\"\"ماتېماتىكىلىق ئىپادىنى ھىسابلا. مىسال: 2+2, sqrt(16)\"\"\" \n     import   math \n     try :\n         return   str ( eval ( expression , { \"__builtins__\" : {}},  vars ( math )))\n     except   Exception   as   e :\n         return   f\"خاتالىق: {e}\" \n\n tools  = [ DuckDuckGoSearchRun (),  calculate ]\n\n @router.post ( \"/run\" )\n async def   run_agent (\n     request :       AgentRequest ,\n     current_user :  dict  =  Depends ( get_current_user ),\n):\n     llm     =  get_llm ( request .model)\n     prompt  =  ChatPromptTemplate . from_messages ([\n        ( \"system\" ,  \"سەن ئۇيغۇرچە ياردەمچىسەن. قورالدىن ئىشلىت.\" ),\n        ( \"human\" ,   \"{input}\" ),\n         MessagesPlaceholder ( \"agent_scratchpad\" ),\n    ])\n\n     agent     =  create_tool_calling_agent ( llm ,  tools ,  prompt )\n     executor  =  AgentExecutor ( agent = agent ,  tools = tools , max_iterations= 5 )\n\n     result  =  await   executor . ainvoke ({ \"input\" :  request .task})\n     return  { \"output\" :  result [ \"output\" ]}"
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   fastapi             import   APIRouter ,  Depends \n from   pydantic            import   BaseModel \n from   langchain_classic.agents    import   AgentExecutor ,  create_tool_calling_agent \n from   langchain.tools     import   tool \n from   langchain_community.tools   import   DuckDuckGoSearchRun \n from   langchain_core.prompts      import   ChatPromptTemplate ,  MessagesPlaceholder \n from   app.services.llm_service    import   get_llm \n from   app.models.schemas          import   ModelChoice \n from   app.core.auth               import   get_current_user \n\n router  =  APIRouter ()\n\n class   AgentRequest ( BaseModel ):\n    task:   str \n    model:  ModelChoice  =  ModelChoice .GPT6_LUNA\n\n # ── قوراللار تارىفى ────────────────────────────────────── \n @tool \n def   calculate ( expression :  str ) ->  str :\n     \"\"\"ماتېماتىكىلىق ئىپادىنى ھېسابلا. مىسال: 2+2, sqrt(16)\"\"\" \n     import   math \n     try :\n         return   str ( eval ( expression , { \"__builtins__\" : {}},  vars ( math )))\n     except   Exception   as   e :\n         return   f\"خاتالىق: {e}\" \n\n tools  = [ DuckDuckGoSearchRun (),  calculate ]\n\n @router.post ( \"/run\" )\n async def   run_agent (\n     request :       AgentRequest ,\n     current_user :  dict  =  Depends ( get_current_user ),\n):\n     llm     =  get_llm ( request .model)\n     prompt  =  ChatPromptTemplate . from_messages ([\n        ( \"system\" ,  \"سەن ئۇيغۇرچە ياردەمچىسەن. قورالدىن ئىشلىت.\" ),\n        ( \"human\" ,   \"{input}\" ),\n         MessagesPlaceholder ( \"agent_scratchpad\" ),\n    ])\n\n     agent     =  create_tool_calling_agent ( llm ,  tools ,  prompt )\n     executor  =  AgentExecutor ( agent = agent ,  tools = tools , max_iterations= 5 )\n\n     result  =  await   executor . ainvoke ({ \"input\" :  request .task})\n     return  { \"output\" :  result [ \"output\" ]}"
     },
     {
       "type": "heading",
@@ -8940,7 +8860,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from   fastapi             import   APIRouter ,  WebSocket ,  WebSocketDisconnect \n from   langchain_openai    import   ChatOpenAI \n from   langchain_core.messages   import   HumanMessage ,  SystemMessage \n import   json \n\n router  =  APIRouter ()\n\n # بارلىق باغلانغان ئىشلەتكۈچىلەرنى ساقلاش \n connections :  dict [ str ,  WebSocket ] = {}\n\n @router.websocket ( \"/ws/{session_id}\" )\n async def   websocket_chat ( websocket :  WebSocket ,  session_id :  str ):\n     await   websocket . accept ()\n     connections [ session_id ] =  websocket \n\n     llm       =  ChatOpenAI (model= \"gpt-4o-mini\" , streaming= True )\n     history   = [ SystemMessage (content= \"سەن ئۇيغۇرچە ياردەمچىسەن.\" )]\n\n     try :\n         while   True :\n             # ئىشلەتكۈچىدىن سوئال قوبۇل قىلىش \n             data     =  await   websocket . receive_text ()\n             payload  =  json . loads ( data )\n             history . append ( HumanMessage (content= payload [ \"message\" ]))\n\n             # ئاقىملىق جاۋاپ يوللاش \n             full_response  =  \"\" \n             async for   chunk   in   llm . astream ( history ):\n                 if   chunk .content:\n                     full_response  +=  chunk .content\n                     await   websocket . send_json ({\n                         \"type\" :     \"chunk\" ,\n                         \"content\" :  chunk .content\n                    })\n\n             # تاماملاندى \n             await   websocket . send_json ({ \"type\" :  \"done\" ,  \"content\" :  \"\" })\n             history . append ( AIMessage (content= full_response ))\n\n     except   WebSocketDisconnect :\n         connections . pop ( session_id ,  None )"
+      "text": "from   fastapi             import   APIRouter ,  WebSocket ,  WebSocketDisconnect \n from   langchain_openai    import   ChatOpenAI \n from   langchain_core.messages   import   HumanMessage ,  SystemMessage \n import   json \n\n router  =  APIRouter ()\n\n # بارلىق باغلانغان ئىشلەتكۈچىلەرنى ساقلاش \n connections :  dict [ str ,  WebSocket ] = {}\n\n @router.websocket ( \"/ws/{session_id}\" )\n async def   websocket_chat ( websocket :  WebSocket ,  session_id :  str ):\n     await   websocket . accept ()\n     connections [ session_id ] =  websocket \n\n     llm       =  ChatOpenAI (model= \"gpt-6-luna\" , streaming= True )\n     history   = [ SystemMessage (content= \"سەن ئۇيغۇرچە ياردەمچىسەن.\" )]\n\n     try :\n         while   True :\n             # ئىشلەتكۈچىدىن سوئال قوبۇل قىلىش \n             data     =  await   websocket . receive_text ()\n             payload  =  json . loads ( data )\n             history . append ( HumanMessage (content= payload [ \"message\" ]))\n\n             # ئاقىملىق جاۋاب يوللاش \n             full_response  =  \"\" \n             async for   chunk   in   llm . astream ( history ):\n                 if   chunk .content:\n                     full_response  +=  chunk .content\n                     await   websocket . send_json ({\n                         \"type\" :     \"chunk\" ,\n                         \"content\" :  chunk .content\n                    })\n\n             # تاماملاندى \n             await   websocket . send_json ({ \"type\" :  \"done\" ,  \"content\" :  \"\" })\n             history . append ( AIMessage (content= full_response ))\n\n     except   WebSocketDisconnect :\n         connections . pop ( session_id ,  None )"
     },
     {
       "type": "heading",
@@ -8973,7 +8893,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "version :  '3.9' \n\n services :\n   api :\n     build : .\n     ports : [ \"8000:8000\" ]\n     environment :\n      -  OPENAI_API_KEY =${OPENAI_API_KEY}\n      -  ANTHROPIC_API_KEY =${ANTHROPIC_API_KEY}\n      -  SECRET_KEY =${SECRET_KEY}\n      -  REDIS_URL =redis://redis: 6379 \n     depends_on : [redis]\n     volumes :\n      -  ./chroma_db :/app/chroma_db\n     restart : unless-stopped\n\n   redis :\n     image : redis: 7-alpine \n     volumes : [redis_data:/data]\n     restart : unless-stopped\n\n   nginx :\n     image : nginx:alpine\n     ports : [ \"80:80\" ,  \"443:443\" ]\n     volumes :\n      - ./nginx.conf:/etc/nginx/nginx.conf\n      - ./certs:/etc/ssl/certs\n     depends_on : [api]\n\n volumes : {redis_data:}"
+      "text": " services :\n   api :\n     build : .\n     ports : [ \"8000:8000\" ]\n     environment :\n      -  OPENAI_API_KEY =${OPENAI_API_KEY}\n      -  ANTHROPIC_API_KEY =${ANTHROPIC_API_KEY}\n      -  SECRET_KEY =${SECRET_KEY}\n      -  REDIS_URL =redis://redis: 6379 \n     depends_on : [redis]\n     volumes :\n      -  ./chroma_db :/app/chroma_db\n     restart : unless-stopped\n\n   redis :\n     image : redis: 7-alpine \n     volumes : [redis_data:/data]\n     restart : unless-stopped\n\n   nginx :\n     image : nginx:alpine\n     ports : [ \"80:80\" ,  \"443:443\" ]\n     volumes :\n      - ./nginx.conf:/etc/nginx/nginx.conf\n      - ./certs:/etc/ssl/certs\n     depends_on : [api]\n\n volumes : {redis_data:}"
     },
     {
       "type": "heading",
@@ -8992,19 +8912,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "/api/v1/auth/token",
           "POST",
-          "JWT token ئالىش",
+          "JWT token ئېلىش",
           "ئاچىق"
         ],
         [
           "/api/v1/chat/completions",
           "POST",
-          "LLM جاۋاپ ئالىش",
+          "LLM جاۋاب ئېلىش",
           "JWT"
         ],
         [
           "/api/v1/stream/chat",
           "POST",
-          "ئاقىملىق SSE جاۋاپ",
+          "ئاقىملىق SSE جاۋاب",
           "JWT"
         ],
         [
@@ -9016,7 +8936,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "/api/v1/rag/query",
           "POST",
-          "RAG سوئال-جاۋاپ",
+          "RAG سوئال-جاۋاب",
           "JWT"
         ],
         [
@@ -9046,16 +8966,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       ]
     },
     {
-      "type": "paragraph",
-      "text": "// FastAPI_LangChain_API v1.0 | Author: سۈنئىي ئىدراك | idirak.com | 2026-2026"
+      "type": "link",
+      "text": "FastAPI رەسمىي ھۆججىتى",
+      "href": "https://fastapi.tiangolo.com/"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن FastAPI + LangChain Production API يىلنامىسى"
+      "type": "link",
+      "text": "LangChain v1 كۆچۈش قوللانمىسى (langchain-classic)",
+      "href": "https://docs.langchain.com/oss/python/migrate/langchain-v1"
     },
     {
-      "type": "paragraph",
-      "text": "Setup · Pydantic · Auth+JWT · LangChain · Streaming · RAG · Agent · WebSocket · Docker"
+      "type": "link",
+      "text": "LangChain — ئۇيغۇرچە قوللانما",
+      "href": "/articles/langchain"
+    },
+    {
+      "type": "link",
+      "text": "Ollama — يەرلىك LLM",
+      "href": "/articles/ollama-local-llm"
     }
   ],
   "hosting-platforms": [
