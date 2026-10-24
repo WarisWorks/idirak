@@ -54,7 +54,9 @@
       "بىلمەيمەن",
       "مودېل خاتالىقى",
       "سۈنئىي ئىدراك"
-    ]
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "context-window",
@@ -111,7 +113,9 @@
       "o1",
       "DeepSeek-R1",
       "سۈنئىي ئىدراك"
-    ]
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "putuk-uyghur-workspace",
@@ -838,7 +842,9 @@
     "icon": "cpu",
     "logo": "/icons/anthropic.svg",
     "date": "2026-04",
-    "image": "/articles/images/mcp-model-context-protocol-art.webp"
+    "image": "/articles/images/mcp-model-context-protocol-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "google-gemini",
@@ -897,7 +903,9 @@
     },
     "icon": "shield",
     "date": "2026-04",
-    "image": "/articles/images/ai-safety-alignment-art.webp"
+    "image": "/articles/images/ai-safety-alignment-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "perplexity-ai",
@@ -1008,17 +1016,19 @@
     },
     "icon": "cpu",
     "date": "2026-06",
-    "image": "/articles/images/object-detection-art.webp"
+    "image": "/articles/images/object-detection-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "detection-models-yolo",
     "title": {
-      "uy": "Detection Models — YOLO، R-CNN، SSD",
-      "en": "Detection Models — YOLO, R-CNN, SSD Guide"
+      "uy": "Detection مودېللىرى — YOLO26، R-CNN، DETR سېلىشتۇرمىسى",
+      "en": "Detection Models — YOLO26, R-CNN, DETR Compared"
     },
     "description": {
-      "uy": "YOLO (v5، v8، v11)، Faster R-CNN، SSD، RetinaNet ۋە DETR مودېللىرىنىڭ سېلىشتۇرمىسى ۋە تاللاش قوللانمىسى",
-      "en": "Comparison and selection guide for YOLO (v5, v8, v11), Faster R-CNN, SSD, RetinaNet, and DETR detection models"
+      "uy": "YOLO26، YOLO11، Faster R-CNN، RetinaNet ۋە DETR نىڭ رەسمىي سانلار بىلەن سېلىشتۇرمىسى ۋە تاللاش قوللانمىسى.",
+      "en": "YOLO26, YOLO11, Faster R-CNN, RetinaNet and DETR compared with official numbers, plus how to choose."
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -1026,7 +1036,9 @@
     },
     "icon": "brain",
     "date": "2026-06",
-    "image": "/articles/images/detection-models-yolo-art.webp"
+    "image": "/articles/images/detection-models-yolo-art.webp",
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-24"
   },
   {
     "id": "uyghur-ai-glossary",
