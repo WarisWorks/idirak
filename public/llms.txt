@@ -276,7 +276,7 @@
 - [AI Search Engines — The New Era](https://www.idirak.com/articles/ai-search-engines): Comparing Perplexity, Google AI Overviews and AI Mode, Bing Copilot Search, and ChatGPT search. October 2026
 - [VPN — Virtual Private Network Complete Guide](https://www.idirak.com/articles/vpn-virtual-private-network): Complete Uyghur guide to VPN - what it is, how it works, types, usage, security and privacy
 - [Object Detection — Complete Guide](https://www.idirak.com/articles/object-detection): Complete Uyghur guide to object detection fundamentals — bounding boxes, IoU, anchors, NMS, and mAP
-- [Detection Models — YOLO, R-CNN, SSD Guide](https://www.idirak.com/articles/detection-models-yolo): Comparison and selection guide for YOLO (v5, v8, v11), Faster R-CNN, SSD, RetinaNet, and DETR detection models
+- [Detection Models — YOLO26, R-CNN, DETR Compared](https://www.idirak.com/articles/detection-models-yolo): YOLO26, YOLO11, Faster R-CNN, RetinaNet and DETR compared with official numbers, plus how to choose.
 - [Uyghur AI Terminology Glossary](https://www.idirak.com/articles/uyghur-ai-glossary): 70+ AI terms with their English form, recommended Uyghur equivalent and a plain explanation
 - [Speech AI — Complete Guide to ASR and TTS](https://www.idirak.com/articles/speech-ai-asr-tts): How speech recognition and speech synthesis work, why Uyghur is hard, and how to improve results
 - [OCR and Text Recognition — The Arabic-Script Challenge](https://www.idirak.com/articles/ocr-text-recognition): How OCR works, why Uyghur Arabic script is hard to recognise, and how to get cleaner scans

@@ -13550,7 +13550,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "MCP دىن بۇرۇن ھەر بىر AI ئىلتىماسى ھەر بىر سىرتقى سىستېما ئۈچۈن ئايرىم integration يېزىشقا مەجبۇر ئىدى — بۇ «N×M مەسىلىسى» دەپ ئاتىلاتتى: N دانە AI ئىلتىماسى بىلەن M دانە قورالنى ئۇلاش ئۈچۈن N×M دانە كود يېزىش كېرەك بولاتتى. Anthropic بۇ مەسىلىنى ھەل قىلىش ئۈچۈن 2024-يىلى نويابىردا MCP نى ئوچۇق مەنبە ئۆلچەم سۈپىتىدە ئېلان قىلدى. ئارىدىن بىر يىل ئۆتمەيلا OpenAI، Google ۋە Microsoft قاتارلىق رەقىبلەرمۇ بۇ ئۆلچەمنى قوبۇل قىلىپ، MCP پۈتۈن سانائەتنىڭ ئورتاق تىلىغا ئايلاندى."
+      "text": "MCP دىن بۇرۇن ھەر بىر AI ئەپى ھەر بىر سىرتقى سىستېما ئۈچۈن ئايرىم integration يېزىشقا مەجبۇر ئىدى — بۇ «N×M مەسىلىسى» دەپ ئاتىلاتتى: N دانە AI ئەپى بىلەن M دانە قورالنى ئۇلاش ئۈچۈن N×M دانە كود يېزىش كېرەك بولاتتى. Anthropic بۇ مەسىلىنى ھەل قىلىش ئۈچۈن 2024-يىلى نويابىردا MCP نى ئوچۇق مەنبە ئۆلچەم سۈپىتىدە ئېلان قىلدى. ئارىدىن بىر يىل ئۆتمەيلا OpenAI، Google ۋە Microsoft قاتارلىق رەقىبلەرمۇ بۇ ئۆلچەمنى قوبۇل قىلىپ، MCP پۈتۈن سانائەتنىڭ ئورتاق تىلىغا ئايلاندى."
     },
     {
       "type": "heading",
@@ -13577,7 +13577,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Sam Altman ئېلان قىلىپ، OpenAI نىڭ Agents SDK ۋە ChatGPT desktop ئىلتىماسىغا MCP قوللىشى قوشۇلىدىغانلىقىنى بىلدۈردى. ئەڭ چوڭ رەقىبنىڭ قوبۇل قىلىشى MCP نىڭ ھەقىقىي سانائەت ئۆلچىمىگە ئايلىنىشىدىكى بۇرۇلۇش نۇقتىسى بولدى."
+      "text": "Sam Altman ئېلان قىلىپ، OpenAI نىڭ Agents SDK ۋە ChatGPT desktop ئەپىگە MCP قوللىشى قوشۇلىدىغانلىقىنى بىلدۈردى. ئەڭ چوڭ رەقىبنىڭ قوبۇل قىلىشى MCP نىڭ ھەقىقىي سانائەت ئۆلچىمىگە ئايلىنىشىدىكى بۇرۇلۇش نۇقتىسى بولدى."
     },
     {
       "type": "heading",
@@ -13626,6 +13626,15 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
+      "text": "2026-07-28 spec — stateless MCP",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 7-ئاينىڭ 28-كۈنىدىكى spec نەشرىدە MCP stateless قىلىندى: initialize قول ئېلىشىش باسقۇچى ۋە Streamable HTTP دىكى Mcp-Session-Id ئېلىپ تاشلاندى؛ ھەر بىر تەلەپ ئۆزىنىڭ protocol نەشرى ۋە client ئىقتىدارلىرىنى _meta دا ئېلىپ ماڭىدۇ. Server لار نەشرى ۋە ئىقتىدارلىرىنى server/discover ئارقىلىق ئېلان قىلىدۇ."
+    },
+    {
+      "type": "heading",
       "text": "بۈگۈن — سانائەتنىڭ ئورتاق تىلى",
       "level": 2
     },
@@ -13653,7 +13662,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Claude Desktop، IDE، ياكى باشقا AI ئىلتىماسى. Host بولسا MCP client نى باشقۇرىدۇ ۋە ئىشلەتكۈچىگە كۆرۈنىدۇ."
+      "text": "Claude Desktop، IDE، ياكى باشقا AI ئەپى. Host بولسا MCP client نى باشقۇرىدۇ ۋە ئىشلەتكۈچىگە كۆرۈنىدۇ."
     },
     {
       "type": "heading",
@@ -13699,7 +13708,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Transport",
           "ئالاقە قەۋىتى",
-          "stdio، HTTP+SSE"
+          "stdio، Streamable HTTP"
         ]
       ]
     },
@@ -13804,11 +13813,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئىلتىماس كونترولىدىكى context سانلىق مەلۇماتلىرى"
+      "text": "ئەپ كونترولىدىكى context سانلىق مەلۇماتلىرى"
     },
     {
       "type": "paragraph",
-      "text": "Resources بولسا سانلىق مەلۇمات تەمىنلەيدىغان بۆلەك. Tools دىن پەرقى شۇكى، resources نى ئىشلەتكۈچى ياكى ئىلتىماس تاللايدۇ، LLM ئەمەس. URI ئارقىلىق ئېنىقلىنىدۇ."
+      "text": "Resources بولسا سانلىق مەلۇمات تەمىنلەيدىغان بۆلەك. Tools دىن پەرقى شۇكى، resources نى ئىشلەتكۈچى ياكى ئەپ تاللايدۇ، LLM ئەمەس. URI ئارقىلىق ئېنىقلىنىدۇ."
     },
     {
       "type": "paragraph",
@@ -13820,7 +13829,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from  mcp.server.fastmcp  import  FastMCP\n\nmcp = FastMCP( \"File Server\" )\n\n @mcp.resource(\"file://{path}\") \n def   read_file (path:  str ) ->  str :\n     \"\"\"يەرلىك ھۆججەتنى ئوقۇش\"\"\" \n     with   open (path,  \"r\" )  as  f:\n         return  f. read ()\n\n @mcp.resource(\"config://app\") \n def   get_config () ->  str :\n     \"\"\"ئىلتىماس تەڭشەكلىرى\"\"\" \n     return  json. dumps ({\n         \"version\" :  \"1.0\" ,\n         \"debug\" :  False ,\n         \"max_tokens\" :  4096 \n    })\n\n @mcp.resource(\"db://users/{user_id}\") \n def   get_user (user_id:  str ) ->  str :\n     \"\"\"ئىشلەتكۈچى مەلۇماتى\"\"\" \n    user =  fetch_user (user_id)\n     return  json. dumps (user)"
+      "text": "from  mcp.server.fastmcp  import  FastMCP\n\nmcp = FastMCP( \"File Server\" )\n\n @mcp.resource(\"file://{path}\") \n def   read_file (path:  str ) ->  str :\n     \"\"\"يەرلىك ھۆججەتنى ئوقۇش\"\"\" \n     with   open (path,  \"r\" )  as  f:\n         return  f. read ()\n\n @mcp.resource(\"config://app\") \n def   get_config () ->  str :\n     \"\"\"ئەپ تەڭشەكلىرى\"\"\" \n     return  json. dumps ({\n         \"version\" :  \"1.0\" ,\n         \"debug\" :  False ,\n         \"max_tokens\" :  4096 \n    })\n\n @mcp.resource(\"db://users/{user_id}\") \n def   get_user (user_id:  str ) ->  str :\n     \"\"\"ئىشلەتكۈچى مەلۇماتى\"\"\" \n    user =  fetch_user (user_id)\n     return  json. dumps (user)"
     },
     {
       "type": "table",
@@ -14201,7 +14210,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Tool use بولسا مودېلنىڭ function چاقىرىش ئىقتىدارى؛ MCP بولسا شۇ قوراللارنى تەمىنلەش، بايقاش ۋە ئۇلاشنىڭ ئۆلچەملىك پروتوكولى. MCP بولمىسا ھەر قورالنى ھەر ئىلتىماسقا قولدا ئۇلاشقا توغرا كېلىدۇ."
+      "text": "Tool use بولسا مودېلنىڭ function چاقىرىش ئىقتىدارى؛ MCP بولسا شۇ قوراللارنى تەمىنلەش، بايقاش ۋە ئۇلاشنىڭ ئۆلچەملىك پروتوكولى. MCP بولمىسا ھەر قورالنى ھەر ئەپكە قولدا ئۇلاشقا توغرا كېلىدۇ."
     },
     {
       "type": "heading",
@@ -14253,16 +14262,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "خۇلاسە: MCP، AI مودېللىرىنى سىرتقى دۇنياغا ئۇلاشنىڭ «USB-C» سى. 2024-يىلى Anthropic تەرىپىدىن ئېلان قىلىنىپ، بىر يىل ئىچىدە پۈتۈن سانائەتنىڭ ئورتاق ئۆلچىمىگە ئايلاندى. بىر قېتىم ئۆگىنىۋالسىڭىز — Claude، ChatGPT، Cursor قاتارلىق ھەممە قورالدا ئىشلىتەلەيسىز."
     },
     {
-      "type": "paragraph",
-      "text": "// MCP_Guide v2.0 | idirak.com | 2026"
+      "type": "link",
+      "text": "MCP رەسمىي spec (ئەڭ يېڭى نەشرى)",
+      "href": "https://modelcontextprotocol.io/specification/latest"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن MCP ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "Anthropic — MCP ئېلانى (2024-يىلى نويابىر)",
+      "href": "https://www.anthropic.com/news/model-context-protocol"
     },
     {
-      "type": "paragraph",
-      "text": "History · Host · Client · Server · Tools · Resources · Prompts"
+      "type": "link",
+      "text": "Vibe Coding قوللانمىسى",
+      "href": "/articles/vibe-coding"
     }
   ],
   "google-gemini": [
@@ -15941,7 +15953,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Claude، GPT-4 قاتارلىق alignment تەربىيەسى كۆرگەن مودېللارنى تاللاڭ."
+      "text": "Claude، ChatGPT، Gemini قاتارلىق alignment تەربىيەسى كۆرگەن، بىخەتەرلىك دوكلاتى (system card) ئاشكارا ئېلان قىلىنىدىغان مودېللارنى تاللاڭ."
     },
     {
       "type": "heading",
@@ -15975,16 +15987,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "خۇلاسە: AI بىخەتەرلىكى پەقەت «زىيانلىق سوئاللارنى توسۇش» ئەمەس. ئۇ AI سىستېمىلىرىنىڭ پايدىلىق، راستچىل، ئەخلاقىي بولۇشى ۋە ئىنسان كونترولىدا قېلىشىنى كاپالەتلەش. بۇ ساھەدە يەنە نۇرغۇن ئىشلار قىلىشقا تېگىشلىك."
     },
     {
-      "type": "paragraph",
-      "text": "// AI_Safety_Guide v1.0 | idirak.com | 2026"
+      "type": "link",
+      "text": "Anthropic — Constitutional AI (ماقالە)",
+      "href": "https://arxiv.org/abs/2212.08073"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن AI بىخەتەرلىك ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "OpenAI — InstructGPT / RLHF (ماقالە)",
+      "href": "https://arxiv.org/abs/2203.02155"
     },
     {
-      "type": "paragraph",
-      "text": "Alignment · RLHF · Constitutional AI · Guardrails · Safety"
+      "type": "link",
+      "text": "AI ئويدۇرما جاۋاب",
+      "href": "/articles/ai-hallucinations"
     }
   ],
   "perplexity-ai": [
@@ -17645,7 +17660,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "mAP (mean Average Precision) — ھەر class ئۈچۈن precision-recall egri sizigi astidiki maydanni (AP) ھېسابلاپ، بارلىق class لارنىڭ ئوتتۇرىچە قىممىتىنى ئالىدۇ. mAP@0.5 دىگەن IoU threshold 0.5 دىكى ئۆلچەم، mAP@0.5:0.95 دىگەن بىرنەچچە IoU threshold نىڭ ئوتتۇرىچىسى (COCO ئۆلچىمى)."
+      "text": "mAP (mean Average Precision) — ھەر class ئۈچۈن precision-recall egri sizigi astidiki maydanni (AP) ھېسابلاپ، بارلىق class لارنىڭ ئوتتۇرىچە قىممىتىنى ئالىدۇ. mAP@0.5 دېگەن IoU threshold 0.5 دىكى ئۆلچەم، mAP@0.5:0.95 دېگەن بىرنەچچە IoU threshold نىڭ ئوتتۇرىچىسى (COCO ئۆلچىمى)."
     },
     {
       "type": "heading",
@@ -17760,19 +17775,17 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Object Detection = \"نەدە\" + \"نېمە\". Bounding box، confidence ۋە class label ئۇچىسى يۈرۈشلۈك بولسا، نەتىجىنى production غا تۇتاش ئىشلىتىش مۇمكىن. كېيىنكى مەزمۇندا YOLO، Faster R-CNN، SSD قاتارلىق ئاللىقاچان مەشهۇر model لارنى تەپسىلىي سېلىشتۇرىمىز."
+      "text": "Object Detection = \"نەدە\" + \"نېمە\". Bounding box، confidence ۋە class label ئۇچىسى يۈرۈشلۈك بولسا، نەتىجىنى production غا تۇتاش ئىشلىتىش مۇمكىن. كېيىنكى مەزمۇندا YOLO26، YOLO11، Faster R-CNN، SSD قاتارلىق ئاللىقاچان مەشھۇر model لارنى تەپسىلىي سېلىشتۇرىمىز."
     },
     {
-      "type": "paragraph",
-      "text": "// ObjectDetection_Guide v1.0 | idirak.com | 2026"
+      "type": "link",
+      "text": "Detection Models — YOLO، R-CNN، SSD سېلىشتۇرمىسى",
+      "href": "/articles/detection-models-yolo"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Object Detection ئۇيغۇرچە قوللانمىسى"
-    },
-    {
-      "type": "paragraph",
-      "text": "Bounding Box · IoU · Anchor · NMS · mAP"
+      "type": "link",
+      "text": "Ultralytics — Object Detection ۋەزىپىسى (رەسمىي)",
+      "href": "https://docs.ultralytics.com/tasks/detect/"
     }
   ],
   "detection-models-yolo": [
@@ -17792,7 +17805,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Object detection ئۇقۇمىنى بىلگەندىن كېيىن سوئال شۇ: قايسى model نى ئىشلىتىمىز؟ بۇ بەتتە YOLO ئائىلىسى (v5، v8، v11)، Faster R-CNN، SSD، RetinaNet ۋە يېڭى DETR قاتارلىق ئەڭ مەشهۇر detection model لارنىڭ مىيخانىزمى، ئارتۇقچىلىقى ۋە قايسى ئەھۋالدا قايسىسىنى تاللاش كېرەكلىكىنى سېلىشتۇردۇق."
+      "text": "Object detection ئۇقۇمىنى بىلگەندىن كېيىن سوئال شۇ: قايسى model نى ئىشلىتىمىز؟ بۇ بەتتە YOLO ئائىلىسى (v5، v8، YOLO11، YOLO26)، Faster R-CNN، SSD، RetinaNet، DETR ۋە RT-DETR قاتارلىق مەشھۇر detection model لارنىڭ مېخانىزمى، ئارتۇقچىلىقى ۋە قايسى ئەھۋالدا قايسىسىنى تاللاش كېرەكلىكىنى سېلىشتۇردۇق. سانلار Ultralytics نىڭ رەسمىي ھۆججىتىدىن (2026-يىلى ئۆكتەبىر) ئېلىندى."
     },
     {
       "type": "paragraph",
@@ -17809,7 +17822,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "two-stage، yuqori mAP، sekinroq"
+      "text": "two-stage، ئېنىق، ئەمما ئاستىراق"
     },
     {
       "type": "paragraph",
@@ -17830,7 +17843,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Detection model لار ئاساسلىقى ئىككى يۇلغا بۇلىنىدۇ: one-stage (YOLO، SSD، RetinaNet — تېز، بىر قانال) ۋە two-stage (R-CNN ئائىلىسى — ئالدى region تەكلىپ قىلىپ، ئاندىن classify قىلىدۇ، ئەسلىدە ئاستا ئەمما ئېنىق). يېقىنقى يىللاردا transformer-based (DETR) يۈرۈشى ئوتتۇرىغا چىقتى."
+      "text": "Detection model لار ئاساسلىقى ئىككى يولغا بۆلۈنىدۇ: one-stage (YOLO، SSD، RetinaNet — تېز، بىر قېتىمدا) ۋە two-stage (R-CNN ئائىلىسى — ئالدى بىلەن region تەكلىپ قىلىپ، ئاندىن classify قىلىدۇ؛ ئاستىراق ئەمما ئېنىق). يېقىنقى يىللاردا transformer-based (DETR، RT-DETR) يولى ئوتتۇرىغا چىقتى؛ YOLO26 مۇ NMS سىز end-to-end چىقىرىشنى قوللايدۇ."
     },
     {
       "type": "table",
@@ -17842,7 +17855,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "ئاساسلىق ئالاھىدىلىك"
         ],
         [
-          "YOLO (v1→v11)",
+          "YOLO (v1 → YOLO26)",
           "One-stage",
           "2016 — ھازىر",
           "Real-time، single forward pass"
@@ -17870,6 +17883,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "Transformer",
           "2020",
           "Anchor-free، set prediction"
+        ],
+        [
+          "RT-DETR",
+          "Transformer (real-time)",
+          "2023",
+          "NMS سىز، real-time"
         ]
       ]
     },
@@ -17904,7 +17923,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "v1 دىن v11 غىچە — نېمە ئۆزگەرگەن؟"
+      "text": "v1 دىن YOLO26 غىچە — نېمە ئۆزگەرگەن؟"
     },
     {
       "type": "table",
@@ -17913,37 +17932,43 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "نەشرى",
           "يىلى",
           "مۇھىم يېڭىلىق",
-          "تەخمىنى mAP (COCO)"
+          "COCO mAP (رەسمىي)"
         ],
         [
           "YOLOv1",
           "2016",
           "Grid-based single-shot ئۈلگۈ",
-          "~63%"
+          "63.4 (PASCAL VOC، COCO ئەمەس)"
         ],
         [
           "YOLOv3",
           "2018",
           "Multi-scale prediction، Darknet-53",
-          "~57% (mAP@.5)"
+          "57.9 (mAP@.5)"
         ],
         [
           "YOLOv5",
           "2020",
           "PyTorch-native، ئاسان training/export",
-          "~50% (mAP@.5:.95)"
+          "50.7 (v5x، mAP@.5:.95)"
         ],
         [
           "YOLOv8",
           "2023",
           "Anchor-free head، C2f backbone",
-          "~53%+"
+          "37.3 (n) — 53.9 (x)"
         ],
         [
-          "YOLOv11",
-          "2024",
-          "Yengilashgan backbone، تېخىمۇ يۈرۈش/تېز",
-          "~54%+"
+          "YOLO11",
+          "2024-يىلى سېنتەبىر",
+          "يېنىكلەشتۈرۈلگەن backbone، كۆپ ۋەزىپە",
+          "39.5 (n) — 54.7 (x)"
+        ],
+        [
+          "YOLO26",
+          "2026-يىلى يانۋار",
+          "NMS سىز end-to-end، edge ئۈچۈن ئەلالاشتۇرۇلغان، 7 ۋەزىپە",
+          "40.9 (n) — 57.5 (x)"
         ]
       ]
     },
@@ -17957,11 +17982,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "from  ultralytics  import  YOLO\n\nmodel =  YOLO ( \"yolo11n.pt\" )\nresults = model. predict ( \"street.jpg\" , conf= 0.25 , iou= 0.45 )\n\n for  box  in  results[ 0 ].boxes:\n     print (box.xyxy, box.conf, box.cls)"
+      "text": "from  ultralytics  import  YOLO\n\nmodel =  YOLO ( \"yolo26n.pt\" )\nresults = model. predict ( \"street.jpg\" , conf= 0.25 , iou= 0.45 )\n\n for  box  in  results[ 0 ].boxes:\n     print (box.xyxy, box.conf, box.cls)"
     },
     {
       "type": "paragraph",
-      "text": "YOLO نىڭ ئاتى — \"You Only Look Once\" — رەسىمنى بىرلا قېتىم CNN دىن ئۆتكۈزۈپ، ھەممە box+class نى بىراقلا چىقىرىدىغان ئىدىيىدىن كەلگەن. شۇ سەبەبتىن real-time detection ئۈچۈن ئەڭ كۆپ تاللىنىدىغان model ئائىلىسى."
+      "text": "YOLO نىڭ ئاتى — \"You Only Look Once\" — رەسىمنى بىرلا قېتىم CNN دىن ئۆتكۈزۈپ، ھەممە box+class نى بىراقلا چىقىرىدىغان ئىدىيىدىن كەلگەن. شۇ سەبەبتىن real-time detection ئۈچۈن ئەڭ كۆپ تاللىنىدىغان model ئائىلىسى. Ultralytics 2026-يىلى ئۆكتەبىردە يېڭى لايىھىلەر ئۈچۈن YOLO26 نى، مۇقىم ئالتەرناتىپ سۈپىتىدە YOLO11 نى تەۋسىيە قىلىدۇ."
     },
     {
       "type": "heading",
@@ -18001,7 +18026,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Faster R-CNN كۆپىنچە research benchmark ۋە ئېنىقلىق ئالدى سىستىمىلاردا، مەسىلەن medical imaging دا، تېخىمۇ كۆپ ئىشلىتىلىدۇ — چۈنكى ئىككى باسقۇچلۇق refine جەريانى mAP نى يۇقىرى قىلىدۇ."
+      "text": "Faster R-CNN كۆپىنچە research benchmark ۋە ئېنىقلىق ئالدى سىستېمىلاردا، مەسىلەن medical imaging دا، تېخىمۇ كۆپ ئىشلىتىلىدۇ — چۈنكى ئىككى باسقۇچلۇق refine جەريانى mAP نى يۇقىرى قىلىدۇ."
     },
     {
       "type": "heading",
@@ -18031,7 +18056,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "RetinaNet",
           "Focal loss ئارقىلىق easy/hard sample بالانسى",
           "small object كۈچلۈك",
-          "YOLO غا قارىغاندا ئاستاراق"
+          "YOLO غا قارىغاندا ئاستىراق"
         ]
       ]
     },
@@ -18050,7 +18075,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "DETR (Detection Transformer) — CNN backbone + transformer encoder-decoder ئارقىلىق رەسىمدىكى ئوبيېكتلارنى بىۋاسىتە \"set\" سۈپىتىدە بەشكۈرىدۇ. Anchor box، NMS قاتارلىق قول بىلەن تەڭشەلگەن heuristic لارنىڭ كۆپىنچىسىنى ئادەتتىكى hand-crafted component لاردىن قۇتۇلدۇرىدۇ."
+      "text": "DETR (Detection Transformer) — CNN backbone + transformer encoder-decoder ئارقىلىق رەسىمدىكى ئوبيېكتلارنى بىۋاسىتە \"set\" سۈپىتىدە پەرەز قىلىدۇ. Anchor box، NMS قاتارلىق قول بىلەن تەڭشەلگەن heuristic لاردىن قۇتۇلدۇرىدۇ. ئەسلى DETR نىڭ training ى ئۇزۇن؛ RT-DETR ئۇنى real-time تېزلىككە يەتكۈزدى."
     },
     {
       "type": "heading",
@@ -18069,52 +18094,64 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "تەخمىنى سان — hardware/config گە قاراپ ئۆزگىرىدۇ"
+      "text": "رەسمىي سانلار (COCO val، 640px). Speed = NVIDIA T4 + TensorRT، Ultralytics ھۆججىتىدىن"
     },
     {
       "type": "table",
       "rows": [
         [
           "Model",
-          "mAP@.5:.95 (تەخمىنى)",
-          "FPS (GPU)",
+          "mAP@.5:.95",
+          "T4 TensorRT (ms)",
           "ئەڭ ماس ئورۇن"
         ],
         [
-          "YOLOv8n",
-          "~37%",
-          "~280+",
+          "YOLO26n",
+          "40.9",
+          "1.7",
           "edge / mobile"
         ],
         [
+          "YOLO26x",
+          "57.5",
+          "11.8",
+          "ئەڭ يۇقىرى ئېنىقلىق"
+        ],
+        [
+          "YOLO11n",
+          "39.5",
+          "1.5",
+          "مۇقىم production"
+        ],
+        [
           "YOLOv8x",
-          "~53%",
-          "~60",
-          "سۈپەت-تېزلىك بالانسى"
+          "53.9",
+          "3.53",
+          "كونا لايىھىلەر"
         ],
         [
-          "Faster R-CNN (ResNet50)",
-          "~41%",
-          "~15",
-          "offline ئېنىقلىق ئالدى"
+          "Faster R-CNN (R50-FPN)",
+          "40.2",
+          "—",
+          "تەتقىقات / ئاساسىي سېلىشتۇرما"
         ],
         [
-          "RetinaNet",
-          "~39%",
-          "~20",
-          "small object"
+          "RetinaNet (R50-FPN)",
+          "38.7",
+          "—",
+          "تەتقىقات"
         ],
         [
-          "DETR",
-          "~42%",
-          "~28",
-          "research / global context"
+          "DETR (R50)",
+          "42.0",
+          "—",
+          "تەتقىقات / global context"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "سان لار dataset، resolution ۋە hardware گە قاراپ كۆپ ئۆزگىرىدۇ — بۇ جەدۋەل پەقەت نىسپىي تەرتىپنى چۈشىنىش ئۈچۈن. ئۆزىڭىزنىڭ use case ىڭىزدا ھامان benchmark قىلىپ كۆرۈڭ."
+      "text": "Faster R-CNN ۋە RetinaNet سانلىرى Detectron2 model zoo دىن، DETR سانى ئەسلى ماقالىدىن؛ ئۇلارنىڭ تېزلىكى ئوخشاش شارائىتتا ئۆلچەنمىگەچكە يېزىلمىدى. سانلار dataset، resolution ۋە hardware گە قاراپ ئۆزگىرىدۇ — ئۆزىڭىزنىڭ use case ىڭىزدا چوقۇم benchmark قىلىپ كۆرۈڭ."
     },
     {
       "type": "heading",
@@ -18135,18 +18172,18 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Real-time video / edge device",
-          "YOLOv8/v11 (n/s)",
-          "تېز، يىنىك، يۈرۈش export"
+          "YOLO26 (n/s)",
+          "تېز، يېنىك، NMS سىز export"
         ],
         [
-          "ئەڭ يۇقىرى ئېنىقلىق، offline batch",
-          "Faster R-CNN",
-          "two-stage refine يۇقىرى mAP"
+          "ئەڭ يۇقىرى ئېنىقلىق",
+          "YOLO26 (l/x) ياكى RT-DETR",
+          "COCO دا 55–57.5 mAP"
         ],
         [
           "كىچىك ئوبيېكت كۆپ (drone، aerial)",
-          "RetinaNet",
-          "focal loss small object غا كۈچلۈك"
+          "YOLO26 / RetinaNet + يۇقىرى resolution",
+          "كىچىك ئوبيېكت ئۈچۈن ئەلالاشتۇرۇلغان loss"
         ],
         [
           "Research / complex scene understanding",
@@ -18154,9 +18191,9 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "global context، end-to-end"
         ],
         [
-          "تېز prototype، balanced",
-          "YOLOv8m/l",
-          "سۈپەت-تېزلىك ئەڭ ياخشى بالانس"
+          "مۇقىم production، كۆپ ۋەزىپە",
+          "YOLO11",
+          "پىشقان، ھەر ۋەزىپىگە pretrained checkpoint"
         ]
       ]
     },
@@ -18167,19 +18204,22 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Real-time لازىم بولسا YOLO، ئېنىقلىق ئالدى بولسا R-CNN ئائىلىسى، كىچىك ئوبيېكت كۆپ بولسا RetinaNet، ئىزدىنىش/يېڭى ئىدىيە بولسا DETR. Production دا ئادەتتە YOLOv8/v11 ئەڭ كۆپ تاللىنىدۇ — چۈنكى speed، accuracy ۋە deployment تولىمۇ بالانسلىق."
+      "text": "Real-time ۋە يېڭى لايىھە بولسا YOLO26، مۇقىملىق مۇھىم بولسا YOLO11، transformer ئۇسۇلىنى سىنىماقچى بولسىڭىز RT-DETR / DETR. Faster R-CNN ۋە RetinaNet تەتقىقات ۋە ئۆگىنىش ئۈچۈن يەنىلا مۇھىم ئاساس."
     },
     {
-      "type": "paragraph",
-      "text": "// DetectionModels_Guide v1.0 | idirak.com | 2026"
+      "type": "link",
+      "text": "Ultralytics YOLO26 (رەسمىي ھۆججەت)",
+      "href": "https://docs.ultralytics.com/models/yolo26/"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن Detection Models ئۇيغۇرچە قوللانمىسى"
+      "type": "link",
+      "text": "Ultralytics مودېللار تىزىملىكى",
+      "href": "https://docs.ultralytics.com/models/"
     },
     {
-      "type": "paragraph",
-      "text": "YOLO · Faster R-CNN · SSD · RetinaNet · DETR"
+      "type": "link",
+      "text": "Object Detection ئاساسلىرى",
+      "href": "/articles/object-detection"
     }
   ],
   "openai-gpt-6-astra": [

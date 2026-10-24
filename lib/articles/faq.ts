@@ -337,6 +337,62 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
       "answer": "يېڭى ئىشلەتكۈچىلەرگە 30 كۈنلۈك بىر قېتىملىق $5 سىناق كرېدىتى بېرىلىدۇ؛ ئاندىن Free پىلان ($1/ئاي ئىشلىتىش) ياكى Hobby ($5/ئاي) بار."
     }
   ],
+  "detection-models-yolo": [
+    {
+      "question": "2026-يىلى قايسى YOLO نى ئىشلىتىش كېرەك؟",
+      "answer": "Ultralytics يېڭى لايىھىلەر ئۈچۈن YOLO26 نى (2026-يىلى يانۋار) تەۋسىيە قىلىدۇ؛ مۇقىم ئالتەرناتىپ YOLO11. COCO دا YOLO26n 40.9، YOLO26x 57.5 mAP غا ئېرىشىدۇ."
+    },
+    {
+      "question": "YOLO11 بىلەن YOLOv11 نىڭ پەرقى بارمۇ؟",
+      "answer": "ياق، ئوخشاش مودېل. Ultralytics نىڭ رەسمىي ئاتى YOLO11 (\"v\" ھەرپى يوق)، 2024-يىلى سېنتەبىردە چىققان."
+    },
+    {
+      "question": "Faster R-CNN ھازىرمۇ ئىشلىتىلەمدۇ؟",
+      "answer": "تەتقىقات ۋە ئۆگىنىشتە ئاساسىي سېلىشتۇرما سۈپىتىدە ئىشلىتىلىدۇ. Detectron2 دىكى R50-FPN نۇسخىسى COCO دا 40.2 AP؛ يېڭى YOLO ۋە RT-DETR مودېللىرى ھەم تېز ھەم ئېنىقراق."
+    }
+  ],
+  "object-detection": [
+    {
+      "question": "Object detection بىلەن classification نىڭ پەرقى نېمە؟",
+      "answer": "Classification پۈتۈن رەسىمگە بىر بەلگە بېرىدۇ؛ detection ھەر بىر ئوبيېكتنىڭ ئورنىنى bounding box بىلەن كۆرسىتىپ، class ۋە confidence بېرىدۇ."
+    },
+    {
+      "question": "mAP@0.5 بىلەن mAP@0.5:0.95 نىڭ پەرقى نېمە؟",
+      "answer": "mAP@0.5 پەقەت IoU 0.5 دىكى ئۆلچەم؛ mAP@0.5:0.95 بولسا 0.5 دىن 0.95 كىچە بولغان بىرنەچچە IoU نىڭ ئوتتۇرىچىسى. COCO ئاساسلىقى كېيىنكىسىنى ئىشلىتىدۇ."
+    },
+    {
+      "question": "قايسى model دىن باشلىسام بولىدۇ؟",
+      "answer": "ئۆگىنىش ۋە تېز سىناق ئۈچۈن Ultralytics YOLO26n ياخشى باشلىنىش؛ تەپسىلىي سېلىشتۇرما Detection Models ماقالىسىدە."
+    }
+  ],
+  "ai-safety-alignment": [
+    {
+      "question": "Alignment نېمە؟",
+      "answer": "AI سىستېمىسىنىڭ مەقسىتى ۋە ھەرىكىتىنى ئىنسانلارنىڭ نىيىتى ۋە قىممەت قارىشىغا ماسلاشتۇرۇش."
+    },
+    {
+      "question": "RLHF بىلەن Constitutional AI نىڭ پەرقى نېمە؟",
+      "answer": "RLHF ئىنسانلارنىڭ ئىككى جاۋابنى سېلىشتۇرۇشىغا تايىنىدۇ؛ Constitutional AI (Anthropic، 2022) مودېلغا يېزىلغان قائىدىلەر بېرىپ، ئۆز جاۋابىنى شۇ قائىدىلەر بويىچە باھالىتىدۇ."
+    },
+    {
+      "question": "Guardrails نېمە ئۈچۈن كېرەك؟",
+      "answer": "مودېلنىڭ كىرگۈزۈش ۋە چىقىرىشىنى تەكشۈرۈپ، زىيانلىق ياكى مەخپىي مەزمۇننى توسىدۇ. مۇھىم قارارلاردا يەنىلا ئىنسان تەستىقى لازىم."
+    }
+  ],
+  "mcp-model-context-protocol": [
+    {
+      "question": "MCP نېمە؟",
+      "answer": "AI ئەپلىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتلارغا ئۇلايدىغان ئوچۇق پروتوكول. Anthropic 2024-يىلى نويابىردا ئېلان قىلغان، ھازىر Linux Foundation قارمىقىدىكى Agentic AI Foundation باشقۇرىدۇ."
+    },
+    {
+      "question": "ئەڭ يېڭى MCP spec قايسى؟",
+      "answer": "2026-يىلى 24-ئۆكتەبىرگە قەدەر ئەڭ يېڭىسى 2026-07-28 نەشرى؛ ئۇ MCP نى stateless قىلىپ، initialize باسقۇچىنى ئېلىپ تاشلىدى."
+    },
+    {
+      "question": "MCP پەقەت Claude ئۈچۈنلا مۇ؟",
+      "answer": "ياق. ChatGPT، Gemini، VS Code Copilot، Cursor قاتارلىق نۇرغۇن client لار MCP نى قوللايدۇ."
+    }
+  ],
   "perplexity-ai": [
     { question: "Perplexity نېمە؟", answer: "Perplexity — تورنى ھەقىقىي ۋاقىتتا ئىزدەپ، سوئالغا مەنبەلىك بىۋاسىتە جاۋاب بېرىدىغان AI ئىزدەش قورالى. 2022-يىلى قۇرۇلغان." },
     { question: "Perplexity نىڭ باھاسى قانچە؟", answer: "Free ھەقسىز. Pro ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17). Max ئايلىق $200 ياكى يىللىق $2,000. (2026-يىلى ئۆكتەبىر)" },
