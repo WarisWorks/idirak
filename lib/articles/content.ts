@@ -673,7 +673,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "چوڭقۇر ئۆگىنىش (DL) — ML نىڭ تارمىقى. سۈنئىي نېيرون تارماق ئارقىلىق كۆپ قەۋەتلىك نامۇنا تاپىش. «چوڭقۇر» دېگەن — كۆپ قەۋەتلىك (layer) دەمەكتۇر. 2012-يىلى AlexNet ImageNet رەقابىتىدە ئىنسان سەۋىيىسىگە يېتىپ DL ئىنقىلابى باشلاندى. GPU ھىسابلاش كۈچى، چوڭ سانلىق مەلۇمات ۋە ئالگورىزم يۇقىرىلىشى DL نى ممكىن قىلدى."
+      "text": "چوڭقۇر ئۆگىنىش (DL) — ML نىڭ تارمىقى. سۈنئىي نېيرون تارماق ئارقىلىق كۆپ قەۋەتلىك نامۇنا تاپىش. «چوڭقۇر» دېگەن — كۆپ قەۋەتلىك (layer) دەمەكتۇر. 2012-يىلى AlexNet ImageNet رەقابىتىدە ئىنسان سەۋىيىسىگە يېتىپ DL ئىنقىلابى باشلاندى. GPU ھېسابلاش كۈچى، چوڭ سانلىق مەلۇمات ۋە ئالگورىزم يۇقىرىلىشى DL نى ممكىن قىلدى."
     },
     {
       "type": "heading",
@@ -773,7 +773,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Backpropagation",
           "كەينىگە تارقىتىش",
-          "خاتالىقنى كەينىگە تارقىتىپ ئاغىرلىقنى تۈزىتىش — تەربىيىلەشنىڭ ئاساسى",
+          "خاتالىقنى كەينىگە تارقىتىپ ئېغىرلىقنى تۈزىتىش — تەربىيىلەشنىڭ ئاساسى",
           "ئاساسلىق"
         ],
         [
@@ -803,7 +803,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Learning Rate",
           "ئۆگىنىش سۈرئىتى",
-          "ھەر قەدەمدە ئاغىرلىقنى قانچە ئۆزگەرتىش — ئەڭ مۇھىم Hyperparameter",
+          "ھەر قەدەمدە ئېغىرلىقنى قانچە ئۆزگەرتىش — ئەڭ مۇھىم Hyperparameter",
           "Hyperparameter"
         ],
         [
@@ -852,7 +852,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ماشىنىلارنىڭ ئىنسان تىلىنى (يازما ياكى ئاۋاز) چۈشىنىش، تەھلىل قىلىش ۋە ھاسىللاش ئىقتىدارى. AI نىڭ ئاساسلىق تارمىقلىرىدىن. 1950-يىللىرى باشلانغان بولۇپ، Transformer مودېلى بىلەن ئىنقىلابلىق ئالغا سەكرىدى. NLP ۋەزىپىلىرى: تىل بايقاش — تامغا تۈرلەش (NER) — تويغۇ تەھلىلى — خۇلاسىلاش — تەرجىمە — سوئال جاۋاپ — سۆھبەت — تىل تولۇقلاش."
+      "text": "ماشىنىلارنىڭ ئىنسان تىلىنى (يازما ياكى ئاۋاز) چۈشىنىش، تەھلىل قىلىش ۋە ھاسىللاش ئىقتىدارى. AI نىڭ ئاساسلىق تارمىقلىرىدىن. 1950-يىللىرى باشلانغان بولۇپ، Transformer مودېلى بىلەن ئىنقىلابلىق ئالغا سەكرىدى. NLP ۋەزىپىلىرى: تىل بايقاش — تامغا تۈرلەش (NER) — تويغۇ تەھلىلى — خۇلاسىلاش — تەرجىمە — سوئال جاۋاب — سۆھبەت — تىل تولۇقلاش."
     },
     {
       "type": "paragraph",
@@ -889,11 +889,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "GPT-4o"
+      "text": "GPT-6"
     },
     {
       "type": "paragraph",
-      "text": "Claude 4"
+      "text": "Claude 5.5"
     },
     {
       "type": "paragraph",
@@ -901,7 +901,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "LLaMA"
+      "text": "Llama / Muse"
     },
     {
       "type": "paragraph",
@@ -945,7 +945,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "LLM بىر قېتىمدا قانچە تامغانى كۆرەلەيدۇ. GPT-4o: 128K، Claude 4: 200K. كۆپ بولغانسىرى ئۇزۇن سۆھبەت ساقلىيالايدۇ."
+      "text": "LLM بىر قېتىمدا قانچە token نى كۆرەلەيدۇ. 2026-يىلى ئۆكتەبىردە GPT-6 ئائىلىسى 1,050,000، Claude 5.5 ئائىلىسى 1,000,000، Gemini 4 Argon 1,048,576 token. كۆپ بولغانسىرى ئۇزۇن ھۆججەت ۋە سۆھبەتنى بىراقلا بىر تەرەپ قىلالايدۇ."
     },
     {
       "type": "heading",
@@ -963,7 +963,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "LLM دىن ئەڭ ياخشى جاۋابنى ئالىش ئۈچۈن تەتكۈزنى ئىزچىل يېزىش سەنئىتى. Zero-shot، Few-shot، Chain-of-Thought."
+      "text": "LLM دىن ئەڭ ياخشى جاۋابنى ئېلىش ئۈچۈن تەتكۈزنى ئىزچىل يېزىش سەنئىتى. Zero-shot، Few-shot، Chain-of-Thought."
     },
     {
       "type": "heading",
@@ -999,7 +999,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "مودېل ئاغىرلىقلىرىنىڭ توغرىلىق دەرىجىسىنى تۆۋەنلىتىش (32bit → 4bit). مودېل ئۆلچىمىنى كىچىكلىتىپ تېزلاتىدۇ. GGUF، GPTQ ئۇسۇللار."
+      "text": "مودېل ئېغىرلىقلىرىنىڭ توغرىلىق دەرىجىسىنى تۆۋەنلىتىش (32bit → 4bit). مودېل ئۆلچىمىنى كىچىكلىتىپ تېزلاتىدۇ. GGUF، GPTQ ئۇسۇللار."
     },
     {
       "type": "heading",
@@ -1016,52 +1016,52 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "تۈرى"
         ],
         [
-          "GPT-4o",
+          "GPT-6 Astra / GPT-6.1 Sol / GPT-6 Luna",
           "OpenAI",
-          "Omni — تېكىست، رەسىم، ئاۋاز ئۈچلىكىنى چۈشىنىدۇ. 128K مەزمۇن دەرىچىسى",
+          "Astra ئەڭ كۈچلۈك، Sol تەڭپۇڭ، Luna ئەرزان. 1,050,000 token context",
           "تىجارەت"
         ],
         [
-          "Claude 4 Opus",
+          "Claude Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5",
           "Anthropic",
-          "ئەڭ چوڭقۇر ئەقىللىق تەھلىل. 200K مەزمۇن دەرىچىسى. Constitutional AI",
+          "1M token context. Constitutional AI",
           "تىجارەت"
         ],
         [
-          "Gemini 2 Ultra",
+          "Gemini 4 Argon / Gemini 3.8 Flash",
           "Google DeepMind",
-          "Google Search، YouTube بىلەن بىرلەشكەن. 1M+ مەزمۇن دەرىچىسى",
+          "تېكىست، رەسىم، ۋىدىيو، ئاۋاز ۋە PDF. 1,048,576 token context",
           "تىجارەت"
         ],
         [
-          "Llama 3.1 405B",
-          "Meta AI",
-          "ئوچۇق كودلۇق ئەڭ چوڭ مودېل. تىجارەت ئىشلىتىشكە رۇخسەت",
-          "ئوچۇق"
+          "Muse Spark Open",
+          "Meta",
+          "816B (42B ئاكتىپ) MoE، 1M context. Muse Model License",
+          "ئوچۇق ئېغىرلىق"
         ],
         [
-          "Mistral Large",
+          "Mistral Large 4",
           "Mistral AI",
-          "ئەۋروپا AI شىركىتى. MoE ئارقىلىق ئازسانلىق پارامېتردا يۇقىرى ئىقتىدار",
-          "ئوچۇق"
+          "~1T (52B ئاكتىپ) MoE، 1M context. 2026-يىلى 24-ئۆكتەبىرگىچە ئېغىرلىقى تېخى ئېچىلمىدى",
+          "ئالدىن كۆرۈش"
         ],
         [
-          "Qwen 2.5 72B",
+          "Qwen3.8",
           "Alibaba",
-          "كۆپ تىللىق، كود ئۈستۈنلۈكلۈك. Uyghur، Arabic قاتارلىق قوللايدۇ",
-          "ئوچۇق"
+          "Qwen3.8-Max (2.4T، 95B ئاكتىپ) ئوچۇق ئېغىرلىق؛ Qwen3.8-27B Apache 2.0",
+          "ئوچۇق ئېغىرلىق"
         ],
         [
-          "DeepSeek V3",
+          "DeepSeek V4",
           "DeepSeek",
-          "671B MoE. ئارزان تەربىيىلەش خارجىيەتى. ئوچۇق كودلۇق",
-          "ئوچۇق"
+          "V4-Pro: 1.6T (49B ئاكتىپ) MoE، 1M context، MIT ئىجازەتنامىسى",
+          "ئوچۇق ئېغىرلىق"
         ],
         [
-          "Phi-3 / Phi-4",
+          "Phi-4",
           "Microsoft",
-          "كىچىك ئەمما كۈچلۈك. 3.8B دا GPT-3.5 سەۋىيىسى",
-          "ئوچۇق"
+          "14B لىق كىچىك ئەمما كۈچلۈك مودېل",
+          "ئوچۇق ئېغىرلىق"
         ]
       ]
     },
@@ -1189,7 +1189,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Sora (OpenAI)، Runway Gen-3، Kling، Pika — تېكىستتىن ياكى رەسىمدىن ۋىدىيو ياسايدۇ."
+      "text": "Veo 3.1 (Google)، Kling 3.0، Runway Gen-4.5، Seedance 2.0 — تېكىستتىن ياكى رەسىمدىن ۋىدىيو ياسايدۇ. OpenAI نىڭ Sora سى 2026-يىلى 26-ئاپرېل توختىتىلدى."
     },
     {
       "type": "heading",
@@ -1198,7 +1198,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "GitHub Copilot، Cursor، Claude Code، Devin — تەبىئىي تىل تەسۋىرىدىن كود يېزىش."
+      "text": "GitHub Copilot، Cursor، Claude Code، OpenAI Codex، Devin — تەبىئىي تىل تەسۋىرىدىن كود يېزىش."
     },
     {
       "type": "heading",
@@ -1216,7 +1216,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "تېكىست، رەسىم، ئاۋاز، ۋىدىيونى بىرلىكتە چۈشىنىپ جاۋاپ بىرىدۇ. GPT-4o، Gemini Ultra، Claude 4."
+      "text": "تېكىست، رەسىم، ئاۋاز، ۋىدىيونى بىرلىكتە چۈشىنىپ جاۋاب بېرىدۇ. GPT-6، Gemini 4 Argon، Claude 5.5، Muse Spark Open."
     },
     {
       "type": "heading",
@@ -1225,7 +1225,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "LLM ئاساسىدا ئۆز-ئۆزىگە ۋەزىپە رەتلەيدىغان ۋە قورال ئىشلىتىدىغان سىستېما. AutoGPT، Claude Code، Devin."
+      "text": "LLM ئاساسىدا ئۆز-ئۆزىگە ۋەزىپە رەتلەيدىغان ۋە قورال ئىشلىتىدىغان سىستېما. Claude Code، OpenAI Codex، Devin."
     },
     {
       "type": "heading",
@@ -1260,12 +1260,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "چەت ھىسابلاش AI",
+      "text": "چەت ھېسابلاش AI",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "AI مودېلىنى بولۇت ئەۋەتمەي تۇرۇپ يەرلىك ئۈسكۈنىدە (تېلىفون، IoT, رومبوت) ئىجرا قىلىش. Tflite، ONNX."
+      "text": "AI مودېلىنى بۇلۇت ئەۋەتمەي تۇرۇپ يەرلىك ئۈسكۈنىدە (تېلىفون، IoT, رومبوت) ئىجرا قىلىش. Tflite، ONNX."
     },
     {
       "type": "heading",
@@ -1330,7 +1330,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "TPU (Google)",
           "تەنسور پروتسېسسورى",
-          "Google نىڭ AI ئالاھىدە چىپى. GPU دىن تېزرەك ML ھىسابلاشقا مۇۋاپىق",
+          "Google نىڭ AI ئالاھىدە چىپى. GPU دىن تېزرەك ML ھېسابلاشقا مۇۋاپىق",
           "ئۈسكۈنە"
         ],
         [
@@ -1467,7 +1467,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Parameter",
           "پارامېتر",
-          "نېيرون تارماقنىڭ تەربىيىلەش جەريانىدا ئۆزگىرىدىغان ئاغىرلىق سانلىقلىرى. GPT-4: ~1.8T",
+          "نېيرون تورنىڭ تەربىيىلەش جەريانىدا ئۆزگىرىدىغان ئېغىرلىق قىممەتلىرى. ھازىرقى چوڭ ئوچۇق مودېللاردا يۈز مىلياردتىن ترىللىيونغىچە (مەسىلەن DeepSeek-V4-Pro: 1.6T)",
           "DL"
         ],
         [
@@ -1587,16 +1587,19 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       ]
     },
     {
-      "type": "paragraph",
-      "text": "// AI Encyclopedia v1.0 | Lang: Uyghur | Author: سۈنئىي ئىدراك | Platform: idirak.com"
+      "type": "link",
+      "text": "ئاساسلىق AI مودېللىرى سېلىشتۇرمىسى (2026)",
+      "href": "/articles/ai-models-2026-comparison"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com سۇپىسى ئۈچۈن ئۇيغۇرچە AI قامۇسى"
+      "type": "link",
+      "text": "ئوچۇق ئېغىرلىقلىق LLM لار",
+      "href": "/articles/open-source-llms"
     },
     {
-      "type": "paragraph",
-      "text": "مۇندەرىجە: تارىخ، ML، DL، NLP/LLM، CV، GenAI، RL، AI Ethics — 2026-2026"
+      "type": "link",
+      "text": "RAG ۋە ئىلغار AI ئالگورىزملىرى",
+      "href": "/articles/rag-ai-algorithms"
     }
   ],
   "aws": [
@@ -1611,7 +1614,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "دۇنيادىكى ئەڭ چوڭ بولۇت ھىسابلاش سۇپىسى — تولۇق ئۇيغۇرچە يېتەكلىمە"
+      "text": "دۇنيادىكى ئەڭ چوڭ بۇلۇت ھېسابلاش سۇپىسى — ئۇيغۇرچە قوللانما (2026-يىلى ئۆكتەبىر)"
     },
     {
       "type": "paragraph",
@@ -1623,7 +1626,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "32"
+      "text": "39"
     },
     {
       "type": "paragraph",
@@ -1631,7 +1634,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "102"
+      "text": "124"
     },
     {
       "type": "paragraph",
@@ -1660,12 +1663,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "بولۇت ھىسابلاش سۇپىسى",
+      "text": "بۇلۇت ھېسابلاش سۇپىسى",
       "level": 3
     },
     {
       "type": "paragraph",
-      "text": "AWS — ئامازون شىركىتى تەرىپىدىن تەمىنلىنىدىغان دۇنيادىكى ئەڭ كەڭ تارقالغان بولۇت ھىسابلاش سۇپىسى. 2006-يىلى خىزمەتكە كىرگەن بولۇپ، ھازىر 200 دىن ئارتۇق مۇلازىمەتنى تەمىنلەيدۇ."
+      "text": "AWS — ئامازون شىركىتى تەرىپىدىن تەمىنلىنىدىغان دۇنيادىكى ئەڭ چوڭ بۇلۇت ھېسابلاش سۇپىسى. 2006-يىلى S3 ۋە EC2 بىلەن خىزمەتكە كىرگەن بولۇپ، ھازىر 200 دىن ئارتۇق مۇلازىمەتنى تەمىنلەيدۇ."
     },
     {
       "type": "paragraph",
@@ -1678,7 +1681,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AWS نىڭ 32 جۇغراپىيىلىك مىنتاقىسى بولۇپ، 102 ئاۋۇل زونىسى بار. بۇ دۇنيانىڭ ھەر قايسى جايىدىكى مىليوندىن ئارتۇق كاسىپخانا، سىتارتاپ ۋە ھۆكۈمەت تەشكىلاتلىرىنى خىزمەت كۆرسىتىدۇ."
+      "text": "AWS نىڭ 39 جۇغراپىيىلىك مىنتاقىسى ۋە 124 ئىشلىتىش رايونى (Availability Zone) بار؛ سەئۇدى ئەرەبىستان ۋە چىلىدە يەنە 2 مىنتاقە، 7 رايون قۇرۇش پىلانلانغان. ھەر بىر مىنتاقىدە كەم دېگەندە 3 رايون بولىدۇ."
     },
     {
       "type": "paragraph",
@@ -1691,7 +1694,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AWS ئارقىلىق ئۆز سېرۋىرىڭىزنى سېتىۋالماي تۇرۇپ، ئىنتېرنېت ئارقىلىق ھىسابلاش كۈچى، ساقلاش بوشلۇقى ۋە يەنە كۆپلىگەن مۇلازىمەتلەردىن پايدىلانغىلى بولىدۇ. ياللاش ئۈچۈن تۆلەيسىز — ئىشلىتىلگىنى ئۈچۈن تۆلەيسىز."
+      "text": "AWS ئارقىلىق ئۆز سېرۋېرىڭىزنى سېتىۋالماي تۇرۇپ، ئىنتېرنېت ئارقىلىق ھېسابلاش كۈچى، ساقلاش بوشلۇقى ۋە يەنە كۆپلىگەن مۇلازىمەتلەردىن پايدىلانغىلى بولىدۇ. ياللاش ئۈچۈن تۆلەيسىز — ئىشلىتىلگىنى ئۈچۈن تۆلەيسىز."
     },
     {
       "type": "paragraph",
@@ -1704,7 +1707,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AWS دۇنيا بولۇت ھىسابلاش بازىرىنىڭ 32% نى ئىگىلەيدۇ. Netflix, Airbnb, NASA, Samsung قاتارلىق مىڭلىغان چوڭ شىركەتلەر AWS نى ئاساس قىلىدۇ."
+      "text": "Synergy Research Group نىڭ 2026-يىلى 2-پەسىللىك سانلىق مەلۇماتىغا كۆرە، AWS بۇلۇت ئۇل ئەسلىھە بازىرىنىڭ تەخمىنەن 28% نى ئىگىلەپ، بىرىنچى ئورۇندا تۇرىدۇ (Microsoft 20%، Google 15%)."
     },
     {
       "type": "paragraph",
@@ -1717,7 +1720,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "«ئىشلىتىشكە قاراپ تۆلە» (Pay-as-you-go) مودېلى ئاساسىدا ئىشلەيدۇ. بوش سىننامىلىق قەۋەت (Free Tier) مەۋجۇت — يېڭى ئوقۇغۇچىلار ئايلىق چەكتە ھەقسىز سىناپ كۆرەلەيدۇ."
+      "text": "«ئىشلىتىشكە قاراپ تۆلە» (Pay-as-you-go) مودېلى ئاساسىدا ئىشلەيدۇ. 2025-يىلى 15-ئىيۇلدىن باشلاپ يېڭى ھېساباتلار $200 غىچە ھەقسىز كرېدىت ئالىدۇ؛ بۇنىڭدىن سىرت Lambda، DynamoDB قاتارلىق بەزى مۇلازىمەتلەرنىڭ ئايلىق ھەقسىز چېكى بار."
     },
     {
       "type": "paragraph",
@@ -1730,16 +1733,16 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "AWS دۇنيانىڭ ئەڭ يۇقىرى دەرىجىدىكى بىخەتەرلىك تەلەپلىرىگە ماسلاشقان. ISO 27001, SOC 2, PCI-DSS قاتارلىق 90 دىن ئارتۇق مۇپەتتىشلىكنى ئۆتكەن."
+      "text": "AWS ISO 27001، SOC 1/2/3، PCI DSS، FedRAMP قاتارلىق نۇرغۇن بىخەتەرلىك ۋە ماسلىشىش ئۆلچەملىرىدىن ئۆتكەن. بىخەتەرلىك «ئورتاق مەسئۇلىيەت مودېلى» بويىچە بۆلۈنىدۇ: ئۇل ئەسلىھە AWS نىڭ، ئۆز سانلىق مەلۇماتىڭىز ۋە سەپلىمىڭىز سىزنىڭ مەسئۇلىيىتىڭىز."
     },
     {
       "type": "heading",
-      "text": "ھىسابلاش مۇلازىمەتلىرى — Compute",
+      "text": "ھېسابلاش مۇلازىمەتلىرى — Compute",
       "level": 2
     },
     {
       "type": "paragraph",
-      "text": "Compute Services — ھىسابلاش كۈچى ۋە سېرۋىر مۇلازىمەتلىرى"
+      "text": "Compute Services — ھېسابلاش كۈچى ۋە سېرۋېر مۇلازىمەتلىرى"
     },
     {
       "type": "paragraph",
@@ -1756,14 +1759,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Amazon EC2",
-          "ئېلاستىك ھىسابلاش بۇلۇتى",
-          "بولۇت ئىچىدىكى مەيدانلاشقان ۋىرتۇئال سېرۋىر. ھەر خىل OS ۋە دونالار قوللىنىلىدۇ.",
+          "ئېلاستىك ھېسابلاش بۇلۇتى",
+          "بۇلۇت ئىچىدىكى مەيدانلاشقان ۋىرتۇئال سېرۋېر. ھەر خىل OS ۋە دونالار قوللىنىلىدۇ.",
           "مەشھۇر"
         ],
         [
           "AWS Lambda",
-          "سېرۋىرسىز ئىجرا",
-          "كودنى سېرۋىر باشقۇرماي ئىجرا قىلالايسىز. پەقەت ئىجرا بولغان ۋاقىت ئۈچۈن تۆلەيسىز.",
+          "سېرۋېرسىز ئىجرا",
+          "كودنى سېرۋېر باشقۇرماي ئىجرا قىلالايسىز. پەقەت ئىجرا بولغان ۋاقىت ئۈچۈن تۆلەيسىز.",
           "مەشھۇر"
         ],
         [
@@ -1780,14 +1783,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "AWS Fargate",
-          "سېرۋىرسىز كونتاينىر",
-          "سېرۋىرنى باشقۇرماي كونتاينىر ئىجرا قىلىش. ECS/EKS بىلەن ئىشلەيدۇ.",
+          "سېرۋېرسىز كونتاينىر",
+          "سېرۋېرنى باشقۇرماي كونتاينىر ئىجرا قىلىش. ECS/EKS بىلەن ئىشلەيدۇ.",
           "كارخانا"
         ],
         [
           "Amazon Lightsail",
           "ئاددىي VPS مۇلازىمىتى",
-          "يېڭى باشلاپقىلار ئۈچۈن ئاددىي ۋىرتۇئال سېرۋىر. مۇقىم ئايلىق باھا.",
+          "يېڭى باشلاپقىلار ئۈچۈن ئاددىي ۋىرتۇئال سېرۋېر. مۇقىم ئايلىق باھا.",
           "ئاددىي"
         ],
         [
@@ -1809,27 +1812,27 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "ئاددىي"
         ],
         [
-          "Amazon AppRunner",
+          "AWS App Runner",
           "ئەپ ئىجرا مۇلازىمىتى",
-          "كونتاينىر ياكى كود ئامبىرىدىن بىۋاسىتە تور ئەپلىرىنى يايدۇرۇش.",
+          "كونتاينىر ياكى كود ئامبىرىدىن تور ئەپلىرىنى يايدۇرۇش. 2026-يىلى 31-مارتتىن باشلاپ يېڭى خېرىدار قوبۇل قىلمايدۇ (Maintenance).",
           "ئاددىي"
         ],
         [
           "AWS Outposts",
           "يەرلىك AWS",
-          "AWS ئۇسكۇنىسىنى ئۆز سانلىق مەلۇمات مەركىزىڭىزگە ئورنىتىش.",
+          "AWS ئۈسكۈنىسىنى ئۆز سانلىق مەلۇمات مەركىزىڭىزگە ئورنىتىش.",
           "كارخانا"
         ],
         [
           "AWS Wavelength",
-          "5G تور ھىسابلاش",
-          "5G تار مىنتاقىسىدا تۆۋەن كېچىكىشلىك ئەپلەرنى ئىجرا.",
+          "5G تور ھېسابلاش",
+          "5G تور مىنتاقىسىدا تۆۋەن كېچىكىشلىك ئەپلەرنى ئىجرا.",
           "كارخانا"
         ],
         [
           "AWS Local Zones",
           "يەرلىك زونا",
-          "AWS نى ئاخىرقى ئىشلەتكۈچىگە يېقىنلاشتۇرۇش ئۈچۈن يەرلىك ھىسابلاش.",
+          "AWS نى ئاخىرقى ئىشلەتكۈچىگە يېقىنلاشتۇرۇش ئۈچۈن يەرلىك ھېسابلاش.",
           "كارخانا"
         ]
       ]
@@ -1845,7 +1848,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "9 مۇلازىمەت"
+      "text": "8 مۇلازىمەت"
     },
     {
       "type": "table",
@@ -1859,7 +1862,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Amazon S3",
           "ئوبيېكت ساقلاش",
-          "ئىنتېرنېتتىن ھەر قانداق ۋاقىتتا ئىلىش مۇمكىن بولغان ئۇزۇنچاق ئوبيېكت ساقلاش. ۋېبسايت، رەسىم، ۋىدىيو قاتارلىقلار.",
+          "ئىنتېرنېتتىن ھەر قانداق ۋاقىتتا ئېلىش مۇمكىن بولغان ئۇزۇنچاق ئوبيېكت ساقلاش. ۋېبسايت، رەسىم، ۋىدىيو قاتارلىقلار.",
           "مەشھۇر"
         ],
         [
@@ -1877,31 +1880,25 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Amazon S3 Glacier",
           "مۇزلانغان ئارخىپ",
-          "ئارزانغا ئۇزۇن مۇددەت ساقلاش. نادىر ئىلىنىدىغان مالىيە ئارخىپى ئۈچۈن.",
+          "ئارزانغا ئۇزۇن مۇددەت ساقلاش. نادىر ئېلىنىدىغان مالىيە ئارخىپى ئۈچۈن.",
           "كارخانا"
         ],
         [
           "AWS Storage Gateway",
-          "يەرلىك-بولۇت كۆۋرۈكى",
+          "يەرلىك-بۇلۇت كۆۋرۈكى",
           "يەرلىك سانلىق مەلۇمات مەركىزى بىلەن AWS ساقلاش ئوتتۇرىسىدىكى كۆۋرۈك.",
           "كارخانا"
         ],
         [
           "AWS Backup",
           "مەركەزلەشكەن زاپاس",
-          "AWS مۇلازىمەتلىرى ئارقىلىق سانلىق مەلۇماتلارنى مەركەزلەشكەن شەكىلدە زاپاس ئالىش.",
+          "AWS مۇلازىمەتلىرى ئارقىلىق سانلىق مەلۇماتلارنى مەركەزلەشكەن شەكىلدە زاپاس ئېلىش.",
           "مەشھۇر"
         ],
         [
           "Amazon FSx",
           "ئالاھىدە ھۆججەت سىستېمىسى",
           "Windows File Server, Lustre, NetApp ONTAP قاتارلىق ئالاھىدە ھۆججەت سىستېمىلىرى.",
-          "كارخانا"
-        ],
-        [
-          "AWS Snow Family",
-          "قار ئائىلىسى ئۇسكۇنىلىرى",
-          "Snowball, Snowcone, Snowmobile — چوڭ سانلىق مەلۇماتنى جىسمانىي كۆچۈرۈش ئۈچۈن.",
           "كارخانا"
         ],
         [
@@ -1923,7 +1920,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "12 مۇلازىمەت"
+      "text": "11 مۇلازىمەت"
     },
     {
       "type": "table",
@@ -1943,7 +1940,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Amazon Aurora",
           "يۇقىرى ئىقتىدارلىق DB",
-          "MySQL ۋە PostgreSQL بىلەن ماسلاشقان، MySQL دىن 5 ھەسسە، PostgreSQL دىن 3 ھەسسە تېز.",
+          "MySQL ۋە PostgreSQL بىلەن ماسلاشقان بۇلۇت سانلىق مەلۇمات بازىسى. AWS نىڭ ئېيتىشىچە، ئۆلچەملىك MySQL دىن 5 ھەسسىگىچە، PostgreSQL دىن 3 ھەسسىگىچە تېز.",
           "مەشھۇر"
         ],
         [
@@ -1961,7 +1958,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Amazon Redshift",
           "سانلىق مەلۇمات ئامبىرى",
-          "پېتابايتلارچە سانلىقنى ئانالىز قىلىدىغان بولۇت سانلىق مەلۇمات ئامبىرى.",
+          "پېتابايتلارچە سانلىقنى ئانالىز قىلىدىغان بۇلۇت سانلىق مەلۇمات ئامبىرى.",
           "كارخانا"
         ],
         [
@@ -1984,14 +1981,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Amazon Timestream",
-          "ۋاقىت يۈرىكى DB",
-          "IoT ۋە IoT سانلىقلىرى ئۈچۈن ۋاقىت بويىچە سانلىق مەلۇمات بازىسى.",
-          "كارخانا"
-        ],
-        [
-          "Amazon QLDB",
-          "ئومۇم دەپتەر DB",
-          "ئۆزگەرتكىلى بولمايدىغان تارىخ يازمىسى بار بايقاشقا ئاسان دەپتەر.",
+          "ۋاقىت قاتارى DB",
+          "IoT ۋە كۆزىتىش سانلىق مەلۇماتى ئۈچۈن ۋاقىت قاتارى سانلىق مەلۇمات بازىسى. ھازىر Timestream for InfluxDB تەۋسىيە قىلىنىدۇ؛ Timestream for LiveAnalytics يېڭى خېرىدار قوبۇل قىلمايدۇ (Maintenance).",
           "كارخانا"
         ],
         [
@@ -2019,7 +2010,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "11 مۇلازىمەت"
+      "text": "10 مۇلازىمەت"
     },
     {
       "type": "table",
@@ -2032,8 +2023,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Amazon VPC",
-          "ئەيرىم ئەمەلىي بولۇت تورى",
-          "AWS ئىچىدە خۇسۇسىي بولۇت تورى قۇرۇش. ئۆزىڭىز بەلگىلىگەن IP ئادرىس، يول دەسۋۈرى.",
+          "ئەيرىم ئەمەلىي بۇلۇت تورى",
+          "AWS ئىچىدە خۇسۇسىي بۇلۇت تورى قۇرۇش. ئۆزىڭىز بەلگىلىگەن IP ئادرىس، يول دەسۋۈرى.",
           "مەشھۇر"
         ],
         [
@@ -2063,13 +2054,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS VPN",
           "ئەمەلىي خۇسۇسىي تور",
-          "يەرلىك تار بىلەن AWS VPC نى بىخەتەر VPN ئۈستىدىن باغلاش.",
+          "يەرلىك تور بىلەن AWS VPC نى بىخەتەر VPN ئۈستىدىن باغلاش.",
           "مەشھۇر"
         ],
         [
           "AWS Transit Gateway",
           "تور ئۆتكۈزۈش دەرۋازىسى",
-          "كۆپ VPC ۋە يەرلىك تارلارنى مەركەزلەشكەن قايرا ئۆتكۈزۈش نۇقتىسى ئارقىلىق باغلاش.",
+          "كۆپ VPC ۋە يەرلىك تورلارنى مەركەزلەشكەن قايرا ئۆتكۈزۈش نۇقتىسى ئارقىلىق باغلاش.",
           "كارخانا"
         ],
         [
@@ -2082,12 +2073,6 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "AWS PrivateLink",
           "خۇسۇسىي باغلىنىش",
           "ئىنتېرنېتنى ئاشماي تۇرۇپ VPC بىلەن مۇلازىمەتلەرنى بىخەتەر باغلاش.",
-          "كارخانا"
-        ],
-        [
-          "AWS App Mesh",
-          "ئەپ تور توقۇمى",
-          "مىكروخىزمەتلەرنىڭ ئوتتۇرىسىدىكى ئالاقىنى كۆزىتىش ۋە كونترول قىلىش.",
           "كارخانا"
         ],
         [
@@ -2109,7 +2094,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "18 مۇلازىمەت"
+      "text": "14 مۇلازىمەت"
     },
     {
       "type": "table",
@@ -2121,9 +2106,9 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "تۈرى"
         ],
         [
-          "Amazon SageMaker",
+          "Amazon SageMaker AI",
           "ML مودېل قۇرۇش سۇپىسى",
-          "ماشىنا ئۆگىنىش مودېللىرىنى قۇرۇش، تەربىيىلەش ۋە يايدۇرۇشنىڭ تولۇق سۇپىسى.",
+          "ماشىنا ئۆگىنىش مودېللىرىنى قۇرۇش، تەربىيىلەش ۋە يايدۇرۇشنىڭ تولۇق سۇپىسى (2024-يىلى دېكابىردا SageMaker AI دەپ ئۆزگەرتىلگەن).",
           "مەشھۇر"
         ],
         [
@@ -2165,7 +2150,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Amazon Kendra",
           "ئەقلىي ئىزدەش",
-          "ML ئارقىلىق كارخانا ئىچىدىكى سانلىقلارنى ئەقلىي ئىزدەش مۇلازىمىتى.",
+          "كارخانا ئىچىدىكى ھۆججەتلەرنى ئەقلىي ئىزدەش. 2026-يىلى 30-ئىيۇندىن باشلاپ يېڭى خېرىدار قوبۇل قىلمايدۇ (Maintenance).",
           "كارخانا"
         ],
         [
@@ -2176,14 +2161,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Amazon Forecast",
-          "ۋاقىت يۈرىكى مۆلچەرى",
-          "تارىخ سانلىقلارغا ئاساسەن كەلگۈسى تەلەپنى مۆلچەرلەش ML مۇلازىمىتى.",
+          "ۋاقىت قاتارى مۆلچەرى",
+          "تارىخىي سانلىق مەلۇماتقا ئاساسەن كەلگۈسى تەلەپنى مۆلچەرلەش. 2024-يىلى ئىيۇلدىن باشلاپ يېڭى خېرىدار قوبۇل قىلمايدۇ (Maintenance)؛ ئورنىغا SageMaker Canvas تەۋسىيە قىلىنىدۇ.",
           "كارخانا"
         ],
         [
           "Amazon Fraud Detector",
           "ئالدامچىلىق بايقاش",
-          "ML ئارقىلىق ئىنتېرنېتتىكى توسۇقلۇق ۋە ئالدامچىلىق ھەرىكەتلەرنى بايقاش.",
+          "ML ئارقىلىق تور ئالدامچىلىقىنى بايقاش. 2025-يىلى ئۆكتەبىردىن باشلاپ يېڭى خېرىدار قوبۇل قىلمايدۇ (Maintenance).",
           "كارخانا"
         ],
         [
@@ -2193,46 +2178,22 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "مەشھۇر"
         ],
         [
-          "Amazon Lookout",
-          "ML بىلەن ئالامەت بايقاش",
-          "ML ئارقىلىق سانائەت ئۈسكۈنىلىرىدىكى نورمىدىن چىققان ئالامەتلەرنى بايقاش.",
-          "كارخانا"
-        ],
-        [
-          "AWS DeepLens",
-          "ML كامېرا ئۈسكۈنىسى",
-          "ML نى قوللايدىغان ۋىدىيو كامېرا ئۈسكۈنىسى — ئوقۇتۇش ئۈچۈن.",
-          "ئاددىي"
-        ],
-        [
-          "AWS DeepRacer",
-          "ML ئاپتوماشىنا سىنامىسى",
-          "تولۇق ئاپتوماتىك يۈرۈشلۈك ئاپتوماشىنا ئارقىلىق ئەتراپىنى تونۇش ML ئۆگىنىش.",
-          "ئاددىي"
-        ],
-        [
           "Amazon Bedrock",
-          "ئاساسلىق AI مودېل سۇپىسى",
-          "Claude، Llama، Titan قاتارلىق چوڭ تىل مودېللىرىنى API ئارقىلىق ئىشلىتىش.",
+          "ھاسىللاش خاراكتېرلىك AI سۇپىسى",
+          "Claude، Amazon Nova، Llama، Mistral قاتارلىق يۈزلىگەن ئاساسىي مودېلنى بىر API ئارقىلىق ئىشلىتىش؛ Agent قۇرۇش ئۈچۈن Bedrock AgentCore.",
           "مەشھۇر"
         ],
         [
-          "Amazon Q",
+          "Amazon Q / Kiro",
           "AI ياردەمچى",
-          "AWS نىڭ ئامالغا ئاشقان AI ياردەمچىسى — كود يېزىش، ئاختۇرۇش، تەھلىل.",
+          "Amazon Q Developer نىڭ IDE قىستۇرمىلىرى 2027-يىلى 30-ئاپرېل توختىتىلىدۇ، ئورنىغا Kiro IDE ۋە Kiro CLI تەۋسىيە قىلىنىدۇ. Amazon Q Business 2026-يىلى 30-ئىيۇندىن باشلاپ يېڭى خېرىدار قوبۇل قىلمايدۇ (Maintenance).",
           "مەشھۇر"
-        ],
-        [
-          "AWS Panorama",
-          "يەرلىك CV مۇلازىمىتى",
-          "ئۈسكۈنىگە كومپيۇتېر كۆرۈش ML مودېللىرىنى ئورنىتىش.",
-          "كارخانا"
         ]
       ]
     },
     {
       "type": "heading",
-      "text": "بىخەتەرلىك ۋە ماس كىلىش — Security & Compliance",
+      "text": "بىخەتەرلىك ۋە ماس كېلىش — Security & Compliance",
       "level": 2
     },
     {
@@ -2260,8 +2221,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "AWS KMS",
-          "كىلىت باشقۇرۇش مۇلازىمىتى",
-          "سانلىق مەلۇماتلارنى شىفىرلاش ئۈچۈن ئىشلىتىلىدىغان مەخپى كىلىتلەرنى قۇرۇش ۋە باشقۇرۇش.",
+          "ئاچقۇچ باشقۇرۇش مۇلازىمىتى",
+          "سانلىق مەلۇماتلارنى شىفىرلاش ئۈچۈن ئىشلىتىلىدىغان مەخپى ئاچقۇچلارنى قۇرۇش ۋە باشقۇرۇش.",
           "مەشھۇر"
         ],
         [
@@ -2303,7 +2264,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS Secrets Manager",
           "مەخپىيات باشقۇرۇش",
-          "API كىلىتى، پارول قاتارلىق مەخپىيات سانلىقلارنى بىخەتەر ساقلاش ۋە ئايلاندۇرۇش.",
+          "API ئاچقۇچى، پارول قاتارلىق مەخپىيات سانلىقلارنى بىخەتەر ساقلاش ۋە ئايلاندۇرۇش.",
           "مەشھۇر"
         ],
         [
@@ -2375,7 +2336,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS CodeDeploy",
           "كود يايدۇرۇش",
-          "EC2, Lambda ۋە يەرلىك سېرۋىرلارغا كودنى ئاپتوماتىك يايدۇرۇش.",
+          "EC2, Lambda ۋە يەرلىك سېرۋېرلارغا كودنى ئاپتوماتىك يايدۇرۇش.",
           "مەشھۇر"
         ],
         [
@@ -2386,14 +2347,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "AWS Cloud9",
-          "بولۇت تور IDE",
-          "توغرىدان توغرى توراقتىن كود يازالايدىغان IDE. Lambda نى بىۋاسىتە سىنىقلىيالايدۇ.",
+          "بۇلۇت IDE",
+          "توركۆرگۈچتە كود يازىدىغان IDE. 2024-يىلى ئىيۇلدىن باشلاپ يېڭى خېرىدار قوبۇل قىلمايدۇ (Maintenance)؛ ئورنىغا AWS IDE Toolkit ياكى CloudShell تەۋسىيە قىلىنىدۇ.",
           "ئاددىي"
         ],
         [
           "AWS CloudShell",
-          "بولۇت قوماندا تىزىمى",
-          "AWS كونسۇلىدىن بىۋاسىتە ئىشلىتىلىدىغان بولۇت تىزىم كومانداسى. AWS CLI قۇرۇلغان.",
+          "بۇلۇت قوماندا تىزىمى",
+          "AWS كونسۇلىدىن بىۋاسىتە ئىشلىتىلىدىغان بۇلۇت تىزىم كومانداسى. AWS CLI قۇرۇلغان.",
           "ئاددىي"
         ],
         [
@@ -2404,20 +2365,20 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "AWS CDK",
-          "بولۇت تەرەققىيات كومپلىكى",
+          "بۇلۇت تەرەققىيات كومپلىكى",
           "TypeScript, Python ئارقىلىق AWS مۇلازىمەتلىرىنى كود شەكلىدە ئېنىقلاش.",
           "مەشھۇر"
         ],
         [
           "AWS SAM",
-          "سېرۋىرسىز ئەپ مودېلى",
-          "Lambda، API Gateway قاتارلىق سېرۋىرسىز مۇلازىمەتلەرنى يەرلىك سىناقلاش.",
+          "سېرۋېرسىز ئەپ مودېلى",
+          "Lambda، API Gateway قاتارلىق سېرۋېرسىز مۇلازىمەتلەرنى يەرلىك سىناقلاش.",
           "مەشھۇر"
         ],
         [
           "Amazon CodeCatalyst",
           "تەرەققىيات سۇپىسى",
-          "بارلىق CI/CD، كود باشقۇرۇش ۋە تىمنى بىر جايدا باشقۇرۇش.",
+          "CI/CD، كود باشقۇرۇش ۋە گۇرۇپپا خىزمىتى بىر جايدا. 2025-يىلى نويابىردىن باشلاپ يېڭى خېرىدار قوبۇل قىلمايدۇ (Maintenance).",
           "كارخانا"
         ]
       ]
@@ -2447,7 +2408,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Amazon Athena",
           "SQL ئارقىلىق S3 سوئالى",
-          "S3 دىكى سانلىقلارنى سېرۋىرسىز SQL بىلەن تەلىقسىز سوئال قىلالايسىز.",
+          "S3 دىكى سانلىقلارنى سېرۋېرسىز SQL بىلەن تەلىقسىز سوئال قىلالايسىز.",
           "مەشھۇر"
         ],
         [
@@ -2465,13 +2426,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS Glue",
           "ETL مۇلازىمىتى",
-          "سانلىقلارنى تارتىپ، يانلاپ، يۈكلەش (ETL) سېرۋىرسىز خىزمەتلىرى.",
+          "سانلىقلارنى تارتىپ، يانلاپ، يۈكلەش (ETL) سېرۋېرسىز خىزمەتلىرى.",
           "مەشھۇر"
         ],
         [
           "Amazon QuickSight",
           "BI ۋە بىلدۈرگۈچ",
-          "AI ئىشلىتىلگەن بولۇت ئاساسلىق ئىشلەتمە ئىدراك ۋە ۋىزۇئالىزاتسىيە.",
+          "AI ئىشلىتىلگەن بۇلۇت ئاساسلىق ئىشلەتمە ئىدراك ۋە ۋىزۇئالىزاتسىيە.",
           "مەشھۇر"
         ],
         [
@@ -2483,7 +2444,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Amazon OpenSearch",
           "OpenSearch مۇلازىمىتى",
-          "ئىزدەش، كۆزىتىش ۋە تىزىم تەھلىلى ئۈچۈن OpenSearch بولۇت مۇلازىمىتى.",
+          "ئىزدەش، كۆزىتىش ۋە تىزىم تەھلىلى ئۈچۈن OpenSearch بۇلۇت مۇلازىمىتى.",
           "مەشھۇر"
         ],
         [
@@ -2572,14 +2533,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Amazon SES",
-          "ئىلخام ئالاقىسى مۇلازىمىتى",
-          "كۆپ مىقداردىكى ئىلخام يوللاش ئۈچۈن بولۇت ئاساسلىق Email خىزمىتى.",
+          "ئېلخەت يوللاش مۇلازىمىتى",
+          "كۆپ مىقداردىكى ئېلخەت يوللاش ئۈچۈن بۇلۇت ئېلخەت مۇلازىمىتى.",
           "مەشھۇر"
         ],
         [
           "Amazon Pinpoint",
           "كۆپ قانال ئالاقىسى",
-          "Email، SMS، Push، In-App ئارقىلىق ئىشلەتكۈچىلەرگە نىشانلىق ئۇچۇر يوللاش.",
+          "2026-يىلى 30-ئۆكتەبىر توختىتىلىدۇ؛ SMS، ئاۋاز ۋە Push ئىقتىدارلىرى AWS End User Messaging دا داۋاملىشىدۇ.",
           "كارخانا"
         ],
         [
@@ -2614,7 +2575,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Amazon CloudWatch",
-          "بولۇت كۆزىتىش",
+          "بۇلۇت كۆزىتىش",
           "AWS مۇلازىمەتلىرىنىڭ كۆرسەتكۈچ، تىزىم ۋە ئاگاھلاندۇرۇشلىرىنى مەركەزلەشتۈرۈپ كۆزىتىش.",
           "مەشھۇر"
         ],
@@ -2627,13 +2588,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS Systems Manager",
           "سىستېم باشقۇرۇش",
-          "EC2 ۋە يەرلىك سېرۋىرلارنى باشقۇرۇش، پاچ يۈكلەش ۋە كونفىگۇراتسىيە يولغا قويۇش.",
+          "EC2 ۋە يەرلىك سېرۋېرلارنى باشقۇرۇش، پاچ يۈكلەش ۋە كونفىگۇراتسىيە يولغا قويۇش.",
           "مەشھۇر"
         ],
         [
           "AWS Control Tower",
           "كۆپ ھېسابات باشقۇرۇش",
-          "كۆپ AWS ھېساباتىنى بىخەتەر ۋە ماس كىلىدىغان شەكىلدە قۇرۇش ۋە باشقۇرۇش.",
+          "كۆپ AWS ھېساباتىنى بىخەتەر ۋە ماس كېلىدىغان شەكىلدە قۇرۇش ۋە باشقۇرۇش.",
           "كارخانا"
         ],
         [
@@ -2645,13 +2606,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS Cost Explorer",
           "چىقىم تەھلىلى",
-          "AWS خارجىيىتىنى كۆرسەتكۈچ ۋىزۇئالىزاتسىيە ئارقىلىق تەھلىل قىلىش.",
+          "AWS خىراجىتىنى كۆرسەتكۈچ ۋىزۇئالىزاتسىيە ئارقىلىق تەھلىل قىلىش.",
           "مەشھۇر"
         ],
         [
           "AWS Budgets",
           "بودجىت باشقۇرۇش",
-          "AWS خارجىيىتى ئۈچۈن بودجىت بەلگىلەش ۋە چەك ئاشقاندا ئاگاھلاندۇرۇش.",
+          "AWS خىراجىتى ئۈچۈن بودجىت بەلگىلەش ۋە چەك ئاشقاندا ئاگاھلاندۇرۇش.",
           "مەشھۇر"
         ],
         [
@@ -2663,7 +2624,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "AWS License Manager",
           "لىسېنزىيە باشقۇرۇش",
-          "يۇمشاق دېتال لىسېنزىيەلىرىنى AWS ۋە يەرلىك سېرۋىر ئارىسىدا باشقۇرۇش.",
+          "يۇمشاق دېتال لىسېنزىيەلىرىنى AWS ۋە يەرلىك سېرۋېر ئارىسىدا باشقۇرۇش.",
           "كارخانا"
         ],
         [
@@ -2684,18 +2645,71 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "ئامازون تور مۇلازىمىتىنىڭ ئاساسلىق مۇۋەپپەقىيەتلىرى"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com سۇپىسى ئۈچۈن ئۇيغۇرچە تور مۇلازىمەت يىلنامىسى"
+      "type": "table",
+      "rows": [
+        [
+          "يىل",
+          "ۋەقە"
+        ],
+        [
+          "2006",
+          "Amazon S3 (مارت) ۋە EC2 (ئاۋغۇست) ئىشقا كىرىپ، AWS رەسمىي باشلاندى"
+        ],
+        [
+          "2009",
+          "Amazon RDS ۋە VPC"
+        ],
+        [
+          "2012",
+          "DynamoDB ۋە Redshift"
+        ],
+        [
+          "2014",
+          "AWS Lambda — سېرۋېرسىز ھېسابلاش دەۋرى باشلاندى"
+        ],
+        [
+          "2017",
+          "Amazon SageMaker"
+        ],
+        [
+          "2023",
+          "Amazon Bedrock — ھاسىللاش خاراكتېرلىك AI سۇپىسى"
+        ],
+        [
+          "2024",
+          "SageMaker → SageMaker AI؛ Amazon Nova مودېللىرى"
+        ],
+        [
+          "2025",
+          "Bedrock AgentCore؛ Kiro AI IDE"
+        ]
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "AWS مۇلازىمەتلىرى ئۇچۇرى ئامازون رەسمىي ئاچكۆللۈك ئۇچۇرلىرىغا ئاساسلانغان. ۋاقتى: 2026-2026"
+      "type": "link",
+      "text": "AWS دۇنيا ئۇل ئەسلىھەسى (رەسمىي)",
+      "href": "https://aws.amazon.com/about-aws/global-infrastructure/"
+    },
+    {
+      "type": "link",
+      "text": "AWS مۇلازىمەت ھاياتلىق دەۋرى ئۆزگىرىشلىرى",
+      "href": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+    },
+    {
+      "type": "link",
+      "text": "Microsoft Azure — ئۇيغۇرچە قوللانما",
+      "href": "/articles/azure"
+    },
+    {
+      "type": "link",
+      "text": "Google Cloud — ئۇيغۇرچە قوللانما",
+      "href": "/articles/gcp"
     }
   ],
   "azure": [
     {
       "type": "paragraph",
-      "text": "مىكروسوفت بولۇت ھىسابلاش"
+      "text": "مىكروسوفت بۇلۇت ھېسابلاش"
     },
     {
       "type": "heading",
@@ -2704,7 +2718,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "دۇنيادىكى ئىككىنچى چوڭ بولۇت سۇپىسى — 200+ مۇلازىمەت، 60+ مىنتاقە — تولۇق ئۇيغۇرچە يىلنامە"
+      "text": "دۇنيادىكى ئىككىنچى چوڭ بۇلۇت سۇپىسى — 200+ مۇلازىمەت، 80+ مىنتاقە — ئۇيغۇرچە قوللانما"
     },
     {
       "type": "paragraph",
@@ -2716,7 +2730,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "60+"
+      "text": "80+"
     },
     {
       "type": "paragraph",
@@ -2724,7 +2738,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "%23"
+      "text": "20%"
     },
     {
       "type": "paragraph",
@@ -2753,12 +2767,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "Microsoft نىڭ بولۇت سۇپىسى",
+      "text": "Microsoft نىڭ بۇلۇت سۇپىسى",
       "level": 3
     },
     {
       "type": "paragraph",
-      "text": "Microsoft Azure — مىكروسوفت شىركىتىنىڭ بولۇت ھىسابلاش سۇپىسى بولۇپ، 2010-يىلى «Windows Azure» نامى بىلەن ئوچۇق بولغان. 2014-يىلى «Microsoft Azure» گە ئۆزگەرتىلگەن."
+      "text": "Microsoft Azure — مىكروسوفت شىركىتىنىڭ بۇلۇت ھېسابلاش سۇپىسى بولۇپ، 2010-يىلى «Windows Azure» نامى بىلەن ئوچۇق بولغان. 2014-يىلى «Microsoft Azure» گە ئۆزگەرتىلگەن."
     },
     {
       "type": "paragraph",
@@ -2771,7 +2785,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Azure نىڭ 60+ جۇغراپىيىلىك مىنتاقىسى بار بولۇپ، 140+ دۆلەتتە مۇلازىمەت كۆرسىتىدۇ. بۇ AWS دىنمۇ كۆپ مىنتاقىلىق تارماق دەمەكتۇر."
+      "text": "Microsoft نىڭ ئېيتىشىچە Azure نىڭ 80 دىن ئارتۇق مىنتاقىسى ۋە 500 دىن ئارتۇق سانلىق مەلۇمات مەركىزى بار — مىنتاقە سانى جەھەتتە بۇلۇت تەمىنلىگۈچىلەر ئىچىدە ئەڭ كۆپ."
     },
     {
       "type": "paragraph",
@@ -2784,7 +2798,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Fortune 500 شىركەتلىرىنىڭ 95% Azure نى ئىشلىتىدۇ. Microsoft 365, Teams, Dynamics 365 قاتارلىق مۇلازىمەتلەر بىلەن چوڭقۇر بىرلىشىشى ئۇنى كارخانا ئۈچۈن ئالەمسالغان."
+      "text": "Microsoft نىڭ ئېيتىشىچە Fortune 500 شىركەتلىرىنىڭ 95% Azure نى ئىشلىتىدۇ. Microsoft 365، Teams، Dynamics 365 ۋە GitHub بىلەن چوڭقۇر بىرلەشكەنلىكى ئۇنى كارخانىلار ئۈچۈن قولايلىق قىلىدۇ."
     },
     {
       "type": "paragraph",
@@ -2797,7 +2811,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Azure Arc, Azure Stack ئارقىلىق يەرلىك سانلىق مەلۇمات مەركىزىنى بولۇت بىلەن بىرلەشتۈرۈش (Hybrid Cloud) دا AWS دىن يۇقىرى. كارخانا IT ئۈچۈن ئەڭ ياخشى تاللاش."
+      "text": "Azure Arc ۋە Azure Local (ئىلگىرىكى Azure Stack HCI) ئارقىلىق يەرلىك سانلىق مەلۇمات مەركىزى ۋە باشقا بۇلۇتلاردىكى مۇلازىمېتىرلارنى Azure دىن بىرلىكتە باشقۇرغىلى بولىدۇ (Hybrid Cloud)."
     },
     {
       "type": "paragraph",
@@ -2810,7 +2824,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Microsoft OpenAI غا 13 مىليارد دوللار مەبلەغ سالغان. Azure OpenAI Service ئارقىلىق GPT-4, DALL-E, Codex قاتارلىق مودېللەرنى API ئارقىلىق ئىشلىتەلەيسىز."
+      "text": "Microsoft OpenAI غا 2019-يىلدىن باشلاپ تەخمىنەن 13 مىليارد دوللار مەبلەغ سالغان؛ 2025-يىلى 28-ئۆكتەبىردىكى قايتا تەشكىللەشتىن كېيىن OpenAI Group PBC دا تەخمىنەن 27% ئۈلۈشكە ئىگە. OpenAI مودېللىرىنى Microsoft Foundry دىكى «Azure OpenAI in Foundry Models» ئارقىلىق ئىشلىتەلەيسىز."
     },
     {
       "type": "paragraph",
@@ -2823,11 +2837,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "يېڭى ئابونتلارغا 200 دوللارلىق ھەقسىز كرېدىت (30 كۈن) بىلەن 55+ مۇلازىمەت دائىملىق ھەقسىز تەمىنلىنىدۇ. «ئىشلىتىشكە قاراپ تۆلە» مودېلى."
+      "text": "يېڭى ئابونتلار 30 كۈن ئىچىدە ئىشلىتىدىغان $200 ھەقسىز كرېدىت، 12 ئاي داۋاملىشىدىغان 20+ مەشھۇر مۇلازىمەتنىڭ ھەقسىز ئايلىق مىقدارى ۋە 65+ دائىم ھەقسىز مۇلازىمەتكە ئېرىشىدۇ. قالغىنى «ئىشلىتىشكە قاراپ تۆلە»."
     },
     {
       "type": "heading",
-      "text": "ھىسابلاش مۇلازىمەتلىرى — Compute",
+      "text": "ھېسابلاش مۇلازىمەتلىرى — Compute",
       "level": 2
     },
     {
@@ -2855,14 +2869,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Functions",
-          "سېرۋىرسىز ئىجرا",
-          "AWS Lambda غا ئوخشاش. كودنى سېرۋىر باشقۇرماي ئىجرا قىلالايسىز. ۋاقىتقا قاراپ تۆلەش.",
+          "سېرۋېرسىز ئىجرا",
+          "AWS Lambda غا ئوخشاش. كودنى سېرۋېر باشقۇرماي ئىجرا قىلالايسىز. ۋاقىتقا قاراپ تۆلەش.",
           "مەشھۇر"
         ],
         [
           "Azure App Service",
           "ئەپ ئىجرا سۇپىسى",
-          "تور ئەپلىرى، REST API ۋە موبىل ئارقا يۈزى ئۈچۈن يوقىرى ئىقتىدارلىق PaaS.",
+          "تور ئەپلىرى، REST API ۋە موبىل ئارقا يۈزى ئۈچۈن يۇقىرى ئىقتىدارلىق PaaS.",
           "مەشھۇر"
         ],
         [
@@ -2873,26 +2887,26 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Container Instances",
-          "سېرۋىرسىز كونتاينىر",
+          "سېرۋېرسىز كونتاينىر",
           "كونتاينىرنى ئاسان ۋە تېز ئىجرا قىلالايدىغان سادا مۇلازىمەت. AWS Fargate غا ئوخشاش.",
           "ئاددىي"
         ],
         [
           "Azure Container Apps",
           "كونتاينىر ئەپلىرى",
-          "مىكروخىزمەت ۋە سېرۋىرسىز كونتاينىرلارنى ئاسان يايدۇرۇش.",
+          "مىكروخىزمەت ۋە سېرۋېرسىز كونتاينىرلارنى ئاسان يايدۇرۇش.",
           "يېڭى"
         ],
         [
           "Azure Batch",
           "تۈركۈمدىكى ئىجرا",
-          "چوڭ كۆلەمدىكى تولۇق پارالېل ھىسابلاش ۋەزىپىلىرىنى ئاپتوماتىك باشقۇرۇش.",
+          "چوڭ كۆلەمدىكى تولۇق پارالېل ھېسابلاش ۋەزىپىلىرىنى ئاپتوماتىك باشقۇرۇش.",
           "كارخانا"
         ],
         [
           "Azure Spring Apps",
-          "Spring Boot سۇپىسى",
-          "Java Spring Boot ئەپلىرىنى يايدۇرۇش ۋە باشقۇرۇشنى ئاسانلاشتۇرىدۇ.",
+          "Spring ئەپ سۇپىسى",
+          "Java Spring Boot ئەپلىرىنى ئىجرا قىلىش. 2025-يىلى 17-مارتتىن باشلاپ يېڭى خېرىدار قوبۇل قىلمايدۇ، 2028-يىلى 31-مارت توختىتىلىدۇ.",
           "كارخانا"
         ],
         [
@@ -2921,13 +2935,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure VMware Solution",
-          "VMware بولۇت كۆچۈرۈشى",
+          "VMware بۇلۇت كۆچۈرۈشى",
           "VMware خىزمەت بويۈمىنى ئۆزگەرتمەي Azure غا كۆچۈرۈش.",
           "كارخانا"
         ],
         [
           "Azure Dedicated Host",
-          "خۇسۇسىي فىزىك سېرۋىر",
+          "خۇسۇسىي فىزىك سېرۋېر",
           "پەقەت ئۆزىڭىزگە تەقسىم قىلىنغان فىزىك سېرۋەردا VM ئىجرا قىلىش.",
           "كارخانا"
         ]
@@ -2970,7 +2984,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Files",
           "ئورتاق ھۆججەت ساقلاش",
-          "SMB/NFS ئارقىلىق ئۇلىنىدىغان بولۇت ھۆججەت ئورتاقلاشما. AWS EFS غا ئوخشاش.",
+          "SMB/NFS ئارقىلىق ئۇلىنىدىغان بۇلۇت ھۆججەت ئورتاقلاشما. AWS EFS غا ئوخشاش.",
           "مەشھۇر"
         ],
         [
@@ -2994,7 +3008,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Archive Storage",
           "ئارزان ئارخىپ ساقلاش",
-          "نادىر ئىلىنىدىغان سانلىقلارنى ئەڭ ئارزان باھاغا ئۇزۇن مۇددەت ساقلاش.",
+          "نادىر ئېلىنىدىغان سانلىقلارنى ئەڭ ئارزان باھاغا ئۇزۇن مۇددەت ساقلاش.",
           "كارخانا"
         ],
         [
@@ -3012,11 +3026,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "SQL, NoSQL, Cosmos DB ۋە يوقىرى ئىقتىدارلىق بازىسلار"
+      "text": "SQL, NoSQL, Cosmos DB ۋە يۇقىرى ئىقتىدارلىق بازىسلار"
     },
     {
       "type": "paragraph",
-      "text": "12 مۇلازىمەت"
+      "text": "10 مۇلازىمەت"
     },
     {
       "type": "table",
@@ -3042,20 +3056,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Database for PostgreSQL",
           "PostgreSQL مۇلازىمىتى",
-          "تولۇق باشقۇرۇلىدىغان PostgreSQL بولۇت سانلىق مەلۇمات بازىسى.",
+          "تولۇق باشقۇرۇلىدىغان PostgreSQL بۇلۇت سانلىق مەلۇمات بازىسى.",
           "مەشھۇر"
         ],
         [
           "Azure Database for MySQL",
           "MySQL مۇلازىمىتى",
-          "تولۇق باشقۇرۇلىدىغان MySQL بولۇت سانلىق مەلۇمات بازىسى.",
+          "تولۇق باشقۇرۇلىدىغان MySQL بۇلۇت سانلىق مەلۇمات بازىسى.",
           "مەشھۇر"
-        ],
-        [
-          "Azure Database for MariaDB",
-          "MariaDB مۇلازىمىتى",
-          "تولۇق باشقۇرۇلىدىغان MariaDB بولۇت سانلىق مەلۇمات بازىسى.",
-          "ئاددىي"
         ],
         [
           "Azure SQL Managed Instance",
@@ -3064,9 +3072,9 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "كارخانا"
         ],
         [
-          "Azure Cache for Redis",
-          "Redis تۇرۇق يادرو",
-          "يۇقىرى ئىقتىدارلىق Redis ئىچكى خاتىرە تۇرۇق يادرو. AWS ElastiCache غا ئوخشاش.",
+          "Azure Managed Redis",
+          "Redis تېز ساقلىغۇچ",
+          "Redis ئىچكى خاتىرە تېز ساقلىغۇچى. كونا Azure Cache for Redis نىڭ Basic/Standard/Premium دەرىجىلىرى 2028-يىلى 30-سېنتەبىر توختىتىلىدۇ.",
           "مەشھۇر"
         ],
         [
@@ -3091,12 +3099,6 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "Azure Managed Instance for Apache Cassandra",
           "Cassandra مۇلازىمىتى",
           "Apache Cassandra نى Azure تا باشقۇرۇلىدىغان ئۇسۇلدا ئىجرا قىلىش.",
-          "كارخانا"
-        ],
-        [
-          "Azure SQL Edge",
-          "IoT SQL بازىسى",
-          "IoT ۋە چەت ھىسابلاش قۇرۇلمىلىرى ئۈچۈن يۇقىرى ئىقتىدارلىق SQL بازىسى.",
           "كارخانا"
         ]
       ]
@@ -3144,7 +3146,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure CDN",
           "مەزمۇن يەتكۈزۈش تورى",
-          "دۇنيا كۆلىمىدىكى CDN ئارقىلىق تور مەزمۇنىنى ئاخىرقى ئىشلەتكۈچىگە تېز يەتكۈزۈش.",
+          "دۇنيا كۆلىمىدىكى CDN. Azure CDN Standard from Microsoft (classic) 2027-يىلى 30-سېنتەبىر توختىتىلىدۇ؛ Azure Front Door تەۋسىيە قىلىنىدۇ.",
           "مەشھۇر"
         ],
         [
@@ -3156,7 +3158,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure VPN Gateway",
           "VPN دەرۋازىسى",
-          "يەرلىك تار بىلەن Azure VNet نى بىخەتەر IPsec/IKE VPN ئۈستىدىن باغلاش.",
+          "يەرلىك تور بىلەن Azure VNet نى بىخەتەر IPsec/IKE VPN ئۈستىدىن باغلاش.",
           "مەشھۇر"
         ],
         [
@@ -3179,8 +3181,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Firewall",
-          "بولۇت تور تاملىقى",
-          "Azure VNet مۇلازىمەتلىرىنى قوغداش ئۈچۈن يۇقىرى ئىقتىدارلىق بولۇت تور تاملىقى.",
+          "بۇلۇت تور تاملىقى",
+          "Azure VNet مۇلازىمەتلىرىنى قوغداش ئۈچۈن يۇقىرى ئىقتىدارلىق بۇلۇت تور تاملىقى.",
           "كارخانا"
         ],
         [
@@ -3204,11 +3206,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Azure AI, OpenAI, Cognitive Services ۋە ML Studio"
+      "text": "Microsoft Foundry، Azure OpenAI، Foundry Tools ۋە Azure Machine Learning"
     },
     {
       "type": "paragraph",
-      "text": "16 مۇلازىمەت"
+      "text": "15 مۇلازىمەت"
     },
     {
       "type": "table",
@@ -3220,9 +3222,9 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "تۈرى"
         ],
         [
-          "Azure OpenAI Service",
-          "OpenAI API مۇلازىمىتى",
-          "GPT-4, DALL-E, Whisper قاتارلىق OpenAI مودېللىرىنى Azure تا بىخەتەر ئىشلىتىش.",
+          "Azure OpenAI in Foundry Models",
+          "OpenAI مودېللىرى",
+          "GPT قاتارلىق OpenAI مودېللىرىنى Azure نىڭ بىخەتەرلىك ۋە ماسلىشىش كاپالىتى بىلەن ئىشلىتىش. ئىلگىرىكى Azure OpenAI Service.",
           "يېڭى"
         ],
         [
@@ -3232,15 +3234,15 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "مەشھۇر"
         ],
         [
-          "Azure Cognitive Services",
-          "بىلىشتە مۇلازىمەتلىرى",
-          "API ئارقىلىق كۆرۈش، ئاڭلاش، تىل ۋە قارار قىلىش ئىقتىدارلىرىنى قوشۇش.",
+          "Foundry Tools",
+          "تەييار AI قوراللىرى",
+          "ئىلگىرىكى Cognitive Services / Azure AI Services. نۇتۇق، كۆرۈش، تىل، ھۆججەت چۈشىنىش قاتارلىق تەييار API لار.",
           "مەشھۇر"
         ],
         [
-          "Azure Computer Vision",
+          "Azure AI Vision",
           "كومپيۇتېر كۆرۈشى",
-          "رەسىم ۋە ۋىدىيودىن مەزمۇن تەھلىلى، تىل ئوقۇش، يۈز بايقاش.",
+          "رەسىم ۋە ۋىدىيودىن مەزمۇن تەھلىلى، تېكىست ئوقۇش (OCR). Foundry Tools نىڭ بىر قىسمى.",
           "مەشھۇر"
         ],
         [
@@ -3274,9 +3276,9 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "مەشھۇر"
         ],
         [
-          "Azure Form Recognizer",
-          "ئۈلگە تونۇغۇچ",
-          "ھۆججەت، فاتۇرا، سەنەدلەردىن سانلىق مەلۇماتنى ئاپتوماتىك چىقىرىش.",
+          "Azure Document Intelligence",
+          "ھۆججەت چۈشىنىش",
+          "ئىلگىرىكى Form Recognizer. ھۆججەت، فاكتۇرا ۋە تالونلاردىن سانلىق مەلۇماتنى ئاپتوماتىك چىقىرىش.",
           "مەشھۇر"
         ],
         [
@@ -3286,21 +3288,9 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "ئاددىي"
         ],
         [
-          "Azure Anomaly Detector",
-          "نورمىدىن چىقىش بايقاش",
-          "ۋاقىت يۈرىكى سانلىقلاردىكى نورمىدىن چىققان ئالامەتلەرنى ML ئارقىلىق بايقاش.",
-          "كارخانا"
-        ],
-        [
-          "Azure Personalizer",
-          "تاۋسىيە سىستېمىسى",
-          "كۈچەيتىش ئۆگىنىش ئارقىلىق ئىشلەتكۈچىگە شەخسلەشتۈرۈلگەن تەجرىبە بىرىش.",
-          "كارخانا"
-        ],
-        [
           "Azure Content Moderator",
           "مەزمۇن تەكشۈرگۈچى",
-          "رەسىم، ۋىدىيو ۋە تېكىستتىكى ئۆچمىنچىلىك مەزمۇننى ئاپتوماتىك بايقاش.",
+          "2027-يىلى 1-ئاپرېل توختىتىلىدۇ؛ ئورنىغا Azure AI Content Safety تەۋسىيە قىلىنىدۇ.",
           "كارخانا"
         ],
         [
@@ -3314,6 +3304,12 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "AI ئىزدەش مۇلازىمىتى",
           "RAG، ئىزدەش ئەپلىرىنى قۇرۇشقا ئىشلىتىلىدىغان AI ئاساسلىق ئىزدەش.",
           "يېڭى"
+        ],
+        [
+          "Microsoft Foundry",
+          "AI ئەپ ۋە Agent سۇپىسى",
+          "ئىلگىرىكى Azure AI Foundry (2025-يىلى Ignite دا ئۆزگەرتىلگەن). OpenAI، Anthropic، Meta، Mistral قاتارلىق مودېللار ۋە Agent قۇرۇش قوراللىرى.",
+          "يېڭى"
         ]
       ]
     },
@@ -3324,7 +3320,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Azure AD, Key Vault, Defender ۋە ماس كىلىش"
+      "text": "Azure AD, Key Vault, Defender ۋە ماس كېلىش"
     },
     {
       "type": "paragraph",
@@ -3342,25 +3338,25 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Microsoft Entra ID (Azure AD)",
           "كىملىك ۋە مۇناسىۋەت باشقۇرۇش",
-          "بولۇت ئاساسلىق كىملىك مۇلازىمىتى. SSO، MFA، Conditional Access. AWS IAM غا ئوخشاش.",
+          "بۇلۇت ئاساسلىق كىملىك مۇلازىمىتى. SSO، MFA، Conditional Access. AWS IAM غا ئوخشاش.",
           "مەشھۇر"
         ],
         [
           "Azure Key Vault",
           "مەخپىيات ساندۇقى",
-          "مەخپى كىلىت، سەنەد، پارول قاتارلىق مەخپىيەتلەرنى بىخەتەر ساقلاش ۋە باشقۇرۇش.",
+          "مەخپى ئاچقۇچ، سەنەد، پارول قاتارلىق مەخپىيەتلەرنى بىخەتەر ساقلاش ۋە باشقۇرۇش.",
           "مەشھۇر"
         ],
         [
           "Microsoft Defender for Cloud",
-          "بولۇت قوغداشى",
+          "بۇلۇت قوغداشى",
           "Azure، Hybrid، Multi-Cloud مۇھىتلىرىدىكى بىخەتەرلىك ۋەزىيىتىنى باشقۇرۇش.",
           "مەشھۇر"
         ],
         [
-          "Azure Sentinel",
+          "Microsoft Sentinel",
           "SIEM مۇلازىمىتى",
-          "AI ئاساسلىق بولۇت SIEM. تەھدىتلەرنى بايقاش ۋە ئاپتوماتىك جاۋاپ بىرىش.",
+          "ئىلگىرىكى Azure Sentinel. AI ئاساسىدىكى بۇلۇت SIEM — تەھدىتلەرنى بايقاش ۋە ئاپتوماتىك جاۋاب بېرىش.",
           "كارخانا"
         ],
         [
@@ -3376,9 +3372,9 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "مەشھۇر"
         ],
         [
-          "Azure Information Protection",
+          "Microsoft Purview Information Protection",
           "ئۇچۇر قوغداش",
-          "ئۈنۈملۈك سانلىق مەلۇماتلارنى بەلگىلەش، تۈرلەش ۋە قوغداش.",
+          "ئىلگىرىكى Azure Information Protection. سەزگۈر سانلىق مەلۇماتلارنى بەلگىلەش، تۈرلەش ۋە قوغداش.",
           "كارخانا"
         ],
         [
@@ -3389,20 +3385,20 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Blueprints",
-          "Azure ئارخىتېكتۇرا نۇسخىسى",
-          "بىخەتەر ۋە ماس كىلىدىغان Azure مۇھىتلىرىنى قايتا ئىشلىتىلىدىغان نۇسخا ئارقىلىق قۇرۇش.",
+          "Azure مۇھىت نۇسخىسى",
+          "بىخەتەر Azure مۇھىتلىرىنى نۇسخا ئارقىلىق قۇرۇش. ئەمەلدىن قالدۇرۇلۇۋاتىدۇ: 2026-يىلى 31-دېكابىردىن كېيىن مەۋجۇت تەقسىماتلارنى ئۆزگەرتكىلى بولمايدۇ.",
           "كارخانا"
         ],
         [
           "Azure Confidential Computing",
-          "مەخپىي ھىسابلاش",
+          "مەخپىي ھېسابلاش",
           "ئىشلىنىۋاتقان سانلىق مەلۇماتلارنى يادرو دەرىجىسىدە شىفىرلاش ئارقىلىق قوغداش.",
           "كارخانا"
         ],
         [
           "Microsoft Purview",
           "سانلىق مەلۇمات باشقۇرۇش",
-          "سانلىق مەلۇماتنى بايقاش، تۈرلەش ۋە ماس كىلىشنى مەركەزلەشتۈرۈپ باشقۇرۇش.",
+          "سانلىق مەلۇماتنى بايقاش، تۈرلەش ۋە ماس كېلىشنى مەركەزلەشتۈرۈپ باشقۇرۇش.",
           "كارخانا"
         ],
         [
@@ -3449,7 +3445,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Monitor",
-          "بولۇت كۆزىتىش",
+          "بۇلۇت كۆزىتىش",
           "بارلىق Azure مۇلازىمەتلىرىنىڭ كۆرسەتكۈچ، تىزىم ۋە ئاگاھلاندۇرۇشىنى كۆزىتىش.",
           "مەشھۇر"
         ],
@@ -3480,7 +3476,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Migrate",
           "Azure غا كۆچۈرۈش",
-          "يەرلىك سېرۋىر، سانلىق مەلۇمات بازىسى ۋە ئەپلەرنى Azure غا كۆچۈرۈش.",
+          "يەرلىك سېرۋېر، سانلىق مەلۇمات بازىسى ۋە ئەپلەرنى Azure غا كۆچۈرۈش.",
           "كارخانا"
         ],
         [
@@ -3492,7 +3488,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Load Testing",
           "يۈك سىنامىسى",
-          "Apache JMeter ئاساسلىق بولۇت يۈك سىنامىسى مۇلازىمىتى.",
+          "Apache JMeter ئاساسلىق بۇلۇت يۈك سىنامىسى مۇلازىمىتى.",
           "كارخانا"
         ]
       ]
@@ -3508,7 +3504,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "9 مۇلازىمەت"
+      "text": "8 مۇلازىمەت"
     },
     {
       "type": "table",
@@ -3551,8 +3547,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure HDInsight",
-          "Hadoop/Spark بولۇت",
-          "Hadoop, Spark, Kafka قاتارلىق چوڭ سانلىق مەلۇمات قوراللىرىنى بولۇتتا ئىجرا قىلىش.",
+          "Hadoop/Spark بۇلۇت",
+          "Hadoop, Spark, Kafka قاتارلىق چوڭ سانلىق مەلۇمات قوراللىرىنى بۇلۇتتا ئىجرا قىلىش.",
           "كارخانا"
         ],
         [
@@ -3560,12 +3556,6 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "Apache Spark سۇپىسى",
           "Apache Spark ئاساسلىق ئانالىز ۋە ML سۇپىسى. Microsoft ۋە Databricks ھەمكارلىقى.",
           "مەشھۇر"
-        ],
-        [
-          "Azure Purview",
-          "سانلىق مەلۇمات كاتالوگى",
-          "تەشكىلاتتىكى بارلىق سانلىق مەلۇمات مەنبەلىرىنى بايقاش، تۈرلەش ۋە باشقۇرۇش.",
-          "كارخانا"
         ],
         [
           "Azure Data Explorer",
@@ -3599,8 +3589,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Azure Arc",
-          "Hybrid بولۇت باشقۇرۇش",
-          "يەرلىك، AWS، GCP دىكى سېرۋىرلارنى Azure دىن مەركەزلەشتۈرۈپ باشقۇرۇش.",
+          "Hybrid بۇلۇت باشقۇرۇش",
+          "يەرلىك، AWS، GCP دىكى سېرۋېرلارنى Azure دىن مەركەزلەشتۈرۈپ باشقۇرۇش.",
           "يېڭى"
         ],
         [
@@ -3612,13 +3602,13 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure IoT Central",
           "IoT SaaS سۇپىسى",
-          "كودسىز IoT ئېپى قۇرۇش ۋە ئۈسكۈنىلەرنى باشقۇرۇش.",
+          "2026-يىلى 23-سېنتەبىردىن باشلاپ يېڭى ئەپ قۇرغىلى بولمايدۇ؛ مەۋجۇت ئەپلەر 2029-يىلى 20-سېنتەبىرگىچە ئىشلەيدۇ.",
           "مەشھۇر"
         ],
         [
           "Azure IoT Edge",
-          "IoT چەت ھىسابلاش",
-          "بولۇت ئىقتىدارىنى IoT ئۈسكۈنىسىگە يۈكلەپ يەرلىك ھىسابلاش.",
+          "IoT چەت ھېسابلاش",
+          "بۇلۇت ئىقتىدارىنى IoT ئۈسكۈنىسىگە يۈكلەپ يەرلىك ھېسابلاش.",
           "كارخانا"
         ],
         [
@@ -3648,7 +3638,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         [
           "Azure Sphere",
           "IoT بىخەتەرلىك سۇپىسى",
-          "IoT ئۈسكۈنىلىرى ئۈچۈن ئاخىردىن ئاخىرغىچە بىخەتەرلىك مۇلازىمىتى.",
+          "IoT ئۈسكۈنىلىرى ئۈچۈن بىخەتەرلىك سۇپىسى. MT3620 ئۈسكۈنىسى 2026-يىلى 31-ئىيۇل ئاخىرلاشتى؛ OS ۋە بىخەتەرلىك مۇلازىمىتى 2031-يىلى 31-ئىيۇلغىچە.",
           "كارخانا"
         ]
       ]
@@ -3663,12 +3653,57 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "text": "Microsoft Azure نىڭ ئاساسلىق مۇۋەپپەقىيەتلىرى"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com سۇپىسى ئۈچۈن ئۇيغۇرچە بولۇت يىلنامىسى"
+      "type": "table",
+      "rows": [
+        [
+          "يىل",
+          "ۋەقە"
+        ],
+        [
+          "2008",
+          "PDC يىغىنىدا «Windows Azure» ئېلان قىلىندى"
+        ],
+        [
+          "2010",
+          "Windows Azure رەسمىي ئىشقا كىردى (فېۋرال)"
+        ],
+        [
+          "2014",
+          "«Microsoft Azure» دەپ نامى ئۆزگەرتىلدى"
+        ],
+        [
+          "2019",
+          "Microsoft OpenAI غا تۇنجى قېتىم 1 مىليارد دوللار مەبلەغ سالدى"
+        ],
+        [
+          "2023",
+          "Azure OpenAI Service ئومۇمىي ئىشلىتىشكە ئېچىلدى؛ Azure AD → Microsoft Entra ID"
+        ],
+        [
+          "2025",
+          "Azure AI Foundry → Microsoft Foundry، Azure AI Services → Foundry Tools (Ignite)"
+        ]
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "Microsoft Azure مۇلازىمەتلىرى ئۇچۇرى رەسمىي ئاچكۆللۈك ئۇچۇرلىرىغا ئاساسلانغان. 2026-2026"
+      "type": "link",
+      "text": "Azure دۇنيا ئۇل ئەسلىھەسى (رەسمىي)",
+      "href": "https://azure.microsoft.com/en-us/explore/global-infrastructure/"
+    },
+    {
+      "type": "link",
+      "text": "Microsoft–OpenAI ھەمكارلىقىنىڭ يېڭى باسقۇچى (Microsoft Blog)",
+      "href": "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/"
+    },
+    {
+      "type": "link",
+      "text": "AWS — ئۇيغۇرچە قوللانما",
+      "href": "/articles/aws"
+    },
+    {
+      "type": "link",
+      "text": "Google Cloud — ئۇيغۇرچە قوللانما",
+      "href": "/articles/gcp"
     }
   ],
   "huggingface": [

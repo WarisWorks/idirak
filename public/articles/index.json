@@ -410,12 +410,12 @@
   {
     "id": "ai-encyclopedia",
     "title": {
-      "uy": "AI دۇنياسى — تولۇق ئۇيغۇرچە قامۇس",
-      "en": "AI World — Complete Uyghur Encyclopedia"
+      "uy": "AI دۇنياسى — ئۇيغۇرچە سۈنئىي ئىدراك قامۇسى",
+      "en": "AI World — Uyghur AI Encyclopedia"
     },
     "description": {
-      "uy": "سۈنئىي ئىدراك دۇنياسى ھەققىدە تولۇق ئۇيغۇرچە قامۇس ۋە قوللانما",
-      "en": "Complete Uyghur encyclopedia and guide to the world of artificial intelligence"
+      "uy": "سۈنئىي ئىدراك تارىخى، ML، DL، LLM، كومپيۇتېر كۆرۈشى، ھاسىللاش خاراكتېرلىك AI ۋە AI ئەخلاقى — 2026-يىلدىكى مودېللار بىلەن",
+      "en": "AI history, ML, deep learning, LLMs, computer vision, generative AI and AI ethics — with 2026 models"
     },
     "category": {
       "uy": "سۈنئىي ئىدراك",
@@ -424,17 +424,18 @@
     "icon": "brain",
     "date": "2026-04",
     "image": "/articles/images/ai-encyclopedia-art.webp",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "aws",
     "title": {
-      "uy": "AWS — ئامازون بۈيۈك سان ھىسابلاش مۇلازىمىتى",
-      "en": "AWS — Amazon Web Services"
+      "uy": "AWS — ئامازون بۇلۇت ھېسابلاش مۇلازىمىتى",
+      "en": "AWS — Amazon Web Services Guide"
     },
     "description": {
-      "uy": "ئامازون شىركىتىنىڭ بۇلۇت ھىسابلاش مۇلازىمىتى ھەققىدە تەپسىلىي مەلۇمات",
-      "en": "Comprehensive guide to Amazon's cloud computing platform"
+      "uy": "AWS نىڭ ئاساسلىق مۇلازىمەتلىرى، 39 مىنتاقە، Bedrock ۋە SageMaker AI، توختىتىلغان مۇلازىمەتلەر ۋە باھا",
+      "en": "Amazon cloud computing guide: AWS core services, 39 regions, Bedrock and SageMaker AI, retired services and pricing"
     },
     "category": {
       "uy": "تېخنىكا",
@@ -444,17 +445,18 @@
     "logo": "/icons/aws-color.svg",
     "date": "2026-04",
     "image": "/articles/images/aws-art.webp",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "azure",
     "title": {
-      "uy": "Microsoft Azure — ئۇيغۇرچە تولۇق يىلنامە",
-      "en": "Microsoft Azure — Complete Guide"
+      "uy": "Microsoft Azure — ئۇيغۇرچە قوللانما",
+      "en": "Microsoft Azure — Guide"
     },
     "description": {
-      "uy": "مايكروسوفت ئازۇر بۇلۇت سۇپىسى ھەققىدە تولۇق قوللانما",
-      "en": "Complete guide to Microsoft's Azure cloud platform"
+      "uy": "Azure مۇلازىمەتلىرى، Microsoft Foundry ۋە Azure OpenAI، Foundry Tools، توختىتىلىدىغان مۇلازىمەتلەر ۋە ھەقسىز ھېسابات",
+      "en": "Azure services, Microsoft Foundry and Azure OpenAI, Foundry Tools, retirements and the free account"
     },
     "category": {
       "uy": "تېخنىكا",
@@ -463,7 +465,8 @@
     "icon": "cloud",
     "date": "2026-04",
     "image": "/articles/images/azure-art.webp",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "showEnglishTitle": true
   },
   {
     "id": "huggingface",

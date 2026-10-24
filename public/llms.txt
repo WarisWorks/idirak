@@ -246,9 +246,9 @@
 - [October 2026 AI Models — Selection Guide](https://www.idirak.com/articles/ai-models-2026-comparison): Verified OpenAI and Claude model IDs, API prices, context limits, and practical selection advice
 - [GPT-6 Astra — OpenAI's New Model Generation](https://www.idirak.com/articles/openai-gpt-6-astra): GPT-6 Astra capabilities, official API pricing, context limits, and comparison with Sol and Luna
 - [Claude Fable 5.1 and Mythos 5.1 — Anthropic's New Models](https://www.idirak.com/articles/claude-fable-mythos-5-1): Claude Fable 5.1 specifications, pricing, availability, and the restricted Mythos 5.1 program
-- [AI World — Complete Uyghur Encyclopedia](https://www.idirak.com/articles/ai-encyclopedia): Complete Uyghur encyclopedia and guide to the world of artificial intelligence
-- [AWS — Amazon Web Services](https://www.idirak.com/articles/aws): Comprehensive guide to Amazon's cloud computing platform
-- [Microsoft Azure — Complete Guide](https://www.idirak.com/articles/azure): Complete guide to Microsoft's Azure cloud platform
+- [AI World — Uyghur AI Encyclopedia](https://www.idirak.com/articles/ai-encyclopedia): AI history, ML, deep learning, LLMs, computer vision, generative AI and AI ethics — with 2026 models
+- [AWS — Amazon Web Services Guide](https://www.idirak.com/articles/aws): Amazon cloud computing guide: AWS core services, 39 regions, Bedrock and SageMaker AI, retired services and pricing
+- [Microsoft Azure — Guide](https://www.idirak.com/articles/azure): Azure services, Microsoft Foundry and Azure OpenAI, Foundry Tools, retirements and the free account
 - [Hugging Face — Guide](https://www.idirak.com/articles/huggingface): Guide to the Hugging Face Hub, Spaces, transformers v5, Inference Providers and pricing (2026)
 - [Anthropic & Claude — Complete Guide](https://www.idirak.com/articles/anthropic-claude): Complete guide to Anthropic and Claude AI assistant
 - [OpenAI & ChatGPT — Complete Guide](https://www.idirak.com/articles/openai-chatgpt): OpenAI and ChatGPT in October 2026: GPT-6 Astra, 6.1 Sol and Luna, ChatGPT plans, Codex, dots, retired models and Responses API code samples
