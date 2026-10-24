@@ -714,13 +714,6 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "yilan": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/yilan.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
-    },
     "zaman": {
       "ok": true,
       "status": 200,
@@ -774,6 +767,17 @@
       "shotVersion": "1096bfb71392",
       "shotCapturedAt": "2026-10-15",
       "shotSourceUrl": "https://putuk.idirak.com/"
+    },
+    "teklimakan": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/teklimakan.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "a1d98904f52d",
+      "shotCapturedAt": "2026-10-24",
+      "shotSourceUrl": "https://teklimakan.idirak.com/"
     }
   }
 }

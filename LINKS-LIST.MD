@@ -62,52 +62,52 @@ All 98 websites from the tools catalogue, including games, in catalogue source o
 | 50 | Rhythm Game | رېتىم- ئويۇن | <https://retim.idirak.com/> |
 | 51 | Memory | خاتىرە | <https://note.idirak.com/> |
 | 52 | Heads Up! | تېپىڭ | <https://tap.idirak.com/> |
-| 53 | Snake | يىلان | <https://yilan.idirak.com/> |
-| 54 | Zaman Idrak | زامان ئىدراك | <https://zaman.idirak.com/> |
-| 55 | Zerre + | زەررە | <https://zerre.idirak.com/> |
-| 56 | OCR Scanner | OCR سكانېر | <https://ocr.idirak.com/> |
-| 57 | Voice to Text | ئاۋازنى تېكىستقا | <https://voice.idirak.com/> |
-| 58 | ASR Voice Recognition | ASR ئاۋاز تونۇش | <https://asr.idirak.com/> |
-| 59 | Text to Speech | تېكىستنى ئاۋازغا | <https://tts.idirak.com/> |
-| 60 | Speed Test | تېزلىك سىنىقى | <https://speed.idirak.com/> |
-| 61 | Arzu | ئارزۇ | <https://arzu.idirak.com/> |
-| 62 | Weten | ۋەتەن | <https://weten.idirak.com/> |
-| 63 | Palwan | پالۋان | <https://palwan.idirak.com/> |
-| 64 | Dunyarim | دۇنيارىم | <https://dunyarim.idirak.com/> |
-| 65 | Bazar | بازار | <https://bazar.idirak.com/> |
-| 66 | Kelgusi | كەلگۈسى | <https://kelgusi.idirak.com/> |
-| 67 | Generate | رەسىم ھاسىللىغۇچ | <https://generate.idirak.com/> |
-| 68 | Simple Notes | ئاددى خاتىرە | <https://write.idirak.com/> |
-| 69 | Writers | يازغۇچىلار | <https://writers.idirak.com/> |
-| 70 | Oyun Idirak | ئويۇن ئىدراك | <https://oyun.idirak.com/> |
-| 71 | Uyghur English | ئىنگلىزچە ئۆگىنىش | <https://english.idirak.com/> |
-| 72 | Heroes | قەھرىمانلار | <https://heroes.idirak.com/> |
-| 73 | Neqish | نەقىش | <https://neqish.idirak.com/> |
-| 74 | Meydan Battle Game | مەيدان سوقۇش ئويۇنى | <https://meydan.idirak.com/> |
-| 75 | Motor Game | موتور ئويۇنى | <https://motor-game.idirak.com/> |
-| 76 | Anatomy Studio | ئاناتومىيە دەرىسخانىسى | <https://anatomy.idirak.com/> |
-| 77 | Bulbulbagh | بۈلبۈلباغ | <https://bulbulbagh.idirak.com/> |
-| 78 | Circuitz | توك يولى | <https://tokyoli.idirak.com/> |
-| 79 | Betim | بېتىم | <https://betim.idirak.com/> |
-| 80 | Uyghur Sketchbook | ئۇيغۇر سىزما دەپتىرى | <https://sizma.idirak.com/> |
-| 81 | Mimar | مېمار | <https://mimar.idirak.com/> |
-| 82 | Chin Tömür Batur | چىن تۆمۈر باتۇر | <https://batur.idirak.com/> |
-| 83 | Imla | ئىملا | <https://imla.idirak.com/> |
-| 84 | Qutadghu Bilig | قۇتادغۇبىلىك | <https://bilik.idirak.com/> |
-| 85 | Uyghur Names Dictionary | ئۇيغۇرچە ئىسىملار لۇغىتى | <https://isim.idirak.com/> |
-| 86 | Seed Atlas | ئۇرۇق ئاتلىسى | <https://seeds.idirak.com/> |
-| 87 | Car Race | ماشىنا مۇسابىقىسى | <https://race.idirak.com/> |
-| 88 | Kidsbook | بالىلار كىتابلىرى | <https://aynuri.idirak.com/> |
-| 89 | Classic Player | كىلاسسىك قويغۇچ | <https://kuy.idirak.com/> |
-| 90 | 12 Muqam | 12 مۇقام تورى | <https://muqam.idirak.com/> |
-| 91 | Descent | چۈشۈش | <https://welspit.idirak.com/> |
-| 92 | Operation Safe Return | بىخەتەر قايتىش ھەرىكىتى | <https://mergen.idirak.com/> |
-| 93 | Ink — Turf Battle | سىياھ — زېمىن توپىلىڭى | <https://seyah.idirak.com/> |
-| 94 | Ink Wave | سىياھ دولقۇنى | <https://seyah-purkush.idirak.com/> |
-| 95 | Journey to the Homeland | ۋەتەنگە ساياھەت | <https://ziyaret.idirak.com/> |
-| 96 | Iman Noor Quran | ئىمان نۇرى · قۇرئان | <https://quran.idirak.com/> |
-| 97 | Rocket — Ascent | راكېتا · ئاسېنت | <https://rocket.idirak.com/> |
-| 98 | Lughet Dictionary | لۇغەت | <https://lughet.idirak.com/> |
+| 53 | Zaman Idrak | زامان ئىدراك | <https://zaman.idirak.com/> |
+| 54 | Zerre + | زەررە | <https://zerre.idirak.com/> |
+| 55 | OCR Scanner | OCR سكانېر | <https://ocr.idirak.com/> |
+| 56 | Voice to Text | ئاۋازنى تېكىستقا | <https://voice.idirak.com/> |
+| 57 | ASR Voice Recognition | ASR ئاۋاز تونۇش | <https://asr.idirak.com/> |
+| 58 | Text to Speech | تېكىستنى ئاۋازغا | <https://tts.idirak.com/> |
+| 59 | Speed Test | تېزلىك سىنىقى | <https://speed.idirak.com/> |
+| 60 | Arzu | ئارزۇ | <https://arzu.idirak.com/> |
+| 61 | Weten | ۋەتەن | <https://weten.idirak.com/> |
+| 62 | Palwan | پالۋان | <https://palwan.idirak.com/> |
+| 63 | Dunyarim | دۇنيارىم | <https://dunyarim.idirak.com/> |
+| 64 | Bazar | بازار | <https://bazar.idirak.com/> |
+| 65 | Kelgusi | كەلگۈسى | <https://kelgusi.idirak.com/> |
+| 66 | Generate | رەسىم ھاسىللىغۇچ | <https://generate.idirak.com/> |
+| 67 | Simple Notes | ئاددى خاتىرە | <https://write.idirak.com/> |
+| 68 | Writers | يازغۇچىلار | <https://writers.idirak.com/> |
+| 69 | Oyun Idirak | ئويۇن ئىدراك | <https://oyun.idirak.com/> |
+| 70 | Uyghur English | ئىنگلىزچە ئۆگىنىش | <https://english.idirak.com/> |
+| 71 | Heroes | قەھرىمانلار | <https://heroes.idirak.com/> |
+| 72 | Neqish | نەقىش | <https://neqish.idirak.com/> |
+| 73 | Meydan Battle Game | مەيدان سوقۇش ئويۇنى | <https://meydan.idirak.com/> |
+| 74 | Motor Game | موتور ئويۇنى | <https://motor-game.idirak.com/> |
+| 75 | Anatomy Studio | ئاناتومىيە دەرىسخانىسى | <https://anatomy.idirak.com/> |
+| 76 | Bulbulbagh | بۈلبۈلباغ | <https://bulbulbagh.idirak.com/> |
+| 77 | Circuitz | توك يولى | <https://tokyoli.idirak.com/> |
+| 78 | Betim | بېتىم | <https://betim.idirak.com/> |
+| 79 | Uyghur Sketchbook | ئۇيغۇر سىزما دەپتىرى | <https://sizma.idirak.com/> |
+| 80 | Mimar | مېمار | <https://mimar.idirak.com/> |
+| 81 | Chin Tömür Batur | چىن تۆمۈر باتۇر | <https://batur.idirak.com/> |
+| 82 | Imla | ئىملا | <https://imla.idirak.com/> |
+| 83 | Qutadghu Bilig | قۇتادغۇبىلىك | <https://bilik.idirak.com/> |
+| 84 | Uyghur Names Dictionary | ئۇيغۇرچە ئىسىملار لۇغىتى | <https://isim.idirak.com/> |
+| 85 | Seed Atlas | ئۇرۇق ئاتلىسى | <https://seeds.idirak.com/> |
+| 86 | Car Race | ماشىنا مۇسابىقىسى | <https://race.idirak.com/> |
+| 87 | Kidsbook | بالىلار كىتابلىرى | <https://aynuri.idirak.com/> |
+| 88 | Classic Player | كىلاسسىك قويغۇچ | <https://kuy.idirak.com/> |
+| 89 | 12 Muqam | 12 مۇقام تورى | <https://muqam.idirak.com/> |
+| 90 | Descent | چۈشۈش | <https://welspit.idirak.com/> |
+| 91 | Operation Safe Return | بىخەتەر قايتىش ھەرىكىتى | <https://mergen.idirak.com/> |
+| 92 | Ink — Turf Battle | سىياھ — زېمىن توپىلىڭى | <https://seyah.idirak.com/> |
+| 93 | Ink Wave | سىياھ دولقۇنى | <https://seyah-purkush.idirak.com/> |
+| 94 | Journey to the Homeland | ۋەتەنگە ساياھەت | <https://ziyaret.idirak.com/> |
+| 95 | Iman Noor Quran | ئىمان نۇرى · قۇرئان | <https://quran.idirak.com/> |
+| 96 | Rocket — Ascent | راكېتا · ئاسېنت | <https://rocket.idirak.com/> |
+| 97 | Lughet Dictionary | لۇغەت | <https://lughet.idirak.com/> |
+| 98 | Teklimakan | تەكلىماكان | <https://teklimakan.idirak.com/> |
 
 Domain policy: all 98 tools should eventually use `idirak.com` subdomains. `tilim.net` is being retired with automatic renewal disabled; its working addresses remain temporarily during Tilim's transition. Do not purchase or renew additional domains.
 

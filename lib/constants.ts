@@ -661,14 +661,6 @@ export const tools: Tool[] = [
     category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
   },
   {
-    id: 45,
-    name: { uy: "يىلان", en: "Snake" },
-    description: { uy: "نېئون ئۇسلۇبىدىكى ئۇيغۇرچە يىلان ئويۇنى: بەش ھالەت ۋە سەككىز خىل كۈچ", en: "A neon Uyghur snake game with five modes and eight power-ups." },
-    url: "https://yilan.idirak.com/",
-    icon: ImageIcon,
-    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
-  },
-  {
     id: 46,
     name: { uy: "زامان ئىدراك", en: "Zaman Idrak" },
     description: { uy: "كىشى ئەقىلىدىن ئاشىدىغان كەلگۈسىنى كۆرۈڭ.", en: "Discover the future beyond human intelligence." },
@@ -1125,6 +1117,18 @@ export const tools: Tool[] = [
     url: "https://putuk.idirak.com/",
     icon: NotebookPen,
     category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
+    isNew: true,
+  },
+  {
+    id: 102,
+    name: { uy: "تەكلىماكان", en: "Teklimakan" },
+    description: {
+      uy: "تەكلىماكان چۆلىدىكى ھاياتنى توغراق، دەريا، بوستانلىق ۋە قۇم بۆلەكلىرى ئارقىلىق بايقايدىغان ئۆزئارا تەسىرلىك ھېكايە؛ مەۋھۇم توغراقلىققا توغراق تىكىش ۋە «چۆلدىن سوراڭ» يېتەكچىسى بار.",
+      en: "An interactive story of life in the Taklamakan Desert through its poplar, river, oasis and sand sections, with a plant-a-poplar community grove and an Ask the desert guide.",
+    },
+    url: "https://teklimakan.idirak.com/",
+    icon: Sprout,
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
     isNew: true,
   },
 ];
