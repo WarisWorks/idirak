@@ -1189,7 +1189,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "Veo 3.1 (Google)، Kling 3.0، Runway Gen-4.5، Seedance 2.0 — تېكىستتىن ياكى رەسىمدىن ۋىدىيو ياسايدۇ. OpenAI نىڭ Sora سى 2026-يىلى 26-ئاپرېل توختىتىلدى."
+      "text": "Gemini Omni Flash (Google)، Kling 4.0، Seedance 2.5، Runway Gen-4.5 — تېكىستتىن ياكى رەسىمدىن ۋىدىيو ياسايدۇ (2026-يىلى 24-ئۆكتەبىر ھالىتى). OpenAI نىڭ Sora سى 2026-يىلى 26-ئاپرېلدا، API سى 24-سېنتەبىردە توختىتىلدى؛ Gemini API دىكى Veo 3.1 Preview مۇ 22-ئۆكتەبىردە توختىتىلدى."
     },
     {
       "type": "heading",
@@ -19306,16 +19306,14 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "level": 2
     },
     {
-      "type": "list-item",
-      "text": "Idirak — AI دۇنياسى قامۇسى: https://www.idirak.com/articles/ai-encyclopedia"
+      "type": "link",
+      "text": "AI دۇنياسى قامۇسى",
+      "href": "/articles/ai-encyclopedia"
     },
     {
-      "type": "list-item",
-      "text": "Idirak — ئۇيغۇر تىلى ۋە سۈنئىي ئىدراك: https://www.idirak.com/articles/uyghur-nlp-low-resource"
-    },
-    {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن ئۇيغۇرچە AI ئاتالغۇلار لۇغىتى"
+      "type": "link",
+      "text": "ئۇيغۇر تىلى ۋە سۈنئىي ئىدراك",
+      "href": "/articles/uyghur-nlp-low-resource"
     }
   ],
   "speech-ai-asr-tts": [
@@ -19776,7 +19774,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئەمەلىي نەتىجىسى: ئوخشاش مەنىدىكى جۈملە ئۇيغۇرچىدە ئىنگلىزچىدىكىدىن بىر نەچچە ھەسسە كۆپ بەلگە ئىگىلەيدۇ. بۇ ئۈچ تەرەپتىن زىيان — context كۆزنىكى تېزرەك تولىدۇ، API خىراجىتى ئېشىپ كېتىدۇ، ۋە مودېلنىڭ سۆز ئىچىدىكى مەنە قۇرۇلمىسىنى تونۇشى قىيىنلىشىدۇ."
+      "text": "ئەمەلىي نەتىجىسى: ئوخشاش مەنىدىكى جۈملە ئۇيغۇرچىدە ئىنگلىزچىدىكىدىن كۆپىنچە خېلى كۆپ بەلگە ئىگىلەيدۇ. بۇ ئۈچ تەرەپتىن زىيان — context كۆزنىكى تېزرەك تولىدۇ، API خىراجىتى ئېشىپ كېتىدۇ، ۋە مودېلنىڭ سۆز ئىچىدىكى مەنە قۇرۇلمىسىنى تونۇشى قىيىنلىشىدۇ."
     },
     {
       "type": "heading",
@@ -19811,7 +19809,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئىنگلىزچە ئۈچۈن ئونلىغان ئۆلچەم سىنىقى بار. ئۇيغۇرچە ئۈچۈن ئاساسەن يوق. شۇڭا «قايسى مودېل ئۇيغۇرچىدە ياخشى؟» دېگەن سوئالغا سان بىلەن جاۋاب بېرەلمەيمىز."
+      "text": "ئىنگلىزچە ئۈچۈن ئونلىغان ئۆلچەم سىنىقى بار. ئۇيغۇرچە ئۈچۈن ناھايىتى ئاز — مەسىلەن، FLORES+ تەرجىمە ئۆلچىمىدە ئۇيغۇرچە (uig_Arab) بار، ئەمما ئۇيغۇرچە بىلىم، ئويلاش ۋە يېزىقچىلىق ئىقتىدارىنى ئۆلچەيدىغان كەڭ قوللىنىلىدىغان ئۆلچەم يوق دېيەرلىك. شۇڭا «قايسى مودېل ئۇيغۇرچىدە ياخشى؟» دېگەن سوئالغا ئىشەنچلىك سان بىلەن جاۋاب بېرىش تەس."
     },
     {
       "type": "paragraph",
@@ -19881,7 +19879,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "list-item",
-      "text": "مۇھىم خىزمەتتە جاۋابنى چوقۇم تەكشۈرۈڭ. ئۇيغۇرچىدە ئويدۇرما جاۋاب (hallucination) نىسبىتى ئىنگلىزچىدىكىدىن يۇقىرى."
+      "text": "مۇھىم خىزمەتتە جاۋابنى چوقۇم تەكشۈرۈڭ. ئۇيغۇرچىدەك تۆۋەن مەنبەلىك تىللاردا مودېلنىڭ بىلىمى ئازراق، شۇڭا ئويدۇرما جاۋاب (hallucination) ۋە ئىملا خاتالىقى كۆپرەك ئۇچرايدۇ."
     },
     {
       "type": "list-item",
@@ -19893,24 +19891,24 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "level": 2
     },
     {
-      "type": "list-item",
-      "text": "Idirak — ئۇيغۇرچە AI ئاتالغۇلار لۇغىتى: https://www.idirak.com/articles/uyghur-ai-glossary"
+      "type": "link",
+      "text": "ئۇيغۇرچە AI ئاتالغۇلار لۇغىتى",
+      "href": "/articles/uyghur-ai-glossary"
     },
     {
-      "type": "list-item",
-      "text": "Idirak — نازۇك تەڭشەش (fine-tuning) قوللانمىسى: https://www.idirak.com/articles/fine-tuning"
+      "type": "link",
+      "text": "نازۇك تەڭشەش (fine-tuning) قوللانمىسى",
+      "href": "/articles/fine-tuning"
     },
     {
-      "type": "list-item",
-      "text": "Hugging Face — تۆۋەن مەنبەلىك تىللار ئۈچۈن مودېل ۋە سانلىق مەلۇمات: https://huggingface.co/"
+      "type": "link",
+      "text": "FLORES+ — ئۇيغۇرچىنى ئۆز ئىچىگە ئالغان كۆپ تىللىق تەرجىمە ئۆلچىمى",
+      "href": "https://huggingface.co/datasets/openlanguagedata/flores_plus"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن ئۇيغۇر تىلى ۋە AI تەھلىلى"
-    },
-    {
-      "type": "paragraph",
-      "text": "low-resource language · tokenization · RTL · ULY"
+      "type": "link",
+      "text": "Hugging Face — مودېل ۋە سانلىق مەلۇمات",
+      "href": "https://huggingface.co/"
     }
   ],
   "ai-image-video-generation": [
@@ -19955,26 +19953,26 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "2026-يىلىنىڭ ھالىتى. بۇ ساھە تېز ئۆزگىرىدۇ، شۇڭا نەشرى نومۇرلىرىنى تەكشۈرۈپ تۇرۇش كېرەك."
+      "text": "2026-يىلى 24-ئۆكتەبىردىكى ھالىتى (ھەر بىرى رەسمىي بەتتىن تەكشۈرۈلدى). بۇ ساھە تېز ئۆزگىرىدۇ، شۇڭا نەشرى نومۇرلىرىنى تەكشۈرۈپ تۇرۇش كېرەك."
     },
     {
       "type": "table",
       "rows": [
         [
           "مودېل",
-          "كۈچلۈك تەرىپى"
+          "ئالاھىدىلىكى"
         ],
         [
-          "GPT-Image-2 (ChatGPT Images 2.0)",
-          "ھەقىقىي سۈرەتكە ئوخشاش نەتىجە ۋە مۇرەككەپ تەلەپنى چۈشىنىش"
+          "OpenAI GPT Image 2.5 (Sunburst / Flare)",
+          "API دىكى ھازىرقى رەسىم مودېلى: Sunburst تەھرىر ئېنىقلىقى ئۈچۈن، Flare تېز كۈندىلىك ھاسىللاش ئۈچۈن"
         ],
         [
-          "Midjourney v7",
-          "بەدىئىي ۋە تەھرىر سۈپىتى — مودا، مېمارچىلىق، ئۇقۇم لايىھىسى"
+          "Midjourney V8.2",
+          "2026-يىلى 24-ئىيۇلدىن باشلاپ default نەشرى؛ بەدىئىي سۈپەت، شەخسىيلاشتۇرۇش ۋە يېڭى Edit Model"
         ],
         [
-          "Nano Banana Pro",
-          "ئۇسلۇبلاشتۇرۇلغان، ئىجادىي نەتىجە"
+          "Google Nano Banana 2.1 / Nano Banana Pro",
+          "Gemini رەسىم مودېللىرى: 2.1 تېز ۋە يېڭى، Pro ئەڭ مۇرەككەپ ۋەزىپىلەر ئۈچۈن"
         ]
       ]
     },
@@ -19991,30 +19989,26 @@ export const articleContent: Record<string, ArticleBlock[]> = {
           "ئالاھىدىلىكى"
         ],
         [
-          "Google Veo 3.1",
-          "تەلەپكە ئەگىشىش، ئىچكى ئاۋاز ۋە 4K چىقىرىش — ئومۇمىي جەھەتتىن ئەڭ تەڭپۇڭ"
+          "Google Gemini Omni Flash",
+          "Gemini API دا سىن ھاسىللاش ۋە سۆھبەت ئارقىلىق تەھرىرلەش؛ Veo 3.1 Preview نىڭ ئورنىنى ئالدى (Veo 3.1 Preview 2026-يىلى 22-ئۆكتەبىردە توختىتىلدى)"
         ],
         [
-          "Kling 3.0",
-          "كىنو يورۇقلۇقى ۋە مۇرەككەپ ھەرىكەت؛ كۆپ كادىرلىق ھېكايە شەكلى"
+          "Kling 4.0 (Kuaishou)",
+          "2026-يىلى 15-ئۆكتەبىردە چىققان؛ بىر قېتىمدا 30 سېكۇنتقىچە سىن، 10 كادىرغىچە keyframe"
         ],
         [
-          "Seedance 2.0 (ByteDance)",
-          "2026-يىلى 2-ئايدا چىققان، Artificial Analysis تىزىملىكىدە ئالدىنقى ئورۇندا"
+          "Seedance 2.5 (ByteDance)",
+          "2026-يىلى 31-ئىيۇلدا چىققان؛ ئاۋاز بىلەن بىللە ئۇزۇن سىن ۋە كۆپ خىل پايدىلىنىش ماتېرىيالى"
         ],
         [
           "Runway Gen-4.5",
-          "كەسپىي تەھرىر ئېقىمىغا ماس كېلىدۇ"
-        ],
-        [
-          "Luma Ray 3.2 / MiniMax Hailuo 2.3",
-          "تېز ۋە ئەرزان تاللاش"
+          "2025-يىلى دېكابىردا چىققان؛ Runway نىڭ ھازىرقى ئاساسىي سىن مودېلى، 2–10 سېكۇنت، 720p"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "مۇھىم ئەسكەرتىش: OpenAI نىڭ Sora سى 2026-يىلى 4-ئاينىڭ 26-كۈنى تور ۋە ئەپ شەكلىدە توختىتىلدى، API سى بولسا 9-ئاينىڭ 24-كۈنى توختايدۇ. يېڭى خىزمەتنى Sora ئۈستىگە قۇرماڭ."
+      "text": "مۇھىم ئەسكەرتىش: OpenAI نىڭ Sora سى 2026-يىلى 26-ئاپرېلدا تور ۋە ئەپ شەكلىدە توختىتىلدى، Sora API (Videos API ۋە sora-2 مودېللىرى) بولسا 2026-يىلى 24-سېنتەبىردە توختىتىلدى؛ OpenAI ئورنىنى باسىدىغان مودېل كۆرسەتمىدى. Google مۇ Gemini API دىكى Veo 3.1 Preview نى 22-ئۆكتەبىردە توختاتتى. شۇڭا Preview مودېللارنى مۇھىم خىزمەتكە ئىشلەتمەڭ."
     },
     {
       "type": "heading",
@@ -20118,20 +20112,49 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "level": 2
     },
     {
-      "type": "list-item",
-      "text": "Artificial Analysis — رەسىم ۋە سىن مودېللىرى تىزىملىكى: https://artificialanalysis.ai/"
+      "type": "link",
+      "text": "OpenAI — Image generation",
+      "href": "https://developers.openai.com/api/docs/guides/image-generation"
     },
     {
-      "type": "list-item",
-      "text": "Idirak — تەلەپ ئىنژېنېرلىقى قوللانمىسى: https://www.idirak.com/articles/prompt-engineering"
+      "type": "link",
+      "text": "OpenAI — Deprecations (Sora)",
+      "href": "https://developers.openai.com/api/docs/deprecations"
     },
     {
-      "type": "paragraph",
-      "text": "تۈزگۈچى: سۈنئىي ئىدراك — idirak.com ئۈچۈن رەسىم ۋە سىن ھاسىللاش قوللانمىسى"
+      "type": "link",
+      "text": "Midjourney — Version",
+      "href": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
     },
     {
-      "type": "paragraph",
-      "text": "diffusion · Veo 3.1 · Kling 3.0 · Midjourney v7 · Seedance 2.0"
+      "type": "link",
+      "text": "Google — Nano Banana image generation",
+      "href": "https://ai.google.dev/gemini-api/docs/image-generation"
+    },
+    {
+      "type": "link",
+      "text": "Google — Video generation (Gemini Omni Flash)",
+      "href": "https://ai.google.dev/gemini-api/docs/video"
+    },
+    {
+      "type": "link",
+      "text": "Kuaishou — Kling 4.0",
+      "href": "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/"
+    },
+    {
+      "type": "link",
+      "text": "ByteDance Seed — Seedance 2.5",
+      "href": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+    },
+    {
+      "type": "link",
+      "text": "Runway — Gen-4.5",
+      "href": "https://runway.com/research/introducing-runway-gen-4.5"
+    },
+    {
+      "type": "link",
+      "text": "تەلەپ ئىنژېنېرلىقى قوللانمىسى",
+      "href": "/articles/prompt-engineering"
     }
   ],
   "llm-wiki": [
