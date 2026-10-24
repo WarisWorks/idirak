@@ -281,6 +281,20 @@ export const articleFaq: Record<string, ArticleFaqEntry[]> = {
     { question: "RAG بىلەن Fine-tuning نىڭ پەرقى نېمە؟", answer: "RAG مودېلنى ئۆزگەرتمەي، سوئال سورالغاندا ھۆججەتلەردىن مۇناسىۋەتلىك بۆلەكنى تېپىپ Prompt قا قوشىدۇ — يېڭى ياكى شەخسىي بىلىم ئۈچۈن ماس. Fine-tuning بولسا مودېلنىڭ ئېغىرلىقىنى قايتا تەربىيىلەپ ئۇسلۇب ياكى ۋەزىپە ماھارىتىنى ئۆزگەرتىدۇ." },
     { question: "RAG سىستېمىسىنى قانداق باھالايمەن؟", answer: "RAGAS قاتارلىق قوراللار ئارقىلىق Faithfulness (جاۋابنىڭ مەنبەگە سادىقلىقى)، Answer Relevancy، Context Recall ۋە Context Precision نى ئۆلچەيسىز." },
   ],
+  "aws": [
+    { question: "AWS نىڭ قانچە مىنتاقىسى بار؟", answer: "2026-يىلى ئۆكتەبىرگىچە AWS نىڭ 39 جۇغراپىيىلىك مىنتاقىسى ۋە 124 ئىشلىتىش رايونى (Availability Zone) بار؛ سەئۇدى ئەرەبىستان ۋە چىلىدە يەنە ئىككى مىنتاقە قۇرۇش پىلانلانغان." },
+    { question: "قايسى AWS مۇلازىمەتلىرى توختىتىلدى؟", answer: "QLDB (2025-يىلى 31-ئىيۇل)، DeepLens، Panorama ۋە Lookout for Vision پۈتۈنلەي توختىتىلدى؛ App Mesh 2026-يىلى 30-سېنتەبىر، Pinpoint 30-ئۆكتەبىر ئاخىرلىشىدۇ. Cloud9، CodeCatalyst، Forecast، Kendra، App Runner قاتارلىقلار يېڭى خېرىدار قوبۇل قىلمايدۇ." },
+    { question: "AWS دا ھەقسىز سىناپ باقسام بولامدۇ؟", answer: "بولىدۇ. 2025-يىلى 15-ئىيۇلدىن باشلاپ يېڭى ھېساباتلار $200 غىچە ھەقسىز كرېدىت ئالىدۇ، بەزى مۇلازىمەتلەرنىڭ ئايلىق ھەقسىز چېكىمۇ بار." },
+  ],
+  "azure": [
+    { question: "Azure OpenAI Service ھازىر نېمە دەپ ئاتىلىدۇ؟", answer: "Azure OpenAI ھازىر Microsoft Foundry ئىچىدىكى «Azure OpenAI in Foundry Models». 2025-يىلى Ignite دا Azure AI Foundry نىڭ نامى Microsoft Foundry، Azure AI Services (Cognitive Services) نىڭ نامى Foundry Tools غا ئۆزگەرتىلدى." },
+    { question: "Azure نىڭ ھەقسىز ھېساباتىدا نېمىلەر بار؟", answer: "يېڭى ئابونتلار 30 كۈن ئىچىدە ئىشلىتىدىغان $200 كرېدىت، 12 ئاي داۋاملىشىدىغان 20+ مەشھۇر مۇلازىمەتنىڭ ھەقسىز ئايلىق مىقدارى ۋە 65+ دائىم ھەقسىز مۇلازىمەتكە ئېرىشىدۇ." },
+    { question: "Microsoft نىڭ OpenAI دىكى ئۈلۈشى قانچىلىك؟", answer: "2025-يىلى 28-ئۆكتەبىردىكى قايتا تەشكىللەشتىن كېيىن Microsoft OpenAI Group PBC نىڭ تەخمىنەن 27% ئۈلۈشىگە ئىگە." },
+  ],
+  "ai-encyclopedia": [
+    { question: "2026-يىلى ئەڭ كۈچلۈك LLM لار قايسىلار؟", answer: "2026-يىلى ئۆكتەبىردىكى ئاساسلىق تىجارەت مودېللىرى OpenAI نىڭ GPT-6 ئائىلىسى، Anthropic نىڭ Claude 5.5 ۋە Fable 5.1، Google نىڭ Gemini 4 Argon. ئوچۇق ئېغىرلىقلىق مودېللاردا DeepSeek V4، Qwen3.8 ۋە Meta نىڭ Muse Spark Open ئالدىنقى قاتاردا." },
+    { question: "Context window دېگەن نېمە؟", answer: "مودېل بىر قېتىمدا كۆرەلەيدىغان token لارنىڭ ئەڭ كۆپ سانى. GPT-6 ۋە Claude 5.5 ئائىلىلىرىدە تەخمىنەن 1M، Gemini 4 Argon دا 1,048,576 token." },
+  ],
   "perplexity-ai": [
     { question: "Perplexity نېمە؟", answer: "Perplexity — تورنى ھەقىقىي ۋاقىتتا ئىزدەپ، سوئالغا مەنبەلىك بىۋاسىتە جاۋاب بېرىدىغان AI ئىزدەش قورالى. 2022-يىلى قۇرۇلغان." },
     { question: "Perplexity نىڭ باھاسى قانچە؟", answer: "Free ھەقسىز. Pro ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17). Max ئايلىق $200 ياكى يىللىق $2,000. (2026-يىلى ئۆكتەبىر)" },
