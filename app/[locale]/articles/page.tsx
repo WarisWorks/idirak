@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "ai-chat-privacy": {
+    badgeClass: "border-emerald-300/25 bg-emerald-300/10 text-emerald-100",
+    iconClass: "from-emerald-300 to-indigo-400",
+    lineClass: "from-emerald-300 via-teal-300 to-indigo-300",
+    chipClass: "border-emerald-300/20 bg-emerald-300/10 text-emerald-100",
+    glow: "linear-gradient(135deg, rgba(110, 231, 183, 0.18), transparent 50%)",
+  },
   "ai-deepfakes": {
     badgeClass: "border-pink-300/25 bg-pink-300/10 text-pink-100",
     iconClass: "from-pink-300 to-cyan-300",

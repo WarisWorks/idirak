@@ -1,5 +1,37 @@
 [
   {
+    "id": "ai-chat-privacy",
+    "title": {
+      "uy": "AI بىلەن پاراڭ ۋە شەخسىي مەخپىيەتلىك — يازغانلىرىڭىز نەگە بارىدۇ؟",
+      "en": "AI Chat Privacy — Where Does What You Type Go?"
+    },
+    "description": {
+      "uy": "ChatGPT، Claude ۋە Gemini غا يازغانلىرىڭىز قانچە ۋاقىت ساقلىنىدۇ، تەربىيىلەشكە ئىشلىتىلەمدۇ، كىم كۆرىدۇ — ۋە ئۇنى قانداق تىزگىنلەيسىز.",
+      "en": "How ChatGPT, Claude and Gemini store, review and train on your chats, the settings that control it (training opt-out, temporary chats, deletion), and what never to type — from OpenAI, Anthropic and Google's own privacy pages."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "shield",
+    "date": "2026-10-25",
+    "image": "/articles/images/ai-chat-privacy-art.webp",
+    "keywords": [
+      "AI شەخسىي مەخپىيەتلىك",
+      "ChatGPT مەخپىيەتلىك",
+      "ۋاقىتلىق پاراڭ",
+      "AI privacy",
+      "ChatGPT data controls",
+      "Claude privacy",
+      "Gemini Keep Activity",
+      "temporary chat",
+      "AI chat data retention",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-25"
+  },
+  {
     "id": "ai-deepfakes",
     "title": {
       "uy": "Deepfake — ساختا رەسىم، ۋىدېيو ۋە ئاۋازنى قانداق تونۇيمىز؟",
