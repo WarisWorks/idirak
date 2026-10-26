@@ -1,5 +1,38 @@
 [
   {
+    "id": "jensen-huang-nvidia",
+    "title": {
+      "uy": "Jensen Huang ۋە NVIDIA — AI دەۋرىنىڭ ماتورىنى ياسىغان ئادەم نېمە ئىستەيدۇ؟",
+      "en": "Jensen Huang and NVIDIA — What Does the Man Behind AI's Engine Want?"
+    },
+    "description": {
+      "uy": "Jensen Huang كىم، NVIDIA قانداق قىلىپ AI دەۋرىنىڭ ماتورىغا ئايلاندى ۋە ئۇ يەنە نېمە ئىستەيدۇ؟ AI زاۋۇتلىرى، روبوتلار ۋە مۇستەقىل AI.",
+      "en": "Who Jensen Huang is, how NVIDIA went from a Denny's booth to the engine of AI (GPU, CUDA, data centers), and what he wants next — AI factories, agents, physical AI and sovereign AI — with NVIDIA, CNBC and Axios sources. AI Leaders series, part 1."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-10-26",
+    "image": "/articles/images/jensen-huang-nvidia-art.webp",
+    "keywords": [
+      "Jensen Huang",
+      "جېنسېن خۇاڭ",
+      "NVIDIA",
+      "AI رەھبەرلىرى",
+      "AI زاۋۇتى",
+      "GPU",
+      "CUDA",
+      "AI factory",
+      "sovereign AI",
+      "physical AI",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-26"
+  },
+  {
     "id": "ai-chat-privacy",
     "title": {
       "uy": "AI بىلەن پاراڭ ۋە شەخسىي مەخپىيەتلىك — يازغانلىرىڭىز نەگە بارىدۇ؟",

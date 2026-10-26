@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "jensen-huang-nvidia": {
+    badgeClass: "border-lime-300/25 bg-lime-300/10 text-lime-100",
+    iconClass: "from-lime-300 to-cyan-400",
+    lineClass: "from-lime-300 via-emerald-300 to-cyan-300",
+    chipClass: "border-lime-300/20 bg-lime-300/10 text-lime-100",
+    glow: "linear-gradient(135deg, rgba(190, 242, 100, 0.18), transparent 50%)",
+  },
   "ai-chat-privacy": {
     badgeClass: "border-emerald-300/25 bg-emerald-300/10 text-emerald-100",
     iconClass: "from-emerald-300 to-indigo-400",
