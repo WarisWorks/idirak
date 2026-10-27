@@ -12,7 +12,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: `${CANONICAL_SITE_ORIGIN}/sitemap.xml`,
+    sitemap: [
+      `${CANONICAL_SITE_ORIGIN}/sitemap.xml`,
+      `${CANONICAL_SITE_ORIGIN}/news-sitemap.xml`,
+    ],
     host: CANONICAL_SITE_ORIGIN,
   };
 }

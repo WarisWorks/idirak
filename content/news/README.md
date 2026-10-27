@@ -88,3 +88,31 @@ Anything else (HTML, images, tables) is shown as plain text.
 `npm test` (`scripts/news-content.test.mjs`) validates every post's file name
 and frontmatter, and `npm run build` fails with a clear message if a post is
 malformed.
+
+## Search indexing
+
+- `/news-sitemap.xml` lists posts (and newly dated articles) from the last two
+  days for Google News–style crawlers. `robots.txt` points at it next to the
+  main sitemap.
+- Pushing a news Markdown file (or article under `public/articles/`) to `main`
+  triggers the **IndexNow** GitHub Action, which notifies Bing and other
+  IndexNow partners. You can also run locally:
+
+  ```bash
+  npm run indexnow -- https://www.idirak.com/news/YYYY-MM-DD-slug
+  npm run indexnow -- --from-git HEAD~1 HEAD
+  ```
+
+  Google does not use IndexNow; request indexing in Google Search Console.
+
+To automate the ping from GitHub Actions once a token with the `workflow`
+scope can write `.github/workflows/`, add a workflow that runs on pushes to
+`main` touching `content/news/**` or `public/articles/**` and executes:
+
+```bash
+node scripts/indexnow.mjs --from-git "$BEFORE_SHA" "$GITHUB_SHA"
+```
+
+Until then, run the same command after merging a news or article PR (or use
+`npm run indexnow -- <url> …`).
+

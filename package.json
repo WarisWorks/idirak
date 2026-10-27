@@ -18,7 +18,8 @@
     "prebuild": "npm run check:assets && npm run validate:seo && npm run check:llms && npm run check:og-version",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "cookies-next": "^6.1.1",
