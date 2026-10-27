@@ -460,7 +460,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "ئىنساندىن ئۈستۈن سۈنئىي ئىدراك — ASI",
+      "text": "دەرىجىدىن تاشقىرى سۈنئىي ئىدراك — ASI",
       "level": 2
     },
     {
@@ -18805,8 +18805,8 @@ export const articleContent: Record<string, ArticleBlock[]> = {
         ],
         [
           "Superintelligence (ASI)",
-          "ئىنساندىن ئۈستۈن سۈنئىي ئىدراك",
-          "ھەممە ساھەدە ئەڭ ئاقىللىق ئىنساندىنمۇ ئۈستۈن بولغان پەرەزىي سۈنئىي ئىدراك سەۋىيىسى."
+          "دەرىجىدىن تاشقىرى سۈنئىي ئىدراك",
+          "ھەممە ساھەدە ئەڭ ئاقىللىق ئىنساندىنمۇ ئۈستۈن بولغان پەرەزىي سەۋىيە."
         ],
         [
           "Model",
