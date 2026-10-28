@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "sam-altman-openai": {
+    badgeClass: "border-violet-300/25 bg-violet-300/10 text-violet-100",
+    iconClass: "from-violet-300 to-pink-400",
+    lineClass: "from-violet-300 via-fuchsia-300 to-pink-300",
+    chipClass: "border-violet-300/20 bg-violet-300/10 text-violet-100",
+    glow: "linear-gradient(135deg, rgba(196, 181, 253, 0.18), transparent 50%)",
+  },
   "jensen-huang-nvidia": {
     badgeClass: "border-lime-300/25 bg-lime-300/10 text-lime-100",
     iconClass: "from-lime-300 to-cyan-400",

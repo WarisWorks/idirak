@@ -1,5 +1,38 @@
 [
   {
+    "id": "sam-altman-openai",
+    "title": {
+      "uy": "Sam Altman ۋە OpenAI — ChatGPT نىڭ ئارقىسىدىكى ئادەم نېمە ئىستەيدۇ؟",
+      "en": "Sam Altman and OpenAI — What Does the Man Behind ChatGPT Want?"
+    },
+    "description": {
+      "uy": "Sam Altman كىم، ئۇ قانداق قىلىپ Loopt ۋە Y Combinator دىن OpenAI ۋە ChatGPT غىچە كەلدى ۋە ئۇ نېمە ئىستەيدۇ؟ دەرىجىدىن تاشقىرى سۈنئىي ئىدراك، Stargate ۋە بىخەتەرلىك.",
+      "en": "Who Sam Altman is, how he went from Loopt and Y Combinator to OpenAI and ChatGPT, the 2023 firing, and what he wants next — superintelligence, cheap AI for everyone, Stargate compute and faster science — plus the safety debate, with OpenAI, Fortune, Guardian and CNBC sources. AI Leaders series, part 2."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-10-28",
+    "image": "/articles/images/sam-altman-openai-art.webp",
+    "keywords": [
+      "Sam Altman",
+      "سام ئالتمان",
+      "OpenAI",
+      "ChatGPT",
+      "AI رەھبەرلىرى",
+      "Y Combinator",
+      "Stargate",
+      "superintelligence",
+      "دەرىجىدىن تاشقىرى سۈنئىي ئىدراك",
+      "AGI",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-10-28"
+  },
+  {
     "id": "jensen-huang-nvidia",
     "title": {
       "uy": "Jensen Huang ۋە NVIDIA — AI دەۋرىنىڭ ماتورىنى ياسىغان ئادەم نېمە ئىستەيدۇ؟",
