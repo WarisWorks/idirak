@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "dario-amodei-anthropic": {
+    badgeClass: "border-amber-300/25 bg-amber-300/10 text-amber-100",
+    iconClass: "from-amber-300 to-orange-400",
+    lineClass: "from-amber-300 via-orange-300 to-rose-300",
+    chipClass: "border-amber-300/20 bg-amber-300/10 text-amber-100",
+    glow: "linear-gradient(135deg, rgba(252, 211, 77, 0.18), transparent 50%)",
+  },
   "sam-altman-openai": {
     badgeClass: "border-violet-300/25 bg-violet-300/10 text-violet-100",
     iconClass: "from-violet-300 to-pink-400",
