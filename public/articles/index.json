@@ -1,5 +1,37 @@
 [
   {
+    "id": "dario-amodei-anthropic",
+    "title": {
+      "uy": "Dario Amodei ۋە Anthropic — AI نىڭ خەتىرىدىن ئاگاھلاندۇرىدىغان ئادەم نېمە ئىستەيدۇ؟",
+      "en": "Dario Amodei and Anthropic — What Does AI's Leading Safety Voice Want?"
+    },
+    "description": {
+      "uy": "Dario Amodei كىم، ئۇ قانداق قىلىپ فىزىكا ۋە OpenAI دىن Anthropic ۋە Claude غىچە كەلدى ۋە ئۇ نېمە ئىستەيدۇ؟ بىخەتەرلىك، كېسەللىكلەرنى داۋالاش ۋە AI سۈرئىتىنى تەڭشەش.",
+      "en": "Who Dario Amodei is, how he went from biophysics and OpenAI to founding Anthropic and Claude, and what he wants — a safety race to the top, AI that cures disease, a democratic lead and pacing the frontier — plus the Pentagon dispute, the 2026 IPO and his critics, with Anthropic, Reuters, AP and CNBC sources. AI Leaders series, part 3."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-11-04",
+    "image": "/articles/images/dario-amodei-anthropic-art.webp",
+    "keywords": [
+      "Dario Amodei",
+      "داريو ئامودېي",
+      "Anthropic",
+      "Claude",
+      "AI رەھبەرلىرى",
+      "AI بىخەتەرلىكى",
+      "Machines of Loving Grace",
+      "Pace the Frontier",
+      "AGI",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-11-04"
+  },
+  {
     "id": "sam-altman-openai",
     "title": {
       "uy": "Sam Altman ۋە OpenAI — ChatGPT نىڭ ئارقىسىدىكى ئادەم نېمە ئىستەيدۇ؟",

@@ -230,8 +230,9 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (55)
+## Articles (56)
 
+- [Dario Amodei and Anthropic — What Does AI's Leading Safety Voice Want?](https://www.idirak.com/articles/dario-amodei-anthropic): Who Dario Amodei is, how he went from biophysics and OpenAI to founding Anthropic and Claude, and what he wants — a safety race to the top, AI that cures disease, a democratic lead and pacing the frontier — plus the Pentagon dispute, the 2026 IPO and his critics, with Anthropic, Reuters, AP and CNBC sources. AI Leaders series, part 3.
 - [Sam Altman and OpenAI — What Does the Man Behind ChatGPT Want?](https://www.idirak.com/articles/sam-altman-openai): Who Sam Altman is, how he went from Loopt and Y Combinator to OpenAI and ChatGPT, the 2023 firing, and what he wants next — superintelligence, cheap AI for everyone, Stargate compute and faster science — plus the safety debate, with OpenAI, Fortune, Guardian and CNBC sources. AI Leaders series, part 2.
 - [Jensen Huang and NVIDIA — What Does the Man Behind AI's Engine Want?](https://www.idirak.com/articles/jensen-huang-nvidia): Who Jensen Huang is, how NVIDIA went from a Denny's booth to the engine of AI (GPU, CUDA, data centers), and what he wants next — AI factories, agents, physical AI and sovereign AI — with NVIDIA, CNBC and Axios sources. AI Leaders series, part 1.
 - [AI Chat Privacy — Where Does What You Type Go?](https://www.idirak.com/articles/ai-chat-privacy): How ChatGPT, Claude and Gemini store, review and train on your chats, the settings that control it (training opt-out, temporary chats, deletion), and what never to type — from OpenAI, Anthropic and Google's own privacy pages.
