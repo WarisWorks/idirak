@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "demis-hassabis-deepmind": {
+    badgeClass: "border-cyan-400/25 bg-cyan-400/10 text-cyan-100",
+    iconClass: "from-teal-300 to-blue-400",
+    lineClass: "from-teal-300 via-cyan-400 to-blue-400",
+    chipClass: "border-cyan-400/20 bg-cyan-400/10 text-cyan-100",
+    glow: "linear-gradient(135deg, rgba(45, 212, 191, 0.18), transparent 50%)",
+  },
   "dario-amodei-anthropic": {
     badgeClass: "border-amber-300/25 bg-amber-300/10 text-amber-100",
     iconClass: "from-amber-300 to-orange-400",

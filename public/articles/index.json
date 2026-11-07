@@ -1,5 +1,38 @@
 [
   {
+    "id": "demis-hassabis-deepmind",
+    "title": {
+      "uy": "Demis Hassabis ۋە Google DeepMind — AlphaGo دىن Nobel مۇكاپاتىغىچە، ئۇ نېمە ئىستەيدۇ؟",
+      "en": "Demis Hassabis and Google DeepMind — From AlphaGo to a Nobel Prize, What Does He Want?"
+    },
+    "description": {
+      "uy": "Demis Hassabis كىم، ئۇ قانداق قىلىپ شاھمات ۋە ئويۇن دىзайنىدىن DeepMind، AlphaGo، AlphaFold ۋە Nobel مۇكاپاتىغىچە كەلدى ۋە ئۇ نېمە ئىستەيدۇ؟ ئىلىم-پەن، ساغلاملىق ۋە AGI.",
+      "en": "Who Demis Hassabis is, how he went from chess and game design to DeepMind, AlphaGo, AlphaFold and a Nobel Prize, his 2026 shift to Alphabet Chief Scientist, and what he wants — AI for science and health, AGI, and careful progress — with Nobel, DeepMind, Google and Reuters sources. AI Leaders series, part 4."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-11-07",
+    "image": "/articles/images/demis-hassabis-deepmind-art.webp",
+    "keywords": [
+      "Demis Hassabis",
+      "دېمىس خاسابىس",
+      "DeepMind",
+      "AlphaGo",
+      "AlphaFold",
+      "Nobel",
+      "Gemini",
+      "Alphabet",
+      "Isomorphic Labs",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-11-07"
+  },
+  {
     "id": "dario-amodei-anthropic",
     "title": {
       "uy": "Dario Amodei ۋە Anthropic — AI نىڭ خەتىرىدىن ئاگاھلاندۇرىدىغان ئادەم نېمە ئىستەيدۇ؟",
