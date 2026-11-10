@@ -1,5 +1,39 @@
 [
   {
+    "id": "elon-musk-xai",
+    "title": {
+      "uy": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Elon Musk and xAI — Rockets, Grok and Robots: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Elon Musk كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ OpenAI دىن ئايرىلىش ۋە سوت، xAI ۋە Grok، 2026-يىلى SpaceX بىلەن قوشۇلۇش، Colossus سۇپېر كومپيۇتېرى، Tesla نىڭ شوپۇرسىز تاكسى ۋە Optimus روبوتى، ئۇنىڭ خەتەر ھەققىدىكى ئاگاھلاندۇرۇشلىرى ۋە تەنقىدلەر.",
+      "en": "Who Elon Musk is and what he wants from AI — co-founding and suing OpenAI (and the May 2026 verdict), founding xAI and Grok, the 2026 SpaceX merger, the Colossus supercomputer, Tesla robotaxis and Optimus robots, and his AI-risk warnings — plus Grok controversies and critics, with CNBC, MIT Technology Review, The Verge, TechCrunch, Guardian and xAI sources. AI Leaders series, part 5."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "zap",
+    "date": "2026-11-10",
+    "image": "/articles/images/elon-musk-xai-art.webp",
+    "keywords": [
+      "Elon Musk",
+      "ئېلون ماسك",
+      "xAI",
+      "Grok",
+      "SpaceX",
+      "SpaceXSI",
+      "Colossus",
+      "Tesla",
+      "Optimus",
+      "OpenAI",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-11-10"
+  },
+  {
     "id": "demis-hassabis-deepmind",
     "title": {
       "uy": "Demis Hassabis ۋە Google DeepMind — AlphaGo دىن Nobel مۇكاپاتىغىچە، ئۇ نېمە ئىستەيدۇ؟",

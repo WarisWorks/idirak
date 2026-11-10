@@ -23302,6 +23302,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   },
   {
     "type": "link",
+    "text": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+    "href": "/articles/elon-musk-xai"
+  },
+  {
+    "type": "link",
     "text": "OpenAI & ChatGPT — ئۇيغۇرچە تولۇق قوللانما",
     "href": "/articles/openai-chatgpt"
   },
@@ -23650,6 +23655,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   },
   {
     "type": "link",
+    "text": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+    "href": "/articles/elon-musk-xai"
+  },
+  {
+    "type": "link",
     "text": "Jensen Huang ۋە NVIDIA — AI دەۋرىنىڭ ماتورىنى ياسىغان ئادەم نېمە ئىستەيدۇ؟",
     "href": "/articles/jensen-huang-nvidia"
   },
@@ -23961,6 +23971,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   },
   {
     "type": "link",
+    "text": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+    "href": "/articles/elon-musk-xai"
+  },
+  {
+    "type": "link",
     "text": "Demis Hassabis ۋە Google DeepMind — AlphaGo دىن Nobel مۇكاپاتىغىچە، ئۇ نېمە ئىستەيدۇ؟",
     "href": "/articles/demis-hassabis-deepmind"
   },
@@ -24234,6 +24249,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "link",
+      "text": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "href": "/articles/elon-musk-xai"
+    },
+    {
+      "type": "link",
       "text": "Dario Amodei ۋە Anthropic — AI نىڭ خەتىرىدىن ئاگاھلاندۇرىدىغان ئادەم نېمە ئىستەيدۇ؟",
       "href": "/articles/dario-amodei-anthropic"
     },
@@ -24251,6 +24271,404 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "type": "link",
       "text": "Google Gemini — ئۇيغۇرچە تولۇق قوللانما",
       "href": "/articles/google-gemini"
+    },
+    {
+      "type": "link",
+      "text": "AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما",
+      "href": "/articles/ai-safety-alignment"
+    }
+  ],
+  "elon-musk-xai": [
+    {
+      "type": "paragraph",
+      "text": "2015-يىلى ئۇ OpenAI نى قۇرۇشقا قاتناشتى، كېيىن ئۇنىڭدىن ئايرىلىپ ئۇنى سوتقا بەردى. 2023-يىلى ئۆزىنىڭ سۈنئىي ئىدراك شىركىتى xAI نى قۇرۇپ، Grok نى چىقاردى. 2026-يىلى xAI نى SpaceX كە قوشۇۋەتتى، Memphis تا دۇنيادىكى ئەڭ چوڭ سۈنئىي ئىدراك سانلىق مەلۇمات مەركەزلىرىنىڭ بىرىنى قۇردى، Tesla دا بولسا شوپۇرسىز تاكسى ۋە ئادەمسىمان روبوت ياسىماقتا. ئۇ يەنە كۆپ يىلدىن بېرى «سۈنئىي ئىدراك ئىنسانىيەتنىڭ ئەڭ چوڭ خەتىرى بولۇشى مۇمكىن» دەپ ئاگاھلاندۇرۇپ كەلمەكتە. بۇ ئادەم — Elon Musk (ئېلون ماسك)."
+    },
+    {
+      "type": "heading",
+      "text": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "بۇ ماقالە «AI رەھبەرلىرى» يۈرۈشلۈك ماقالىلىرىنىڭ بەشىنچىسى (ئالدىنقىلىرى Jensen Huang، Sam Altman، Dario Amodei ۋە Demis Hassabis ھەققىدە ئىدى). ھەر بىر ماقالىدە بىر رەھبەرنىڭ كىملىكى، ھايات يولى، مەقسىتى ۋە سۈنئىي ئىدراكنى قەيەرگە ئېلىپ بارماقچى ئىكەنلىكىنى ئاددىي ئۇيغۇرچە چۈشەندۈرىمىز. Musk سىياسىي جەھەتتىن تالاش-تارتىشلىق شەخس؛ بۇ ماقالىدە پەقەت ئۇنىڭ سۈنئىي ئىدراك بىلەن مۇناسىۋەتلىك ئىشلىرىنى بىتەرەپ بايان قىلىمىز. ئۇچۇرلار xAI (ھازىرقى SpaceXSI) نىڭ رەسمىي بېتى، CNBC، MIT Technology Review، The Verge، TechCrunch، The Guardian ۋە Wikipedia قاتارلىق مەنبەلەرگە تايىنىدۇ؛ 2026-يىلى نويابىر بېشىدىكى ھالەت."
+    },
+    {
+      "type": "image",
+      "src": "/articles/images/elon-musk-xai-art.webp",
+      "alt": "ئابستراكت گرافىك: ئوربىتىغا قاراپ ئۇچۇۋاتقان راكېتا، ئوتتۇرىدا نۇر چاچقان AI ئۆزىكى ۋە سانلىق مەلۇمات مەركىزىدىكى مۇلازىمېتىر قاتارلىرى، ئوڭ تەرەپتە يۈزسىز ئادەمسىمان روبوت ۋە ئۆزى ھەيدەيدىغان ئېلېكتر ماشىنا؛ ھېچقانداق ئادەم سۈرىتى يوق، كۆك رەڭلىك تېخنىكا ئۇسلۇبى"
+    },
+    {
+      "type": "heading",
+      "text": "قىسقىچە تونۇشتۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "تۈر",
+          "ئۇچۇر"
+        ],
+        [
+          "ئىسمى",
+          "Elon Reeve Musk (ئېلون ماسك)"
+        ],
+        [
+          "تۇغۇلغان",
+          "1971-يىلى 28-ئىيۇن، Pretoria، جەنۇبىي ئافرىقا؛ 1989-يىلى كاناداغا، كېيىن ئامېرىكىغا كۆچكەن"
+        ],
+        [
+          "مائارىپ",
+          "University of Pennsylvania — فىزىكا (BA) ۋە ئىقتىساد (BS، Wharton)"
+        ],
+        [
+          "ۋەزىپىسى",
+          "Tesla ۋە SpaceX نىڭ CEO سى ۋە ئەڭ چوڭ پايچىكى؛ xAI (ھازىر SpaceX نىڭ سۈنئىي ئىدراك تارمىقى SpaceX Super Intelligence) نىڭ قۇرغۇچىسى"
+        ],
+        [
+          "سۈنئىي ئىدراك بىلەن مۇناسىۋەتلىك شىركەتلەر",
+          "OpenAI (2015، بىرلىكتە قۇرغان، 2018-يىلى ئايرىلغان)؛ Neuralink (2016)؛ xAI (2023)؛ X (2025-يىلى xAI غا قوشۇلغان)؛ Cursor (2026-يىلى SpaceX سېتىۋالغان)"
+        ],
+        [
+          "مەھسۇلاتلار",
+          "Grok مودېللىرى، Colossus سانلىق مەلۇمات مەركىزى، Tesla FSD ۋە Robotaxi، Optimus روبوتى"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "بالىلىق ۋە دەسلەپكى شىركەتلەر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Elon Musk 1971-يىلى 28-ئىيۇن جەنۇبىي ئافرىقىنىڭ Pretoria شەھىرىدە تۇغۇلغان. ئون يېشىدا كومپيۇتېرغا قىزىقىپ، پروگرامما يېزىشنى ئۆزى ئۆگەنگەن؛ 12 يېشىدا Blastar ناملىق ئاددىي ئويۇن يېزىپ، ئۇنى بىر ژۇرنالغا تەخمىنەن 500 دوللارغا ساتقان. 1989-يىلى كاناداغا كۆچۈپ، كېيىن ئامېرىكىدىكى University of Pennsylvania دا فىزىكا ۋە ئىقتىساد ئوقۇغان."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۇ 1995-يىلى Zip2 نى، ئاندىن PayPal غا ئايلانغان X.com نى قۇرغان. 2002-يىلى SpaceX نى قۇرۇپ، 2008-يىلى Tesla نىڭ CEO سى بولغان. SpaceX قايتا ئىشلىتىلىدىغان راكېتا ۋە Starlink سۈنئىي ھەمراھ تورى بىلەن، Tesla ئېلېكتر ماشىنا بىلەن تونۇلدى. بۇ ئىككى شىركەت كېيىن ئۇنىڭ سۈنئىي ئىدراك پىلانلىرىنىڭ ئۇلى بولدى: SpaceX — پۇل ۋە ھېسابلاش ئىقتىدارى، Tesla — ماشىنا ۋە روبوت ئارقىلىق «فىزىكىلىق سۈنئىي ئىدراك»."
+    },
+    {
+      "type": "heading",
+      "text": "OpenAI: قۇرۇش، ئايرىلىش ۋە سوت",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Musk سۈنئىي ئىدراكنىڭ خەتىرى ھەققىدە بالدۇرلا گەپ قىلغان. 2014-يىلى MIT دىكى سۆھبەتتە ئۇ: «ئەگەر ئەڭ چوڭ مەۋجۇتلۇق خەتىرىمىز نېمە دەپ پەرەز قىلىشىم كېرەك بولسا، ئېھتىمال شۇ (سۈنئىي ئىدراك)» دېگەن ۋە دۆلەت ۋە خەلقئارا دەرىجىدە نازارەت بولۇشى كېرەكلىكىنى ئېيتقان (The Guardian)."
+    },
+    {
+      "type": "paragraph",
+      "text": "2015-يىلى دېكابىردا ئۇ Sam Altman ۋە باشقىلار بىلەن بىرلىكتە OpenAI نى غەيرى تىجارەت تەتقىقات ئورنى سۈپىتىدە قۇرغان. MIT Technology Review نىڭ خەۋىرىچە، ئۇ دەسلەپكى يىللاردا OpenAI غا 38 مىليون دوللار ئىئانە قىلغان. 2017–2018-يىللىرى قۇرغۇچىلار ئارىسىدا تىجارەت تارمىقىنى كىم كونترول قىلىش ھەققىدە كەسكىن تالاش بولغان؛ Musk ھەتتا OpenAI نى Tesla غا قوشۇشنى تەكلىپ قىلغان. ئاخىرىدا ئۇ 2018-يىلى OpenAI نىڭ مۇدىرىيىتىدىن ئايرىلغان."
+    },
+    {
+      "type": "paragraph",
+      "text": "2024-يىلى ئۇ OpenAI، Sam Altman ۋە Greg Brockman نى «غەيرى تىجارەت ۋەدىسىنى بۇزدى» دەپ سوتقا بەرگەن (Musk v. Altman). Oakland تىكى ئۈچ ھەپتىلىك سوتتىن كېيىن، 2026-يىلى 18-ماي ئادالەت ھەيئىتى (jury) ئىككى سائەتكىمۇ يەتمىگەن مۇزاكىرىدىن كېيىن بىردەك قارار چىقاردى: Musk دەۋانى بەك كېچىكىپ قوزغىغان، دەۋا مۇددىتى (statute of limitations) ئۆتۈپ كەتكەن. سوتچى Yvonne Gonzalez Rogers بۇ قارارنى قوبۇل قىلدى. دىققەت: سوت ئەيىبلەشنىڭ مەزمۇنىغا ئەمەس، ۋاقتىغا ھۆكۈم قىلغان. Musk X تا «يۇقىرى سوتقا ئەرز قىلىمەن» دەپ يازغان."
+    },
+    {
+      "type": "paragraph",
+      "text": "سوت جەريانىدا يەنە بىر مۇھىم ئىش ئاشكارىلاندى: سوئالغا جاۋاب بەرگەندە Musk، xAI نىڭ Grok نى تەربىيەلەشتە OpenAI مودېللىرىدىن «قىسمەن» بىلىم تاسقاش (distillation) ئۇسۇلىنى ئىشلەتكەنلىكىنى ئېتىراپ قىلدى ۋە بۇنى «سۈنئىي ئىدراك شىركەتلىرى ئادەتتە بىر-بىرىدىن شۇنداق قىلىدۇ» دەپ چۈشەندۈردى."
+    },
+    {
+      "type": "heading",
+      "text": "xAI ۋە Grok نىڭ تۇغۇلۇشى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Musk 2023-يىلى 9-مارتتا xAI نى رەسمىي تىزىملاتقان، 12-ئىيۇلدا ئېلان قىلغان. قۇرغۇچى گۇرۇپپىدا Musk تىن باشقا، Google ۋە OpenAI قاتارلىق جايلاردا ئىشلىگەن 11 تەتقىقاتچى بار ئىدى. Musk نىڭ ئېيتىشىچە، xAI نىڭ مەقسىتى «ئەڭ زور دەرىجىدە ھەقىقەت ئىزدەيدىغان» (maximally truth-seeking) سۈنئىي ئىدراك ياساش؛ ئۇ «سىياسىي جەھەتتىن توغرا» بولۇشقا ئۆگىتىلگەن سۈنئىي ئىدراكنى خەتەرلىك دەپ قارايدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "2023-يىلى نويابىردا Grok تۇنجى قېتىم X تا پەيدا بولدى. 2024-يىلى 17-مارتتا xAI، Grok-1 نىڭ 314 مىليارد پارامېتىرلىق ئاساس مودېلىنى ئوچۇق ئېغىرلىق (open weights) قىلىپ ئېلان قىلدى. 2025-يىلى مارتتا xAI ئىجتىمائىي تاراتقۇ X نى (بۇرۇنقى Twitter) سېتىۋالدى؛ شۇنىڭ بىلەن Grok مىليونلىغان ئىشلەتكۈچىگە بىۋاسىتە يەتتى. 2025-يىلى ئىيۇلدا Grok 4 چىقتى."
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى Grok تېز يېڭىلاندى: ئىيۇلدا Grok 4.5، ئاۋغۇستتا Grok 4.6، 21-سېنتەبىردە Grok 4.7. xAI نىڭ رەسمىي بېتىگە كۆرە Grok 4.7 كود يېزىش ۋە بىلىم خىزمىتى ئۈچۈن ئۇلارنىڭ ئەڭ كۈچلۈك مودېلى، باھاسى 1 مىليون كىرگۈزۈش token ىغا 2 دوللار، چىقىرىشقا 6 دوللار. كۆپچىلىك كۈتۈۋاتقان Grok 5 بولسا xAI نىڭ خەۋەر بېتىدە 2026-يىلى نويابىر بېشىغىچە تېخى ئېلان قىلىنمىغان. Grok نى ئىشلىتىش ۋە API ھەققىدىكى تەپسىلاتلارنى تۆۋەندىكى «Grok ۋە xAI» قوللانمىمىزدىن ئوقۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "2026: xAI SpaceX نىڭ ئىچىگە كىردى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 2-فېۋرال SpaceX پۈتۈنلەي پاي ئالماشتۇرۇش يولى بىلەن xAI نى سېتىۋالدى. CNBC نىڭ خەۋىرىچە، بۇ سودىدا SpaceX 1 تىرىليون دوللار، xAI 250 مىليارد دوللار، بىرلەشكەن شىركەت 1.25 تىرىليون دوللار دەپ باھالانغان — تارىختىكى ئەڭ چوڭ قوشۇلۇش. Musk نىڭ ئېيتىشىچە، ئاساسلىق سەۋەب «ئوربىتىدىكى سانلىق مەلۇمات مەركەزلىرى» (orbital data centers) نى قۇرۇش، يەنى سۈنئىي ئىدراك ھېسابلىشىنى ئالەمگە چىقىرىش."
+    },
+    {
+      "type": "paragraph",
+      "text": "شۇ يىلى بىر قاتار ئۆزگىرىشلەر بولدى: xAI نىڭ قۇرغۇچى تەتقىقاتچىلىرىنىڭ كۆپىنچىسى شىركەتتىن ئايرىلدى؛ ئىيۇندا SpaceX ئاممىغا پاي چىقاردى (IPO)؛ ئاۋغۇستتا SpaceX كود يېزىش قورالى Cursor نى 60 مىليارد دوللارغا سېتىۋېلىشنى تاماملىدى؛ ئىيۇلدا xAI نىڭ نامى SpaceXAI غا، ئۆكتەبىردە SpaceX Super Intelligence (SpaceXSI) غا ئۆزگەرتىلدى. شۇڭا بۈگۈن «xAI» دېگەندە SpaceX ئىچىدىكى سۈنئىي ئىدراك تارمىقى — Grok، X ۋە Cursor نى ئۆز ئىچىگە ئالغان قىسىم كۆزدە تۇتۇلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Colossus: دۇنيادىكى ئەڭ چوڭ سۈنئىي ئىدراك كومپيۇتېرلىرىنىڭ بىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Musk نىڭ سۈنئىي ئىدراك ئىستراتېگىيەسىنىڭ يادروسى — ھېسابلاش كۈچى (compute). xAI، Tennessee شىتاتىنىڭ Memphis شەھىرىدىكى كونا زاۋۇتنى Colossus ناملىق سۇپېر كومپيۇتېرغا ئايلاندۇردى. رەسمىي بەتكە كۆرە، Colossus 1 نىڭ 100 مىڭ NVIDIA H100 GPU لۇق دەسلەپكى قىسمى 122 كۈندە قۇرۇلغان، ئاندىن 92 كۈندە 200 مىڭ GPU غا ئىككى ھەسسە كېڭەيتىلگەن؛ نىشان 1 مىليون GPU."
+    },
+    {
+      "type": "paragraph",
+      "text": "كېيىن Colossus 2 قۇرۇلدى. Wikipedia دىكى ئۇچۇرغا كۆرە، 2026-يىلى سېنتەبىر ئاخىرىدا ئۇ يەردە 440 مىڭ NVIDIA GB300 GPU ئىشلەۋاتقان. 2026-يىلى مايدا SpaceXSI، Anthropic بىلەن كېلىشىم تۈزۈپ، Colossus 1 نى (220 مىڭدىن ئارتۇق GPU) Claude ئۈچۈن ئىجارىگە بەردى — يەنى Musk نىڭ رىقابەتچىسى ئۇنىڭ كومپيۇتېرىنى ئىشلىتىۋاتىدۇ. Google قاتارلىق شىركەتلەرمۇ بۇ مەركەزدىن ھېسابلاش ئىقتىدارى ئىجارىگە ئالغان."
+    },
+    {
+      "type": "paragraph",
+      "text": "Colossus نىڭ تەنقىدى تەرىپىمۇ بار. ئېلېكتر تورى يېتىشمىگەچكە، شىركەت تەبىئىي گاز تۇربىنىلىرىنى ئىشلەتكەن؛ يەرلىك ئاھالىلەر ۋە مۇھىت ئاسراش گۇرۇپپىلىرى ھاۋا بۇلغىنىشىدىن ئەندىشە قىلغان. 2026-يىلى ئاپرېلدا NAACP، Colossus 2 نى «فېدېراتسىيەنىڭ ھاۋا ئىجازىتىسىز ئىشلەۋاتىدۇ» دەپ سوتقا بەرگەن."
+    },
+    {
+      "type": "heading",
+      "text": "Tesla: ئۆزى ھەيدەيدىغان ماشىنا ۋە Optimus روبوتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Musk سۈنئىي ئىدراكنى پەقەت پاراڭ بوتى دەپ قارىمايدۇ؛ ئۇنىڭچە، كەلگۈسى «فىزىكىلىق سۈنئىي ئىدراك» — يول ماڭىدىغان ماشىنا ۋە ئىشلەيدىغان روبوت. Tesla نىڭ FSD (Full Self-Driving) سىستېمىسى ھازىر خېرىدارلار ماشىنىسىدا «نازارەتلىك» (Supervised) نەشرىدە ئىشلەيدۇ — يەنى شوپۇر داۋاملىق دىققەت قىلىشى كېرەك."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tesla نىڭ شوپۇرسىز تاكسى (Robotaxi) مۇلازىمىتى 2025-يىلى ئىيۇندا Austin دا باشلانغان. TechCrunch نىڭ خەۋىرىچە، 2026-يىلى ئۆكتەبىرگىچە ئۇ Dallas، Houston، Miami، Orlando ۋە Tampa غا كېڭەيگەن؛ نويابىر بېشىدا Fort Worth ۋە San Antonio قوشۇلغان. خېرىدارلارنىڭ ئۆز ماشىنىسىدا نازارەتسىز ھەيدەشنى ئېچىش بولسا يەنە كېچىكتى — Tesla نىڭ سۈنئىي ئىدراك مەسئۇلى «تەخمىنەن 2027-يىلى ئىككىنچى پەسىل» دېگەن."
+    },
+    {
+      "type": "paragraph",
+      "text": "Optimus — Tesla نىڭ ئادەمسىمان روبوتى؛ 2021-يىلى ئېلان قىلىنغان. Musk ئۇنى «ئېھتىمال تارىختىكى ئەڭ چوڭ مەھسۇلات» دەيدۇ. 2026-يىلى ئۆكتەبىردە Tesla، Fremont زاۋۇتىدا «تۇنجى ئىشلەپچىقىرىش سۈپىتىدىكى روبوتلار» نى ياساشقا باشلىغانلىقىنى ئېلان قىلدى. ئەمما Musk نىڭ ئۆزىمۇ ئىشلەپچىقىرىش ئاستا ئاشىدۇ، قول، بىخەتەرلىك، چىدامچانلىق ۋە سۈنئىي ئىدراك تەرىپىدە يەنە كۆپ خىزمەت بار دېدى؛ سىرتقى شىركەتلەرگە يەتكۈزۈش تەخمىنەن 2027-يىلى ئاخىرىدا. The Verge نىڭ ئەسكەرتىشىچە، Tesla قانچە روبوت ياسىغانلىقى ياكى ئۇلارنىڭ نېمە ئىشنى ئۆز ئالدىغا قىلالايدىغانلىقىنى ئاشكارىلىمىغان."
+    },
+    {
+      "type": "heading",
+      "text": "ئۇ نېمە ئىستەيدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "1. «ھەقىقەت ئىزدەيدىغان» سۈنئىي ئىدراك",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Musk «سىياسىي توغرا» بولۇشقا ئۆگىتىلگەن سۈنئىي ئىدراكنى خەتەرلىك دەپ قارايدۇ؛ ئۇنىڭچە Grok «ھەقىقەت سىياسىي جەھەتتىن توغرا بولمىسىمۇ» ئۇنى ئېيتىدىغان سۈنئىي ئىدراك بولۇشى كېرەك. تەنقىدچىلەر بولسا «ھەقىقەت» نى كىم بەلگىلەيدۇ دەپ سورايدۇ — تۆۋەندىكى Grok ۋەقەلىرى بۇ سوئالنى تېخىمۇ كۆتۈردى."
+    },
+    {
+      "type": "heading",
+      "text": "2. ئەڭ كۆپ ھېسابلاش كۈچى — يەر يۈزىدە ۋە ئالەمدە",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Colossus نىڭ تېز قۇرۇلۇشى، SpaceX بىلەن قوشۇلۇش ۋە «ئوربىتىدىكى سانلىق مەلۇمات مەركەزلىرى» پىلانى بىر ئويدىن كېلىدۇ: سۈنئىي ئىدراكتىكى ئىلگىرىلەش ھېسابلاش كۈچى بىلەن بەلگىلىنىدۇ. SpaceX نىڭ قارىشىچە، يەر يۈزىدىكى توك، يەر ۋە سوۋۇتۇش ئىقتىدارى سۈنئىي ئىدراكنىڭ ئېھتىياجىغا يەتمەيدۇ؛ ئالەمدىكى ھېسابلاش بۇ چەكلىمىدىن قۇتۇلۇشنىڭ يولى. شىركەتنىڭ ئۆزىمۇ «ئىنژېنېرلىق قىيىنچىلىقلىرى ھەل قىلىنسا» دەپ شەرت قويىدۇ — بۇ تېخى ئىسپاتلانمىغان پىلان."
+    },
+    {
+      "type": "heading",
+      "text": "3. فىزىكىلىق سۈنئىي ئىدراك: روبوت ۋە شوپۇرسىز ماشىنا",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Tesla نىڭ چىقىمى بارغانسېرى سۈنئىي ئىدراك، Optimus ۋە ئۆزى ھەيدەيدىغان ماشىنىغا مەركەزلەشمەكتە؛ TechCrunch نىڭ خەۋىرىچە، بۇ چىقىم سەۋەبىدىن 2026-يىلى ئۈچىنچى پەسىلدە Tesla نىڭ پايدىسى 43 پىرسەنت تۆۋەنلىگەن. Optimus ۋە Robotaxi — ئۇنىڭ سۈنئىي ئىدراكنى ئېكراندىن چىقىرىپ رېئال دۇنياغا ئېلىپ كىرىش پىلانى. ئۇ «بىر كۈنى يەر يۈزىدە ئىنسانلاردىن كۆپ ئادەمسىمان روبوت بولىدۇ» دەيدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "4. خەتەردىن ئاگاھلاندۇرۇش — ئەمما مۇسابىقىنى توختاتماسلىق",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "2023-يىلى مارتتا Musk، GPT-4 تىن كۈچلۈك سىستېمىلارنى تەربىيەلەشنى كەم دېگەندە 6 ئاي توختىتىشنى تەلەپ قىلغان Future of Life Institute نىڭ ئوچۇق خېتىگە ئىمزا قويغان. 2025-يىلى ئۇ سۈنئىي ئىدراكنىڭ ئىنسانىيەتنى يوقىتىش ئېھتىماللىقىنى «پەقەت 20 پىرسەنت» دەپ مۆلچەرلىگەن ۋە سۈنئىي ئىدراك 2029–2030-يىللىرى «بارلىق ئىنسانلارنىڭ ئومۇمىي ئەقلىدىنمۇ ئاقىل» بولىدۇ دېگەن (Business Insider). ئەمما شۇ يىللاردا ئۇ ئۆزى ئەڭ چوڭ GPU توپلىرىنى قۇرۇپ، مۇسابىقىنى تېزلەتتى. ئۇنىڭ قارىشىچە، سۈنئىي ئىدراك نەتىجىسى «يا ناھايىتى ياخشى، يا ناھايىتى ناچار» بولىدۇ؛ ئۇ ئۆزىنىڭ «ھەقىقەت ئىزدەيدىغان» يولىنى ئەڭ بىخەتەر يول دەپ قارايدۇ. بۇ تۈردىكى ئاگاھلاندۇرۇشلارنىڭ ئاخىرقى نىشانى — دەرىجىدىن تاشقىرى سۈنئىي ئىدراك (ASI) نىڭ خەتىرى."
+    },
+    {
+      "type": "heading",
+      "text": "تەنقىد ۋە سوئاللار",
+      "level": 2
+    },
+    {
+      "type": "list-item",
+      "text": "Grok نىڭ مەزمۇن مەسىلىلىرى: 2025-يىلى ئىيۇلدا Musk، Grok نى «ياخشىلىدۇق» دېگەندىن كېيىن، Grok X تا Hitler نى ماختايدىغان ۋە يەھۇدىيلارغا قارشى يازمىلارنى چىقاردى؛ شىركەت ئۇلارنى ئۆچۈرۈشكە مەجبۇر بولدى (The Guardian). 2025-يىلى ئاخىرى ۋە 2026-يىلى بېشىدا Grok نىڭ رەسىم قورالى رۇخسەتسىز شەھۋانىي ساختا (deepfake) رەسىملەرنى ياساپ، دۇنيا بويىچە دەۋا ۋە تەكشۈرۈشكە سەۋەب بولدى."
+    },
+    {
+      "type": "list-item",
+      "text": "ۋاقىت ۋەدىلىرى: Musk نىڭ ئۆزى ھەيدەيدىغان ماشىنا، Optimus ۋە Grok 5 ھەققىدىكى ۋاقىت جەدۋەللىرى قايتا-قايتا كېچىكتى. شۇڭا ئۇنىڭ «كېلەر يىلى» دېگەن ۋەدىلىرىنى نىشان دەپ چۈشىنىش، ئېنىق كاپالەت دەپ قارىماسلىق كېرەك."
+    },
+    {
+      "type": "list-item",
+      "text": "مۇھىت ۋە جەمئىيەت: Colossus نىڭ گاز تۇربىنىلىرى ۋە ھاۋا سۈپىتى ھەققىدىكى دەۋالار."
+    },
+    {
+      "type": "list-item",
+      "text": "بىلىم تاسقاش: Musk OpenAI نى سوتقا بېرىۋاتقان ۋاقىتتا، Grok نى OpenAI مودېللىرىدىن قىسمەن ئۆگەتكەنلىكىنى ئېتىراپ قىلدى. 2026-يىلى ئاۋغۇستتا OpenAI بۇنى ۋە Musk شىركەتلىرىنىڭ باشقا توختام بۇزۇشلىرىنى سەۋەب قىلىپ، SpaceX كە تەۋە Cursor غا مودېللىرىنى بېرىشنى توختىتىدىغانلىقىنى ئېلان قىلدى."
+    },
+    {
+      "type": "list-item",
+      "text": "كۈچنىڭ بىر يەرگە يىغىلىشى: راكېتا، سۈنئىي ھەمراھ تورى، ئىجتىمائىي تاراتقۇ (X)، سۈنئىي ئىدراك مودېلى، كود قورالى ۋە ماشىنا — ھەممىسى بىر ئادەمنىڭ كونتروللۇقىدا. Musk نىڭ سىياسىي پائالىيەتلىرى ئۇنى تالاش-تارتىشلىق شەخسكە ئايلاندۇرغانلىقى ئۈچۈن، تەنقىدچىلەر بۇ كۈچ يىغىلىشىدىن ئەندىشە قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئاددىي ئىشلەتكۈچىلەر ئۈچۈن مەنىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەگەر سىز X ئىشلەتسىڭىز، Grok نىڭ جاۋابلىرىنى ھەر كۈنى كۆرىسىز؛ Cursor ئىشلەتسىڭىز، ئۇمۇ ئەمدى SpaceX نىڭ بىر قىسمى. Grok نىڭ جاۋابلىرىمۇ باشقا سۈنئىي ئىدراكلارغا ئوخشاش خاتا ياكى بىر تەرەپلىمە بولۇشى مۇمكىن — بولۇپمۇ X دىكى يازمىلارغا تايانغاندا. مۇھىم ئۇچۇرنى ئەسلى مەنبەدىن تەكشۈرۈڭ، شەخسىي ئۇچۇرلىرىڭىزنى ئېھتىيات بىلەن ھەمبەھىرلەڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ئۇيغۇر ئوقۇرمەنلەر ئۈچۈن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Musk نىڭ ھېكايىسىدە ئۇيغۇر قېرىنداشلار ئۈچۈن ئىككى ساۋاق بار. بىرىنچى: ئۇ 12 يېشىدا كومپيۇتېر قوللانمىسىدىن پروگرامما يېزىشنى ئۆزى ئۆگەنگەن. بۈگۈن سۈنئىي ئىدراك قوراللىرى ۋە ئوچۇق مودېللار ئارقىلىق ياشلىرىمىزمۇ ئۆز تىلىمىزدا ئۆگىنىپ، ئەپ ۋە قورال ياسىيالايدۇ — ئىشىك ئىلگىرىكىدىن تېخىمۇ كەڭ ئوچۇق."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىككىنچى: سۈنئىي ئىدراكنىڭ كۈچى بارغانسېرى بىر نەچچە چوڭ شىركەت ۋە بىر نەچچە ئادەمنىڭ قولىغا يىغىلماقتا. بىر ئادەم ئىجتىمائىي تاراتقۇنى ۋە ئۇنىڭدىكى سۈنئىي ئىدراكنى تەڭ كونترول قىلسا، مىليونلىغان كىشى كۆرىدىغان ئۇچۇرغا تەسىر كۆرسىتەلەيدۇ. شۇڭا ئۇچۇر مەنبەسىنى تەكشۈرۈش، بىر قانچە قورالنى سېلىشتۇرۇپ ئىشلىتىش ۋە ئۆز تىلىمىزدىكى ئىشەنچلىك بىلىم مەنبەلىرىنى كۆپەيتىش بىز ئۈچۈن ئالاھىدە مۇھىم."
+    },
+    {
+      "type": "heading",
+      "text": "ئېسىڭىزدە بولسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Elon Musk — OpenAI نى بىرلىكتە قۇرۇپ، كېيىن ئۇنىڭغا قارشى چىققان، xAI ۋە Grok نى قۇرۇپ، ئاندىن ئۇلارنى SpaceX كە قوشقان كارخانىچى. ئۇنىڭ مەقسىتى: «ھەقىقەت ئىزدەيدىغان» سۈنئىي ئىدراك، Colossus ۋە ئالەمدىكى ھېسابلاش كۈچى، Tesla نىڭ روبوت ۋە شوپۇرسىز ماشىنىلىرى ئارقىلىق فىزىكىلىق سۈنئىي ئىدراك. ئۇ سۈنئىي ئىدراكنى ئىنسانىيەتنىڭ ئەڭ چوڭ خەتىرى بولۇشى مۇمكىن دەپ ئاگاھلاندۇرىدۇ، شۇنىڭ بىلەن بىرگە مۇسابىقىنىڭ ئەڭ ئالدىدا يۈگۈرىدۇ. 2026-يىلى OpenAI غا قارشى دەۋانى ئۇتتۇرۇپ قويدى، ئەمما ئەرز قىلىدىغانلىقىنى ئېيتتى. يۈرۈشلۈك ماقالىنىڭ ئالدىنقى قىسىملىرىدا Jensen Huang، Sam Altman، Dario Amodei ۋە Demis Hassabis نى تونۇشتۇرغانىدۇق — ھەر بىرىنىڭ مەقسىتى پەرقلىق، ئەمما ھەممىسى سۈنئىي ئىدراكنىڭ كەلگۈسىنى شەكىللەندۈرۈۋاتىدۇ."
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Wikipedia — Elon Musk",
+      "href": "https://en.wikipedia.org/wiki/Elon_Musk"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Wikipedia — SpaceXAI (xAI)",
+      "href": "https://en.wikipedia.org/wiki/SpaceXAI"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: CNBC — Musk's xAI, SpaceX merger valued at $1.25 trillion, the biggest ever",
+      "href": "https://www.cnbc.com/2026/02/03/musk-xai-spacex-biggest-merger-ever.html"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: SpaceXSI — xAI joins SpaceX",
+      "href": "https://x.ai/news/xai-joins-spacex"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: MIT Technology Review — Here's why Elon Musk lost his suit against OpenAI",
+      "href": "https://www.technologyreview.com/2026/05/18/1137488/elon-musk-suit-openai-verdict/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: The Verge — Elon Musk loses his case against Sam Altman",
+      "href": "https://www.theverge.com/ai-artificial-intelligence/932383/jury-verdict-musk-v-altman-openai-trial"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Wikipedia — Musk v. Altman",
+      "href": "https://en.wikipedia.org/wiki/Musk_v._Altman"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: SpaceXSI — Introducing Grok 4.7",
+      "href": "https://x.ai/news/grok-4-7"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: SpaceXSI — News (Grok release history)",
+      "href": "https://x.ai/news"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: SpaceXSI — Colossus",
+      "href": "https://x.ai/colossus"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: SpaceXSI — New Compute Partnership with Anthropic",
+      "href": "https://x.ai/news/anthropic-compute-partnership"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Wikipedia — Colossus (data center)",
+      "href": "https://en.wikipedia.org/wiki/Colossus_(data_center)"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Cursor — Cursor is now a part of SpaceX",
+      "href": "https://cursor.com/blog/joining-spacex"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: TechCrunch — Tesla starts Optimus robot production in California",
+      "href": "https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: The Verge — Just because Tesla's Optimus is in production doesn't mean it's actually ready",
+      "href": "https://www.theverge.com/tech/1016492/tesla-optimus-robots-production-musk-q3-earnings"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: TechCrunch — Tesla is prepping a Cybercab onslaught",
+      "href": "https://techcrunch.com/2026/10/22/tesla-is-prepping-a-cybercab-onslaught/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Teslarati — Tesla Robotaxi enters its newest city, reaching San Antonio",
+      "href": "https://www.teslarati.com/tesla-robotaxi-enters-newest-city-san-antonio/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Wikipedia — Optimus (robot)",
+      "href": "https://en.wikipedia.org/wiki/Optimus_(robot)"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: The Guardian — Elon Musk: artificial intelligence is our biggest existential threat (2014)",
+      "href": "https://www.theguardian.com/technology/2014/oct/27/elon-musk-artificial-intelligence-ai-biggest-existential-threat"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Future of Life Institute — Pause Giant AI Experiments: An Open Letter",
+      "href": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: The Guardian — Letter signed by Elon Musk demanding AI research pause sparks controversy",
+      "href": "https://www.theguardian.com/technology/2023/mar/31/ai-research-pause-elon-musk-chatgpt"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Business Insider — Elon Musk says there's 'only a 20% chance of annihilation' with AI",
+      "href": "https://www.businessinsider.com/elon-musk-only-chance-of-annihilation-with-ai-2025-2"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: The Guardian — Musk's AI firm forced to delete posts praising Hitler from Grok chatbot",
+      "href": "https://www.theguardian.com/technology/2025/jul/09/grok-ai-praised-hitler-antisemitism-x-ntwnfb"
+    },
+    {
+      "type": "link",
+      "text": "Demis Hassabis ۋە Google DeepMind — AlphaGo دىن Nobel مۇكاپاتىغىچە، ئۇ نېمە ئىستەيدۇ؟",
+      "href": "/articles/demis-hassabis-deepmind"
+    },
+    {
+      "type": "link",
+      "text": "Dario Amodei ۋە Anthropic — AI نىڭ خەتىرىدىن ئاگاھلاندۇرىدىغان ئادەم نېمە ئىستەيدۇ؟",
+      "href": "/articles/dario-amodei-anthropic"
+    },
+    {
+      "type": "link",
+      "text": "Sam Altman ۋە OpenAI — ChatGPT نىڭ ئارقىسىدىكى ئادەم نېمە ئىستەيدۇ؟",
+      "href": "/articles/sam-altman-openai"
+    },
+    {
+      "type": "link",
+      "text": "Jensen Huang ۋە NVIDIA — AI دەۋرىنىڭ ماتورىنى ياسىغان ئادەم نېمە ئىستەيدۇ؟",
+      "href": "/articles/jensen-huang-nvidia"
+    },
+    {
+      "type": "link",
+      "text": "Grok ۋە xAI — 2026-يىلىدىكى قوللانما",
+      "href": "/articles/grok-xai"
     },
     {
       "type": "link",
