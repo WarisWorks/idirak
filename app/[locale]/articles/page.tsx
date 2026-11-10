@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "elon-musk-xai": {
+    badgeClass: "border-orange-300/25 bg-orange-300/10 text-orange-100",
+    iconClass: "from-orange-300 to-sky-400",
+    lineClass: "from-orange-300 via-rose-300 to-sky-400",
+    chipClass: "border-orange-300/20 bg-orange-300/10 text-orange-100",
+    glow: "linear-gradient(135deg, rgba(253, 186, 116, 0.18), transparent 50%)",
+  },
   "demis-hassabis-deepmind": {
     badgeClass: "border-cyan-400/25 bg-cyan-400/10 text-cyan-100",
     iconClass: "from-teal-300 to-blue-400",
