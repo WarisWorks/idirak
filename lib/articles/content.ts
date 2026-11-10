@@ -17790,7 +17790,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "code",
-      "text": "# class_id x_center y_center width height (барلىقى 0-1 ئارىسىدا) \n0 0.482 0.331 0.220 0.410\n2 0.710 0.560 0.150 0.190"
+      "text": "# class_id x_center y_center width height (بارلىقى 0-1 ئارىسىدا) \n0 0.482 0.331 0.220 0.410\n2 0.710 0.560 0.150 0.190"
     },
     {
       "type": "heading",
