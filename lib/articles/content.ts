@@ -1593,7 +1593,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "link",
-      "text": "ئوچۇق ئېغىرلىقلىق LLM لار",
+      "text": "ئوچۇق مەنبەلىك LLM لار",
       "href": "/articles/open-source-llms"
     },
     {
@@ -4009,7 +4009,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "link",
-      "text": "ئوچۇق مەنبە LLM لار ھەققىدە تەپسىلىي",
+      "text": "ئوچۇق مەنبەلىك LLM لار ھەققىدە تەپسىلىي",
       "href": "/articles/open-source-llms"
     },
     {
@@ -6931,7 +6931,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "link",
-      "text": "ئوچۇق ئېغىرلىقلىق LLM لار",
+      "text": "ئوچۇق مەنبەلىك LLM لار",
       "href": "/articles/open-source-llms"
     }
   ],
@@ -11574,7 +11574,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "link",
-      "text": "ئوچۇق مەنبە LLM لار",
+      "text": "ئوچۇق مەنبەلىك LLM لار",
       "href": "/articles/open-source-llms"
     }
   ],
@@ -14980,7 +14980,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "heading",
-      "text": "ئوچۇق مەنبە LLM لار",
+      "text": "ئوچۇق مەنبەلىك LLM لار",
       "level": 1
     },
     {
@@ -14990,7 +14990,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "paragraph",
-      "text": "ئوچۇق ئېغىرلىقلىق (open-weight) LLM لارنى ئۆز كومپيۇتېرىڭىز ياكى مۇلازىمېتىرىڭىزدا ئىجرا قىلالايسىز، fine-tune قىلالايسىز. بۇ ماقالىدە DeepSeek، Qwen، Meta (Muse ۋە Llama) ۋە Mistral نىڭ 2026-يىلى ئۆكتەبىردىكى ئەڭ يېڭى مودېللىرى، ئىجرا قىلىش ئۇسۇللىرى ۋە كود مىساللىرى بار."
+      "text": "ئوچۇق مەنبەلىك (open-weight) LLM لارنى ئۆز كومپيۇتېرىڭىز ياكى مۇلازىمېتىرىڭىزدا ئىجرا قىلالايسىز، fine-tune قىلالايسىز. بۇ ماقالىدە DeepSeek، Qwen، Meta (Muse ۋە Llama) ۋە Mistral نىڭ 2026-يىلى ئۆكتەبىردىكى ئەڭ يېڭى مودېللىرى، ئىجرا قىلىش ئۇسۇللىرى ۋە كود مىساللىرى بار."
     },
     {
       "type": "paragraph",
@@ -23337,7 +23337,7 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   },
   {
     "type": "link",
-    "text": "ئوچۇق ئېغىرلىقلىق LLM لار — DeepSeek، Qwen، Meta، Mistral (2026)",
+    "text": "ئوچۇق مەنبەلىك LLM لار — DeepSeek، Qwen، Meta، Mistral (2026)",
     "href": "/articles/open-source-llms"
   },
   {
