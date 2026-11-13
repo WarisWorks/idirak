@@ -230,8 +230,9 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (58)
+## Articles (59)
 
+- [Satya Nadella and Microsoft — Copilot, Azure and OpenAI: What Does He Want From AI?](https://www.idirak.com/articles/satya-nadella-microsoft): Who Satya Nadella is and what he wants from AI — from Hyderabad to Microsoft CEO, the 2019 OpenAI bet and the 2023 Altman crisis, the 2025 and 2026 deal rewrites, the Anthropic tie-up, Copilot and Azure growth, Microsoft's own MAI models and humanist superintelligence, and his view of agents as insider risks — plus Recall, layoffs and capex critics, with Microsoft, OpenAI, Reuters, CNBC, TechCrunch and The Verge sources. AI Leaders series, part 6.
 - [Elon Musk and xAI — Rockets, Grok and Robots: What Does He Want From AI?](https://www.idirak.com/articles/elon-musk-xai): Who Elon Musk is and what he wants from AI — co-founding and suing OpenAI (and the May 2026 verdict), founding xAI and Grok, the 2026 SpaceX merger, the Colossus supercomputer, Tesla robotaxis and Optimus robots, and his AI-risk warnings — plus Grok controversies and critics, with CNBC, MIT Technology Review, The Verge, TechCrunch, Guardian and xAI sources. AI Leaders series, part 5.
 - [Demis Hassabis and Google DeepMind — From AlphaGo to a Nobel Prize, What Does He Want?](https://www.idirak.com/articles/demis-hassabis-deepmind): Who Demis Hassabis is, how he went from chess and game design to DeepMind, AlphaGo, AlphaFold and a Nobel Prize, his 2026 shift to Alphabet Chief Scientist, and what he wants — AI for science and health, AGI, and careful progress — with Nobel, DeepMind, Google and Reuters sources. AI Leaders series, part 4.
 - [Dario Amodei and Anthropic — What Does AI's Leading Safety Voice Want?](https://www.idirak.com/articles/dario-amodei-anthropic): Who Dario Amodei is, how he went from biophysics and OpenAI to founding Anthropic and Claude, and what he wants — a safety race to the top, AI that cures disease, a democratic lead and pacing the frontier — plus the Pentagon dispute, the 2026 IPO and his critics, with Anthropic, Reuters, AP and CNBC sources. AI Leaders series, part 3.

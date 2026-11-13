@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "satya-nadella-microsoft": {
+    badgeClass: "border-sky-300/25 bg-sky-300/10 text-sky-100",
+    iconClass: "from-sky-300 to-emerald-300",
+    lineClass: "from-sky-300 via-emerald-300 to-amber-300",
+    chipClass: "border-sky-300/20 bg-sky-300/10 text-sky-100",
+    glow: "linear-gradient(135deg, rgba(125, 211, 252, 0.18), transparent 50%)",
+  },
   "elon-musk-xai": {
     badgeClass: "border-orange-300/25 bg-orange-300/10 text-orange-100",
     iconClass: "from-orange-300 to-sky-400",
