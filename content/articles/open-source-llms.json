@@ -1,0 +1,636 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// OPEN SOURCE · FREE · SELF-HOST"
+    },
+    {
+      "type": "heading",
+      "text": "ئوچۇق مەنبەلىك LLM لار",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "DeepSeek، Qwen، Meta Muse ۋە Llama، Mistral — ئەركىن ئىشلىتىڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئوچۇق مەنبەلىك (open-weight) LLM لارنى ئۆز كومپيۇتېرىڭىز ياكى مۇلازىمېتىرىڭىزدا ئىجرا قىلالايسىز، fine-tune قىلالايسىز. بۇ ماقالىدە DeepSeek، Qwen، Meta (Muse ۋە Llama) ۋە Mistral نىڭ 2026-يىلى ئۆكتەبىردىكى ئەڭ يېڭى مودېللىرى، ئىجرا قىلىش ئۇسۇللىرى ۋە كود مىساللىرى بار."
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. ئوچۇق مودېللار ناھايىتى تېز يېڭىلىنىدۇ؛ چۈشۈرۈشتىن بۇرۇن Hugging Face دىكى مودېل كارتىسى ۋە ئىجازەتنامىنى (license) تەكشۈرۈڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — نېمىشقا ئوچۇق 02 — DeepSeek 03 — Qwen 04 — Meta 05 — Mistral 06 — يەرلىك ئىجرا 07 — Fine-tuning"
+    },
+    {
+      "type": "heading",
+      "text": "open-models",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "DeepSeek — V4 ۋە V4.1، 1M context"
+    },
+    {
+      "type": "paragraph",
+      "text": "Qwen — Alibaba، Qwen3.5 ۋە Qwen3.8"
+    },
+    {
+      "type": "paragraph",
+      "text": "Meta — Muse Spark Open، Muse Glimmer، Llama 4"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mistral — فرانسىيە، Large 4، Small 4"
+    },
+    {
+      "type": "heading",
+      "text": "نېمىشقا ئوچۇق مەنبە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "API غا تايانماي، ئۆز AI سىستېمىڭىزنى قۇرۇڭ"
+    },
+    {
+      "type": "paragraph",
+      "text": "ئوچۇق مەنبە LLM لار سىزگە تولۇق كونترول بېرىدۇ. سانلىق مەلۇماتىڭىز ئۆزىڭىزدە قالىدۇ، API چىقىمى يوق، ھەر قانداق مەسىلىگە ماسلاشتۇرالايسىز. كارخانا، تەتقىقاتچى ۋە ياسىغۇچىلار ئۈچۈن ideal."
+    },
+    {
+      "type": "heading",
+      "text": "سانلىق مەلۇمات بىخەتەرلىكى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سانلىق مەلۇمات ئۆز مۇلازىمېتىرىڭىزدىن چىقمايدۇ. GDPR، HIPAA تەلەپلىرىگە ماس."
+    },
+    {
+      "type": "heading",
+      "text": "باھا كونترولى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر چاقىرىشقا پۇل تۆلەش ئەمەس، ئۆز hardware ئۈستىدە ئىجرا. يۇقىرى چىقىمدا ئۈنۈملۈك."
+    },
+    {
+      "type": "heading",
+      "text": "ماسلاشتۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Fine-tune قىلىش، ئۆزگەرتىش، ئۆز domain ئۇچۇرىڭىز بىلەن تەربىيىلەش."
+    },
+    {
+      "type": "heading",
+      "text": "تەمىنلىگۈچىگە باغلانماسلىق",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "API توختىسا ياكى باھا ئۆزگەرسە تەسىر قىلمايدۇ. تولۇق ئەركىنلىك."
+    },
+    {
+      "type": "heading",
+      "text": "مۇھىم ئاگاھلاندۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "خىتاي AI مودېللىرى ھەققىدە دىققەت قىلىشقا تېگىشلىك نۇقتىلار"
+    },
+    {
+      "type": "paragraph",
+      "text": "⚠️ شەخسىي ئىشلىتىش ئۈچۈن تەۋسىيە قىلىنمايدۇ: DeepSeek، Qwen قاتارلىق خىتاي AI مودېللىرى تېخنىكىلىق جەھەتتە كۈچلۈك بولسىمۇ، شەخسىي ئىشلىتىش ئۈچۈن تەۋسىيە قىلىنمايدۇ . بۇ مودېللارنىڭ API لىرى خىتاي مۇلازىمېتىرىدىن ئۆتىدۇ، سانلىق مەلۇماتىڭىز قانداق بىر تەرەپ قىلىنىدىغانلىقى ئېنىق ئەمەس. شەخسىي، مەخپىي ياكى سەزگۈر ئۇچۇرلار ئۈچۈن ChatGPT، Claude، Gemini قاتارلىق غەربىي شىركەتلەرنىڭ مودېللىرىنى ئىشلىتىشىڭىزنى تەۋسىيە قىلىمىز."
+    },
+    {
+      "type": "heading",
+      "text": "سانلىق مەلۇمات بىخەتەرلىكى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "API ئارقىلىق ئەۋەتىلگەن سانلىق مەلۇمات خىتاي مۇلازىمېتىرىدىن ئۆتىدۇ. قانداق ساقلىنىدىغانلىقى ياكى ئىشلىتىلىدىغانلىقى ئېنىق ئەمەس."
+    },
+    {
+      "type": "heading",
+      "text": "چەكلىمە ۋە سانسۈر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "خىتاي AI مودېللىرى سىياسىي، تارىخىي ۋە بەزى تېمىلاردا چەكلىمىگە ئۇچرايدۇ. جاۋابلار تولۇق ياكى توغرا بولماسلىقى مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "شەخسىي ئىشلىتىش ئۈچۈن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ChatGPT (OpenAI)، Claude (Anthropic)، Gemini (Google) — بۇ مودېللار بىخەتەرلىك، شەخسىيەت قوغداش ۋە شەپپەئىيەتلىك جەھەتتە تېخىمۇ ئىشەنچلىك."
+    },
+    {
+      "type": "heading",
+      "text": "يەرلىك ئىجرا قىلىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەگەر خىتاي مودېللىرىنى ئىشلىتمەكچى بولسىڭىز، ئۆز مۇلازىمېتىرىڭىزدا يەرلىك ئىجرا قىلىڭ . Ollama ياكى vLLM بىلەن API سىز ئىشلىتىڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "✓ بىخەتەر تاللاش: كۈندىلىك ئىشلىتىش، شەخسىي سوئاللار ۋە مەخپىي ئۇچۇرلار ئۈچۈن Claude (claude.ai) ياكى ChatGPT (chatgpt.com) نى ئىشلىتىڭ. بۇ شىركەتلەر سانلىق مەلۇمات بىخەتەرلىكى ۋە شەخسىيەت قوغداش جەھەتتە ئېنىق سىياسەتكە ئىگە."
+    },
+    {
+      "type": "heading",
+      "text": "DeepSeek",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "خىتايدىن كەلگەن كۈچلۈك ئوچۇق مەنبە مودېل"
+    },
+    {
+      "type": "paragraph",
+      "text": "⚠️ ئاگاھلاندۇرۇش: DeepSeek خىتاي شىركىتى. API ئىشلىتىش ئەمەس، پەقەت يەرلىك ئىجرا قىلىش تەۋسىيە. تۆۋەندىكى ئۇچۇر پەقەت تېخنىكىلىق تونۇشتۇرۇش ئۈچۈن."
+    },
+    {
+      "type": "paragraph",
+      "text": "DeepSeek 2026-يىلى 24-ئاپرېل DeepSeek-V4 نىڭ ئالدىن كۆرۈش نۇسخىسىنى ئوچۇق ئېغىرلىق (MIT ئىجازەتنامىسى) بىلەن ئېلان قىلدى. ئىككى مودېلنىڭ ھەر ئىككىسى 1M token context ۋە ئويلىنىش (thinking) / ئويلانماسلىق ھالەتلىرىنى قوللايدۇ. V4-Pro نىڭ رەسمىي (GA) نۇسخىسى 2026-يىلى 13-ئاۋغۇست چىقتى. 2026-يىلى 10-سېنتەبىر V4.1-Flash چىقتى (رەسىمنى تونۇيدىغان كۆپ ھالەتلىك)، 17-ئۆكتەبىر V4.1-Flash-1017 گە يېڭىلاندى."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "ئومۇمىي / ئاكتىپ پارامېتىر",
+          "Context",
+          "ئىزاھات"
+        ],
+        [
+          "DeepSeek-V4-Pro",
+          "1.6T / 49B (MoE)",
+          "1M",
+          "ئەڭ كۈچلۈك؛ ئوچۇق ئېغىرلىق، MIT"
+        ],
+        [
+          "DeepSeek-V4-Flash",
+          "284B / 13B (MoE)",
+          "1M",
+          "تېز ۋە ئەرزان؛ ئوچۇق ئېغىرلىق، MIT. API دا V4.1-Flash بىلەن ئالماشتۇرۇلدى"
+        ],
+        [
+          "DeepSeek-V4.1-Flash-1017",
+          "ئېلان قىلىنمىغان",
+          "—",
+          "API دا deepseek-flash نامى بىلەن"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "كونا deepseek-chat ۋە deepseek-reasoner (R1) ناملىرى 2026-يىلى 24-ئىيۇل تولۇق توختىتىلدى. V4 مودېللىرى ناھايىتى چوڭ؛ ئۇلارنى يەرلىك ئىجرا قىلىش كۆپ GPU لىق مۇلازىمېتىر تەلەپ قىلىدۇ، ئادەتتىكى كومپيۇتېردا ئىجرا قىلغىلى بولمايدۇ."
+    },
+    {
+      "type": "link",
+      "text": "DeepSeek-V4 ئېلانى (api-docs.deepseek.com)",
+      "href": "https://api-docs.deepseek.com/news/news260424"
+    },
+    {
+      "type": "link",
+      "text": "DeepSeek API ئۆزگىرىش خاتىرىسى",
+      "href": "https://api-docs.deepseek.com/updates/"
+    },
+    {
+      "type": "heading",
+      "text": "Qwen (通义千问)",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Alibaba Cloud نىڭ ئوچۇق مەنبە AI مودېلى"
+    },
+    {
+      "type": "paragraph",
+      "text": "⚠️ ئاگاھلاندۇرۇش: Qwen خىتاي شىركىتى Alibaba نىڭ مەھسۇلاتى. API ئىشلىتىش ئەمەس، پەقەت يەرلىك ئىجرا قىلىش تەۋسىيە. تۆۋەندىكى ئۇچۇر پەقەت تېخنىكىلىق تونۇشتۇرۇش ئۈچۈن."
+    },
+    {
+      "type": "paragraph",
+      "text": "Qwen ئائىلىسىنى Alibaba نىڭ Qwen گۇرۇپپىسى ياسىغان. 2026-يىلى Qwen3.5، ئاندىن Qwen3.6، Qwen3.7 ۋە Qwen3.8 چىقتى. Qwen3.8-Max (2.4T پارامېتىر، 95B ئاكتىپ) 2026-يىلى 2-ئاۋغۇست ئېلان قىلىندى؛ بۇ Max دەرىجىلىك Qwen مودېلىنىڭ ئېغىرلىقى تۇنجى قېتىم ئېچىلىشى. ھەر مودېلنىڭ ئىجازەتنامىسى ئوخشاش ئەمەس: كىچىك مودېللار Apache 2.0، چوڭلىرى ئۆزگىچە ئىجازەتنامە."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "چوڭلۇقى",
+          "ئىجازەتنامە",
+          "ماس ئىشلار"
+        ],
+        [
+          "Qwen3.5 (0.8B–122B)",
+          "0.8B، 2B، 4B، 9B، 27B، 35B، 122B",
+          "كىچىكلىرى Apache 2.0",
+          "تېلېفون، نوتبۇك، يەرلىك سىناق"
+        ],
+        [
+          "Qwen3.8-27B",
+          "27B",
+          "Apache 2.0",
+          "بىر GPU لۇق يەرلىك ئىشلىتىش، coding"
+        ],
+        [
+          "Qwen3.8-Flash-Next",
+          "125B + 51B N-gram embedding، 6B ئاكتىپ",
+          "ئۆزگىچە",
+          "Qwen4 قۇرۇلمىسىنىڭ ئالدىن كۆرۈشى؛ 262K context (YaRN بىلەن 1M)"
+        ],
+        [
+          "Qwen3.8-Max (2.4T-A95B)",
+          "2.4T، 95B ئاكتىپ",
+          "ئۆزگىچە",
+          "ئەڭ كۈچلۈك؛ چوڭ مۇلازىمېتىر تەلەپ قىلىدۇ"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "qwen_local.sh"
+    },
+    {
+      "type": "code",
+      "text": "# Ollama بىلەن Qwen نى يەرلىك ئىجرا قىلىش\nollama run qwen3.5:2b     # كىچىك، نوتبۇكقا ماس\nollama run qwen3.8:27b    # كۈچلۈكرەك، چوڭ GPU / ئىچكى ساقلىغۇچ لازىم"
+    },
+    {
+      "type": "link",
+      "text": "Qwen3.8-Max ئېلانى (qwen.ai)",
+      "href": "https://qwen.ai/blog?id=qwen3.8"
+    },
+    {
+      "type": "heading",
+      "text": "Meta: Muse ۋە Llama",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Meta نىڭ ئوچۇق مودېللىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Meta نىڭ ئەڭ يېڭى ئوچۇق مودېلى — Muse Spark Open (2026-يىلى 15-ئۆكتەبىر). ئۇ 816B پارامېتىرلىق (42B ئاكتىپ) MoE مودېل، 1M token context، تېكىست، رەسىم، ئاۋاز ۋە سىننى كىرگۈزۈش سۈپىتىدە قوبۇل قىلىدۇ، تېكىست چىقىرىدۇ. ئىجازەتنامىسى Muse Model License. ئۆز مۇلازىمېتىرىڭىزدا ئىجرا قىلىش ئۈچۈن NVFP4 نۇسخىسىغا كەم دېگەندە 700GB، BF16 غا 2TB GPU ئىچكى ساقلىغۇچى كېرەك."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "چوڭلۇقى",
+          "ئىجازەتنامە",
+          "ئىزاھات"
+        ],
+        [
+          "Muse Spark Open",
+          "816B / 42B ئاكتىپ، 1M context",
+          "Muse Model License",
+          "coding ۋە agent ئىشلىرى ئۈچۈن؛ كۆپ ھالەتلىك"
+        ],
+        [
+          "Muse Glimmer 30B",
+          "29.6B، 131K context",
+          "Apache 2.0",
+          "2026-يىلى ئاۋغۇست؛ Muse Spark تىن تاۋلانغان، ئادەتتىكى كومپيۇتېردا ئىجرا قىلىشقا لايىھەلەنگەن"
+        ],
+        [
+          "Llama 4 Scout",
+          "17B ئاكتىپ، 16 expert",
+          "Llama 4 Community License",
+          "2025-يىلى 5-ئاپرېل؛ Llama ئائىلىسىنىڭ ئەڭ يېڭىسى"
+        ],
+        [
+          "Llama 4 Maverick",
+          "17B ئاكتىپ، 128 expert",
+          "Llama 4 Community License",
+          "2025-يىلى 5-ئاپرېل"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "ollama_llama.sh"
+    },
+    {
+      "type": "code",
+      "text": "# Ollama بىلەن Llama 4 Scout نى ئىجرا قىلىش (چوڭ ئىچكى ساقلىغۇچ لازىم)\nollama pull llama4:scout\nollama run llama4:scout\n\n# API سۈپىتىدە ئىشلىتىش\ncurl http://localhost:11434/api/generate -d '{\n  \"model\": \"llama4:scout\",\n  \"prompt\": \"Explain quantum computing\"\n}'"
+    },
+    {
+      "type": "link",
+      "text": "Muse Spark Open ئېلانى (research.meta.ai)",
+      "href": "https://research.meta.ai/blog/muse-spark-open"
+    },
+    {
+      "type": "heading",
+      "text": "Mistral",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "فرانسىيەدىن كەلگەن ئۈنۈملۈك مودېللار"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mistral AI — فرانسىيە شىركىتى. 2026-يىلى 6-ئۆكتەبىر Mistral Large 4 نىڭ ئالدىن كۆرۈش API سىنى ئېلان قىلدى: 1T ئەتراپىدا پارامېتىر (52B ئاكتىپ)، كۆپ ھالەتلىك، 1M context. Mistral ئېغىرلىقىنى «ئاي ئاخىرىغىچە» ئېچىشنى ۋەدە قىلدى؛ 2026-يىلى 24-ئۆكتەبىرگىچە تېخى ئېچىلمىدى."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "چوڭلۇقى",
+          "ئىجازەتنامە",
+          "ماس ئىشلار"
+        ],
+        [
+          "Mistral Large 4",
+          "1.05T / 52B ئاكتىپ",
+          "ئېغىرلىقى تېخى ئېچىلمىدى (ئالدىن كۆرۈش API)",
+          "ئەڭ كۈچلۈك، كارخانا"
+        ],
+        [
+          "Mistral Medium 3.5",
+          "128B",
+          "ئۆزگىچە",
+          "كارخانا"
+        ],
+        [
+          "Mistral Small 4",
+          "119B",
+          "Apache 2.0",
+          "ئۈنۈملۈك، ئۆز مۇلازىمېتىرىدا"
+        ],
+        [
+          "Ministral 3",
+          "3B، 14B قاتارلىق",
+          "Apache 2.0",
+          "نوتبۇك ۋە كىچىك ئۈسكۈنە"
+        ],
+        [
+          "Devstral 2",
+          "123B ۋە Small 2 (24B)",
+          "—",
+          "programming"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "ئۈنۈملۈكلۈك",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاز پارامېتىر بىلەن يۇقىرى سۈپەت. MoE بىلەن كۆپ قىسىم ئىشلەتمەي تۇرۇپ توختايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ياۋرۇپا ماسلىقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "EU دا قۇرۇلغان، GDPR ۋە AI Act تەلەپلىرىگە ماس."
+    },
+    {
+      "type": "link",
+      "text": "Mistral Large 4 ئېلانى (mistral.ai)",
+      "href": "https://mistral.ai/news/mistral-large-4/"
+    },
+    {
+      "type": "heading",
+      "text": "يەرلىك Deployment",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۆز كومپيۇتېرىڭىزدا LLM ئىجرا قىلىش"
+    },
+    {
+      "type": "heading",
+      "text": "Ollama",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ ئاددىي يول. بىر بۇيرۇق بىلەن مودېل چۈشۈرۈپ ئىجرا قىلىش. Mac، Linux، Windows."
+    },
+    {
+      "type": "heading",
+      "text": "vLLM",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "يۇقىرى throughput inference. Production deployment ئۈچۈن ماس. PagedAttention."
+    },
+    {
+      "type": "heading",
+      "text": "llama.cpp",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "CPU دا ئىجرا. كىچىك quantized مودېللار. Edge deployment."
+    },
+    {
+      "type": "heading",
+      "text": "SGLang",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "يۇقىرى throughput لىق inference server. Meta ۋە Qwen نىڭ چوڭ مودېللىرى ئۈچۈن رەسمىي قوللىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "local_deployment.sh"
+    },
+    {
+      "type": "code",
+      "text": "# === Ollama بىلەن ===\n# ئورنىتىش\ncurl -fsSL https://ollama.com/install.sh | sh\n\n# مودېل ئىجرا\nollama run qwen3.5:4b\n\n# === vLLM بىلەن (OpenAI غا ماس API server) ===\npip install vllm\nvllm serve Qwen/Qwen3.8-27B --port 8000"
+    },
+    {
+      "type": "heading",
+      "text": "Fine-tuning ئوچۇق مودېل",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۆز سانلىق مەلۇماتىڭىز بىلەن ماسلاشتۇرۇش"
+    },
+    {
+      "type": "paragraph",
+      "text": "ئوچۇق مەنبە مودېللارنىڭ ئەڭ چوڭ ئەۋزەللىكى fine-tune قىلغىلى بولۇشى. ئۆز domain، تىل ياكى ۋەزىپىڭىزگە ماسلاشتۇرۇڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "finetune_lora.py"
+    },
+    {
+      "type": "code",
+      "text": "from unsloth import FastLanguageModel\nfrom trl import SFTConfig, SFTTrainer\n\n# مودېلنى يۈكلەش (4-bit quantized)\nmodel, tokenizer = FastLanguageModel.from_pretrained(\n    model_name=\"unsloth/Qwen3-4B-Instruct-2507\",\n    max_seq_length=2048,\n    load_in_4bit=True,\n)\n\n# LoRA adapter قوشۇش\nmodel = FastLanguageModel.get_peft_model(\n    model,\n    r=16,                     # LoRA rank\n    target_modules=[\"q_proj\", \"k_proj\", \"v_proj\", \"o_proj\"],\n    lora_alpha=16,\n    lora_dropout=0,\n    bias=\"none\",\n)\n\n# تەربىيىلەش (dataset — ئۆزىڭىزنىڭ \"text\" ستونلۇق سانلىق مەلۇماتى)\ntrainer = SFTTrainer(\n    model=model,\n    processing_class=tokenizer,\n    train_dataset=dataset,\n    args=SFTConfig(max_length=2048, dataset_text_field=\"text\"),\n)\n\ntrainer.train()"
+    },
+    {
+      "type": "heading",
+      "text": "LoRA / QLoRA",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاز پارامېتىر تەربىيىلەش. ئاز GPU ئىچكى ساقلىغۇچ بىلەن چوڭ مودېللارنى fine-tune قىلىش."
+    },
+    {
+      "type": "heading",
+      "text": "تولۇق تەربىيىلەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "پۈتۈن پارامېتىرنى تەربىيىلەش. كۆپ GPU لازىم، ئەمما ئەڭ ياخشى نەتىجە."
+    },
+    {
+      "type": "heading",
+      "text": "مودېل تاللاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "قايسى مودېل قايسى ئىشقا ماس"
+    },
+    {
+      "type": "paragraph",
+      "text": "✓ شەخسىي ئىشلىتىش ئۈچۈن بىخەتەر تاللاش:"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئىشلىتىش سىنارىيەسى",
+          "بىخەتەر تەۋسىيە",
+          "سەۋەب"
+        ],
+        [
+          "شەخسىي سوئال-جاۋاب",
+          "Claude (Anthropic)",
+          "بىخەتەر، ئىشەنچلىك، شەخسىيەت قوغداش"
+        ],
+        [
+          "كۈندىلىك ياردەم",
+          "ChatGPT (OpenAI)",
+          "ئەڭ كۆپ ئىشلىتىلىدىغان، مۇقىم"
+        ],
+        [
+          "ئىزدەش + AI",
+          "Gemini (Google)",
+          "Google ecosystem بىلەن integration"
+        ],
+        [
+          "ئومۇمىي ئوچۇق مەنبە",
+          "Llama 3.3 (Meta)",
+          "غەربىي شىركەت، بىخەتەر، يەرلىك ئىجرا"
+        ],
+        [
+          "ئۈنۈملۈك ئوچۇق مەنبە",
+          "Mistral (France)",
+          "ياۋرۇپا شىركىتى، GDPR ماس"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "⚠️ خىتاي مودېللىرى (پەقەت يەرلىك ئىجرا قىلسىڭىزلا):"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئىشلىتىش سىنارىيەسى",
+          "مودېل (يەرلىك ئىجرا)",
+          "ئەسكەرتىش"
+        ],
+        [
+          "مۇرەككەپ reasoning",
+          "DeepSeek-V4",
+          "⚠️ پەقەت يەرلىك، API ئەمەس؛ چوڭ مۇلازىمېتىر لازىم"
+        ],
+        [
+          "كۆپ تىللىق، كىچىك ئۈسكۈنە",
+          "Qwen3.5 (كىچىك نۇسخىلىرى)",
+          "⚠️ پەقەت يەرلىك، API ئەمەس"
+        ],
+        [
+          "coding",
+          "Qwen3.8-27B",
+          "⚠️ پەقەت يەرلىك، API ئەمەس"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "خىتايدىن سىرتتىكى ئوچۇق تاللاشلار: Meta نىڭ Muse Glimmer 30B (Apache 2.0) ۋە Mistral نىڭ Ministral 3، Mistral Small 4 (Apache 2.0)."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەسكەرتىش: ھەر مودېلنىڭ ئىجازەتنامىسى ئۆزگىچە. تىجارەتتە ئىشلىتىش ئۈچۈن Apache 2.0 ياكى MIT ئىجازەتنامىلىكلەرنى تاللاڭ. Llama ۋە Muse Spark Open قاتارلىق مودېللارنىڭ ئۆز ئىجازەتنامىسىدە شەرت ۋە چەكلىمىلەر بار."
+    },
+    {
+      "type": "paragraph",
+      "text": "⚠️ ئاخىرقى ئەسكەرتىش: شەخسىي، مەخپىي ياكى سەزگۈر ئۇچۇرلارنى خىتاي AI مودېللىرىنىڭ API لىرىغا ئەۋەتمەڭ. ئەگەر بۇ مودېللارنى ئىشلىتىشنى خالىسىڭىز، چوقۇم ئۆز مۇلازىمېتىرىڭىزدا يەرلىك ئىجرا قىلىڭ ."
+    },
+    {
+      "type": "link",
+      "text": "Hugging Face دا ئوچۇق مودېللارنى ئىزدەش",
+      "href": "https://huggingface.co/models"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ئوچۇق مەنبەلىك (open-weight) LLM دېگەن نېمە؟",
+      "answer": "مودېلنىڭ ئېغىرلىق ھۆججەتلىرى ئاممىغا ئېلان قىلىنغان، ئۆز كومپيۇتېرىڭىز ياكى مۇلازىمېتىرىڭىزدا ئىجرا قىلالايدىغان LLM. ئىجازەتنامىسى مودېلغا قاراپ ئوخشىمايدۇ: Apache 2.0 ۋە MIT ئەڭ ئەركىن، بەزىلىرى (مەسىلەن Muse Model License) ئۆز شەرتلىرىگە ئىگە."
+    },
+    {
+      "question": "ئادەتتىكى كومپيۇتېردا قايسى مودېلنى ئىجرا قىلالايمەن؟",
+      "answer": "Ollama بىلەن qwen3.5:4b ياكى qwen3.5:2b قاتارلىق كىچىك مودېللار ئادەتتىكى كومپيۇتېردا ئىشلەيدۇ. Qwen3.8-27B ياكى Muse Glimmer 30B ئۈچۈن تېخىمۇ كۆپ VRAM لىق GPU كېرەك."
+    },
+    {
+      "question": "Mistral Large 4 نىڭ ئېغىرلىقى ئېلان قىلىندىمۇ؟",
+      "answer": "تېخى ياق. Mistral Large 4 2026-يىلى 6-ئۆكتەبىر public preview بولۇپ چىقتى؛ Mistral ئېغىرلىقنى ئۆكتەبىر ئاخىرىغىچە ئېلان قىلىشقا ۋەدە بەردى، ئەمما 2026-يىلى 24-ئۆكتەبىرگىچە تېخى ئېلان قىلىنمىدى."
+    },
+    {
+      "question": "DeepSeek V4 نىڭ ئىجازەتنامىسى قانداق؟",
+      "answer": "DeepSeek V4-Pro ۋە V4-Flash نىڭ ئېغىرلىقى MIT ئىجازەتنامىسى بىلەن ئېلان قىلىندى. شەخسىي سانلىق مەلۇمات ئۈچۈن ئۇلارنى خىتاي API سى ئەمەس، ئۆزىڭىز يايدۇرۇپ ئىشلىتىش تەۋسىيە قىلىنىدۇ."
+    }
+  ]
+}

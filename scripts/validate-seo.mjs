@@ -164,10 +164,33 @@ function validateArticles() {
     }
   }
 
-  const contentSource = read("lib/articles/content.ts");
-  const contentIds = new Set(
-    [...contentSource.matchAll(/^  "([^"]+)": \[$/gm)].map((match) => match[1]),
-  );
+  // One file per article: content/articles/<id>.json holds its blocks and
+  // FAQ (lib/articles/content.ts and lib/articles/faq.ts read them).
+  const contentDir = path.join(projectRoot, "content/articles");
+  const contentFiles = fs.existsSync(contentDir)
+    ? fs.readdirSync(contentDir).filter((file) => file.endsWith(".json"))
+    : [];
+  const contentIds = new Set();
+  const faqIds = [];
+  for (const file of contentFiles) {
+    const id = file.slice(0, -".json".length);
+    let data;
+    try {
+      data = JSON.parse(read(`content/articles/${file}`));
+    } catch (error) {
+      report(`content/articles/${file} is invalid JSON: ${error.message}`);
+      continue;
+    }
+    if (!Array.isArray(data?.blocks) || data.blocks.length === 0) {
+      report(`content/articles/${file} has no blocks`);
+    } else {
+      contentIds.add(id);
+    }
+    if (data?.faq !== undefined) {
+      if (!Array.isArray(data.faq)) report(`content/articles/${file} has a malformed faq`);
+      else faqIds.push(id);
+    }
+  }
   for (const id of ids) {
     if (!contentIds.has(id)) report(`Article ${id} has no content entry`);
   }
@@ -177,10 +200,6 @@ function validateArticles() {
 
   // FAQ entries become FAQPage structured data, so an entry pointing at an
   // article that no longer exists would publish schema for a dead URL.
-  const faqSource = read("lib/articles/faq.ts");
-  const faqIds = [...faqSource.matchAll(/^  "([^"]+)": \[$/gm)].map(
-    (match) => match[1],
-  );
   for (const id of faqIds) {
     if (!ids.has(id)) report(`Article FAQ ${id} has no index entry`);
   }

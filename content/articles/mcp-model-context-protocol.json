@@ -1,0 +1,834 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// TOOLS · RESOURCES · PROMPTS · SERVERS"
+    },
+    {
+      "type": "heading",
+      "text": "MCP",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Model Context Protocol — AI نى سىرتقى دۇنياغا ئۇلاش ئۆلچىمى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "MCP بولسا Anthropic تەرىپىدىن ئېلان قىلىنغان ئوچۇق ئۆلچەم بولۇپ، LLM لارنىڭ سىرتقى قورال، database، API ۋە ھۆججەتلەرگە بىخەتەر ئۇلىنىشىنى ئاددىيلاشتۇرىدۇ. بۇ ماقالىدە MCP نىڭ تارىخى، قۇرۇلمىسى، server قۇرۇش، Claude Desktop ۋە باشقا قوراللارغا ئۇلاش، ھەمدە ئەمەلىي كود مىساللىرى بار."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — MCP نېمە 02 — تارىخ 03 — قۇرۇلما 04 — Server 05 — Tools 06 — Resources 07 — Prompts 08 — Integration 09 — Clients 10 — Security"
+    },
+    {
+      "type": "heading",
+      "text": "mcp-protocol",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI Assistant"
+    },
+    {
+      "type": "paragraph",
+      "text": "Protocol Handler"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tool Provider"
+    },
+    {
+      "type": "paragraph",
+      "text": "files، db، api"
+    },
+    {
+      "type": "paragraph",
+      "text": "functions، commands"
+    },
+    {
+      "type": "paragraph",
+      "text": "reusable templates"
+    },
+    {
+      "type": "heading",
+      "text": "MCP دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI مودېللىرىنى سىرتقى قورال ۋە مەنبەلەرگە ئۇلاشنىڭ ئۆلچەملىك يولى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Model Context Protocol (MCP) — Anthropic تەرىپىدىن 2024-يىلى نويابىردا ئېلان قىلىنغان ئوچۇق ئۆلچەم. ئۇ LLM لارنىڭ سىرتقى سىستېمىلار بىلەن ئالاقىلىشىش ئۇسۇلىنى ئۆلچەملەشتۈرۈپ، ھەر بىر integration ئۈچۈن يېڭىدىن كود يېزىشنى ئازايتىدۇ. USB-C نىڭ ھەر خىل ئۈسكۈنىلەرنى بىر خىل ئېغىز بىلەن ئۇلىغانلىقىدەك، MCP مۇ AI نى ھەر خىل data source غا بىر خىل protocol بىلەن ئۇلايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئەنئەنىۋى يول",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "MCP يولى",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "MCP ئەۋزەللىكى",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "MCP نىڭ تارىخى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىر يىل ئىچىدە پۈتۈن AI سانائىتىنىڭ ئورتاق ئۆلچىمىگە ئايلانغان قىسقا، ئەمما تېز تارىخ"
+    },
+    {
+      "type": "paragraph",
+      "text": "MCP دىن بۇرۇن ھەر بىر AI ئەپى ھەر بىر سىرتقى سىستېما ئۈچۈن ئايرىم integration يېزىشقا مەجبۇر ئىدى — بۇ «N×M مەسىلىسى» دەپ ئاتىلاتتى: N دانە AI ئەپى بىلەن M دانە قورالنى ئۇلاش ئۈچۈن N×M دانە كود يېزىش كېرەك بولاتتى. Anthropic بۇ مەسىلىنى ھەل قىلىش ئۈچۈن 2024-يىلى نويابىردا MCP نى ئوچۇق مەنبە ئۆلچەم سۈپىتىدە ئېلان قىلدى. ئارىدىن بىر يىل ئۆتمەيلا OpenAI، Google ۋە Microsoft قاتارلىق رەقىبلەرمۇ بۇ ئۆلچەمنى قوبۇل قىلىپ، MCP پۈتۈن سانائەتنىڭ ئورتاق تىلىغا ئايلاندى."
+    },
+    {
+      "type": "heading",
+      "text": "Anthropic MCP نى ئېلان قىلدى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "MCP ئوچۇق مەنبە ئۆلچەم سۈپىتىدە ئېلان قىلىندى. Python ۋە TypeScript SDK لىرى، Claude Desktop قوللىشى ۋە filesystem، GitHub، Slack، Google Drive قاتارلىق دەسلەپكى server لار بىللە چىقتى. Block ۋە Apollo قاتارلىق شىركەتلەر ئەڭ دەسلەپكى قوللانغۇچىلاردىن بولدى."
+    },
+    {
+      "type": "heading",
+      "text": "Developer قوراللىرى تېز قوبۇل قىلدى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Cursor، Windsurf، Zed، Replit، Codeium ۋە Sourcegraph قاتارلىق كودلاش قوراللىرى ئارقا-ئارقىدىن MCP قوللىشىنى قوشتى. جامائەت تەرىپىدىن قۇرۇلغان server لارنىڭ سانى نەچچە يۈزدىن نەچچە مىڭغا يەتتى."
+    },
+    {
+      "type": "heading",
+      "text": "OpenAI مۇ MCP نى قوبۇل قىلدى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Sam Altman ئېلان قىلىپ، OpenAI نىڭ Agents SDK ۋە ChatGPT desktop ئەپىگە MCP قوللىشى قوشۇلىدىغانلىقىنى بىلدۈردى. ئەڭ چوڭ رەقىبنىڭ قوبۇل قىلىشى MCP نىڭ ھەقىقىي سانائەت ئۆلچىمىگە ئايلىنىشىدىكى بۇرۇلۇش نۇقتىسى بولدى."
+    },
+    {
+      "type": "heading",
+      "text": "Spec يېڭىلىنىشى — Streamable HTTP",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "پروتوكول قېلىپىنىڭ يېڭى نۇسخىسىدا كونا HTTP+SSE transport نىڭ ئورنىغا Streamable HTTP كىردى، OAuth 2.1 ئاساسىدىكى ھوقۇق دەلىللەش قوشۇلدى. بۇ remote (بۇلۇتتىكى) MCP server لارنى قۇرۇشنى كۆپ ئاسانلاشتۇردى."
+    },
+    {
+      "type": "heading",
+      "text": "Google ۋە Microsoft قوشۇلدى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Google DeepMind باشلىقى Demis Hassabis، Gemini مودېللىرىنىڭ MCP نى قوللايدىغانلىقىنى ئېلان قىلدى. Microsoft بولسا Copilot Studio، VS Code ۋە ھەتتا Windows مەشغۇلات سىستېمىسىغا MCP قوللىشىنى قوشتى."
+    },
+    {
+      "type": "heading",
+      "text": "يېڭى spec — Elicitation ۋە Structured Output",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Server نىڭ ئىشلەتكۈچىدىن قوشۇمچە ئۇچۇر سورىيالايدىغان elicitation ئىقتىدارى، قورال نەتىجىسىنىڭ structured output قېلىپى ۋە بىخەتەرلىك ياخشىلىنىشلىرى قوشۇلدى."
+    },
+    {
+      "type": "heading",
+      "text": "رەسمىي MCP Registry ئېچىلدى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "MCP server لارنى تىزىملاش ۋە ئىزدەشنىڭ مەركەزلىك كاتالوگى بولغان MCP Registry نىڭ preview نۇسخىسى ئېلان قىلىندى. ئىشلەتكۈچىلەر ئىشەنچلىك server لارنى بىر يەردىن تاپالايدىغان بولدى."
+    },
+    {
+      "type": "heading",
+      "text": "Linux Foundation غا تاپشۇرۇلدى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Anthropic، MCP نى Linux Foundation قارمىقىدا قۇرۇلغان Agentic AI Foundation غا تاپشۇردى. بۇ ئارقىلىق MCP بىر شىركەتكە تەۋە بولماي، نېترال ۋە ئۇزۇن مەزگىللىك جامائەت باشقۇرۇشىغا ئېرىشتى."
+    },
+    {
+      "type": "heading",
+      "text": "2026-07-28 spec — stateless MCP",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 7-ئاينىڭ 28-كۈنىدىكى spec نەشرىدە MCP stateless قىلىندى: initialize قول ئېلىشىش باسقۇچى ۋە Streamable HTTP دىكى Mcp-Session-Id ئېلىپ تاشلاندى؛ ھەر بىر تەلەپ ئۆزىنىڭ protocol نەشرى ۋە client ئىقتىدارلىرىنى _meta دا ئېلىپ ماڭىدۇ. Server لار نەشرى ۋە ئىقتىدارلىرىنى server/discover ئارقىلىق ئېلان قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "بۈگۈن — سانائەتنىڭ ئورتاق تىلى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بۈگۈنكى كۈندە مىڭلىغان MCP server بار؛ Claude، ChatGPT، Gemini، Copilot قاتارلىق بارلىق چوڭ AI سۇپىلىرى MCP نى قوللايدۇ. AI agent لارنىڭ سىرتقى دۇنيا بىلەن ئالاقىسىدە MCP ئۆلچەملىك يول بولۇپ قالدى."
+    },
+    {
+      "type": "paragraph",
+      "text": "نېمە ئۈچۈن بۇنچە تېز تارقالدى؟ چۈنكى MCP توغرا ۋاقىتتا، توغرا مەسىلىنى ھەل قىلدى: AI agent لار دەۋرى باشلىنىۋاتقاندا، ھەممە شىركەت ئۆز مودېلىنى سىرتقى قورالغا ئۇلاشنىڭ ئورتاق يولىغا موھتاج ئىدى. ئوچۇق مەنبە بولغانلىقى، ئاددىي JSON-RPC ئاساسىدا قۇرۇلغانلىقى ۋە مەلۇم بىر مودېلغا باغلانمىغانلىقى ئۇنى ھەممەيلەن قوبۇل قىلالايدىغان نېترال ئۆلچەم قىلدى."
+    },
+    {
+      "type": "heading",
+      "text": "MCP قۇرۇلمىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Host، Client ۋە Server ئۈچ قەۋەت"
+    },
+    {
+      "type": "heading",
+      "text": "يۈرگۈزگۈچى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude Desktop، IDE، ياكى باشقا AI ئەپى. Host بولسا MCP client نى باشقۇرىدۇ ۋە ئىشلەتكۈچىگە كۆرۈنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ۋاكالەتچى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Host ئىچىدە ئىجرا بولىدۇ. ھەر بىر server بىلەن 1:1 ئالاقە قىلىدۇ، protocol نى بىر تەرەپ قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "مۇلازىمېتىر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سىرتقى دۇنيا بىلەن ئالاقە قىلىدۇ. Tools، Resources ۋە Prompts تەمىنلەيدۇ. يەرلىك ياكى remote بولالايدۇ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "بۆلەك",
+          "ۋەزىپىسى",
+          "مىسال"
+        ],
+        [
+          "Host",
+          "ئىشلەتكۈچى كۆرمەخچىسى",
+          "Claude Desktop، VS Code + Cline"
+        ],
+        [
+          "Client",
+          "protocol handler",
+          "MCP SDK client"
+        ],
+        [
+          "Server",
+          "capability provider",
+          "filesystem-server، postgres-server"
+        ],
+        [
+          "Transport",
+          "ئالاقە قەۋىتى",
+          "stdio، Streamable HTTP"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "MCP Server قۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Python SDK ئارقىلىق ئاددىي server يازايلى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "weather_server.py"
+    },
+    {
+      "type": "code",
+      "text": "from  mcp.server.fastmcp  import  FastMCP\n\n # MCP server قۇر \nmcp = FastMCP( \"Weather Server\" )\n\n @mcp.tool() \n def   get_weather (city:  str ) ->  str :\n     \"\"\"بىر شەھەرنىڭ ھاۋا ئېچىلىشىنى ئېلىش\"\"\" \n     # ئەمەلىي API چاقىرىش بۇ يەردە \n     return   f\" {city}  دا بۈگۈن ھاۋا ئېچىق، 22°C\" \n\n @mcp.tool() \n def   get_forecast (city:  str , days:  int  =  3 ) ->  str :\n     \"\"\"كېلەر كۈنلەرنىڭ ھاۋا مەلۇماتى\"\"\" \n     return   f\" {city}  ئۈچۈن  {days}  كۈنلۈك بولجال: ئامۇت، 18-24°C\" \n\n if  __name__ ==  \"__main__\" :\n    mcp. run ()"
+    },
+    {
+      "type": "heading",
+      "text": "ئورنىتىش ۋە ئىجرا",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "terminal"
+    },
+    {
+      "type": "code",
+      "text": "# uv بىلەن ئورنىتىش \nuv add mcp\n\n # server نى ئىجرا قىلىش \npython weather_server.py\n\n # ياكى mcp dev بىلەن سىناش \nmcp dev weather_server.py"
+    },
+    {
+      "type": "paragraph",
+      "text": "FastMCP بولسا MCP Python SDK نىڭ ئاددىيلاشتۇرۇلغان API سى. @mcp.tool() decorator بىلەن ھەر قانداق function نى AI غا tool سۈپىتىدە ئاشكارىلىيالايسىز."
+    },
+    {
+      "type": "heading",
+      "text": "Tools — AI نىڭ قىلالايدىغان ئىشلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM نىڭ چاقىرالايدىغان function لىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tools بولسا MCP نىڭ ئەڭ كۈچلۈك بۆلىكى. LLM قورالنى چاقىرىشقا قارار قىلىدۇ، server ئىجرا قىلىدۇ، نەتىجە قايتۇرىدۇ. ھەر قورالنىڭ ئېنىق schema سى بولۇشى كېرەك."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "tools.py"
+    },
+    {
+      "type": "code",
+      "text": "from  mcp.server.fastmcp  import  FastMCP\n from  pydantic  import  Field\n\nmcp = FastMCP( \"Database Tools\" )\n\n @mcp.tool() \n def   query_database (\n    sql:  str  = Field(description= \"ئىجرا قىلىنىدىغان SQL\" ),\n    limit:  int  = Field(default= 10 , description= \"ئەڭ كۆپ قايتۇرۇلىدىغان قۇر\" )\n) ->  list [ dict ]:\n     \"\"\"Database دىن سوئال قىلىش (read-only)\"\"\" \n     # بىخەتەرلىك تەكشۈرۈشى \n     if   \"DROP\"   in  sql.upper()  or   \"DELETE\"   in  sql.upper():\n         raise  ValueError( \"پەقەت SELECT سوئاللىرىغىلا رۇخسەت\" )\n\n     # ئەمەلىي database چاقىرىش \n    results =  execute_query (sql, limit)\n     return  results\n\n @mcp.tool() \n def   search_documents (\n    query:  str ,\n    top_k:  int  =  5 \n) ->  list [ dict ]:\n     \"\"\"ھۆججەتلەردىن semantic ئىزدەش\"\"\" \n     return   vector_search (query, top_k)"
+    },
+    {
+      "type": "heading",
+      "text": "ئېنىق schema",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM قورالنى توغرا ئىشلىتىشى ئۈچۈن ھەر parameter نىڭ type ۋە description ئېنىق بولسۇن."
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ ئاز ھوقۇق",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر قورال پەقەت لازىملىق ئىشنىلا قىلسۇن. read-only بولالايدىغان نەرسىنى write قىلمىسۇن."
+    },
+    {
+      "type": "heading",
+      "text": "خاتالىقنى توغرا بىر تەرەپ قىل",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "قورال مەغلۇپ بولسا ئېنىق خاتالىق ئۇچۇرى قايتۇرسۇن. LLM قايتا سىناپ بېقىشى ياكى باشقا يول تاللىشى مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "Resources — سانلىق مەلۇمات",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەپ كونترولىدىكى context سانلىق مەلۇماتلىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Resources بولسا سانلىق مەلۇمات تەمىنلەيدىغان بۆلەك. Tools دىن پەرقى شۇكى، resources نى ئىشلەتكۈچى ياكى ئەپ تاللايدۇ، LLM ئەمەس. URI ئارقىلىق ئېنىقلىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "resources.py"
+    },
+    {
+      "type": "code",
+      "text": "from  mcp.server.fastmcp  import  FastMCP\n\nmcp = FastMCP( \"File Server\" )\n\n @mcp.resource(\"file://{path}\") \n def   read_file (path:  str ) ->  str :\n     \"\"\"يەرلىك ھۆججەتنى ئوقۇش\"\"\" \n     with   open (path,  \"r\" )  as  f:\n         return  f. read ()\n\n @mcp.resource(\"config://app\") \n def   get_config () ->  str :\n     \"\"\"ئەپ تەڭشەكلىرى\"\"\" \n     return  json. dumps ({\n         \"version\" :  \"1.0\" ,\n         \"debug\" :  False ,\n         \"max_tokens\" :  4096 \n    })\n\n @mcp.resource(\"db://users/{user_id}\") \n def   get_user (user_id:  str ) ->  str :\n     \"\"\"ئىشلەتكۈچى مەلۇماتى\"\"\" \n    user =  fetch_user (user_id)\n     return  json. dumps (user)"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "URI قېلىپى",
+          "مەنىسى",
+          "مىسال"
+        ],
+        [
+          "file://{path}",
+          "يەرلىك ھۆججەت",
+          "file:///home/user/doc.txt"
+        ],
+        [
+          "db://{table}/{id}",
+          "database record",
+          "db://users/123"
+        ],
+        [
+          "config://{name}",
+          "تەڭشەك",
+          "config://app"
+        ],
+        [
+          "api://{endpoint}",
+          "API نەتىجىسى",
+          "api://weather/current"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Prompts — قايتا ئىشلىتىلىدىغان قېلىپلار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تىپىك سىنارىيەلەر ئۈچۈن prompt قېلىپلىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "prompts.py"
+    },
+    {
+      "type": "code",
+      "text": "from  mcp.server.fastmcp  import  FastMCP\n\nmcp = FastMCP( \"Code Review Server\" )\n\n @mcp.prompt() \n def   code_review (code:  str , language:  str  =  \"python\" ) ->  str :\n     \"\"\"كود تەكشۈرۈش قېلىپى\"\"\" \n     return   f\"\"\"بۇ  {language}  كودنى تەكشۈرۈپ بېرىڭ:\n\n``` {language} \n {code} \n```\n\nتەكشۈرۈش مەزمۇنى:\n1. بىخەتەرلىك مەسىلىسى بارمۇ؟\n2. ئىقتىدار ياخشىلاش تەكلىپى\n3. كود ئۇسلۇبى ۋە ئوقۇشچانلىق\n4. خاتالىق بىر تەرەپ قىلىش\"\"\" \n\n @mcp.prompt() \n def   summarize_doc (content:  str , style:  str  =  \"brief\" ) ->  str :\n     \"\"\"ھۆججەت خۇلاسىسى قېلىپى\"\"\" \n     return   f\"\"\"بۇ ھۆججەتنى  {style}  ئۇسلۇبتا خۇلاسىلەڭ:\n\n {content} \n\nخۇلاسە:\"\"\""
+    },
+    {
+      "type": "heading",
+      "text": "تېز بۇيرۇق",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude Desktop دا /code-review دەپ يېزىپ، prompt قېلىپىنى تېز چاقىرغىلى بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ھەرىكەتچان مەزمۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Prompt قېلىپى ئىچىدە resource نى embed قىلىپ، context نى ئاپتوماتىك تولدۇرغىلى بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئۆلچەملەشتۈرۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "گۇرۇپپا بولۇپ ئورتاق prompt قۇرۇش، سۈپەتنى كاپالەتلەش."
+    },
+    {
+      "type": "heading",
+      "text": "Claude Desktop Integration",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "يازغان server نى Claude Desktop غا ئۇلاش"
+    },
+    {
+      "type": "paragraph",
+      "text": "JSON"
+    },
+    {
+      "type": "paragraph",
+      "text": "claude_desktop_config.json"
+    },
+    {
+      "type": "code",
+      "text": "{\n   \"mcpServers\" : {\n     \"weather\" : {\n       \"command\" :  \"python\" ,\n       \"args\" : [ \"/path/to/weather_server.py\" ]\n    },\n     \"filesystem\" : {\n       \"command\" :  \"npx\" ,\n       \"args\" : [\n         \"-y\" ,\n         \"@modelcontextprotocol/server-filesystem\" ,\n         \"/Users/me/documents\" \n      ]\n    },\n     \"postgres\" : {\n       \"command\" :  \"npx\" ,\n       \"args\" : [\n         \"-y\" ,\n         \"@modelcontextprotocol/server-postgres\" \n      ],\n       \"env\" : {\n         \"POSTGRES_URL\" :  \"postgresql://localhost/mydb\" \n      }\n    }\n  }\n}"
+    },
+    {
+      "type": "heading",
+      "text": "config ھۆججەت ئورنى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "سىستېما",
+          "ھۆججەت يولى"
+        ],
+        [
+          "macOS",
+          "~/Library/Application Support/Claude/claude_desktop_config.json"
+        ],
+        [
+          "Windows",
+          "%APPDATA%\\Claude\\claude_desktop_config.json"
+        ],
+        [
+          "Linux",
+          "~/.config/Claude/claude_desktop_config.json"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "تەڭشەكنى ئۆزگەرتكەندىن كېيىن Claude Desktop نى قايتا قوزغىتىڭ. Claude سۆھبەت كۆزنىكىدە 🔌 بەلگىسىنى كۆرسىڭىز MCP server لار ئىشلەۋاتىدۇ دېگەنلىك."
+    },
+    {
+      "type": "heading",
+      "text": "باشقا قوراللاردا MCP ئىشلىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude Code، Cursor، VS Code ۋە ChatGPT دا MCP server ئۇلاش"
+    },
+    {
+      "type": "paragraph",
+      "text": "MCP پەقەت Claude Desktop غىلا خاس ئەمەس — ئوچۇق ئۆلچەم بولغانلىقى ئۈچۈن، MCP نى قوللايدىغان ھەر قانداق client دا ئوخشاش server نى ئىشلىتەلەيسىز. بىر قېتىم يازغان server ئىڭىز ھەممە يەردە ئىشلەيدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Claude Code (terminal)",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "terminal"
+    },
+    {
+      "type": "code",
+      "text": "# يەرلىك (stdio) server قوشۇش \nclaude mcp add weather -- python /path/to/weather_server.py\n\n # remote (HTTP) server قوشۇش \nclaude mcp add github --transport http https://api.githubcopilot.com/mcp/\n\n # ئۇلانغان server لارنى كۆرۈش \nclaude mcp list"
+    },
+    {
+      "type": "heading",
+      "text": "Cursor",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "JSON"
+    },
+    {
+      "type": "paragraph",
+      "text": "~/.cursor/mcp.json"
+    },
+    {
+      "type": "code",
+      "text": "{\n   \"mcpServers\" : {\n     \"weather\" : {\n       \"command\" :  \"python\" ,\n       \"args\" : [ \"/path/to/weather_server.py\" ]\n    }\n  }\n}"
+    },
+    {
+      "type": "heading",
+      "text": "VS Code (GitHub Copilot)",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "JSON"
+    },
+    {
+      "type": "paragraph",
+      "text": ".vscode/mcp.json"
+    },
+    {
+      "type": "code",
+      "text": "{\n   \"servers\" : {\n     \"weather\" : {\n       \"type\" :  \"stdio\" ,\n       \"command\" :  \"python\" ,\n       \"args\" : [ \"/path/to/weather_server.py\" ]\n    }\n  }\n}"
+    },
+    {
+      "type": "heading",
+      "text": "قايسى client لار MCP نى قوللايدۇ؟",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Client",
+          "تۈرى",
+          "ئىزاھات"
+        ],
+        [
+          "Claude Desktop",
+          "AI ياردەمچىسى",
+          "config ھۆججىتى ئارقىلىق، tools + resources + prompts تولۇق قوللايدۇ"
+        ],
+        [
+          "Claude Code",
+          "terminal agent",
+          "claude mcp add بۇيرۇقى بىلەن، stdio ۋە HTTP transport"
+        ],
+        [
+          "Cursor / Windsurf",
+          "AI كود تەھرىرلىگۈچ",
+          "mcp.json تەڭشىكى ئارقىلىق"
+        ],
+        [
+          "VS Code Copilot",
+          "كود تەھرىرلىگۈچ",
+          ".vscode/mcp.json، agent mode دا ئىشلەيدۇ"
+        ],
+        [
+          "ChatGPT",
+          "AI ياردەمچىسى",
+          "Connectors / developer mode ئارقىلىق remote server لار"
+        ],
+        [
+          "Gemini CLI",
+          "terminal agent",
+          "settings.json دىكى mcpServers تەڭشىكى ئارقىلىق"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەرلىك ۋە ئەڭ ياخشى ئەمەلىيەت",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "MCP server قۇرغاندا دىققەت قىلىشقا تېگىشلىك نۇقتىلار"
+    },
+    {
+      "type": "heading",
+      "text": "كىرگۈزۈشنى تەكشۈر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر قورال كىرگۈزۈشنى قاتتىق تەكشۈرسۇن. SQL injection، path traversal قاتارلىقلارنى توسۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ ئاز ھوقۇق",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Server پەقەت لازىملىق ھوقۇقنىلا ئىشلەتسۇن. root بىلەن ئىجرا قىلماڭ."
+    },
+    {
+      "type": "heading",
+      "text": "چەكلىمە",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "قورال چاقىرىش سانىنى چەكلەڭ. سىرتقى API چاقىرغاندا timeout قويۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "مەخپىي ئاچقۇچ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "API key لارنى كودقا يازماڭ. env variable ياكى secret manager ئىشلىتىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "خاتىرىلەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر قورال چاقىرىشنى خاتىرىلەڭ. دېبۇگ ۋە audit ئۈچۈن پايدىلىق."
+    },
+    {
+      "type": "heading",
+      "text": "ئايرىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "server نى container ياكى sandbox ئىچىدە ئىجرا قىلىش تەۋسىيە."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەسكەرتىش: MCP server سىرتقى دۇنيا بىلەن ئالاقە قىلىدۇ. ھەر قانداق كىرگۈزۈشنى ئىشەنچسىز دەپ قاراڭ. بىخەتەرلىك تەكشۈرۈشىنى قاتتىق ئىجرا قىلىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "تەييار MCP Server لار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاللىبۇرۇن قۇرۇلغان server لارنى بىۋاسىتە ئىشلىتىڭ"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Server",
+          "ۋەزىپىسى",
+          "ئورنىتىش"
+        ],
+        [
+          "filesystem",
+          "ھۆججەت ئوقۇش/يېزىش",
+          "@modelcontextprotocol/server-filesystem"
+        ],
+        [
+          "postgres",
+          "PostgreSQL سوئال",
+          "@modelcontextprotocol/server-postgres"
+        ],
+        [
+          "github",
+          "GitHub repo، PR، issue",
+          "@modelcontextprotocol/server-github"
+        ],
+        [
+          "slack",
+          "Slack ئۇچۇر",
+          "@modelcontextprotocol/server-slack"
+        ],
+        [
+          "puppeteer",
+          "توركۆرگۈ ئاپتوماتىكى",
+          "@modelcontextprotocol/server-puppeteer"
+        ],
+        [
+          "memory",
+          "ئۇزۇن مۇددەتلىك ئەستە",
+          "@modelcontextprotocol/server-memory"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "GitHub دىن تېخىمۇ كۆپ",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "github.com/modelcontextprotocol/servers — رەسمىي ۋە جامائەت تەرىپىدىن قۇرۇلغان MCP server لار. Brave Search، Google Drive، Notion، Obsidian قاتارلىقلار بار. ئۆزىڭىزنىڭ server نىمۇ contribute قىلىڭ!"
+    },
+    {
+      "type": "heading",
+      "text": "كۆپ سورىلىدىغان سوئاللار ۋە كەلگۈسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "MCP ھەققىدە ئەڭ كۆپ سورىلىدىغان سوئاللار ۋە كېيىنكى قەدەملەر"
+    },
+    {
+      "type": "heading",
+      "text": "MCP بىلەن tool use نىڭ پەرقى نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Tool use بولسا مودېلنىڭ function چاقىرىش ئىقتىدارى؛ MCP بولسا شۇ قوراللارنى تەمىنلەش، بايقاش ۋە ئۇلاشنىڭ ئۆلچەملىك پروتوكولى. MCP بولمىسا ھەر قورالنى ھەر ئەپكە قولدا ئۇلاشقا توغرا كېلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "MCP پەقەت Claude ئۈچۈنلا مۇ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ياق. MCP ئوچۇق ئۆلچەم — ChatGPT، Gemini، Copilot ۋە ئوچۇق مەنبە مودېللار بىلەنمۇ ئىشلەيدۇ. ھازىر Linux Foundation تەرىپىدىن نېترال باشقۇرۇلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "يەرلىك بىلەن remote نىڭ پەرقى؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "يەرلىك server كومپيۇتېرىڭىزدا stdio ئارقىلىق ئىجرا بولىدۇ — ھۆججەت، يەرلىك database قاتارلىقلارغا ماس. Remote server بۇلۇتتا Streamable HTTP بىلەن ئىشلەيدۇ — SaaS مۇلازىمەتلىرىگە ماس، OAuth بىلەن ھوقۇق دەلىللىنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "قانداق باشلايمەن؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ ئاسان يول: Claude Desktop غا تەييار بىر server (مەسىلەن filesystem) ئۇلاپ سىناپ بېقىڭ. ئاندىن FastMCP بىلەن ئۆزىڭىزنىڭ ئاددىي server ىنى يېزىپ بېقىڭ — يۇقىرىدىكى 4-بابتىكى مىسال 20 قۇر كودتىن ئاشمايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "كەلگۈسى: بايقاش ۋە ئىشەنچ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "رەسمىي MCP Registry كېڭىيىپ، server لارنى ئىزدەش، باھالاش ۋە ئىشەنچلىكلىكىنى دەلىللەش تېخىمۇ ئاسانلىشىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "كەلگۈسى: agent لار دەۋرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI agent لار كۆپىيىشىگە ئەگىشىپ، MCP ئۇلارنىڭ سىرتقى دۇنيا بىلەن ئالاقىسىدىكى ئاساسىي قاتلام بولۇپ، ئۇزۇن مۇددەتلىك ۋەزىپىلەر ۋە كۆپ agent ھەمكارلىقىنى قوللاش يۆنىلىشىدە تەرەققىي قىلىۋاتىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "خۇلاسە: MCP، AI مودېللىرىنى سىرتقى دۇنياغا ئۇلاشنىڭ «USB-C» سى. 2024-يىلى Anthropic تەرىپىدىن ئېلان قىلىنىپ، بىر يىل ئىچىدە پۈتۈن سانائەتنىڭ ئورتاق ئۆلچىمىگە ئايلاندى. بىر قېتىم ئۆگىنىۋالسىڭىز — Claude، ChatGPT، Cursor قاتارلىق ھەممە قورالدا ئىشلىتەلەيسىز."
+    },
+    {
+      "type": "link",
+      "text": "MCP رەسمىي spec (ئەڭ يېڭى نەشرى)",
+      "href": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+      "type": "link",
+      "text": "Anthropic — MCP ئېلانى (2024-يىلى نويابىر)",
+      "href": "https://www.anthropic.com/news/model-context-protocol"
+    },
+    {
+      "type": "link",
+      "text": "Vibe Coding قوللانمىسى",
+      "href": "/articles/vibe-coding"
+    }
+  ],
+  "faq": [
+    {
+      "question": "MCP نېمە؟",
+      "answer": "AI ئەپلىرىنى سىرتقى قورال ۋە سانلىق مەلۇماتلارغا ئۇلايدىغان ئوچۇق پروتوكول. Anthropic 2024-يىلى نويابىردا ئېلان قىلغان، ھازىر Linux Foundation قارمىقىدىكى Agentic AI Foundation باشقۇرىدۇ."
+    },
+    {
+      "question": "ئەڭ يېڭى MCP spec قايسى؟",
+      "answer": "2026-يىلى 24-ئۆكتەبىرگە قەدەر ئەڭ يېڭىسى 2026-07-28 نەشرى؛ ئۇ MCP نى stateless قىلىپ، initialize باسقۇچىنى ئېلىپ تاشلىدى."
+    },
+    {
+      "question": "MCP پەقەت Claude ئۈچۈنلا مۇ؟",
+      "answer": "ياق. ChatGPT، Gemini، VS Code Copilot، Cursor قاتارلىق نۇرغۇن client لار MCP نى قوللايدۇ."
+    }
+  ]
+}

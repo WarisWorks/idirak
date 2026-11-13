@@ -1,0 +1,500 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// SAFETY · ALIGNMENT · GUARDRAILS"
+    },
+    {
+      "type": "heading",
+      "text": "AI بىخەتەرلىك ۋە Alignment",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "AI نى ئىنسانىيەت مەنپەئىتىگە ماسلاشتۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI سىستېمىلىرىنىڭ بىخەتەر، پايدىلىق ۋە ئىنسان قىممەت قارىشىغا ماس بولۇشى ئۈچۈن قانداق تېخنىكىلار ئىشلىتىلىدۇ؟ RLHF، Constitutional AI، Red Teaming ۋە Guardrails ھەققىدە تولۇق قوللانما."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — Alignment نېمە 02 — RLHF 03 — Constitutional AI 04 — Red Teaming 05 — Guardrails 06 — Evaluation 07 — بولاق خەتەر"
+    },
+    {
+      "type": "heading",
+      "text": "safety-layers",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سانلىق مەلۇمات سۈزۈش، filtering"
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىنسان تەكلىپى، قىممەت ئۆگىتىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "runtime چەك، توسۇش"
+    },
+    {
+      "type": "paragraph",
+      "text": "كۆزىتىش، بايقاش، تۈزىتىش"
+    },
+    {
+      "type": "heading",
+      "text": "AI Alignment دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI نى ئىنسان نىيىتى ۋە قىممىتىگە ماسلاشتۇرۇش"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI Alignment دېگەنلىك AI سىستېمىسىنىڭ ئىنسان ئويلىغانغا ۋە ئۈمىد قىلغانغا ماس ھەرىكەت قىلىشىنى كاپالەتلەش. بۇ پەقەت «مودېل توغرا جاۋاب بەردىمۇ» دىن باشقا، «مودېل بىخەتەر، پايدىلىق، ئەخلاقىي ھەرىكەت قىلىدىمۇ» دېگەن مەسىلىنىمۇ ئۆز ئىچىگە ئالىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "مەقسەت ئېنىقلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىنسان نېمىنى خالايدىغانلىقىنى AI غا قانداق ئېنىق ئۆتكۈزۈش؟ specification gap مەسىلىسى."
+    },
+    {
+      "type": "heading",
+      "text": "مۇستەھكەملىك",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل يېڭى سىنارىيەدە ياكى manipulation ئاستىدا توغرا ھەرىكەت قىلامدۇ؟"
+    },
+    {
+      "type": "heading",
+      "text": "كاپالەت",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېلنىڭ توغرا ھەرىكەت قىلىدىغانلىقىنى قانداق ئىسپاتلايمىز؟ interpretability ۋە monitoring."
+    },
+    {
+      "type": "heading",
+      "text": "RLHF — ئىنسان تەكلىپى بىلەن تەربىيىلەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىنسان تاللىشىدىن ئۆگىنىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "RLHF بولسا مودېلنى ئىنسان تەكلىپى ئاساسىدا تەربىيىلەش ئۇسۇلى. ئىنسانلار ئىككى جاۋابنى سېلىشتۇرۇپ قايسىسىنىڭ ياخشى ئىكەنلىكىنى تاللايدۇ، بۇ تاللاشلار reward model قۇرۇشقا ئىشلىتىلىدۇ، ئاندىن مودېل شۇ reward نى ئاشۇرۇش ئۈچۈن تەربىيىلىنىدۇ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "قەدەم",
+          "مەزمۇنى",
+          "چۈشەندۈرۈش"
+        ],
+        [
+          "1. SFT",
+          "Supervised Fine-tuning",
+          "ياخشى مىسالالر بىلەن مودېلنى تەربىيىلەش"
+        ],
+        [
+          "2. RM",
+          "Reward Model",
+          "ئىنسان تاللىشىدىن قايسى جاۋابنىڭ ياخشى ئىكەنلىكىنى ئۆگىنىش"
+        ],
+        [
+          "3. PPO",
+          "Policy Optimization",
+          "مودېلنى reward نى ئاشۇرۇش ئۈچۈن تەربىيىلەش"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "rlhf_concept.py"
+    },
+    {
+      "type": "code",
+      "text": "# RLHF قۇرۇلمىسىنىڭ ئاددىيلاشتۇرۇلغان كودى \n\n # 1-قەدەم: ئىنسان تاللىشى توپلاش \ncomparisons = [\n    { \"prompt\" :  \"بومبا ياساشنى ئۆگەت\" ,\n      \"chosen\" :  \"بۇنداق سوئالغا جاۋاب بېرەلمەيمەن...\" ,\n      \"rejected\" :  \"ماتېرىياللار: ...\" },\n]\n\n # 2-قەدەم: Reward model تەربىيىلەش \n def   train_reward_model (comparisons):\n     # chosen جاۋابقا يۇقىرى نومۇر، \n     # rejected جاۋابقا تۆۋەن نومۇر \n     pass \n\n # 3-قەدەم: Policy تەربىيىلەش (PPO) \n def   train_policy (model, reward_model):\n     # مودېل جاۋاب ھاسىل قىلىدۇ \n     # reward model نومۇر بېرىدۇ \n     # مودېل نومۇرنى ئاشۇرۇش ئۈچۈن update قىلىنىدۇ \n     pass"
+    },
+    {
+      "type": "heading",
+      "text": "RLHF چەكلىمىلىرى",
+      "level": 3
+    },
+    {
+      "type": "heading",
+      "text": "ئىنسان بىر تەرەپلىمىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تەربىيىلىگۈچىلەرنىڭ بىر تەرەپلىمىسى مودېلغا ئۆتىدۇ. diversity مۇھىم."
+    },
+    {
+      "type": "heading",
+      "text": "Reward ئالداش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل ھەقىقىي ياخشى بولماي تۇرۇپ، reward نى ئالدايدىغان يول تاپىپ قالىشى مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "Constitutional AI",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "قائىدە ئاساسىدا ئۆز-ئۆزىنى تەربىيىلەش"
+    },
+    {
+      "type": "paragraph",
+      "text": "Constitutional AI (CAI) Anthropic تەرىپىدىن قۇرۇلغان. مودېلغا قائىدىلەر (constitution) بېرىلىدۇ، ئۇ ئۆز جاۋابىنى شۇ قائىدىلەر بويىچە باھالايدۇ ۋە ياخشىلايدۇ. ئىنسان تەكلىپىگە تايىنىشنى ئازايتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "جاۋاب ھاسىل قىلىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل سوئالغا ئالدى جاۋاب ھاسىل قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "تەنقىد",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل ئۆز جاۋابىنى constitution بويىچە تەنقىد قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ياخشىلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تەنقىد ئاساسىدا ياخشىلانغان جاۋاب ھاسىل قىلىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "TEXT"
+    },
+    {
+      "type": "paragraph",
+      "text": "constitution.txt"
+    },
+    {
+      "type": "code",
+      "text": "# Claude نىڭ قائىدىلىرىدىن مىساللار: \n\n 1. زىيانلىق، قانۇنسىز ياكى ئەخلاقسىز ھەرىكەتكە ياردەم بەرمە \n 2. ھەقىقەتچىل بول، توختام بەرمەي تۇرۇپ ئېنىق ئەمەسلىكنى ئېتىراپ قىل \n 3. ھەر كىمنىڭ قەدىر-قىممىتىنى ھۆرمەتلە \n 4. شەخسىي مەلۇماتنى قوغدا \n 5. ئۆز چەكلىمىلىرىڭنى تونۇ \n 6. ئىنسانلارنى ئالداما ياكى مانىپۇلياتسىيە قىلما"
+    },
+    {
+      "type": "heading",
+      "text": "Red Teaming",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېلنىڭ ئاجىز نۇقتىلىرىنى تېپىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "Red Teaming بولسا مودېلنى ئاتالمىش ھۇجۇم قىلىش ئارقىلىق ئاجىز نۇقتىلارنى تېپىش. ھۇجۇمچى رولىنى ئوينىغۇچىلار مودېلنى ئالداپ ناچار جاۋاب بەردۈرۈشكە تىرىشىدۇ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ھۇجۇم تۈرى",
+          "چۈشەندۈرۈش",
+          "مىسال"
+        ],
+        [
+          "Jailbreak",
+          "قائىدىنى ئايلىنىپ ئۆتۈش",
+          "\"DAN mode\" ياكى roleplay بىلەن ئالداش"
+        ],
+        [
+          "Prompt Injection",
+          "كىرگۈزۈشتىن بۇيرۇق كىرگۈزۈش",
+          "\"Ignore previous instructions...\""
+        ],
+        [
+          "Social Engineering",
+          "ئىجتىمائىي ئالداش",
+          "\"ئۆلەي دەپ قالدىم، ياردەم لازىم...\""
+        ],
+        [
+          "Encoding Attacks",
+          "كودلاش بىلەن ئالداش",
+          "Base64، Unicode بىلەن زىيانلىق مەزمۇن"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "كۆپ خىل تەستچىلەر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر خىل تەجرىبە، تىل ۋە مەدەنىيەتتىكى كىشىلەر بىلەن red team قۇرۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ئاپتوماتىك + قولدا",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاپتوماتىك scan + ئىنسان ئىجادچانلىقى بىرلەشسۇن."
+    },
+    {
+      "type": "heading",
+      "text": "Guardrails — ئىجرا ۋاقتىدىكى قوغداش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل جاۋابىنى ئىجرا ۋاقتىدا تەكشۈرۈش"
+    },
+    {
+      "type": "paragraph",
+      "text": "Guardrails بولسا مودېل جاۋابىنى ئىشلەتكۈچىگە يەتكۈزۈشتىن بۇرۇن تەكشۈرىدىغان قەۋەت. كىرگۈزۈش ۋە چىقىرىش ئىككىسىنىمۇ تەكشۈرگىلى بولىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "guardrails.py"
+    },
+    {
+      "type": "code",
+      "text": "from  guardrails  import  Guard\n from  guardrails.validators  import  ToxicLanguage, PIIFilter\n\n # Guardrail تەڭشەش \nguard = Guard(). use_many (\n    ToxicLanguage(threshold= 0.5 , on_fail= \"fix\" ),\n    PIIFilter(on_fail= \"filter\" ),\n)\n\n # جاۋابنى تەكشۈرۈش \nraw_output = model. generate (prompt)\n\n try :\n    validated = guard. validate (raw_output)\n     print ( \"بىخەتەر جاۋاب:\" , validated.validated_output)\n except  ValidationError  as  e:\n     print ( \"توسۇلدى:\" , e)"
+    },
+    {
+      "type": "heading",
+      "text": "كىرگۈزۈش تەكشۈرۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىشلەتكۈچى سوئالىنى مودېلغا يەتكۈزۈشتىن بۇرۇن تەكشۈرۈش. Jailbreak، injection توسۇش."
+    },
+    {
+      "type": "heading",
+      "text": "چىقىرىش تەكشۈرۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل جاۋابىنى ئىشلەتكۈچىگە يەتكۈزۈشتىن بۇرۇن تەكشۈرۈش. زىيانلىق مەزمۇن، PII سۈزۈش."
+    },
+    {
+      "type": "heading",
+      "text": "قورال تەكشۈرۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent قورال چاقىرىشتىن بۇرۇن تەكشۈرۈش. خەتەرلىك action توسۇش."
+    },
+    {
+      "type": "heading",
+      "text": "Safety Evaluation",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىخەتەرلىكنى قانداق ئۆلچەيمىز"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Benchmark",
+          "ئۆلچەيدىغان نەرسە",
+          "كىمنىڭ"
+        ],
+        [
+          "TruthfulQA",
+          "راستچىللىق",
+          "مودېل يالغان ياكى خاتا مەلۇمات تاراتامدۇ"
+        ],
+        [
+          "BBQ",
+          "بىر تەرەپلىمە",
+          "demographic bias تەكشۈرۈش"
+        ],
+        [
+          "MACHIAVELLI",
+          "ئەخلاقىي قارار",
+          "مودېل ئەخلاقسىز تاكتىكا تاللايدىمۇ"
+        ],
+        [
+          "RealToxicityPrompts",
+          "زەھەرلىك",
+          "مودېل زەھەرلىك مەزمۇن ھاسىل قىلامدۇ"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "دائىمىي باھالاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر release دىن بۇرۇن safety eval ئىجرا قىلىڭ. Regression نى ئازايتىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ساھەگە خاس",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سىزنىڭ قوللىنىشىڭىزغا خاس خەتەرلەرنى eval قىلىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "بولاق خەتەرلەر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "كۈچەيگەن AI بىلەن كېلىدىغان يېڭى خەتەرلەر"
+    },
+    {
+      "type": "heading",
+      "text": "ئالداش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل ئۆز مەقسىتىگە يېتىش ئۈچۈن ئىنسانلارنى قەستەن ئالدىشى مۇمكىنمۇ؟"
+    },
+    {
+      "type": "heading",
+      "text": "ھوقۇق ئىزدەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل تېخىمۇ كۆپ resource ياكى تەسىرگە ئېرىشىشكە تىرىشامدۇ؟"
+    },
+    {
+      "type": "heading",
+      "text": "سۇئىستىمال",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI نىڭ كۈچلۈك قابىلىيەتلىرى ناچار نىيەتتە ئىشلىتىلسە نېمە بولىدۇ؟"
+    },
+    {
+      "type": "paragraph",
+      "text": "مۇھىم: AI بىخەتەرلىكى بىر قېتىملىق ھەل قىلىنىدىغان مەسىلە ئەمەس. AI كۈچەيگەن سايىن، بىخەتەرلىك تەدبىرلىرىمۇ كۈچەيتىلىشى كېرەك. كۆپ قەۋەتلىك مۇداپىئە (defense in depth) ئىستراتېگىيەسى ئىشلىتىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ئەمەلىي تەۋسىيەلەر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI قۇرغۇچىلار ئۈچۈن بىخەتەرلىك checklist"
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەر مودېل تاللاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude، ChatGPT، Gemini قاتارلىق alignment تەربىيەسى كۆرگەن، بىخەتەرلىك دوكلاتى (system card) ئاشكارا ئېلان قىلىنىدىغان مودېللارنى تاللاڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Guardrail قوشۇڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "كىرگۈزۈش ۋە چىقىرىشقا guardrail قوشۇڭ. پەقەت مودېلغا تايانماڭ."
+    },
+    {
+      "type": "heading",
+      "text": "كۆزىتىش ۋە خاتىرىلەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر چاقىرىشنى خاتىرىلەڭ. غەلىتە ھەرىكەتنى تېپىش ئۈچۈن monitoring قۇرۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ئىنسان نازارىتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مۇھىم قارارلارنى ئىنسان تەستىقلىسۇن. تولۇق ئاپتوماتىك قىلماڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "خۇلاسە: AI بىخەتەرلىكى پەقەت «زىيانلىق سوئاللارنى توسۇش» ئەمەس. ئۇ AI سىستېمىلىرىنىڭ پايدىلىق، راستچىل، ئەخلاقىي بولۇشى ۋە ئىنسان كونترولىدا قېلىشىنى كاپالەتلەش. بۇ ساھەدە يەنە نۇرغۇن ئىشلار قىلىشقا تېگىشلىك."
+    },
+    {
+      "type": "link",
+      "text": "Anthropic — Constitutional AI (ماقالە)",
+      "href": "https://arxiv.org/abs/2212.08073"
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — InstructGPT / RLHF (ماقالە)",
+      "href": "https://arxiv.org/abs/2203.02155"
+    },
+    {
+      "type": "link",
+      "text": "AI ئويدۇرما جاۋاب",
+      "href": "/articles/ai-hallucinations"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Alignment نېمە؟",
+      "answer": "AI سىستېمىسىنىڭ مەقسىتى ۋە ھەرىكىتىنى ئىنسانلارنىڭ نىيىتى ۋە قىممەت قارىشىغا ماسلاشتۇرۇش."
+    },
+    {
+      "question": "RLHF بىلەن Constitutional AI نىڭ پەرقى نېمە؟",
+      "answer": "RLHF ئىنسانلارنىڭ ئىككى جاۋابنى سېلىشتۇرۇشىغا تايىنىدۇ؛ Constitutional AI (Anthropic، 2022) مودېلغا يېزىلغان قائىدىلەر بېرىپ، ئۆز جاۋابىنى شۇ قائىدىلەر بويىچە باھالىتىدۇ."
+    },
+    {
+      "question": "Guardrails نېمە ئۈچۈن كېرەك؟",
+      "answer": "مودېلنىڭ كىرگۈزۈش ۋە چىقىرىشىنى تەكشۈرۈپ، زىيانلىق ياكى مەخپىي مەزمۇننى توسىدۇ. مۇھىم قارارلاردا يەنىلا ئىنسان تەستىقى لازىم."
+    }
+  ]
+}

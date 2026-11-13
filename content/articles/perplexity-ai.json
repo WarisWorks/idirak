@@ -1,0 +1,270 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// AI SEARCH · CITATIONS · REAL-TIME"
+    },
+    {
+      "type": "heading",
+      "text": "Perplexity AI",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "ئەقلىي ئىزدەش ماتورى — Answer Engine",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Perplexity — ئەنئەنىۋى ئىزدەش ماتورىدىن پەرقلىق، AI ئارقىلىق ئىشلەيدىغان «جاۋاب ماتورى» (answer engine). ئۇ سوئالىڭىزغا بىۋاسىتە جاۋاب بېرىدۇ، تورنى ھەقىقىي ۋاقىتتا ئىزدەيدۇ ۋە ھەر جاۋابتا مەنبە كۆرسىتىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مەھسۇلات، باھا ۋە API ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "Perplexity دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Perplexity AI 2022-يىلى قۇرۇلغان AI ئىزدەش شىركىتى. ئەنئەنىۋى ئىزدەش ماتورى (Google، Bing) ئۇلانما تىزىملىكى قايتۇرىدۇ، Perplexity بولسا سوئالغا بىۋاسىتە جاۋاب بېرىدۇ ۋە جاۋابنىڭ مەنبىسىنى [1][2] شەكلىدە كۆرسىتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "جاۋاب ماتورى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۇلانما تىزىملىكى ئەمەس، بەلكى سوئالغا بىۋاسىتە جاۋاب. AI تاپقان مەزمۇننى خۇلاسىلەيدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "مەنبە كۆرسىتىش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر جاۋابنىڭ مەنبىسى كۆرسىتىلىدۇ. شۇڭا مۇھىم پاكىتنى ئەسلى مەنبەدىن ئۆزىڭىز تەكشۈرەلەيسىز."
+    },
+    {
+      "type": "heading",
+      "text": "داۋاملىق سوئال",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "بىر سوئالدىن كېيىن داۋاملىق سوئال قويالايسىز؛ سۆھبەتنىڭ مەزمۇنى (context) ساقلىنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسلىق ئىقتىدارلار",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئىقتىدار",
+          "نېمە قىلىدۇ"
+        ],
+        [
+          "Search",
+          "ئادەتتىكى ئىزدەش: تېز جاۋاب ۋە مەنبەلەر."
+        ],
+        [
+          "Research",
+          "مۇرەككەپ سوئالنى كۆپ باسقۇچتا تەتقىق قىلىپ، تەپسىلىي دوكلات تەييارلايدۇ."
+        ],
+        [
+          "Create files and apps",
+          "دوكلات، جەدۋەل، slide، dashboard ۋە كىچىك تور ئەپلىرىنى ياسايدۇ."
+        ],
+        [
+          "Computer",
+          "ۋەزىپىنى ئۆزى ئىجرا قىلىدىغان agent؛ Pro دا چەكلىك، Max تا ئەڭ كۆپ ئىشلىتىش چېكى بار."
+        ],
+        [
+          "Spaces",
+          "مەلۇم تېمىدىكى ئىزدەش، ھۆججەت ۋە كۆرسەتمىلەرنى بىر يەرگە توپلاپ، باشقىلار بىلەن ئورتاقلىشىش."
+        ],
+        [
+          "Comet",
+          "Perplexity نىڭ AI توركۆرگۈسى؛ 2025-يىلى ئۆكتەبىردىن باشلاپ ھەممە ئادەمگە ھەقسىز."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "پىلانلار ۋە باھا",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "پىلان",
+          "باھا (ئامېرىكا دوللىرى)",
+          "ئاساسلىق پەرقى"
+        ],
+        [
+          "Free",
+          "$0",
+          "چەكلىك كۈندىلىك ئىشلىتىش، ھەر جاۋابتا مەنبە، ئاساسىي مودېللار"
+        ],
+        [
+          "Pro",
+          "ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17)",
+          "Research، ئالدىنقى قاتاردىكى مودېللار، Computer نى چەكلىك ئىشلىتىش"
+        ],
+        [
+          "Max",
+          "ئايلىق $200 ياكى يىللىق $2,000",
+          "ئەڭ يۇقىرى ئىشلىتىش چېكى، Computer، Brain، Comet تىكى Max Assistant"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Max نىڭ يىللىق تۆلەش تاللىشى پەقەت تور بەتتە بار. تىم ۋە كارخانىلار ئۈچۈن ئايرىم Enterprise پىلانلىرى بار."
+    },
+    {
+      "type": "link",
+      "text": "Perplexity — پىلان ۋە باھالار",
+      "href": "https://www.perplexity.ai/hub/pricing"
+    },
+    {
+      "type": "link",
+      "text": "Perplexity Max ھەققىدە",
+      "href": "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max"
+    },
+    {
+      "type": "heading",
+      "text": "باشقا ئىزدەش قوراللىرى بىلەن سېلىشتۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۆلچەم",
+          "Perplexity",
+          "Google (AI Overviews / AI Mode)",
+          "ChatGPT search"
+        ],
+        [
+          "جاۋاب شەكلى",
+          "بىۋاسىتە جاۋاب + مەنبە",
+          "ئادەتتىكى نەتىجە + AI خۇلاسىسى",
+          "سۆھبەت ئىچىدە جاۋاب + مەنبە"
+        ],
+        [
+          "مەنبە",
+          "ھەر جاۋابتا",
+          "AI جاۋابى ئىچىدە ئۇلانما",
+          "ئىزدىگەندە كۆرسىتىلىدۇ"
+        ],
+        [
+          "ھەقسىز نۇسخا",
+          "بار (چەكلىك)",
+          "بار",
+          "بار (چەكلىك)"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "قاچان Perplexity نى تاللاش كېرەك: مەنبەنى تېز كۆرۈش، تەتقىقات ۋە بىر تېمىنى چوڭقۇر ئۆگىنىش لازىم بولغاندا. AI جاۋابى خاتا بولۇشى مۇمكىن، مۇھىم پاكىتنى ھامان ئەسلى مەنبەدىن تەكشۈرۈڭ."
+    },
+    {
+      "type": "heading",
+      "text": "API ئىشلىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاچقۇچىلار ئۈچۈن ئەمدى ئاساسلىق API — Agent API. كونا Sonar Chat Completions نىڭ قوللىشى 2026-يىلى 27-سېنتەبىر ئاخىرلاشتى؛ قەدەمداش (synchronous) ۋە streaming تەلەپلىرى Agent API غا ئاپتوماتىك ئايلاندۇرۇلىدۇ، ئەمما يېڭى پروگراممىلاردا Agent API نى بىۋاسىتە ئىشلىتىڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent API بىر ئاچقۇچ بىلەن Perplexity نىڭ ئۆز sonar مودېلى ۋە OpenAI، Anthropic، Google، xAI قاتارلىق شىركەتلەرنىڭ مودېللىرىنى چاقىرالايدۇ. ئۇنىڭدا تور ئىزدەش، URL ئوقۇش، كود ئىجرا قىلىش sandbox ى ۋە MCP قاتارلىق ئىچكى قوراللار بار. perplexity/sonar نىڭ باھاسى ھەر 1M token كىرگۈزۈش $0.25، چىقىرىش $2.50."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "كونا Sonar مودېلى",
+          "Agent API دىكى effort دەرىجىسى"
+        ],
+        [
+          "Sonar، Sonar Pro",
+          "fast"
+        ],
+        [
+          "Sonar Reasoning Pro",
+          "low"
+        ],
+        [
+          "Sonar Deep Research",
+          "high (ئەڭ چوڭقۇر تەتقىقات ئۈچۈن xhigh)"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "code",
+      "text": "pip install perplexityai\nexport PERPLEXITY_API_KEY=\"your_api_key_here\""
+    },
+    {
+      "type": "paragraph",
+      "text": "perplexity_agent.py"
+    },
+    {
+      "type": "code",
+      "text": "from perplexity import Perplexity\n\nclient = Perplexity()  # PERPLEXITY_API_KEY نى environment تىن ئوقۇيدۇ\n\nresponse = client.responses.create(\n    effort=\"fast\",   # fast، low، medium، high، xhigh\n    input=\"سۈنئىي ئىدراك agent لىرىدىكى ئەڭ يېڭى ئۆزگىرىشلەر نېمە؟\",\n)\nprint(response.output_text)"
+    },
+    {
+      "type": "link",
+      "text": "Agent API مودېللىرى ۋە باھاسى",
+      "href": "https://docs.perplexity.ai/docs/agent-api/models"
+    },
+    {
+      "type": "link",
+      "text": "Sonar دىن Agent API غا كۆچۈش",
+      "href": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview"
+    },
+    {
+      "type": "heading",
+      "text": "داۋاملىق ئوقۇش",
+      "level": 2
+    },
+    {
+      "type": "link",
+      "text": "AI ئىزدەش ماتورلىرى",
+      "href": "/articles/ai-search-engines"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Perplexity نېمە؟",
+      "answer": "Perplexity — تورنى ھەقىقىي ۋاقىتتا ئىزدەپ، سوئالغا مەنبەلىك بىۋاسىتە جاۋاب بېرىدىغان AI ئىزدەش قورالى. 2022-يىلى قۇرۇلغان."
+    },
+    {
+      "question": "Perplexity نىڭ باھاسى قانچە؟",
+      "answer": "Free ھەقسىز. Pro ئايلىق $20 (يىللىق تۆلىسە ئايلىق $17). Max ئايلىق $200 ياكى يىللىق $2,000. (2026-يىلى ئۆكتەبىر)"
+    },
+    {
+      "question": "Sonar API تېخى ئىشلەمدۇ؟",
+      "answer": "Sonar Chat Completions نىڭ قوللىشى 2026-يىلى 27-سېنتەبىر ئاخىرلاشتى. قەدەمداش ۋە streaming تەلەپلىرى Agent API غا ئايلاندۇرۇلىدۇ؛ يېڭى پروگراممىلاردا Agent API (POST /v1/agent) نى ئىشلىتىڭ."
+    },
+    {
+      "question": "Comet ھەقسىزمۇ؟",
+      "answer": "ھەئە. Perplexity نىڭ Comet توركۆرگۈسى 2025-يىلى ئۆكتەبىردىن باشلاپ ھەممە ئادەمگە ھەقسىز."
+    }
+  ]
+}

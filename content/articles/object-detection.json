@@ -1,0 +1,432 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// BBOX · IOU · ANCHOR · NMS · MAP"
+    },
+    {
+      "type": "heading",
+      "text": "Object Detection",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "ئۇيغۇرچە تولۇق قوللانما — رەسىمدىكى ئوبيېكتنى تېپىش ۋە بەلگىلەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Object Detection — رەسىم ياكى video ئىچىدىكى ئوبيېكتلارنىڭ قەيەردە تۇرغانلىقىنى (bounding box) ۋە نېمە ئىكەنلىكىنى (class label) بىرلا ۋاقىتتا بايقاش تېخنىكىسى. بۇ بەتتە bounding box، IoU، anchor، NMS، mAP قاتارلىق ئاساسىي ئۇقۇملار ۋە ئەمەلىي pipeline نى ئۇيغۇرچە چۈشەندۈردۇق."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — Detection نېمە 02 — Classification بىلەن پەرقى 03 — Bounding Box / IoU 04 — Anchor / NMS 05 — Pipeline 06 — mAP Evaluation 07 — Dataset Format 08 — Real-world Use"
+    },
+    {
+      "type": "heading",
+      "text": "detector-output",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "person 0.94"
+    },
+    {
+      "type": "paragraph",
+      "text": "car 0.88"
+    },
+    {
+      "type": "paragraph",
+      "text": "dog 0.79"
+    },
+    {
+      "type": "paragraph",
+      "text": "objects found"
+    },
+    {
+      "type": "paragraph",
+      "text": "avg confidence"
+    },
+    {
+      "type": "paragraph",
+      "text": "0.87"
+    },
+    {
+      "type": "paragraph",
+      "text": "inference time"
+    },
+    {
+      "type": "paragraph",
+      "text": "12ms"
+    },
+    {
+      "type": "heading",
+      "text": "Object Detection دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "\"قەيەردە\" ۋە \"نېمە\" سوئاللىرىغا بىرلا ۋاقىتتا جاۋاب بېرىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "Object Detection — رەسىم ياكى video frame ئىچىدىكى ھەر بىر ئوبيېكتنى bounding box (تىك تۆتبۇلۇڭ كوردىنات) بىلەن بەلگىلەپ، شۇ box نىڭ ئىچىدىكى نەرسىنىڭ قايسى class (مەسىلەن: ئادەم، ماشىنا، ئىت) ئىكەنلىكىنى ئېيتىپ بېرىدىغان computer vision ۋەزىپىسى. بىر رەسىمدە كۆپ ئوبيېكت بولسا، ھەربىرى ئۈچۈن ئالاھىدە box+label چىقىرىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "[x, y, w, h]",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Ob يېكتنىڭ رەسىمدىكى ئورنىنى تەسۋىرلەيدىغان تۆتبۇلۇڭ كوردىنات."
+    },
+    {
+      "type": "heading",
+      "text": "person, car, dog…",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Box ئىچىدىكى نەرسىنىڭ قايسى category گە تەۋەلىكىنى كۆرسىتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "0.0 — 1.0",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Model نىڭ شۇ bounding box+label نىڭ توغرىلىقىغا قانچىلىك ئىشەنگەنلىكى."
+    },
+    {
+      "type": "heading",
+      "text": "Classification، Detection ۋە Segmentation",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۆچىشلىك چۈشۈنۈش ئۈچۈن مۇھىم پەرق"
+    },
+    {
+      "type": "heading",
+      "text": "Classification",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Object Detection",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Segmentation",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "قىسقا قارار قائىدىسى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "پەقەت \"بۇ رەسىمدە نېمە بار؟\" دېسىڭىز — classification. \"نەدە ۋە قانچە دانە؟\" دېسىڭىز — detection. \"ئوبيېكتنىڭ پىخسىل دەرىجىلىك شەكلىنى\" بىلىش لازىم بولسا — segmentation."
+    },
+    {
+      "type": "heading",
+      "text": "Bounding Box ۋە IoU",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Detection نىڭ توغرىلىقىنى قانداق ئۆلچەيمىز"
+    },
+    {
+      "type": "paragraph",
+      "text": "IoU (Intersection over Union) — predicted box بىلەن ground-truth box نىڭ قانچىلىك دەرىجىدە ئۇستلاشقانلىقىنى ئۆلچەيدىغان نىسبەت. IoU = (Intersection Area) / (Union Area). IoU 1.0 گە يېقىن بولسا box ئالاھىدە توغرا."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "iou.py"
+    },
+    {
+      "type": "code",
+      "text": "def   compute_iou (box_a, box_b):\n    xa1, ya1, xa2, ya2 = box_a\n    xb1, yb1, xb2, yb2 = box_b\n\n    inter_x1 =  max (xa1, xb1)\n    inter_y1 =  max (ya1, yb1)\n    inter_x2 =  min (xa2, xb2)\n    inter_y2 =  min (ya2, yb2)\n\n    inter_area =  max (0, inter_x2 - inter_x1) *  max (0, inter_y2 - inter_y1)\n    area_a = (xa2 - xa1) * (ya2 - ya1)\n    area_b = (xb2 - xb1) * (yb2 - yb1)\n\n     return  inter_area / (area_a + area_b - inter_area +  1e-6 )"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "IoU قىممىتى",
+          "مەنىسى",
+          "ئادەتتىكى Threshold"
+        ],
+        [
+          "≥ 0.5",
+          "\"true positive\" دەپ قارىلىدۇ",
+          "PASCAL VOC ئۆلچىمى"
+        ],
+        [
+          "≥ 0.75",
+          "قاتتىق توغرا box",
+          "COCO strict"
+        ],
+        [
+          "< 0.5",
+          "false positive ياكى miss",
+          "رەت قىلىنىدۇ"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Anchor Box ۋە NMS",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Model نېمە ئۈچۈن مىڭلىغان box تەكلىپ قىلىدۇ، ئاندىن قانداق تازىلايدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "ئالدىن بەلگىلەنگەن شەكىل",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Model ھەر grid cell دا بىرنەچچە ئۆلچەم/نىسبەتتىكى anchor box نى candidate قىلىپ باشلايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Box نى تەڭشەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Model anchor نى ground-truth غا يېقىنلاشتۇرۇش ئۈچۈن offset (dx, dy, dw, dh) ئۆگىنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Non-Max Suppression",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىر ئوبيېكتقا ئۇستلاشقان كۆپ box لاردىن ئەڭ يۇقىرى confidence لىقىنى ساقلاپ، قالغانلىرىنى ئۆچۈرىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "nms.py"
+    },
+    {
+      "type": "code",
+      "text": "def   nms (boxes, scores, iou_threshold= 0.5 ):\n    order = scores. argsort ()[::-1]\n    keep = []\n\n     while   len (order) >  0 :\n        current = order[ 0 ]\n        keep. append (current)\n        rest = order[ 1 :]\n        ious = [ compute_iou (boxes[current], boxes[i])  for  i  in  rest]\n        order = [i  for  i, iou  in   zip (rest, ious)  if  iou < iou_threshold]\n\n     return  keep"
+    },
+    {
+      "type": "heading",
+      "text": "Detection Pipeline قانداق ئىشلەيدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Backbone، head ۋە post-processing نىڭ بىرلىشمىسى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "detect_flow.py"
+    },
+    {
+      "type": "code",
+      "text": "# high-level inference pipeline \nimage =  load_image ( \"street.jpg\" )\ntensor =  preprocess (image, size=( 640 ,  640 ))\n\nfeatures = backbone(tensor)              # CNN feature extraction \nraw_boxes, raw_scores = head(features)   # box regression + classification \n\nboxes, scores, labels =  filter_by_confidence (\n    raw_boxes, raw_scores, threshold= 0.25 \n)\nfinal_boxes =  nms (boxes, scores, iou_threshold= 0.45 )\n\n draw_boxes (image, final_boxes, labels)"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "باسقۇچ",
+          "ۋەزىپىسى",
+          "ئىزاھ"
+        ],
+        [
+          "Backbone",
+          "CNN ياكى transformer feature map چىقىرىدۇ",
+          "ResNet، CSPDarknet، ViT قاتارلىقلار"
+        ],
+        [
+          "Detection Head",
+          "box coordinate + class probability چىقىرىدۇ",
+          "anchor-based ياكى anchor-free"
+        ],
+        [
+          "Post-processing",
+          "confidence filter + NMS",
+          "ئاخىرقى clean box list"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "mAP بىلەن باھالاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Detection model نى قانداق سېلىشتۇرىمىز"
+    },
+    {
+      "type": "paragraph",
+      "text": "mAP (mean Average Precision) — ھەر class ئۈچۈن precision-recall egri sizigi astidiki maydanni (AP) ھېسابلاپ، بارلىق class لارنىڭ ئوتتۇرىچە قىممىتىنى ئالىدۇ. mAP@0.5 دېگەن IoU threshold 0.5 دىكى ئۆلچەم، mAP@0.5:0.95 دېگەن بىرنەچچە IoU threshold نىڭ ئوتتۇرىچىسى (COCO ئۆلچىمى)."
+    },
+    {
+      "type": "heading",
+      "text": "Precision",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Recall",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "mAP",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Dataset Format لار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Training ئۈچۈن label قانداق ساقلىنىدۇ"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "فورمات",
+          "Box ئىپادىسى",
+          "ھۆججەت تىپى"
+        ],
+        [
+          "COCO",
+          "[x_min, y_min, width, height]",
+          "يەككە JSON"
+        ],
+        [
+          "YOLO",
+          "[x_center, y_center, w, h] (normalized 0-1)",
+          "ھەر رەسىمگە بىر .txt"
+        ],
+        [
+          "VOC",
+          "[xmin, ymin, xmax, ymax]",
+          "ھەر رەسىمگە بىر .xml"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "TXT"
+    },
+    {
+      "type": "paragraph",
+      "text": "image001.txt"
+    },
+    {
+      "type": "code",
+      "text": "# class_id x_center y_center width height (بارلىقى 0-1 ئارىسىدا) \n0 0.482 0.331 0.220 0.410\n2 0.710 0.560 0.150 0.190"
+    },
+    {
+      "type": "heading",
+      "text": "ئەمەلىي قوللىنىش ساھەلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Detection بىر \"demo\" ئەمەس، كۆپ ئىندۇستىرىيىنىڭ تۈرتكىسى"
+    },
+    {
+      "type": "heading",
+      "text": "يول، ئادەم، يول بەلگىسىنى تېپىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Self-driving system لار real-time دا pedestrian، vehicle، traffic sign نى detect قىلىشى كېرەك."
+    },
+    {
+      "type": "heading",
+      "text": "سودا تاختىسىدىكى مال سانىنى ساناش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Camera بىلەن shelf نى scan قىلىپ stock-out نى ئاپتوماتىك بايقاش."
+    },
+    {
+      "type": "heading",
+      "text": "كىشى/تەرس ھەرىكەتنى بايقاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "CCTV stream دىن intruder ياكى anomaly نى real-time دا تاپىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "X-ray/MRI دىكى anomaly نى بەلگىلەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Tumor ياكى fracture قاتارلىق ئالاھىدە رايوننى box بىلەن كۆرسىتىش."
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ قىسقا يەكۈن",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Object Detection = \"نەدە\" + \"نېمە\". Bounding box، confidence ۋە class label ئۇچىسى يۈرۈشلۈك بولسا، نەتىجىنى production غا تۇتاش ئىشلىتىش مۇمكىن. كېيىنكى مەزمۇندا YOLO26، YOLO11، Faster R-CNN، SSD قاتارلىق ئاللىقاچان مەشھۇر model لارنى تەپسىلىي سېلىشتۇرىمىز."
+    },
+    {
+      "type": "link",
+      "text": "Detection Models — YOLO، R-CNN، SSD سېلىشتۇرمىسى",
+      "href": "/articles/detection-models-yolo"
+    },
+    {
+      "type": "link",
+      "text": "Ultralytics — Object Detection ۋەزىپىسى (رەسمىي)",
+      "href": "https://docs.ultralytics.com/tasks/detect/"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Object detection بىلەن classification نىڭ پەرقى نېمە؟",
+      "answer": "Classification پۈتۈن رەسىمگە بىر بەلگە بېرىدۇ؛ detection ھەر بىر ئوبيېكتنىڭ ئورنىنى bounding box بىلەن كۆرسىتىپ، class ۋە confidence بېرىدۇ."
+    },
+    {
+      "question": "mAP@0.5 بىلەن mAP@0.5:0.95 نىڭ پەرقى نېمە؟",
+      "answer": "mAP@0.5 پەقەت IoU 0.5 دىكى ئۆلچەم؛ mAP@0.5:0.95 بولسا 0.5 دىن 0.95 كىچە بولغان بىرنەچچە IoU نىڭ ئوتتۇرىچىسى. COCO ئاساسلىقى كېيىنكىسىنى ئىشلىتىدۇ."
+    },
+    {
+      "question": "قايسى model دىن باشلىسام بولىدۇ؟",
+      "answer": "ئۆگىنىش ۋە تېز سىناق ئۈچۈن Ultralytics YOLO26n ياخشى باشلىنىش؛ تەپسىلىي سېلىشتۇرما Detection Models ماقالىسىدە."
+    }
+  ]
+}

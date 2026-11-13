@@ -1,0 +1,919 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Google Cloud Platform — ئۇيغۇرچە يىلنامە"
+    },
+    {
+      "type": "heading",
+      "text": "Google Cloud Platform",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "GCP — Complete Uyghur Reference",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بازار ئۈلۈشى بويىچە دۇنيادىكى ئۈچىنچى چوڭ بۇلۇت ھېسابلاش سۇپىسى. Google Search، YouTube، Gmail نى ئىجرا قىلىدىغان ئۇل ئەسلىھە ئۈستىگە قۇرۇلغان. AI/ML، BigQuery ۋە Kubernetes تا كۈچلۈك."
+    },
+    {
+      "type": "paragraph",
+      "text": "43"
+    },
+    {
+      "type": "paragraph",
+      "text": "رايون (region)"
+    },
+    {
+      "type": "paragraph",
+      "text": "130"
+    },
+    {
+      "type": "paragraph",
+      "text": "zone"
+    },
+    {
+      "type": "paragraph",
+      "text": "%15"
+    },
+    {
+      "type": "paragraph",
+      "text": "بازار ئۈلۈشى (2026-يىلى 2-پەسىل)"
+    },
+    {
+      "type": "paragraph",
+      "text": "2008"
+    },
+    {
+      "type": "paragraph",
+      "text": "قۇرۇلغان يىل"
+    },
+    {
+      "type": "paragraph",
+      "text": "🖥️ 01 — Compute 💾 02 — Storage 🗄️ 03 — Database 🌐 04 — Networking 🤖 05 — AI & ML (Agent Platform) 📊 06 — BigQuery & Analytics 🔐 07 — Security 🛠️ 08 — DevOps & CI/CD 📨 09 — Messaging 📅 10 — تارىخى يىلنامە"
+    },
+    {
+      "type": "heading",
+      "text": "GCP دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Google نىڭ بۇلۇت ھېسابلاش سۇپىسى — AWS ۋە Microsoft Azure دىن كېيىنكى ئۈچىنچى چوڭ سۇپا"
+    },
+    {
+      "type": "paragraph",
+      "text": "Google Cloud Platform (GCP) — Google تەمىنلەيدىغان بۇلۇت ھېسابلاش مۇلازىمەتلىرى توپلىمى. Google Search، YouTube، Gmail قاتارلىق خىزمەتلەرنى ئىجرا قىلىدىغان ئۇل ئەسلىھە ئۈستىگە قۇرۇلغان. AI/ML (Gemini Enterprise Agent Platform، Gemini)، چوڭ سانلىق مەلۇمات (BigQuery) ۋە Kubernetes (GKE) ساھەلىرىدە ئالاھىدە كۈچلۈك."
+    },
+    {
+      "type": "heading",
+      "text": "AI/ML ساھەسىدە ئالدىنقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "TPU، Gemini Enterprise Agent Platform (ئىلگىرىكى Vertex AI) ۋە Gemini مودېللىرى — Google DeepMind بىلەن بىرلىكتە."
+    },
+    {
+      "type": "heading",
+      "text": "چوڭ سانلىق مەلۇمات تەھلىلى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "BigQuery — serverless سانلىق مەلۇمات ئامبىرى. پېتابايتلارچە سانلىق مەلۇماتنى SQL بىلەن تېز تەھلىل قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Kubernetes تۇغۇلغان يۇرتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "GKE (Google Kubernetes Engine) — Kubernetes نى ئەسلىدە Google ياراتقان (2014). Autopilot ھالىتى node باشقۇرۇشنى ئاپتوماتلاشتۇرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Google نىڭ ئۆز تورى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Google نىڭ ئۆزىگە تەۋە دۇنيا كۆلەملىك تورى ئارقىلىق سانلىق مەلۇمات رايونلار ئارا يۆتكىلىدۇ. 2026-يىلى ئۆكتەبىر ھالىتىدە 43 رايون ۋە 130 zone بار."
+    },
+    {
+      "type": "heading",
+      "text": "بازار ئۈلۈشى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Synergy Research نىڭ 2026-يىلى 2-پەسىل سانلىق مەلۇماتىغا كۆرە: AWS %28، Microsoft %20، Google %15. Google ئۈلۈشى ئەڭ تېز ئۆسۈۋاتقانلارنىڭ بىرى (2024-يىلى 4-پەسىلدە %12 ئىدى)."
+    },
+    {
+      "type": "heading",
+      "text": "ئوچۇق كودلۇق ئەگىشىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Kubernetes، TensorFlow، JAX، Apache Beam — Google مۇھىم ئوچۇق كود تۈرلىرىنى ياراتقان ياكى قوللىغان."
+    },
+    {
+      "type": "heading",
+      "text": "ھېسابلاش مۇلازىمەتلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VM، Kubernetes، Serverless، Container — بارلىق ھېسابلاش تۈرلىرى"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "ئۇيغۇرچە ئىسمى",
+          "تەپسىلاتى",
+          "AWS/Azure ئوخشىشى"
+        ],
+        [
+          "Compute Engine",
+          "ۋىرتۇئال ماشىنا",
+          "Linux/Windows VM. N2، C3، A3 (GPU) دونا تۈرلىرى. Spot VM ئارزان تاللاش.",
+          "AWS EC2"
+        ],
+        [
+          "Google Kubernetes Engine (GKE)",
+          "Kubernetes باشقۇرۇش",
+          "دۇنيانىڭ ئەڭ يۇقىرى ئىقتىدارلىق باشقۇرۇلىدىغان K8s. Autopilot مودى ئاپتوماتىك.",
+          "AWS EKS"
+        ],
+        [
+          "Cloud Run",
+          "سېرۋېرسىز كونتاينىر",
+          "كونتاينىرنى HTTP تەلىپى كەلگەندىلا ئىجرا قىلىدۇ. ئاپتوماتىك كېڭىيىدۇ، 0 گىچە كىچىكلەيدۇ.",
+          "AWS Fargate / App Runner"
+        ],
+        [
+          "Cloud Run functions",
+          "سېرۋېرسىز فۇنكسىيە",
+          "ۋەقەگە ئاساسلانغان كود ئىجراسى (ئىلگىرىكى نامى Cloud Functions). Python، Node.js، Go، Java قاتارلىقلار.",
+          "AWS Lambda"
+        ],
+        [
+          "App Engine",
+          "ئەپ ئىجرا سۇپىسى",
+          "تولۇق باشقۇرۇلىدىغان PaaS. Standard ۋە Flexible مودى.",
+          "AWS Beanstalk"
+        ],
+        [
+          "Cloud Batch",
+          "توپلام ۋەزىپىسى",
+          "HPC ۋە چوڭ كۆلەملىك ھېسابلاش ۋەزىپىلىرى ئۈچۈن.",
+          "AWS Batch"
+        ],
+        [
+          "Bare Metal Solution",
+          "خام مېتال سېرۋېرى",
+          "Oracle قاتارلىق يۇقىرى ئىقتىدار تەلەپ قىلىدىغان خاسلاشتۇرۇلغان سېرۋېر.",
+          "AWS Outposts"
+        ],
+        [
+          "Cloud TPU",
+          "AI ئۈچۈن خاس چىپ",
+          "Google نىڭ AI چىپى. ھازىر Ironwood (7-ئەۋلاد)؛ 8-ئەۋلاد TPU 8t (تەربىيە) ۋە TPU 8i (inference) 2026-يىلى ئېلان قىلىندى.",
+          "GCP غا خاس"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "ساقلاش مۇلازىمەتلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Object، Block، File، Archive — بارلىق ساقلاش تۈرلىرى"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "ئۇيغۇرچە ئىسمى",
+          "تەپسىلاتى",
+          "ئوخشىشى"
+        ],
+        [
+          "Cloud Storage",
+          "ئوبيېكت ساقلاش",
+          "Standard، Nearline، Coldline، Archive 4 دەرىجىسى. دۇنيا كۆلىمىدە. AWS S3 غا ئوخشاش.",
+          "AWS S3"
+        ],
+        [
+          "Persistent Disk",
+          "تۇراقلىق دىسك",
+          "VM غا باغلىنىدىغان SSD/HDD بلوك ساقلاش. Zonal ۋە Regional نۇسخىسى.",
+          "AWS EBS"
+        ],
+        [
+          "Filestore",
+          "ئورتاق ھۆججەت",
+          "NFS پروتوكول ئارقىلىق ئورتاقلىشىدىغان ھۆججەت ساقلاش.",
+          "AWS EFS"
+        ],
+        [
+          "Cloud Storage Archive",
+          "ئارخىپ ساقلاش",
+          "ئامېرىكا رايونلىرىدا تەخمىنەن $0.0012/GB/ئاي — ئەڭ ئەرزان دەرىجە. يىلدا بىر قېتىمدىن ئاز ئوقۇلىدىغان سانلىق مەلۇمات ئۈچۈن.",
+          "S3 Glacier Deep Archive"
+        ],
+        [
+          "Transfer Appliance",
+          "جىسمانىي كۆچۈرۈش",
+          "چوڭ سانلىقلارنى جىسمانىي ئۈسكۈنە ئارقىلىق GCP غا كۆچۈرۈش.",
+          "AWS Snowball"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "سانلىق مەلۇمات بازىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "SQL، NoSQL، NewSQL، Cache — ھەر خىل بازىس تۈرلىرى"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "ئۇيغۇرچە ئىسمى",
+          "تەپسىلاتى",
+          "تۈرى"
+        ],
+        [
+          "Cloud SQL",
+          "باشقۇرۇلىدىغان SQL",
+          "MySQL، PostgreSQL، SQL Server. تولۇق باشقۇرۇلىدىغان. AWS RDS غا ئوخشاش.",
+          "SQL"
+        ],
+        [
+          "Cloud Spanner",
+          "دۇنيا كۆلىمىدە SQL",
+          "GCP نىڭ ئالاھىدە مۇلازىمىتى. دۇنيا كۆلىمىدە توقۇنۇشسىز SQL. 99.999% ئىشلىنىشلىك.",
+          "GCP ئالاھىدە"
+        ],
+        [
+          "Firestore",
+          "NoSQL ھۆججەت بازىسى",
+          "يىلتىز ماسقەدەملىشىدىغان NoSQL. موبىل ۋە تور ئەپ ئۈچۈن ئىدىئال.",
+          "NoSQL"
+        ],
+        [
+          "Firebase Realtime DB",
+          "يىلتىز JSON بازىسى",
+          "JSON ئاساسلىق يىلتىز بازىس. موبىل ئەپ، چات، ئويۇن ئۈچۈن.",
+          "NoSQL"
+        ],
+        [
+          "Bigtable",
+          "چوڭ كۆلەملىك NoSQL",
+          "Google Search، Maps ئىجرا قىلىدىغان بازىس. پېتابايت سانلىقلار. HBase ماسلاشقان.",
+          "GCP ئالاھىدە"
+        ],
+        [
+          "Memorystore",
+          "ئىچكى خاتىرە بازىسى",
+          "Redis ۋە Memcached باشقۇرۇلىدىغان مۇلازىمىتى.",
+          "AWS ElastiCache"
+        ],
+        [
+          "AlloyDB",
+          "يۇقىرى ئىقتىدارلىق PostgreSQL",
+          "PostgreSQL غا ماس، يۇقىرى ئىقتىدارلىق باشقۇرۇلىدىغان ساندان. OLTP ۋە تەھلىلىي سوئاللارنى بىرلەشتۈرىدۇ.",
+          "GCP ئالاھىدە"
+        ],
+        [
+          "Database Migration Service",
+          "بازىس كۆچۈرۈش",
+          "يەرلىك بازىسلارنى GCP غا ئاز توختاپ قالماي كۆچۈرۈش.",
+          "كۆچۈرۈش"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "تور مۇلازىمەتلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VPC، CDN، DNS، Load Balancing — Google نىڭ دۇنيا تورى"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "ئۇيغۇرچە ئىسمى",
+          "تەپسىلاتى",
+          "ئوخشىشى"
+        ],
+        [
+          "Virtual Private Cloud (VPC)",
+          "ئەمەلىي خۇسۇسىي تار",
+          "GCP ئىچىدە خۇسۇسىي IP تار قۇرۇش. Global VPC — بارلىق مىنتاقىلار بىر VPC.",
+          "AWS VPC"
+        ],
+        [
+          "Cloud Load Balancing",
+          "يۈك تارقىتىش",
+          "HTTP(S)، TCP، UDP يۈك تارقىتىش. Global ئاپتوماتىك مىقياسلاش.",
+          "AWS ELB"
+        ],
+        [
+          "Cloud CDN",
+          "مەزمۇن يەتكۈزۈش",
+          "Google نىڭ ئۆز 100+ PoP تور ئارقىلىق مەزمۇن يەتكۈزۈش.",
+          "AWS CloudFront"
+        ],
+        [
+          "Cloud DNS",
+          "دومىن ئات مۇلازىمىتى",
+          "يۇقىرى ئىشلىنىشلىك DNS. Anycast يول كۆرسىتىش. DNSSEC قوللانغان.",
+          "AWS Route 53"
+        ],
+        [
+          "Cloud Interconnect",
+          "بىۋاسىتە باغلىنىش",
+          "يەرلىك سانلىق مەلۇمات مەركىزىدىن GCP غا بىۋاسىتە لىنىيە.",
+          "AWS Direct Connect"
+        ],
+        [
+          "Cloud Armor",
+          "DDoS + WAF",
+          "DDoS قوغداش ۋە WAF بىرلەشتۈرۈلگەن. ML ئاساسلىق تەھدىت بايقاش.",
+          "AWS Shield+WAF"
+        ],
+        [
+          "Network Intelligence Center",
+          "تور كۆزىتىش",
+          "تور ئىقتىدارى، يوچۇق، تىپولوگىيىسىنى كۆرۈش.",
+          "باشقۇرۇش"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "سۈنئىي ئىدراك ۋە Gemini Enterprise Agent Platform",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Google DeepMind نىڭ Gemini مودېللىرى بىلەن بىرلەشكەن AI ۋە agent سۇپىسى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Gemini Enterprise Agent Platform — Vertex AI نىڭ 2026-يىلى Google Cloud Next '26 دە ئېلان قىلىنغان يېڭى نامى ۋە كېڭەيتىلگەن نۇسخىسى. Model Garden، Agent Studio (ئىلگىرىكى Vertex AI Studio)، Agent Search (ئىلگىرىكى Vertex AI Search)، Agent Runtime (ئىلگىرىكى Agent Engine)، تەربىيە ۋە يايدۇرۇش بىر جايدا. API ۋە SDK دىكى vertexai ئىسىملىرى ئىلگىرىكىدەك ئىشلەيدۇ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "ئۇيغۇرچە ئىسمى",
+          "تەپسىلاتى",
+          "ئوخشىشى"
+        ],
+        [
+          "Gemini Enterprise Agent Platform",
+          "AI ۋە agent سۇپىسى",
+          "ئىلگىرىكى Vertex AI. مودېل تەربىيىلەش، يايدۇرۇش، agent قۇرۇش ۋە باشقۇرۇش.",
+          "Amazon SageMaker AI / Bedrock"
+        ],
+        [
+          "Gemini مودېللىرى",
+          "Gemini API",
+          "Gemini 4 Argon، Gemini 3.8 Flash، Gemini 3.5 Flash-Lite قاتارلىقلار؛ تېكىست، رەسىم، ئاۋاز، سىن.",
+          "GCP غا خاس"
+        ],
+        [
+          "Model Garden",
+          "مودېل باغچىسى",
+          "Google، Anthropic Claude ۋە Gemma قاتارلىق ئوچۇق مودېللارنى تاللاش ۋە يايدۇرۇش (200 دىن ئارتۇق مودېل ۋە قورال).",
+          "Amazon Bedrock"
+        ],
+        [
+          "Agent Search",
+          "AI ئىزدەش",
+          "ئىلگىرىكى Vertex AI Search. شىركەت سانلىق مەلۇماتى ئۈستىدە Google سۈپىتىدىكى ئىزدەش.",
+          "Amazon Kendra"
+        ],
+        [
+          "Agent Studio",
+          "agent ۋە prompt لايىھىلەش",
+          "ئىلگىرىكى Vertex AI Studio. Gemini مودېللىرىنى سىناش، tune قىلىش ۋە agent لايىھىلەش.",
+          "GCP غا خاس"
+        ],
+        [
+          "Cloud Vision API",
+          "كومپيۇتېر كۆرۈشى",
+          "رەسىمدىن ئوبيېكت، يۈز، تېكىست بايقاش API سى.",
+          "Amazon Rekognition"
+        ],
+        [
+          "Cloud Speech-to-Text",
+          "ئاۋازنى تېكىستكە",
+          "نۇرغۇن تىللارنى قوللايدىغان ئاۋاز تونۇش API سى.",
+          "Amazon Transcribe"
+        ],
+        [
+          "Cloud Text-to-Speech",
+          "تېكىستنى ئاۋازغا",
+          "نېيرون تورلۇق تەبىئىي ئاۋازلار.",
+          "Amazon Polly"
+        ],
+        [
+          "Cloud Translation",
+          "تەرجىمە",
+          "Google Translate تېخنىكىسى API ئارقىلىق.",
+          "Amazon Translate"
+        ],
+        [
+          "Cloud Natural Language",
+          "تىل تەھلىلى",
+          "ھېسسىيات تەھلىلى، ئاتالغۇ تونۇش (NER)، تۈرگە ئايرىش.",
+          "Amazon Comprehend"
+        ],
+        [
+          "Document AI",
+          "ھۆججەت تەھلىلى",
+          "PDF ۋە رەسىم ھۆججەتلەردىن سانلىق مەلۇماتنى ئاپتوماتىك چىقىرىش.",
+          "Amazon Textract"
+        ],
+        [
+          "Cloud TPU",
+          "AI ئۈچۈن خاس چىپ",
+          "Ironwood (7-ئەۋلاد)؛ TPU 8t ۋە TPU 8i (8-ئەۋلاد) ئېلان قىلىندى.",
+          "GCP غا خاس"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Gemini API كود مىسالى (google-genai SDK)",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "gemini_api.py"
+    },
+    {
+      "type": "code",
+      "text": "# pip install google-genai \nfrom google import genai\n\nclient = genai.Client()   # GEMINI_API_KEY مۇھىت ئۆزگەرگۈچىسىنى ئوقۇيدۇ \n\n# ── Gemini 3.8 Flash (تېز ۋە ئەرزان) ──────────────────── \nresponse = client.models.generate_content(\n    model=\"gemini-3.8-flash\",\n    contents=\"ئۇيغۇر تىلى ھەققىدە قىسقا چۈشەندۈر\",\n)\nprint(response.text)\n\n# ── كۆپ قېتىملىق سۆھبەت ──────────────────────────────── \nchat = client.chats.create(model=\"gemini-3.8-flash\")\nchat.send_message(\"مېنىڭ ئىسمىم ئىدراك\")\nr2 = chat.send_message(\"مېنىڭ ئىسمىم نېمە؟\")\nprint(r2.text)\n\n# ── رەسىم + تېكىست ─────────────────────────────────────── \nfrom PIL import Image\nimg = Image.open(\"photo.jpg\")\nresp = client.models.generate_content(\n    model=\"gemini-3.8-flash\",\n    contents=[img, \"بۇ رەسىمدە نېمە بار؟\"],\n)\n\n# ── Gemini Enterprise Agent Platform (ئىلگىرىكى Vertex AI) ئارقىلىق ── \nclient = genai.Client(vertexai=True, project=\"my-project\", location=\"us-central1\")\nresp = client.models.generate_content(model=\"gemini-3.8-flash\", contents=\"RAG دېگەن نېمە؟\")\n\n# ── LangChain بىلەن ────────────────────────────────────── \n# pip install langchain-google-genai \nfrom langchain_google_genai import ChatGoogleGenerativeAI\n\nllm = ChatGoogleGenerativeAI(model=\"gemini-3.8-flash\", temperature=0.7)\nresult = llm.invoke(\"ئۇيغۇرچە شېئىر يازغىن\")"
+    },
+    {
+      "type": "heading",
+      "text": "BigQuery ۋە ئانالىز",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "دۇنيانىڭ ئەڭ كۈچلۈك سانلىق ئامبىرى ۋە ئانالىز سۇپىسى"
+    },
+    {
+      "type": "paragraph",
+      "text": "BigQuery — Google نىڭ ئالاھىدە مۇلازىمىتى. سانلىق ئامبار ئىدارىسىسىز، پېتابايتلارچە سانلىقنى سانىيىلەردە SQL بىلەن تەھلىل قىلىدۇ. AWS Redshift + Azure Synapse دىن يۇقىرى ئىقتىدارلىق."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "ئۇيغۇرچە",
+          "تەپسىلاتى",
+          "ئوخشىشى"
+        ],
+        [
+          "BigQuery",
+          "چوڭ سانلىق ئامبىرى",
+          "Serverless SQL تەھلىلى. ھەر ئايدا 1 TiB سوئال ۋە 10 GiB ساقلاش ھەقسىز. ML ۋە AI ئىقتىدارلىرى ئىچىدە.",
+          "GCP ئالاھىدە"
+        ],
+        [
+          "BigQuery ML",
+          "SQL ئىچىدە ML",
+          "SQL بىلەن ML مودېل قۇرۇش. Linear Regression، K-Means، DNN قاتارلىقلار.",
+          "GCP ئالاھىدە"
+        ],
+        [
+          "Looker / Looker Studio",
+          "BI ۋىزۇئالىزاتسىيە",
+          "سانلىق تەھلىل ئۈچۈن BI قورالى. AWS QuickSight، Power BI غا ئوخشاش.",
+          "AWS QuickSight"
+        ],
+        [
+          "Cloud Dataflow",
+          "ETL ئاقىم تەھلىلى",
+          "Apache Beam ئاساسلىق. Batch ۋە Streaming سانلىق تەھلىلى.",
+          "AWS Glue"
+        ],
+        [
+          "Cloud Dataproc",
+          "Hadoop/Spark بۇلۇت",
+          "Apache Spark، Hadoop، Flink نى بۇلۇتتا ئىجرا. AWS EMR غا ئوخشاش.",
+          "AWS EMR"
+        ],
+        [
+          "Pub/Sub",
+          "ئۇچۇر ئاقىمى",
+          "سانىيىدە مىليوندىن ئارتۇق ئۇچۇر ئىشلەيدىغان ئاقىم سىستېمىسى.",
+          "AWS Kinesis"
+        ],
+        [
+          "Cloud Composer",
+          "خىزمەت ئاقىمى",
+          "Apache Airflow ئاساسلىق باشقۇرۇلىدىغان ETL خىزمەت ئاقىمى.",
+          "AWS MWAA"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "BigQuery SQL مىسالى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "SQL"
+    },
+    {
+      "type": "paragraph",
+      "text": "bigquery_example.sql"
+    },
+    {
+      "type": "code",
+      "text": "-- ── ئاساسلىق سوئال ──────────────────────────────────── \n SELECT \n     country ,\n     COUNT (*)  AS   user_count ,\n     AVG ( session_duration )  AS   avg_duration \n FROM   `my-project.analytics.sessions` \n WHERE   DATE ( created_at ) =  CURRENT_DATE ()\n GROUP BY   country \n ORDER BY   user_count   DESC \n LIMIT   10 ;\n\n -- ── BigQuery ML: Linear Regression ─────────────────── \n CREATE OR REPLACE MODEL   `my-project.models.price_model` \n OPTIONS  (model_type= 'linear_reg' , input_label_cols=[ 'price' ])  AS \n SELECT   area ,  rooms ,  location ,  price \n FROM   `my-project.data.houses` ;\n\n -- ── Gemini بىلەن BigQuery ───────────────────────────── \n SELECT \n     review_text ,\n     ml.generate_text (\n         MODEL   `my-project.models.gemini` ,\n         STRUCT (\n             CONCAT ( 'تويغۇنى بەلگىلە: ' ,  review_text )  AS   prompt ,\n             100   AS   max_output_tokens \n        )\n    )  AS   sentiment \n FROM   `my-project.data.reviews` \n LIMIT   10 ;"
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەرلىك مۇلازىمەتلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "IAM، KMS، Security Command Center — GCP بىخەتەرلىك ئاساسى"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "ئۇيغۇرچە",
+          "تەپسىلاتى",
+          "ئوخشىشى"
+        ],
+        [
+          "Cloud IAM",
+          "كىملىك ۋە مۇناسىۋەت",
+          "GCP مۇلازىمەتلىرىگە كىرىش ھوقۇقى باشقۇرۇش. Role، Permission، Policy.",
+          "AWS IAM"
+        ],
+        [
+          "Cloud KMS",
+          "مەخپىي ئاچقۇچ باشقۇرۇش",
+          "شىفىرلاش ئاچقۇچلىرىنى قۇرۇش، باشقۇرۇش ۋە ئايلاندۇرۇش.",
+          "AWS KMS"
+        ],
+        [
+          "Security Command Center",
+          "بىخەتەرلىك مەركىزى",
+          "GCP مۇھىتىدىكى بىخەتەرلىك يوچۇقلىرى، تەھدىت بايقاش مەركىزى.",
+          "AWS Security Hub"
+        ],
+        [
+          "Cloud Armor",
+          "DDoS + WAF",
+          "DDoS قوغداش ۋە WAF. ML ئاساسلىق تەھدىت بايقاش. Bot Manager.",
+          "AWS Shield+WAF"
+        ],
+        [
+          "Secret Manager",
+          "مەخپىيات ساقلاش",
+          "API ئاچقۇچى، پارول قاتارلىق مەخپىيەتلەرنى بىخەتەر ساقلاش.",
+          "AWS Secrets Manager"
+        ],
+        [
+          "Google Security Operations",
+          "SIEM/SOAR مۇلازىمىتى",
+          "ئىلگىرىكى نامى Chronicle. Google نىڭ بۇلۇت SIEM ۋە تەھدىت تەھلىلى سۇپىسى.",
+          "Microsoft Sentinel"
+        ],
+        [
+          "Certificate Manager",
+          "SSL سەنەد باشقۇرۇش",
+          "HTTPS ئۈچۈن SSL/TLS سەنەدلەرنى ھەقسىز تەمىنلەش.",
+          "ھەقسىز"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "DevOps ۋە CI/CD",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloud Build، Artifact Registry، Cloud Deploy — تولۇق CI/CD تىزىمى"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "ئۇيغۇرچە",
+          "تەپسىلاتى",
+          "ئوخشىشى"
+        ],
+        [
+          "Cloud Build",
+          "CI/CD قۇرۇش",
+          "كودنى ئاپتوماتىك قۇرۇش، سىناق، Docker رەسىم يارىتىش.",
+          "AWS CodeBuild"
+        ],
+        [
+          "Artifact Registry",
+          "ئامبار رېيستىرى",
+          "Docker، npm، Maven، Python پاكېتلىرىنى ساقلاش ۋە باشقۇرۇش.",
+          "AWS ECR"
+        ],
+        [
+          "Cloud Deploy",
+          "يايدۇرۇش تىزىمى",
+          "GKE، Cloud Run غا ئاپتوماتىك يايدۇرۇش. Canary، Blue/Green.",
+          "AWS CodeDeploy"
+        ],
+        [
+          "Secure Source Manager",
+          "Git ئامبىرى",
+          "GCP دىكى باشقۇرۇلىدىغان Git ئامبىرى. (Cloud Source Repositories 2024-يىلى 17-ئىيۇندىن باشلاپ يېڭى خېرىدارلارغا تاقالدى.)",
+          "GitHub / GitLab"
+        ],
+        [
+          "Cloud Monitoring",
+          "كۆزىتىش",
+          "GCP مۇلازىمەتلىرىنىڭ كۆرسەتكۈچ، تىزىم، ئاگاھلاندۇرۇشى.",
+          "AWS CloudWatch"
+        ],
+        [
+          "Cloud Logging",
+          "تىزىم باشقۇرۇش",
+          "بارلىق GCP خىزمەتلىرىدىن تىزىملارنى يىغىش، تەھلىل.",
+          "AWS CloudWatch Logs"
+        ],
+        [
+          "Cloud Trace",
+          "ئەزمە ئىزدەش",
+          "ئەپ ئىقتىدارى ۋە Latency تەھلىلى.",
+          "AWS X-Ray"
+        ],
+        [
+          "Cloud Shell",
+          "بۇلۇت تېرمىنالى",
+          "توركۆرگۈدىن بىۋاسىتە ئىشلىتىلىدىغان Linux مۇھىتى. gcloud CLI ئورنىتىلغان.",
+          "AWS CloudShell"
+        ],
+        [
+          "Terraform on GCP",
+          "IaC قورالى",
+          "GCP مۇلازىمەتلىرىنى Terraform بىلەن كود شەكلىدە بەلگىلەش.",
+          "ئوچۇق كود"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "ئۇچۇر ۋە بىرلەشتۈرۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Pub/Sub، Eventarc، Cloud Tasks — مۇلازىمەتلەرنى باغلاش"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "ئۇيغۇرچە",
+          "تەپسىلاتى",
+          "ئوخشىشى"
+        ],
+        [
+          "Pub/Sub",
+          "ئاقىم ئۇچۇر",
+          "سانىيىدە مىليوندىن ئارتۇق ئۇچۇر. ئابونى-نەشر مودېلى. AWS Kinesis+SNS.",
+          "AWS Kinesis"
+        ],
+        [
+          "Cloud Tasks",
+          "ۋەزىپە نۆۋىتى",
+          "كىچىكلەتكىلى بولىدىغان ئاسىنكرون ۋەزىپە نۆۋىتى باشقۇرۇش.",
+          "AWS SQS"
+        ],
+        [
+          "Cloud Scheduler",
+          "ۋاقىت جەدۋىلى",
+          "cron ئاساسلىق ۋاقىتقا باغلىق ئىش-ھەرىكەت تەتىكلىگۈچى.",
+          "AWS EventBridge"
+        ],
+        [
+          "Eventarc",
+          "ۋەقە مۇلازىمىتى",
+          "GCP مۇلازىمەتلىرىدىن ۋەقەلەرنى Cloud Run، GKE غا يوللاش.",
+          "AWS EventBridge"
+        ],
+        [
+          "Cloud Workflows",
+          "خىزمەت ئاقىمى",
+          "HTTP API لارنى زەنجىر شەكلىدە بىرلەشتۈرۈش. AWS Step Functions غا ئوخشاش.",
+          "AWS Step Functions"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "GCP تارىخى يىلنامىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2008-يىلدىن بۈگۈنگىچە — Google Cloud نىڭ ئاساسلىق مۇۋەپپەقىيەتلىرى"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "يىل",
+          "مۇھىم ئىش",
+          "تەسىرى"
+        ],
+        [
+          "2008",
+          "App Engine ئوچۇقلاندى",
+          "GCP نىڭ تۇنجى مۇلازىمىتى. Python تور ئەپلىرى ئۈچۈن."
+        ],
+        [
+          "2010",
+          "Cloud Storage ۋە BigQuery ئېلان قىلىندى",
+          "BigQuery serverless تەھلىل ئۇسۇلىنى ئومۇملاشتۇردى."
+        ],
+        [
+          "2012",
+          "Compute Engine (IaaS)",
+          "AWS EC2 غا رەقىب. GCP IaaS بازىرىغا كىردى."
+        ],
+        [
+          "2014",
+          "Kubernetes ئوچۇقلاندى",
+          "دۇنيانى ئۆزگەرتكەن ئوچۇق كودلۇق كونتاينىر ئورنىتىش سىستېمىسى."
+        ],
+        [
+          "2016",
+          "TPU ئاشكارىلاندى",
+          "AI/ML ئۈچۈن خاس چىپ. AlphaGo شۇ يىلى Go دا Lee Sedol نى يەڭدى."
+        ],
+        [
+          "2019",
+          "Anthos ئېلان قىلىندى",
+          "Hybrid ۋە multi-cloud باشقۇرۇش (كېيىن GKE Enterprise غا قوشۇلدى)."
+        ],
+        [
+          "2021",
+          "Vertex AI ئوچۇقلاندى",
+          "ML سۇپىلىرى بىرلەشتۈرۈلدى. AutoML + Custom Training."
+        ],
+        [
+          "2023",
+          "Gemini ۋە Duet AI",
+          "Gemini مودېللىرى ئېلان قىلىندى؛ Duet AI كېيىن «Gemini for Google Cloud» دەپ ئۆزگەرتىلدى."
+        ],
+        [
+          "2024",
+          "Gemini 2.0، Veo، Imagen 3",
+          "تېكىست، رەسىم ۋە سىن ھاسىل قىلىش مودېللىرى."
+        ],
+        [
+          "2025",
+          "Ironwood TPU",
+          "7-ئەۋلاد TPU، inference ئۈچۈن لايىھىلەنگەن."
+        ],
+        [
+          "2026",
+          "Gemini Enterprise Agent Platform ۋە TPU 8t/8i",
+          "Google Cloud Next '26 دە Vertex AI يېڭى نام بىلەن agent سۇپىسىغا ئايلاندى؛ 8-ئەۋلاد TPU ئېلان قىلىندى."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "3 چوڭ بۇلۇت سۇپىسى سېلىشتۇرۇشى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۆلچەم",
+          "AWS",
+          "Azure",
+          "GCP"
+        ],
+        [
+          "بازار ئۈلۈشى (Synergy، 2026-يىلى 2-پەسىل)",
+          "%28 🥇",
+          "%20 🥈",
+          "%15 🥉"
+        ],
+        [
+          "AI/ML",
+          "SageMaker AI، Bedrock",
+          "Microsoft Foundry، Copilot",
+          "Gemini Enterprise Agent Platform، Gemini"
+        ],
+        [
+          "چوڭ سانلىق مەلۇمات",
+          "Redshift، EMR",
+          "Microsoft Fabric، Synapse",
+          "BigQuery"
+        ],
+        [
+          "Kubernetes",
+          "EKS",
+          "AKS",
+          "GKE (Kubernetes نىڭ ئەسلى ياراتقۇچىسى)"
+        ],
+        [
+          "Hybrid",
+          "Outposts",
+          "Azure Arc",
+          "GKE Enterprise"
+        ],
+        [
+          "ھەقسىز سىناق",
+          "$200 غىچە كرېدىت",
+          "30 كۈنلۈك $200 كرېدىت + ھەمىشە ھەقسىز مۇلازىمەتلەر",
+          "90 كۈنلۈك $300 كرېدىت"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "مەنبەلەر 2026-يىلى 24-ئۆكتەبىر تەكشۈرۈلدى."
+    },
+    {
+      "type": "link",
+      "text": "Gemini Enterprise Agent Platform — Vertex AI نام ئۆزگىرىشلىرى",
+      "href": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
+    },
+    {
+      "type": "link",
+      "text": "Google Cloud رايونلىرى",
+      "href": "https://cloud.google.com/about/locations"
+    },
+    {
+      "type": "link",
+      "text": "8-ئەۋلاد TPU (TPU 8t / 8i)",
+      "href": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/"
+    },
+    {
+      "type": "link",
+      "text": "Google Gemini ماقالىسى",
+      "href": "/articles/google-gemini"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Vertex AI قەيەرگە كەتتى؟",
+      "answer": "2026-يىلى ئاپرېلدىكى Google Cloud Next '26 دە Vertex AI نىڭ نامى Gemini Enterprise Agent Platform غا ئۆزگەرتىلدى. Vertex AI Studio ئەمدى Agent Studio، Vertex AI Search بولسا Agent Search دەپ ئاتىلىدۇ."
+    },
+    {
+      "question": "Google Cloud نى ھەقسىز سىناپ باقسام بولامدۇ؟",
+      "answer": "بولىدۇ. يېڭى خېرىدارلار 90 كۈن ئىچىدە ئىشلىتىدىغان $300 ھەقسىز كرېدىت ئالىدۇ، ئۇنىڭدىن باشقا Free Tier دىكى بەزى مۇلازىمەتلەر (مەسىلەن BigQuery دا ئايلىق 1 TiB سوئال) ھەمىشە ھەقسىز."
+    },
+    {
+      "question": "Google Cloud نىڭ بازار ئۈلۈشى قانچىلىك؟",
+      "answer": "Synergy Research Group نىڭ 2026-يىلى 2-پەسىللىك سانلىق مەلۇماتىدا AWS تەخمىنەن 28%، Microsoft 20%، Google 15% ئەتراپىدا."
+    }
+  ]
+}

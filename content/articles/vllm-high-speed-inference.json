@@ -1,0 +1,567 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// PAGED ATTENTION · CONTINUOUS BATCHING · OPENAI API"
+    },
+    {
+      "type": "heading",
+      "text": "vLLM & High-Speed Inference",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "ئۇيغۇرچە قوللانما — LLM نى تېز، ئۈنۈملۈك ۋە تېجەشلىك ئىجرا قىلىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Model نى ئىجرا قىلىشنىڭ قىممىتى پەقەت «جاۋاب چىقتى» بىلەنلا ئۆلچەنمەيدۇ. Throughput، latency، GPU memory efficiency ۋە deployment simplicity مۇ مۇھىم. vLLM بولسا PagedAttention، continuous batching ۋە OpenAI-compatible server ئارقىلىق LLM inference نى تېزلەشتۈرۈش ئۈچۈن لايىھەلەنگەن runtime."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — vLLM نېمە 02 — نېمىشقا تېز 03 — Server Setup 04 — Tuning 05 — Memory 06 — Benchmarks 07 — Compare 08 — Deploy"
+    },
+    {
+      "type": "heading",
+      "text": "inference-dashboard",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "time to first token"
+    },
+    {
+      "type": "paragraph",
+      "text": "per active batch"
+    },
+    {
+      "type": "paragraph",
+      "text": "KV cache + weights"
+    },
+    {
+      "type": "paragraph",
+      "text": "continuous batching"
+    },
+    {
+      "type": "heading",
+      "text": "vLLM دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM inference ئۈچۈن ياسالغان تېز runtime ۋە server layer"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM — large language model نى GPU ئۈستىدە تېخىمۇ ئۈنۈملۈك ئىجرا قىلىش ئۈچۈن ياسالغان inference engine. ئۇنىڭ ئاساسىي نىشانى latency نى تۆۋەنلىتىش، throughput نى ئاشۇرۇش ۋە KV cache نى ئۈنۈملۈك باشقۇرۇش ."
+    },
+    {
+      "type": "heading",
+      "text": "Training",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Inference",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "vLLM",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "نېمىشقا vLLM تېز؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "GPU memory نى تېجەش ۋە request لارنى تىزگىنلەش ئۇنىڭ ئەڭ چوڭ كۈچى"
+    },
+    {
+      "type": "heading",
+      "text": "KV cache نى بەت-بەت باشقۇرىدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Traditional contiguous allocation غا سېلىشتۇرغاندا fragmentation نى ئازايتىپ، بىر قانچە request نى بىللە ساقلاشقا قولايلاشتۇرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "queue نى توختاتماي batch قىلىدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Batch پۈتۈنلەي بوشاشنى كۈتمەيدۇ؛ يېڭى request كىرگەندە runtime ئۇنى ئەقلىي قوشۇپ GPU utilization نى يۇقىرى ساقلايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "API layer ئاسان",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بار client code نى يەنە يازمايلا vLLM server غا كۆچۈرەلەيسىز. بۇ migration cost نى تۆۋەنلىتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "decode flow نى ياخشىلايدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Speculative ۋە batching بىلەن ماسلىشىپ، active request سانى كۆپ بولغاندامۇ توغرا performance profile بېرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "vLLM Server نى قانداق قوزغىتىمىز؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ كۆپ ئىشلىتىلىدىغان باشلىنىش قەدەملىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "CLI"
+    },
+    {
+      "type": "paragraph",
+      "text": "serve.sh"
+    },
+    {
+      "type": "code",
+      "text": "# install (Linux + NVIDIA GPU)\npip install -U vllm\n\n# start the server\nvllm serve Qwen/Qwen3-8B \\\n  --host 0.0.0.0 \\\n  --port 8000 \\\n  --dtype auto \\\n  --max-model-len 8192\n\n# call it like an OpenAI endpoint\ncurl http://localhost:8000/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"Qwen/Qwen3-8B\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"RAG نى قىسقا چۈشەندۈر\"}]\n  }'"
+    },
+    {
+      "type": "heading",
+      "text": "باشلىنىش تەۋسىيەسى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "ئالدى بىلەن يەككە GPU، بىر مودېل، OpenAI-compatible endpoint بىلەن باشلاڭ. Benchmark نى كۆرۈپ ئاندىن tensor parallel، quantization ياكى autoscaling قا ئۆتۈڭ. 2026-يىلى ئۆكتەبىرگىچە ئەڭ يېڭى نەشرى vLLM 0.32.0 (2026-10-18)."
+    },
+    {
+      "type": "heading",
+      "text": "Performance Tuning نىڭ ئاچقۇچلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Speed نى ئاشۇرۇش ئۈچۈن «بىرلا flag» يوق؛ workload بويىچە تەڭشەش كېرەك"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Option",
+          "تەسىرى",
+          "قاچان ئۆزگەرتىلىدۇ",
+          "دىققەت"
+        ],
+        [
+          "max-model-len",
+          "context ئۇزۇنلۇقى",
+          "long context workload",
+          "memory كۆپ كېتىدۇ"
+        ],
+        [
+          "tensor-parallel-size",
+          "multi-GPU shard",
+          "مودېل بىر GPU غا سىغماسا",
+          "network overhead بار"
+        ],
+        [
+          "dtype",
+          "precision",
+          "bf16/fp16/auto",
+          "hardware غا ماسلاشتۇر"
+        ],
+        [
+          "gpu-memory-utilization",
+          "cache share",
+          "throughput fine-tune",
+          "OOM خەۋپى"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "EXAMPLE"
+    },
+    {
+      "type": "paragraph",
+      "text": "tuning.sh"
+    },
+    {
+      "type": "code",
+      "text": "vllm serve mistralai/Mistral-7B-Instruct-v0.3 \\\n  --dtype bfloat16 \\\n  --tensor-parallel-size 2 \\\n  --gpu-memory-utilization 0.92 \\\n  --max-model-len 4096"
+    },
+    {
+      "type": "heading",
+      "text": "GPU Memory، KV Cache ۋە Quantization",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Inference bottleneck نىڭ كۆپ قىسمى model weights بىلەنلا ئەمەس، KV cache بىلەنمۇ مۇناسىۋەتلىك"
+    },
+    {
+      "type": "heading",
+      "text": "مودېل ئېغىرلىقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "7B، 14B، 70B قاتارلىق مودېللارنىڭ ئۆزىلا GPU memory نىڭ چوڭ قىسمىنى ئىگىلەيدۇ. dtype بۇ يەردە بىۋاسىتە تەسىر قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "context ئۇزۇنلۇقى بىلەن ئۆسىدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Concurrent request ۋە long context كۆپ بولغاندا KV cache سىستېمىنىڭ ئەڭ چوڭ memory consumer ىغا ئايلىنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "سۈرئەت ۋە سۈپەت تەڭپۇڭلۇقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "4-bit ياكى 8-bit load cost نى تۆۋەنلىتىدۇ، ئەمما workload بويىچە quality impact نى benchmark قىلىش كېرەك."
+    },
+    {
+      "type": "heading",
+      "text": "context نى زورلاپ ئۇزارتما",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Long context قا سىغىدۇ دەپ ھەممە retrieved document نى تىقىۋېتىش wrong optimization. Relevant context نىلا بېرىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Benchmark دا نېمىنى ئۆلچەيمىز؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«تېز» دېگەن سۆزنى TTFT، tokens/sec ۋە queue behavior غا ئايرىپ كۆرۈش كېرەك"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Metric",
+          "مەنىسى",
+          "نېمىگە پايدىلىق",
+          "تەۋسىيە"
+        ],
+        [
+          "TTFT",
+          "first token ۋاقتى",
+          "chat UX",
+          "interactive app ئۈچۈن مۇھىم"
+        ],
+        [
+          "Tokens/sec",
+          "decode speed",
+          "long generation",
+          "reporting/app summaries"
+        ],
+        [
+          "P95 Latency",
+          "ئاخىرقى قانچىلىك يامان",
+          "tail performance",
+          "queue effect نى كۆرسىتىدۇ"
+        ],
+        [
+          "Throughput",
+          "بىرلىكتە request count",
+          "batch traffic",
+          "capacity planning"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "CLI"
+    },
+    {
+      "type": "paragraph",
+      "text": "bench.sh"
+    },
+    {
+      "type": "code",
+      "text": "# server ئىشلەپ تۇرغاندا، ئىككىنچى terminal دا:\nvllm bench serve \\\n  --model Qwen/Qwen3-8B \\\n  --dataset-name random \\\n  --random-input-len 1024 \\\n  --random-output-len 256 \\\n  --num-prompts 200 \\\n  --max-concurrency 16\n# نەتىجىدە TTFT، TPOT، throughput ۋە P99 latency كۆرسىتىلىدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "Multi-GPU ۋە Tensor Parallelism",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "چوڭ مودېللارنى بىر قانچە GPU غا تارقىتىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "70B+ مودېللار بىر GPU غا سىغمايدۇ. vLLM نىڭ tensor parallelism ئىقتىدارى مودېلنى GPU لار ئارىسىدا پارچىلايدۇ. بۇ pipeline parallelism دىن پەرقلىق — batch بۆلۈنمەيدۇ، weight بۆلۈنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "CLI"
+    },
+    {
+      "type": "paragraph",
+      "text": "multi_gpu.sh"
+    },
+    {
+      "type": "code",
+      "text": "# 2 GPU with tensor parallelism\nvllm serve Qwen/Qwen3-32B \\\n  --tensor-parallel-size 2 \\\n  --dtype bfloat16 \\\n  --max-model-len 4096 \\\n  --gpu-memory-utilization 0.90\n\n# 8 GPU: tensor parallel 4 × pipeline parallel 2\nvllm serve <large-model> \\\n  --tensor-parallel-size 4 \\\n  --pipeline-parallel-size 2"
+    },
+    {
+      "type": "heading",
+      "text": "Weight نى بۆلۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر GPU مودېلنىڭ بىر قىسىم weight لىرىنى ساقلايدۇ. NVLink بولسا تېخىمۇ تېز."
+    },
+    {
+      "type": "heading",
+      "text": "Layer نى بۆلۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "--pipeline-parallel-size بىلەن قوزغىتىلىدۇ؛ ئادەتتە بىر node ئىچىدە TP، كۆپ node دا TP + PP ئىشلىتىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "يۇقىرى تېزلىكتىكى ئۇلىنىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "NVLink نىڭ band width ى PCIe دىن خېلى يۇقىرى؛ TP دا GPU لار ھەر قەدەمدە سانلىق مەلۇمات ئالماشتۇرىدىغان بولغاچقا، NVLink بولسا پەرقى سىزىلارلىق."
+    },
+    {
+      "type": "heading",
+      "text": "GPU Memory نى تەقسىملەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "TP=2 بولسا ھەر GPU نىڭ memory يۈكى يېرىمغا چۈشىدۇ. KV cache مۇ تارقىتىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Python Client بىلەن چاقىرىش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "client.py"
+    },
+    {
+      "type": "code",
+      "text": "from  openai  import  OpenAI\n\nclient = OpenAI(\n    base_url= \"http://localhost:8000/v1\" ,\n    api_key= \"not-needed\" ,   # vLLM auth optional \n)\n\nresponse = client. chat . completions . create (\n    model= \"Qwen/Qwen3-32B\" ,\n    messages=[\n        { \"role\" :  \"system\" ,  \"content\" :  \"تېخنىكا ماھىرى سىز.\" },\n        { \"role\" :  \"user\" ,  \"content\" :  \"RAG نىڭ ئەۋزەللىكىنى قىسقا چۈشەندۈر.\" }\n    ],\n    max_tokens= 512 ,\n    temperature= 0.7 ,\n)\n\n print (response.choices[ 0 ].message.content)"
+    },
+    {
+      "type": "heading",
+      "text": "Streaming ۋە Async Requests",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئابونت كۈتۈپ قالماسلىقى ئۈچۈن token-by-token streaming"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chat UI ۋە API gateway لار ئادەتتە streaming تەلەپ قىلىدۇ. vLLM OpenAI-style SSE streaming نى قوللايدۇ — پۈتۈن جاۋاب تامام بولۇشنى كۈتمەي، ھەر token چىققاندا يوللىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "streaming.py"
+    },
+    {
+      "type": "code",
+      "text": "from  openai  import  OpenAI\n\nclient = OpenAI(base_url= \"http://localhost:8000/v1\" , api_key= \"x\" )\n\nstream = client. chat . completions . create (\n    model= \"Qwen/Qwen3-8B\" ,\n    messages=[{ \"role\" :  \"user\" ,  \"content\" :  \"Python دا RAG pipeline چۈشەندۈر\" }],\n    stream= True ,\n)\n\n for  chunk  in  stream:\n    delta = chunk.choices[ 0 ].delta.content\n     if  delta:\n         print (delta, end= \"\" , flush= True )"
+    },
+    {
+      "type": "heading",
+      "text": "Async بىلەن Concurrent Requests",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "async_batch.py"
+    },
+    {
+      "type": "code",
+      "text": "import  asyncio\n from  openai  import  AsyncOpenAI\n\nclient = AsyncOpenAI(base_url= \"http://localhost:8000/v1\" , api_key= \"x\" )\n\n async def   ask (question:  str ) ->  str :\n    resp =  await  client. chat . completions . create (\n        model= \"Qwen/Qwen3-8B\" ,\n        messages=[{ \"role\" :  \"user\" ,  \"content\" : question}],\n    )\n     return  resp.choices[ 0 ].message.content\n\n async def   main ():\n    questions = [ \"RAG نېمە؟\" ,  \"LangChain نېمە؟\" ,  \"vLLM نېمە؟\" ]\n    results =  await  asyncio. gather (*[ ask (q)  for  q  in  questions])\n     for  q, r  in   zip (questions, results):\n         print ( f\"Q:  {q} \\nA:  {r[:100]} ...\\n\" )\n\nasyncio. run ( main ())"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tip: vLLM نىڭ continuous batching ئىقتىدارى سەۋەبىدىن بىر نەچچە concurrent request يوللىغاندا server ئۇلارنى ئاپتوماتىك batch قىلىدۇ — ئابونت تەرەپتە ئالاھىدە batch logic يېزىش زۆرۈر ئەمەس."
+    },
+    {
+      "type": "heading",
+      "text": "vLLM، SGLang، Ollama ۋە TGI نىڭ پەرقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىرى «ئەڭ ياخشى» ئەمەس؛ سىزنىڭ workload قا ماس كەلگىنى ياخشى"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Runtime",
+          "قەيەردە كۈچلۈك",
+          "ماس كېلىدىغان ئىش",
+          "ھالىتى (2026-10)"
+        ],
+        [
+          "vLLM",
+          "throughput + OpenAI-compatible API",
+          "production serving, concurrent chat",
+          "ئاكتىپ (0.32.0)"
+        ],
+        [
+          "SGLang",
+          "تېز serving، structured output",
+          "agent / كۆپ قەدەملىك تەلەپلەر",
+          "ئاكتىپ (0.5.22)"
+        ],
+        [
+          "Ollama",
+          "local simplicity",
+          "developer laptop, local demos",
+          "ئاكتىپ"
+        ],
+        [
+          "TGI",
+          "HF ecosystem",
+          "كونا HF stack",
+          "maintenance mode — HF ئۆزى vLLM ۋە SGLang نى تەۋسىيە قىلىدۇ"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاددىي قائىدە: laptop ياكى offline demo ئۈچۈن Ollama. API-compatible serving ۋە concurrency ئۈچۈن vLLM ياكى SGLang. TGI ھازىر maintenance mode دا، يېڭى لايىھىدە ئىشلەتمەڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Deploy Checklist",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Production غا چىقىشتىن بۇرۇن ئەڭ لازىم بولغان ئىشلار"
+    },
+    {
+      "type": "heading",
+      "text": "مودېل load ۋاقتىنى ھېسابلا",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Container start بولغاندىن كېيىن model download/load ۋاقىتى بار. Readiness probe نى شۇنىڭغا ماسلاشتۇرۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "queue overflow نى باشقۇر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Concurrency ئاشقاندا timeout ۋە queue length limit بولسۇن. بولمىسا tail latency ناچارلىشىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "input نى كونترول قىل",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Token budget policy بولمىسا context inflation throughput نى يەپ كېتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "GPU ۋە app metrics نى بىرلەشتۈر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "nvidia-smi، request latency، token metrics ۋە error rate نى بىر داشبوردتا كۆرگىلى بولسۇن."
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ قىسقا يەكۈن",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "High-speed inference دېگەن پەقەت GPU كۈچلۈك دېگەنلىك ئەمەس. Runtime architecture، batching behavior، memory planning ۋە client pattern نىڭ ھەممىسى بىرلىكتە performance نى بەلگىلەيدۇ."
+    },
+    {
+      "type": "link",
+      "text": "vLLM رەسمىي ھۆججىتى",
+      "href": "https://docs.vllm.ai/en/latest/"
+    },
+    {
+      "type": "link",
+      "text": "vLLM — Parallelism ۋە Scaling",
+      "href": "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+    },
+    {
+      "type": "link",
+      "text": "TGI maintenance mode ئۇقتۇرۇشى (GitHub)",
+      "href": "https://github.com/huggingface/text-generation-inference"
+    },
+    {
+      "type": "link",
+      "text": "Ollama — يەرلىك LLM",
+      "href": "/articles/ollama-local-llm"
+    }
+  ],
+  "faq": [
+    {
+      "question": "vLLM نېمە؟",
+      "answer": "LLM لارنى GPU دا تېز ئىجرا قىلىدىغان ئوچۇق مەنبە inference engine. PagedAttention، continuous batching ۋە OpenAI-compatible API بىلەن كۆپ ئىشلەتكۈچىگە بىرلا ۋاقىتتا خىزمەت قىلىدۇ."
+    },
+    {
+      "question": "vLLM بىلەن Ollama نىڭ پەرقى نېمە؟",
+      "answer": "Ollama laptop ۋە يەرلىك سىناق ئۈچۈن ئاددىي؛ vLLM كۆپ تەلەپلىك production serving ئۈچۈن لايىھەلەنگەن."
+    },
+    {
+      "question": "TGI نى ئىشلىتىشكە بولامدۇ؟",
+      "answer": "TGI ھازىر maintenance mode دا. Hugging Face ئۆزى يېڭى لايىھىلەر ئۈچۈن vLLM ياكى SGLang نى تەۋسىيە قىلىدۇ."
+    }
+  ]
+}

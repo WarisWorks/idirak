@@ -1,0 +1,450 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// YOLO · R-CNN · SSD · RETINANET · DETR"
+    },
+    {
+      "type": "heading",
+      "text": "Detection Models",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "YOLO، Faster R-CNN، SSD ۋە DETR ئۇيغۇرچە سېلىشتۇرما قوللانما",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Object detection ئۇقۇمىنى بىلگەندىن كېيىن سوئال شۇ: قايسى model نى ئىشلىتىمىز؟ بۇ بەتتە YOLO ئائىلىسى (v5، v8، YOLO11، YOLO26)، Faster R-CNN، SSD، RetinaNet، DETR ۋە RT-DETR قاتارلىق مەشھۇر detection model لارنىڭ مېخانىزمى، ئارتۇقچىلىقى ۋە قايسى ئەھۋالدا قايسىسىنى تاللاش كېرەكلىكىنى سېلىشتۇردۇق. سانلار Ultralytics نىڭ رەسمىي ھۆججىتىدىن (2026-يىلى ئۆكتەبىر) ئېلىندى."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — Model Family 02 — One-stage vs Two-stage 03 — YOLO تارىخى 04 — Faster R-CNN 05 — SSD / RetinaNet 06 — DETR (Transformer) 07 — Benchmark 08 — قايسىسىنى تاللاش"
+    },
+    {
+      "type": "heading",
+      "text": "model-comparison",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "real-time، single-pass، edge-friendly"
+    },
+    {
+      "type": "paragraph",
+      "text": "two-stage، ئېنىق، ئەمما ئاستىراق"
+    },
+    {
+      "type": "paragraph",
+      "text": "focal loss، small object كۈچلۈك"
+    },
+    {
+      "type": "paragraph",
+      "text": "anchor-free، end-to-end، set prediction"
+    },
+    {
+      "type": "heading",
+      "text": "Detection Model نىڭ ئائىلىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر model نىڭ ئۆز فىلوسوفىيىسى بار"
+    },
+    {
+      "type": "paragraph",
+      "text": "Detection model لار ئاساسلىقى ئىككى يولغا بۆلۈنىدۇ: one-stage (YOLO، SSD، RetinaNet — تېز، بىر قېتىمدا) ۋە two-stage (R-CNN ئائىلىسى — ئالدى بىلەن region تەكلىپ قىلىپ، ئاندىن classify قىلىدۇ؛ ئاستىراق ئەمما ئېنىق). يېقىنقى يىللاردا transformer-based (DETR، RT-DETR) يولى ئوتتۇرىغا چىقتى؛ YOLO26 مۇ NMS سىز end-to-end چىقىرىشنى قوللايدۇ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Model",
+          "تۇرى",
+          "چىقىش يىلى",
+          "ئاساسلىق ئالاھىدىلىك"
+        ],
+        [
+          "YOLO (v1 → YOLO26)",
+          "One-stage",
+          "2016 — ھازىر",
+          "Real-time، single forward pass"
+        ],
+        [
+          "SSD",
+          "One-stage",
+          "2016",
+          "Multi-scale feature map"
+        ],
+        [
+          "Faster R-CNN",
+          "Two-stage",
+          "2015",
+          "Region Proposal Network"
+        ],
+        [
+          "RetinaNet",
+          "One-stage",
+          "2017",
+          "Focal loss، class imbalance چارىسى"
+        ],
+        [
+          "DETR",
+          "Transformer",
+          "2020",
+          "Anchor-free، set prediction"
+        ],
+        [
+          "RT-DETR",
+          "Transformer (real-time)",
+          "2023",
+          "NMS سىز، real-time"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "One-stage vs Two-stage",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Region proposal بار-يوقلۇقى ئاساسلىق پەرق"
+    },
+    {
+      "type": "heading",
+      "text": "One-stage",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Two-stage",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Transformer-based",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "YOLO نىڭ تەرەققىيات تارىخى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "v1 دىن YOLO26 غىچە — نېمە ئۆزگەرگەن؟"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "نەشرى",
+          "يىلى",
+          "مۇھىم يېڭىلىق",
+          "COCO mAP (رەسمىي)"
+        ],
+        [
+          "YOLOv1",
+          "2016",
+          "Grid-based single-shot ئۈلگۈ",
+          "63.4 (PASCAL VOC، COCO ئەمەس)"
+        ],
+        [
+          "YOLOv3",
+          "2018",
+          "Multi-scale prediction، Darknet-53",
+          "57.9 (mAP@.5)"
+        ],
+        [
+          "YOLOv5",
+          "2020",
+          "PyTorch-native، ئاسان training/export",
+          "50.7 (v5x، mAP@.5:.95)"
+        ],
+        [
+          "YOLOv8",
+          "2023",
+          "Anchor-free head، C2f backbone",
+          "37.3 (n) — 53.9 (x)"
+        ],
+        [
+          "YOLO11",
+          "2024-يىلى سېنتەبىر",
+          "يېنىكلەشتۈرۈلگەن backbone، كۆپ ۋەزىپە",
+          "39.5 (n) — 54.7 (x)"
+        ],
+        [
+          "YOLO26",
+          "2026-يىلى يانۋار",
+          "NMS سىز end-to-end، edge ئۈچۈن ئەلالاشتۇرۇلغان، 7 ۋەزىپە",
+          "40.9 (n) — 57.5 (x)"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "yolo_infer.py"
+    },
+    {
+      "type": "code",
+      "text": "from  ultralytics  import  YOLO\n\nmodel =  YOLO ( \"yolo26n.pt\" )\nresults = model. predict ( \"street.jpg\" , conf= 0.25 , iou= 0.45 )\n\n for  box  in  results[ 0 ].boxes:\n     print (box.xyxy, box.conf, box.cls)"
+    },
+    {
+      "type": "paragraph",
+      "text": "YOLO نىڭ ئاتى — \"You Only Look Once\" — رەسىمنى بىرلا قېتىم CNN دىن ئۆتكۈزۈپ، ھەممە box+class نى بىراقلا چىقىرىدىغان ئىدىيىدىن كەلگەن. شۇ سەبەبتىن real-time detection ئۈچۈن ئەڭ كۆپ تاللىنىدىغان model ئائىلىسى. Ultralytics 2026-يىلى ئۆكتەبىردە يېڭى لايىھىلەر ئۈچۈن YOLO26 نى، مۇقىم ئالتەرناتىپ سۈپىتىدە YOLO11 نى تەۋسىيە قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Faster R-CNN قانداق ئىشلەيدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئېنىقلىقنى ئالدىغا قويغان two-stage ئۇسۇل"
+    },
+    {
+      "type": "heading",
+      "text": "Region Proposal Network",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Feature map ئۈستىدە \"ئوبيېكت بار بولۇشى مۇمكىن\" بولغان region candidate لارنى تەكلىپ قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Region of Interest",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر region candidate نى تەڭشىمە ئۆلچەمدىكى feature گە ئايلاندۇرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئاخىرقى box + class",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Region لار ئۈچۈن ئاخىرقى class label ۋە box refine قىلىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Faster R-CNN كۆپىنچە research benchmark ۋە ئېنىقلىق ئالدى سىستېمىلاردا، مەسىلەن medical imaging دا، تېخىمۇ كۆپ ئىشلىتىلىدۇ — چۈنكى ئىككى باسقۇچلۇق refine جەريانى mAP نى يۇقىرى قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "SSD ۋە RetinaNet",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "YOLO دىن باشقا one-stage تاللانما"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Model",
+          "ئاساسلىق ئىدىيە",
+          "كۈچلۈك تەرىپى",
+          "كەمچىلىكى"
+        ],
+        [
+          "SSD",
+          "كۆپ ئۆلچەملىك feature map دىن بىۋاسىتە box چىقىرىدۇ",
+          "VGG backbone بىلەن تېز",
+          "كىچىك ئوبيېكتتا ئاجىز"
+        ],
+        [
+          "RetinaNet",
+          "Focal loss ئارقىلىق easy/hard sample بالانسى",
+          "small object كۈچلۈك",
+          "YOLO غا قارىغاندا ئاستىراق"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Focal Loss — RetinaNet نىڭ ئاچقۇچلۇق ئىخىتىراسى. كۆپ background sample (easy negative) لوس قىممىتىنى بېسىپ قويۇپ، model نى hard sample (كىچىك/قاتلاشقان ئوبيېكت) غا ئىنتايىن دىققەت قىلدۇرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "DETR — Transformer Detection",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Anchor ۋە NMS سىز يېڭى يول"
+    },
+    {
+      "type": "paragraph",
+      "text": "DETR (Detection Transformer) — CNN backbone + transformer encoder-decoder ئارقىلىق رەسىمدىكى ئوبيېكتلارنى بىۋاسىتە \"set\" سۈپىتىدە پەرەز قىلىدۇ. Anchor box، NMS قاتارلىق قول بىلەن تەڭشەلگەن heuristic لاردىن قۇتۇلدۇرىدۇ. ئەسلى DETR نىڭ training ى ئۇزۇن؛ RT-DETR ئۇنى real-time تېزلىككە يەتكۈزدى."
+    },
+    {
+      "type": "heading",
+      "text": "Traditional (YOLO/SSD)",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "DETR",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Benchmark سېلىشتۇرمىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "رەسمىي سانلار (COCO val، 640px). Speed = NVIDIA T4 + TensorRT، Ultralytics ھۆججىتىدىن"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Model",
+          "mAP@.5:.95",
+          "T4 TensorRT (ms)",
+          "ئەڭ ماس ئورۇن"
+        ],
+        [
+          "YOLO26n",
+          "40.9",
+          "1.7",
+          "edge / mobile"
+        ],
+        [
+          "YOLO26x",
+          "57.5",
+          "11.8",
+          "ئەڭ يۇقىرى ئېنىقلىق"
+        ],
+        [
+          "YOLO11n",
+          "39.5",
+          "1.5",
+          "مۇقىم production"
+        ],
+        [
+          "YOLOv8x",
+          "53.9",
+          "3.53",
+          "كونا لايىھىلەر"
+        ],
+        [
+          "Faster R-CNN (R50-FPN)",
+          "40.2",
+          "—",
+          "تەتقىقات / ئاساسىي سېلىشتۇرما"
+        ],
+        [
+          "RetinaNet (R50-FPN)",
+          "38.7",
+          "—",
+          "تەتقىقات"
+        ],
+        [
+          "DETR (R50)",
+          "42.0",
+          "—",
+          "تەتقىقات / global context"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Faster R-CNN ۋە RetinaNet سانلىرى Detectron2 model zoo دىن، DETR سانى ئەسلى ماقالىدىن؛ ئۇلارنىڭ تېزلىكى ئوخشاش شارائىتتا ئۆلچەنمىگەچكە يېزىلمىدى. سانلار dataset، resolution ۋە hardware گە قاراپ ئۆزگىرىدۇ — ئۆزىڭىزنىڭ use case ىڭىزدا چوقۇم benchmark قىلىپ كۆرۈڭ."
+    },
+    {
+      "type": "heading",
+      "text": "قايسى مودېلنى تاللاش كېرەك؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Use case ئاساسلىق، \"ئەڭ ياخشى model\" دېگەن يوق"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئېھتىياج",
+          "تەۋسىيە",
+          "سەبەب"
+        ],
+        [
+          "Real-time video / edge device",
+          "YOLO26 (n/s)",
+          "تېز، يېنىك، NMS سىز export"
+        ],
+        [
+          "ئەڭ يۇقىرى ئېنىقلىق",
+          "YOLO26 (l/x) ياكى RT-DETR",
+          "COCO دا 55–57.5 mAP"
+        ],
+        [
+          "كىچىك ئوبيېكت كۆپ (drone، aerial)",
+          "YOLO26 / RetinaNet + يۇقىرى resolution",
+          "كىچىك ئوبيېكت ئۈچۈن ئەلالاشتۇرۇلغان loss"
+        ],
+        [
+          "Research / complex scene understanding",
+          "DETR ۋە ۋارىيانتلىرى",
+          "global context، end-to-end"
+        ],
+        [
+          "مۇقىم production، كۆپ ۋەزىپە",
+          "YOLO11",
+          "پىشقان، ھەر ۋەزىپىگە pretrained checkpoint"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ قىسقا يەكۈن",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Real-time ۋە يېڭى لايىھە بولسا YOLO26، مۇقىملىق مۇھىم بولسا YOLO11، transformer ئۇسۇلىنى سىنىماقچى بولسىڭىز RT-DETR / DETR. Faster R-CNN ۋە RetinaNet تەتقىقات ۋە ئۆگىنىش ئۈچۈن يەنىلا مۇھىم ئاساس."
+    },
+    {
+      "type": "link",
+      "text": "Ultralytics YOLO26 (رەسمىي ھۆججەت)",
+      "href": "https://docs.ultralytics.com/models/yolo26/"
+    },
+    {
+      "type": "link",
+      "text": "Ultralytics مودېللار تىزىملىكى",
+      "href": "https://docs.ultralytics.com/models/"
+    },
+    {
+      "type": "link",
+      "text": "Object Detection ئاساسلىرى",
+      "href": "/articles/object-detection"
+    }
+  ],
+  "faq": [
+    {
+      "question": "2026-يىلى قايسى YOLO نى ئىشلىتىش كېرەك؟",
+      "answer": "Ultralytics يېڭى لايىھىلەر ئۈچۈن YOLO26 نى (2026-يىلى يانۋار) تەۋسىيە قىلىدۇ؛ مۇقىم ئالتەرناتىپ YOLO11. COCO دا YOLO26n 40.9، YOLO26x 57.5 mAP غا ئېرىشىدۇ."
+    },
+    {
+      "question": "YOLO11 بىلەن YOLOv11 نىڭ پەرقى بارمۇ؟",
+      "answer": "ياق، ئوخشاش مودېل. Ultralytics نىڭ رەسمىي ئاتى YOLO11 (\"v\" ھەرپى يوق)، 2024-يىلى سېنتەبىردە چىققان."
+    },
+    {
+      "question": "Faster R-CNN ھازىرمۇ ئىشلىتىلەمدۇ؟",
+      "answer": "تەتقىقات ۋە ئۆگىنىشتە ئاساسىي سېلىشتۇرما سۈپىتىدە ئىشلىتىلىدۇ. Detectron2 دىكى R50-FPN نۇسخىسى COCO دا 40.2 AP؛ يېڭى YOLO ۋە RT-DETR مودېللىرى ھەم تېز ھەم ئېنىقراق."
+    }
+  ]
+}

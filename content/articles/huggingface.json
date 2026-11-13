@@ -1,0 +1,515 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "🤗"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI نىڭ GitHub سۇپىسى"
+    },
+    {
+      "type": "heading",
+      "text": "Hugging Face — ئۇيغۇرچە قوللانما",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئوچۇق كودلۇق AI مودېل، سانلىق مەلۇمات توپلىمى ۋە ML قوراللىرىنىڭ دۇنيادىكى ئەڭ چوڭ سۇپىسى"
+    },
+    {
+      "type": "paragraph",
+      "text": "3M+"
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.1M+"
+    },
+    {
+      "type": "paragraph",
+      "text": "سانلىق مەلۇمات توپلىمى"
+    },
+    {
+      "type": "paragraph",
+      "text": "2016"
+    },
+    {
+      "type": "paragraph",
+      "text": "قۇرۇلغان يىل"
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24 (سانلار شۇ كۈنى huggingface.co دىن ئېلىندى)."
+    },
+    {
+      "type": "heading",
+      "text": "Hugging Face دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئوچۇق كودلۇق AI سۇپىسى — كىچىك ستارتاپتىن چوڭ كارخانىغىچە ئىشلىتىدۇ"
+    },
+    {
+      "type": "paragraph",
+      "text": "🏠"
+    },
+    {
+      "type": "heading",
+      "text": "AI نىڭ GitHub ئامبىرى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face — AI مودېللىرى، سانلىق مەلۇمات توپلاملىرى ۋە دېمو ئەپلىرى (Spaces) ساقلىنىدىغان ۋە ئورتاقلىشىلىدىغان ئوچۇق سۇپا. GitHub كود ئۈچۈن قانداق خىزمەت قىلسا، Hugging Face AI مودېللىرى ئۈچۈن شۇنداق خىزمەت قىلىدۇ. شىركەت 2016-يىلى نيۇ-يوركتا قۇرۇلغان."
+    },
+    {
+      "type": "paragraph",
+      "text": "🚀"
+    },
+    {
+      "type": "heading",
+      "text": "Transformers كۇتۇپخانىسى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face نىڭ transformers كۇتۇپخانىسى ئوچۇق مودېللارنى يۈكلەش ۋە ئىشلىتىشنىڭ ئۆلچىمى. 2026-يىلى 26-يانۋار چىققان v5 دىن باشلاپ پەقەت PyTorch نى قوللايدۇ (TensorFlow ۋە JAX قوللىشى ئېلىپ تاشلاندى). 2025-يىلى دېكابىردىكى رەسمىي بلوگقا كۆرە، ئۇ كۈنىگە 3 مىليون قېتىمدىن ئارتۇق ئورنىتىلىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "💰"
+    },
+    {
+      "type": "heading",
+      "text": "باھا مودېلى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاساسىي ئىشلىتىش ھەقسىز. PRO ھېساباتى ئايلىق $9 (ھەر ئايدا $2 لىق inference ئىناۋىتى، ZeroGPU چېكى 8 ھەسسە). Team ھەر ئىشلەتكۈچى ئايلىق $20، Enterprise ھەر ئىشلەتكۈچى ئايلىق $50. Spaces نىڭ CPU Basic ۋە ZeroGPU سى ھەقسىز، ئايرىم GPU سائەت بويىچە ھېسابلىنىدۇ (مەسىلەن NVIDIA T4 small سائىتى $0.40)."
+    },
+    {
+      "type": "paragraph",
+      "text": "🌍"
+    },
+    {
+      "type": "heading",
+      "text": "جامائەت كۈچى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Google، Meta، Microsoft، Mistral، DeepSeek ۋە Qwen قاتارلىق شىركەتلەر ئوچۇق مودېللىرىنى Hugging Face تا ئېلان قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Spaces — ئەپ يايدۇرۇش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Gradio ياكى Docker ئارقىلىق ML ئېپىنى بىر نەچچە مىنۇتتا تورغا چىقىرالايسىز. CPU Basic ۋە ZeroGPU ھەقسىز، ئايرىم GPU ئىجارىسى ھەقلىق."
+    },
+    {
+      "type": "paragraph",
+      "text": "🔬"
+    },
+    {
+      "type": "heading",
+      "text": "تەتقىقات ئوچۇقلۇقى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Papers بېتى arXiv ماقالىلىرىنى مۇناسىۋەتلىك مودېل، سانلىق مەلۇمات ۋە دېمولار بىلەن باغلايدۇ. نۇرغۇن تەتقىقات گۇرۇپپىلىرى مودېل ۋە كودىنى Hub تا ئېلان قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسلىق كۇتۇپخانىلار — Core Libraries",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Python ئارقىلىق ئىشلىتىلىدىغان رەسمىي Hugging Face كۇتۇپخانىلىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "12 كۇتۇپخانا"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "كۇتۇپخانا ئىسمى",
+          "ئۇيغۇرچە ئىسمى",
+          "تەپسىلاتى",
+          "تۈرى"
+        ],
+        [
+          "🤗 transformers",
+          "ئۆزگەرتكۈچلەر",
+          "تېكىست، رەسىم، ئاۋاز ۋە كۆپ ھالەتلىك مودېللارنىڭ ئاساسىي كۇتۇپخانىسى. v5 (2026-يىلى 26-يانۋار) دىن باشلاپ پەقەت PyTorch نى قوللايدۇ.",
+          "ئەڭ مەشھۇر"
+        ],
+        [
+          "🤗 datasets",
+          "سانلىق مەلۇمات توپلىمى",
+          "Hub دىكى سانلىق مەلۇمات توپلىمىنى بىر قۇر كود بىلەن چۈشۈرۈش ۋە بىر تەرەپ قىلىش. Apache Arrow ئاساسىدا.",
+          "ئەڭ مەشھۇر"
+        ],
+        [
+          "🤗 diffusers",
+          "تارقىلىش (diffusion) مودېللىرى",
+          "Stable Diffusion، FLUX قاتارلىق رەسىم ۋە سىن ھاسىل قىلىش مودېللىرى ئۈچۈن.",
+          "ئەڭ مەشھۇر"
+        ],
+        [
+          "🤗 tokenizers",
+          "تىلغا پارچىلىغۇچ",
+          "Rust تا يېزىلغان، يۇقىرى ئىقتىدارلىق tokenizer. BPE، WordPiece، SentencePiece قاتارلىق ئۇسۇللار.",
+          "مەشھۇر"
+        ],
+        [
+          "🤗 accelerate",
+          "تەربىيە تېزلەتكۈچى",
+          "بىر GPU، كۆپ GPU ۋە TPU دا تەربىيىلەشنى ئاز ئۆزگەرتىش بىلەن ئىجرا قىلىش.",
+          "مەشھۇر"
+        ],
+        [
+          "🤗 PEFT",
+          "ئازسانلىق تەربىيە",
+          "LoRA، QLoRA، Prefix Tuning قاتارلىق كىچىك مىقداردا تەربىيىلەش ئۇسۇللىرى. LLM fine-tuning ئۈچۈن.",
+          "مەشھۇر"
+        ],
+        [
+          "🤗 TRL",
+          "LLM نى كېيىنكى تەربىيىلەش",
+          "SFT، DPO، GRPO، PPO قاتارلىق ئۇسۇللار بىلەن LLM نى fine-tune قىلىش ۋە ئىنسان ياقتۇرۇشىغا ماسلاشتۇرۇش.",
+          "مەشھۇر"
+        ],
+        [
+          "🤗 evaluate",
+          "مودېل باھالاش",
+          "BLEU، ROUGE، Accuracy، F1 قاتارلىق باھالاش ئۆلچەملىرى.",
+          "ئاددىي"
+        ],
+        [
+          "🤗 hub (huggingface_hub)",
+          "ئامبار API كۇتۇپخانىسى",
+          "Hugging Face Hub تا مودېل يوللاش، چۈشۈرۈش ۋە باشقۇرۇش ئۈچۈن رەسمىي Python API.",
+          "مەشھۇر"
+        ],
+        [
+          "🤗 safetensors",
+          "بىخەتەر تەنسور",
+          "مودېل ئېغىرلىقىنى pickle غا قارىغاندا بىخەتەر ۋە تېز ساقلاش فورماتى؛ ھازىر Hub تىكى ئۆلچەملىك فورمات.",
+          "مەشھۇر"
+        ],
+        [
+          "🤗 Gradio",
+          "AI ئەپ قۇرغۇچى",
+          "ئاددىي Python كودى بىلەن ML مودېلى ئۈچۈن تور كۆرۈنمە يۈزى قۇرۇش. Spaces بىلەن تولۇق بىرلەشكەن.",
+          "ئەڭ مەشھۇر"
+        ],
+        [
+          "🤗 optimum",
+          "مودېل ئەلالاشتۇرۇش",
+          "ONNX، OpenVINO، TensorRT ئارقىلىق مودېلنى تېزلىتىش ۋە كىچىكلىتىش.",
+          "كارخانا"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Pipeline — بىر قۇر كود بىلەن AI ۋەزىپىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "transformers.pipeline() ئارقىلىق تېكىست ھاسىل قىلىش، تەرجىمە، خۇلاسە، ھېسسىيات تەھلىلى، رەسىم تونۇش، ئاۋازنى تېكىستكە ئايلاندۇرۇش قاتارلىق ۋەزىپىلەرنى بىر نەچچە قۇر كود بىلەن ئىجرا قىلالايسىز."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "pipeline_example.py"
+    },
+    {
+      "type": "code",
+      "text": "# pip install transformers torch\nfrom transformers import pipeline\n\n# تېكىست ھاسىل قىلىش (كىچىك ئوچۇق مودېل)\ngenerator = pipeline(\"text-generation\", model=\"Qwen/Qwen3-0.6B\")\nprint(generator(\"Hugging Face is\", max_new_tokens=40)[0][\"generated_text\"])\n\n# ئاۋازنى تېكىستكە ئايلاندۇرۇش\nasr = pipeline(\"automatic-speech-recognition\", model=\"openai/whisper-large-v3\")\nprint(asr(\"audio.mp3\")[\"text\"])"
+    },
+    {
+      "type": "heading",
+      "text": "Hub تىكى مەشھۇر ئوچۇق مودېللار (2026-يىلى ئۆكتەبىر)",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل (Hub ئادرېسى)",
+          "شىركەت",
+          "ئىزاھات"
+        ],
+        [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "DeepSeek",
+          "1.6T / 49B ئاكتىپ، 1M context، MIT"
+        ],
+        [
+          "Qwen/Qwen3.8-27B",
+          "Alibaba Qwen",
+          "27B، Apache 2.0"
+        ],
+        [
+          "meta-models/Muse-Spark-Open-816B-A42B",
+          "Meta",
+          "816B / 42B ئاكتىپ، كۆپ ھالەتلىك، 1M context"
+        ],
+        [
+          "meta-models/Muse-Glimmer-30B",
+          "Meta",
+          "30B، Apache 2.0، ئادەتتىكى كومپيۇتېرغا ماس"
+        ],
+        [
+          "mistralai/Mistral-Small-4-119B-2603",
+          "Mistral",
+          "119B، Apache 2.0"
+        ],
+        [
+          "openai/whisper-large-v3",
+          "OpenAI",
+          "ئاۋازنى تېكىستكە ئايلاندۇرۇش، كۆپ تىللىق"
+        ],
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          "Sentence Transformers",
+          "جۈملە embedding؛ RAG ئۈچۈن كۆپ ئىشلىتىلىدۇ"
+        ],
+        [
+          "google-bert/bert-base-uncased",
+          "Google",
+          "2018-يىلدىكى تارىخىي BERT مودېلى"
+        ]
+      ]
+    },
+    {
+      "type": "link",
+      "text": "ئوچۇق مەنبەلىك LLM لار ھەققىدە تەپسىلىي",
+      "href": "/articles/open-source-llms"
+    },
+    {
+      "type": "heading",
+      "text": "سۇپا ئىقتىدارلىرى — Platform Features",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Hub ۋە سۇپا مۇلازىمەتلىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "14 مۇلازىمەت"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت ئىسمى",
+          "ئۇيغۇرچە ئىسمى",
+          "تەپسىلاتى",
+          "تۈرى"
+        ],
+        [
+          "🤗 Hub (Model Hub)",
+          "مودېل ئامبىرى",
+          "3 مىليوندىن ئارتۇق مودېلنى ئاممىۋى ياكى خۇسۇسىي ساقلاش ۋە ئورتاقلىشىش.",
+          "ھەقسىز"
+        ],
+        [
+          "🌌 Spaces",
+          "ئەپ يايدۇرۇش سۇپىسى",
+          "Gradio ياكى Docker ئارقىلىق ML ئېپىنى بىر نەچچە مىنۇتتا تورغا چىقىرىش. CPU Basic ھەقسىز.",
+          "ھەقسىز/تۆلەملىك"
+        ],
+        [
+          "📊 Datasets Hub",
+          "سانلىق مەلۇمات ئامبىرى",
+          "1.1 مىليوندىن ئارتۇق سانلىق مەلۇمات توپلىمى؛ Dataset Viewer بىلەن تور بەتتىلا كۆرگىلى بولىدۇ.",
+          "ھەقسىز"
+        ],
+        [
+          "⚡ Inference Providers",
+          "مودېل ئىجرا API سى",
+          "بىر API ۋە بىر ئاچقۇچ بىلەن نۇرغۇن ھەمكارلاشقۇچى شىركەتلەرنىڭ مۇلازىمېتىرىدا مودېل چاقىرىش. PRO دا ھەر ئايدا $2 لىق ھەقسىز ئىناۋەت بار.",
+          "ئىشلەتكەنچە تۆلەش"
+        ],
+        [
+          "🔒 Inference Endpoints",
+          "خۇسۇسىي API مۇلازىمىتى",
+          "ئۆز مودېلىڭىزنى ئايرىم، ئاپتوماتىك كېڭىيىدىغان مۇلازىمېتىردا يايدۇرۇش. سائىتى $0.033 دىن باشلىنىدۇ؛ AWS، Azure، GCP.",
+          "تۆلەملىك"
+        ],
+        [
+          "🏢 Organizations",
+          "تەشكىلات ھېساباتى",
+          "گۇرۇپپا بولۇپ مودېل، Spaces ۋە سانلىق مەلۇماتلارنى باشقۇرۇش. Google، Meta، Microsoft قاتارلىقلار ئىشلىتىدۇ.",
+          "ھەقسىز"
+        ],
+        [
+          "🔐 Team / Enterprise",
+          "كارخانا ھېساباتى",
+          "SSO، ئاۋدىت خاتىرىسى، ئىلغار بىخەتەرلىك ۋە ئىجازەت باشقۇرۇش.",
+          "تۆلەملىك"
+        ],
+        [
+          "🖥️ AutoTrain",
+          "ئاپتوماتىك تەربىيە",
+          "ئەمدى ئاسراپ-يېڭىلانمايدۇ (no longer maintained). Hugging Face ئورنىغا TRL، Axolotl ياكى transformers.Trainer نى تەۋسىيە قىلىدۇ.",
+          "توختىغان"
+        ],
+        [
+          "📈 Model Cards",
+          "مودېل ئۇچۇر بېتى",
+          "مودېلنىڭ مەقسىتى، ئىشلىتىلىشى، تەربىيە ئۇچۇرى، چەكلىمىسى ۋە ئىجازەتنامىسى يېزىلىدىغان بەت.",
+          "ھەقسىز"
+        ],
+        [
+          "🏅 Leaderboards",
+          "مودېل رەت تاختىسى",
+          "Spaces تىكى ھەر خىل ئۆلچەم (benchmark) بويىچە مودېللارنى سېلىشتۇرىدىغان رەت تاختىلىرى.",
+          "ھەقسىز"
+        ],
+        [
+          "🔬 Papers",
+          "تەتقىقات ماقالىلىرى",
+          "arXiv ماقالىلىرىنى مۇناسىۋەتلىك مودېل، سانلىق مەلۇمات ۋە Spaces بىلەن باغلايدىغان بەت (Daily Papers).",
+          "ھەقسىز"
+        ],
+        [
+          "🎓 Hugging Face Learn",
+          "ھەقسىز كۇرسلار",
+          "LLM، agent، diffusion قاتارلىق تېمىلاردا ھەقسىز كۇرسلار.",
+          "ھەقسىز"
+        ],
+        [
+          "💬 Discussions",
+          "مۇزاكىرە",
+          "ھەر مودېل ياكى سانلىق مەلۇمات بېتىدە سوئال سوراش ۋە Pull Request ئېچىش.",
+          "ھەقسىز"
+        ],
+        [
+          "🔗 ZeroGPU",
+          "ھەقسىز GPU",
+          "Spaces ئۈچۈن ئورتاق GPU (NVIDIA RTX Pro 6000 Blackwell، 96GB غىچە). ھەقسىز؛ PRO ئابونتلىرىنىڭ چېكى 8 ھەسسە.",
+          "ھەقسىز"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "كارخانا مۇلازىمەتلىرى — Enterprise",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AWS، Azure، GCP بىلەن بىرلەشتۈرۈلگەن كارخانا دەرىجىلىك مۇلازىمەتلەر"
+    },
+    {
+      "type": "paragraph",
+      "text": "6 مۇلازىمەت"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت ئىسمى",
+          "ئۇيغۇرچە ئىسمى",
+          "تەپسىلاتى",
+          "تۈرى"
+        ],
+        [
+          "Amazon SageMaker AI + HF",
+          "AWS بىرلەشمىسى",
+          "Hugging Face مودېللىرىنى SageMaker AI دا تەربىيىلەش ۋە يايدۇرۇش.",
+          "AWS"
+        ],
+        [
+          "Microsoft Foundry + HF",
+          "Azure بىرلەشمىسى",
+          "Hugging Face مودېللىرىنى Microsoft Foundry دا ئىشلىتىش ۋە يايدۇرۇش.",
+          "Azure"
+        ],
+        [
+          "Google Cloud + HF",
+          "GCP بىرلەشمىسى",
+          "Vertex AI Model Garden دا Hugging Face مودېللىرىنى يايدۇرۇش.",
+          "GCP"
+        ],
+        [
+          "Enterprise Hub",
+          "كارخانا Hub ى",
+          "SSO، SCIM، ئاۋدىت خاتىرىسى ۋە ئىلغار ئىجازەت باشقۇرۇش بار كارخانا پىلانى (ھەر ئىشلەتكۈچى ئايلىق $50).",
+          "كارخانا"
+        ],
+        [
+          "Inference Endpoints (Dedicated)",
+          "خۇسۇسىي API مۇلازىمىتى",
+          "ئۆز مودېلىڭىزنى ئايرىم GPU دا يايدۇرۇش. AWS/Azure/GCP رايونىنى تاللىيالايسىز.",
+          "كارخانا"
+        ],
+        [
+          "Expert Support",
+          "مۇتەخەسسىس ياردىمى",
+          "Hugging Face مۇتەخەسسىسلىرىدىن بىۋاسىتە تېخنىكىلىق ياردەم.",
+          "كارخانا"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "قىسقىچە تارىخ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2016 — Clément Delangue، Julien Chaumond ۋە Thomas Wolf نيۇ-يوركتا Hugging Face نى قۇردى؛ دەسلەپتە ياشلار ئۈچۈن chatbot ئەپ ئىدى. كېيىن transformers كۇتۇپخانىسى بىلەن ئوچۇق AI نىڭ مەركىزىگە ئايلاندى. 2026-يىلى 26-يانۋار transformers v5 چىقتى."
+    },
+    {
+      "type": "link",
+      "text": "Hugging Face — پىلان ۋە باھالار",
+      "href": "https://huggingface.co/pricing"
+    },
+    {
+      "type": "link",
+      "text": "Transformers v5 ئېلانى",
+      "href": "https://huggingface.co/blog/transformers-v5"
+    },
+    {
+      "type": "link",
+      "text": "Inference Providers ھۆججىتى",
+      "href": "https://huggingface.co/docs/inference-providers/index"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hugging Face ھەقسىزمۇ؟",
+      "answer": "ئاساسىي ئىشلىتىش ھەقسىز. PRO ئايلىق $9، Team ھەر ئىشلەتكۈچى ئايلىق $20، Enterprise ھەر ئىشلەتكۈچى ئايلىق $50. Spaces نىڭ CPU Basic ۋە ZeroGPU سى ھەقسىز."
+    },
+    {
+      "question": "transformers v5 دا نېمە ئۆزگەردى؟",
+      "answer": "2026-يىلى 26-يانۋار چىققان transformers v5 پەقەت PyTorch نى قوللايدۇ؛ TensorFlow ۋە JAX قوللىشى ئېلىپ تاشلاندى."
+    },
+    {
+      "question": "AutoTrain تېخى ئىشلىتىشكە بولامدۇ؟",
+      "answer": "AutoTrain ئەمدى ئاسراپ-يېڭىلانمايدۇ. Hugging Face ئورنىغا TRL، Axolotl ياكى transformers.Trainer نى تەۋسىيە قىلىدۇ."
+    }
+  ]
+}

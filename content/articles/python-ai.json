@@ -1,0 +1,375 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "🔢 NumPy"
+    },
+    {
+      "type": "paragraph",
+      "text": "🐼 Pandas"
+    },
+    {
+      "type": "paragraph",
+      "text": "📊 Matplotlib"
+    },
+    {
+      "type": "paragraph",
+      "text": "⚙️ Scikit-learn"
+    },
+    {
+      "type": "paragraph",
+      "text": "🔥 PyTorch"
+    },
+    {
+      "type": "paragraph",
+      "text": "🌊 TensorFlow"
+    },
+    {
+      "type": "paragraph",
+      "text": "// PYTHON AI STACK · UYGHUR EDITION"
+    },
+    {
+      "type": "heading",
+      "text": "Python AI كودلاش",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "NumPy · Pandas · Matplotlib · Scikit-learn · PyTorch · TensorFlow",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI ۋە ماشىنا ئۆگىنىشنىڭ ئاساسى بولغان Python كۇتۇپخانىلىرىنىڭ كود مىسالى ۋە ئىشلىتىش ئۇسۇللىرى — ئۇيغۇرچە چۈشەندۈرمە بىلەن. كودلار 2026-يىلى ئۆكتەبىردىكى نەشرلەر (NumPy 2.5، pandas 3.1، scikit-learn 1.9، PyTorch 2.14، TensorFlow 2.21، Keras 3) ئۈچۈن يېڭىلاندى."
+    },
+    {
+      "type": "paragraph",
+      "text": "🔢 01 — NumPy 🐼 02 — Pandas 📊 03 — Matplotlib / Seaborn ⚙️ 04 — Scikit-learn 🔥 05 — PyTorch 🌊 06 — TensorFlow / Keras 🔬 07 — ML Pipeline 💡 08 — ئەمەلىي مىسال"
+    },
+    {
+      "type": "heading",
+      "text": "NumPy — سانلىق ھېسابلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Python AI دۇنياسىنىڭ ئاساسى. ۋېكتور، ماترىتسا ۋە كۆپ ئۆلچەملىك سانلىق ئامباللارنى يۇقىرى تېزلىكتە باشقۇرۇش"
+    },
+    {
+      "type": "paragraph",
+      "text": "NumPy (Numerical Python) — Python AI / ML نىڭ ئاساسى. يادروسى C تىلىدا يېزىلغان، يۇقىرى تېزلىكلىك سانلىق ئامبال (ndarray) كۇتۇپخانىسى. pandas، scikit-learn قاتارلىقلار NumPy ئۈستىگە قۇرۇلغان، PyTorch ۋە TensorFlow مۇ NumPy ئامباللىرى بىلەن بىۋاسىتە ئالماشتۇرالايدۇ. ۋېكتورلاشقان مەشغۇلاتلار ئاددىي Python تىزىملىكىدىكى سىكلدىن كۆپ ھەسسە تېز."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "numpy_basics.py"
+    },
+    {
+      "type": "code",
+      "text": "import numpy as np\n\n# ══ 1. ndarray قۇرۇش ══════════════════════════════════\na = np.array([1, 2, 3, 4, 5])   # 1D ئامبال\nb = np.array([[1, 2, 3], [4, 5, 6]])   # 2D ماترىتسا\nc = np.zeros((3, 4))   # 3×4 نۆل ماترىتسا\nd = np.ones((2, 3))   # 2×3 بىرلىك ماترىتسا\ne = np.eye(4)   # 4×4 كىملىك ماترىتسا\nf = np.random.randn(3, 4)   # نورمال تاساددۇپىي\ng = np.arange(0, 10, 0.5)   # 0 دىن 10 غا 0.5 قەدەم\nh = np.linspace(0, 1, 100)   # 0-1 ئارىسىدا 100 نومۇر\n\n# ══ 2. شەكىل ۋە تۈر ══════════════════════════════════\nprint(b.shape)   # (2, 3)\nprint(b.dtype)   # int64\nprint(b.ndim)   # 2\nprint(b.size)   # 6 (ئومۇمىي ئېلېمېنت)\n\nb_f = b.astype(np.float32)   # تۈر ئالماشتۇرۇش\nb_r = b.reshape(3, 2)   # شەكىل ئۆزگەرتىش\nb_t = b.T   # ئالماشتۇرۇش (transpose)\nb_f2 = b.flatten()   # 1D غا تارىلىش\n\n# ══ 3. سانلىق مەلۇمات ئېلىش (Indexing / Slicing) ═════\nx = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]])\nprint(x[1, 2])   # 60  — 2-قۇر، 3-ئىستون\nprint(x[0, :])   # [10 20 30] — 1-قۇر\nprint(x[:, 1])   # [20 50 80] — 2-ئىستون\nprint(x[0:2, 1:])   # [[20 30][50 60]]\nprint(x[x > 50])   # [60 70 80 90] — شەرت ئاساسلىق\n\n# ══ 4. ماتېماتىك مەشغۇلاتلار ════════════════════════\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\n\na + b   # [5 7 9]  — ئېلېمېنت ئاساسلىق\na * b   # [4 10 18]\na ** 2   # [1 4 9]\nnp.dot(a, b)   # 32  — نوقتا كۆپەيتىش\nnp.cross(a, b)   # چاتىشما كۆپەيتىش\n\n# ماترىتسا كۆپەيتىش\nA = np.random.rand(3, 4)\nB = np.random.rand(4, 2)\nC = np.matmul(A, B)   # ياكى A @ B → (3,2)\n\n# ══ 5. ستاتىستىكا ════════════════════════════════════\ndata = np.random.randn(1000)\nprint(data.mean())   # ئوتتۇرا\nprint(data.std())   # ئۆلچەملىك بۇرۇش\nprint(data.min(), data.max())\nprint(np.percentile(data, [25, 50, 75]))   # كۋارتىل\nprint(np.corrcoef(data[:500], data[500:]))   # مۇناسىبەت\n\n# ══ 6. Broadcasting ══════════════════════════════════\nmatrix = np.ones((3, 4))\nrow = np.array([1, 2, 3, 4])\nresult = matrix + row   # (3,4) + (4,) → (3,4) Broadcasting\n\n# ══ 7. AI دا ئىشلىتىش ════════════════════════════════\ndef sigmoid(x):\n    return 1 / (1 + np.exp(-x))\n\ndef relu(x):\n    return np.maximum(0, x)\n\ndef softmax(x):\n    e_x = np.exp(x - x.max())\n    return e_x / e_x.sum()\n\ndef cosine_similarity(a, b):\n    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))"
+    },
+    {
+      "type": "heading",
+      "text": "Pandas — سانلىق مەلۇمات تەھلىلى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "جەدۋەللىك سانلىق مەلۇماتلارنى تەھلىل قىلىش، تازىلاش ۋە يانلاشنىڭ ئەڭ كۈچلۈك قورالى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "pandas_basics.py"
+    },
+    {
+      "type": "code",
+      "text": "import pandas as pd\nimport numpy as np\n\n# ══ 1. DataFrame قۇرۇش ═══════════════════════════════\ndf = pd.DataFrame({\n    \"ئىسمى\": [\"ئىدراك\", \"Dilnoza\", \"Ablat\", \"Mayram\"],\n    \"ياشى\": [28, 25, 32, 22],\n    \"شەھەر\": [\"ئۈرۈمچى\", \"قەشقەر\", \"ئۈرۈمچى\", \"خوتەن\"],\n    \"مائاش\": [8500, 7200, 9100, 6800],\n})\n\n# ══ 2. ئاساسلىق كۆزىتىش ═════════════════════════════\nprint(df.head(3))   # تۇنجى 3 قۇر\nprint(df.tail(2))   # ئاخىرقى 2 قۇر\nprint(df.info())   # تۈر، بوش ئورۇن\nprint(df.describe())  # ستاتىستىكا خۇلاسىسى\nprint(df.shape)   # (4, 4)\nprint(df.columns)   # ئىستون ئىسملىرى\nprint(df.dtypes)   # سانلىق مەلۇمات تۈرلىرى\n\n# ══ 3. سانلىق مەلۇمات تاللاش ═══════════════════════\ndf[\"ياشى\"]   # ئىستون\ndf[[\"ئىسمى\", \"مائاش\"]]   # كۆپ ئىستون\ndf.iloc[0]   # ئىندېكس بويىچە قۇر\ndf.loc[1, \"ئىسمى\"]   # قۇر+ئىستون\ndf[df[\"ياشى\"] > 25]   # شەرتلىك تاللاش\ndf[df[\"شەھەر\"] == \"ئۈرۈمچى\"]   # ئۈرۈمچى كىشىلەر\ndf.query(\"مائاش > 8000 and ياشى > 25\")   # query ئۇسۇلى\n\n# ══ 4. سانلىق مەلۇمات تازىلاش ══════════════════════\ndf2 = df.copy()\ndf2[\"مائاش\"] = df2[\"مائاش\"].fillna(df2[\"مائاش\"].mean())   # NaN تولدۇرۇش (pandas 3 دا inplace زەنجىرى ئىشلىمەيدۇ)\ndf2.dropna(inplace=True)   # NaN قۇرلارنى ئۆچۈر\ndf2.drop_duplicates(inplace=True)  # تەكرارلارنى ئۆچۈر\ndf2.rename(columns={\"ياشى\": \"age\"}, inplace=True)   # ئىسىم ئۆزگەرت\n\n# ══ 5. يىغىش ۋە گۇرۇپپىلاش ══════════════════════════\ndf.groupby(\"شەھەر\")[\"مائاش\"].mean()   # شەھەر بويىچە ئوتتۇرا مائاش\ndf.groupby(\"شەھەر\").agg({   # كۆپ ئۆلچەم\n    \"مائاش\": [\"mean\", \"max\", \"count\"],\n    \"ياشى\": \"mean\"\n})\n\ndf.pivot_table(values=\"مائاش\", index=\"شەھەر\", aggfunc=\"mean\")\n\n# ══ 6. يېڭى ئىستون قوشۇش ════════════════════════════\ndf[\"مائاش_نورمال\"] = (df[\"مائاش\"] - df[\"مائاش\"].min()) / (\n    df[\"مائاش\"].max() - df[\"مائاش\"].min()\n)\n\ndf[\"كاتېگورى\"] = pd.cut(df[\"مائاش\"],\n    bins=[0, 7000, 9000, float(\"inf\")],\n    labels=[\"تۆۋەن\", \"ئوتتۇرا\", \"يۇقىرى\"]\n)\n\n# ══ 7. ھۆججەت ئوقۇش/يېزىش ═══════════════════════════\ndf = pd.read_csv(\"data.csv\", encoding=\"utf-8\")\ndf = pd.read_excel(\"data.xlsx\", sheet_name=\"Sheet1\")\ndf = pd.read_json(\"data.json\")\ndf.to_csv(\"output.csv\", index=False)\ndf.to_excel(\"output.xlsx\", index=False)"
+    },
+    {
+      "type": "heading",
+      "text": "Matplotlib & Seaborn — گرافىك",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سانلىق مەلۇماتلارنى گرافىك شەكلىدە كۆرسىتىش — ML نىڭ كۆزى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "visualization.py"
+    },
+    {
+      "type": "code",
+      "text": "import matplotlib.pyplot as plt\nimport seaborn as sns\nimport numpy as np\n\n# ══ 1. ئاساسلىق سىزىق گرافىك ════════════════════════\nx = np.linspace(0, 2 * np.pi, 100)\nplt.figure(figsize=(10, 4))\nplt.plot(x, np.sin(x), label=\"sin(x)\", color=\"blue\", linewidth=2)\nplt.plot(x, np.cos(x), label=\"cos(x)\", color=\"red\", linestyle=\"--\")\nplt.xlabel(\"x قىممىتى\"); plt.ylabel(\"y قىممىتى\")\nplt.title(\"sin ۋە cos گرافىكى\")\nplt.legend(); plt.grid(True)\nplt.savefig(\"sin_cos.png\", dpi=150)\nplt.show()\n\n# ══ 2. Subplot — كۆپ گرافىك ══════════════════════════\nfig, axes = plt.subplots(2, 2, figsize=(12, 8))\n\ndata = np.random.randn(500)\n\naxes[0, 0].hist(data, bins=30, color=\"steelblue\")\naxes[0, 0].set_title(\"تارقىلىش گرافىكى\")\n\naxes[0, 1].scatter(np.random.rand(100), np.random.rand(100),\n    alpha=0.6, c=\"coral\")\naxes[0, 1].set_title(\"نوقتا گرافىكى\")\n\ncats =[\"ئۈرۈمچى\", \"قەشقەر\", \"خوتەن\"]\nvalues =[4500, 2800, 1900]\naxes[1, 0].bar(cats, values, color=[\"#3B6FE8\", \"#EE4C2C\", \"#16A34A\"])\naxes[1, 0].set_title(\"تىك بالداق گرافىكى\")\n\naxes[1, 1].boxplot([np.random.randn(100) for _ in range(4)])\naxes[1, 1].set_title(\"ساندۇق گرافىكى\")\n\nplt.tight_layout()\nplt.show()\n\n# ══ 3. Seaborn — گۈزەل گرافىكلار ════════════════════\nsns.set_theme(style=\"whitegrid\")\n\ndf = sns.load_dataset(\"tips\")\n\n# مۇناسىۋەت ماترىتساسى\nplt.figure(figsize=(8, 6))\nsns.heatmap(df.corr(numeric_only=True), annot=True, cmap=\"coolwarm\")\nplt.title(\"مۇناسىۋەت ماترىتساسى\")\nplt.show()\n\nsns.pairplot(df, hue=\"sex\")   # ئومۇمىي مۇناسىۋەت\nsns.violinplot(x=\"day\", y=\"total_bill\", data=df)"
+    },
+    {
+      "type": "heading",
+      "text": "Scikit-learn — ماشىنا ئۆگىنىشى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئادەتتىكى ML ئالگورىزملىرى — تۈرلەش، چاغىرىشتۇرۇش، توپلاشتۇرۇش، باھالاش"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "sklearn_full.py"
+    },
+    {
+      "type": "code",
+      "text": "from sklearn import datasets, preprocessing, metrics\nfrom sklearn.model_selection import train_test_split, cross_val_score, GridSearchCV\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler, LabelEncoder, OneHotEncoder\nfrom sklearn.linear_model import LogisticRegression, LinearRegression\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nfrom sklearn.svm import SVC\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.cluster import KMeans\nimport numpy as np\n\n# ══ 1. سانلىق مەلۇمات تەييارلاش ═════════════════════\niris = datasets.load_iris()\nX, y = iris.data, iris.target\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\n\n# ══ 2. Pipeline قۇرۇش ════════════════════════════════\npipe = Pipeline([\n    (\"scaler\", StandardScaler()),\n    (\"model\", RandomForestClassifier(n_estimators=100, random_state=42))\n])\n\npipe.fit(X_train, y_train)\ny_pred = pipe.predict(X_test)\n\n# ══ 3. باھالاش ═══════════════════════════════════════\nprint(f\"Accuracy: {metrics.accuracy_score(y_test, y_pred):.4f}\")\nprint(f\"F1-Score: {metrics.f1_score(y_test, y_pred, average='weighted'):.4f}\")\nprint(metrics.classification_report(y_test, y_pred, target_names=iris.target_names))\n\n# Confusion Matrix\ncm = metrics.confusion_matrix(y_test, y_pred)\n\n# ══ 4. Cross-Validation ══════════════════════════════\ncv_scores = cross_val_score(pipe, X, y, cv=5, scoring=\"accuracy\")\nprint(f\"CV Mean: {cv_scores.mean():.4f} ± {cv_scores.std():.4f}\")\n\n# ══ 5. GridSearchCV — ئەڭ ياخشى پارامېتر ════════════\nparam_grid = {\n    \"model__n_estimators\": [50, 100, 200],\n    \"model__max_depth\": [3, 5, None],\n}\ngrid = GridSearchCV(pipe, param_grid, cv=5, n_jobs=-1, verbose=1)\ngrid.fit(X_train, y_train)\nprint(f\"ئەڭ ياخشى: {grid.best_params_}\")\n\n# ══ 6. مودېل ساقلاش ══════════════════════════════════\nimport joblib\njoblib.dump(grid.best_estimator_, \"best_model.pkl\")\nloaded = joblib.load(\"best_model.pkl\")\n\n# ══ 7. K-Means توپلاشتۇرۇش ══════════════════════════\nkm = KMeans(n_clusters=3, random_state=42, n_init=10)\nkm.fit(X)\nprint(f\"توپ بەلگىلەر: {km.labels_[:10]}\")\nprint(f\"توپ مەركەزلىرى:\\n{km.cluster_centers_}\")"
+    },
+    {
+      "type": "heading",
+      "text": "PyTorch — چوڭقۇر ئۆگىنىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تەتقىقاتچىلارنىڭ ئەڭ مەشھۇر DL چارچۇۋىسى — Tensor، Autograd، nn.Module"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "pytorch_full.py"
+    },
+    {
+      "type": "code",
+      "text": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\nfrom torch.utils.data import TensorDataset, DataLoader\nimport torch.nn.functional as F\n\n# ══ 1. Tensor ئاساسلىرى ══════════════════════════════\nx = torch.tensor([[1.0, 2.0], [3.0, 4.0]])\ny = torch.zeros(3, 4)\nz = torch.randn(3, 4)\n\n# GPU غا يوللاش\ndevice = \"cuda\" if torch.cuda.is_available() else \"mps\" if torch.backends.mps.is_available() else \"cpu\"\nx = x.to(device)\nprint(f\"ئىشلىتىلىدىغان: {device}\")\n\n# ══ 2. Autograd (ئاپتوماتىك گرادىيېنت) ══════════════\nw = torch.tensor(2.0, requires_grad=True)\nb = torch.tensor(1.0, requires_grad=True)\nx = torch.tensor(3.0)\n\ny = w * x + b   # y = 7.0\ny.backward()   # گرادىيېنت ھېسابلاش\nprint(w.grad)   # dy/dw = 3.0\nprint(b.grad)   # dy/db = 1.0\n\n# ══ 3. نېيرون تارماق ئانىقلاش ════════════════════════\nclass TextClassifier(nn.Module):\n    def __init__(self, input_dim, hidden_dim, num_classes):\n        super().__init__()\n        self.layers = nn.Sequential(\n            nn.Linear(input_dim, hidden_dim),\n            nn.BatchNorm1d(hidden_dim),\n            nn.ReLU(),\n            nn.Dropout(0.3),\n            nn.Linear(hidden_dim, hidden_dim // 2),\n            nn.ReLU(),\n            nn.Linear(hidden_dim // 2, num_classes)\n        )\n\n    def forward(self, x):\n        return self.layers(x)\n\nmodel = TextClassifier(768, 256, 3).to(device)\nprint(model)\n\n# ══ 4. تەربىيىلەش تىزىمى ════════════════════════════\ncriterion = nn.CrossEntropyLoss()\noptimizer = optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)\nscheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=50)\n\ndef train_epoch(model, loader, optimizer, criterion):\n    model.train()\n    total_loss, correct = 0, 0\n\n    for X_batch, y_batch in loader:\n        X_batch, y_batch = X_batch.to(device), y_batch.to(device)\n\n        optimizer.zero_grad()\n        outputs = model(X_batch)\n        loss = criterion(outputs, y_batch)\n        loss.backward()\n        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)   # Gradient clipping\n        optimizer.step()\n\n        total_loss += loss.item()\n        correct += (outputs.argmax(1) == y_batch).sum().item()\n\n    return total_loss / len(loader), correct\n\ndef eval_epoch(model, loader, criterion):\n    model.eval()\n    total_loss, correct = 0, 0\n    with torch.no_grad():\n        for X_batch, y_batch in loader:\n            X_batch, y_batch = X_batch.to(device), y_batch.to(device)\n            outputs = model(X_batch)\n            total_loss += criterion(outputs, y_batch).item()\n            correct += (outputs.argmax(1) == y_batch).sum().item()\n    return total_loss / len(loader), correct\n\n# ── مىسال سانلىق مەلۇمات (768 ئۆلچەملىك ۋېكتور، 3 تۈر) ──\nX_all = torch.randn(512, 768)\ny_all = torch.randint(0, 3, (512,))\ntrain_loader = DataLoader(TensorDataset(X_all[:400], y_all[:400]), batch_size=32, shuffle=True)\nval_loader = DataLoader(TensorDataset(X_all[400:], y_all[400:]), batch_size=32)\n\n# ── تەربىيىلەش دەۋرى ────────────────────────────────\nEPOCHS = 50\nfor epoch in range(EPOCHS):\n    tr_loss, tr_acc = train_epoch(model, train_loader, optimizer, criterion)\n    va_loss, va_acc = eval_epoch(model, val_loader, criterion)\n    scheduler.step()\n    if epoch % 10 == 0:\n        print(f\"[{epoch:3d}] Loss: {tr_loss:.4f} | Val Loss: {va_loss:.4f}\")\n\n# ── مودېل ساقلاش / يوللاش ──────────────────────────\ntorch.save(model.state_dict(), \"model.pt\")\nmodel.load_state_dict(torch.load(\"model.pt\", map_location=device))"
+    },
+    {
+      "type": "heading",
+      "text": "TensorFlow & Keras",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Google نىڭ DL چارچۇۋىسى — Production يايدۇرۇشتا ئالاھىدە كۈچلۈك"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "tensorflow_keras.py"
+    },
+    {
+      "type": "code",
+      "text": "import tensorflow as tf\nfrom tensorflow import keras\nfrom tensorflow.keras import layers, callbacks\n\nprint(tf.__version__)\nprint(f\"GPU: {tf.config.list_physical_devices('GPU')}\")\n\n# ══ 1. ئاددىي Keras مودېلى ═══════════════════════════\nmodel = keras.Sequential([\n    keras.Input(shape=(784,)),\n    layers.Dense(256, activation=\"relu\"),\n    layers.BatchNormalization(),\n    layers.Dropout(0.3),\n    layers.Dense(128, activation=\"relu\"),\n    layers.Dropout(0.2),\n    layers.Dense(10, activation=\"softmax\")\n])\n\nmodel.compile(\n    optimizer=keras.optimizers.AdamW(learning_rate=1e-3),\n    loss=\"sparse_categorical_crossentropy\",\n    metrics=[\"accuracy\"]\n)\nmodel.summary()\n\n# ══ 2. Functional API (مۇرەككەپ ئارخىتىكتۇرا) ═══════\ninputs = keras.Input(shape=(784,))\nx = layers.Dense(256, activation=\"relu\")(inputs)\nx = layers.BatchNormalization()(x)\nskip = layers.Dense(64)(inputs)   # Skip connection\nx = layers.Dense(64, activation=\"relu\")(x)\nmerged = layers.Add()([x, skip])\noutputs = layers.Dense(10, activation=\"softmax\")(merged)\nfunc_model = keras.Model(inputs, outputs)\n\n# ══ 3. Callbacks — تەربىيىلەش كونترولى ══════════════\ncb_list = [\n    callbacks.EarlyStopping(  # ئاشىرا ئۆگىنىشتا توختا\n        monitor=\"val_loss\",\n        patience=10,\n        restore_best_weights=True\n    ),\n    callbacks.ModelCheckpoint(  # ئەڭ ياخشى مودېلنى ساقلا\n        \"best_model.keras\",\n        save_best_only=True,\n        monitor=\"val_accuracy\"\n    ),\n    callbacks.ReduceLROnPlateau(  # ئۆگىنىش سۈرئىتىنى ئازايت\n        monitor=\"val_loss\",\n        factor=0.5,\n        patience=5\n    ),\n    callbacks.TensorBoard(  # كۆزىتىش تاختىسى\n        log_dir=\"./logs\"\n    ),\n]\n\nhistory=model.fit(\n    X_train, y_train,\n    epochs=100,\n    batch_size=32,\n    validation_split=0.2,\n    callbacks=cb_list,\n)\n\n# ══ 4. Transfer Learning ═════════════════════════════\nbase = keras.applications.EfficientNetB0(\n    weights=\"imagenet\",\n    include_top=False,\n    input_shape=(224, 224, 3)\n)\nbase.trainable = False   # ئاساسلىق مودېلنى بەكىت\n\nx=layers.GlobalAveragePooling2D()(base.output)\nx = layers.Dense(256, activation=\"relu\")(x)\nout = layers.Dense(5, activation=\"softmax\")(x)\ntransfer_model = keras.Model(base.input, out)"
+    },
+    {
+      "type": "heading",
+      "text": "تولۇق ML تىزىمى مىسالى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "NLP تىل تۈرلەش مىسالى — سانلىق مەلۇماتتىن تەربىيىلەشكىچە تولۇق"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "nlp_pipeline.py"
+    },
+    {
+      "type": "code",
+      "text": "# ── ئۇيغۇرچە تىل تۈرلەش تولۇق مىسالى ─────────────────\nimport numpy as np\nimport torch\nimport torch.nn as nn\nfrom transformers import AutoTokenizer, AutoModel\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import classification_report\n\n# ── 1. سانلىق مەلۇمات تەييارلاش ────────────────────────\n# ئەمەلىيەتتە ھەر بىر تۈر ئۈچۈن يۈزلىگەن مىسال كېرەك\ntexts = [\n    \"بۇ مەھسۇلات ناھايىتى ياخشى\", \"مۇلازىمەت ئالاھىدە ياخشى ئىكەن\", \"بەك رازى بولدۇم\",   # مۇسبەت\n    \"خىزمەت ناچار ئىدى\", \"مەھسۇلات بۇزۇق كەلدى\", \"ھەرگىز تەۋسىيە قىلمايمەن\",          # مەنپى\n    \"ئوتتۇراچە بىر تەجرىبە\", \"يامان ئەمەس، بىراق ئالاھىدە ئەمەس\", \"نورمال\",            # بىتەرەپ\n]\nlabels = [2, 2, 2, 0, 0, 0, 1, 1, 1]   # 0=مەنپى، 1=بىتەرەپ، 2=مۇسبەت\n\nX_train, X_test, y_train, y_test = train_test_split(\n    texts, labels, test_size=3, random_state=42, stratify=labels\n)\n\n# ── 2. Tokenizer + Embedding ─────────────────────────────\ntokenizer = AutoTokenizer.from_pretrained(\"bert-base-multilingual-cased\")\nbert = AutoModel.from_pretrained(\"bert-base-multilingual-cased\")\n\ndef encode_texts(texts, max_len=128):\n    encoded = tokenizer(\n        texts, padding=True, truncation=True,\n        max_length=max_len, return_tensors=\"pt\"\n    )\n    with torch.no_grad():\n        outputs = bert(**encoded)\n    return outputs.last_hidden_state[:, 0, :]   # CLS token\n\nX_train_emb = encode_texts(X_train)   # (N, 768)\nX_test_emb = encode_texts(X_test)\n\n# ── 3. Sklearn بىلەن تۈرلەش ─────────────────────────────\nfrom sklearn.linear_model import LogisticRegression\n\nclf = LogisticRegression(max_iter=1000)\nclf.fit(X_train_emb.numpy(), y_train)\ny_pred = clf.predict(X_test_emb.numpy())\nprint(classification_report(y_test, y_pred, labels=[0, 1, 2],\n    target_names=[\"مەنپى\", \"بىتەرەپ\", \"مۇسبەت\"]))\n\n# ── 4. يايدۇرۇش ─────────────────────────────────────────\nimport joblib\njoblib.dump(clf, \"sentiment_clf.pkl\")\n\ndef predict_sentiment(text: str) -> str:\n    emb = encode_texts([text])\n    pred = clf.predict(emb.numpy())[0]\n    return [\"مەنپى\", \"بىتەرەپ\", \"مۇسبەت\"][pred]\n\nprint(predict_sentiment(\"بۇ كىتاب ناھايىتى پايدىلىق ئىدى\"))\n# → \"مۇسبەت\""
+    },
+    {
+      "type": "heading",
+      "text": "تېز يولۇچى — Quick Reference",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ كۆپ ئىشلىتىلىدىغان ئۇسۇللار ۋە ئورنىتىش بۇيرۇقلىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "install_all.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── ئاساسلىق AI توپلىمى (Python 3.12+ تەۋسىيە قىلىنىدۇ) ──\npip install numpy pandas matplotlib seaborn scikit-learn\n\n# ── PyTorch (NVIDIA GPU، CUDA 13.0) ──\n# باشقا CUDA نەشرى ئۈچۈن: https://pytorch.org/get-started/locally/\npip install torch torchvision --index-url https://download.pytorch.org/whl/cu130\n\n# ── PyTorch (CPU / Mac) ──\npip install torch torchvision\n\n# ── TensorFlow ──\npip install \"tensorflow[and-cuda]\"   # Linux ياكى Windows WSL2 دىكى NVIDIA GPU\npip install tensorflow               # CPU، Mac (GPU يوق)؛ Windows دا GPU ئۈچۈن WSL2 ئىشلىتىڭ\n\n# ── Hugging Face ──\npip install transformers datasets accelerate peft trl\n\n# ── ئاپپارات (GPU) تەكشۈرۈش ──\npython -c \"import torch; print(torch.cuda.is_available())\"\npython -c \"import torch; print(torch.backends.mps.is_available())\"\npython -c \"import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))\""
+    },
+    {
+      "type": "heading",
+      "text": "PyTorch vs TensorFlow — سېلىشتۇرۇش",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "جەھەت",
+          "🔥 PyTorch",
+          "🌊 TensorFlow/Keras",
+          "تەۋسىيە"
+        ],
+        [
+          "ئىشلىتىش ئاسانلىقى",
+          "Python ئۇسلۇبىدا",
+          "Keras 3 ئارقىلىق ئاسان",
+          "ئىككىسىمۇ ياخشى"
+        ],
+        [
+          "تەتقىقات",
+          "ئاساسلىق تاللاش",
+          "ئازراق ئىشلىتىلىدۇ",
+          "PyTorch"
+        ],
+        [
+          "Production",
+          "ONNX، torch.export؛ (TorchServe ئارخىپلاندى)",
+          "TF Serving",
+          "ئىككىسىمۇ بولىدۇ"
+        ],
+        [
+          "موبىل / Edge",
+          "ExecuTorch",
+          "LiteRT (بۇرۇنقى TFLite)، TF.js",
+          "ئىككىسىمۇ بولىدۇ"
+        ],
+        [
+          "Dynamic Graph",
+          "✅ ئاساسلىق",
+          "✅ tf.function",
+          "PyTorch"
+        ],
+        [
+          "Debugging",
+          "ئاسان (Python)",
+          "قىيىنراق",
+          "PyTorch"
+        ],
+        [
+          "Hugging Face",
+          "✅ ئاساسلىق",
+          "⚠️ Transformers v5 دە TF قوللىشى ئېلىپ تاشلاندى",
+          "PyTorch"
+        ],
+        [
+          "GPU ئىشلىتىش",
+          ".to(device)",
+          "ئاپتوماتىك",
+          "TensorFlow"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسلىق NumPy ئۇسۇللىرى تىزىملىكى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۇسۇل",
+          "ئۇيغۇرچە",
+          "مىسال"
+        ],
+        [
+          "np.array()",
+          "ئامبال قۇرۇش",
+          "np.array([1,2,3]) → ndarray"
+        ],
+        [
+          "np.zeros/ones()",
+          "نۆل/بىرلىك",
+          "np.zeros((3,4)) → 3×4 نۆل"
+        ],
+        [
+          "np.reshape()",
+          "شەكىل ئۆزگەرتىش",
+          "(12,) → (3,4)"
+        ],
+        [
+          "np.dot() / @",
+          "ماترىتسا كۆپەيتىش",
+          "A @ B → ماترىتسا نەتىجىسى"
+        ],
+        [
+          "np.mean/std()",
+          "ئوتتۇرا/بۇرۇش",
+          "axis=0 قۇر، axis=1 ئىستون"
+        ],
+        [
+          "np.argmax()",
+          "ئەڭ چوڭ ئىندىكس",
+          "Softmax چىقىمىنى تۈرلەش"
+        ],
+        [
+          "np.concatenate()",
+          "بىرلەشتۈرۈش",
+          "axis=0 قۇر، axis=1 ئىستون"
+        ],
+        [
+          "np.random.randn()",
+          "نورمال تاساددۇپىي",
+          "Weight تەشەببۇسلاش ئۈچۈن"
+        ]
+      ]
+    },
+    {
+      "type": "link",
+      "text": "PyTorch ئورنىتىش (رەسمىي)",
+      "href": "https://pytorch.org/get-started/locally/"
+    },
+    {
+      "type": "link",
+      "text": "TensorFlow ئورنىتىش (رەسمىي)",
+      "href": "https://www.tensorflow.org/install/pip"
+    },
+    {
+      "type": "link",
+      "text": "Hugging Face — ئۇيغۇرچە قوللانما",
+      "href": "/articles/huggingface"
+    },
+    {
+      "type": "link",
+      "text": "RAG ۋە ئىلغار AI ئالگورىزملىرى",
+      "href": "/articles/rag-ai-algorithms"
+    }
+  ],
+  "faq": [
+    {
+      "question": "2026-يىلى PyTorch نى GPU بىلەن قانداق ئورنىتىمەن؟",
+      "answer": "pytorch.org/get-started/locally دىكى بۇيرۇقنى ئىشلىتىڭ. PyTorch 2.14 ئۈچۈن CUDA 12.6، 13.0 ۋە 13.2 نۇسخىلىرى بار، مەسىلەن: pip install torch --index-url https://download.pytorch.org/whl/cu130"
+    },
+    {
+      "question": "TensorFlow Windows دا GPU نى ئىشلىتەمدۇ؟",
+      "answer": "Windows دا بىۋاسىتە GPU قوللىشى TensorFlow 2.10 دىن كېيىن توختىغان. GPU ئۈچۈن Linux ياكى WSL2 دا pip install \"tensorflow[and-cuda]\" نى ئىشلىتىڭ؛ macOS دا TensorFlow پەقەت CPU دا ئىشلەيدۇ."
+    },
+    {
+      "question": "Transformers TensorFlow نى قوللامدۇ؟",
+      "answer": "ياق. Transformers v5 دىن باشلاپ TensorFlow ۋە Flax قوللىشى ئېلىپ تاشلاندى؛ كۇتۇپخانا ئەمدى PyTorch غا مەركەزلەشتى."
+    }
+  ]
+}
