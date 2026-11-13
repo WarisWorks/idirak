@@ -1,0 +1,160 @@
+{
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Claude Sonnet 5.5 — تېزلىك ۋە ئىقتىدار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude Sonnet 5.5 — Anthropic نىڭ تېزلىك بىلەن ئىقتىدارنى تەڭپۇڭلاشتۇرىدىغان مودېلى. كۈندىلىك كودلاش ۋە قوراللىق خىزمەتتىكى نەتىجىنى ئۆز سىناق توپلىمىڭىز بىلەن ئۆلچەڭ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۆلچەم",
+          "قىممەت"
+        ],
+        [
+          "API ID",
+          "claude-sonnet-5-5"
+        ],
+        [
+          "Context / ئەڭ كۆپ چىقىرىش",
+          "1M / 128K token"
+        ],
+        [
+          "كىرگۈزۈش / چىقىرىش — 1M token",
+          "$2 / $10"
+        ],
+        [
+          "Cache ئوقۇش — 1M token",
+          "$0.10"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 7-ئۆكتەبىردىن باشلاپ Anthropic Sonnet 5.5 نىڭ cache ئوقۇش باھاسىنى يېرىمغا چۈشۈردى ($0.20 → $0.10). Anthropic نىڭ مۆلچەرىچە، بۇ كۆپ قىسىم agent خىزمىتىدە Sonnet 5.5 نى تەخمىنەن 20% ئەرزان قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Fable، Opus ۋە Sonnet نىڭ پەرقى",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "API ID",
+          "ئاساسلىق ئورنى",
+          "كىرگۈزۈش / چىقىرىش"
+        ],
+        [
+          "Claude Fable 5.1",
+          "claude-fable-5-1",
+          "قىيىن تەپەككۇر ۋە ئۇزۇن مۇددەتلىك agent خىزمىتى",
+          "$10 / $50"
+        ],
+        [
+          "Claude Opus 5.5",
+          "claude-opus-5-5",
+          "مۇرەككەپ كودلاش ۋە بىلىم خىزمىتى",
+          "$4 / $20"
+        ],
+        [
+          "Claude Sonnet 5.5",
+          "claude-sonnet-5-5",
+          "تېزلىك ۋە ئىقتىدار تەڭپۇڭلۇقى",
+          "$2 / $10"
+        ],
+        [
+          "Claude Haiku 5.5",
+          "claude-haiku-5-5",
+          "تېز، يېنىك ۋە كۆپ ھەجىملىك خىزمەت",
+          "$0.10 / $0.50"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Haiku 5.5 نىڭ باھاسى 100K token غىچە بولغان تەلەپ ئۈچۈن؛ ئۇنىڭدىن ئۇزۇن تەلەپتە $0.50 / $2.50. Haiku 4.5 ($1 / $5) ھازىر كونا (legacy) مودېل."
+    },
+    {
+      "type": "heading",
+      "text": "Sonnet 5 تىن يۆتكىگەندە",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Messages API دا يېڭى نەشرگە ئۆتكەندە مەجبۇرىي tool use، thinking block نىڭ ئىزچىللىقى ۋە قورال ئارىسىدىكى progress چىقىرىشىدا ئۆزگىرىش بار. كونا computer use قورالىنى ئىشلىتىۋاتقان بولسىڭىز، migration قوللانمىسىنى ئالدى بىلەن ئوقۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Idirak ئۈچۈن سىناق ئۈلگىسى",
+      "level": 2
+    },
+    {
+      "type": "code",
+      "text": "بۇ Next.js بېتىنىڭ RTL ۋە mobile كۆرۈنۈشىنى ياخشىلاڭ.\nئۇيغۇرچە مەزمۇن ۋە مەۋجۇت URL لارنى ساقلاڭ.\n390px ۋە desktop كەڭلىكىدە تېكىستنىڭ سىغىشىنى تەكشۈرۈڭ.\nئۆزگەرگەن ھۆججەتلەر ۋە سىناق دەلىلىنى كۆرسىتىڭ."
+    },
+    {
+      "type": "list-item",
+      "text": "كود ئىشلىگەنلىكىنى build بىلەنلا چەكلەپ باھالىماڭ؛ ئوخشاش ۋەزىپىدە كۆرۈنمە، keyboard ۋە RTL نىمۇ تەكشۈرۈڭ."
+    },
+    {
+      "type": "heading",
+      "text": "مەنبەلەر",
+      "level": 2
+    },
+    {
+      "type": "link",
+      "text": "Sonnet 5.5 رەسمىي قوللانمىسى",
+      "href": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
+    },
+    {
+      "type": "link",
+      "text": "Sonnet 5.5 غا كۆچۈش",
+      "href": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide"
+    },
+    {
+      "type": "link",
+      "text": "Haiku 5.5 ۋە Sonnet 5.5 باھا ئۆزگىرىشى",
+      "href": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "type": "link",
+      "text": "Claude مودېللىرى",
+      "href": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "type": "link",
+      "text": "Fable ۋە Mythos قوللانمىسى",
+      "href": "/articles/claude-fable-mythos-5-1"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Sonnet 5.5 نىڭ API ID سى نېمە؟",
+      "answer": "claude-sonnet-5-5. ئۇنىڭ context چېكى 1M، ئەڭ كۆپ چىقىرىشى 128K token."
+    },
+    {
+      "question": "Sonnet 5.5 نىڭ API باھاسى قانچە؟",
+      "answer": "ھەر 1M token ئۆلچەملىك كىرگۈزۈش $2، چىقىرىش $10، cache ئوقۇش $0.10 (2026-يىلى 7-ئۆكتەبىردىن باشلاپ). ئايلىق Claude ئابونتى ئايرىم."
+    },
+    {
+      "question": "Sonnet 5 تىن model نامىنىلا ئالماشتۇرسام بولامدۇ؟",
+      "answer": "ئالدى بىلەن migration قوللانمىسىنى ئوقۇڭ؛ tool use، thinking ۋە progress چىقىرىش ھەرىكىتىدە ئۆزگىرىش بار."
+    }
+  ]
+}

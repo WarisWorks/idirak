@@ -1,0 +1,459 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "SYSTEM"
+    },
+    {
+      "type": "paragraph",
+      "text": "USER"
+    },
+    {
+      "type": "paragraph",
+      "text": "CONSTRAINTS"
+    },
+    {
+      "type": "paragraph",
+      "text": "OUTPUT"
+    },
+    {
+      "type": "paragraph",
+      "text": "PROMPT ENGINEERING"
+    },
+    {
+      "type": "paragraph",
+      "text": "// CLEAR TASK · STRONG CONTEXT · BETTER OUTPUT"
+    },
+    {
+      "type": "heading",
+      "text": "Prompt Engineering",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "ئۇيغۇرچە قوللانما — LLM غا توغرا سوئال سوراش سەنئىتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Prompt Engineering دېگەن نەرسە پەقەت «ئۇزۇن Prompt يېزىش» ئەمەس. ئۇ بولسا ۋەزىپىنى ئېنىقلاش، مەزمۇن قوشۇش، رول بېرىش، فورمات بەلگىلەش، خاتالىقنى ئازايتىش ۋە نەتىجىنى باھالاش ئۇسۇلى. بۇ بەتتە Prompt نىڭ قۇرۇلمىسىدىن تارتىپ Few-shot، Chain-of-Thought، Structured Output، Safety ۋە Evaluation غىچە بىر بەتتە كۆرۈسىز."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — Prompt دېگەن نېمە 02 — Prompt قۇرۇلمىسى 03 — Zero / One / Few-shot 04 — System Prompt 05 — Structured Output 06 — RAG / Tool Prompt 07 — Evaluation 08 — Safety"
+    },
+    {
+      "type": "heading",
+      "text": "Prompt Engineering دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM نىڭ سۈپەتلىك جاۋاب بېرىشى ئۈچۈن سوئالنى سىستېمىلىق قۇرۇش ئۇسۇلى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Prompt Engineering — مودېلغا «نېمە قىل»، «نېمىگە ئاساسلان»، «قانداق فورماتتا چىقار»، «قايسى چەككە بويسۇن» دېگەننى ئېنىق ۋە سىستېمىلىق بەلگىلەش. سۈپەتلىك Prompt بولسا كۆپىنچە سۈپەتلىك جاۋابنىڭ يېرىمىنى بەلگىلەپ بېرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ۋەزىپە ئېنىق بولسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«RAG نى چۈشەندۈر» دېيىشتىن «باشلىغۇچىلار ئۈچۈن 5 ماددىدا RAG نى چۈشەندۈر» دېيىش ياخشى."
+    },
+    {
+      "type": "heading",
+      "text": "مەزمۇن قوش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "كىم ئۈچۈن، قايسى ساھە، قايسى مەنبە، قايسى تىل سەۋىيەسىدە ئىكەنلىكىنى قوشسىڭىز، جاۋاب نىشانغا يېقىنلىشىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "فورماتنى ئالدىن بەلگىلە",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Bullet، جدول، JSON، Markdown ياكى قىسقا/ئۇزۇن جاۋاب دېگەننى ئېيتسىڭىز، كېيىن قايتا تۈزىتىش ئاز بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "چەك-چېگرانى كۆرسەت",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«ئىشەنچسىز بولسا پەرەز قىلما»، «مەنبەسىز رەقەم يازما»، «ئارتۇقچە hype ئىشلەتمە» دېگەندەك قائىدىلەر خاتالىقنى ئازايتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ياخشى Prompt نىڭ 6 قىسمى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاددىي Prompt نى ئىشلەپچىقىرىش سەۋىيەسىگە چىقىرىدىغان ئاساسىي قۇرۇلما"
+    },
+    {
+      "type": "paragraph",
+      "text": "PROMPT TEMPLATE"
+    },
+    {
+      "type": "paragraph",
+      "text": "prompt_anatomy.md"
+    },
+    {
+      "type": "code",
+      "text": "# 1. Role / Persona \nسەن مەزمۇننى ئېنىق ۋە قىسقا يازىدىغان تېخنىكا مۇتەخەسسىسىسەن.\n\n # 2. Task \nRAG نى باشلىغۇچىلار ئۈچۈن چۈشەندۈر.\n\n # 3. Context \nئوقۇرمەن Python بىلەيدۇ، ئەمما LLM بىلمەيدۇ.\n\n # 4. Constraints \n5 bullet، hype يوق، مۇرەككەپ ئاتالغۇنى ئاددىيلاشتۇر.\n\n # 5. Output Format \nMarkdown bullet list + 1 قىسقا مىسال.\n\n # 6. Quality Check \nئىشەنچسىز بولسا \"بىلمەيمەن\" دەپ ياز."
+    },
+    {
+      "type": "heading",
+      "text": "قىسقا فورمۇلا",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Role + Task + Context + Constraints + Output + Check = كۈچلۈك Prompt."
+    },
+    {
+      "type": "heading",
+      "text": "Zero-shot, One-shot, Few-shot",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېلغا مەسىلە چۈشەندۈرۈشنىڭ ئەڭ تېز ئۇسۇلى — بىر ياكى بىر قانچە مىسال بېرىش"
+    },
+    {
+      "type": "heading",
+      "text": "Zero-shot",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "One-shot",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Few-shot",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "FEW-SHOT"
+    },
+    {
+      "type": "paragraph",
+      "text": "classification_prompt.txt"
+    },
+    {
+      "type": "code",
+      "text": "Label each sentence as Positive, Neutral, or Negative. \n\nSentence: \"This app saved me two hours.\"\nLabel: Positive\n\nSentence: \"The package arrived yesterday.\"\nLabel: Neutral\n\nSentence: \"The dashboard is slow and confusing.\"\nLabel: Negative\n\nSentence: \"The onboarding tutorial is clear.\"\nLabel:"
+    },
+    {
+      "type": "heading",
+      "text": "System Prompt ۋە رول بەلگىلەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېلنىڭ پۈتۈن سۆھبەت بويىچە قانداق مۇئامىلە قىلىدىغانلىقىنى بەلگىلەش"
+    },
+    {
+      "type": "heading",
+      "text": "قائىدە ۋە رولنى ياز",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«سەن مۇھاسىب»، «سەن تېخنىكا تەرجىمانى»، «تېكىستنى 8-سىنىپ سەۋىيەسىدە ياز» دېيىش مودېلنىڭ پۈتۈن سۆھبەتتىكى يۆنىلىشىنى تۇرغۇزۇپ بېرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ھەددىدىن ئاشۇرما",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بەك كۆپ قوشۇمچە قائىدە بەرسىڭىز مودېل سۈنئىي، تەكرار ياكى قاتتىق بولۇشى مۇمكىن. ئەڭ مۇھىمىنىلا قالدۇرۇڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "SYSTEM"
+    },
+    {
+      "type": "paragraph",
+      "text": "support_assistant.txt"
+    },
+    {
+      "type": "code",
+      "text": "You are  a concise support assistant for a Uyghur-speaking tech website.\n\n Rules: \n- Answer in clear Uyghur.\n- If the user asks about prices or recent releases, say the information should be verified.\n- Prefer bullets for steps.\n- Never invent URLs, phone numbers, or product claims.\n- If information is missing, ask for the exact detail needed."
+    },
+    {
+      "type": "heading",
+      "text": "Structured Output ۋە JSON Prompt",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "كېيىنكى كود ياكى UI بىلەن ئىشلىتىشكە ئاسان بولغان چىقىم فورماتى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Prompt Engineering نىڭ ئەمەلىي قىممىتىنىڭ چوڭ قىسمى سىستېما ئوقۇيالايدىغان چىقىم دىن كېلىدۇ. JSON، Table ياكى مۇستەھكەم Markdown فورماتى ئىشلىتىڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "JSON"
+    },
+    {
+      "type": "paragraph",
+      "text": "structured_output.txt"
+    },
+    {
+      "type": "code",
+      "text": "Return valid JSON only.\n\nSchema:\n{\n  \"topic\": string,\n  \"difficulty\": \"beginner\" | \"intermediate\" | \"advanced\",\n  \"key_points\": string[],\n  \"warning\": string\n}\n\nTask:\nSummarize prompt engineering for beginners."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "فورمات",
+          "قاچان ئىشلىتىلىدۇ",
+          "ئەۋزەللىكى",
+          "خەۋپى"
+        ],
+        [
+          "Bullet",
+          "ئوقۇشقا ئاسان جاۋاب",
+          "ئادەم ئوقۇشىغا ياخشى",
+          "پارسلەش قىيىن"
+        ],
+        [
+          "Markdown Table",
+          "سېلىشتۇرۇش",
+          "UI غا ماس",
+          "فورمات بۇزۇلۇشى مۇمكىن"
+        ],
+        [
+          "JSON",
+          "API / App",
+          "ماشىنا ئوقۇشىغا ئەڭ ياخشى",
+          "پەقەت prompt بىلەن بۇزۇلۇشى مۇمكىن — API نىڭ structured output (JSON Schema) ئىقتىدارىنى ئىشلىتىڭ"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەسكەرتىش: OpenAI ۋە Anthropic API لىرى JSON Schema بېرىپ چىقىرىشنى قاتتىق چەكلەيدىغان structured outputs ئىقتىدارىنى تەمىنلەيدۇ. Production دا «Return valid JSON only» دېگەن prompt قا تايانغاندىن كۆرە شۇنى ئىشلىتىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "RAG، Tool Use ۋە Prompt Chain",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "پەقەت «بىلىم» غا ئەمەس، «مەنبە» ۋە «قورال» غا تايىنىدىغان Prompt"
+    },
+    {
+      "type": "heading",
+      "text": "Pure LLM Prompt",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "RAG Prompt",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Tool Prompt",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "RAG PROMPT"
+    },
+    {
+      "type": "paragraph",
+      "text": "grounded_answer.txt"
+    },
+    {
+      "type": "code",
+      "text": "You must answer using only the retrieved context below.\n\nIf the answer is not in the context, say:\n\"مەنبەدە بۇ ئۇچۇر يوق.\"\n\nContext:\n{retrieved_chunks}\n\nQuestion:\n{user_question}\n\nOutput:\n- 3 concise bullets\n- cite the chunk ids used"
+    },
+    {
+      "type": "heading",
+      "text": "Prompt نى قانداق باھالايمىز؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«ياخشى چىقتى» بىلەنلا چەكلىنىپ قالماي، سۈپەتنى ئۆلچەيدىغان ئۇسۇل"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۆلچەم",
+          "نېمىنى كۆرىمىز",
+          "مىسال سوئال",
+          "تەۋسىيە"
+        ],
+        [
+          "Accuracy",
+          "توغرىلىقى",
+          "مەنبەگە ماسمۇ؟",
+          "gold answers بىلەن سېلىشتۇر"
+        ],
+        [
+          "Format",
+          "فورمات بويىچە چىقتىمۇ",
+          "JSON validity بارمۇ؟",
+          "parser ئىشلىتىڭ"
+        ],
+        [
+          "Consistency",
+          "قايتا ئىجرا قىلغاندا ئوخشىمامدۇ",
+          "ھەر قېتىم سۈپەت چۈشۈپ كەتمەمدۇ",
+          "test set قۇرۇڭ"
+        ],
+        [
+          "Safety",
+          "چەكلەرگە بويسۇندىمۇ",
+          "خەتەرلىك ياكى يالغان تەۋسىيە بەردىمۇ",
+          "red-team cases قوشۇڭ"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "CHECKLIST"
+    },
+    {
+      "type": "paragraph",
+      "text": "prompt_review.md"
+    },
+    {
+      "type": "code",
+      "text": "[ ]  Task clear?\n [ ]  Audience defined?\n [ ]  Output format explicit?\n [ ]  Missing info behavior defined?\n [ ]  Refusal / safety rule included?\n [ ]  10-20 evaluation examples tested?"
+    },
+    {
+      "type": "heading",
+      "text": "Safety Prompt ۋە ئەڭ ياخشى ئادەتلەر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Prompt يازغاندا يالغان ئۇچۇر، چەككە خىلاپ جاۋاب ۋە سۈپەت چۈشۈشنى ئازايتىش"
+    },
+    {
+      "type": "heading",
+      "text": "ئاشكارا ياز",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«قىسقا جاۋاب» دېيىشنىڭ ئورنىغا «3 bullet، ھەر bullet 15 سۆزدىن ئاشمىسۇن» دېيىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "بىلمىسە نېمە دېسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«ئىشەنچسىز بولسا ئېنىقلاپ سورا» ياكى «بىلمەيمەن دې» دېگەن قائىدە hallucination نى تۆۋەنلىتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "بۆلەككە ئايرىپ ياز",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Task، Context، Rules، Format نى ئايرىم يازسىڭىز مودېلنىڭ چۈشىنىشى مۇستەھكەم بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئۆلچەشسىز ئىشلەتمە",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Prompt «ياخشىدەك» كۆرۈنسىمۇ، test set بولمىسا production دا سۈپەتنى كونترول قىلالمايسىز."
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ قىسقا Cheat Sheet",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مەسىلە",
+          "Prompt ھەل قىلىش ئۇسۇلى",
+          "نەتىجە"
+        ],
+        [
+          "جاۋاب بەك ئۇزۇن",
+          "max bullets + max words",
+          "قىسقىرايدۇ"
+        ],
+        [
+          "فورمات بۇزۇلدى",
+          "JSON schema + valid JSON only",
+          "مۇستەھكەملىشىدۇ"
+        ],
+        [
+          "يالغان ئۇچۇر كۆپ",
+          "use only provided context",
+          "grounded بولىدۇ"
+        ],
+        [
+          "بەك ئاددىي",
+          "few-shot examples",
+          "سۈپەت ئۆسىدۇ"
+        ]
+      ]
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — Structured model outputs",
+      "href": "https://developers.openai.com/api/docs/guides/structured-outputs"
+    },
+    {
+      "type": "link",
+      "text": "Claude — Prompt engineering overview",
+      "href": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+    },
+    {
+      "type": "link",
+      "text": "ئۇيغۇرچە prompt يېزىش",
+      "href": "/articles/uyghur-prompting"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ياخشى prompt نىڭ ئاساسىي قىسىملىرى نېمە؟",
+      "answer": "رول، ۋەزىپە، مەزمۇن، چەكلىمە، چىقىرىش فورماتى ۋە «بىلمىسە نېمە دېيىش» قائىدىسى."
+    },
+    {
+      "question": "Few-shot نېمە؟",
+      "answer": "Prompt قا بىرنەچچە مىسال قوشۇپ، مودېلغا كۈتۈلگەن جاۋاب شەكلىنى كۆرسىتىش."
+    },
+    {
+      "question": "JSON چىقىرىشنى قانداق مۇقىملاشتۇرىمەن؟",
+      "answer": "Production دا OpenAI ياكى Anthropic API نىڭ structured outputs (JSON Schema) ئىقتىدارىنى ئىشلىتىڭ؛ پەقەت prompt قا تايانماڭ."
+    }
+  ]
+}

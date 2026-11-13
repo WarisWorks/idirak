@@ -1,0 +1,408 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "GET POST PUT DEL FastAPI + LangChain"
+    },
+    {
+      "type": "heading",
+      "text": "FastAPI + LangChain",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Production AI API — Complete Uyghur Reference",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "FastAPI ۋە LangChain نى بىرلەشتۈرۈپ، ئىشلەتكۈچى كۆپ بولغان Production دەرىجىدىكى AI API قۇرۇش. Streaming، Auth، RAG، Agent، WebSocket — تولۇق كود مىسالى بىلەن."
+    },
+    {
+      "type": "paragraph",
+      "text": "FastAPI"
+    },
+    {
+      "type": "paragraph",
+      "text": "ASGI Framework"
+    },
+    {
+      "type": "paragraph",
+      "text": "🔗 LangChain"
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM Orchestration"
+    },
+    {
+      "type": "paragraph",
+      "text": "Uvicorn"
+    },
+    {
+      "type": "paragraph",
+      "text": "ASGI Server"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pydantic"
+    },
+    {
+      "type": "paragraph",
+      "text": "Data Validation"
+    },
+    {
+      "type": "paragraph",
+      "text": "⚙️ 01 — ئورنىتىش ۋە قۇرۇلما 🚀 02 — FastAPI ئاساسى 📦 03 — Pydantic مودېل 🔐 04 — Auth & Security 🤖 05 — LangChain بىرلەشتۈرۈش 📡 06 — Streaming API 🔍 07 — RAG Endpoint 🤖 08 — Agent Endpoint 🌐 09 — WebSocket 🚢 10 — Docker & Deploy"
+    },
+    {
+      "type": "heading",
+      "text": "ئورنىتىش ۋە لايىھە قۇرۇلمىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Production دەرىجىدىكى FastAPI + LangChain لايىھىسىنى باشتىن قۇرۇش"
+    },
+    {
+      "type": "paragraph",
+      "text": "FastAPI — Python نىڭ ئەڭ تېز ۋە ئازاقلى ئۇسۇلدا API قۇرىدىغان چارچۇۋىسى. OpenAPI (Swagger) ئاپتوماتىك ھاسىللايدۇ. Pydantic بىلەن سانلىق دەلىللىيىدۇ. LangChain + FastAPI = AI API ئۈچۈن ئەڭ ياخشى تاللاش."
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "setup.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── ئورنىتىش ───────────────────────────────────────────── \npip install fastapi uvicorn[standard] python-dotenv\npip install langchain langchain-openai langchain-anthropic\npip install langchain-chroma sentence-transformers\npip install pydantic pydantic-settings\npip install python-jose[cryptography] passlib[bcrypt]\npip install redis slowapi httpx\n\n # ── لايىھە قۇرۇلمىسى ───────────────────────────────────── \n ai_api/\n├── app/\n│   ├── __init__.py\n│   ├── main.py              ← FastAPI ئاساسلىق ھۆججىتى\n│   ├── config.py            ← تەڭشەك\n│   ├── dependencies.py      ← ئورتاق تارماق\n│   ├── api/\n│   │   ├── v1/\n│   │   │   ├── chat.py      ← سۆھبەت endpoint\n│   │   │   ├── rag.py       ← RAG endpoint\n│   │   │   ├── agent.py     ← Agent endpoint\n│   │   │   └── stream.py    ← Streaming endpoint\n│   ├── core/\n│   │   ├── auth.py          ← JWT تەستىقلاش\n│   │   ├── rate_limit.py    ← تېزلىك چەك\n│   │   └── middleware.py    ← CORS، Logging\n│   ├── models/\n│   │   ├── schemas.py       ← Pydantic مودېللار\n│   │   └── db.py            ← سانلىق مەلۇمات\n│   └── services/\n│       ├── llm_service.py   ← LLM باشقۇرۇش\n│       ├── rag_service.py   ← RAG تىزىمى\n│       └── memory_service.py\n├── tests/\n├── Dockerfile\n├── docker-compose.yml\n└── .env"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/config.py"
+    },
+    {
+      "type": "code",
+      "text": "from   pydantic_settings   import   BaseSettings \n from   functools   import   lru_cache \n\n class   Settings ( BaseSettings ):\n     # LLM \n    openai_api_key:      str \n    anthropic_api_key:   str  =  \"\" \n    default_model:       str  =  \"gpt-6-luna\" \n\n     # JWT \n    secret_key:          str \n    algorithm:           str  =  \"HS256\" \n    access_token_expire_minutes:  int  =  30 \n\n     # Redis \n    redis_url:           str  =  \"redis://localhost:6379\" \n\n     # Vector DB \n    chroma_path:         str  =  \"./chroma_db\" \n\n     # تېزلىك چەك \n    rate_limit_per_minute:  int  =  60 \n\n     class   Config :\n        env_file =  \".env\" \n\n @lru_cache ()\n def   get_settings () ->  Settings :\n     return   Settings ()"
+    },
+    {
+      "type": "heading",
+      "text": "FastAPI ئاساسى — main.py",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاساسلىق ئەپ قۇرۇلمىسى، Middleware، Router تىزىملىشى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/main.py"
+    },
+    {
+      "type": "code",
+      "text": "from   fastapi   import   FastAPI \n from   fastapi.middleware.cors   import   CORSMiddleware \n from   contextlib   import   asynccontextmanager \n from   app.api.v1   import   chat ,  rag ,  agent ,  stream \n from   app.core.middleware   import   LoggingMiddleware \n from   app.config   import   get_settings \n\n settings  =  get_settings ()\n\n # ── Startup / Shutdown ──────────────────────────────────── \n @asynccontextmanager \n async def   lifespan ( app :  FastAPI ):\n     # باشلانغاندا \n     print ( \"🚀 AI API باشلاندى\" )\n     yield \n     # توختىغاندا \n     print ( \"🛑 AI API توختىدى\" )\n\n # ── FastAPI ئەپ ───────────────────────────────────────── \n app  =  FastAPI (\n    title       =  \"idirak.com AI API\" ,\n    description =  \"LangChain + FastAPI ئاساسلىق AI مۇلازىمەت API\" ,\n    version     =  \"1.0.0\" ,\n    lifespan    =  lifespan ,\n    docs_url    =  \"/docs\" ,     # Swagger UI \n    redoc_url   =  \"/redoc\" ,    # ReDoc UI \n)\n\n # ── CORS ───────────────────────────────────────────────── \n app . add_middleware (\n     CORSMiddleware ,\n    allow_origins     = [ \"https://idirak.com\" ,  \"http://localhost:3000\" ],\n    allow_credentials =  True ,\n    allow_methods     = [ \"*\" ],\n    allow_headers     = [ \"*\" ],\n)\n app . add_middleware ( LoggingMiddleware )\n\n # ── Router تىزىملىشى ───────────────────────────────────── \n app . include_router ( chat . router ,   prefix= \"/api/v1/chat\" ,   tags=[ \"chat\" ])\n app . include_router ( rag . router ,    prefix= \"/api/v1/rag\" ,    tags=[ \"rag\" ])\n app . include_router ( agent . router ,  prefix= \"/api/v1/agent\" ,  tags=[ \"agent\" ])\n app . include_router ( stream . router , prefix= \"/api/v1/stream\" , tags=[ \"stream\" ])\n\n # ── ئاساسلىق نۇقتا ─────────────────────────────────────── \n @app.get ( \"/\" )\n async def   root ():\n     return  { \"message\" :  \"idirak.com AI API\" ,  \"version\" :  \"1.0.0\" ,  \"status\" :  \"running\" }\n\n @app.get ( \"/health\" )\n async def   health ():\n     return  { \"status\" :  \"healthy\" }\n\n # ── ئىجرا ──────────────────────────────────────────────── \n # uvicorn app.main:app --reload --port 8000"
+    },
+    {
+      "type": "heading",
+      "text": "Pydantic مودېل ۋە Schema",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "API كىرگۈزمە/چىقىم دەلىللىشى — ئاپتوماتىك OpenAPI ھۆججىتى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/models/schemas.py"
+    },
+    {
+      "type": "code",
+      "text": "from   pydantic   import   BaseModel ,  Field ,  field_validator \n from   typing    import   Optional ,  List ,  Literal \n from   enum      import   Enum \n\n # ── مودېل تاللانمىلىرى ──────────────────────────────────── \n class   ModelChoice ( str ,  Enum ):\n    GPT6_SOL       =  \"gpt-6-sol\" \n    GPT6_LUNA  =  \"gpt-6-luna\" \n    CLAUDE      =  \"claude-sonnet-5-5\" \n    OLLAMA      =  \"gemma4:e4b\" \n\n # ── سۆھبەت مۇناسىۋەت ───────────────────────────────────── \n class   Message ( BaseModel ):\n    role:     Literal [ \"system\" ,  \"user\" ,  \"assistant\" ]\n    content:  str  =  Field (..., min_length= 1 , max_length= 32000 )\n\n # ── Chat سوئال ─────────────────────────────────────────── \n class   ChatRequest ( BaseModel ):\n    messages:     List [ Message ]\n    model:        ModelChoice  =  ModelChoice .GPT6_LUNA\n    temperature:  float         =  Field ( 0.7 , ge= 0 , le= 2 )\n    max_tokens:   int           =  Field ( 1024 , ge= 1 , le= 4096 )\n    stream:       bool          =  False \n    session_id:   Optional [ str ] =  None \n\n     @field_validator ( \"messages\" )\n     @classmethod \n     def   validate_messages ( cls ,  v ):\n         if not   v :\n             raise   ValueError ( \"messages بوش بولمىسۇن\" )\n         return   v \n\n # ── Chat جاۋاب ─────────────────────────────────────────── \n class   ChatResponse ( BaseModel ):\n    id:            str \n    content:       str \n    model:         str \n    tokens_used:   int \n    created_at:    str \n\n # ── RAG سوئال ──────────────────────────────────────────── \n class   RAGRequest ( BaseModel ):\n    query:         str    =  Field (..., min_length= 1 )\n    collection:    str    =  \"default\" \n    top_k:         int    =  Field ( 5 , ge= 1 , le= 20 )\n    model:         ModelChoice  =  ModelChoice .GPT6_LUNA\n    with_sources:  bool  =  True \n\n class   RAGResponse ( BaseModel ):\n    answer:     str \n    sources:    List [ dict ]\n    tokens:     int \n\n # ── JWT Token ──────────────────────────────────────────── \n class   Token ( BaseModel ):\n    access_token:   str \n    token_type:     str  =  \"bearer\" \n    expires_in:     int \n\n class   TokenData ( BaseModel ):\n    user_id:    Optional [ str ] =  None \n    scopes:     List [ str ]     = []"
+    },
+    {
+      "type": "heading",
+      "text": "Auth ۋە بىخەتەرلىك",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "JWT تەستىقلاش، API كىلىتى، تېزلىك چەك — Production بىخەتەرلىك"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/core/auth.py"
+    },
+    {
+      "type": "code",
+      "text": "from   fastapi            import   Depends ,  HTTPException ,  status \n from   fastapi.security   import   OAuth2PasswordBearer ,  APIKeyHeader \n from   jose              import   JWTError ,  jwt \n from   datetime          import   datetime ,  timedelta \n from   app.config        import   get_settings \n\n settings        =  get_settings ()\n oauth2_scheme   =  OAuth2PasswordBearer (tokenUrl= \"/api/v1/auth/token\" )\n api_key_header  =  APIKeyHeader (name= \"X-API-Key\" , auto_error= False )\n\n # ── JWT Token ياساش ─────────────────────────────────────── \n def   create_access_token ( data :  dict ) ->  str :\n     to_encode  =  data . copy ()\n     expire     =  datetime . utcnow () +  timedelta (minutes= settings .access_token_expire_minutes)\n     to_encode . update ({ \"exp\" :  expire })\n     return   jwt . encode ( to_encode ,  settings .secret_key, algorithm= settings .algorithm)\n\n # ── JWT Token تەستىقلاش ─────────────────────────────────── \n async def   get_current_user ( token :  str  =  Depends ( oauth2_scheme )) ->  dict :\n     credentials_exception  =  HTTPException (\n        status_code =  status .HTTP_401_UNAUTHORIZED,\n        detail      =  \"كىملىك دەلىللىنىمىدى\" ,\n        headers     = { \"WWW-Authenticate\" :  \"Bearer\" },\n    )\n     try :\n         payload  =  jwt . decode ( token ,  settings .secret_key, algorithms=[ settings .algorithm])\n         user_id :  str  =  payload . get ( \"sub\" )\n         if   user_id   is None :\n             raise   credentials_exception \n         return  { \"user_id\" :  user_id }\n     except   JWTError :\n         raise   credentials_exception \n\n # ── API Key تەستىقلاش (ئاددىي) ─────────────────────────── \n async def   verify_api_key ( api_key :  str  =  Depends ( api_key_header )):\n     valid_keys  = { \"idirak-key-001\" ,  \"idirak-key-002\" }   # DB دىن ئالغىن \n     if not   api_key   or   api_key   not in   valid_keys :\n         raise   HTTPException (status_code= 403 , detail= \"API كىلىتى ئىناۋەتسىز\" )\n     return   api_key \n\n # ── تېزلىك چەك (Rate Limiting with Redis) ──────────────── \n import   redis.asyncio   as   aioredis \n\n redis_client  =  aioredis . from_url ( settings .redis_url)\n\n async def   rate_limiter ( user_id :  str ,  limit :  int  =  60 ):\n     key    =  f\"rate:{user_id}:{datetime.utcnow().minute}\" \n     count  =  await   redis_client . incr ( key )\n     await   redis_client . expire ( key ,  60 )\n     if   count  >  limit :\n         raise   HTTPException (status_code= 429 , detail= \"تېزلىك چەكتىن ئاشتى\" )"
+    },
+    {
+      "type": "heading",
+      "text": "LangChain بىرلەشتۈرۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM خىزمەت قاتلىمى ۋە Chat API نۇقتىسى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/services/llm_service.py"
+    },
+    {
+      "type": "code",
+      "text": "from   langchain_openai      import   ChatOpenAI \n from   langchain_anthropic   import   ChatAnthropic \n from   langchain_ollama     import   ChatOllama \n from   langchain_core.messages          import   HumanMessage ,  SystemMessage ,  AIMessage \n from   langchain_core.output_parsers    import   StrOutputParser \n from   app.models.schemas   import   ModelChoice ,  Message \n from   app.config           import   get_settings \n from   typing               import   AsyncGenerator \n\n settings  =  get_settings ()\n\n def   get_llm ( model :  ModelChoice ,  temperature :  float  =  0.7 ,  streaming :  bool  =  False ):\n     match   model :\n         case   ModelChoice .GPT6_SOL |  ModelChoice .GPT6_LUNA:\n             return   ChatOpenAI (model= model .value, temperature= temperature , streaming= streaming )\n         case   ModelChoice .CLAUDE:\n             return   ChatAnthropic (model= model .value, temperature= temperature , streaming= streaming )\n         case   ModelChoice .OLLAMA:\n             return   ChatOllama (model= model .value, temperature= temperature )\n\n def   convert_messages ( messages :  list [ Message ]):\n     result  = []\n     for   m   in   messages :\n         match   m .role:\n             case   \"system\" :     result . append ( SystemMessage (content= m .content))\n             case   \"user\" :       result . append ( HumanMessage (content= m .content))\n             case   \"assistant\" :  result . append ( AIMessage (content= m .content))\n     return   result \n\n async def   stream_response ( messages ,  model ,  temperature ) ->  AsyncGenerator [ str ,  None ]:\n     llm       =  get_llm ( model ,  temperature , streaming= True )\n     lc_msgs   =  convert_messages ( messages )\n     async for   chunk   in   llm . astream ( lc_msgs ):\n         yield   chunk .content"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/api/v1/chat.py"
+    },
+    {
+      "type": "code",
+      "text": "from   fastapi                import   APIRouter ,  Depends ,  HTTPException \n from   app.models.schemas    import   ChatRequest ,  ChatResponse \n from   app.core.auth         import   get_current_user ,  rate_limiter \n from   app.services.llm_service   import   get_llm ,  convert_messages \n from   datetime               import   datetime \n import   uuid \n\n router  =  APIRouter ()\n\n @router.post ( \"/completions\" , response_model= ChatResponse )\n async def   chat_completions (\n     request :       ChatRequest ,\n     current_user :  dict  =  Depends ( get_current_user ),\n):\n     # تېزلىك چەك تەكشۈرۈش \n     await   rate_limiter ( current_user [ \"user_id\" ])\n\n     try :\n         llm       =  get_llm ( request .model,  request .temperature)\n         messages  =  convert_messages ( request .messages)\n         response  =  await   llm . ainvoke ( messages )\n\n         return   ChatResponse (\n            id           =  str ( uuid . uuid4 ()),\n            content      =  response .content,\n            model        =  request .model.value,\n            tokens_used  =  response .usage_metadata. get ( \"total_tokens\" ,  0 ),\n            created_at   =  datetime . utcnow (). isoformat (),\n        )\n     except   Exception   as   e :\n         raise   HTTPException (status_code= 500 , detail= str ( e ))"
+    },
+    {
+      "type": "heading",
+      "text": "Streaming API — SSE",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تامغا-تامغا ئاقىملىق جاۋاب — ChatGPT ئۇسلۇبى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/api/v1/stream.py"
+    },
+    {
+      "type": "code",
+      "text": "from   fastapi             import   APIRouter ,  Depends \n from   fastapi.responses   import   StreamingResponse \n from   app.models.schemas          import   ChatRequest \n from   app.core.auth              import   get_current_user \n from   app.services.llm_service   import   stream_response \n import   json \n\n router  =  APIRouter ()\n\n @router.post ( \"/chat\" )\n async def   stream_chat (\n     request :       ChatRequest ,\n     current_user :  dict  =  Depends ( get_current_user ),\n):\n     async def   generate ():\n         async for   chunk   in   stream_response (\n             request .messages,\n             request .model,\n             request .temperature\n        ):\n             if   chunk :\n                 data  =  json . dumps ({ \"content\" :  chunk ,  \"done\" :  False })\n                 yield   f\"data: {data}\\n\\n\" \n         # تاماملاندى بەلگىسى \n         yield   f\"data: {json.dumps({'content': '', 'done': True})}\\n\\n\" \n\n     return   StreamingResponse (\n         generate (),\n        media_type =  \"text/event-stream\" ,\n        headers    = {\n             \"Cache-Control\" :   \"no-cache\" ,\n             \"Connection\" :      \"keep-alive\" ,\n             \"X-Accel-Buffering\" :  \"no\" ,\n        }\n    )\n\n # ── Frontend JavaScript مىسالى ──────────────────────────── \n \"\"\"\nconst response = await fetch('/api/v1/stream/chat', {\n  method: 'POST',\n  headers: {'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json'},\n  body: JSON.stringify({messages: [{role: 'user', content: 'سالام!'}]})\n});\n\nconst reader = response.body.getReader();\nwhile (true) {\n  const {done, value} = await reader.read();\n  if (done) break;\n  const text = new TextDecoder().decode(value);\n  const lines = text.split('\\n\\n');\n  for (const line of lines) {\n    if (line.startsWith('data: ')) {\n      const data = JSON.parse(line.slice(6));\n      if (!data.done) console.log(data.content);\n    }\n  }\n}\n\"\"\""
+    },
+    {
+      "type": "heading",
+      "text": "RAG API نۇقتىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھۆججەت يوللاش، Vector DB، سوئال-جاۋاب نۇقتىلىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/api/v1/rag.py"
+    },
+    {
+      "type": "code",
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   fastapi    import   APIRouter ,  UploadFile ,  File ,  Depends ,  HTTPException \n from   langchain_community.document_loaders   import   PyPDFLoader ,  TextLoader \n from   langchain_text_splitters               import   RecursiveCharacterTextSplitter \n from   langchain_openai                      import   OpenAIEmbeddings \n from   langchain_chroma                      import   Chroma \n from   langchain_classic.chains                      import   create_retrieval_chain \n from   langchain_classic.chains.combine_documents    import   create_stuff_documents_chain \n from   langchain_core.prompts                import   ChatPromptTemplate \n from   app.models.schemas    import   RAGRequest ,  RAGResponse \n from   app.services.llm_service   import   get_llm \n from   app.core.auth          import   get_current_user \n import   tempfile ,  os \n\n router      =  APIRouter ()\n embeddings  =  OpenAIEmbeddings (model= \"text-embedding-3-small\" )\n\n # ── ھۆججەت يوللاش ──────────────────────────────────────── \n @router.post ( \"/upload\" )\n async def   upload_document (\n     file :          UploadFile  =  File (...),\n     collection :    str         =  \"default\" ,\n     current_user :  dict        =  Depends ( get_current_user ),\n):\n     # ھۆججەت تۈرى تەكشۈرۈش \n     if not   file .filename. endswith (( \".pdf\" ,  \".txt\" ,  \".md\" )):\n         raise   HTTPException (status_code= 400 , detail= \"PDF، TXT، MD قوبۇل قىلىنىدۇ\" )\n\n     # ۋاقىتلىق ھۆججەت ساقلاش \n     with   tempfile . NamedTemporaryFile (delete= False , suffix= file .filename)  as   tmp :\n         tmp . write ( await   file . read ())\n         tmp_path  =  tmp .name\n\n     try :\n         # يوللاش ۋە بۆلۈش \n         loader    =  PyPDFLoader ( tmp_path )  if   file .filename. endswith ( \".pdf\" )  else   TextLoader ( tmp_path )\n         docs      =  loader . load ()\n         splitter  =  RecursiveCharacterTextSplitter (chunk_size= 512 , chunk_overlap= 64 )\n         chunks    =  splitter . split_documents ( docs )\n\n         # Vector DB غا قوشۇش \n         db  =  Chroma (collection_name= collection , embedding_function= embeddings , persist_directory= \"./chroma\" )\n         db . add_documents ( chunks )\n\n         return  { \"message\" :  f\"{len(chunks)} بۆلۈك قوشۇلدى\" ,  \"collection\" :  collection }\n     finally :\n         os . unlink ( tmp_path )\n\n # ── RAG سوئال ──────────────────────────────────────────── \n @router.post ( \"/query\" , response_model= RAGResponse )\n async def   rag_query (\n     request :       RAGRequest ,\n     current_user :  dict  =  Depends ( get_current_user ),\n):\n     db         =  Chroma (collection_name= request .collection, embedding_function= embeddings , persist_directory= \"./chroma\" )\n     retriever  =  db . as_retriever (search_kwargs={ \"k\" :  request .top_k})\n     llm        =  get_llm ( request .model)\n\n     qa_prompt  =  ChatPromptTemplate . from_messages ([\n        ( \"system\" ,  \"پەقەت بېرىلگەن مەزمۇنغا ئاساسلانغان جاۋاب بەر:\\n{context}\" ),\n        ( \"human\" ,   \"{input}\" ),\n    ])\n\n     chain   =  create_retrieval_chain ( retriever ,  create_stuff_documents_chain ( llm ,  qa_prompt ))\n     result  =  await   chain . ainvoke ({ \"input\" :  request .query})\n\n     sources  = []\n     if   request .with_sources:\n         sources  = [{\n             \"content\" :  d .page_content[: 200 ],\n             \"source\" :   d .metadata. get ( \"source\" ,  \"نامەلۇم\" ),\n        }  for   d   in   result [ \"context\" ]]\n\n     return   RAGResponse (answer= result [ \"answer\" ], sources= sources , tokens= 0 )"
+    },
+    {
+      "type": "heading",
+      "text": "Agent API نۇقتىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "قورال ئىشلىتىدىغان Agent — تور ئىزدەش، ھېسابلاش، ھۆججەت"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/api/v1/agent.py"
+    },
+    {
+      "type": "code",
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   fastapi             import   APIRouter ,  Depends \n from   pydantic            import   BaseModel \n from   langchain_classic.agents    import   AgentExecutor ,  create_tool_calling_agent \n from   langchain.tools     import   tool \n from   langchain_community.tools   import   DuckDuckGoSearchRun \n from   langchain_core.prompts      import   ChatPromptTemplate ,  MessagesPlaceholder \n from   app.services.llm_service    import   get_llm \n from   app.models.schemas          import   ModelChoice \n from   app.core.auth               import   get_current_user \n\n router  =  APIRouter ()\n\n class   AgentRequest ( BaseModel ):\n    task:   str \n    model:  ModelChoice  =  ModelChoice .GPT6_LUNA\n\n # ── قوراللار تارىفى ────────────────────────────────────── \n @tool \n def   calculate ( expression :  str ) ->  str :\n     \"\"\"ماتېماتىكىلىق ئىپادىنى ھېسابلا. مىسال: 2+2, sqrt(16)\"\"\" \n     import   math \n     try :\n         return   str ( eval ( expression , { \"__builtins__\" : {}},  vars ( math )))\n     except   Exception   as   e :\n         return   f\"خاتالىق: {e}\" \n\n tools  = [ DuckDuckGoSearchRun (),  calculate ]\n\n @router.post ( \"/run\" )\n async def   run_agent (\n     request :       AgentRequest ,\n     current_user :  dict  =  Depends ( get_current_user ),\n):\n     llm     =  get_llm ( request .model)\n     prompt  =  ChatPromptTemplate . from_messages ([\n        ( \"system\" ,  \"سەن ئۇيغۇرچە ياردەمچىسەن. قورالدىن ئىشلىت.\" ),\n        ( \"human\" ,   \"{input}\" ),\n         MessagesPlaceholder ( \"agent_scratchpad\" ),\n    ])\n\n     agent     =  create_tool_calling_agent ( llm ,  tools ,  prompt )\n     executor  =  AgentExecutor ( agent = agent ,  tools = tools , max_iterations= 5 )\n\n     result  =  await   executor . ainvoke ({ \"input\" :  request .task})\n     return  { \"output\" :  result [ \"output\" ]}"
+    },
+    {
+      "type": "heading",
+      "text": "WebSocket — يىلتىز ئىككى تەرەپلىك",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "WebSocket ئارقىلىق يىلتىز سۆھبەت — چات ئەپ ئۈچۈن"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "app/api/v1/websocket.py"
+    },
+    {
+      "type": "code",
+      "text": "from   fastapi             import   APIRouter ,  WebSocket ,  WebSocketDisconnect \n from   langchain_openai    import   ChatOpenAI \n from   langchain_core.messages   import   HumanMessage ,  SystemMessage \n import   json \n\n router  =  APIRouter ()\n\n # بارلىق باغلانغان ئىشلەتكۈچىلەرنى ساقلاش \n connections :  dict [ str ,  WebSocket ] = {}\n\n @router.websocket ( \"/ws/{session_id}\" )\n async def   websocket_chat ( websocket :  WebSocket ,  session_id :  str ):\n     await   websocket . accept ()\n     connections [ session_id ] =  websocket \n\n     llm       =  ChatOpenAI (model= \"gpt-6-luna\" , streaming= True )\n     history   = [ SystemMessage (content= \"سەن ئۇيغۇرچە ياردەمچىسەن.\" )]\n\n     try :\n         while   True :\n             # ئىشلەتكۈچىدىن سوئال قوبۇل قىلىش \n             data     =  await   websocket . receive_text ()\n             payload  =  json . loads ( data )\n             history . append ( HumanMessage (content= payload [ \"message\" ]))\n\n             # ئاقىملىق جاۋاب يوللاش \n             full_response  =  \"\" \n             async for   chunk   in   llm . astream ( history ):\n                 if   chunk .content:\n                     full_response  +=  chunk .content\n                     await   websocket . send_json ({\n                         \"type\" :     \"chunk\" ,\n                         \"content\" :  chunk .content\n                    })\n\n             # تاماملاندى \n             await   websocket . send_json ({ \"type\" :  \"done\" ,  \"content\" :  \"\" })\n             history . append ( AIMessage (content= full_response ))\n\n     except   WebSocketDisconnect :\n         connections . pop ( session_id ,  None )"
+    },
+    {
+      "type": "heading",
+      "text": "Docker ۋە يايدۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Production دەرىجىدە يايدۇرۇش — Docker، Nginx، HTTPS"
+    },
+    {
+      "type": "paragraph",
+      "text": "DOCKERFILE"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dockerfile"
+    },
+    {
+      "type": "code",
+      "text": "FROM  python: 3.12-slim \n\n WORKDIR  /app\n\n # تەلەپلەر \n COPY  requirements.txt .\n RUN  pip install --no-cache-dir -r requirements.txt\n\n # كود \n COPY  . .\n\n # Healthcheck \n HEALTHCHECK  --interval= 30s  --timeout= 10s  \\\n     CMD  curl -f http://localhost: 8000 /health || exit  1 \n\n # ئىجرا \n CMD  [ \"uvicorn\" ,  \"app.main:app\" ,  \"--host\" ,  \"0.0.0.0\" ,  \"--port\" ,  \"8000\" ,  \"--workers\" ,  \"4\" ]"
+    },
+    {
+      "type": "paragraph",
+      "text": "YAML"
+    },
+    {
+      "type": "paragraph",
+      "text": "docker-compose.yml"
+    },
+    {
+      "type": "code",
+      "text": " services :\n   api :\n     build : .\n     ports : [ \"8000:8000\" ]\n     environment :\n      -  OPENAI_API_KEY =${OPENAI_API_KEY}\n      -  ANTHROPIC_API_KEY =${ANTHROPIC_API_KEY}\n      -  SECRET_KEY =${SECRET_KEY}\n      -  REDIS_URL =redis://redis: 6379 \n     depends_on : [redis]\n     volumes :\n      -  ./chroma_db :/app/chroma_db\n     restart : unless-stopped\n\n   redis :\n     image : redis: 7-alpine \n     volumes : [redis_data:/data]\n     restart : unless-stopped\n\n   nginx :\n     image : nginx:alpine\n     ports : [ \"80:80\" ,  \"443:443\" ]\n     volumes :\n      - ./nginx.conf:/etc/nginx/nginx.conf\n      - ./certs:/etc/ssl/certs\n     depends_on : [api]\n\n volumes : {redis_data:}"
+    },
+    {
+      "type": "heading",
+      "text": "تولۇق API نۇقتىلىرى خۇلاسىسى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "نۇقتا",
+          "ئۇسۇل",
+          "ئۇيغۇرچە",
+          "Auth"
+        ],
+        [
+          "/api/v1/auth/token",
+          "POST",
+          "JWT token ئېلىش",
+          "ئاچىق"
+        ],
+        [
+          "/api/v1/chat/completions",
+          "POST",
+          "LLM جاۋاب ئېلىش",
+          "JWT"
+        ],
+        [
+          "/api/v1/stream/chat",
+          "POST",
+          "ئاقىملىق SSE جاۋاب",
+          "JWT"
+        ],
+        [
+          "/api/v1/rag/upload",
+          "POST",
+          "ھۆججەت يوللاش",
+          "JWT"
+        ],
+        [
+          "/api/v1/rag/query",
+          "POST",
+          "RAG سوئال-جاۋاب",
+          "JWT"
+        ],
+        [
+          "/api/v1/agent/run",
+          "POST",
+          "Agent ۋەزىپىسى",
+          "JWT"
+        ],
+        [
+          "/ws/{session_id}",
+          "WS",
+          "يىلتىز سۆھبەت",
+          "JWT"
+        ],
+        [
+          "/health",
+          "GET",
+          "سىستېما ساغلاملىقى",
+          "ئاچىق"
+        ],
+        [
+          "/docs",
+          "GET",
+          "Swagger UI",
+          "ئاچىق"
+        ]
+      ]
+    },
+    {
+      "type": "link",
+      "text": "FastAPI رەسمىي ھۆججىتى",
+      "href": "https://fastapi.tiangolo.com/"
+    },
+    {
+      "type": "link",
+      "text": "LangChain v1 كۆچۈش قوللانمىسى (langchain-classic)",
+      "href": "https://docs.langchain.com/oss/python/migrate/langchain-v1"
+    },
+    {
+      "type": "link",
+      "text": "LangChain — ئۇيغۇرچە قوللانما",
+      "href": "/articles/langchain"
+    },
+    {
+      "type": "link",
+      "text": "Ollama — يەرلىك LLM",
+      "href": "/articles/ollama-local-llm"
+    }
+  ],
+  "faq": [
+    {
+      "question": "بۇ قوللانمىدىكى كودقا قايسى بوغچىلار كېرەك؟",
+      "answer": "fastapi، uvicorn، pydantic-settings، langchain، langchain-openai، langchain-anthropic، langchain-ollama، langchain-chroma، langchain-community ۋە كونا retrieval/agent API لىرى ئۈچۈن langchain-classic."
+    },
+    {
+      "question": "قايسى مودېلنى سۈكۈتتىكى قىلىپ تاللىسام بولىدۇ؟",
+      "answer": "ئەرزان ۋە تېز جاۋاب ئۈچۈن gpt-6-luna (1M token غا $0.10/$0.50)، تېخىمۇ كۈچلۈك جاۋاب ئۈچۈن gpt-6-sol ياكى claude-sonnet-5-5 ($2/$10)، ھەقسىز يەرلىك ئىجرا ئۈچۈن Ollama دىكى gemma4:e4b."
+    }
+  ]
+}

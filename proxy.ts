@@ -75,7 +75,8 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Match all paths except static files and API routes
-    "/((?!api|_next/static|_next/image|favicon.ico|assets|icon|.*\\..*|sitemap.xml|robots.txt).*)",
+    // Match all paths except static files, API routes and the admin
+    // dashboard (app/admin), which is not a localized page.
+    "/((?!api|admin(?:/|$)|_next/static|_next/image|favicon.ico|assets|icon|.*\\..*|sitemap.xml|robots.txt).*)",
   ],
 };

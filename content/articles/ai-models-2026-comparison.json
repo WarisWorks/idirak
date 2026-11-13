@@ -1,0 +1,217 @@
+{
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "2026-يىلى 10-ئاي: AI مودېلىنى قانداق تاللايمىز؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+    },
+    {
+      "type": "paragraph",
+      "text": "بۇ سېلىشتۇرما OpenAI ۋە Anthropic نىڭ ھازىرقى رەسمىي كاتالوگىغا قارىتىلغان. ئۇ بارلىق شىركەتلەرنى ئۆز ئىچىگە ئالغان دۇنيا رەت تەرتىپى ئەمەس. «ئەڭ ياخشى» دېگەن قارارنى ئۆز ۋەزىپىڭىزدىكى نەتىجە، ۋاقىت ۋە تەننەرخ بىلەن چىقىرىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "OpenAI: Astra، Sol ۋە Luna",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "API ID",
+          "ئاساسلىق ئىشلىتىش",
+          "كىرگۈزۈش / چىقىرىش"
+        ],
+        [
+          "GPT-6 Astra",
+          "gpt-6-astra",
+          "مۇرەككەپ تەپەككۇر، كودلاش ۋە قوراللىق خىزمەت",
+          "$10 / $50"
+        ],
+        [
+          "GPT-6.1 Sol",
+          "gpt-6.1-sol",
+          "كود، ھۆججەت ۋە كۆپ باسقۇچلۇق خىزمەتتە ئىقتىدار بىلەن تەننەرخنى تەڭپۇڭلاشتۇرۇش",
+          "$2 / $10"
+        ],
+        [
+          "GPT-6 Luna",
+          "gpt-6-luna",
+          "تۈرلەش، ئۇچۇر ئايرىش ۋە كۆپ ھەجىملىك ئېنىق ۋەزىپە",
+          "$0.10 / $0.50"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Anthropic: Fable، Opus، Sonnet ۋە Haiku",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "API ID",
+          "ئاساسلىق ئورنى",
+          "كىرگۈزۈش / چىقىرىش"
+        ],
+        [
+          "Claude Fable 5.1",
+          "claude-fable-5-1",
+          "قىيىن تەپەككۇر ۋە ئۇزۇن مۇددەتلىك agent خىزمىتى",
+          "$10 / $50"
+        ],
+        [
+          "Claude Opus 5.5",
+          "claude-opus-5-5",
+          "مۇرەككەپ كودلاش ۋە بىلىم خىزمىتى",
+          "$4 / $20"
+        ],
+        [
+          "Claude Sonnet 5.5",
+          "claude-sonnet-5-5",
+          "تېزلىك ۋە ئىقتىدار تەڭپۇڭلۇقى",
+          "$2 / $10"
+        ],
+        [
+          "Claude Haiku 5.5",
+          "claude-haiku-5-5",
+          "تېز، يېنىك ۋە كۆپ ھەجىملىك خىزمەت",
+          "$0.10 / $0.50"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT ياكى Claude ئايلىق ئابونت ھەققى ئەمەس. Cache، قورال چاقىرىش، ئۇزۇن context ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Haiku 5.5 نىڭ باھاسى 100K token غىچە بولغان تەلەپ ئۈچۈن؛ ئۇنىڭدىن ئۇزۇن تەلەپتە $0.50 / $2.50. Haiku 4.5 ($1 / $5) ھازىر كونا (legacy) مودېل."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۆكتەبىردىكى يېڭىلىقلار: Anthropic 2026-يىلى 7-ئۆكتەبىر Claude Haiku 5.5 نى ئېلان قىلدى. OpenAI بولسا 7-ئۆكتەبىردىن باشلاپ ChatGPT نىڭ Chat بۆلىكىدە GPT-6 نى ئىشلىتىشكە باشلىدى: Plus ۋە ئۇنىڭدىن يۇقىرى پىلانلاردا GPT-6 Sol، Free ۋە Go دا GPT-6 Luna."
+    },
+    {
+      "type": "heading",
+      "text": "Context ۋە چىقىرىش چېكى",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "Context",
+          "ئەڭ كۆپ چىقىرىش"
+        ],
+        [
+          "GPT-6 Astra / GPT-6.1 Sol / GPT-6 Luna",
+          "1,050,000 token",
+          "128,000 token"
+        ],
+        [
+          "Claude Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5",
+          "1,000,000 token",
+          "128,000 token"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Terra قەيەردە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "GPT-5.6 Terra ئىلگىرىكى GPT-5.6 ئائىلىسىگە تەۋە. ھازىرقى GPT-6 ئائىلىسىدە ھەممە قاتلامنىڭ ئىسمى ئوخشاش ئەمەس؛ Terra نى GPT-6.1 Sol نىڭ باشقا نامى دەپ قارىماڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Idirak نىڭ ئەمەلىي سىناق ئۇسۇلى",
+      "level": 2
+    },
+    {
+      "type": "list-item",
+      "text": "بىر خىل 10 ۋەزىپە تەييارلاڭ: ئۇيغۇرچە تەھرىرلەش، تەرجىمە، كود تۈزىتىش، ھۆججەتتىن مەنبە بىلەن جاۋاب تېپىش ۋە ئۇچۇر ئايرىش."
+    },
+    {
+      "type": "list-item",
+      "text": "ھەر مودېلغا ئوخشاش ھۆججەت، تەلەپ ۋە چىقىرىش شەكلىنى بېرىڭ. توغرىلىق، RTL، مەنبە ئىزچىللىقى، ۋاقىت ۋە ھەقىقىي token تەننەرخىنى خاتىرىلەڭ."
+    },
+    {
+      "type": "list-item",
+      "text": "مودېلنىڭ بىر benchmark دىكى نومۇرىنى ئۇيغۇرچە ئىقتىدار ياكى ئۆز كود ئامبىرىڭىزدىكى نەتىجە بىلەن تەڭلەشتۈرمەڭ. بۇ يەردە يېڭى benchmark نومۇرى ياسالمىدى."
+    },
+    {
+      "type": "heading",
+      "text": "API بىلەن ChatGPT / Claude ئابونتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "API ID، token باھاسى ۋە context چېكى API مۇھىتىغا تەۋە. Chat، Work، Codex ۋە Claude كۆرۈنمە يۈزىدىكى زىيارەت، تاللاش ۋە ئىشلىتىش مىقدارى ئايرىم بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "مەنبەلەر",
+      "level": 2
+    },
+    {
+      "type": "link",
+      "text": "OpenAI مودېل كاتالوگى",
+      "href": "https://developers.openai.com/api/docs/models"
+    },
+    {
+      "type": "link",
+      "text": "GPT-6.1 Sol ئۆلچىمى",
+      "href": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+    },
+    {
+      "type": "link",
+      "text": "GPT-6 Luna ئۆلچىمى",
+      "href": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    },
+    {
+      "type": "link",
+      "text": "Anthropic مودېل كاتالوگى",
+      "href": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "type": "link",
+      "text": "Claude Haiku 5.5 نىڭ ئېلانى",
+      "href": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT دا GPT-6",
+      "href": "https://openai.com/index/gpt-6-for-everyone/"
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT مودېل زىيارىتى",
+      "href": "https://learn.chatgpt.com/docs/models"
+    }
+  ],
+  "faq": [
+    {
+      "question": "قايسى مودېل ئەڭ ياخشى؟",
+      "answer": "ۋەزىپە، تەننەرخ ۋە سىناق نەتىجىسىگە باغلىق. ئوخشاش ئۇيغۇرچە ۋە كودلاش ۋەزىپىلىرىدە توغرىلىق، ۋاقىت ۋە token ئىشلىتىشنى سېلىشتۇرۇڭ."
+    },
+    {
+      "question": "API باھاسى ئايلىق ئابونت ھەققىمۇ؟",
+      "answer": "ياق. بۇ بەتتىكى جەدۋەل ھەر 1 مىليون token نىڭ ئۆلچەملىك API باھاسىنى كۆرسىتىدۇ؛ ChatGPT ياكى Claude ئابونتى ئايرىم."
+    },
+    {
+      "question": "GPT-6.1 Sol ۋە Luna Chat تا بارمۇ؟",
+      "answer": "ChatGPT نىڭ Work ۋە Codex مۇھىتىدا زىيارەت شەرتىگە ئاساسەن بار؛ ئادەتتىكى Chat مۇھىتىدا ئەمەس."
+    }
+  ]
+}

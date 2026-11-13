@@ -189,6 +189,12 @@ const nextConfig: NextConfig = {
     "/\\[locale\\]/news": ["./content/news/**/*.md"],
     "/\\[locale\\]/news/\\[slug\\]": ["./content/news/**/*.md"],
     "/sitemap.xml": ["./content/news/**/*.md"],
+    // Article bodies and FAQs (content/articles/<id>.json) are read the same
+    // way; the body search API reads them on every request.
+    "/\\[locale\\]/articles/\\[id\\]": ["./content/articles/*.json"],
+    "/api/articles/search": ["./content/articles/*.json"],
+    // The admin's IndexNow button reads the public key file.
+    "/api/admin/indexnow": ["./public/*.txt"],
   },
 
   // Allow local dev access via 127.0.0.1 (in addition to localhost)

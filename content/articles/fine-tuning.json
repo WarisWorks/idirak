@@ -1,0 +1,467 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// DATASET · SFT · LORA · QLORA · EVAL"
+    },
+    {
+      "type": "heading",
+      "text": "Fine-tuning",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "ئۇيغۇرچە قوللانما — مودېلنى ئۆز ۋەزىپىڭىزگە خاسلاشتۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Fine-tuning دېگەن پەقەت «مودېلنى قايتا ئۆگىتىش» ئەمەس. ئۇ بولسا model behavior، tone، output format ۋە task skill نى ئۆز سانلىقىڭىزغا ئاساسەن خاسلاشتۇرۇش ئۇسۇلى. بۇ بەتتە SFT، LoRA، QLoRA، dataset design، evaluation، deployment ۋە قاچان RAG نى تاللاش كېرەكلىكىنى بىر يەرگە توپلىدۇق."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — Fine-tuning نېمە 02 — قاچان ئىشلىتىمىز 03 — SFT / LoRA / QLoRA 04 — Dataset 05 — Training Loop 06 — Evaluation 07 — RAG بىلەن پەرقى 08 — Deploy"
+    },
+    {
+      "type": "heading",
+      "text": "trainer-pipeline",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "prompt / response pairs ياكى instruction datasets"
+    },
+    {
+      "type": "paragraph",
+      "text": "full fine-tune، LoRA ياكى QLoRA"
+    },
+    {
+      "type": "paragraph",
+      "text": "loss، held-out set، human review"
+    },
+    {
+      "type": "paragraph",
+      "text": "adapter merge ياكى separate deployment"
+    },
+    {
+      "type": "heading",
+      "text": "Fine-tuning دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Pretrained model نىڭ بىلىمىنى ئۆز ۋەزىپىڭىزگە ماسلاشتۇرۇش"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fine-tuning — ئاللىبۇرۇن pretraining قىلغان مودېلنى ئۆزىڭىزنىڭ data ۋە objective ىڭىز بىلەن قايتا تەڭشەش. نىشانى يېڭى دۇنيا بىلىمىنى «كۆچۈرۈش» ئەمەس؛ بەلكى مودېلنىڭ قىلمىش، ئۇسلۇپ، فورمات ۋە مەخسۇس ۋەزىپە ماھارىتى نى ياخشىلاش."
+    },
+    {
+      "type": "heading",
+      "text": "Pretraining",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Fine-tuning",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Prompting Only",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "قاچان Fine-tuning قىلىمىز؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر قانداق مەسىلىگە fine-tuning قىلماڭ؛ نىشان ئېنىق بولسۇن"
+    },
+    {
+      "type": "heading",
+      "text": "ئۇسلۇبنى مۇستەھكەملەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Brand voice، support tone ياكى report style دائىم ئوخشاش بولسۇن دېسىڭىز fine-tuning پايدىلىق."
+    },
+    {
+      "type": "heading",
+      "text": "مۇقىم فورمات",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Always-valid JSON، label schema ياكى strict extraction task لاردا prompt only دائىم يېتەرلىك بولمايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "بەلگىلىك task ماھارىتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Classification، rewrite، routing ياكى domain-specific instruction following ئۈچۈن ياخشى."
+    },
+    {
+      "type": "heading",
+      "text": "يېڭى بىلىمنى ساقلاش ئۈچۈن ئەمەس",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Docs دائىم يېڭىلىنىدىغان بولسا RAG ياخشى. Fine-tuning نى live knowledge database دەپ قارىماڭ."
+    },
+    {
+      "type": "heading",
+      "text": "قىسقا قارار قائىدىسى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەگەر مەسىلە behavior ، style ياكى format stability بولسا fine-tuning نى ئويلاڭ. ئەگەر مەسىلە fresh facts ياكى document grounding بولسا RAG نى ئالدىغا قويۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "SFT، LoRA ۋە QLoRA",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Full fine-tune نىلالا بىلمەسلىكنىڭ ئۆزىلا پايدا"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۇسۇل",
+          "نېمە ئۆزگىرىدۇ",
+          "ئەۋزەللىكى",
+          "نۇقتا"
+        ],
+        [
+          "SFT",
+          "instruction-following training",
+          "باشلىنىشقا چۈشىنىشلىك",
+          "ئەڭ كۆپ ئىشلىتىلىدۇ"
+        ],
+        [
+          "Full Fine-tune",
+          "كۆپ پارامېتر",
+          "يۇقىرى flexibility",
+          "compute قىممەت"
+        ],
+        [
+          "LoRA",
+          "adapter matrices",
+          "ئارزان، تېز",
+          "practical default"
+        ],
+        [
+          "QLoRA",
+          "quantized base + LoRA",
+          "memory تېجەيدۇ",
+          "single GPU friendly"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "LORA CONFIG"
+    },
+    {
+      "type": "paragraph",
+      "text": "lora_config.py"
+    },
+    {
+      "type": "code",
+      "text": "from peft import LoraConfig\n\nlora_config = LoraConfig(\n    r=16,\n    lora_alpha=32,\n    lora_dropout=0.05,\n    target_modules=\"all-linear\",  # ياكى [\"q_proj\", \"v_proj\"]\n    task_type=\"CAUSAL_LM\",\n)"
+    },
+    {
+      "type": "heading",
+      "text": "Dataset قانداق بولۇشى كېرەك؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ كۆپ خاتالىق dataset design تىن كېلىدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "Real-world input قا ئوخشىسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Training prompt لىرى future production use-case غا ئوخشىمىسا model benchmark تا ياخشى، ئەمما production دا ناچار بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Response سۈپىتىنى ئۆزىڭىز بەلگىلەڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Model قا قانداق جاۋاب چىقىرىشنى ئۆگىتىۋاتىسىز. Weak target = weak model behavior."
+    },
+    {
+      "type": "heading",
+      "text": "مىساللار بىر خىل بولمىسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Edge case، hard case ۋە normal case نى قوشۇڭ. پەقەت ئاددىي مىساللار بىلەن training قىلسىڭىز generalized behavior بولمايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "train / eval نى ئايرىڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Eval set قا training sample ئوخشاپ قالسا fake success كۆرۈنىدۇ. Leakage دىن ساقلىنىڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "JSONL"
+    },
+    {
+      "type": "paragraph",
+      "text": "dataset.jsonl"
+    },
+    {
+      "type": "code",
+      "text": "{\"messages\":[\n  {\"role\":\"system\",\"content\":\"You write concise Uyghur product summaries.\"},\n  {\"role\":\"user\",\"content\":\"مەزكۇر SaaS قورالىنى 4 bullet دا تونۇشتۇر\"},\n  {\"role\":\"assistant\",\"content\":\"- ...\"}\n]}\n{\"messages\":[\n  {\"role\":\"system\",\"content\":\"Return valid JSON only.\"},\n  {\"role\":\"user\",\"content\":\"Ticket نى category بويىچە classify قىلىڭ\"},\n  {\"role\":\"assistant\",\"content\":\"{\\\"label\\\":\\\"billing\\\",\\\"confidence\\\":0.93}\"}\n]}"
+    },
+    {
+      "type": "heading",
+      "text": "Training Pipeline",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Fine-tuning بىر قېتىملىق button ئەمەس؛ iteration كېرەك"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "train_sft.py"
+    },
+    {
+      "type": "code",
+      "text": "# pip install -U trl peft datasets   (TRL 1.16, PEFT 0.21 — 2026-10)\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom trl import SFTConfig, SFTTrainer\n\ndata = load_dataset(\"json\", data_files=\"dataset.jsonl\", split=\"train\")\nsplit = data.train_test_split(test_size=0.1, seed=42)\n\ntrainer = SFTTrainer(\n    model=\"Qwen/Qwen3-0.6B\",          # كىچىك مودېلدا سىناپ، ئاندىن چوڭايتىڭ\n    train_dataset=split[\"train\"],\n    eval_dataset=split[\"test\"],\n    peft_config=LoraConfig(r=16, lora_alpha=32, target_modules=\"all-linear\"),\n    args=SFTConfig(\n        output_dir=\"uy-lora\",\n        per_device_train_batch_size=4,\n        learning_rate=2e-4,\n        num_train_epochs=2,\n        assistant_only_loss=True,     # پەقەت assistant جاۋابىدىن ئۆگىنىدۇ\n    ),\n)\ntrainer.train()\nprint(trainer.evaluate())\ntrainer.save_model(\"uy-lora\")      # adapter نىلا ساقلايدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ كۆپ خاتالىق",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Loss چۈشتى دەپلا project مۇۋەپپەقىيەتلىك بولمايدۇ. Production metric، held-out tasks ۋە human review يوق fine-tuning كۆپىنچە «pretty loss chart» بىلەنلا تۈگەيدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Evaluation قانداق بولۇشى كېرەك؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Training objective بىلەن business objective ئوخشاش بولمايدۇ"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Metric",
+          "نېمىنى كۆرىدۇ",
+          "قاچان مۇھىم",
+          "تەۋسىيە"
+        ],
+        [
+          "Format Accuracy",
+          "JSON ياكى schema توغرامۇ",
+          "structured output",
+          "parser ئارقىلىق باھالاڭ"
+        ],
+        [
+          "Task Accuracy",
+          "label/result توغرىمۇ",
+          "classification/extraction",
+          "gold set قۇرۇڭ"
+        ],
+        [
+          "Style Match",
+          "tone and wording",
+          "brand voice",
+          "human rubric ئىشلىتىڭ"
+        ],
+        [
+          "Latency/Cost",
+          "serve قىلالامدۇ",
+          "production traffic",
+          "base model بىلەن سېلىشتۇرۇڭ"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Bad Eval",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Better Eval",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Best Eval",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Fine-tuning vs RAG vs Prompt Engineering",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىر-بىرىنىڭ ئورنىغا ھەممىسىنى ئىشلىتىش لازىم ئەمەس"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مەسىلە",
+          "ئەڭ ياخشى چارە",
+          "نېمىشقا",
+          "ئىزاھ"
+        ],
+        [
+          "ئۇسلۇپ دائىم ئۆزگىرىپ كەتتى",
+          "Fine-tuning",
+          "behavior stabilize قىلىدۇ",
+          "brand use-case"
+        ],
+        [
+          "Docs تېز يېڭىلىنىدۇ",
+          "RAG",
+          "fresh knowledge لازىم",
+          "knowledge-heavy"
+        ],
+        [
+          "Task ئاددىي، budget ئاز",
+          "Prompting",
+          "build fastest",
+          "prototype first"
+        ],
+        [
+          "Format + grounded facts ئىككىسىمۇ لازىم",
+          "RAG + Fine-tune",
+          "behavior + facts",
+          "hybrid stack"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Pragmatic path: ئالدى بىلەن prompt ۋە eval نى ياخشىلاڭ. كېيىن need بولسا RAG قوشۇڭ. Fine-tuning نى شۇنداقتىمۇ behavior gap قالغاندا ئىشلىتىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Deploy ۋە Maintenance",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Training ئاخىرلاشسا project تۈگىدى دېگەنلىك ئەمەس"
+    },
+    {
+      "type": "heading",
+      "text": "Dataset ۋە adapter نى version قىل",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "قايسى dataset، قايسى hyperparameter، قايسى checkpoint production دا يۈرۈۋاتقانلىقى ئېنىق بولسۇن."
+    },
+    {
+      "type": "heading",
+      "text": "قايتىش يولى بولسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "New fine-tune سۈپەتنى ناچارلاشتۇرسا base model ياكى previous adapter غا تېز قايتالايسىز."
+    },
+    {
+      "type": "heading",
+      "text": "Online behavior نى كۆرۈپ تۇر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Real prompts dataset قا ئوخشىمايدۇ. Error bucket ۋە human feedback ئارقىلىق drift نى بايقاڭ."
+    },
+    {
+      "type": "heading",
+      "text": "قايتا training نى بىھۇدە قىلما",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مەسىلە knowledge freshness بولسا retrain ئەمەس، RAG ياكى retrieval layer نى ياخشىلاش لازىم بولۇشى مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ قىسقا يەكۈن",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Fine-tuning = behavior engineering. Dataset، eval ۋە deployment discipline بولسالا پايدا بېرىدۇ. پەقەت training script نىڭ ئۆزى project ئەمەس."
+    },
+    {
+      "type": "link",
+      "text": "TRL — SFT Trainer (رەسمىي)",
+      "href": "https://huggingface.co/docs/trl/sft_trainer"
+    },
+    {
+      "type": "link",
+      "text": "PEFT / LoRA ھۆججىتى",
+      "href": "https://huggingface.co/docs/peft/index"
+    },
+    {
+      "type": "link",
+      "text": "Fine-tuning ياكى RAG؟",
+      "href": "/articles/fine-tuning-vs-rag"
+    },
+    {
+      "type": "link",
+      "text": "ئوچۇق مەنبەلىك LLM لار",
+      "href": "/articles/open-source-llms"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Fine-tuning نېمە؟",
+      "answer": "تەييار مودېلنى ئۆز مىساللىرىڭىز بىلەن قوشۇمچە تەربىيەلەپ، ئۇسلۇب، فورمات ياكى بەلگىلىك ۋەزىپە ماھارىتىنى مۇقىملاشتۇرۇش."
+    },
+    {
+      "question": "LoRA بىلەن QLoRA نىڭ پەرقى نېمە؟",
+      "answer": "LoRA پەقەت كىچىك adapter ماترىتسىلىرىنى تەربىيەلەيدۇ؛ QLoRA بولسا base مودېلنى 4-bit قىلىپ، memory نى تېخىمۇ تېجەيدۇ."
+    },
+    {
+      "question": "يېڭى بىلىم قوشۇش ئۈچۈن fine-tune قىلسام بولامدۇ؟",
+      "answer": "ئادەتتە ياق. دائىم يېڭىلىنىدىغان بىلىم ئۈچۈن RAG ياخشى؛ fine-tuning ھەرىكەت ۋە فورماتنى ئۆزگەرتىشكە ماس."
+    }
+  ]
+}

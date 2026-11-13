@@ -1,0 +1,599 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "OpenAI ۋە ChatGPT — 2026-يىلى ئۆكتەبىر ھالىتى"
+    },
+    {
+      "type": "heading",
+      "text": "OpenAI ۋە ChatGPT",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "ChatGPT، Work، Codex، dots ۋە OpenAI API ھەققىدە ئۇيغۇرچە قوللانما. مودېلنىڭ نامى، مەھسۇلاتنىڭ ئىسمى ۋە ئىشلىتىش مۇھىتىنى ئايرىپ چۈشىنىمىز."
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "OpenAI دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«AGI (ئومۇمىي سۈنئىي ئىدراك) نىڭ پۈتۈن ئىنسانىيەتكە پايدا يەتكۈزۈشىگە كاپالەتلىك قىلىش» مەقسىتىدە قۇرۇلغان تەتقىقات ۋە مەھسۇلات شىركىتى."
+    },
+    {
+      "type": "paragraph",
+      "text": "🏛️"
+    },
+    {
+      "type": "heading",
+      "text": "شىركەت تارىخى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI 2015-يىلى San Francisco دا غەيرى تىجارەت تەشكىلات سۈپىتىدە قۇرۇلغان. قۇرغۇچىلار ئىچىدە Sam Altman، Elon Musk ۋە Greg Brockman قاتارلىقلار بار. 2019-يىلى تەتقىقات ۋە مەھسۇلاتنى كېڭەيتىش ئۈچۈن غەيرى تىجارەت تەشكىلاتنىڭ كونتروللۇقىدىكى تىجارەت شىركىتى قۇرۇلدى."
+    },
+    {
+      "type": "paragraph",
+      "text": "💥"
+    },
+    {
+      "type": "heading",
+      "text": "ChatGPT ئىنقىلابى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "ChatGPT 2022-يىلى 30-نويابىر ئېلان قىلىنىپ، 5 كۈن ئىچىدە 1 مىليون ئىشلەتكۈچىگە يەتتى. OpenAI نىڭ 2026-يىلى 7-ئۆكتەبىردىكى ئېلانىغا كۆرە، ھازىر ChatGPT نى ھەر ھەپتىدە 1.2 مىلياردتىن ئارتۇق ئادەم ئىشلىتىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "🏗️"
+    },
+    {
+      "type": "heading",
+      "text": "تەشكىلات قۇرۇلمىسى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "2025-يىلى 28-ئۆكتەبىر ئېلان قىلىنغان يېڭى قۇرۇلما بويىچە، غەيرى تىجارەت تەشكىلات OpenAI Foundation دەپ ئاتالدى؛ تىجارەت قىسمى OpenAI Group PBC (ئاممىۋى مەنپەئەت شىركىتى) غا ئايلاندى. Foundation Group نى كونترول قىلىدۇ ۋە ئۇنىڭ مۇدىرىيەت ئەزالىرىنى تەيىنلەيدۇ. قايتا قۇرۇلما تاماملانغاندا Foundation Group نىڭ 26%، Microsoft تەخمىنەن 27% ئۈلۈشىگە ئىگە ئىدى. CEO: Sam Altman."
+    },
+    {
+      "type": "paragraph",
+      "text": "بىخەتەرلىك مەسىلىلىرىگە Foundation نىڭ بىخەتەرلىك كومىتېتى (Safety and Security Committee) نازارەت قىلىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "💰"
+    },
+    {
+      "type": "heading",
+      "text": "مەبلەغ ۋە ھەمكارلىقلار",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Microsoft 2019-يىلى OpenAI غا $1 مىليارد مەبلەغ سالغان، كېيىن ھەمكارلىقنى كۆپ مىلياردلىق مەبلەغ بىلەن كېڭەيتكەن. 2026-يىلى 27-فېۋرال OpenAI $730 مىليارد قىممەت (مەبلەغدىن بۇرۇن) بويىچە $110 مىلياردلىق يېڭى مەبلەغنى ئېلان قىلدى: SoftBank $30 مىليارد، NVIDIA $30 مىليارد، Amazon $50 مىليارد."
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 31-مارت بۇ مەبلەغ توپلاش ئايلانمىسى $122 مىليارد ۋەدە قىلىنغان مەبلەغ بىلەن تاماملاندى؛ شىركەتنىڭ قىممىتى (مەبلەغدىن كېيىن) $852 مىليارد بولدى. بۇ قېتىم بانكا يولى ئارقىلىق شەخسىي مەبلەغ سالغۇچىلاردىنمۇ $3 مىلياردتىن ئارتۇق مەبلەغ توپلاندى."
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — تەشكىلات قۇرۇلمىسى",
+      "href": "https://openai.com/our-structure/"
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — $122 مىلياردلىق مەبلەغ (2026-03-31)",
+      "href": "https://openai.com/index/accelerating-the-next-phase-ai/"
+    },
+    {
+      "type": "heading",
+      "text": "ھازىرقى GPT-6 مودېللىرى (API)",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "API ID",
+          "ئاساسلىق ئىشلىتىش",
+          "كىرگۈزۈش / چىقىرىش"
+        ],
+        [
+          "GPT-6 Astra",
+          "gpt-6-astra",
+          "ئەڭ كۈچلۈك مودېل: مۇرەككەپ تەپەككۇر، كودلاش ۋە قوراللىق خىزمەت",
+          "$10 / $50"
+        ],
+        [
+          "GPT-6.1 Sol",
+          "gpt-6.1-sol",
+          "Astra غا يېقىن ئىقتىدار، تەننەرخى تۆۋەنرەك؛ كود، ھۆججەت ۋە ئۇزۇن خىزمەت",
+          "$2 / $10"
+        ],
+        [
+          "GPT-6 Sol",
+          "gpt-6-sol",
+          "كۈندىلىك خىزمەت ئۈچۈن تەڭپۇڭ مودېل",
+          "$2 / $10"
+        ],
+        [
+          "GPT-6 Luna",
+          "gpt-6-luna",
+          "تۈرلەش، ئۇچۇر ئايرىش ۋە كۆپ ھەجىملىك ئېنىق ۋەزىپە",
+          "$0.10 / $0.50"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "جەدۋەلدىكى باھا — ھەر 1 مىليون token ئۈچۈن ئامېرىكا دوللىرىدىكى ئۆلچەملىك API كىرگۈزۈش / چىقىرىش باھاسى؛ ChatGPT نىڭ ئايلىق ئابونت ھەققى ئەمەس. Cache، قورال چاقىرىش ۋە باشقا بىر تەرەپ قىلىش دەرىجىلىرى ئايرىم ھېسابلىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئېلان قىلىنغان ۋاقتى: GPT-6 Astra — 2026-يىلى 3-سېنتەبىر؛ GPT-6 Sol ۋە Luna — 22-سېنتەبىر؛ GPT-6.1 Sol — 29-سېنتەبىر. Astra، 6.1 Sol ۋە Luna نىڭ context چېكى 1.05M token، ئەڭ كۆپ چىقىرىشى 128K token. ھەممىسى function calling، web search، file search ۋە computer use نى قوللايدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئويلىنىش دەرىجىسى (reasoning effort): Astra ۋە 6.1 Sol دا low دىن max غىچە؛ Luna دا none دىن max غىچە."
+    },
+    {
+      "type": "paragraph",
+      "text": "GPT-5.6 Sol، Terra ۋە Luna يەنىلا بار، لېكىن ئۇلار ئالدىنقى ئەۋلاد. Terra دېگەن نام پەقەت GPT-5.6 Terra غا تەۋە؛ GPT-6 ئائىلىسىدە Terra يوق."
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — مودېللار تىزىملىكى",
+      "href": "https://developers.openai.com/api/docs/models"
+    },
+    {
+      "type": "link",
+      "text": "GPT-6 Sol ۋە Luna نىڭ ئېلانى",
+      "href": "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+    },
+    {
+      "type": "heading",
+      "text": "ئالاھىدە مودېللار",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "نېمە ئۈچۈن"
+        ],
+        [
+          "GPT-Image-2.5 Sunburst / Flare",
+          "رەسىم ھاسىل قىلىش ۋە تەھرىرلەش. Sunburst ئەڭ كۈچلۈك، Flare تېز ۋە كۈندىلىك."
+        ],
+        [
+          "GPT-Live 1",
+          "تەبىئىي ئاۋازلىق سۆھبەت (API دا 2026-يىلى 10-سېنتەبىردىن باشلاپ)."
+        ],
+        [
+          "GPT-Realtime-2.1",
+          "ھەقىقىي ۋاقىتلىق ئاۋاز ۋە تەرجىمە."
+        ],
+        [
+          "GPT-Transcribe",
+          "ئاۋازنى تېكىستكە ئايلاندۇرۇش. whisper-1 ۋە gpt-4o-transcribe 2027-يىلى 26-فېۋرال توختىتىلىدۇ."
+        ],
+        [
+          "GPT-5.6 Cyber",
+          "ھوقۇق بېرىلگەن بىخەتەرلىك تەتقىقاتى ۋە سىناق ئۈچۈن تور بىخەتەرلىك مودېلى."
+        ],
+        [
+          "GPT-Rosalind",
+          "تەستىقلانغان تەشكىلاتلار ئۈچۈن ھاياتلىق پەنلىرى تەتقىقاتى."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Decisions API: 2026-يىلى 22-ئۆكتەبىر ئومۇمىي ئىشلىتىشكە ئېچىلدى. GPT-6 Luna ئاساسىدا تۈرلەش، يۆنىلىش تاللاش قاتارلىق جاۋابى چەكلىك سوئاللارغا ناھايىتى تېز جاۋاب بېرىدۇ. باھاسى ھەر 1 مىليون كىرگۈزۈش token ئۈچۈن $0.10، چىقىرىش ئۈچۈن ھەق ئېلىنمايدۇ."
+    },
+    {
+      "type": "link",
+      "text": "Decisions API ھەققىدە",
+      "href": "https://openai.com/index/decisions-api/"
+    },
+    {
+      "type": "heading",
+      "text": "ChatGPT دىكى مودېللار ۋە پىلانلار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 7-ئۆكتەبىردىن باشلاپ ChatGPT نىڭ Chat بۆلىكىدە GPT-6 ئىشلىتىلىدۇ. يېڭى Intelligent UI ئىقتىدارى جاۋابقا رەسىم، جەدۋەل، كۇنۇپكا ۋە فورما قاتارلىق ئۆز-ئارا تەسىرلىشىدىغان ئېلېمېنتلارنى قوشالايدۇ. Plus، Pro، Business ۋە Enterprise دا GPT-6 Sol، Free ۋە Go دا GPT-6 Luna ئىشلىتىلىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Work ۋە Codex بۆلىكىدە GPT-6 Astra، GPT-6.1 Sol، GPT-6 Sol ۋە GPT-6 Luna بار. كۆرۈنىدىغان تاللاشلار پىلان، ئەپ ۋە workspace تەڭشىكىگە باغلىق."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "پىلان",
+          "ئايلىق باھا (ئامېرىكا)",
+          "ئاساسلىق ئالاھىدىلىك"
+        ],
+        [
+          "Free",
+          "$0",
+          "GPT-6 Luna بىلەن سۆھبەت؛ Codex ۋە Work چەكلىك"
+        ],
+        [
+          "Go",
+          "$8",
+          "Free دىن كۆپرەك ئىشلىتىش چېكى؛ ئېلان كۆرۈنۈشى مۇمكىن"
+        ],
+        [
+          "Plus",
+          "$20",
+          "Chat تا GPT-6 Sol؛ Work ۋە Codex تا GPT-6 Astra، GPT-6.1 Sol، GPT-6 Sol ۋە Luna"
+        ],
+        [
+          "Pro",
+          "$100 / $200 / $500",
+          "ئەڭ يۇقىرى ئىشلىتىش چېكى ۋە dots؛ $500 پىلانىدا Ultrafast"
+        ],
+        [
+          "Business / Enterprise / Edu",
+          "تەشكىلات باھاسى",
+          "تىم، بىخەتەرلىك ۋە باشقۇرۇش ئىقتىدارلىرى"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "باھالار ئامېرىكا دوللىرىدا؛ باشقا دۆلەتلەردە يەرلىك پۇل بىلەن پەرقلىق بولۇشى مۇمكىن. Pro نىڭ ئۈچ پىلانى پەقەت ئايلىق تۆلىنىدۇ."
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT — پىلان ۋە باھالار",
+      "href": "https://openai.com/chatgpt/pricing/"
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT Pro نىڭ ئۈچ پىلانى",
+      "href": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT — Work ۋە Codex مودېللىرى",
+      "href": "https://learn.chatgpt.com/docs/models"
+    },
+    {
+      "type": "heading",
+      "text": "مەھسۇلاتلار ۋە مۇلازىمەتلەر — Products",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مەھسۇلات / API",
+          "نېمە ئۈچۈن"
+        ],
+        [
+          "ChatGPT (Chat)",
+          "سۆھبەت، سوئال-جاۋاب، ئىزدەش، رەسىم ۋە ئاۋاز؛ GPT-6 ۋە Intelligent UI."
+        ],
+        [
+          "ChatGPT Work",
+          "قورال، ھۆججەت ۋە ئەپلەر ئارقىلىق ۋەزىپە تاماملاش؛ Free ۋە Go دا پەقەت desktop تا."
+        ],
+        [
+          "Codex",
+          "كود يېزىش agent ى. CLI دا: codex --model gpt-6.1-sol"
+        ],
+        [
+          "dots",
+          "2026-يىلى 29-سېنتەبىر ئېلان قىلىنغان، GPT-6 Astra ئاساسىدىكى، ئۆزىنىڭ بۇلۇت كومپيۇتېرى بار، توختىماي ئىشلەيدىغان agent. Pro، Business Premium ۋە Enterprise دا."
+        ],
+        [
+          "Responses API",
+          "مودېل جاۋابى، قورال چاقىرىش ۋە agent خىزمىتىنى ئۆز پروگراممىڭىزدا باشقۇرۇشنىڭ ئاساسلىق API سى."
+        ],
+        [
+          "Agents SDK",
+          "Agent loop، قورال ۋە workflow نى ئۆز پروگراممىڭىزدا باشقۇرۇش."
+        ],
+        [
+          "Realtime API / GPT-Live",
+          "ئاۋازلىق ۋە ھەقىقىي ۋاقىتلىق ئەپلەر."
+        ],
+        [
+          "Decisions API",
+          "GPT-6 Luna ئارقىلىق تېز ۋە ئەرزان قارار چىقىرىش."
+        ]
+      ]
+    },
+    {
+      "type": "link",
+      "text": "dots نىڭ ئېلانى",
+      "href": "https://openai.com/index/introducing-dots/"
+    },
+    {
+      "type": "heading",
+      "text": "توختىتىلغان مودېل ۋە مەھسۇلاتلار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI كونا مودېللارنى دائىم توختىتىپ تۇرىدۇ. كودىڭىزدا تۆۋەندىكى ناملار بولسا، يېڭى مودېلغا ئالماشتۇرۇڭ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "توختىتىلغان ۋاقتى",
+          "مودېل / مەھسۇلات",
+          "ئورنىغا"
+        ],
+        [
+          "2026-04-26",
+          "Sora ئەپى ۋە تور بېتى",
+          "يوق"
+        ],
+        [
+          "2026-05-12",
+          "dall-e-2، dall-e-3",
+          "gpt-image-2"
+        ],
+        [
+          "2026-07-23",
+          "gpt-5-codex، gpt-5.1-codex، computer-use-preview قاتارلىقلار",
+          "gpt-5.6-sol / gpt-5.6-terra"
+        ],
+        [
+          "2026-08-26",
+          "Assistants API",
+          "Responses API + Conversations API"
+        ],
+        [
+          "2026-09-24",
+          "Sora 2 ۋە Videos API",
+          "يوق"
+        ],
+        [
+          "2026-10-14",
+          "GPT-5.5 (ChatGPT بىلەن كىرگەندىكى Codex تا)",
+          "GPT-6.1 Sol / GPT-6 Luna"
+        ],
+        [
+          "2026-10-23",
+          "gpt-4-turbo، gpt-4، gpt-3.5-turbo، o1، o3-mini، o4-mini، gpt-image-1",
+          "gpt-5.6-sol / terra / luna، gpt-image-2.5-sunburst / flare"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "پات ئارىدا توختىتىلىدىغانلار: 2026-يىلى 11-دېكابىر — gpt-5، gpt-5-mini، gpt-5-nano، o3 ۋە o3-pro. 2027-يىلى 14-يانۋار — gpt-4o، gpt-4o-mini، gpt-4.1 ۋە gpt-4.1-mini (ئورنىغا gpt-6-luna). Agent Builder ۋە Evals سۇپىسى 2026-يىلى 30-نويابىر يېپىلىدۇ."
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — توختىتىلغان مودېللار (Deprecations)",
+      "href": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "type": "link",
+      "text": "Sora نىڭ توختىتىلىشى ھەققىدە",
+      "href": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation"
+    },
+    {
+      "type": "heading",
+      "text": "API ئىقتىدارلىرى — API Features",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئىقتىدار ئىسمى",
+          "ئۇيغۇرچە ئىسمى",
+          "تەپسىلاتى"
+        ],
+        [
+          "Responses API",
+          "جاۋاب API سى",
+          "يېڭى مودېللارنىڭ ئاساسلىق API سى. input بېرىپ، output_text ئالىسىز."
+        ],
+        [
+          "Streaming",
+          "ئېقىملىق جاۋاب",
+          "stream=True ئارقىلىق جاۋابنى يېزىلىۋاتقان ھامان پارچە-پارچە ئېلىش."
+        ],
+        [
+          "Function Calling",
+          "فۇنكسىيە چاقىرىش",
+          "مودېلغا ئۆزىڭىزنىڭ فۇنكسىيەلىرىنى چاقىرىش ئىمكانىيىتى بېرىش."
+        ],
+        [
+          "Built-in tools",
+          "ئىچكى قوراللار",
+          "web_search، file_search، code_interpreter ۋە computer use."
+        ],
+        [
+          "Remote MCP",
+          "يىراقتىكى MCP",
+          "سىرتقى MCP مۇلازىمېتىرىنى قورال سۈپىتىدە ئۇلاش."
+        ],
+        [
+          "Structured Outputs",
+          "قۇرۇلمىلىق چىقىرىش",
+          "JSON Schema ئارقىلىق جاۋابنىڭ شەكلىنى ئېنىق بەلگىلەش."
+        ],
+        [
+          "Vision / File input",
+          "رەسىم ۋە ھۆججەت كىرگۈزۈش",
+          "رەسىم، PDF ۋە باشقا ھۆججەتلەرنى بىۋاسىتە ئەۋەتىش."
+        ],
+        [
+          "Reasoning effort",
+          "ئويلىنىش دەرىجىسى",
+          "مودېلغا قاراپ none/low دىن max غىچە؛ يۇقىرى دەرىجە تېخىمۇ چوڭقۇر، لېكىن ئاستا ۋە قىممەت."
+        ],
+        [
+          "Prompt caching",
+          "تەتكۈزنى غەملەش",
+          "قايتا ئىشلىتىلىدىغان تەتكۈزنى غەملەپ خىراجەتنى ئازايتىش؛ 2026-يىلى 20-ئۆكتەبىردىن باشلاپ 12 سائەتلىك تاللاشمۇ بار."
+        ],
+        [
+          "Agents SDK",
+          "Agent قورالى",
+          "Python (openai-agents) ۋە JavaScript (@openai/agents) دا agent قۇرۇش."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "كود مىساللىرى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "رەسمىي openai SDK نى ئورنىتىپ، OPENAI_API_KEY نى environment ئۆزگەرگۈچىسىگە يېزىڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "code",
+      "text": "pip install openai\nexport OPENAI_API_KEY=\"your_api_key_here\""
+    },
+    {
+      "type": "paragraph",
+      "text": "hello_openai.py"
+    },
+    {
+      "type": "code",
+      "text": "from openai import OpenAI\n\nclient = OpenAI()  # OPENAI_API_KEY نى environment تىن ئوقۇيدۇ\n\nresponse = client.responses.create(\n    model=\"gpt-6.1-sol\",\n    input=\"سۈنئىي ئىدراكنى ئۈچ جۈملىدە چۈشەندۈرۈپ بەر\",\n)\nprint(response.output_text)"
+    },
+    {
+      "type": "paragraph",
+      "text": "reasoning_and_search.py"
+    },
+    {
+      "type": "code",
+      "text": "from openai import OpenAI\n\nclient = OpenAI()\n\nresponse = client.responses.create(\n    model=\"gpt-6-astra\",\n    reasoning={\"effort\": \"high\"},      # low دىن max غىچە\n    tools=[{\"type\": \"web_search\"}],    # تورنى ئىزدەش قورالى\n    input=\"بۈگۈنكى AI خەۋەرلىرىدىن بىرىنى قىسقىچە سۆزلەپ بەر\",\n)\nprint(response.output_text)"
+    },
+    {
+      "type": "paragraph",
+      "text": "JAVASCRIPT"
+    },
+    {
+      "type": "paragraph",
+      "text": "stream.mjs"
+    },
+    {
+      "type": "code",
+      "text": "import OpenAI from \"openai\";\n\nconst client = new OpenAI();\n\nconst stream = await client.responses.create({\n  model: \"gpt-6-luna\",\n  input: \"Uyghur تىلىدا بىر قىسقا شېئىر يېزىپ بەر\",\n  stream: true,\n});\n\nfor await (const event of stream) {\n  if (event.type === \"response.output_text.delta\") process.stdout.write(event.delta);\n}"
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — Developer quickstart",
+      "href": "https://developers.openai.com/api/docs/quickstart"
+    },
+    {
+      "type": "heading",
+      "text": "قايسى مودېلنى تاللاش كېرەك؟",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ۋەزىپە",
+          "تەۋسىيە"
+        ],
+        [
+          "ئەڭ قىيىن تەتقىقات، كود ۋە ئۇزۇن agent خىزمىتى",
+          "GPT-6 Astra"
+        ],
+        [
+          "دائىملىق كود ۋە ھۆججەت خىزمىتى، تەننەرخ مۇھىم",
+          "GPT-6.1 Sol"
+        ],
+        [
+          "تۈرلەش، خۇلاسە، ئۇچۇر ئايرىش، كۆپ ھەجىملىك ئىش",
+          "GPT-6 Luna"
+        ],
+        [
+          "ناھايىتى تېز، جاۋابى چەكلىك قارارلار",
+          "Decisions API (GPT-6 Luna)"
+        ],
+        [
+          "رەسىم ھاسىل قىلىش",
+          "GPT-Image-2.5 Sunburst ياكى Flare"
+        ],
+        [
+          "ئاۋازلىق سۆھبەت",
+          "GPT-Live 1 ياكى GPT-Realtime-2.1"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "داۋاملىق ئوقۇش",
+      "level": 2
+    },
+    {
+      "type": "link",
+      "text": "GPT-6 Astra قوللانمىسى",
+      "href": "/articles/openai-gpt-6-astra"
+    },
+    {
+      "type": "link",
+      "text": "GPT-6.1 Sol قوللانمىسى",
+      "href": "/articles/openai-gpt-6-1-sol"
+    },
+    {
+      "type": "link",
+      "text": "dots قوللانمىسى",
+      "href": "/articles/openai-dots"
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — Agent runtime تاللاش",
+      "href": "https://developers.openai.com/api/docs/guides/agents"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ھازىر OpenAI نىڭ ئەڭ كۈچلۈك مودېلى قايسى؟",
+      "answer": "GPT-6 Astra (gpt-6-astra). OpenAI ئۇنى 2026-يىلى 3-سېنتەبىر ئېلان قىلدى. API باھاسى ھەر 1M token كىرگۈزۈش $10، چىقىرىش $50. ئۇنىڭغا يېقىن، لېكىن ئەرزانراق تاللاش — GPT-6.1 Sol ($2 / $10)."
+    },
+    {
+      "question": "ChatGPT نىڭ ھەقسىز نۇسخىسىدا قايسى مودېل ئىشلىتىلىدۇ؟",
+      "answer": "2026-يىلى 7-ئۆكتەبىردىن باشلاپ Free ۋە Go پىلانلىرىنىڭ Chat بۆلىكىدە GPT-6 Luna، Plus، Pro، Business ۋە Enterprise دا GPT-6 Sol ئىشلىتىلىدۇ."
+    },
+    {
+      "question": "كودىمدىكى gpt-4o ياكى o4-mini ھازىرمۇ ئىشلەمدۇ؟",
+      "answer": "o4-mini، o1، o3-mini، gpt-4-turbo ۋە gpt-3.5-turbo 2026-يىلى 23-ئۆكتەبىر توختىتىلدى. gpt-4o، gpt-4o-mini، gpt-4.1 ۋە gpt-4.1-mini 2027-يىلى 14-يانۋار توختىتىلىدۇ. يېڭى كودتا GPT-6 مودېللىرىنى ئىشلىتىڭ."
+    },
+    {
+      "question": "Sora نى ھازىرمۇ ئىشلەتكىلى بولامدۇ؟",
+      "answer": "ياق. Sora ئەپى ۋە تور بېتى 2026-يىلى 26-ئاپرېل، Sora 2 API ۋە Videos API 2026-يىلى 24-سېنتەبىر توختىتىلدى."
+    },
+    {
+      "question": "Assistants API نىڭ ئورنىغا نېمە ئىشلىتىمەن؟",
+      "answer": "Assistants API 2026-يىلى 26-ئاۋغۇست توختىتىلدى. ئورنىغا Responses API ۋە Conversations API نى، agent ئۈچۈن Agents SDK نى ئىشلىتىڭ."
+    }
+  ]
+}

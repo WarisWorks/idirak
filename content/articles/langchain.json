@@ -1,0 +1,478 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// LangChain · Full Reference · Uyghur"
+    },
+    {
+      "type": "heading",
+      "text": "LangChain تولۇق يىلنامىسى",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "LLM Application Framework — Complete Syntax & Examples",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LangChain نىڭ بارلىق مۇھىم بۆلۈكلىرى — Models، Prompts، Chains، Memory، RAG، Agents، Callbacks — تەپسىلىي ئۇيغۇرچە چۈشەندۈرمە ۋە كود مىسالى بىلەن"
+    },
+    {
+      "type": "paragraph",
+      "text": "⚙️ 01 — نېمە ۋە نىمىشقا 🤖 02 — Models ✍️ 03 — Prompts 🔗 04 — Chains & LCEL 🧠 05 — Memory 📚 06 — RAG / Retrieval 🤖 07 — Agents & Tools 📡 08 — Callbacks & Streaming 🏗️ 09 — LangGraph 🚀 10 — Production Tips"
+    },
+    {
+      "type": "heading",
+      "text": "LangChain دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM ئاساسلىق ئەپ قۇرۇشنىڭ ئەڭ مەشھۇر Python / TypeScript چارچۇۋىسى"
+    },
+    {
+      "type": "paragraph",
+      "text": "LangChain — LLM (GPT، Claude، Gemini…) نى تاشقى سانلىق مەلۇمات مەنبىلىرى، قوراللار ۋە مۇرەككەپ تىزىملار بىلەن باغلاپ ئەمەلىي AI ئەپلىرىنى قۇرۇشقا ياردەم بېرىدىغان ئوچۇق كودلۇق Python / TypeScript چارچۇۋىسى. 2022-يىلى Harrison Chase تەرىپىدىن قۇرۇلغان."
+    },
+    {
+      "type": "heading",
+      "text": "LangChain ئاساسلىق بۆلۈكلىرى",
+      "level": 3
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسلىق كۇتۇپخانا",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LCEL، BaseModel، Runnable قاتارلىق ئاساسلىق ئابستراكسىيەلەر. بارلىق قالغانلار شۇنىڭ ئۈستىگە قۇرۇلغان."
+    },
+    {
+      "type": "heading",
+      "text": "LLM باغلىنىشلار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI، Anthropic، Google، Ollama قاتارلىق 50+ LLM مۇلازىمىتىگە بىرلىككە كەلتۈرۈلگەن ئارايۈز."
+    },
+    {
+      "type": "heading",
+      "text": "ئىزدەش بۆلۈكلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Document Loader، Text Splitter، Embedding، Vector Store، Retriever — RAG Pipeline ئۈچۈن تولۇق قورال توپلىمى."
+    },
+    {
+      "type": "heading",
+      "text": "Agent چارچۇۋىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ReAct، Tool Calling، Plan-Execute Agent لارنى ئاسان قۇرۇش. 100+ تەييار قورال."
+    },
+    {
+      "type": "heading",
+      "text": "خاتىرە باشقۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Buffer، Summary، Vector Memory قاتارلىق تۈرلۈك خاتىرە تۈرلىرى. سۆھبەت تارىخىنى ساقلاش."
+    },
+    {
+      "type": "heading",
+      "text": "گراپ ئاساسلىق Agent",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مۇرەككەپ كۆپ-Agent تىزىملىرى. ھالەت ساقلاش، تارماق كونترول، ئىنسان كىرىشى."
+    },
+    {
+      "type": "heading",
+      "text": "ئورنىتىش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal"
+    },
+    {
+      "type": "code",
+      "text": "# ئاساسلىق ئورنىتىش \npip install langchain langchain-core langchain-community\n\n # LLM مۇلازىمەت بىرلەشتۈرمىلىرى \npip install langchain-openai        # OpenAI / Azure \npip install langchain-anthropic     # Claude \npip install langchain-google-genai  # Gemini \npip install langchain-ollama        # يەرلىك LLM \n\n # RAG ئۈچۈن \npip install langchain-chroma        # Chroma Vector DB \npip install faiss-cpu               # FAISS \npip install sentence-transformers   # Embedding \n\n # LangGraph \npip install langgraph\n\n # .env ھۆججىتى \nOPENAI_API_KEY=sk-...\nANTHROPIC_API_KEY=sk-ant-...\nLANGCHAIN_API_KEY=ls__...      # LangSmith (كۆزىتىش) \nLANGCHAIN_TRACING_V2=true"
+    },
+    {
+      "type": "heading",
+      "text": "مودېل باغلىنىشلار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI، Claude، Gemini، Ollama — بىرلىككە كەلتۈرۈلگەن ئارايۈز"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "models.py"
+    },
+    {
+      "type": "code",
+      "text": "# ── OpenAI ─────────────────────────────────────────────── \n from   langchain_openai   import   ChatOpenAI \n\n gpt  =  ChatOpenAI (\n    model       =  \"gpt-6-sol\" ,\n    temperature =  0.7 ,        # 0=جامع، 2=ئىجادىيچان \n    max_tokens  =  2048 ,\n)\n\n # ── Anthropic Claude ───────────────────────────────────── \n from   langchain_anthropic   import   ChatAnthropic \n\n claude  =  ChatAnthropic (\n    model       =  \"claude-sonnet-5-5\" ,\n    temperature =  0 ,\n    max_tokens  =  4096 ,\n)\n\n # ── Google Gemini ───────────────────────────────────────── \n from   langchain_google_genai   import   ChatGoogleGenerativeAI \n\n gemini  =  ChatGoogleGenerativeAI (\n    model =  \"gemini-3.8-flash\" ,\n)\n\n # ── Ollama (يەرلىك ھەقسىز) ─────────────────────────────── \n from   langchain_ollama   import   ChatOllama \n\n llama  =  ChatOllama (model= \"gemma4:e4b\" )   # ollama run gemma4:e4b \n\n # ── بىرلىككە كەلتۈرۈلگەن چاقىرىش ──────────────────────── \n from   langchain_core.messages   import   HumanMessage ,  SystemMessage \n\n messages  = [\n     SystemMessage (content= \"سەن ئۇيغۇرچە ياردەمچىسەن.\" ),\n     HumanMessage (content= \"LangChain نىمە ئۈچۈن ئىشلىتىلىدۇ؟\" ),\n]\n\n response  =  claude . invoke ( messages )\n print ( response .content)          # AIMessage.content \n print ( response .usage_metadata)    # تامغا ئىشلىتىش"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "پارامېتر",
+          "تۈرى",
+          "چۈشەندۈرمە",
+          "سۈكۈت"
+        ],
+        [
+          "temperature",
+          "float 0-2",
+          "جاۋاب تاساددۇپىيلىقى. 0=جامع، 1=ئورتا، 2=ئىجادىيچان",
+          "0.7"
+        ],
+        [
+          "max_tokens",
+          "int",
+          "چىقىم تامغا چەكى. None بولسا مودېل سۈكۈتى ئىشلىتىلىدۇ",
+          "None"
+        ],
+        [
+          "streaming",
+          "bool",
+          "True بولسا تامغا-تامغا ئاقىملىق چىقىدۇ",
+          "False"
+        ],
+        [
+          "timeout",
+          "int (sec)",
+          "ئەڭ ئۇزۇن كۈتۈش ۋاقتى سېكۇنتتا",
+          "None"
+        ],
+        [
+          "max_retries",
+          "int",
+          "خاتالىق بولغاندا قانچە قايتا سىناش",
+          "2"
+        ],
+        [
+          "model_kwargs",
+          "dict",
+          "مودېلغا ئالاھىدە پارامېتر يوللاش. top_p، seed…",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Prompt شابلونلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "PromptTemplate، ChatPromptTemplate، FewShotPromptTemplate — قايتا ئىشلىتىلىدىغان تەتكۈزلەر"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "prompts.py"
+    },
+    {
+      "type": "code",
+      "text": "from   langchain_core.prompts   import  (\n     PromptTemplate ,\n     ChatPromptTemplate ,\n     FewShotPromptTemplate ,\n     MessagesPlaceholder ,\n)\n\n # ── 1. PromptTemplate (ئاددىي تولدۇرۇش) ───────────────── \n pt  =  PromptTemplate (\n    input_variables = [ \"ئىشلەتكۈچى\" ,  \"سوئال\" ],\n    template =  \"{ئىشلەتكۈچى} نىڭ سوئالى: {سوئال}\\nجاۋاب:\" \n)\n print ( pt . format (ئىشلەتكۈچى= \"Idirak\" , سوئال= \"RAG نىمە؟\" ))\n\n # ── 2. ChatPromptTemplate (كۆپ رول) ────────────────────── \n chat_pt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"سەن {رول} دىن {تىل}دا جاۋاب بېرىدىغان ياردەمچىسەن.\" ),\n     MessagesPlaceholder (variable_name= \"chat_history\" ),   # سۆھبەت تارىخى \n    ( \"human\" ,  \"{سوئال}\" ),\n])\n\n formatted  =  chat_pt . format_messages (\n    رول          =  \"Python مۇتەخەسسىسى\" ,\n    تىل          =  \"ئۇيغۇرچە\" ,\n    chat_history = [],\n    سوئال        =  \"List comprehension نىمە؟\" \n)\n\n # ── 3. FewShotPromptTemplate (مىسال بىلەن) ─────────────── \n examples  = [\n    { \"كىرگۈزمە\" :  \"ياخشى مەھسۇلات\" ,  \"چىقىم\" :  \"مۇسبەت\" },\n    { \"كىرگۈزمە\" :  \"ناچار خىزمەت\" ,   \"چىقىم\" :  \"مەنپى\" },\n]\n\n example_pt  =  PromptTemplate (\n    input_variables = [ \"كىرگۈزمە\" ,  \"چىقىم\" ],\n    template        =  \"تېكىست: {كىرگۈزمە}\\nتويغۇ: {چىقىم}\" \n)\n\n few_shot  =  FewShotPromptTemplate (\n    examples         =  examples ,\n    example_prompt   =  example_pt ,\n    prefix           =  \"تۆۋەندىكى مىسالغا ئاساسەن تويغۇ بەلگىلە:\\n\" ,\n    suffix           =  \"تېكىست: {كىرگۈزمە}\\nتويغۇ:\" ,\n    input_variables  = [ \"كىرگۈزمە\" ]\n)\n\n # ── 4. Partial Variables ───────────────────────────────── \n partial_pt  =  chat_pt . partial (رول= \"SQL مۇتەخەسسىسى\" , تىل= \"ئۇيغۇرچە\" )\n # ئەمدى پەقەت سوئال يوللاش كېرەك"
+    },
+    {
+      "type": "heading",
+      "text": "Output Parsers — چىقىمنى تۈزۈملۈك ھاسىللاش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "parsers.py"
+    },
+    {
+      "type": "code",
+      "text": "from   langchain_core.output_parsers   import  (\n     StrOutputParser ,        # خام تېكىست \n     JsonOutputParser ,       # JSON dict \n     CommaSeparatedListOutputParser ,   # تىزىملىك \n)\n from   langchain_core.output_parsers   import   PydanticOutputParser \n from   pydantic   import   BaseModel ,  Field \n\n # ── 1. StrOutputParser ───────────────────────────────── \n chain  =  chat_pt  |  claude  |  StrOutputParser ()\n text  =  chain . invoke ({ \"سوئال\" :  \"سالام\" })   # → str \n\n # ── 2. Pydantic (تۈزۈملۈك) ──────────────────────────── \n class   Recipe ( BaseModel ):\n    ئىسمى:        str        =  Field (description= \"تاماق ئىسمى\" )\n    مىقدارى:     int        =  Field (description= \"ئادەم سانى\" )\n    قاداملار:    list[str]  =  Field (description= \"قاداملار تىزىملىكى\" )\n\n parser  =  PydanticOutputParser (pydantic_object= Recipe )\n\n prompt  =  ChatPromptTemplate . from_template (\n     \"{تاماق} نىڭ رېتسېپتىنى بىر.\\n{format_instructions}\" \n). partial (format_instructions= parser . get_format_instructions ())\n\n recipe_chain  =  prompt  |  gpt  |  parser \n recipe :  Recipe  =  recipe_chain . invoke ({ \"تاماق\" :  \"لاغمان\" })\n print ( recipe .ئىسمى)     # \"لاغمان\" \n print ( recipe .قاداملار)  # [\"ئۇن\", \"گۆش\", ...]"
+    },
+    {
+      "type": "heading",
+      "text": "Chains ۋە LCEL",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "| ئوپىراتورى ئارقىلىق بۆلۈكلەرنى زەنجىر شەكلىدە باغلاش"
+    },
+    {
+      "type": "paragraph",
+      "text": "LCEL (LangChain Expression Language) — بۆلۈكلەرنى | ئارقىلىق باغلاش ئۇسۇلى. ئاپتوماتىك Streaming، Async، Batch، Fallback قوللايدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "lcel_chains.py"
+    },
+    {
+      "type": "code",
+      "text": "from   langchain_core.prompts          import   ChatPromptTemplate \n from   langchain_core.output_parsers    import   StrOutputParser \n from   langchain_core.runnables         import   RunnablePassthrough ,  RunnableParallel \n from   langchain_openai                 import   ChatOpenAI \n\n model  =  ChatOpenAI (model= \"gpt-6-luna\" )\n\n # ── 1. ئاددىي زەنجىر (| ئوپىراتورى) ───────────────────── \n simple_chain  = (\n     ChatPromptTemplate . from_template ( \"{سوئال} غا قىسقا جاۋاب بەر.\" )\n    |  model \n    |  StrOutputParser ()\n)\n ans  =  simple_chain . invoke ({ \"سوئال\" :  \"Python دېگەن نېمە?\" })\n\n # ── 2. RunnableParallel (بىر ۋاقىتتا) ─────────────────── \n parallel  =  RunnableParallel (\n    ئۇيغۇرچە =  ChatPromptTemplate . from_template ( \"{x} نى ئۇيغۇرچە چۈشەندۈر\" ) |  model  |  StrOutputParser (),\n    ئىنگلىزچە =  ChatPromptTemplate . from_template ( \"explain {x} in English\" ) |  model  |  StrOutputParser (),\n)\n result  =  parallel . invoke ({ \"x\" :  \"RAG\" })\n # → {\"ئۇيغۇرچە\": \"...\", \"ئىنگلىزچە\": \"...\"} \n\n # ── 3. RunnablePassthrough (ئۆزگەرتمەي يوللاش) ───────── \n def   get_context ( query ):\n     return   vectordb . similarity_search ( query )\n\n rag_chain  = (\n    { \"context\" :  get_context ,  \"سوئال\" :  RunnablePassthrough ()}\n    |  ChatPromptTemplate . from_template ( \"{context}\\n\\nسوئال: {سوئال}\" )\n    |  model \n    |  StrOutputParser ()\n)\n\n # ── 4. Fallback (خاتالىقتا باشقىسى) ─────────────────── \n primary   =  ChatOpenAI (model= \"gpt-6-sol\" )\n fallback  =  ChatOpenAI (model= \"gpt-6-luna\" )\n\n safe_model  =  primary . with_fallbacks ([ fallback ])\n\n # ── 5. Batch ئىجرا ────────────────────────────────────── \n questions  = [\n    { \"سوئال\" :  \"Python نىمە؟\" },\n    { \"سوئال\" :  \"JavaScript نىمە؟\" },\n    { \"سوئال\" :  \"Rust نىمە؟\" },\n]\n answers  =  simple_chain . batch ( questions , config={ \"max_concurrency\" :  3 })\n\n # ── 6. Async ئىجرا ────────────────────────────────────── \n import   asyncio \n\n async def   main ():\n     result  =  await   simple_chain . ainvoke ({ \"سوئال\" :  \"سالام!\" })\n     print ( result )\n\n asyncio . run ( main ())"
+    },
+    {
+      "type": "heading",
+      "text": "خاتىرە باشقۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سۆھبەت تارىخىنى ساقلاشنىڭ تۈرلۈك ئۇسۇللىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "memory.py"
+    },
+    {
+      "type": "code",
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   langchain_core.chat_history         import   BaseChatMessageHistory \n from   langchain_community.chat_message_histories   import  (\n     ChatMessageHistory ,        # RAM دا ساقلاش \n     RedisChatMessageHistory ,   # Redis دا ساقلاش \n     SQLChatMessageHistory ,     # SQL دا ساقلاش \n)\n from   langchain_core.runnables.history    import   RunnableWithMessageHistory \n\n # ── 1. ئاددىي RAM خاتىرىسى ─────────────────────────────── \n store  = {}   # session_id → ChatMessageHistory \n\n def   get_session ( session_id :  str ) ->  BaseChatMessageHistory :\n     if   session_id   not in   store :\n         store [ session_id ] =  ChatMessageHistory ()\n     return   store [ session_id ]\n\n prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"سەن ئۇيغۇرچە ياردەمچىسەن.\" ),\n     MessagesPlaceholder (variable_name= \"history\" ),\n    ( \"human\" ,  \"{input}\" ),\n])\n\n chain  =  prompt  |  model  |  StrOutputParser ()\n\n chain_with_history  =  RunnableWithMessageHistory (\n     chain ,\n     get_session ,\n    input_messages_key   =  \"input\" ,\n    history_messages_key =  \"history\" ,\n)\n\n # ئىشلىتىش \n config  = { \"configurable\" : { \"session_id\" :  \"Idirak_001\" }}\n\n r1  =  chain_with_history . invoke ({ \"input\" :  \"مېنىڭ ئىسمىم Idirak\" }, config= config )\n r2  =  chain_with_history . invoke ({ \"input\" :  \"مېنىڭ ئىسمىم نېمە؟\" }, config= config )\n print ( r2 )   # → \"سىزنىڭ ئىسمىڭىز Idirak.\" \n\n # ── 2. Redis دا ساقلاش (Production) ──────────────────── \n redis_history  =  RedisChatMessageHistory (\n    session_id =  \"Idirak_001\" ,\n    url        =  \"redis://localhost:6379\" \n)\n\n # ── 3. خۇلاسىلاش خاتىرىسى (ئۇزۇن سۆھبەت ئۈچۈن) ──────── \n from   langchain_classic.memory   import   ConversationSummaryBufferMemory \n\n summary_memory  =  ConversationSummaryBufferMemory (\n    llm             =  model ,\n    max_token_limit =  1000 ,    # بۇ چەكتىن ئاشسا خۇلاسىلايدۇ \n    return_messages =  True \n)"
+    },
+    {
+      "type": "heading",
+      "text": "RAG — ئىزدەش ۋە ھاسىللاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Document Loaders، Text Splitters، Embeddings، Vector Stores، Retrievers"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "rag_pipeline.py"
+    },
+    {
+      "type": "code",
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \n# ── Document Loaders ───────────────────────────────────── \n from   langchain_community.document_loaders   import  (\n     PyPDFLoader ,            # PDF \n     TextLoader ,             # .txt \n     WebBaseLoader ,          # تور بەت \n     UnstructuredWordDocumentLoader ,   # Word \n     CSVLoader ,              # CSV \n     DirectoryLoader ,        # پۈتۈن قىسىم \n)\n\n pdf_docs  =  PyPDFLoader ( \"uyghur_history.pdf\" ). load ()\n web_docs  =  WebBaseLoader ( \"https://idirak.com\" ). load ()\n\n # ── Text Splitters ──────────────────────────────────────── \n from   langchain_text_splitters   import  (\n     RecursiveCharacterTextSplitter ,   # سۈكۈتتىكى تاللاش \n     CharacterTextSplitter ,\n     TokenTextSplitter ,                # تامغا ئاساسلىق \n     MarkdownHeaderTextSplitter ,       # Markdown ئاساسلىق \n)\n\n splitter  =  RecursiveCharacterTextSplitter (\n    chunk_size    =  512 ,\n    chunk_overlap =  64 ,\n    separators    = [ \"\\n\\n\" ,  \"\\n\" ,  \".\" ,  \" \" ,  \"\" ]\n)\n chunks  =  splitter . split_documents ( pdf_docs )\n print ( f\" {len(chunks)}  بۆلۈك ھاسىللاندى\" )\n\n # ── Embeddings ──────────────────────────────────────────── \n from   langchain_openai             import   OpenAIEmbeddings \n from   langchain_community.embeddings   import   HuggingFaceEmbeddings \n\n embed_openai  =  OpenAIEmbeddings (model= \"text-embedding-3-small\" )\n embed_local   =  HuggingFaceEmbeddings (     # ھەقسىز \n    model_name =  \"sentence-transformers/all-MiniLM-L6-v2\" \n)\n\n # ── Vector Stores ───────────────────────────────────────── \n from   langchain_chroma     import   Chroma \n from   langchain_community.vectorstores   import   FAISS \n\n vectordb  =  Chroma . from_documents (\n    documents  =  chunks ,\n    embedding  =  embed_openai ,\n    persist_directory =  \"./my_vectordb\" \n)\n\n # ── Retrievers ──────────────────────────────────────────── \n basic_retriever  =  vectordb . as_retriever (\n    search_type   =  \"similarity\" ,   # \"mmr\" | \"similarity_score_threshold\" \n    search_kwargs = { \"k\" :  5 }\n)\n\n # MultiQueryRetriever — سوئالدىن كۆپ تۈرلۈك ئىزدەش \n from   langchain_classic.retrievers   import   MultiQueryRetriever \n mq_retriever  =  MultiQueryRetriever . from_llm (\n    retriever =  basic_retriever ,\n    llm       =  model \n)\n\n # ContextualCompressionRetriever — ئالىنغان مەزمۇننى قىسقارت \n from   langchain_classic.retrievers                         import   ContextualCompressionRetriever \n from   langchain_classic.retrievers.document_compressors     import   LLMChainExtractor \n compressor      =  LLMChainExtractor . from_llm ( model )\n comp_retriever  =  ContextualCompressionRetriever (\n    base_compressor   =  compressor ,\n    base_retriever    =  basic_retriever \n)\n\n # ── Conversational RAG Chain ───────────────────────────── \n from   langchain_classic.chains   import   create_retrieval_chain \n from   langchain_classic.chains.combine_documents   import   create_stuff_documents_chain \n from   langchain_classic.chains   import   create_history_aware_retriever \n\n qa_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"پەقەت بېرىلگەن مەزمۇنغا ئاساسلانغان جاۋاب بەر:\\n{context}\" ),\n     MessagesPlaceholder ( \"chat_history\" ),\n    ( \"human\" ,  \"{input}\" ),\n])\n\n doc_chain  =  create_stuff_documents_chain ( model ,  qa_prompt )\n rag_chain  =  create_retrieval_chain ( basic_retriever ,  doc_chain )\n\n res  =  rag_chain . invoke ({ \"input\" :  \"ئۇيغۇر تارىخى قانداق؟\" ,  \"chat_history\" : []})\n print ( res [ \"answer\" ])\n print ( res [ \"context\" ])   # مەنبە ھۆججەتلىرى"
+    },
+    {
+      "type": "heading",
+      "text": "Agents ۋە قوراللار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ReAct Agent، Custom Tools، Toolkits — ئۆز-ئۆزىگە قارار قىلىدىغان سىستېما"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "agents.py"
+    },
+    {
+      "type": "code",
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   langchain_classic.agents    import   AgentExecutor ,  create_tool_calling_agent \n from   langchain.tools     import   tool \n from   langchain_community.tools   import  (\n     DuckDuckGoSearchRun ,\n     WikipediaQueryRun ,\n)\n from   langchain_community.utilities   import   WikipediaAPIWrapper \n\n # ── 1. @tool دېكوراتورى بىلەن ئۆز قورال ──────────────── \n @tool \n def   calculate_area ( length :  float ,  width :  float ) ->  float :\n     \"\"\"تىك تۆت بۇلۇڭنىڭ مەيدانىنى ھېسابلا. بىرلىكى كۋادرات مېتىر.\"\"\" \n     return   length  *  width \n\n @tool \n def   get_uyghur_date () ->  str :\n     \"\"\"ھازىرقى ۋاقىت-كۈننى قايتۇر.\"\"\" \n     from   datetime   import   datetime \n     return   datetime . now (). strftime ( \"%Y-يىل %m-ئاي %d-كۈن\" )\n\n # ── 2. قوراللار تىزىملىكى ──────────────────────────────── \n tools  = [\n     DuckDuckGoSearchRun (),\n     WikipediaQueryRun (api_wrapper= WikipediaAPIWrapper ()),\n     calculate_area ,\n     get_uyghur_date ,\n]\n\n # ── 3. Tool Calling Agent (ئەڭ يېڭى ئۇسۇل) ────────────── \n agent_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"سەن ئۇيغۇرچە ياردەمچىسەن. قورالدىن ئىشلىت.\" ),\n    ( \"human\" ,   \"{input}\" ),\n     MessagesPlaceholder ( \"agent_scratchpad\" ),\n])\n\n agent     =  create_tool_calling_agent ( model ,  tools ,  agent_prompt )\n executor  =  AgentExecutor (\n    agent   =  agent ,\n    tools   =  tools ,\n    verbose =  True ,        # Thought/Action/Observation نى كۆرسەت \n    max_iterations     =  10 ,\n    handle_parsing_errors =  True \n)\n\n result  =  executor . invoke ({\n     \"input\" :  \"ئۇيغۇرستان ھەققىدە ئىزدەپ ئۇيغۇرچە خۇلاسىلا\" \n})\n print ( result [ \"output\" ])\n\n # ── 4. StructuredTool — مۇرەككەپ كىرگۈزمە ────────────── \n from   pydantic   import   BaseModel \n\n class   WeatherInput ( BaseModel ):\n    شەھەر:   str \n    كۈن:     int  =  3    # مۆلچەر كۈنى \n\n weather_tool  =  StructuredTool . from_function (\n    func        =  get_weather_api ,\n    name        =  \"get_weather\" ,\n    description =  \"شەھەرنىڭ ھاۋارايى مۆلچەرىنى ئال\" ,\n    args_schema =  WeatherInput ,\n)"
+    },
+    {
+      "type": "heading",
+      "text": "Callbacks ۋە Streaming",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىجرا جەريانىنى كۆزىتىش، يىلتىز ئاقىم چىقىش، LangSmith تىزىمى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "streaming.py"
+    },
+    {
+      "type": "code",
+      "text": "# ── 1. Streaming ───────────────────────────────────────── \n chain  =  prompt  |  model  |  StrOutputParser ()\n\n # تامغا-تامغا چىقىش \n for   chunk   in   chain . stream ({ \"سوئال\" :  \"ئۇيغۇر تىلى ھەققىدە\" }):\n     print ( chunk , end= \"\" , flush= True )\n\n # Async Streaming (FastAPI ئۈچۈن) \n from   fastapi               import   FastAPI \n from   fastapi.responses     import   StreamingResponse \n\n app  =  FastAPI ()\n\n @app.get ( \"/stream\" )\n async def   stream_endpoint ( q :  str ):\n     async def   generate ():\n         async for   chunk   in   chain . astream ({ \"سوئال\" :  q }):\n             yield   f\"data: {chunk}\\n\\n\" \n     return   StreamingResponse ( generate (), media_type= \"text/event-stream\" )\n\n # ── 2. Custom Callback ─────────────────────────────────── \n from   langchain_core.callbacks   import   BaseCallbackHandler \n\n class   UyghurLogger ( BaseCallbackHandler ):\n     def   on_llm_start ( self ,  serialized ,  prompts , ** kwargs ):\n         print ( f\"🚀 LLM باشلاندى: {prompts[0][:50]}...\" )\n\n     def   on_llm_end ( self ,  response , ** kwargs ):\n         print ( f\"✅ LLM تاماملاندى\" )\n\n     def   on_chain_error ( self ,  error , ** kwargs ):\n         print ( f\"❌ خاتالىق: {error}\" )\n\n result  =  chain . invoke (\n    { \"سوئال\" :  \"سالام\" },\n    config={ \"callbacks\" : [ UyghurLogger ()]}\n)\n\n # ── 3. LangSmith كۆزىتىش ──────────────────────────────── \n # .env: LANGCHAIN_TRACING_V2=true, LANGCHAIN_API_KEY=ls__... \n from   langsmith   import   traceable \n\n @traceable (name= \"uyghur_qa\" )\n def   answer_question ( question :  str ) ->  str :\n     return   chain . invoke ({ \"سوئال\" :  question })\n # smith.langchain.com دا ئىز كۆرۈنىدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "LangGraph — ھالەت ساقلايدىغان Agent",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مۇرەككەپ Agent تىزىملىرى، تارماق كونترول، ئىنسان كىرىشى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "langgraph_example.py"
+    },
+    {
+      "type": "code",
+      "text": "from   langgraph.graph           import   StateGraph ,  END \n from   langgraph.prebuilt        import   create_react_agent \n from   typing                    import   TypedDict ,  Annotated \n import   operator \n\n # ── 1. ھالەت ئانىقلاش ──────────────────────────────────── \n class   AgentState ( TypedDict ):\n    messages:   Annotated [ list ,  operator .add]\n    next_step:  str \n    result:     str \n\n # ── 2. تۈگۈن فۇنكسىيىلىرى ────────────────────────────── \n def   researcher_node ( state :  AgentState ):\n     \"\"\"تور ئىزدەش تۈگۈنى\"\"\" \n     query     =  state [ \"messages\" ][- 1 ].content\n     results   =  search_web ( query )\n     return  { \"messages\" : [ AIMessage (content= results )]}\n\n def   writer_node ( state :  AgentState ):\n     \"\"\"يازغۇچى تۈگۈنى\"\"\" \n     context  =  state [ \"messages\" ]\n     article  =  model . invoke ( context ).content\n     return  { \"result\" :  article }\n\n def   route ( state :  AgentState ) ->  str :\n     \"\"\"قايسى تۈگۈنگە بارىش كېرەكلىكىنى بەلگىلە\"\"\" \n     if   \"ئىزدە\"   in   state [ \"messages\" ][- 1 ].content:\n         return   \"researcher\" \n     return   \"writer\" \n\n # ── 3. گراپ قۇرۇش ──────────────────────────────────────── \n workflow  =  StateGraph ( AgentState )\n\n workflow . add_node ( \"researcher\" ,  researcher_node )\n workflow . add_node ( \"writer\" ,      writer_node )\n\n workflow . set_entry_point ( \"researcher\" )\n\n workflow . add_conditional_edges (\n     \"researcher\" ,\n     route ,\n    { \"researcher\" :  \"researcher\" ,  \"writer\" :  \"writer\" }\n)\n workflow . add_edge ( \"writer\" ,  END )\n\n graph  =  workflow . compile ()\n\n # ── 4. ئىجرا ────────────────────────────────────────────── \n result  =  graph . invoke ({\n     \"messages\" : [ HumanMessage (content= \"ئۇيغۇر تارىخى ھەققىدە ئىزدەپ ماقالە يازغىن\" )]\n})\n print ( result [ \"result\" ])"
+    },
+    {
+      "type": "heading",
+      "text": "Production ئۈچۈن مۇھىم ئۇسۇللار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "خىراجەت ئازايتىش، خاتالىق بوستۇرۇش، تىزلاشتۇرۇش ئۇسۇللىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "production.py"
+    },
+    {
+      "type": "code",
+      "text": "# ── 1. Caching — يادروپلاش ─────────────────────────────── \n from   langchain_core.globals         import   set_llm_cache \n from   langchain_community.cache   import   InMemoryCache ,  RedisCache \n\n set_llm_cache ( InMemoryCache ())    # ئوخشاش سوئال API غا قايتا بارمايدۇ \n set_llm_cache ( RedisCache . from_client ( redis_client ))   # Production \n\n # Semantic Cache — مەنالىق ئوخشاشتا يادروپلا \n from   langchain_community.cache   import   GPTCache \n set_llm_cache ( GPTCache ())   # ~ئوخشاش سوئاللارنى يادروپلايدۇ \n\n # ── 2. خاتالىق بوستۇرۇش ───────────────────────────────── \n from   langchain_core.runnables   import   RunnableWithFallbacks \n\n robust_chain  = (\n     chain \n    . with_retry (stop_after_attempt= 3 )           # قايتا سىناش \n    . with_fallbacks ([ backup_chain ])             # زاپاس \n    . with_config ({\"timeout\":  30 })                # ۋاقىت چەكى \n)\n\n # ── 3. تامغا ئىشلىتىشنى كۆزىتىش ──────────────────────── \n from   langchain_community.callbacks   import   get_openai_callback \n\n with   get_openai_callback ()  as   cb :\n     chain . invoke ({ \"سوئال\" :  \"Python لامبدا فۇنكسىيىسى نىمە؟\" })\n     print ( f\"تامغا: {cb.total_tokens}, خىراجەت: ${cb.total_cost:.4f}\" )\n\n # ── 4. Prompt Caching (Claude) — 90% ئارزانلىق ─────────── \n claude_cached  =  ChatAnthropic (\n    model      =  \"claude-sonnet-5-5\" ,\n    extra_headers = { \"anthropic-beta\" :  \"prompt-caching-2024-07-31\" }\n)\n\n # ئۇزۇن system prompt نى يادروپلاش \n system_with_cache  = {\n     \"type\" :  \"text\" ,\n     \"text\" :  \"...ئۇزۇن system prompt...\" ,\n     \"cache_control\" : { \"type\" :  \"ephemeral\" }   # ← يادروپلا! \n}\n\n # ── 5. Async + Semaphore (يۈك كونترولى) ───────────────── \n import   asyncio \n\n async def   batch_process ( queries :  list [ str ],  max_concurrent = 5 ):\n     sem  =  asyncio . Semaphore ( max_concurrent )\n\n     async def   process_one ( q ):\n         async with   sem :\n             return   await   chain . ainvoke ({ \"سوئال\" :  q })\n\n     tasks  = [ process_one ( q )  for   q   in   queries ]\n     return   await   asyncio . gather (* tasks )"
+    },
+    {
+      "type": "heading",
+      "text": "تېز يولۇچى — ئاساسلىق ئۇسۇللار",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۇسۇل",
+          "ئۇيغۇرچە",
+          "ئىشلىتىش",
+          "قايدا"
+        ],
+        [
+          ".invoke()",
+          "ئىجرا",
+          "بىر كىرگۈزمىنى ئىجرا قىلىش. سۈكۈتتىكى ئۇسۇل",
+          "Sync"
+        ],
+        [
+          ".ainvoke()",
+          "Async ئىجرا",
+          "FastAPI، asyncio مۇھىتتا ئىشلىتىش",
+          "Async"
+        ],
+        [
+          ".stream()",
+          "ئاقىملىق چىقىش",
+          "تامغا-تامغا چىقىش. UI ئۈچۈن ياخشى",
+          "Sync"
+        ],
+        [
+          ".astream()",
+          "Async ئاقىملىق",
+          "Async مۇھىتتا ئاقىملىق چىقىش",
+          "Async"
+        ],
+        [
+          ".batch()",
+          "توپلام ئىجرا",
+          "كۆپ كىرگۈزمىنى بىر ۋاقىتتا ئىجرا",
+          "Batch"
+        ],
+        [
+          ".with_retry()",
+          "قايتا سىناش",
+          "خاتالىقتا ئاپتوماتىك قايتا سىناش",
+          "Fallback"
+        ],
+        [
+          ".with_fallbacks()",
+          "زاپاس تىزىم",
+          "ئاساسلىقى بولمىسا زاپاسىغا كۆچۈش",
+          "Fallback"
+        ],
+        [
+          ".with_config()",
+          "تەڭشەك",
+          "Callback، timeout، metadata قوشۇش",
+          "Config"
+        ],
+        [
+          ".pipe()",
+          "زەنجىرلەش",
+          "| ئوپىراتورىغا ئوخشاش. .pipe(model).pipe(parser)",
+          "LCEL"
+        ],
+        [
+          ".pick()",
+          "بەلگىلىك چىقىم",
+          "dict چىقىمدىن بىر كىلىتنى تاللاش",
+          "Output"
+        ]
+      ]
+    },
+    {
+      "type": "link",
+      "text": "LangChain رەسمىي ھۆججىتى",
+      "href": "https://docs.langchain.com/oss/python/langchain/overview"
+    },
+    {
+      "type": "link",
+      "text": "LangChain v1 كۆچۈش قوللانمىسى (langchain-classic)",
+      "href": "https://docs.langchain.com/oss/python/migrate/langchain-v1"
+    },
+    {
+      "type": "link",
+      "text": "FastAPI + LangChain API قۇرۇش",
+      "href": "/articles/fastapi-langchain"
+    },
+    {
+      "type": "link",
+      "text": "RAG ۋە ئىلغار AI ئالگورىزملىرى",
+      "href": "/articles/rag-ai-algorithms"
+    }
+  ],
+  "faq": [
+    {
+      "question": "LangChain v1 دا نېمە ئۆزگەردى؟",
+      "answer": "LangChain v1 دا بوغچا ئاددىيلاشتۇرۇلدى: Agent قۇرۇش ئۈچۈن langchain.agents.create_agent تەۋسىيە قىلىنىدۇ، كونا chains، AgentExecutor ۋە memory API لىرى langchain-classic بوغچىسىغا يۆتكەلدى. Python 3.9 قوللىشى توختىتىلدى."
+    },
+    {
+      "question": "LangChain بىلەن LangGraph نىڭ پەرقى نېمە؟",
+      "answer": "LangChain مودېل، Prompt، RAG ۋە قوراللارنى ئۇلاشنىڭ يۇقىرى دەرىجىلىك قورالى؛ LangGraph بولسا ھالەت ساقلايدىغان، تارماقلىق، ئىنسان تەستىقى بار مۇرەككەپ Agent ئېقىملىرى ئۈچۈن تۆۋەن دەرىجىلىك قۇرۇلما. LangChain v1 نىڭ Agent لىرى LangGraph ئۈستىگە قۇرۇلغان."
+    }
+  ]
+}

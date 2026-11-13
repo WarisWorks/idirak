@@ -1,0 +1,454 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// EMBEDDINGS · INDEX · FILTER · QUERY · RAG"
+    },
+    {
+      "type": "heading",
+      "text": "Vector Database",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "ئۇيغۇرچە قوللانما — Pinecone, Weaviate, Qdrant, Chroma",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Vector database بولسا embedding نى ساقلاپ، similarity search قىلىدىغان سانلىق مەلۇمات سۇپىسى. RAG، semantic search، recommendation ۋە memory system لاردا ئۇنىڭ رولى ناھايىتى چوڭ. بۇ بەتتە embedding نىڭ ئۆزىدىن تارتىپ، ingest pipeline، index تىپى، metadata filter ۋە product-level retrieval quality غىچە قاپلىدۇق."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — Vector DB نېمە 02 — Embedding + Search 03 — Ingest Pipeline 04 — Platform Compare 05 — Filtering 06 — Retrieval Quality 07 — RAG 08 — Checklist"
+    },
+    {
+      "type": "heading",
+      "text": "vector-pipeline",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "document نى semantic block قا ئايرىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "text نى high-dimensional vector غا ئايلاندۇرۇش"
+    },
+    {
+      "type": "paragraph",
+      "text": "vector + metadata نى index قا يېزىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "query embedding ئارقىلىق nearest neighbors تېپىش"
+    },
+    {
+      "type": "heading",
+      "text": "Vector Database دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "traditional DB دىن پەرقى similarity ئارقىلىق ئىزدەشتە"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vector database — text، image ياكى audio دىن چىققان embedding vector لارنى ساقلاپ، «بۇ سوئالغا ئەڭ يېقىن مەزمۇن قايسى؟» دېگەننى تېز تاپىدىغان سىستېما. SQL exact match قىلىدۇ، vector DB بولسا semantic closeness تاپىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "SQL / Keyword",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Vector Search",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Hybrid",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Embedding ۋە Similarity Search",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "vector DB نىڭ يۈرەك قىسمى embedding model"
+    },
+    {
+      "type": "heading",
+      "text": "مەنىنى سانغا ئايلاندۇرىدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Sentence ياكى document نىڭ مەنىسىنى 384، 768 ياكى 1536 دەك dimensions بار vector غا ئايلاندۇرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "يېقىنلىقنى ھېسابلايدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Cosine similarity ياكى dot product ئارقىلىق query بىلەن document قانچىلىك يېقىن ئىكەنلىكىنى تاپىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "تېز ئىزدەش ئۈچۈن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Brute-force ئىزدەش ھەممە vector نى بىر-بىرلەپ سېلىشتۇرىدۇ. ANN index (مەسىلەن HNSW) بولسا نۇرغۇن vector ئارىسىدىن ناھايىتى تېز top-k قايتۇرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "filter ۋە routing",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "tenant، language، source، date، product id قاتارلىق field لار retrieval quality نى زور دەرىجىدە ياخشىلايدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "embed_and_search.py"
+    },
+    {
+      "type": "code",
+      "text": "docs = [ \"RAG guide\" ,  \"FastAPI tutorial\" ,  \"Docker basics\" ]\nvectors =  embed (docs)\nquery =  embed ([ \"How do I build retrieval?\" ])[0]\nresults =  nearest_neighbors (query, vectors, top_k=2)"
+    },
+    {
+      "type": "heading",
+      "text": "Ingest Pipeline قانداق قۇرۇلىدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "vector DB project نىڭ سۈپىتى ingest دا بەلگىلىنىدۇ"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "قەدەم",
+          "نېمە قىلىدۇ",
+          "توغرا قىلىنمىسا",
+          "تەۋسىيە"
+        ],
+        [
+          "Load",
+          "source file نى ئوقۇيدۇ",
+          "HTML/PDF noise كۆپ بولىدۇ",
+          "clean extraction"
+        ],
+        [
+          "Chunk",
+          "document نى بۆلەككە ئايرىدۇ",
+          "بەك چوڭ ياكى بەك كىچىك chunk",
+          "semantic chunking"
+        ],
+        [
+          "Embed",
+          "vector ياسايدۇ",
+          "wrong model = bad recall",
+          "task-specific embed model"
+        ],
+        [
+          "Upsert",
+          "index قا يازىدۇ",
+          "metadata يوق بولسا filter بولمايدۇ",
+          "store source ids"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "PIPELINE"
+    },
+    {
+      "type": "paragraph",
+      "text": "ingest.py"
+    },
+    {
+      "type": "code",
+      "text": "chunks =  chunk_documents (raw_docs, chunk_size=500, overlap=80)\nembeddings =  embed ([chunk.text  for  chunk  in  chunks])\nrecords = [\n  { \"id\" : chunk.id,  \"vector\" : vector,  \"metadata\" : chunk.meta}\n   for  chunk, vector  in   zip (chunks, embeddings)\n]\nindex. upsert (records)"
+    },
+    {
+      "type": "heading",
+      "text": "Pinecone، Weaviate، Qdrant، Chroma",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر قايسى platform نىڭ كۈچى ۋە tradeoff ى بار"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Platform",
+          "كۈچلۈك تەرەپ",
+          "ماس كېلىدىغان ئىش",
+          "ئىزاھ"
+        ],
+        [
+          "Pinecone",
+          "managed ops",
+          "production SaaS RAG",
+          "easy managed"
+        ],
+        [
+          "Weaviate",
+          "rich schema + modules",
+          "structured semantic apps",
+          "feature rich"
+        ],
+        [
+          "Qdrant",
+          "fast + filter-friendly",
+          "self-hosted modern stack",
+          "strong default"
+        ],
+        [
+          "Chroma",
+          "local simplicity",
+          "prototype, laptop, dev",
+          "lightweight"
+        ],
+        [
+          "pgvector",
+          "Postgres ئىچىدە vector",
+          "SQL بىلەن بىللە، Supabase/Neon",
+          "ئايرىم DB كېرەك ئەمەس"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاددىي قائىدە: prototype ئۈچۈن Chroma، managed production ئۈچۈن Pinecone، self-hosted ئۈچۈن Qdrant، schema-heavy semantic platform ئۈچۈن Weaviate، Postgres ئىشلىتىۋاتقان بولسىڭىز pgvector نى ئالدى بىلەن كۆرۈڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Metadata Filter ۋە Multi-Tenant Design",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "semantic search يالغۇز يېتەرلىك ئەمەس"
+    },
+    {
+      "type": "heading",
+      "text": "ئىشلەتكۈچى چېگرىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "SaaS RAG دا customer A نىڭ data سى customer B غا چىقماسلىقى ئۈچۈن tenant filter بولۇشى شەرت."
+    },
+    {
+      "type": "heading",
+      "text": "مەنبە بويىچە تاللاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "docs، tickets، wiki، emails نى ئايرىپ query ۋاقتىدا توغرا source نى تاللىسىڭىز precision ئۆسىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "تىل ۋە رايون",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Uyghur، English، Turkish mixed corpus بولسا language filter بولمىسا retrieval يامانلايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ۋاقىت-يېڭىلىق",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "policies ياكى prices غا ئوخشاش temporal data دا date filter قايتۇرۇلغان مەزمۇننى بىخەتەر قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Retrieval Quality نى نېمە بۇزىدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "كۆپ project دا database ئەمەس، pipeline problem بولىدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "Bad Chunks",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Bad Embeddings",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Bad Querying",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "ئەمەلىي قائىدە",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Vector DB نى «magic box» دەپ قارىماڭ. Top-k، reranking، chunk overlap، hybrid search ۋە metadata filter نىڭ ھەممىسى final retrieval quality غا بىۋاسىتە تەسىر قىلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "RAG بىلەن Vector DB نىڭ مۇناسىۋىتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "RAG stack نىڭ ئوتتۇرىسىدا vector DB تۇرىدۇ"
+    },
+    {
+      "type": "paragraph",
+      "text": "RAG FLOW"
+    },
+    {
+      "type": "paragraph",
+      "text": "rag_query.py"
+    },
+    {
+      "type": "code",
+      "text": "query_vector =  embed ([user_question])[0]\nmatches = index. search (\n  vector=query_vector,\n  filter={ \"language\" :  \"ug\" },\n  top_k=5\n)\ncontext =  join_chunks (matches)\nanswer = llm. generate (question=user_question, context=context)"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Layer",
+          "رولى",
+          "مەسىلە بولسا",
+          "نەتىجە"
+        ],
+        [
+          "Embed Model",
+          "query/doc space",
+          "semantic mismatch",
+          "wrong docs"
+        ],
+        [
+          "Vector DB",
+          "fast recall",
+          "latency/filter issue",
+          "slow retrieval"
+        ],
+        [
+          "Reranker",
+          "final ordering",
+          "top results weak",
+          "precision loss"
+        ],
+        [
+          "LLM",
+          "final answer",
+          "prompt/context weak",
+          "hallucination"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Production Checklist",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "prototype دىن production غا ئۆتۈشتە ئەڭ لازىم بولغان ئىشلار"
+    },
+    {
+      "type": "heading",
+      "text": "index build نى version قىل",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "embedding model، chunk config ۋە source snapshot قايسى بولغانلىقىنى ساقلاڭ."
+    },
+    {
+      "type": "heading",
+      "text": "retrieval نى باھالا",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "RAG quality نىڭ چوڭ قىسمى generation دا ئەمەس، retrieval دا. Gold questions set قۇرۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "tenant isolation",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Filter يوق ياكى namespace يامان بولسا data leak كېلىپ چىقىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "storage + query cost",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "High-dim vectors، large top-k ۋە over-embedding budget نى يەپ كېتىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Vector DB = retrieval infrastructure. ئۇنى database دەپلا ئەمەس، search quality system دەپ قۇرۇڭ."
+    },
+    {
+      "type": "link",
+      "text": "pgvector (GitHub)",
+      "href": "https://github.com/pgvector/pgvector"
+    },
+    {
+      "type": "link",
+      "text": "RAG ۋە AI ئالگورىتملىرى",
+      "href": "/articles/rag-ai-algorithms"
+    },
+    {
+      "type": "link",
+      "text": "Fine-tuning ياكى RAG؟",
+      "href": "/articles/fine-tuning-vs-rag"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Vector database نېمە؟",
+      "answer": "Embedding vector لارنى ساقلاپ، مەنىسى يېقىن مەزمۇننى تېز تاپىدىغان سانلىق مەلۇمات ئامبىرى. RAG نىڭ ئاساسىي قىسمى."
+    },
+    {
+      "question": "قايسى vector DB نى تاللىسام بولىدۇ؟",
+      "answer": "Prototype ئۈچۈن Chroma، managed production ئۈچۈن Pinecone، self-hosted ئۈچۈن Qdrant ياكى Weaviate، Postgres بار بولسا pgvector."
+    },
+    {
+      "question": "Retrieval سۈپىتى نېمىشقا ناچار بولىدۇ؟",
+      "answer": "كۆپىنچە database ئەمەس، chunk، embedding model ياكى metadata filter مەسىلىسى. Gold سوئاللار بىلەن باھالاڭ."
+    }
+  ]
+}

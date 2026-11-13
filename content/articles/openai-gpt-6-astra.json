@@ -1,0 +1,138 @@
+{
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "GPT-6 Astra — قىيىن، كۆپ باسقۇچلۇق خىزمەت ئۈچۈن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مودېل، باھا ۋە زىيارەت شەرتلىرى ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+    },
+    {
+      "type": "paragraph",
+      "text": "GPT-6 Astra — OpenAI نىڭ مۇرەككەپ تەپەككۇر، كودلاش، كومپيۇتېر ئىشلىتىش، تەتقىقات ۋە ھۆججەت تەييارلاشقا قارىتىلغان مودېلى. بىر مودېلنىڭ ئىقتىدارى بىلەن ئۇنى قورالغا ئۇلايدىغان runtime نى ئايرىپ چۈشىنىش كېرەك."
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI GPT-6 Astra نى 2026-يىلى 3-سېنتەبىر ئېلان قىلدى. ئۇ دەسلەپتە چەكلىك تەشكىلاتلارغا، كېيىن ChatGPT Plus، Pro، Business ۋە Enterprise، API، Microsoft Azure ۋە Amazon Bedrock قا ئېچىلدى."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۆلچەم",
+          "قىممەت"
+        ],
+        [
+          "API ID",
+          "gpt-6-astra"
+        ],
+        [
+          "Context",
+          "1,050,000 token"
+        ],
+        [
+          "ئەڭ كۆپ چىقىرىش",
+          "128,000 token"
+        ],
+        [
+          "كىرگۈزۈش / چىقىرىش — 1M token",
+          "$10 / $50"
+        ],
+        [
+          "Cache ئوقۇش — 1M token",
+          "$1"
+        ],
+        [
+          "Reasoning effort",
+          "low / medium / high / xhigh / max"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "272K دىن ئارتۇق كىرگۈزۈش token ى بار ئىلتىماسقا باشقا باھا نىسبىتى قوللىنىلىدۇ. قورال ھەققى ۋە بىر تەرەپ قىلىش دەرىجىسىنى قوشۇپ ھېسابلاڭ؛ بۇ API باھاسى ئايلىق ئابونت ھەققى ئەمەس."
+    },
+    {
+      "type": "heading",
+      "text": "قاچان سىناپ كۆرۈش كېرەك؟",
+      "level": 2
+    },
+    {
+      "type": "list-item",
+      "text": "كۆپ ھۆججەت ۋە قورال ئارقىلىق ئىزچىل پىلان، ئىجرا ۋە تەكشۈرۈش تەلەپ قىلىدىغان ۋەزىپە بولغاندا."
+    },
+    {
+      "type": "list-item",
+      "text": "كود تۈزىتىش نەتىجىسىگە test، مەنبە ياكى كۆرۈنمە سىناش دەلىلى لازىم بولغاندا."
+    },
+    {
+      "type": "heading",
+      "text": "Sol ۋە Luna بىلەن پەرقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "GPT-6.1 Sol تەننەرخ بىلەن مۇرەككەپ خىزمەت ئىقتىدارىنى تەڭپۇڭلاشتۇرىدۇ؛ GPT-6 Luna ئېنىق ۋە كۆپ ھەجىملىك ۋەزىپىلەرگە قارىتىلغان. ئۆز سىناق توپلىمىڭىزدا سېلىشتۇرۇپ تاللاڭ."
+    },
+    {
+      "type": "link",
+      "text": "GPT-6.1 Sol قوللانمىسى",
+      "href": "/articles/openai-gpt-6-1-sol"
+    },
+    {
+      "type": "heading",
+      "text": "مودېل بىلەن agent نىڭ پەرقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Astra مودېل؛ dots ياكى Codex بولسا قورال، ھالەت ۋە ئىجرا مۇھىتى بىلەن خىزمەت قىلىدىغان تەجرىبە. مودېل نامىنى تاللاشنىڭ ئۆزى ھېسابات ياكى GitHub رۇخسىتى بەرمەيدۇ."
+    },
+    {
+      "type": "link",
+      "text": "dots قوللانمىسى",
+      "href": "/articles/openai-dots"
+    },
+    {
+      "type": "heading",
+      "text": "رەسمىي مەنبەلەر",
+      "level": 2
+    },
+    {
+      "type": "link",
+      "text": "GPT-6 Astra ئۆلچىمى",
+      "href": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+    },
+    {
+      "type": "link",
+      "text": "GPT-6 Astra نىڭ ئېلانى",
+      "href": "https://openai.com/index/gpt-6-astra/"
+    },
+    {
+      "type": "link",
+      "text": "OpenAI مودېللىرى",
+      "href": "https://developers.openai.com/api/docs/models"
+    },
+    {
+      "type": "link",
+      "text": "ChatGPT — مودېل تاللاش ۋە زىيارەت",
+      "href": "https://learn.chatgpt.com/docs/models"
+    }
+  ],
+  "faq": [
+    {
+      "question": "GPT-6 Astra نېمە؟",
+      "answer": "OpenAI نىڭ مۇرەككەپ تەپەككۇر، كودلاش، تەتقىقات ۋە قوراللىق خىزمەتكە قارىتىلغان مودېلى؛ API ID بولسا gpt-6-astra."
+    },
+    {
+      "question": "Astra نىڭ API باھاسى قانچە؟",
+      "answer": "ئۆلچەملىك ھەر 1M token كىرگۈزۈش $10، چىقىرىش $50. بۇ ئايلىق ChatGPT ئابونت ھەققى ئەمەس؛ ئۇزۇن context ۋە قورال ھەققى ئايرىم."
+    },
+    {
+      "question": "Terra GPT-6 مودېلىمۇ؟",
+      "answer": "Terra دېگەن نام GPT-5.6 Terra گە تەۋە. ھازىرقى GPT-6 مودېللىرىنى ئىلگىرىكى GPT-5.6 ئائىلىسى بىلەن ئارىلاشتۇرماڭ."
+    }
+  ]
+}

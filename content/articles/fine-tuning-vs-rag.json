@@ -1,0 +1,369 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// BEHAVIOR · KNOWLEDGE · COST · LATENCY · OPS"
+    },
+    {
+      "type": "heading",
+      "text": "Fine-tuning vs RAG",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "قاچان قايسىنى تاللاش؟ — behavior بىلەن knowledge نى ئايرىپ ئويلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI product قۇرغاندا ئەڭ كۆپ سورىلىدىغان سوئاللارنىڭ بىرى: «بۇ مەسىلە ئۈچۈن RAG لازىممۇ ياكى Fine-tuning مۇ؟». كۆپ ئادەم بۇ ئىككىسىنى رىقابەتچى دەپ قارىيدۇ، ئەمما ئەمەلىيەتتە ئۇلار ھەل قىلىدىغان مەسىلە بىر خىل ئەمەس. بۇ بەتتە decision framework، cost، latency، maintenance ۋە hybrid design نى بەلگىلىك قىلىمىز."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — ئاساسىي پەرق 02 — RAG قاچان 03 — Fine-tuning قاچان 04 — Hybrid 05 — Cost 06 — Latency 07 — Decision Table 08 — Rollout"
+    },
+    {
+      "type": "heading",
+      "text": "decision-frame",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "document retrieval، source grounding، policy/docs search"
+    },
+    {
+      "type": "paragraph",
+      "text": "tone، format، classification، structured outputs"
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسىي پەرق نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىرى context قا مەنبە بېرىدۇ، بىرى model behavior نى ئۆزگەرتىدۇ"
+    },
+    {
+      "type": "paragraph",
+      "text": "RAG نىڭ نىشانى يېڭى ياكى live بىلىمنى model غا query ۋاقتىدا بېرىش. Fine-tuning نىڭ نىشانى model نىڭ جاۋاب بېرىش ئۇسۇلىنى ئۆزگەرتىش. شۇڭا «مەنبە قانداق بولسۇن؟» دېگەن سوئال RAG قا، «جاۋاب قانداق بولسۇن؟» دېگەن سوئال Fine-tuning قا يېقىن."
+    },
+    {
+      "type": "heading",
+      "text": "RAG Solves",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Fine-tuning Solves",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Hybrid Solves",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "قاچان RAG نى تاللايمىز؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مەسىلە knowledge freshness بولسا، ئالدى بىلەن RAG"
+    },
+    {
+      "type": "heading",
+      "text": "docs دائىم يېڭىلىنىدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "policy، product docs، legal docs، prices، support KB. Fine-tune قايتا-قايتا training قىلىش توغرا بولمايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "مەنبە بىلەن جاۋاب لازىم",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "enterprise use-case دا «بۇ جاۋاب قەيەردىن كەلدى؟» دېگەن سوئال كۆپ چىقىدۇ. RAG بۇنى قوللايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "زور corpus بار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Wiki، manuals، research papers، ticket archive قاتارلىقلارنى model weight قا قاچىلاشقا ئۇرۇنماڭ."
+    },
+    {
+      "type": "heading",
+      "text": "قايتا تەكشۈرگىلى بولسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Retrieved chunks نى ساقلاپ، operators نىڭ answer trace نى كۆرۈشى مۇمكىن بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "قاچان Fine-tuning نى تاللايمىز؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مەسىلە knowledge ئەمەس، behavior gap بولسا fine-tuning"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مەسىلە",
+          "نېمىشقا fine-tune",
+          "مىسال",
+          "ئىزاھ"
+        ],
+        [
+          "tone ئوخشاش ئەمەس",
+          "style stabilize",
+          "brand marketing copy",
+          "voice control"
+        ],
+        [
+          "JSON format بۇزۇلىدۇ",
+          "output discipline",
+          "classification APIs",
+          "strong fit"
+        ],
+        [
+          "narrow task نى دائىم قىلىدۇ",
+          "skill shaping",
+          "ticket routing",
+          "high leverage"
+        ],
+        [
+          "knowledge يەتمەيدۇ",
+          "wrong tool",
+          "internal docs Q&A",
+          "RAG better"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەگەر model ھازىرقى prompt بىلەنمۇ «نەرسىنى بىلىدۇ»، ئەمما «توغرا ئۇسۇلدا چىقارمايدۇ» دېسىڭىز fine-tuning نى ئويلاڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Hybrid قەيەردە كۈچلۈك؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ ياخشى stack بەزىدە ئىككىسىنى بىرلەشتۈرۈش"
+    },
+    {
+      "type": "paragraph",
+      "text": "HYBRID"
+    },
+    {
+      "type": "paragraph",
+      "text": "design.md"
+    },
+    {
+      "type": "code",
+      "text": "# Hybrid recipe \n1. RAG retrieves current company knowledge\n2. Fine-tuned model formats the answer in your house style\n3. System prompt enforces citation rules\n4. Evaluator checks grounding + JSON/schema validity"
+    },
+    {
+      "type": "heading",
+      "text": "Why Hybrid Wins",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Why It Fails",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Cost ۋە Ops سېلىشتۇرمىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىرى training cost، بىرى retrieval infra cost ئېلىپ كېلىدۇ"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "تەرەپ",
+          "RAG",
+          "Fine-tuning",
+          "نەتىجە"
+        ],
+        [
+          "Initial Setup",
+          "index + pipeline",
+          "dataset + training",
+          "ئىككىسىمۇ engineering work"
+        ],
+        [
+          "Ongoing Updates",
+          "re-index docs",
+          "retrain adapters",
+          "RAG faster for fresh content"
+        ],
+        [
+          "Runtime Cost",
+          "retrieval + LLM",
+          "LLM only / tuned model",
+          "depends on architecture"
+        ],
+        [
+          "Observability",
+          "retrieved sources visible",
+          "weights opaque",
+          "RAG easier to audit"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Latency نى قانداق ئويلايمىز؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "UX دا milliseconds مۇھىم بولسا architecture ئۆزگىرىدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "retrieval قوشۇمچە قەدەم",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Embedding query، search، rerank، prompt assembly. بۇلار latency قوشىدۇ، ئەمما facts نى يېڭى ساقلايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "runtime ئاددىيراق بولۇشى مۇمكىن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەگەر task narrow بولسا fine-tuned smaller model prompt stack نى ئاددىيلاشتۇرۇپ تېز بولۇشى مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "quality ئۈچۈن speed بېرىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Best quality كەشتىسى بار، ئەمما pipeline step كۆپ بولغاندا careful tuning لازىم."
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ قىسقا Decision Table",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "product requirement نى بۇ table غا سېلىپ قارىسىڭىز تېز قارار چىقىرىسىز"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "سىزگە لازىم بولغىنى",
+          "تاللاش",
+          "نېمىشقا",
+          "ئىزاھ"
+        ],
+        [
+          "دائىم يېڭىلىنىدىغان بىلىم",
+          "RAG",
+          "weights قا قاچىلىمايسىز",
+          "default for docs"
+        ],
+        [
+          "ئۇسلۇپ ۋە فورماتنى كونترول قىلىش",
+          "Fine-tuning",
+          "behavior shaping",
+          "great for workflows"
+        ],
+        [
+          "citation لازىم",
+          "RAG",
+          "retrieved evidence",
+          "enterprise safe"
+        ],
+        [
+          "grounded + branded answer",
+          "Hybrid",
+          "facts + behavior",
+          "best quality"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Rollout Strategy",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئالدى بىلەن يېنىك چارە، كېيىن ئېغىر چارە"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pragmatic rollout: 1) prompt + eval دىن باشلاڭ. 2) facts مەسىلىسى بولسا RAG قوشۇڭ. 3) behavior gap قالسا fine-tuning نى سىناڭ. 4) metrics يۇقىرى بولغاندا ئاندىن hybrid غا ئۆتۈڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "CHECKLIST"
+    },
+    {
+      "type": "paragraph",
+      "text": "choose.md"
+    },
+    {
+      "type": "code",
+      "text": "# Ask these first \n[ ] Is the problem missing knowledge or unstable behavior?\n[ ] Do we need citations?\n[ ] Does the source content change often?\n[ ] Do we need strict JSON or house style?\n[ ] What is the acceptable latency and ops burden?"
+    },
+    {
+      "type": "link",
+      "text": "Fine-tuning قوللانمىسى",
+      "href": "/articles/fine-tuning"
+    },
+    {
+      "type": "link",
+      "text": "Vector Database",
+      "href": "/articles/vector-database"
+    },
+    {
+      "type": "link",
+      "text": "RAG ۋە AI ئالگورىتملىرى",
+      "href": "/articles/rag-ai-algorithms"
+    }
+  ],
+  "faq": [
+    {
+      "question": "RAG بىلەن fine-tuning نىڭ ئاساسىي پەرقى نېمە؟",
+      "answer": "RAG مودېلغا يېڭى بىلىم بېرىدۇ؛ fine-tuning مودېلنىڭ ھەرىكىتى، ئۇسلۇبى ۋە فورماتىنى ئۆزگەرتىدۇ."
+    },
+    {
+      "question": "قايسىسىدىن باشلاش كېرەك؟",
+      "answer": "ئالدى بىلەن prompt + باھالاش، بىلىم يېتىشمىسە RAG، ھەرىكەت مەسىلىسى قالسا fine-tuning."
+    },
+    {
+      "question": "ئىككىسىنى بىللە ئىشلەتسە بولامدۇ؟",
+      "answer": "بولىدۇ. Hybrid دا RAG پاكىت بېرىدۇ، fine-tune قىلىنغان مودېل جاۋابنى بەلگىلىك فورماتتا يازىدۇ."
+    }
+  ]
+}

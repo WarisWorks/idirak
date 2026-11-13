@@ -1,0 +1,618 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// AI ALGORITHMS · UYGHUR EDITION"
+    },
+    {
+      "type": "heading",
+      "text": "RAG & AI ئالگورىزملىرى",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Advanced AI Techniques — Complete Uyghur Reference",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "RAG، Vector Search، Fine-tuning، AI Agents، Knowledge Graphs، Advanced Prompt Engineering، LLM Evaluation ۋە AI Memory Systems — تولۇق كود مىسالى ۋە تەپسىلىي ئۇيغۇرچە چۈشەندۈرمە"
+    },
+    {
+      "type": "paragraph",
+      "text": "🔍 01 — RAG Pipeline 🧲 02 — Vector Search ⚔️ 03 — Fine-tuning vs RAG 🤖 04 — AI Agents 🕸️ 05 — Knowledge Graphs ✍️ 06 — Prompt Engineering 📏 07 — LLM Evaluation 🧠 08 — Memory Systems"
+    },
+    {
+      "type": "heading",
+      "text": "ئىزدەش كۈچەيتىلگەن ھاسىللاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM نىڭ ئۆز بىلىمى يەتمىگەندە تاشقى بىلىم ئامبىرىدىن ئىزدەپ جاۋاب ھاسىللاش ئۇسۇلى"
+    },
+    {
+      "type": "paragraph",
+      "text": "RAG (Retrieval-Augmented Generation) — LLM نى تاشقى بىلىم مەنبىلىرى بىلەن باغلايدىغان ئارخىتىكتۇرا. مودېلنى قايتا تەربىيىلەمەي تۇرۇپ، يېڭى ۋە ئانىق بىلىمنى قوشالايدۇ. 2020-يىلى Facebook Research تىمى تونۇشتۇرغان. فورمۇلا: RAG = Retrieval + Augmentation + Generation"
+    },
+    {
+      "type": "heading",
+      "text": "RAG تولۇق جەريانى (Full Pipeline)",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "ئىندېكسلاش — ئالدىن تەييارلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھۆججەتلەرنى بۆلۈش، Embedding ھاسىللاش ۋە Vector DB غا ساقلاش. بىر قېتىم ئىجرا قىلىنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئىزدەش — ۋاقىتلىق",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سوئالنى ۋېكتورغا ئايلاندۇرۇپ، Vector DB دىن Cosine Similarity ئارقىلىق ئوخشاش مەزمۇن تاپىش."
+    },
+    {
+      "type": "heading",
+      "text": "ھاسىللاش — LLM",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تېپىلغان مەزمۇن + ئەسلى سوئالنى LLM غا يوللاپ جاۋاب ھاسىللاش. مەنبىنى كۆرسىتىش."
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسلىق كود مىسالى — LangChain + OpenAI",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \n# ── 1. ئىندېكسلاش (Indexing) ────────────────────────── \n from   langchain_community.document_loaders   import   PyPDFLoader \n from   langchain_text_splitters     import   RecursiveCharacterTextSplitter \n from   langchain_openai             import   OpenAIEmbeddings \n from   langchain_community.vectorstores   import   Chroma \n\n # ھۆججەت يوللاش \n loader  =  PyPDFLoader ( \"uyghur_docs.pdf\" )\n docs    =  loader . load ()\n\n # بۆلۈش \n splitter  =  RecursiveCharacterTextSplitter (\n    chunk_size    =  512 ,\n    chunk_overlap =  50 ,\n    separators    = [ \"\\n\\n\" ,  \"\\n\" ,  \".\" ,  \" \" ]\n)\n chunks  =  splitter . split_documents ( docs )\n\n # Vector DB غا ساقلاش \n vectordb  =  Chroma . from_documents (\n    documents  =  chunks ,\n    embedding  =  OpenAIEmbeddings (),\n    persist_directory =  \"./chroma_db\" \n)\n\n # ── 2. ئىزدەش + ھاسىللاش (RAG Chain) ──────────────── \n from   langchain_openai   import   ChatOpenAI \n from   langchain_classic.chains   import   RetrievalQA \n\n llm        =  ChatOpenAI (model= \"gpt-6-sol\" , temperature= 0 )\n retriever  =  vectordb . as_retriever (search_kwargs={ \"k\" :  5 })\n\n rag_chain  =  RetrievalQA . from_chain_type (\n    llm       =  llm ,\n    retriever =  retriever ,\n    return_source_documents =  True \n)\n\n # سوئال سوراش \n result  =  rag_chain . invoke ({ \"query\" :  \"ئۇيغۇر تىلى قانداق تىل؟\" })\n print ( result [ \"result\" ])\n print ( result [ \"source_documents\" ])"
+    },
+    {
+      "type": "heading",
+      "text": "Advanced RAG ئۇسۇللىرى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۇسۇل",
+          "ئۇيغۇرچە",
+          "چۈشەندۈرمە",
+          "ئىقتىدار"
+        ],
+        [
+          "HyDE",
+          "مۆلچەرلىمە ھۆججەت Embedding",
+          "ئالدى بىلەن مۆلچەرلىمە جاۋاب ھاسىللاپ ئاندىن ئىزدەش — توغرىلىق ئاشىدۇ",
+          "يۇقىرى"
+        ],
+        [
+          "Multi-Query",
+          "كۆپ سوئال ئىزدەش",
+          "بىر سوئالدىن 3-5 تۈرلۈك سوئال ھاسىللاپ ھەممىسىنى ئىزدەش",
+          "يۇقىرى"
+        ],
+        [
+          "Reranking",
+          "قايتا تەرتىپلەش",
+          "Cross-Encoder بىلەن نەتىجىلەرنى قايتا تەرتىپلەپ ئەڭ مۇناسىۋەتلىكىنى تاللاش",
+          "يۇقىرى"
+        ],
+        [
+          "Hybrid Search",
+          "ئارلاش ئىزدەش",
+          "BM25 (keyword) + Vector Search نى بىرلەشتۈرۈش. RRF ئۇسۇلى بىلەن",
+          "يۇقىرى"
+        ],
+        [
+          "Parent-Child Chunks",
+          "ئاتا-بالا بۆلۈك",
+          "كىچىك بۆلۈك بىلەن ئىزدەپ، چوڭ ئاتا بۆلۈكنى context قىلىش",
+          "ئوتتۇرا"
+        ],
+        [
+          "GraphRAG",
+          "گراپ ئىزدەش",
+          "Knowledge Graph + RAG. Microsoft 2024. مۇرەككەپ مۇناسىۋەتلىك سوئاللار ئۈچۈن",
+          "يۇقىرى"
+        ],
+        [
+          "CRAG",
+          "تۈزىتىلگەن RAG",
+          "ئىزدەش نەتىجىسى يەتمىسە، تور ئىزدەشكە قايتىدۇ. ئۆز-ئۆزىنى تۈزىتىش",
+          "يۇقىرى"
+        ],
+        [
+          "Agentic RAG",
+          "Agent ئارقىلىق RAG",
+          "Agent ئۆزى قاچان ئىزدەش، قانچە قېتىم ئىزدەش كېرەكلىكىنى بەلگىلەيدۇ",
+          "ئالىي"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "ۋېكتور ئىزدەش ۋە Embedding",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تېكىستنى سانلىق ۋېكتورغا ئايلاندۇرۇش ۋە مەنا ئاساسلىق ئىزدەش ئىلمى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Embedding — تېكىستنى يۇقىرى ئۆلچەملىك سانلىق ۋېكتورغا ئايلاندۇرۇش. ئوخشاش مەنادىكى تېكىستلەر ۋېكتور بوشلۇقىدا يېقىن بولىدۇ. «King − Man + Woman ≈ Queen» — ماتېماتىكىلىق مەنا ئارىفمېتىكىسى."
+    },
+    {
+      "type": "heading",
+      "text": "ئوخشاشلىق ئۆلچەش ئۇسۇللىرى",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "import   numpy   as   np \n\n def   cosine_similarity ( A ,  B ):\n     # ئەڭ كۆپ ئىشلىتىلىدۇ — يۆنىلىش ئوخشاشلىقى \n     return   np . dot ( A ,  B ) / ( np . linalg . norm ( A ) *  np . linalg . norm ( B ))\n\n def   euclidean_distance ( A ,  B ):\n     # مەسىپە — تۆۋەن = ئوخشاش \n     return   np . sqrt ( np . sum (( A  -  B ) **  2 ))\n\n def   dot_product ( A ,  B ):\n     # Normalized ۋېكتور ئۈچۈن تېز \n     return   np . dot ( A ,  B )\n\n # مىسال \n king    =  embed ( \"king\" )     # → [0.82, 0.11, ...] \n queen   =  embed ( \"queen\" )    # → [0.79, 0.14, ...] \n banana  =  embed ( \"banana\" )   # → [-0.3, 0.92, ...] \n\n print ( cosine_similarity ( king ,  queen ))    # → 0.94 (يېقىن) \n print ( cosine_similarity ( king ,  banana ))   # → 0.12 (يىراق)"
+    },
+    {
+      "type": "heading",
+      "text": "مەشھۇر Embedding مودېللىرى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مودېل",
+          "ئۆلچەم",
+          "ئالاھىدىلىك",
+          "ئىشلىتىش"
+        ],
+        [
+          "text-embedding-3-large",
+          "3072 ئۆلچەم",
+          "OpenAI ئەڭ ياخشى. Matryoshka ئۆلچىمى تۆۋەنلىتىش",
+          "تۆلەملىك"
+        ],
+        [
+          "text-embedding-3-small",
+          "1536 ئۆلچەم",
+          "ئارزان ۋە تېز. Production ئۈچۈن ياخشى",
+          "تۆلەملىك"
+        ],
+        [
+          "all-MiniLM-L6-v2",
+          "384 ئۆلچەم",
+          "HF ئەڭ مەشھۇر. تېز ۋە ئارزان. 45M+ چۈشۈرۈش",
+          "ھەقسىز"
+        ],
+        [
+          "BGE-M3",
+          "1024 ئۆلچەم",
+          "BAAI. 100+ تىل، Hybrid ئىزدەش قوللانغان",
+          "ھەقسىز"
+        ],
+        [
+          "E5-mistral-7b",
+          "4096 ئۆلچەم",
+          "Mistral ئاساسلىق. MTEB لىدىرباشتا",
+          "ھەقسىز"
+        ],
+        [
+          "voyage-3",
+          "1024 ئۆلچەم",
+          "Anthropic تەۋسىيە قىلىدۇ. Claude بىلەن ياخشى",
+          "تۆلەملىك"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Vector Database سېلىشتۇرۇشى",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "# ── Pinecone (Production) ────────────────────────────── \n import   pinecone \n\n pc  =  pinecone . Pinecone (api_key= \"...\" )\n index  =  pc . Index ( \"idirak-knowledge\" )\n\n # ساقلاش \n index . upsert (vectors=[\n    { \"id\" :  \"doc_1\" ,  \"values\" :  embedding ,  \"metadata\" : { \"text\" :  \"...\" }},\n])\n\n # ئىزدەش \n results  =  index . query (\n    vector    =  query_embedding ,\n    top_k     =  5 ,\n    include_metadata =  True \n)\n\n # ── FAISS (Local / Free) ─────────────────────────────── \n import   faiss \n import   numpy   as   np \n\n d      =  1536    # Embedding ئۆلچىمى \n index  =  faiss . IndexFlatIP ( d )   # Dot Product \n\n # قوشۇش \n vectors  =  np . array ( embeddings , dtype= 'float32' )\n faiss . normalize_L2 ( vectors )\n index . add ( vectors )\n\n # ئىزدەش \n D ,  I  =  index . search ( query_vec ,  5 )   # D=score, I=index"
+    },
+    {
+      "type": "heading",
+      "text": "Fine-tuning vs RAG — قاچان قايسىنى تاللاش؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىككى خىل ئۇسۇلنىڭ پەرقى، ئۈستۈنلۈكى ۋە قاچان ئىشلىتىش كېرەكلىكى"
+    },
+    {
+      "type": "heading",
+      "text": "RAG",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "VS"
+    },
+    {
+      "type": "heading",
+      "text": "Fine-tuning",
+      "level": 3
+    },
+    {
+      "type": "heading",
+      "text": "قارار دەرىخى — قايسىنى تاللاش?",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "if   \"يېڭى بىلىم كېرەك (خەۋەر، شىركەت ھۆججىتى)\" :\n     → RAG   # مودېل بىلمەيدىغان بىلىمنى قوش \n\n elif   \"ئۇسلۇپ ۋە تون ئۆزگەرتىش\" :\n     → Fine-tuning   # ئۆزگىچە ئاۋاز/ئۇسلۇپ \n\n elif   \"ئالاھىدە ۋەزىپە (SQL، JSON، كود)\" :\n     → Fine-tuning   # ئانىق چىقىم فورماتى \n\n elif   \"بىلىمنى داۋاملىق يېڭىلاش\" :\n     → RAG   # Fine-tuning قايتا-قايتا تەربىيىلەش كېرەك \n\n elif   \"ئەڭ ياخشى نەتىجە كېرەك\" :\n     → RAG + Fine-tuning   # ئىككىسىنى بىرلەشتۈر \n\n else :\n     → RAG   # سۈكۈتتىكى تاللاش"
+    },
+    {
+      "type": "heading",
+      "text": "LoRA Fine-tuning — ئارزان ئۇسۇل",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "from   peft   import   LoraConfig ,  get_peft_model \n from   transformers   import   AutoModelForCausalLM ,  TrainingArguments \n\n # LoRA كونفىگۇراتسىيە \n lora_config  =  LoraConfig (\n    r              =  16 ,       # Rank — تۆۋەن = ئارزان، يۇقىرى = ئىقتىدارلىق \n    lora_alpha     =  32 ,      # Scaling factor \n    target_modules = [ \"q_proj\" ,  \"v_proj\" ],   # قايسى قەۋەتلەر \n    lora_dropout   =  0.05 ,\n    bias           =  \"none\" ,\n    task_type      =  \"CAUSAL_LM\" \n)\n\n # مودېل تەييارلاش \n model  =  AutoModelForCausalLM . from_pretrained ( \"Qwen/Qwen2.5-7B\" )\n model  =  get_peft_model ( model ,  lora_config )\n\n # ئۆگىنىدىغان پارامېتر نىسبىتى \n model . print_trainable_parameters ()\n # trainable: 0.64% (168M → 1M) — 99%+ يوللانمايدۇ!"
+    },
+    {
+      "type": "heading",
+      "text": "AI Agent ۋە قورال ئىشلىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM نىڭ ئۆز-ئۆزىگە قارار قىلىپ قورال ئىشلىتىدىغان ۋە ۋەزىپە رەتلەيدىغان سىستېما"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI Agent — LLM ئاساسىدا Thought → Action → Observation دەۋرى ئارقىلىق ئۆز-ئۆزىگە مۇرەككەپ ۋەزىپىلەرنى ئادا قىلالايدىغان سىستېما. پەقەت جاۋاب ھاسىللاش ئەمەس — دۇنيا بىلەن ئۆز-ئارا تەسىر كۆرسىتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ReAct Pattern — ئەڭ مەشھۇر Agent ئۇسۇلى",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nThought:  ئىشلەتكۈچى «idirak.com نىڭ ئالەكتىرون خەتى نېمە؟» دەپ سورىدى.\n          ئىلكى ئىزدەشىم كېرەك.\n\nAction:   web_search(\"idirak.com contact email\")\n\nObservation: نەتىجىدە info@idirak.com تېپىلدى.\n\nThought:  ئەمدى توغرا جاۋاب بېرەلەيمەن.\n\nAction:   finish(\"idirak.com نىڭ ئالاقە خەتى: info@idirak.com\") \n\n ────────────────────────────────────────────────────── \n # Python بىلەن ReAct مىسالى (LangChain) \n from   langchain_classic.agents   import   create_react_agent ,  AgentExecutor \n from   langchain_community.tools   import   DuckDuckGoSearchRun \n from   langchain_experimental.tools   import   PythonREPLTool \n\n tools  = [\n     DuckDuckGoSearchRun (),   # تور ئىزدەش \n     PythonREPLTool (),         # كود ئىجرا \n]\n\n agent     =  create_react_agent ( llm ,  tools ,  prompt )\n executor  =  AgentExecutor ( agent = agent ,  tools = tools , verbose= True )\n\n result  =  executor . invoke ({ \"input\" :  \"ئاخىرقى iPhone باھاسى نەچچە؟\" })"
+    },
+    {
+      "type": "heading",
+      "text": "Claude / OpenAI API بىلەن Tool Use",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "import   anthropic \n\n tools  = [{\n     \"name\" :  \"get_weather\" ,\n     \"description\" :  \"شەھەرنىڭ ھاۋارايى ئۇچۇرىنى ئېلىش\" ,\n     \"input_schema\" : {\n         \"type\" :  \"object\" ,\n         \"properties\" : {\n             \"city\" : { \"type\" :  \"string\" ,  \"description\" :  \"شەھەر ئىسمى\" }\n        },\n         \"required\" : [ \"city\" ]\n    }\n}]\n\n client    =  anthropic . Anthropic ()\n response  =  client . messages . create (\n    model    =  \"claude-sonnet-5-5\" ,\n    max_tokens =  1024 ,\n    tools    =  tools ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"Oyama شەھىرىنىڭ ھاۋارايى?\" }]\n)\n\n # Claude قورال چاقىرىش قارارى قىلىدۇ \n if   response . stop_reason  ==  \"tool_use\" :\n     tool_call  =  response . content [ 0 ]\n     # → {\"name\": \"get_weather\", \"input\": {\"city\": \"Oyama\"}} \n     result  =  get_weather ( tool_call . input [ \"city\" ])\n     # نەتىجىنى Claude غا قايتۇر"
+    },
+    {
+      "type": "heading",
+      "text": "ئويلىنىش + ئىجرا",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئويلىنىش ۋە ئىجرانى ئالماشتۇرۇپ ئىشلەيدۇ. ئەڭ كۆپ ئىشلىتىلىدىغان Agent ئۇسۇلى."
+    },
+    {
+      "type": "heading",
+      "text": "پىلانلاپ ئىجرا قىل",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئالدى بىلەن تولۇق پىلان تۈزۈپ ئاندىن قەدەممۇ-قەدەم ئىجرا قىلىدۇ. مۇرەككەپ ۋەزىپىلەر ئۈچۈن."
+    },
+    {
+      "type": "heading",
+      "text": "كۆپ Agent ھەمكارلىقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Orchestrator Agent تارماق Agent لارغا ۋەزىپە تارقىتىدۇ. AutoGen، CrewAI چارچۇۋىلىرى."
+    },
+    {
+      "type": "heading",
+      "text": "ئۆز-ئۆزىنى باھالاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent ئۆز چىقىمىنى باھالاپ تۈزىتىدۇ. Reflexion، CRITIC قاتارلىق ئۇسۇللار."
+    },
+    {
+      "type": "heading",
+      "text": "بىلىم گراپى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئوبيېكتلار ئوتتۇرىسىدىكى مۇناسىۋەتنى گراپ قۇرۇلمىسىدا ئىپادىلەش ۋە RAG بىلەن بىرلەشتۈرۈش"
+    },
+    {
+      "type": "code",
+      "text": "# (ئوبيېكت) → [مۇناسىۋەت] → (ئوبيېكت) \n\n # مىسال: idirak.com ھەققىدە بىلىم گراپى \n triples  = [\n    ( \"Idirak\" ,       \"قۇردى\" ,         \"idirak.com\" ),\n    ( \"Idirak\" ,       \"تۇرىدۇ\" ,        \"Oyama, Japan\" ),\n    ( \"idirak.com\" ,  \"ئاساسلانغان\" ,  \"Next.js\" ),\n    ( \"idirak.com\" ,  \"ئىشلىتىدۇ\" ,    \"Claude API\" ),\n    ( \"Next.js\" ,     \"تىلى\" ,          \"TypeScript\" ),\n    ( \"Claude API\" ,  \"قۇرغۇچى\" ,      \"Anthropic\" ),\n]\n\n # Neo4j بىلەن ساقلاش \n from   neo4j   import   GraphDatabase \n\n driver  =  GraphDatabase . driver ( \"bolt://localhost\" , auth=( \"neo4j\" ,  \"pass\" ))\n\n with   driver . session ()  as   session :\n     session . run ( \"\"\"\n        MERGE (w:Person {name: 'Idirak'})\n        MERGE (i:Website {name: 'idirak.com'})\n        MERGE (w)-[:قۇردى]->(i)\n    \"\"\" )\n\n # Cypher بىلەن سوئال سوراش \n result  =  session . run ( \"\"\"\n    MATCH (p:Person)-[r]->(x)\n    WHERE p.name = 'Idirak'\n    RETURN type(r) as relation, x.name as target\n\"\"\" )"
+    },
+    {
+      "type": "paragraph",
+      "text": "🕸️"
+    },
+    {
+      "type": "heading",
+      "text": "Microsoft GraphRAG (2024)",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئادەتتىكى RAG پىچاقلاپ ئىزدەيدۇ — GraphRAG گراپتىكى مۇناسىۋەتلەرنى يايدۇرۇپ چۈشىنىدۇ. خاسلىقى: ① Indexing: ھۆججەتلەردىن ئوبيېكت-مۇناسىۋەت-ئوبيېكت ئۈچلۈكى چىقىرىدۇ (LLM ئارقىلىق). ② Community Detection: ئوخشاش مەزمۇن توپلىرىنى بايقايدۇ (Leiden Algorithm). ③ Summaries: ھەر توپ ئۈچۈن خۇلاسە ھاسىللايدۇ. ④ Query: Global (پۈتۈن گراپ) ياكى Local (يېقىن تۈگۈن) ئىزدەش."
+    },
+    {
+      "type": "paragraph",
+      "text": "Global Search"
+    },
+    {
+      "type": "paragraph",
+      "text": "Local Search"
+    },
+    {
+      "type": "paragraph",
+      "text": "Community Reports"
+    },
+    {
+      "type": "paragraph",
+      "text": "Entity Extraction"
+    },
+    {
+      "type": "heading",
+      "text": "تەرەققىي قىلغان تەتكۈز يازغانلىقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM دىن ئەڭ ياخشى نەتىجىنى ئېلىش ئۈچۈن كونكرېت ئۇسۇللار ۋە نامۇنىلار"
+    },
+    {
+      "type": "heading",
+      "text": "نۆل مىسال",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مىسالسىز بىۋاسىتە سوئال. ئاددىي ۋەزىپىلەر ئۈچۈن. LLM نىڭ ئاساسلىق ئىقتىدارىنى ئۆلچەيدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئازسانلىق مىسال",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "1-5 مىسال كۆرسىتىپ ئاندىن سوئال سوراش. مىساللارنىڭ سۈپىتى ۋە ئوخشاشلىقى نەتىجىگە زور تەسىر كۆرسىتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "تەپەككۇر زەنجىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«قەدەممۇ-قەدەم ئويلاپ جاۋاب بەر» دەپ قوش. ماتېماتىكا، مانتىقدا ئىقتىدارنى كۆپ ئاشۇرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئۆز-ئۆزىنى دەلىللەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئوخشاش سوئالغا 3-7 قېتىم جاۋاب ھاسىللاپ كۆپچىلىك تاللاشنى قايتۇر. توغرىلىق ئاشىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "تەپەككۇر دەرىخى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "كۆپ تارماق تەپەككۇر يولىنى سىناپ ئەڭ ياخشىسىنى تاللاش (BFS/DFS ئىزدەش). ئەسلىي 2023-يىلدىكى ماقالىدە GPT-4 ئىشلىتىلگەن."
+    },
+    {
+      "type": "heading",
+      "text": "رول تەتكۈزى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«سەن تەجرىبىلىك Python مۇھەندىسى» دەپ رول بەر. دومىن تىل ۋە ئۇسلۇبى ياخشىلىنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "كونكرېت تەتكۈز نامۇنىلىرى",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "SYSTEM_PROMPT  =  \"\"\"\nسەن idirak.com نىڭ AI ياردەمچىسىسەن.\n\n## ھويىتىڭ\n- ئىسمىڭ: Idirak AI\n- تىلىڭ: ئۇيغۇرچە (ئىشلەتكۈچى ئۇيغۇرچە يازسا ئۇيغۇرچە جاۋاب)\n- ئۇسلۇبىڭ: كاسىپانە ۋە دوستانە\n\n## قائىدىلەرڭ\n1. پەقەت بېرىلگەن مەزمۇنغا ئاساسلانغان جاۋاب بەر\n2. بىلمىسەڭ ئاچىقچىلىق بىلەن «بىلمەيمەن» دە\n3. جاۋابىڭنى ھەمىشە JSON شەكلىدە قايتۇر\n4. ئىشەنچ دەرىجىسىنى كۆرسەت (0.0-1.0)\n\n## چىقىم فورماتى\n{\n  \"جاۋاب\": \"...\",\n  \"ئىشەنچ\": 0.95,\n  \"مەنبە\": [\"doc_1\", \"doc_3\"]\n}\n\"\"\" \n\n # Chain-of-Thought مىسالى \n CoT_PROMPT  =  \"\"\"\nتۆۋەندىكى مەسىلىنى ھەل قىل:\n\nمەسىلە: {problem}\n\nقەدەممۇ-قەدەم ئويلاپ جاۋاب بەر:\n1. مەسىلىنى چۈش: ...\n2. مۇناسىۋەتلىك ئۇچۇر: ...\n3. ھەل قىلىش يولى: ...\n4. جاۋاب: ...\n\"\"\""
+    },
+    {
+      "type": "code",
+      "text": "from   pydantic   import   BaseModel \n from   openai     import   OpenAI \n from   enum       import   Enum \n\n class   Sentiment ( Enum ):\n    POSITIVE =  \"مۇسبەت\" \n    NEGATIVE =  \"مەنپى\" \n    NEUTRAL  =  \"بىتەرەپ\" \n\n class   SentimentResult ( BaseModel ):\n    مۇناسىۋەت:     Sentiment \n    ئىشەنچ:        float       # 0.0 - 1.0 \n    سەۋەب:         str \n    ئاساسلىق_سۆز:  list [ str ]\n\n client    =  OpenAI ()\n response  =  client . beta . chat . completions . parse (\n    model           =  \"gpt-6-sol\" ,\n    messages        = [{ \"role\" :  \"user\" ,  \"content\" :  \"بۇ مەزمۇننى تەھلىل قىل: ...\" }],\n    response_format =  SentimentResult ,\n)\n result  =  response . choices [ 0 ]. message . parsed \n # SentimentResult(مۇناسىۋەت=POSITIVE, ئىشەنچ=0.92, ...)"
+    },
+    {
+      "type": "heading",
+      "text": "LLM ئىقتىدارىنى باھالاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاپتوماتىك كۆرسەتكۈچلەر، LLM-as-Judge، RAG ئالاھىدە باھالاش ۋە Benchmark لار"
+    },
+    {
+      "type": "heading",
+      "text": "RAGAS — RAG ئالاھىدە باھالاش",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "from   ragas           import   evaluate \n from   ragas.metrics   import  (\n     faithfulness ,        # جاۋاب مەنبەگە ماسمۇ? \n     answer_relevancy ,    # جاۋاب سوئالغا ماسمۇ? \n     context_recall ,      # مۇھىم ئۇچۇر تېپىلدىمۇ? \n     context_precision ,   # تېپىلغان مەزمۇن مۇناسىۋەتلىكمۇ? \n)\n\n dataset  = {\n     \"question\" : [ \"RAG دېگەن نېمە؟\" ],\n     \"answer\" :   [ \"RAG ئىزدەش كۈچەيتىلگەن ھاسىللاش...\" ],\n     \"contexts\" : [[ \"RAG (Retrieval-Augmented Generation)...\" ]],\n     \"ground_truth\" : [ \"RAG — LLM نى تاشقى مەنبەلەر بىلەن...\" ]\n}\n\n result  =  evaluate (\n     dataset ,\n    metrics = [ faithfulness ,  answer_relevancy ,\n                context_recall ,  context_precision ]\n)\n\n # نەتىجە مىسالى:\n# faithfulness:      0.92  ← يۇقىرى = ياخشى\n# answer_relevancy:  0.88\n# context_recall:    0.85\n# context_precision: 0.91"
+    },
+    {
+      "type": "heading",
+      "text": "مۇھىم Benchmark لار",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Benchmark",
+          "ئۇيغۇرچە",
+          "ئۆلچەيدىغىنى",
+          "ئىشلىتىش"
+        ],
+        [
+          "MMLU",
+          "كۆپ ساھەلىك بىلىم",
+          "57 ساھەدىكى بىلىم سوئالى. كۆپ تاللاشلىق. ھازىر ئالدىنقى مودېللار ئۈچۈن تويۇنۇپ قالدى، شۇڭا MMLU-Pro قاتارلىق قىيىنراق نۇسخىلىرى ئىشلىتىلىدۇ",
+          "ئومۇمىي"
+        ],
+        [
+          "HumanEval",
+          "كود ھاسىللاش",
+          "164 Python كود مەسىلىسى. Unit Test ئارقىلىق باھالاش",
+          "كود"
+        ],
+        [
+          "MATH",
+          "ماتېماتىكا",
+          "12,500 مۇسابىقە دەرىجىلىك ماتېماتىكا مەسىلىسى",
+          "ماتېماتىكا"
+        ],
+        [
+          "MT-Bench",
+          "كۆپ مەرتىبىلىك سۆھبەت",
+          "80 كۆپ مەرتىبىلىك سۆھبەت سوئالى. كۈچلۈك LLM باھالىغۇچى (LLM-as-a-judge) سۈپىتىدە نومۇر بېرىدۇ",
+          "سۆھبەت"
+        ],
+        [
+          "Arena",
+          "ئىنسان تاللاشى",
+          "ئىلگىرىكى LMSYS Chatbot Arena (LMArena). ئىنسانلار ئىككى مودېلنى سېلىشتۇرۇپ ئاۋاز بېرىدۇ. ELO نومۇرى",
+          "ئىنسان"
+        ],
+        [
+          "ARC-AGI",
+          "AGI سىناق",
+          "ARC Prize فوندىنىڭ ئابستراكت تەپەككۇر سىنىقى. ARC-AGI-1، ARC-AGI-2 ۋە ARC-AGI-3 نۇسخىلىرى بار — ئىنسانغا ئاسان، AI غا قىيىن",
+          "AGI"
+        ],
+        [
+          "RAGAS",
+          "RAG باھالاش",
+          "Faithfulness، Relevancy، Recall، Precision. RAG سىستېمىسى ئۈچۈن",
+          "RAG"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "AI خاتىرە سىستېمىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "LLM نىڭ 4 خىل خاتىرە تۈرى ۋە ئەمەلىي بىناسى"
+    },
+    {
+      "type": "heading",
+      "text": "تولۇق خاتىرە ئارخىتىكتۇرىسى",
+      "level": 2
+    },
+    {
+      "type": "code",
+      "text": " # pip install langchain-classic   # LangChain v1 دا كونا chain/agent/memory API لىرى langchain-classic غا يۆتكەلدى \nfrom   langchain_classic.memory   import  (\n     ConversationBufferMemory ,      # قىسقا مۇددەتلىك \n     ConversationSummaryMemory ,      # خۇلاسىلىغان خاتىرە \n     VectorStoreRetrieverMemory ,    # ئۇزۇن مۇددەتلىك \n)\n\n # ── قىسقا مۇددەتلىك خاتىرە ────────────────────────── \n short_memory  =  ConversationBufferMemory (\n    max_token_limit =  2000 ,   # مەزمۇن دەرىچىسىنى چەكلە \n    return_messages =  True \n)\n\n # ── ئۇزۇن مۇددەتلىك خاتىرە (Vector DB) ───────────── \n long_memory  =  VectorStoreRetrieverMemory (\n    retriever =  vectordb . as_retriever (search_kwargs={ \"k\" :  3 }),\n    memory_key =  \"long_term_history\" \n)\n\n # ── ئىشلەتكۈچى ئۇچۇرى ساقلاش ────────────────────── \n class   UserMemory :\n     def   __init__ ( self ,  user_id ):\n         self . user_id   =  user_id \n         self . facts     = []\n\n     def   save_fact ( self ,  fact ):\n         self . facts . append ({\n             \"fact\" :  fact ,\n             \"user\" :  self . user_id \n        })\n         vectordb . add_texts ([ fact ])\n\n     def   recall ( self ,  query ):\n         return   vectordb . similarity_search ( query , k= 3 )\n\n # مىسال \n mem  =  UserMemory ( \"Idirak\" )\n mem . save_fact ( \"Idirak Next.js ۋە TypeScript ئىشلىتىدۇ\" )\n mem . save_fact ( \"Idirak Oyama, Japan دا تۇرىدۇ\" )\n\n # كېيىنكى سۆھبەتتە \n context  =  mem . recall ( \"Idirak قانداق تېخنىكا ئىشلىتىدۇ?\" )\n # → [\"Next.js ۋە TypeScript ئىشلىتىدۇ\"]"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "تۈر",
+          "ئۇيغۇرچە",
+          "ئىشلىتىش",
+          "ئۈسكۈنە"
+        ],
+        [
+          "Short-term",
+          "قىسقا مۇددەتلىك",
+          "ھازىرقى سۆھبەت تارىخى. مەزمۇن دەرىچىسىدە ساقلانىدۇ",
+          "Context Window"
+        ],
+        [
+          "Long-term",
+          "ئۇزۇن مۇددەتلىك",
+          "سۆھبەتلەر ئاسىسىدىكى ئىشلەتكۈچى ئۇچۇرى ۋە ھۆججەت",
+          "Vector DB"
+        ],
+        [
+          "Episodic",
+          "ۋەقە خاتىرىسى",
+          "ئۆتمۈشتىكى ئىشلار، قارارلار، تارىخ يازمىسى",
+          "SQL / NoSQL"
+        ],
+        [
+          "Semantic",
+          "مەنالىق خاتىرە",
+          "ئومۇم بىلىم، مۇناسىۋەتلەر، تۈشۈنچىلەر",
+          "Knowledge Graph"
+        ],
+        [
+          "Procedural",
+          "جەريان خاتىرىسى",
+          "قانداق ئىشلىتىشنى بىلىش — System Prompt دا",
+          "System Prompt"
+        ]
+      ]
+    },
+    {
+      "type": "link",
+      "text": "LangChain v1 كۆچۈش قوللانمىسى (langchain-classic)",
+      "href": "https://docs.langchain.com/oss/python/migrate/langchain-v1"
+    },
+    {
+      "type": "link",
+      "text": "Microsoft GraphRAG رەسمىي ھۆججىتى",
+      "href": "https://microsoft.github.io/graphrag/"
+    },
+    {
+      "type": "link",
+      "text": "ARC-AGI سىناقلىرى — ARC Prize",
+      "href": "https://arcprize.org/"
+    },
+    {
+      "type": "link",
+      "text": "LangChain — ئۇيغۇرچە قوللانما",
+      "href": "/articles/langchain"
+    }
+  ],
+  "faq": [
+    {
+      "question": "RAG بىلەن Fine-tuning نىڭ پەرقى نېمە؟",
+      "answer": "RAG مودېلنى ئۆزگەرتمەي، سوئال سورالغاندا ھۆججەتلەردىن مۇناسىۋەتلىك بۆلەكنى تېپىپ Prompt قا قوشىدۇ — يېڭى ياكى شەخسىي بىلىم ئۈچۈن ماس. Fine-tuning بولسا مودېلنىڭ ئېغىرلىقىنى قايتا تەربىيىلەپ ئۇسلۇب ياكى ۋەزىپە ماھارىتىنى ئۆزگەرتىدۇ."
+    },
+    {
+      "question": "RAG سىستېمىسىنى قانداق باھالايمەن؟",
+      "answer": "RAGAS قاتارلىق قوراللار ئارقىلىق Faithfulness (جاۋابنىڭ مەنبەگە سادىقلىقى)، Answer Relevancy، Context Recall ۋە Context Precision نى ئۆلچەيسىز."
+    }
+  ]
+}

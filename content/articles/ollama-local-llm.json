@@ -1,0 +1,634 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ollama — bash"
+    },
+    {
+      "type": "paragraph",
+      "text": "uyghurAI@idirak ~ $"
+    },
+    {
+      "type": "paragraph",
+      "text": "ollama run gemma4"
+    },
+    {
+      "type": "paragraph",
+      "text": "pulling manifest ████████████████ 100%"
+    },
+    {
+      "type": "paragraph",
+      "text": ">>> سالام! سۈنئىي ئىدراك ھەققىدە سۆزلەپ بەر."
+    },
+    {
+      "type": "paragraph",
+      "text": "// LOCAL AI · NO API KEY · FREE · PRIVATE"
+    },
+    {
+      "type": "heading",
+      "text": "Ollama & يەرلىك LLM",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Run AI Models Locally — 100% Free & Private",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "GPU/CPU ئۈستىدە Gemma، Llama، Mistral، Qwen قاتارلىق چوڭ تىل مودېللىرىنى API خىراجىتىسىز، ئىنتېرنېتسىز ۋە مەخپىيەتلىكنى قوغدىغان ھالدا ئىجرا قىلىش قوللانمىسى."
+    },
+    {
+      "type": "paragraph",
+      "text": "⚙️ 01 — Ollama نېمە 📦 02 — ئورنىتىش 🦙 03 — مودېللار 💻 04 — CLI ئىشلىتىش 🐍 05 — Python API 🔗 06 — LangChain بىلەن 🌐 07 — REST API 🎨 08 — Open WebUI ⚡ 09 — ئىقتىدار تەڭشەش ☁️ 10 — بۇلۇت قارىشتۇرما"
+    },
+    {
+      "type": "heading",
+      "text": "Ollama دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "يەرلىك AI نىڭ ئەڭ ئاددىي ۋە كۈچلۈك قورالى — ئورنىتىش ئاسان، ئىشلىتىش ئاددىي"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ollama — Mac، Linux ۋە Windows تا چوڭ تىل مودېللىرىنى ئاسان ئورنىتىپ، ئىجرا قىلىشقا ياردەم بېرىدىغان ئوچۇق كودلۇق قورال. Docker نى مودېل ئۈچۈن ئويلاڭ — بىر قۇر كود بىلەن Llama، Mistral، Qwen قاتارلىق مودېللارنى چۈشۈرۈپ ئىجرا قىلالايسىز. API خىراجىتى يوق. مەخپىيەت بۇزۇلمايدۇ. ئىنتېرنېت كېسىلگەندىمۇ ئىشلەيدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "API خىراجىتى يوق",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بۇلۇت API لىرى token بويىچە ھەق ئالىدۇ (مەسىلەن GPT-6 Luna: 1 مىليون كىرگۈزۈش token ى $0.10، چىقىرىش $0.50). يەرلىك Ollama دا token ھەققى يوق — پەقەت ئاپپارات ۋە توك خىراجىتى بار."
+    },
+    {
+      "type": "heading",
+      "text": "تولۇق مەخپىيەت",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سانلىقلىرىڭىز ئۆز ماشىنىڭىزدا قالىدۇ. شىركەت سىرى، شەخسىي مەزمۇن بىخەتەر. GDPR ماسلىشىش ئاسانلىشىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئىنتېرنېتسىز ئىشلەيدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "مودېل بىر قېتىم چۈشۈرۈلسە، ئىنتېرنېت بولمىسىمۇ ئىجرا قىلىنىدۇ. سەپەر، قىشلاق، بارلىق ۋەزىيەت."
+    },
+    {
+      "type": "heading",
+      "text": "تولۇق كونترول",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Modelfile ئارقىلىق ئۆز system prompt، temperature، context size نى بەلگىلەش. ئۆز AI نى قۇرۇش."
+    },
+    {
+      "type": "heading",
+      "text": "ئاپپارات تەلەپ قىلىدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "4B ئەتراپىدىكى مودېل: كەم دېگەندە 8GB RAM. 70B مودېل: 48GB+ GPU VRAM. CPU دا ئاستا ئىجرا بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئىقتىدار پەرقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "يەرلىك كىچىك مودېللار GPT-6، Claude 5.5 ۋە Gemini 4 قاتارلىق ئەڭ يېڭى بۇلۇت مودېللىرى دەرىجىسىگە يەتمەيدۇ. ئەمما Gemma 4 ۋە Qwen3.5 قاتارلىق كىچىك مودېللار كۈندىلىك ۋەزىپىلەرگە كۆپىنچە يېتەرلىك."
+    },
+    {
+      "type": "heading",
+      "text": "قاچان يەرلىك، قاچان API ئىشلىتىش؟",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "DECISION"
+    },
+    {
+      "type": "paragraph",
+      "text": "when_to_use.md"
+    },
+    {
+      "type": "code",
+      "text": "# يەرلىك Ollama تاللا ───────────────────────────────── \n ✓  شىركەت ئىچىدىكى سىر ھۆججەتلەرنى تەھلىل قىلغاندا\n ✓  كۆپ مىقداردىكى batch ئىجرا (API خىراجىتى يۇقىرى بولغاندا)\n ✓  ئىنتېرنېت يوق مۇھىتتا (embedded، IoT، قىشلاق)\n ✓  GDPR / HIPAA ماسلىشىش تەلەپ بولغاندا\n ✓  تەجرىبە ۋە تەرەققىيات مۇھىتتا\n ✓  Fine-tuned مودېلنى يايدۇرغاندا\n\n # API (OpenAI/Claude) تاللا ────────────────────────── \n →  ئەڭ يۇقىرى ئىقتىدار تەلەپ بولغاندا (GPT-6، Claude 5.5، Gemini 4)\n →  ئىشلەتكۈچى كۆپ بولغاندا (مىقياسلاش ئاسان)\n →  ئۇزۇن context ۋە مۇرەككەپ agent ۋەزىپىلىرىدە\n →  ئاپپارات يوق، پەقەت كودنى يازغاندا\n\n # ئارلاش — ئەڭ ئاقىللىق ───────────────────────────── \n ★  ئاددىي ۋەزىپە → يەرلىك Ollama (ئارزان)\n ★  مۇرەككەپ ۋەزىپە → Claude/GPT (كۈچلۈك)\n ★  LangChain ئارقىلىق ئىككىسىنى بىرگە باشقۇرۇش"
+    },
+    {
+      "type": "heading",
+      "text": "ئورنىتىش ۋە باشلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بارلىق سىستېمىلاردا Ollama ئورنىتىش قەدەملىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "install.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── Mac / Linux (بىر قۇر) ────────────────────────────── \n curl -fsSL https://ollama.com/install.sh | sh \n\n # ── Windows ──────────────────────────────────────────── \n # https://ollama.com/download/OllamaSetup.exe چۈشۈرۈپ ئورنىتىڭ \n\n # ── Docker ───────────────────────────────────────────── \n # پەقەت CPU \ndocker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama\n\n # NVIDIA GPU بىلەن \ndocker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama\n\n # ── تەكشۈرۈش ─────────────────────────────────────────── \nollama --version           # → ollama version 0.40.x \ncurl http://localhost:11434   # → \"Ollama is running\" \n\n # ── تۇنجى مودېل چۈشۈرۈش ─────────────────────────────── \n ollama pull gemma4:e2b     # ~4.6GB — تېز سىناق ئۈچۈن \n ollama pull gemma4:e4b     # ~6.6GB — ئادەتتىكى ئىشلىتىش \n ollama run gemma4:e2b      # چۈشۈرۈپ بىۋاسىتە باشلاش \n\n # ── مۇھىت ئۆزگەرگۈچلەر ───────────────────────────────── \n # Linux/Mac \nexport OLLAMA_HOST=0.0.0.0:11434     # تارماق ئارقىلىق كىرىشكە رۇخسەت \nexport OLLAMA_MODELS=/data/models    # مودېل ساقلاش يولى \nexport OLLAMA_NUM_PARALLEL=4         # بىر ۋاقىتتا نەچچە سوئال \nexport CUDA_VISIBLE_DEVICES=0,1      # GPU تاللاش"
+    },
+    {
+      "type": "heading",
+      "text": "سىستېما تەلەپلىرى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Ollama تەگى",
+          "ئەسلىمە (Ollama كۆرسەتكەن چوڭلۇق)",
+          "context",
+          "تەۋسىيە ئاپپارات"
+        ],
+        [
+          "gemma4:e2b",
+          "4.6GB – 7.5GB",
+          "128K",
+          "8GB RAM لىق ھەر قانداق كومپيۇتېر"
+        ],
+        [
+          "gemma4:e4b",
+          "6.6GB – 9.5GB",
+          "128K",
+          "16GB RAM ياكى 8GB+ VRAM"
+        ],
+        [
+          "gemma4:12b",
+          "7.7GB – 8.0GB",
+          "256K",
+          "16GB RAM ياكى 12GB+ VRAM"
+        ],
+        [
+          "gemma4:26b",
+          "16GB – 19GB",
+          "256K",
+          "32GB RAM ياكى 24GB VRAM"
+        ],
+        [
+          "gemma4:31b",
+          "19GB – 20GB",
+          "256K",
+          "32GB+ RAM ياكى 24GB VRAM"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "چوڭلۇقلار ollama.com/library/gemma4 دىن 2026-يىلى 24-ئۆكتەبىر ئېلىندى. context ئۇزارسا ئەسلىمە ئىشلىتىشمۇ ئاشىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "مەشھۇر مودېللار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ollama.com/library دا نۇرغۇن ئوچۇق مودېل بار. 2026-يىلى ئۆكتەبىردىكى مۇھىملىرى (Ollama تەگ ئىسمى بىلەن):"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Ollama تەگى",
+          "شىركەت",
+          "چوڭلۇقلار",
+          "ئىزاھات"
+        ],
+        [
+          "gemma4",
+          "Google",
+          "e2b، e4b، 12b، 26b، 31b",
+          "تېكىست + رەسىم، tools، thinking؛ 128K–256K context. Ollama رەسمىي مىساللىرىدىكى سۈكۈتتىكى مودېل."
+        ],
+        [
+          "qwen3.5",
+          "Alibaba",
+          "0.8b، 2b، 4b، 9b، 27b، 35b، 122b",
+          "كۆپ تىللىق، چوڭلۇق تاللىشى كۆپ"
+        ],
+        [
+          "muse-glimmer",
+          "Meta",
+          "30b",
+          "Apache 2.0، Meta نىڭ يېڭى ئوچۇق مودېلى"
+        ],
+        [
+          "llama3.1 / llama3.2",
+          "Meta",
+          "8b، 70b، 405b / 1b، 3b",
+          "كونىراق ئەمما ھېلىھەم كەڭ ئىشلىتىلىدۇ"
+        ],
+        [
+          "mistral",
+          "Mistral",
+          "7b",
+          "يېنىك ۋە تېز"
+        ],
+        [
+          "qwen3-coder",
+          "Alibaba",
+          "—",
+          "كود يېزىش ئۈچۈن"
+        ],
+        [
+          "deepseek-r1",
+          "DeepSeek",
+          "—",
+          "قەدەممۇ-قەدەم ئويلىنىدىغان (reasoning) مودېل"
+        ],
+        [
+          "nomic-embed-text / embeddinggemma",
+          "Nomic / Google",
+          "137m / 300m",
+          "embedding (RAG ئۈچۈن ۋېكتور)"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەسكەرتىش: خىتاي شىركەتلىرىنىڭ مودېللىرىنى Ollama دا يەرلىك ئىجرا قىلسىڭىز، سانلىق مەلۇماتىڭىز كومپيۇتېرىڭىزدىن چىقمايدۇ؛ خەتەر ئاساسەن ئۇلارنىڭ بۇلۇت API سىنى ئىشلەتكەندە بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "CLI ئارقىلىق ئىشلىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ollama نىڭ بارلىق ئاساسلىق بۇيرۇقلىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "ollama_cli.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ══ مودېل باشقۇرۇش ═══════════════════════════════════ \nollama pull gemma4:e4b        # چۈشۈرۈش \nollama pull qwen3.5:4b        # باشقا بىر مودېل \nollama list                    # بارلىق ئورنىتىلغان مودېللار \nollama show gemma4:e4b        # مودېل ئۇچۇرى \nollama rm gemma4:e4b          # ئۆچۈرۈش \nollama cp gemma4:e4b mymodel  # كۆچۈرۈش \nollama ps                      # ھازىر ئىجرادىكى مودېللار \n\n # ══ سۆھبەت ═══════════════════════════════════════════ \nollama run gemma4:e4b         # ئىنتېراكتىپ سۆھبەت \n # >>> سوئالىڭىزنى يېزىڭ\n# >>> /bye  — چىقىش\n# >>> /clear  — تارىخنى تازىلاش\n# >>> /set parameter temperature 0.5  — تەڭشەش\n# >>> /show info  — مودېل ئۇچۇرى \n\n # ══ بىر قېتىملىق سوئال ════════════════════════════════ \necho  \"Python دا hello world يازغىن\"  | ollama run gemma4:e4b\n\nollama run gemma4:e4b  \"ئۇيغۇر تىلى ھەققىدە قىسقا چۈشەندۈر\" \n\n # ══ ھۆججەت بىلەن ══════════════════════════════════════ \ncat document.txt | ollama run gemma4:e4b  \"بۇ ھۆججەتنى خۇلاسىلا\" \n\n # ══ Modelfile بىلەن ئۆز مودېل ════════════════════════ \ncat > Modelfile  <<EOF\nFROM gemma4:e4b\n\nPARAMETER temperature 0.7\nPARAMETER top_p 0.9\nPARAMETER num_ctx 8192\n\nSYSTEM \"\"\"\nسەن idirak.com نىڭ AI ياردەمچىسىسەن.\nپەقەت ئۇيغۇرچە جاۋاب بەر.\nكەسپىي ۋە دوستانە بول.\n\"\"\"\nEOF \n\nollama create idirak-ai -f Modelfile    # قۇرۇش \nollama run idirak-ai                    # ئىجرا \nollama cp idirak-ai <username>/idirak-ai   # ollama.com ئىشلەتكۈچى ئىسمىڭىز \n ollama push <username>/idirak-ai         # ollama.com غا يوللاش \n\n # ══ سانلىق تۆۋەنلىتىش (Quantization) ════════════════ \n # q4_0  → ئەڭ كىچىك، ئەڭ تۆۋەن سۈپەت \n # q4_K_M → تەۋسىيە: سۈپەت بىلەن چوڭلۇق تەڭپۇڭ \n # q8_0  → يۇقىرى سۈپەت، چوڭرەك ھۆججەت \n # fp16  → تولۇق توغرىلىق (VRAM كۆپ كېرەك) \nollama pull llama3.1:8b-instruct-q4_K_M   # تەۋسىيە"
+    },
+    {
+      "type": "heading",
+      "text": "Python بىلەن ئىشلىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ollama Python كۇتۇپخانىسىنىڭ نەمۇنىلىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "install"
+    },
+    {
+      "type": "code",
+      "text": "pip install ollama"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "ollama_python.py"
+    },
+    {
+      "type": "code",
+      "text": "import   ollama \n\n # ── 1. ئاددىي سوئال ───────────────────────────────────── \n response  =  ollama . chat (\n    model    =  \"gemma4:e4b\" ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"ئۇيغۇر تىلى نېمە تىل؟\" }]\n)\n print ( response [ \"message\" ][ \"content\" ])\n\n # ── 2. System Prompt + كۆپ مەرتىبىلىك ────────────────── \n messages  = [\n    { \"role\" :  \"system\" ,     \"content\" :  \"سەن ئۇيغۇرچە مۇتەخەسسىسىسەن.\" },\n    { \"role\" :  \"user\" ,       \"content\" :  \"LangChain نېمە؟\" },\n    { \"role\" :  \"assistant\" ,  \"content\" :  \"LangChain — LLM چارچۇۋىسى...\" },\n    { \"role\" :  \"user\" ,       \"content\" :  \"ئۇنداقتا Ollama نېمە؟\" },\n]\n r  =  ollama . chat (model= \"gemma4:e4b\" , messages= messages )\n\n # ── 3. Streaming ───────────────────────────────────────── \n for   chunk   in   ollama . chat (\n    model    =  \"gemma4:e4b\" ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"ئۇيغۇر مەدەنىيىتى ھەققىدە يازغىن\" }],\n    stream   =  True \n):\n     print ( chunk [ \"message\" ][ \"content\" ], end= \"\" , flush= True )\n\n # ── 4. Generate (تېكىست تولۇقلاش) ───────────────────────── \n r  =  ollama . generate (\n    model  =  \"gemma4:e4b\" ,\n    prompt =  \"print('hello') # Python دا\" ,\n    options = {\n         \"temperature\" :  0.2 ,    # كود ئۈچۈن تۆۋەن \n         \"top_p\" :        0.9 ,\n         \"num_ctx\" :      4096 ,   # context چوڭلۇقى \n         \"num_predict\" :  512 ,    # ئەڭ ئۇزۇن چىقىم \n         \"stop\" :        [ \"```\" ,  \"###\" ],   # توختاش بەلگىسى \n    }\n)\n print ( r [ \"response\" ])\n\n # ── 5. Embedding ───────────────────────────────────────── \n embed  =  ollama . embed (\n    model  =  \"nomic-embed-text\" ,   # ollama pull nomic-embed-text \n    input  =  \"ئۇيغۇر تىلى تۈركىي تىللار ئائىلىسىگە كىرىدۇ\" \n)\n vector  =  embed [ \"embeddings\" ][ 0 ]   # → [0.12, -0.34, ...] (768 ئۆلچەم) \n print ( f\"ۋېكتور ئۆلچىمى: {len(vector)}\" )\n\n # ── 6. Async ───────────────────────────────────────────── \n import   asyncio \n from   ollama   import   AsyncClient \n\n async def   async_chat ():\n     client  =  AsyncClient ()\n     response  =  await   client . chat (\n        model    =  \"gemma4:e4b\" ,\n        messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"سالام!\" }]\n    )\n     return   response [ \"message\" ][ \"content\" ]\n\n asyncio . run ( async_chat ())\n\n # ── 7. رەسىم بىلەن (Vision) ────────────────────────────── \n import   base64 \n\n with   open ( \"image.jpg\" ,  \"rb\" )  as   f :\n     img_b64  =  base64 . b64encode ( f . read ()). decode ()\n\n r  =  ollama . chat (\n    model    =  \"gemma4:e4b\" ,\n    messages = [{\n         \"role\" :    \"user\" ,\n         \"content\" :  \"بۇ رەسىمدە نېمە بار؟\" ,\n         \"images\" : [ img_b64 ]\n    }]\n)\n print ( r [ \"message\" ][ \"content\" ])"
+    },
+    {
+      "type": "heading",
+      "text": "LangChain بىلەن بىرلەشتۈرۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Ollama نى LangChain زەنجىرلىرى، RAG ۋە Agent لار بىلەن ئىشلىتىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "ollama_langchain.py"
+    },
+    {
+      "type": "code",
+      "text": "from   langchain_ollama              import   ChatOllama ,  OllamaEmbeddings \n from   langchain_core.prompts         import   ChatPromptTemplate \n from   langchain_core.output_parsers   import   StrOutputParser \n\n # ── 1. ChatOllama مودېل ────────────────────────────────── \n llm  =  ChatOllama (\n    model       =  \"gemma4:e4b\" ,\n    temperature =  0.7 ,\n    num_ctx     =  8192 ,          # context چوڭلۇقى \n    num_gpu     =  1 ,              # GPU سانى \n    base_url    =  \"http://localhost:11434\" ,\n)\n\n # ── 2. ئاددىي زەنجىر ───────────────────────────────────── \n chain  = (\n     ChatPromptTemplate . from_template ( \"{سوئال} ھەققىدە ئۇيغۇرچە چۈشەندۈر.\" )\n    |  llm \n    |  StrOutputParser ()\n)\n\n ans  =  chain . invoke ({ \"سوئال\" :  \"RAG\" })\n print ( ans )\n\n # ── 3. Ollama Embedding + Chroma RAG ───────────────────── \n from   langchain_chroma              import   Chroma \n from   langchain_text_splitters      import   RecursiveCharacterTextSplitter \n from   langchain_community.document_loaders   import   TextLoader \n\n # ھەقسىز Embedding (Ollama ئارقىلىق) \n embed  =  OllamaEmbeddings (model= \"nomic-embed-text\" )\n\n # ھۆججەت يۈكلەش + بۆلۈش \n docs    =  TextLoader ( \"uyghur_knowledge.txt\" ). load ()\n chunks  =  RecursiveCharacterTextSplitter (chunk_size= 500 ). split_documents ( docs )\n\n # Vector DB قۇرۇش (تولۇق ھەقسىز!) \n vectordb   =  Chroma . from_documents ( chunks ,  embed )\n retriever  =  vectordb . as_retriever (search_kwargs={ \"k\" :  4 })\n\n # RAG زەنجىرى (LCEL) \n qa_prompt  =  ChatPromptTemplate . from_messages ([\n    ( \"system\" ,  \"پەقەت بېرىلگەن مەزمۇنغا ئاساسلىنىپ جاۋاب بەر:\\n{context}\" ),\n    ( \"human\" ,   \"{input}\" ),\n])\n\n def   format_docs ( docs ):\n     return   \"\\n\\n\" . join ( d . page_content   for   d   in   docs )\n\n question  =  \"ئۇيغۇر تىلى قانداق تىل؟\" \n context   =  format_docs ( retriever . invoke ( question ))\n answer    = ( qa_prompt  |  llm  |  StrOutputParser ()). invoke ({ \"context\" :  context ,  \"input\" :  question })\n print ( answer )\n\n # ── 4. Hybrid: Ollama يەرلىك + Claude ئالىي ───────────── \n from   langchain_anthropic   import   ChatAnthropic \n from   langchain_core.runnables   import   RunnableBranch \n\n def   is_complex ( x ):\n     # مۇرەككەپ سوئاللارنى Claude غا يوللا \n     return   len ( x [ \"input\" ]) >  100 \n\n smart_chain  =  RunnableBranch (\n    ( is_complex ,  ChatAnthropic (model= \"claude-haiku-5-5\" )),\n     llm     # ئاددىي → يەرلىك Ollama \n) |  StrOutputParser ()"
+    },
+    {
+      "type": "heading",
+      "text": "REST API — تور ئارقىلىق ئىشلىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Ollama نىڭ ئىچكى HTTP API — OpenAI گە ماسلاشقان"
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH + PYTHON"
+    },
+    {
+      "type": "paragraph",
+      "text": "rest_api.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── REST API ئۇچۇرى ───────────────────────────────────── \n # ئاساسلىق URL: http://localhost:11434 \n\n # ── 1. /api/chat ───────────────────────────────────────── \ncurl http://localhost:11434/api/chat -d  '{\n  \"model\": \"gemma4:e4b\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"سالام!\"}],\n  \"stream\": false\n}' \n\n # ── 2. /api/generate ───────────────────────────────────── \ncurl http://localhost:11434/api/generate -d  '{\n  \"model\":  \"gemma4:e4b\",\n  \"prompt\": \"Python دا Fibonacci يازغىن\",\n  \"stream\": false,\n  \"options\": {\"temperature\": 0.2, \"num_ctx\": 4096}\n}' \n\n # ── 3. /api/embed ─────────────────────────────────── \ncurl http://localhost:11434/api/embed -d  '{\n  \"model\":  \"nomic-embed-text\",\n  \"input\": \"ئۇيغۇر تىلى\"\n}' \n\n # ── 4. OpenAI ماسلاشقان API ───────────────────────────── \n # Ollama OpenAI API شەكلىنى قوللايدۇ! \n # base_url = \"http://localhost:11434/v1\" \n from   openai   import   OpenAI \n\n client  =  OpenAI (\n    base_url =  \"http://localhost:11434/v1\" ,\n    api_key  =  \"ollama\"         # ئىختىيارى \n)\n\n response  =  client . chat . completions . create (\n    model    =  \"gemma4:e4b\" ,\n    messages = [{ \"role\" :  \"user\" ,  \"content\" :  \"ئۇيغۇر تىلى ھەققىدە\" }],\n)\n print ( response . choices [ 0 ]. message . content )\n\n # ── 5. Python requests بىلەن ───────────────────────────── \n import   requests ,  json \n\n r  =  requests . post (\n     \"http://localhost:11434/api/chat\" ,\n    json = {\n         \"model\" :    \"gemma4:e4b\" ,\n         \"messages\" :[{ \"role\" :  \"user\" ,  \"content\" :  \"سالام!\" }],\n         \"stream\" :   False \n    }\n)\n print ( r . json ()[ \"message\" ][ \"content\" ])"
+    },
+    {
+      "type": "heading",
+      "text": "REST API نۇقتىلىرى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "نۇقتا",
+          "ئۇسۇل",
+          "ئىشلىتىش",
+          "ئالاھىدىلىك"
+        ],
+        [
+          "/api/chat",
+          "POST",
+          "سۆھبەت — كۆپ مەرتىبىلىك messages بىلەن",
+          "ئاساسلىق"
+        ],
+        [
+          "/api/generate",
+          "POST",
+          "بىر prompt دىن جاۋاب ھاسىل قىلىش",
+          "ئاساسلىق"
+        ],
+        [
+          "/api/embed",
+          "POST",
+          "تېكىستنى ۋېكتورغا ئايلاندۇرۇش (/api/embeddings نىڭ ئورنىغا)",
+          "RAG"
+        ],
+        [
+          "/api/tags",
+          "GET",
+          "ئورنىتىلغان بارلىق مودېللار تىزىملىكى",
+          "باشقۇرۇش"
+        ],
+        [
+          "/api/pull",
+          "POST",
+          "مودېل چۈشۈرۈش (API ئارقىلىق)",
+          "باشقۇرۇش"
+        ],
+        [
+          "/api/delete",
+          "DELETE",
+          "مودېل ئۆچۈرۈش",
+          "خەتەرلىك"
+        ],
+        [
+          "/api/show",
+          "POST",
+          "مودېل تەپسىلاتى، Modelfile، parameters",
+          "باشقۇرۇش"
+        ],
+        [
+          "/api/ps",
+          "GET",
+          "ھازىر ئىجرا بولۇۋاتقان مودېللار",
+          "باشقۇرۇش"
+        ],
+        [
+          "/v1/chat/completions",
+          "POST",
+          "OpenAI ماسلاشقان API نۇقتىسى",
+          "ماسلاشقان"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Open WebUI — گرافىك ئارايۈز",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ChatGPT غا ئوخشاش تور ئارايۈزى — ئۆز سېرۋىرىڭىزدا"
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "open_webui.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── Docker بىلەن (ئەڭ ئاددىي) ────────────────────────── \ndocker run -d -p 3000:8080 \\\n  --add-host=host.docker.internal:host-gateway \\\n  -v open-webui:/app/backend/data \\\n  --name open-webui \\\n  --restart always \\\n  ghcr.io/open-webui/open-webui:main\n\n # http://localhost:3000 ئارقىلىق كىرىڭ \n\n # ── pip بىلەن ─────────────────────────────────────────── \npip install open-webui\nopen-webui serve       # → http://localhost:8080 \n\n # ── Docker Compose (Ollama + WebUI بىرگە) ─────────────── \n # docker-compose.yml ھۆججىتى: \n services :\n   ollama :\n     image : ollama/ollama\n     volumes : [ 'ollama:/root/.ollama' ]\n     ports : [ '11434:11434' ]\n\n   webui :\n     image : ghcr.io/open-webui/open-webui:main\n     ports : [ '3000:8080' ]\n     environment :\n      -  OLLAMA_BASE_URL=http://ollama:11434 \n     depends_on : [ollama]\n\n volumes : {ollama:}"
+    },
+    {
+      "type": "heading",
+      "text": "كۆپ مودېل سۆھبىتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىر كۆرۈنمە يۈزدە Gemma، Llama، Qwen قاتارلىق مودېللارنى ئالماشتۇرۇپ ئىشلىتىش ۋە سېلىشتۇرۇش."
+    },
+    {
+      "type": "heading",
+      "text": "ھۆججەت بىلەن سۆھبەت",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "PDF، Word، TXT يوللاپ مودېل بىلەن سۆھبەتلىشىش. RAG ئاپتوماتىك ئىجرا بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "رەسىم ھاسىللاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AUTOMATIC1111، ComfyUI بىلەن بىرلەشتۈرۈش. Stable Diffusion يەرلىك ئىجرا."
+    },
+    {
+      "type": "heading",
+      "text": "OpenAI + Ollama",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI API ئاچقۇچىنى قوشۇش. يەرلىك ۋە بۇلۇت مودېللارنى بىرلا ئارايۈزدە ئىشلىتىش."
+    },
+    {
+      "type": "heading",
+      "text": "تور ئىزدەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "SearXNG، Brave Search قاتارلىقلار بىلەن بىرلەشتۈرۈش. مودېل توردىن ئىزدەپ جاۋاب بېرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "كۆپ ئىشلەتكۈچى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "گۇرۇپپا ئۈچۈن ئورتاق ئىشلىتىش. ئىشلەتكۈچى باشقۇرۇش، ھوقۇق بۆلۈش."
+    },
+    {
+      "type": "heading",
+      "text": "ئىقتىدار تەڭشەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Ollama نى تېزلىتىش ۋە ئىقتىدارىنى ئاشۇرۇش ئۇسۇللىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH + MODELFILE"
+    },
+    {
+      "type": "paragraph",
+      "text": "performance.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── GPU ئىشلىتىشنى تەكشۈرۈش ───────────────────────────── \nollama run gemma4:e4b --verbose   # ھەر جاۋابتىن كېيىن eval rate (token/s) نى كۆرسىتىدۇ \nnvidia-smi                        # NVIDIA GPU كۆزىتىش \nollama ps                         # مودېل GPU دىمۇ ياكى CPU دىمۇ — كۆرۈش \n\n# ── مۇلازىمېتىر مۇھىت ئۆزگەرگۈچىلىرى ─────────────────── \nOLLAMA_CONTEXT_LENGTH=8192 \\\nOLLAMA_FLASH_ATTENTION=1 \\\nOLLAMA_KV_CACHE_TYPE=q8_0 \\\nOLLAMA_KEEP_ALIVE=30m \\\nollama serve\n# CONTEXT_LENGTH — سۈكۈتتىكى context چوڭلۇقى \n# FLASH_ATTENTION — ئەسلىمە ئىشلىتىشنى ئازايتىدۇ (قوللايدىغان ئاپپاراتتا ئاپتوماتىك) \n# KV_CACHE_TYPE  — q8_0: K/V cache نىڭ ئەسلىمىسىنى تەخمىنەن يېرىمغا چۈشۈرىدۇ \n# KEEP_ALIVE     — مودېل ئەسلىمىدە قانچە ۋاقىت تۇرىدۇ \n\n# ── Modelfile ئارقىلىق تەڭشەش ─────────────────────────── \nFROM gemma4:e4b\n\nPARAMETER temperature    0.7     # تۆۋەن = مۇقىم، يۇقىرى = ئىجادىي \nPARAMETER top_p          0.9 \nPARAMETER top_k          40 \nPARAMETER num_ctx        8192    # context چوڭلۇقى (ئەسلىمە ئاشىدۇ) \nPARAMETER repeat_penalty 1.1     # تەكرارلاشنى ئازايتىش \n\nSYSTEM \"\"\"سەن ئۇيغۇرچە AI ياردەمچىسىسەن.\"\"\""
+    },
+    {
+      "type": "heading",
+      "text": "ئاپپارات ۋە تېزلىك",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تېزلىك (token/s) ئاپپارات، مودېل چوڭلۇقى ۋە quantization غا قاراپ زور پەرقلىنىدۇ. ئۆز ماشىنىڭىزدا ollama run <مودېل> --verbose بىلەن ئۆلچەپ كۆرۈڭ. ئادەتتە Apple Silicon Mac ۋە NVIDIA GPU دا تېز، پەقەت CPU دا ئاستا بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "خىراجەت سېلىشتۇرمىسى (1 مىليون token)",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مۇلازىمەت",
+          "مودېل",
+          "1M token باھاسى (كىرگۈزۈش / چىقىرىش)",
+          "مەخپىيەتلىك"
+        ],
+        [
+          "Ollama (يەرلىك)",
+          "Gemma 4 E4B",
+          "$0 (پەقەت توك ۋە ئاپپارات)",
+          "سانلىق مەلۇمات ماشىنىڭىزدا قالىدۇ"
+        ],
+        [
+          "Ollama (يەرلىك)",
+          "Qwen3.5 4B",
+          "$0",
+          "سانلىق مەلۇمات ماشىنىڭىزدا قالىدۇ"
+        ],
+        [
+          "OpenAI",
+          "GPT-6 Luna",
+          "$0.10 / $0.50",
+          "سىرتقى مۇلازىمېتىر"
+        ],
+        [
+          "Anthropic",
+          "Claude Haiku 5.5",
+          "$0.10 / $0.50 (100K token غىچە)",
+          "سىرتقى مۇلازىمېتىر"
+        ],
+        [
+          "OpenAI",
+          "GPT-6 Sol",
+          "$2 / $10",
+          "سىرتقى مۇلازىمېتىر"
+        ],
+        [
+          "Anthropic",
+          "Claude Sonnet 5.5",
+          "$2 / $10",
+          "سىرتقى مۇلازىمېتىر"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "API باھالىرى 2026-يىلى 24-ئۆكتەبىردىكى رەسمىي باھا جەدۋىلىدىن ئېلىندى."
+    },
+    {
+      "type": "link",
+      "text": "Ollama ھۆججەتلىرى",
+      "href": "https://docs.ollama.com/"
+    },
+    {
+      "type": "link",
+      "text": "Ollama مودېل كۇتۇپخانىسى",
+      "href": "https://ollama.com/library"
+    },
+    {
+      "type": "link",
+      "text": "Gemma 4 — Ollama",
+      "href": "https://ollama.com/library/gemma4"
+    },
+    {
+      "type": "link",
+      "text": "ئوچۇق مەنبەلىك LLM لار",
+      "href": "/articles/open-source-llms"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Ollama دا قايسى مودېلدىن باشلىسام بولىدۇ؟",
+      "answer": "Ollama نىڭ ئۆز ھۆججىتىدىمۇ مىسال قىلىنغان gemma4 دىن باشلاش ئەڭ ئاسان. 8-16GB RAM بولسا gemma4:e4b، ئاجىز كومپيۇتېردا gemma4:e2b ياخشى. ئۇلار رەسىم كۆرۈش، قورال چاقىرىش ۋە تەپەككۇر ھالىتىنى قوللايدۇ."
+    },
+    {
+      "question": "Ollama ھەقسىزمۇ؟",
+      "answer": "Ollama نىڭ ئۆزى ئوچۇق كودلۇق ۋە ھەقسىز. مودېللار ئۆز كومپيۇتېرىڭىزدا ئىجرا بولغاچقا API ھەققى يوق، سانلىق مەلۇمات سىرتقا چىقمايدۇ — پەقەت توك ۋە ئۈسكۈنە خىراجىتى بار."
+    },
+    {
+      "question": "Ollama نى Python دىن قانداق ئىشلىتىمەن؟",
+      "answer": "pip install ollama قىلىپ ollama.chat(model=\"gemma4:e4b\", messages=[...]) ئارقىلىق چاقىرىسىز. Embedding ئۈچۈن ollama.embed(model, input) ئىشلىتىلىدۇ؛ REST API بولسا http://localhost:11434/api دا."
+    }
+  ]
+}

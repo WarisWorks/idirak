@@ -1,0 +1,774 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "VIBE CODING · ئۇيغۇرچە يىلنامە · 2026"
+    },
+    {
+      "type": "heading",
+      "text": "Vibe Coding",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "«كود بىلمىسەڭمۇ بولىدۇ» — AI غا نېمە ياساتماقچى بولغانلىقىڭىزنى ئېيتسىڭىز، ئۇ كود يازىدۇ. Cursor، Claude Code، GitHub Copilot، Bolt، v0 قاتارلىق قوراللار بىلەن ئىدىيىدىن ئىشلەيدىغان پروتوتىپقىچە قىسقا ۋاقىتتا يېتىش مۇمكىن."
+    },
+    {
+      "type": "paragraph",
+      "text": "💡 01 — Vibe Coding نېمە 🛠️ 02 — ئاساسلىق قوراللار ✍️ 03 — Prompt يېزىش سەنئىتى ⚡ 04 — Cursor IDE 🤖 05 — Claude Code 🌐 06 — v0 & Bolt 🔄 07 — Vibe Coding جەريانى 📐 08 — ئەمەلىي مىساللار ⚠️ 09 — كەملىكلىرى 🚀 10 — كەلگۈسى"
+    },
+    {
+      "type": "heading",
+      "text": "Vibe Coding دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Andrej Karpathy تەرىپىدىن ئوتتۇرىغا قويۇلغان يېڭى پروگرامما يېزىش ئۇسلۇبى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vibe Coding — Tesla نىڭ سابىق AI مەسئۇلى ۋە OpenAI نىڭ قۇرغۇچىلىرىدىن بىرى Andrej Karpathy 2025-يىلى 2-فېۋرال X تا ئوتتۇرىغا قويغان ئاتالغۇ. مەنىسى: كودنىڭ تەپسىلاتىغا ئارىلاشماي، AI غا «بۇنى ياسا» دەپ ئېيتىپ، چىققان نەتىجىگە قاراپ ئالغا مېڭىش. Collins لۇغىتى «vibe coding» نى 2025-يىلىنىڭ سۆزى قىلىپ تاللىدى."
+    },
+    {
+      "type": "paragraph",
+      "text": "Karpathy نىڭ ئەسلى سۆزى: «There's a new kind of coding I call \"vibe coding\", where you fully give in to the vibes, embrace exponentials, and forget that the code even exists.» ئۇ بۇ ئۇسۇلنى «ھەپتە ئاخىرىدىكى تاشلىۋېتىلىدىغان لايىھىلەر» ئۈچۈن ماس دەپ ئەسكەرتكەن."
+    },
+    {
+      "type": "heading",
+      "text": "ئەنئەنىۋى كودلاش vs Vibe Coding",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۆلچەم",
+          "ئەنئەنىۋى كودلاش",
+          "Vibe Coding"
+        ],
+        [
+          "باشلاش",
+          "ئۆگىنىش: ئايلار — يىللار",
+          "بۈگۈندىن باشلاش مۇمكىن"
+        ],
+        [
+          "كود يېزىش",
+          "قۇرمۇ-قۇر ئىنسان يازىدۇ",
+          "AI يازىدۇ، ئىنسان تەكشۈرىدۇ"
+        ],
+        [
+          "خاتالىق",
+          "ئۆزى چۈشىنىپ تۈزىتىدۇ",
+          "AI غا «مۇنى تۈزەت» دەيدۇ"
+        ],
+        [
+          "تېزلىك",
+          "ئاستا — پىلان، يېزىش، سىناش",
+          "ئىدىيىدىن ئىشلىتىشكىچە سائەت"
+        ],
+        [
+          "چوڭقۇرلۇق",
+          "تولۇق كونترول ۋە چۈشىنىش",
+          "ئۈستى قاتلام كونترول"
+        ],
+        [
+          "ئىشلىتىش",
+          "مۇتەخەسسىسلەر",
+          "ھەر كىم — دىزاينىر، PM، تىجارىتچى"
+        ],
+        [
+          "نەتىجە",
+          "يۇقىرى سۈپەتلىك، ئىشەنچلىك",
+          "تېز، ئەمما سىناش كېرەك"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "تەبىئىي تىل بىلەن پروگرامما",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«مۇشۇ ئەپنى ياسا» دەپ ئىنگلىزچە ياكى ئۇيغۇرچە دېسىڭىزلا AI مۇنداق كود يازىدۇ. پروگرامما تىلىنى ئۆگىنىشنىڭ ئورنىغا تەبىئىي تىل ئىشلىتىش."
+    },
+    {
+      "type": "heading",
+      "text": "تولۇقلاشتۇرۇش ئۈستۈن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "كامىل كود يېزىشنىڭ ئورنىغا تېز پروتوتىپ چىقىرىپ ئاندىن ئاستا-ئاستا ياخشىلاش. «ئىشلەيدۇ مۇ؟ ياخشى — كېيىنكى قەدەم.»"
+    },
+    {
+      "type": "heading",
+      "text": "مەزمۇن ھەممە نەرسە",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI غا مەزمۇن قانچە تولۇق بولسا شۇنچە ياخشى نەتىجە چىقىدۇ. لايىھە تەسۋىرى، تىزىملىرى، مىساللار — ھەممىسىنى بېرىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ئىشەن، ئەمما تەكشۈر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI نىڭ كودىنى كۆرۈنمە-كۆز قوبۇل قىلماڭ. ئىشلىتىپ سىناڭ، سىناق (test) يېزىڭ، نەتىجىنى كۆزىتىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسلىق Vibe Coding قوراللىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ مەشھۇر AI كودلاش قوراللىرى — ھەقسىز ۋە تۆلەملىك"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cursor — VS Code ئاساسىدىكى AI IDE. كودبازىڭىزنى ئىندېكسلاپ چۈشىنىدۇ؛ Agent بىرلا ۋاقىتتا كۆپ ھۆججەتنى ئۆزگەرتەلەيدۇ. Grok مودېللىرى ۋە API باھاسىدا Claude، GPT، Gemini."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز + Plus $8/ئاي (پەقەت Grok)، Premium $30/ئاي"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Copilot — GitHub (Microsoft) نىڭ AI ياردەمچىسى. VS Code، Visual Studio، JetBrains، Xcode، Neovim، Zed دا ئىشلەيدۇ. كود تاماملاش، Chat، Agent ھالىتى، CLI ۋە PR ياسايدىغان cloud agent بار."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز + Pro $10/ئاي، Pro+ $39/ئاي"
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude Code — Anthropic نىڭ تېرمىنال (CLI) Agent قورالى. ھۆججەتلەرنى ئوقۇيدۇ، يازىدۇ، بۇيرۇق ئىجرا قىلىدۇ. پۈتۈن لايىھىنى چۈشىنىپ ئۆزلۈكىدىن ئالغا ماڭىدۇ. Desktop ئەپ ۋە VS Code / JetBrains قىستۇرمىسىمۇ بار."
+    },
+    {
+      "type": "paragraph",
+      "text": "Claude Pro ($20/ئاي؛ يىللىق $17/ئاي) ياكى Max ($100/ئايدىن)"
+    },
+    {
+      "type": "paragraph",
+      "text": "v0 (Vercel) — تەسۋىردىن React كومپونېنت ۋە پۈتۈن ئەپ ھاسىللاش. shadcn/ui، Tailwind CSS بىلەن. Vercel غا بىۋاسىتە يايدۇرۇش، GitHub بىلەن ماسلاشتۇرۇش."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز (كۈنىگە 7 ئۇچۇر) + ھەقلىق پىلانلار"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bolt.new (StackBlitz) — توركۆرگۈدىلا Full-Stack ئەپ قۇرۇش. Next.js، React، Vite قوللايدۇ. ئورنىتىش كېرەك ئەمەس؛ ساندان ۋە hosting ئىچىدە."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز (ئايدا 1M token) + Pro $25/ئاي (يىللىق $18/ئاي)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lovable — Supabase، Stripe بىلەن بىرلەشتۈرۈلگەن AI ئەپ قۇرغۇچى. Backend، Auth، DB — ھەممىسى بىر يەردە."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز (كۈنىگە 5 كرېدىت) + ھەقلىق پىلانلار"
+    },
+    {
+      "type": "paragraph",
+      "text": "Windsurf — ھازىر Cognition شىركىتىنىڭ Devin Desktop ى. Agent بىلەن پۈتۈن لايىھىنى چۈشىنىدۇ؛ ئۆزىنىڭ SWE-2 مودېلى بار."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز + Pro $20/ئاي"
+    },
+    {
+      "type": "paragraph",
+      "text": "Replit — توركۆرگۈدە بىۋاسىتە كودلاش ۋە يايدۇرۇش. Replit Agent «مۇنداق ئەپ ياسا» دېسىڭىز قۇرۇپ يايدۇرىدۇ. ئورنىتىش يوق."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز + Core $20/ئاي (يىللىق $18/ئاي)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Aider — ئوچۇق كودلۇق CLI قورال. Git بىلەن بىرلەشكەن. Claude، GPT، Gemini، Ollama قاتارلىق مودېللارنى قوللايدۇ. تەجرىبىلىك تەرەققىياتچىلار ئۈچۈن."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز (مودېل API ھەققى ئايرىم)"
+    },
+    {
+      "type": "heading",
+      "text": "Prompt يېزىش سەنئىتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI غا كود يازدۇرۇشنىڭ مۇھىم قائىدىلىرى — ياخشى Prompt = ياخشى كود"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vibe Coding نىڭ ئىقتىدارى پەقەت قانداق Prompt يازغانلىقىڭىزغا باغلىق. «مۇنداق ئەپ ياسا» دېسىڭىز ئادەتتىكى نەتىجە. «مۇنداق ئەپنى، مۇنداق تىزىملا، مۇنداق كۆرۈنسۇن، مۇنداق ئىشلىسۇن» دېسىڭىز مۇكەممەل نەتىجە."
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسلىق Prompt قائىدىلىرى",
+      "level": 3
+    },
+    {
+      "type": "heading",
+      "text": "ئانىق بولۇڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«تىزىملىك ياسا» ئەمەس — «Next.js + TypeScript + Tailwind بىلەن TODO تىزىملىكى ياسا، CRUD ئىقتىدارى بىلەن، localStorage دا ساقلانسۇن»."
+    },
+    {
+      "type": "heading",
+      "text": "مەزمۇن بېرىڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "لايىھىنىڭ تېخنىكىلىرى، بار ھۆججەتلىرى، قايسى قەدەمدە ئىكەنلىكىنى ئېيتىڭ. شۇندا AI لايىھىنى تېخىمۇ ياخشى چۈشىنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "بىر قەدەمدە بىر ۋەزىپە",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىر Prompt دا ئون ئىش سوراماڭ. بىر ئانىق ۋەزىپە بېرىڭ، نەتىجىنى كۆرۈڭ، ئاندىن كېيىنكىسىنى قوشۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "مىسال كۆرسىتىڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«مۇشۇ API جاۋابىدىن مۇشۇ UI ياسا» دەپ مىسال تارتقاندا نەتىجە كۆپ ياخشى بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "كۆرۈنۈشنى تەسۋىرلەڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "«Linear.app غا ئوخشاش، ئاددىي قارا فون، ئاق تىل، كىچىك ئانىماتسىيە بىلەن» — Vibe نى يەتكۈزۈڭ."
+    },
+    {
+      "type": "heading",
+      "text": "تېز تەكرارلاڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىرىنچى نەتىجە كامىل ئەمەس — نورمال. «رەڭنى ئۆزگەرت»، «تىزىمنى قوش»، «مۇنى جايىغا يۆتكە» دەپ داۋاملاشتۇرۇڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ياخشى vs ناچار Prompt مىسالى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "PROMPT EXAMPLES"
+    },
+    {
+      "type": "paragraph",
+      "text": "prompt_compare.md"
+    },
+    {
+      "type": "code",
+      "text": "❌ ناچار Prompt: \n \"login page ياسا\" \n\n ✅ ياخشى Prompt: \n \"\"\"\nNext.js 16 App Router، TypeScript، Tailwind CSS ئىشلىتىپ:\n- Email + Password login بېتى ياسا\n- Supabase Auth غا باغلانسۇن\n- خاتالىق بولغاندا ئىنگلىزچە + ئۇيغۇرچە ئۇچۇر چىقسۇن\n- يوللانغان چاغدا Loading spinner كۆرۈنسۇن\n- تولۇق بولغاندا /dashboard غا يۆتكىسۇن\n- دىزاين: قارا فون، ئاق تىل، يۇمۇلاق بۇلۇڭ، GitHub نىڭكىگە ئوخشاش\n\"\"\" \n\n ❌ ناچار خاتالىق تۈزىتىش: \n \"ئىشلىمىدى، تۈزەت\" \n\n ✅ ياخشى خاتالىق تۈزىتىش: \n \"\"\"\nمۇنداق خاتالىق چىقتى:\nError: Cannot read property 'user' of undefined at line 42\n\nauth/callback/route.ts ھۆججىتىدىكى session نى ئوقۇغاندا.\nSupabase session null بولۇپ قالىدۇ.\n\"\"\""
+    },
+    {
+      "type": "heading",
+      "text": "Cursor IDE — تەپسىلىي قوللانما",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھازىرنىڭ ئەڭ كۈچلۈك Vibe Coding قورالى — قوللانما ۋە تەڭشەكلىرى"
+    },
+    {
+      "type": "heading",
+      "text": "Cursor نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VS Code تىن تارماقلانغان AI IDE. VS Code نىڭ كەڭەيتىلمىلىرى ۋە تەڭشەكلىرى ئىشلەيدۇ. Agent (Ctrl/Cmd+I) كۆپ ھۆججەتنى بىرلا ۋاقىتتا ئۆزگەرتىدۇ ۋە بۇيرۇق ئىجرا قىلىدۇ؛ Tab كودنى ئالدىن تاماملايدۇ؛ كودباز ئىندېكسى ئارقىلىق پۈتۈن لايىھىگە سوئال سورىيالايسىز."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chat"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tab Complete"
+    },
+    {
+      "type": "paragraph",
+      "text": "Codebase Index"
+    },
+    {
+      "type": "paragraph",
+      "text": "Grok / Claude / GPT / Gemini"
+    },
+    {
+      "type": "heading",
+      "text": "Cursor نى ياخشى ئىشلىتىش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "CURSOR TIPS"
+    },
+    {
+      "type": "paragraph",
+      "text": "cursor_guide.md"
+    },
+    {
+      "type": "code",
+      "text": "## Cursor ئاساسلىق تېزلەتكۈچلىرى\n\nCtrl/Cmd + I    → Agent پانىلىنى ئاچ (كۆپ ھۆججەت ئۆزگەرتىش، بۇيرۇق ئىجرا قىلىش)\nCtrl/Cmd + L    → تاللانغان كودنى Agent سۆھبىتىگە قوش\nCtrl/Cmd + K    → ئىنلاين كود تەھرىرلەش (تاللانغان كودنى تۈزەت)\nTab             → AI تەكلىپىنى قوبۇل قىل\nEsc             → AI تەكلىپىنى رەت قىل\n@filename       → سۆھبەتتە بەلگىلىك ھۆججەتنى تىلغا ئال\n@docs           → تاشقى ھۆججەت قوش (Next.js docs...)\n\n## لايىھە قائىدىلىرى (مۇھىم!)\n# لايىھىڭىزنىڭ يىلتىزىغا AGENTS.md ياكى .cursor/rules/*.mdc ھۆججىتى قوشۇڭ\n# (كونا .cursorrules ئورنىغا):\n\n\"\"\"\nسەن idirak.com نىڭ تەرەققىياتچىسىسەن.\nتېخنىكىلار: Next.js 16، TypeScript، Tailwind CSS، Supabase\nئۇسلۇب: كومپونېنتنى Server Component دىن باشلا\nخاتالىق: ھەمىشە try-catch ئىشلىت\nئۈنۈم: Image كومپونېنتى، dynamic import ئىشلىت\nتىل: ئىزاھاتلار ئۇيغۇرچە بولسۇن\n\"\"\""
+    },
+    {
+      "type": "heading",
+      "text": "Cursor Agent — كۆپ ھۆججەت تۈزىتىش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "AGENT PROMPT"
+    },
+    {
+      "type": "paragraph",
+      "text": "agent_example.md"
+    },
+    {
+      "type": "code",
+      "text": "# Agent تا (Ctrl/Cmd+I) مۇنداق تەلەپ يازسىڭىز: \n\n \"\"\"\nئىشلەتكۈچى تەستىقلاش تىزىمىنى قۇر:\n\n1. app/api/auth/route.ts — JWT تەستىقلاش API\n2. app/(auth)/login/page.tsx — كىرىش بېتى\n3. app/(auth)/register/page.tsx — تىزىملىتىش بېتى\n4. components/auth/AuthForm.tsx — ئورتاق Form كومپونېنت\n5. lib/auth.ts — Supabase Auth ياردەمچى فۇنكسىيىسى\n6. proxy.ts — قوغدىلىدىغان يوللارنى تەكشۈرۈش\n\nتېخنىكىلار: Next.js 16، Supabase، Zod دەلىللىشى، Tailwind\n\"\"\" \n\n # Agent بارلىق 6 ھۆججەتنى ياساپ، سىزگە تەكشۈرۈشكە كۆرسىتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Claude Code — Agent كودلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تېرمىنال ئارقىلىق پۈتۈن لايىھىنى چۈشىنىپ ئاپتوماتىك ئالغا ماڭىدىغان AI Agent"
+    },
+    {
+      "type": "paragraph",
+      "text": "🤖"
+    },
+    {
+      "type": "heading",
+      "text": "Claude Code نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Anthropic نىڭ تېرمىنال (CLI) AI Agent قورالى. پۈتۈن لايىھىڭىزنىڭ ھۆججەتلىرىنى ئوقۇيدۇ، يازىدۇ، بۇيرۇقلارنى ئىجرا قىلىدۇ، Git ئىشلىتىدۇ. «مۇنداق ئىقتىدار قوش» دېسىڭىز تەھلىل قىلىپ، كود يېزىپ، سىناپ تاماملايدۇ. Claude Pro، Max، Team، Enterprise ياكى API (Console) ھېساباتى كېرەك."
+    },
+    {
+      "type": "paragraph",
+      "text": "claude-code"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agentic"
+    },
+    {
+      "type": "paragraph",
+      "text": "File Read/Write"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git ئىشلىتىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal ئىجرا"
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH"
+    },
+    {
+      "type": "paragraph",
+      "text": "claude_code.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── ئورنىتىش ────────────────────────────────────────────── \ncurl -fsSL https://claude.ai/install.sh | bash   # macOS / Linux / WSL (تەۋسىيە)\n# Windows PowerShell: irm https://claude.ai/install.ps1 | iex\n# ياكى: npm install -g @anthropic-ai/claude-code  (Node.js 22+)\nclaude               # باشلاش \nclaude --version     # نۇسخىسىنى كۆرۈش \n\n # ── ئاساسلىق ئىشلىتىش ──────────────────────────────────── \nclaude -p \"FastAPI بىلەن ئاددىي TODO API ياسا\" \nclaude -p \"بۇ لايىھىنى چۈشەندۈر\" \nclaude -p \"بارلىق Python ھۆججەتلىرىدىكى خاتالىقنى تاپ\" \nclaude -p \"requirements.txt غا langchain قوش، ئورنات\" \n\n # ── ئىنتېراكتىپ رەجىم ──────────────────────────────────── \nclaude           # → سۆھبەت باشلانىدۇ \n > بۇ لايىھىدىكى auth تىزىمىنى چۈشەندۈر \n > login endpoint غا rate limiting قوش \n > /api/users نۇقتىسى ئۈچۈن test يازغىن \n\n # ── CLAUDE.md — لايىھە ئۇچۇرى (مۇھىم!) ───────────────── \n # لايىھىڭىزنىڭ يىلتىزىدا CLAUDE.md ياساڭ: \n \"\"\"\n# idirak.com\n\n## تېخنىكىلار\n- Next.js 16 App Router + TypeScript\n- Supabase (PostgreSQL + Auth + Storage)\n- Tailwind CSS + Shadcn UI\n- LangChain + Anthropic Claude API\n\n## قائىدىلەر\n- ھەمىشە TypeScript ئىشلىت\n- Server Components ئالدى ئورۇنغا\n- خاتالىق يۈز بەرگەندە try-catch\n\n## ئورۇنلاشما\n- app/ — App Router بەتلىرى\n- components/ — قايتا ئىشلىتىلىدىغان كومپونېنتلار\n- lib/ — ياردەمچى فۇنكسىيىلەر\n- api/ — API نۇقتىلىرى\n\"\"\""
+    },
+    {
+      "type": "heading",
+      "text": "v0 & Bolt — UI ۋە Full-Stack قۇرغۇچى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئورنىتىشسىز — توركۆرگۈدە بىۋاسىتە ئەپ ياساش"
+    },
+    {
+      "type": "paragraph",
+      "text": "🎨"
+    },
+    {
+      "type": "heading",
+      "text": "v0 by Vercel",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تەسۋىردىن React + Tailwind + shadcn/ui كومپونېنت ۋە پۈتۈن ئەپ ھاسىللاش. «مۇنداق Dashboard ياسا» دېسىڭىز كود بىلەن بىرگە كۆرۈنۈشنى چىقىرىدۇ. Vercel غا بىۋاسىتە يايدۇرۇش مۇمكىن."
+    },
+    {
+      "type": "paragraph",
+      "text": "React"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tailwind CSS"
+    },
+    {
+      "type": "paragraph",
+      "text": "Shadcn UI"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vercel Deploy"
+    },
+    {
+      "type": "heading",
+      "text": "Bolt.new",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "توركۆرگۈدىلا Full-Stack ئەپ قۇرۇش. Next.js، Vite، Astro قاتارلىقلارنى قوللايدۇ. npm بوغچىلىرىنى ئورنىتىپ بۇيرۇقلارنى ئىجرا قىلالايدۇ. StackBlitz نىڭ WebContainers تېخنىكىسى ئاساسىدا."
+    },
+    {
+      "type": "paragraph",
+      "text": "Full-Stack"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser-based"
+    },
+    {
+      "type": "paragraph",
+      "text": "npm ئىچىدە"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Export"
+    },
+    {
+      "type": "paragraph",
+      "text": "PROMPT EXAMPLES"
+    },
+    {
+      "type": "paragraph",
+      "text": "v0_bolt_prompts.md"
+    },
+    {
+      "type": "code",
+      "text": "## v0 (v0.app) دا ئىشلىتىش مىسالى \n\n \"ئىشلەتكۈچى باشقۇرۇش Dashboard ياسا:\n- Sidebar navigation\n- ئىشلەتكۈچى جەدۋىلى (ئىسمى، Email، ھالىتى)\n- ئۈستىدىكى Stats كارتىلىرى\n- قارا فون، ئاق تىل، Shadcn UI بىلەن\" \n\n ## Bolt.new دا ئىشلىتىش مىسالى \n\n \"Next.js 16 + Supabase بىلەن بلوگ سۇپىسى ياسا:\n- ماقالە تىزىملىكى بېتى\n- ماقالە تەپسىلات بېتى\n- ئاپتور تىزىملىشىش/كىرىش\n- Markdown تەھرىرلىگۈچ\n- Vercel غا يايدۇرۇشقا تەييار\" \n\n ## Lovable دا ئىشلىتىش مىسالى \n\n \"SaaS تۆلەم تىزىمى ياسا:\n- Stripe بىرلەشمىسى\n- ئايلىق/يىللىق تۆلەم رەجەملىرى\n- ئىشلەتكۈچى ئابونت باشقۇرۇش\n- Supabase Auth + DB\""
+    },
+    {
+      "type": "heading",
+      "text": "Vibe Coding جەريانى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىدىيىدىن ئىشلىتىشكىچە — قەدەممۇ-قەدەم Vibe Coding جەريانى"
+    },
+    {
+      "type": "paragraph",
+      "text": "WORKFLOW"
+    },
+    {
+      "type": "paragraph",
+      "text": "vibe_workflow.md"
+    },
+    {
+      "type": "code",
+      "text": "## Vibe Coding تولۇق جەريانى \n\n قەدەم 1 — ئىدىيەنى ئانىقلاش (5 دەق) \n→ نېمە ياساماقچى? كىم ئىشلىتىدۇ? قانداق كۆرۈنسۇن?\n→ مۇشۇ 3 سوئالغا جاۋاب تەييار بولسا باشلاش مۇمكىن\n\n قەدەم 2 — تېخنىكا تاللاش (2 دەق) \n→ Frontend: Next.js (تەۋسىيە) ياكى React/Vue\n→ Backend: Supabase (BaaS) ياكى FastAPI\n→ Hosting: Vercel + Railway/Supabase\n\n قەدەم 3 — لايىھە باشلاش (3 دەق) \n→ Bolt.new / Cursor دا: \"مۇنداق Stack بىلەن مۇنداق ئەپ باشلا\"\n→ .cursor/rules (ياكى AGENTS.md) / CLAUDE.md ھۆججىتى ياسا\n\n قەدەم 4 — ئاساسلىق ئىقتىدار قۇرۇش (30-60 دەق) \n→ ھەر ئىقتىدارنى ئايرىم Prompt بىلەن سور\n→ Auth → DB → UI → API → Deploy تەرتىپىدە\n\n قەدەم 5 — سىناش ۋە تۈزىتىش (10-20 دەق) \n→ خاتالىق چىقسا تولۇق Error log نى AI غا بېرىڭ\n→ «مۇنداق ئىشلىمىدى، مۇنداق خاتالىق» دەپ ئېيت\n\n قەدەم 6 — يايدۇرۇش (2-5 دەق) \n→ Vercel: git push بىلەن ئاپتوماتىك\n→ Railway / Render: git push بىلەن ئاپتوماتىك\n\n جەمئىي ۋاقىت: 1-3 سائەت — ئىشلىتىشكە تەييار ئەپ!"
+    },
+    {
+      "type": "heading",
+      "text": "ئەمەلىي جەريان — idirak.com ئۈچۈن بلوگ",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "REAL EXAMPLE"
+    },
+    {
+      "type": "paragraph",
+      "text": "blog_example.md"
+    },
+    {
+      "type": "code",
+      "text": "## مىسال: idirak.com غا بلوگ قوشۇش \n\n ### Cursor Agent تا: \n \"idirak.com لايىھىسىگە بلوگ مودۇلى قوش:\n\n1. app/blog/page.tsx — بلوگ تىزىملىكى\n   - ماقالىلەرنى Supabase دىن ئال\n   - Thumbnail، سەرلەۋھا، چىقارلىق ۋاقتى كۆرۈنسۇن\n   - Pagination بار بولسۇن\n\n2. app/blog/[slug]/page.tsx — ماقالە تەپسىلاتى\n   - Markdown Render (next-mdx-remote)\n   - SEO metadata\n   - ئالدىنقى/كېيىنكى ماقالە ئۇلانمىسى\n\n3. app/admin/blog/page.tsx — باشقۇرۇش بېتى\n   - Auth بىلەن قوغدالسۇن\n   - Markdown تەھرىرلىگۈچ\n   - رەسىم يوللاش (Supabase Storage)\n\n4. supabase migration — posts جەدۋىلى\n   id، title، slug، content، thumbnail، published_at\n\nمەۋجۇت كودبازىنى ئالدى بىلەن كۆر،\nئاندىن بار تېخنىكىلار بىلەن ماسلاشتۇرۇپ ياز.\" \n\n ### نەتىجە: ھۆججەتلەر ئاپتوماتىك ياسىلىدۇ — ئاندىن ئۆزىڭىز تەكشۈرۈپ سىناڭ."
+    },
+    {
+      "type": "heading",
+      "text": "ئەمەلىي مىساللار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "كونكرېت Prompt نامۇنىلىرى — قىستۇرۇپ ئىشلىتىشكىچە"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "مەقسەت",
+          "Prompt نامۇنىسى",
+          "قورال",
+          "ۋاقىت"
+        ],
+        [
+          "Landing Page",
+          "«Next.js + Tailwind بىلەن SaaS Landing Page. Hero، Features، Pricing، CTA بۆلۈملىرى. قارا فون. ئۇيغۇرچە مەزمۇن.»",
+          "v0 / Bolt",
+          "10 دەق"
+        ],
+        [
+          "Auth System",
+          "«Supabase Auth بىلەن Email + Google OAuth. Middleware بىلەن قوغداش. Session باشقۇرۇش.»",
+          "Cursor",
+          "20 دەق"
+        ],
+        [
+          "Dashboard",
+          "«Recharts بىلەن Analytics Dashboard. ئايلىق كىرىم، ئىشلەتكۈچى سانى، تاپشۇرۇق ۋاقتى گرافىكى.»",
+          "v0",
+          "15 دەق"
+        ],
+        [
+          "AI Chatbot",
+          "«Vercel AI SDK + Claude API بىلەن Streaming Chatbot. سۆھبەت تارىخى، مودېل تاللاش.»",
+          "Cursor",
+          "30 دەق"
+        ],
+        [
+          "REST API",
+          "«FastAPI + Supabase PostgreSQL بىلەن CRUD API. JWT Auth، Rate Limiting، Swagger.»",
+          "Claude Code",
+          "25 دەق"
+        ],
+        [
+          "E-commerce",
+          "«Next.js + Stripe + Supabase بىلەن ئاددىي دۇكان. مەھسۇلات تىزىملىكى، سەۋەت، تۆلەم.»",
+          "Lovable",
+          "45 دەق"
+        ],
+        [
+          "Mobile App",
+          "«React Native + Expo + Supabase بىلەن TODO ئەپ. Push Notification، Offline قوللانغان.»",
+          "Cursor",
+          "40 دەق"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Vibe Coding نىڭ كەملىكلىرى ۋە خەتەرلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "قانداق ئەھۋاللاردا Vibe Coding يارامايدۇ؟"
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەرلىك يوچۇقلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI SQL Injection، XSS، CSRF قاتارلىق بىخەتەرلىك يوچۇقلىرىنى بايقاشنى يادىدىن چىقىرىشى مۇمكىن. Production دا قوللانغاندا مۇتەخەسسىس تەكشۈرۈشى شەرت."
+    },
+    {
+      "type": "heading",
+      "text": "تېخنىك قەرز",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI نىڭ يازغان كودى كۆپىنچە ئاددىيرەك ھەل قىلىش يولىنى تاللايدۇ. چوڭ لايىھىلەردە ئۇزۇن مۇددەت ساقلاش ۋە كەڭەيتىش قىيىنلىشىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "مەزمۇن چەكى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI چوڭ كودبازنى تولۇق چۈشىنەلمەيدۇ. لايىھە چوڭايغانسېرى مۇناسىۋەتلىك ھۆججەتلەرنى ئۆزىڭىز كۆرسىتىپ بېرىشىڭىز كېرەك."
+    },
+    {
+      "type": "heading",
+      "text": "ماھارەت ئاجىزلىشى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "پەقەت Vibe Coding بىلەن ئىشلەگەندە ئاساسلىق پروگرامما بىلىمى ئۆسمەيدۇ. AI توختىسا نېمە قىلىش كېرەكلىكىنى بىلمەيسىز."
+    },
+    {
+      "type": "heading",
+      "text": "AI خىيالبازلىقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI مەۋجۇت بولمىغان API، كۇتۇپخانا، فۇنكسىيىنى يېزىشى مۇمكىن. ھەمىشە سىناپ كۆرۈڭ."
+    },
+    {
+      "type": "heading",
+      "text": "قاچان ئىشلىتىلمىسۇن؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاۋىيانە ئۈسكۈنە كونترولى، تىببىي سىستېما، مالىيە پروگرامما، يۇقىرى بىخەتەرلىك تەلەپ قىلىدىغان ئەھۋاللاردا Vibe Coding يارامايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Vibe Coding نىڭ كەلگۈسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "AI كودلاش قانداق تەرەققىي قىلدى، قەيەرگە قاراپ كېتىۋاتىدۇ؟"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vibe Coding — ئىنساننىڭ ئورنىنى ئېلىش ئەمەس، كۈچەيتىش. تەجرىبىلىك تەرەققىياتچى + AI = تېخىمۇ ئۈنۈملۈك تەرەققىياتچى. ئۆگىنىش توسقۇنلۇقلىرى تۆۋەنلەپ، كۆپرەك ئادەم ئۆز ئىدىيىسىنى ئەمەلگە ئاشۇرالايدۇ. ئەمما بىخەتەرلىك ۋە سۈپەتنى تەكشۈرۈش يەنىلا ئىنساننىڭ مەسئۇلىيىتى."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "يىل",
+          "ۋەقە",
+          "ئاساسلىق ئۆزگىرىش"
+        ],
+        [
+          "2021–2022",
+          "GitHub Copilot (2021-يىلى ئالدىن كۆرۈش، 2022-يىلى رەسمىي)",
+          "AI كود تاماملاش ئادەتكە ئايلاندى."
+        ],
+        [
+          "2023",
+          "Cursor، v0",
+          "AI IDE ۋە تەسۋىردىن UI ياساش."
+        ],
+        [
+          "2024",
+          "Devin (مارت)، Bolt.new (ئۆكتەبىر)",
+          "AI Agent ۋە توركۆرگۈدە Full-Stack ئەپ."
+        ],
+        [
+          "2025",
+          "Karpathy «vibe coding» (فېۋرال)، Claude Code، OpenAI Codex",
+          "ئاتالغۇ ئاممىلاشتى؛ Collins نىڭ يىل سۆزى بولدى. تېرمىنال Agent لىرى كەڭ تارقالدى."
+        ],
+        [
+          "2026",
+          "Agent لار cloud دا ئۆزلۈكىدىن PR ياسايدۇ",
+          "ئىنسان پىلانلايدۇ، تەكشۈرىدۇ، قوبۇل قىلىدۇ."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "🎯"
+    },
+    {
+      "type": "heading",
+      "text": "ئىدراك ئۈچۈن تەۋسىيە Stack",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "IDE: Cursor — Agent بىلەن كۈندىلىك كودلاش | UI: v0 — React كومپونېنت ياساش | Full-Stack: Bolt.new — تېز پروتوتىپ | Agent: Claude Code — چوڭ ئۆزگىرىشلەر ئۈچۈن | تېخنىكىلار: Next.js + Supabase + Tailwind + Vercel | جەريان: ئىدىيە → Bolt (پروتوتىپ) → Cursor (ياخشىلاش) → Claude Code (چوڭ ئىقتىدار) → Vercel (يايدۇرۇش)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cursor ھەقسىز / $8+"
+    },
+    {
+      "type": "paragraph",
+      "text": "v0 ھەقسىز"
+    },
+    {
+      "type": "paragraph",
+      "text": "Supabase ھەقسىز"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vercel ھەقسىز"
+    },
+    {
+      "type": "link",
+      "text": "Karpathy نىڭ ئەسلى يازمىسى (2025-يىلى 2-فېۋرال)",
+      "href": "https://x.com/karpathy/status/1886192184808149383"
+    },
+    {
+      "type": "link",
+      "text": "Claude Code ئورنىتىش (رەسمىي)",
+      "href": "https://code.claude.com/docs/en/setup"
+    },
+    {
+      "type": "link",
+      "text": "Cursor قائىدىلىرى (Rules)",
+      "href": "https://cursor.com/docs/context/rules"
+    },
+    {
+      "type": "link",
+      "text": "Hosting ۋە Deploy سۇپىلىرى",
+      "href": "/articles/hosting-platforms"
+    },
+    {
+      "type": "link",
+      "text": "MCP — Model Context Protocol",
+      "href": "/articles/mcp-model-context-protocol"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Vibe Coding ئاتالغۇسىنى كىم، قاچان ئوتتۇرىغا قويغان؟",
+      "answer": "Andrej Karpathy 2025-يىلى 2-فېۋرال X تا ئوتتۇرىغا قويغان. Collins لۇغىتى ئۇنى 2025-يىلىنىڭ سۆزى قىلىپ تاللىغان."
+    },
+    {
+      "question": "Claude Code نى قانداق ئورنىتىمەن؟",
+      "answer": "macOS / Linux / WSL دا: curl -fsSL https://claude.ai/install.sh | bash. Windows PowerShell دا: irm https://claude.ai/install.ps1 | iex. Claude Code ھەقلىق Claude پىلانى (Pro دىن باشلاپ) ياكى API ھېساباتى بىلەن ئىشلەيدۇ."
+    },
+    {
+      "question": "ئەڭ ئەرزان AI كودلاش قورالى قايسى؟",
+      "answer": "GitHub Copilot، Cursor، v0، Bolt، Replit ۋە Windsurf نىڭ ھەقسىز قەۋىتى بار؛ Aider ئوچۇق كودلۇق، پەقەت مودېل API ھەققىنى تۆلەيسىز. باھالار 2026-يىلى ئۆكتەبىردە رەسمىي بەتلەردىن تەكشۈرۈلدى."
+    }
+  ]
+}

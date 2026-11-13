@@ -1,0 +1,419 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// IMAGE · CONTAINER · VOLUME · NETWORK · DEPLOY"
+    },
+    {
+      "type": "heading",
+      "text": "Docker & Containers",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "ئۇيغۇرچە تولۇق قوللانما — build، run، compose ۋە deploy workflow",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Docker ۋە container تېخنىكىسى modern deployment نىڭ ئاساسىي قوراللىرىنىڭ بىرى. «كودۇم مەندە ئىشلەيدۇ، server دا بولمىدى» دېگەن مەسىلىلەرنى كۆپىنچە containerization ھەل قىلىدۇ. بۇ بەتتە image، container، Dockerfile، volume، network، compose ۋە production deployment نى بىر يەرگە جەملىدۇق."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — Container نېمە 02 — Image vs Container 03 — Dockerfile 04 — Volumes 05 — Networking 06 — Compose 07 — Common Commands 08 — Deploy"
+    },
+    {
+      "type": "heading",
+      "text": "docker-runtime",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "filesystem + app + dependencies"
+    },
+    {
+      "type": "paragraph",
+      "text": "image دىن قوزغىتىلغان isolated runtime"
+    },
+    {
+      "type": "paragraph",
+      "text": "container ئۆچسىمۇ data ساقلىنىدۇ"
+    },
+    {
+      "type": "paragraph",
+      "text": "api، db، cache بىر-بىرىنى تاپىدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "Container دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "virtual machine ئەمەس، ئەمما application نى isolate قىلىدۇ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Container — application نى dependencies بىلەن بىرلىكتە ئوراپ، باشقا مۇھىتتا بىر خىل يۈرۈشىنى قوللايدىغان runtime package. VM دەك پۈتۈن OS قا قايتا boot قىلمايدۇ؛ شۇڭا ئادەتتە يېنىكرەك ۋە تېز."
+    },
+    {
+      "type": "heading",
+      "text": "Virtual Machine",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Container",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Serverless",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Image بىلەن Container نىڭ پەرقى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بۇ ئىككىسىنى ئايرىش Docker نى چۈشىنىشنىڭ ئاچقۇچى"
+    },
+    {
+      "type": "heading",
+      "text": "read-only template",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "App code، runtime، libraries ۋە command نى ئۆز ئىچىگە ئالغان immutable snapshot."
+    },
+    {
+      "type": "heading",
+      "text": "running process",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Image دىن قوزغالغان live instance. Log بار، state بار، process بار."
+    },
+    {
+      "type": "heading",
+      "text": "image warehouse",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Docker Hub، GHCR ياكى private registry دا image version لارنى ساقلايسىز."
+    },
+    {
+      "type": "heading",
+      "text": "version label",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "`latest` قا تايىنىپ قالماڭ. Stable rollout ئۈچۈن semantic ياكى git-sha tag ئىشلىتىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Dockerfile قانداق يېزىلىدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "small image، repeatable build ۋە clear runtime"
+    },
+    {
+      "type": "paragraph",
+      "text": "DOCKERFILE"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dockerfile"
+    },
+    {
+      "type": "code",
+      "text": "FROM node:24-alpine\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci\n\nCOPY . .\nRUN npm run build\n\nEXPOSE 3000\nCMD [\"npm\", \"start\"]"
+    },
+    {
+      "type": "paragraph",
+      "text": "Layer cache نى ياخشى ئىشلىتىش ئۈچۈن package manifest نى ئاۋۋال كۆچۈرۈپ، `npm ci` نى شۇنىڭدىن كېيىن ئىجرا قىلىڭ. Code نى ئەڭ ئاخىرىدا كۆچۈرسىڭىز rebuild تېز بولىدۇ. Node 20 نىڭ قوللىشى 2026-يىلى 30-ئاپرېلدا ئاخىرلاشتى؛ ھازىر LTS نەشرى Node 24 (Node 26 2026-يىلى 28-ئۆكتەبىردە LTS بولىدۇ)."
+    },
+    {
+      "type": "heading",
+      "text": "Volume ۋە Persistent Data",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "container ئۆچسە file system state يوقالالايدۇ"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "تۈر",
+          "رولى",
+          "قاچان ئىشلىتىلىدۇ",
+          "نۇقتا"
+        ],
+        [
+          "Named Volume",
+          "Docker managed storage",
+          "database، uploaded files",
+          "most common"
+        ],
+        [
+          "Bind Mount",
+          "host path directly",
+          "local development",
+          "hot reload easy"
+        ],
+        [
+          "tmpfs",
+          "memory-backed",
+          "temporary secrets/cache",
+          "not persistent"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "RUN"
+    },
+    {
+      "type": "paragraph",
+      "text": "volume.sh"
+    },
+    {
+      "type": "code",
+      "text": "docker run -d \\\n  -p 5432:5432 \\\n  -e POSTGRES_PASSWORD=secret \\\n  -v pgdata:/var/lib/postgresql \\\n  postgres:18"
+    },
+    {
+      "type": "paragraph",
+      "text": "دىققەت: postgres:18 دىن باشلاپ volume نى /var/lib/postgresql غا ئۇلاش كېرەك (17 ۋە ئۇنىڭدىن تۆۋەن نەشرىدە /var/lib/postgresql/data ئىدى). POSTGRES_PASSWORD بەرمىسىڭىز container قوزغالمايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Container Networking",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "api، db، redis نىڭ بىر توردا سۆزلىشىشى"
+    },
+    {
+      "type": "heading",
+      "text": "default local network",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "كۆپىنچە local containers مۇشۇ توردا يۈرۈپ، service name بىلەن بىر-بىرىنى تاپىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "host:container",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "`-p 3000:3000` بولسا host machine دىن container نىڭ ئىچىدىكى port قا كىرىش يولى."
+    },
+    {
+      "type": "heading",
+      "text": "db، redis نى ئىسمى بىلەن تاپىدۇ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Compose ياكى user-defined network دا `db:5432` دەپلا ئىشلىتىسىز، IP ئەسلەش لازىم ئەمەس."
+    },
+    {
+      "type": "heading",
+      "text": "ھەممە port نى ئاچماڭ",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "پەقەت public لىنىيىدە لازىم بولغان port نىلا publish قىلىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "Docker Compose بىلەن Multi-Service App",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "frontend، backend، db نى بىر command بىلەن باشقۇرۇش"
+    },
+    {
+      "type": "paragraph",
+      "text": "YAML"
+    },
+    {
+      "type": "paragraph",
+      "text": "compose.yaml"
+    },
+    {
+      "type": "code",
+      "text": "services:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - db\n\n  db:\n    image: postgres:18\n    environment:\n      POSTGRES_PASSWORD: secret\n    volumes:\n      - pgdata:/var/lib/postgresql\n\nvolumes:\n  pgdata:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Compose development ۋە small deployments ئۈچۈن ناھايىتى ياخشى. ئەمما autoscaling، multi-node orchestration ياكى advanced rollout لازىم بولسا Kubernetes ياكى managed platform قا قاراش كېرەك."
+    },
+    {
+      "type": "heading",
+      "text": "ئەڭ كۆپ ئىشلىتىلىدىغان Docker Commands",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "CLI نى چۈشىنىش deployment debugging نى ئاسانلاشتۇرىدۇ"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Command",
+          "نېمە قىلىدۇ",
+          "قاچان لازىم",
+          "ئىزاھ"
+        ],
+        [
+          "docker build",
+          "image ياسايدۇ",
+          "new release",
+          "core command"
+        ],
+        [
+          "docker run",
+          "container قوزغىتىدۇ",
+          "quick local tests",
+          "great for learning"
+        ],
+        [
+          "docker ps",
+          "running containers",
+          "ops check",
+          "basic debug"
+        ],
+        [
+          "docker logs",
+          "stdout/stderr كۆرۈش",
+          "app failed",
+          "first place to look"
+        ],
+        [
+          "docker exec",
+          "container ئىچىگە كىرىدۇ",
+          "inspect runtime",
+          "use carefully"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "CLI"
+    },
+    {
+      "type": "paragraph",
+      "text": "debug.sh"
+    },
+    {
+      "type": "code",
+      "text": "docker ps\ndocker logs my-app\ndocker exec -it my-app sh\ndocker compose up --build"
+    },
+    {
+      "type": "heading",
+      "text": "Deploy Checklist",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "container ياساش بىلەن production-ready بولۇش بىر نەرسە ئەمەس"
+    },
+    {
+      "type": "heading",
+      "text": "image نى ئىخچام تۇت",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "multi-stage build، `.dockerignore` ۋە minimal base image ئىشلەتسىڭىز pull/build تېزلىشىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "app dead بولسا بىلىنسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "platform نىڭ service health check ى بولمىسا crash loop ياكى hung process يوشۇرۇنۇپ قالىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "env var نى image غا قىستۇرما",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "password ياكى API key نى Dockerfile غا يازماڭ. Runtime secrets manager ياكى env injection ئىشلىتىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "observability بولسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Containerization debugging نىڭ يېرىمى logs، readiness، resource metrics بىلەن ھەل بولىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Containerize first, orchestrate second. ئالدى بىلەن app نى بىر container دا توغرا يۈرگۈزۈپ چىقىڭ، ئاندىن compose، platform ياكى Kubernetes قا ئۆتۈڭ."
+    },
+    {
+      "type": "link",
+      "text": "Docker — Multi-stage build",
+      "href": "https://docs.docker.com/build/building/multi-stage/"
+    },
+    {
+      "type": "link",
+      "text": "Docker Compose ھۆججىتى",
+      "href": "https://docs.docker.com/compose/"
+    },
+    {
+      "type": "link",
+      "text": "postgres رەسمىي image (PGDATA ئۆزگىرىشى)",
+      "href": "https://hub.docker.com/_/postgres"
+    },
+    {
+      "type": "link",
+      "text": "Node.js نەشر جەدۋىلى",
+      "href": "https://nodejs.org/en/about/previous-releases"
+    },
+    {
+      "type": "link",
+      "text": "Hosting ۋە Deploy سۇپىلىرى",
+      "href": "/articles/hosting-platforms"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Image بىلەن container نىڭ پەرقى نېمە؟",
+      "answer": "Image ئۆزگەرمەيدىغان قېلىپ؛ container بولسا شۇ image دىن قوزغىتىلغان ئىجرا بولۇۋاتقان process."
+    },
+    {
+      "question": "Dockerfile دا قايسى Node نەشرىنى ئىشلىتىش كېرەك؟",
+      "answer": "LTS نەشرىنى. Node 20 نىڭ قوللىشى 2026-يىلى 30-ئاپرېلدا ئاخىرلاشتى؛ ھازىر node:24-alpine مۇۋاپىق."
+    },
+    {
+      "question": "postgres:18 دە data نېمىشقا ساقلانمايدۇ؟",
+      "answer": "18-نەشرىدىن باشلاپ volume نى /var/lib/postgresql غا ئۇلاش كېرەك؛ كونا /var/lib/postgresql/data يولى 17 ۋە ئۇنىڭدىن تۆۋەن نەشرىلەر ئۈچۈن."
+    }
+  ]
+}

@@ -1,0 +1,896 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "✓ Build successful · Deployed in 28s · Live on production"
+    },
+    {
+      "type": "heading",
+      "text": "Hosting & Deploy سۇپىلىرى",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Vercel · Netlify · Railway · Render · Fly.io · Cloudflare · GitHub Pages · Supabase",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ ياخشى ھەقسىز ۋە تۆلەملىك Hosting سۇپىلىرىنىڭ تولۇق ئۇيغۇرچە مۇقايىسىسى (2026-يىلى ئۆكتەبىر ھالىتى) — قاچان قايسىنى تاللاش كېرەك؟"
+    },
+    {
+      "type": "paragraph",
+      "text": "▲ 01 — Vercel ◆ 02 — Netlify 🚂 03 — Railway ◉ 04 — Render ✈ 05 — Fly.io ☁ 06 — Cloudflare Pages 🐙 07 — GitHub Pages ⚡ 08 — Supabase 📊 09 — تولۇق مۇقايىسە 🎯 10 — قاچان قايسىسى"
+    },
+    {
+      "type": "heading",
+      "text": "نېمىشقا Hosting سۇپىسى مۇھىم؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۆز سېرۋېرىڭىزنى باشقۇرماي لايىھىڭىزنى دۇنياغا چىقىرىش"
+    },
+    {
+      "type": "paragraph",
+      "text": "Modern Hosting سۇپىلىرى — كود يوللاشتىلا ئېپىڭىز ئاپتوماتىك قۇرۇلىدۇ، سىنالىدۇ ۋە دۇنياغا چىقىرىلىدۇ. SSL سەنەد، CDN، مىقياسلاش، خاتالىق كۆزىتىش — ھەممىسى ئاپتوماتىك. ئەڭ ياخشىسى: كۆپىنچىسى ھەقسىز قەۋەت تەمىنلەيدۇ، كىچىك ۋە ئوتتۇرا لايىھىلەر ئۈچۈن $0 دا يايدۇرۇش مۇمكىن."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "سۇپا تۈرى",
+          "ئۇيغۇرچە",
+          "ئىشلىتىش",
+          "مىسال"
+        ],
+        [
+          "Static Hosting",
+          "ئۆزگەرمەس ساھىپخانىلىق",
+          "HTML، CSS، JS ھۆججەتلىرى. DB ياكى سېرۋېر يوق.",
+          "GitHub Pages، Netlify"
+        ],
+        [
+          "JAMstack",
+          "JAMstack سۇپىسى",
+          "JS + API + Markdown. قۇرۇلغاندا ھاسىللانغان HTML.",
+          "Vercel، Netlify"
+        ],
+        [
+          "Serverless",
+          "سېرۋېرسىز",
+          "API Function لار. سوئال كەلگەندىلا ئىجرا.",
+          "Vercel، Cloudflare"
+        ],
+        [
+          "PaaS",
+          "سۇپا مۇلازىمىتى",
+          "Docker، Python، Node.js سېرۋېرلار.",
+          "Railway، Render، Fly.io"
+        ],
+        [
+          "Edge Computing",
+          "Edge ھېسابلاش",
+          "ئىشلەتكۈچىگە يېقىن جايدا كود ئىجرا.",
+          "Cloudflare Workers"
+        ],
+        [
+          "BaaS",
+          "Backend مۇلازىمىتى",
+          "Auth، DB، Storage — Backend سىز.",
+          "Supabase، Firebase"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "▲ Vercel — Frontend ئۈچۈن ئەڭ ياخشى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Next.js نى ياراتقان شىركەت. Frontend، Serverless ۋە AI ئەپلىرى ئۈچۈن سۇپا."
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز Hobby قەۋەت Next.js ئەڭ ياخشى"
+    },
+    {
+      "type": "paragraph",
+      "text": "Next.js نى قۇرغان شىركەت. GitHub، GitLab، Bitbucket دىن ئاپتوماتىك يايدۇرۇش. Edge Network ئارقىلىق دۇنيا كۆلىمىدە CDN. ھەر Pull Request دا Preview URL ھاسىللايدۇ. Vercel Functions (Fluid compute) دا Node.js ۋە Python (FastAPI قاتارلىق) Backend لارنىمۇ ئىجرا قىلالايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "✓ ئۈستۈنلۈكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Next.js بىلەن كامىل بىرلەشمە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ GitHub → ئاپتوماتىك يايدۇرۇش"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Edge CDN دۇنيا كۆلىمىدە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ ھەر PR دا Preview URL"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Analytics، Speed Insights"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ AI SDK ئىچىدە"
+    },
+    {
+      "type": "heading",
+      "text": "✗ كەملىكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✗ تىجارەت لايىھىسى ئۈچۈن Pro ($20/ئاي) كېرەك"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ ئۇزاق ئىجرا بولىدىغان Docker سېرۋېرى ئۈچۈن ئەمەس"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ Function لار ۋاقىت ۋە CPU چەكلىمىسىگە ئۇچرايدۇ"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ Hobby دا چەكتىن ئاشسا قوشۇمچە سېتىۋېلىش يوق"
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز (ئايدا 300 كرېدىت) JAMstack"
+    },
+    {
+      "type": "paragraph",
+      "text": "JAMstack ھەرىكىتىنىڭ قۇرغۇچىسى. React، Vue، Svelte، Gatsby — ھەر قانداق Framework. Forms، Functions، Blob ۋە Netlify Database ئىچىدە. Vercel غا ئوخشاش ئەمما React غا باغلانمىغان."
+    },
+    {
+      "type": "heading",
+      "text": "✓ ئۈستۈنلۈكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✓ ھەر قانداق Framework"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Forms ئىچىدە (Backend سىز)"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ A/B Testing ئىچىدە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Blob ساقلاش ۋە Netlify Database"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Branch Deploy"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ چەكسىز Deploy Preview"
+    },
+    {
+      "type": "heading",
+      "text": "✗ كەملىكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✗ كرېدىت ئارقىلىق ھېسابلاش (Production deploy = 15 كرېدىت)"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ ھەقسىزدە ئايدا 300 كرېدىت چېكى"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ Docker قوللىمايدۇ"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ ئۇزاق ئىجرا بولىدىغان Backend ئۈچۈن ئەمەس"
+    },
+    {
+      "type": "heading",
+      "text": "Vercel & Netlify كود مىسالى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH + JSON"
+    },
+    {
+      "type": "paragraph",
+      "text": "deploy_config.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── Vercel CLI ──────────────────────────────────────────── \nnpm install -g vercel\nvercel login\nvercel                     # بىرىنچى قېتىم (سوئال سورايدۇ) \nvercel --prod              # Production يايدۇرۇش \nvercel env add SECRET_KEY  # مۇھىت ئۆزگەرگۈچى قوشۇش \n\n # vercel.json — Next.js تەڭشىكى (hnd1 = Tokyo) \n{\n   \"buildCommand\" :  \"npm run build\" ,\n   \"outputDirectory\" :  \".next\" ,\n   \"framework\" :  \"nextjs\" ,\n   \"regions\" : [ \"hnd1\" ],\n   \"headers\" : [{\n     \"source\" :  \"/(.*)\" ,\n     \"headers\" : [{ \"key\" :  \"X-Content-Type-Options\" ,  \"value\" :  \"nosniff\" }]\n  }]\n}\n\n # ── Netlify CLI ─────────────────────────────────────────── \nnpm install -g netlify-cli\nnetlify login\nnetlify deploy             # سىناق يايدۇرۇش \nnetlify deploy --prod      # Production يايدۇرۇش \n\n # netlify.toml \n[build]\n  command     =  \"npm run build\" \n  publish     =  \"out\"         # Next.js ئۈچۈن \"out\"، CRA ئۈچۈن \"build\" \n\n[build.environment]\n  NODE_VERSION =  \"22\" \n\n[[redirects]]\n  from   =  \"/*\" \n  to     =  \"/index.html\" \n  status =  200 \n\n[[headers]]\n  for =  \"/*\" \n  [headers.values]\n    X-Frame-Options =  \"DENY\""
+    },
+    {
+      "type": "heading",
+      "text": "🚂 Railway & ◉ Render — Backend ئۈچۈن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "FastAPI، Django، Node.js، Docker — ھەر خىل Backend يايدۇرۇش"
+    },
+    {
+      "type": "paragraph",
+      "text": "$5 سىناق كرېدىتى Full-Stack"
+    },
+    {
+      "type": "paragraph",
+      "text": "Backend، Database، Cron Jobs، Workers ھەممىسىنى بىر جايدا باشقۇرۇش. PostgreSQL، Redis، MongoDB ئىچىدە تەمىنلىنىدۇ. Docker ۋە GitHub ئارقىلىق يايدۇرۇش. Heroku 2022-يىلى ھەقسىز قەۋەتنى تاشلىغاندا Railway ئەڭ ياخشى ئالماشتۇرغۇچىلارنىڭ بىرى بولدى. ھازىر: بىر قېتىملىق $5 سىناق كرېدىتى (30 كۈن)، ئاندىن Free ($1/ئاي ئىشلىتىش) ياكى Hobby ($5/ئاي، $5 ئىشلىتىش بىلەن)."
+    },
+    {
+      "type": "heading",
+      "text": "✓ ئۈستۈنلۈكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Docker تولۇق قوللانغان"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ DB + Backend بىر جايدا"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Cron Jobs ئىچىدە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ GitHub ئاپتوماتىك يايدۇرۇش"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Private Networking"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ ئارايۈزى ئاددىي"
+    },
+    {
+      "type": "heading",
+      "text": "✗ كەملىكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✗ سىناق كرېدىتى 30 كۈندە تۈگەيدۇ"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ ئىشلىتىش ھەققى يۈككە قاراپ ئۆزگىرىدۇ"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ Free پىلاندا 0.5GB RAM چېكى"
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز قەۋەت Docker قوللانغان"
+    },
+    {
+      "type": "paragraph",
+      "text": "Web Services، Background Workers، Cron Jobs، Static Sites، PostgreSQL — ھەممىسى بىر جايدا. ھەقسىز قەۋەتتە Web Service بار ئەمما 15 مىنۇت ھەرىكەتسىز قالسا «ئۇخلايدۇ». ئەڭ ئەرزان ھەقلىق instance ($7/ئاي، 512MB) ئۇخلىمايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "✓ ئۈستۈنلۈكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✓ ھەقسىزدە Backend"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Docker قوللانغان"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ PostgreSQL ئىچىدە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Cron Jobs ئىچىدە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Static Sites ھەقسىز"
+    },
+    {
+      "type": "heading",
+      "text": "✗ كەملىكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✗ 15 دەق ئەپ «ئۇخلايدۇ»"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ ئويغىنىشقا تەخمىنەن 1 مىنۇت كېتىدۇ"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ ھەقسىز Postgres 30 كۈندە مۇددىتى توشىدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "Railway + Render يايدۇرۇش مىسالى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH + YAML"
+    },
+    {
+      "type": "paragraph",
+      "text": "railway_render.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── Railway CLI ─────────────────────────────────────────── \nnpm install -g @railway/cli\nrailway login\nrailway init               # لايىھە قۇرۇش \nrailway up                 # يايدۇرۇش \nrailway logs               # تىزىم كۆرۈش \nrailway variable set PORT=8000\n\n # railway.toml — FastAPI ئۈچۈن \n[build]\n  builder       =  \"RAILPACK\" \n  buildCommand  =  \"pip install -r requirements.txt\" \n\n[deploy]\n  startCommand  =  \"uvicorn app.main:app --host 0.0.0.0 --port $PORT\" \n  healthcheckPath =  \"/health\" \n  restartPolicyType =  \"ON_FAILURE\" \n\n # ── Render render.yaml ──────────────────────────────────── \nservices:\n  - type: web\n    name: idirak-api\n    runtime: python\n    buildCommand: pip install -r requirements.txt\n    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT\n    envVars:\n      - key: OPENAI_API_KEY\n        sync: false         # Dashboard دا قوشۇش \n\ndatabases:\n  - name: idirak-db\n    plan: free             # 30 كۈندىن كېيىن مۇددىتى توشىدۇ \n    databaseName: idirak"
+    },
+    {
+      "type": "heading",
+      "text": "✈ Fly.io & ☁ Cloudflare Pages",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Docker ئارقىلىق دۇنيا كۆلىمىدە يايدۇرۇش ۋە Edge Computing"
+    },
+    {
+      "type": "paragraph",
+      "text": "7 كۈنلۈك سىناق Docker Native"
+    },
+    {
+      "type": "paragraph",
+      "text": "Docker كونتاينىرلىرىنى دۇنيانىڭ نۇرغۇن مىنتاقىلىرىدا ئىجرا قىلىش. ئىشلەتكۈچىگە يېقىن جايدا ئىجرا — Latency تۆۋەن. Postgres، Redis ئىچىدە. Python، Node، Ruby، Go — ھەر قانداق تىل."
+    },
+    {
+      "type": "heading",
+      "text": "✓ ئۈستۈنلۈكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Docker Native"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ كۆپ مىنتاقىلىق يايدۇرۇش"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ ئىشلەتكۈچىگە يېقىن"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Postgres ئىچىدە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ WebSocket قوللانغان"
+    },
+    {
+      "type": "heading",
+      "text": "✗ كەملىكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✗ CLI ئاددىي ئەمەس"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ ھەقسىز قەۋەت يوق — سىناقتىن كېيىن كارتا كېرەك"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ باھالاش مۇرەككەپ"
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز قەۋەت Edge Network"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare نىڭ دۇنيا كۆلىمىدىكى تورى ئۈستىدە Static Site ۋە Serverless Functions يايدۇرۇش. Cloudflare ھازىر يېڭى لايىھىلەرنى Workers (Static Assets بىلەن) دىن باشلاشنى تەۋسىيە قىلىدۇ؛ Pages يەنىلا ئىشلەيدۇ. D1 (SQLite)، R2 (S3 ماسلاشقان) بىلەن بىرلەشتۈرۈلگەن."
+    },
+    {
+      "type": "heading",
+      "text": "✓ ئۈستۈنلۈكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Bandwidth چەكسىز ھەقسىز"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ دۇنيا كۆلىمىدىكى CDN"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ D1 SQLite ئىچىدە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ R2 Storage (S3 ماسلاشقان)"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ DDoS قوغداش ئىچىدە"
+    },
+    {
+      "type": "heading",
+      "text": "✗ كەملىكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✗ تولۇق Node.js مۇھىتى ئەمەس (nodejs_compat بىلەن قىسمەن)"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ مۇرەككەپ Backend ئۈچۈن چەكلىك"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ D1 — SQLite، چوڭ ساندان ئۈچۈن چەكلىك"
+    },
+    {
+      "type": "heading",
+      "text": "Fly.io & Cloudflare يايدۇرۇش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "BASH + TOML"
+    },
+    {
+      "type": "paragraph",
+      "text": "fly_cf_deploy.sh"
+    },
+    {
+      "type": "code",
+      "text": "# ── Fly.io ──────────────────────────────────────────────── \ncurl -L https://fly.io/install.sh | sh\nfly auth login\nfly launch             # ئاپتوماتىك Dockerfile بايقايدۇ \nfly deploy             # يايدۇرۇش \nfly logs               # تىزىم \nfly scale count 2      # 2 VM غا كۆپەيتىش \n\n # fly.toml — FastAPI ئۈچۈن \napp            =  \"idirak-api\" \nprimary_region =  \"nrt\"       # Tokyo \n\n[http_service]\n  internal_port       =  8000 \n  force_https         =  true \n  auto_stop_machines  =  true \n  auto_start_machines =  true \n  min_machines_running =  0 \n\n[[vm]]\n  memory =  \"256mb\" \n  cpus   =  1 \n\n # ── Cloudflare Pages (يېڭى لايىھە ئۈچۈن Workers تەۋسىيە) ───────────────────────────────────── \nnpm install -g wrangler\nwrangler login\nwrangler pages deploy ./out      # Next.js static export \n\n # wrangler.toml — Workers + Pages \nname            =  \"idirak-api\" \ncompatibility_date =  \"2026-10-01\" \n\n[[d1_databases]]\n  binding      =  \"DB\" \n  database_name =  \"idirak-db\" \n  database_id  =  \"...\" \n\n[[r2_buckets]]\n  binding =  \"BUCKET\" \n  bucket_name =  \"idirak-files\""
+    },
+    {
+      "type": "heading",
+      "text": "🐙 GitHub Pages & ⚡ Supabase",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ ئاددىي ھەقسىز ساھىپخانىلىق ۋە Backend مۇلازىمىتى"
+    },
+    {
+      "type": "paragraph",
+      "text": "تولۇق ھەقسىز GitHub Actions"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub ئامبىرىدىن بىۋاسىتە Static Site يايدۇرۇش. ئاممىۋى ئامبار ئۈچۈن تولۇق ھەقسىز. Portfolio، ھۆججەت، بلوگ، كىچىك لايىھىلەر ئۈچۈن ئىدىئال. GitHub Actions بىلەن CI/CD قۇرۇش مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "✓ ئۈستۈنلۈكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✓ ئالاھىدە ھەسابات يوق"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Portfolio، ھۆججەت ئۈچۈن"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ GitHub Actions CI/CD"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ ئانىق دومىن قوشۇش"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Jekyll ئىچىدە"
+    },
+    {
+      "type": "heading",
+      "text": "✗ كەملىكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✗ پەقەت Static Site"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ Private ئامبار تۆلەملىك"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ Backend يوق"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ Server-side Rendering يوق"
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقسىز قەۋەت ئوچۇق كودلۇق"
+    },
+    {
+      "type": "paragraph",
+      "text": "PostgreSQL ئاساسلىق ئوچۇق كودلۇق Firebase ئالماشتۇرغۇچى. Auth، Realtime DB، Storage، Edge Functions ھەممىسى بىر جايدا. Frontend (React، Next.js) غا بىۋاسىتە باغلىنىدۇ — Backend سىز."
+    },
+    {
+      "type": "heading",
+      "text": "✓ ئۈستۈنلۈكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✓ PostgreSQL تولۇق ئىقتىدارى"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Auth (Email، OAuth) ئىچىدە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Realtime Subscriptions"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Storage ئىچىدە"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ Edge Functions (Deno)"
+    },
+    {
+      "type": "list-item",
+      "text": "✓ ئوچۇق كودلۇق"
+    },
+    {
+      "type": "heading",
+      "text": "✗ كەملىكلىرى",
+      "level": 5
+    },
+    {
+      "type": "list-item",
+      "text": "✗ ھەقسىزدە 1 ھەپتە ئاكتىپسىز بولسا توختىتىلىدۇ"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ Row Level Security ئۆگىنىش كېرەك"
+    },
+    {
+      "type": "list-item",
+      "text": "✗ Firebase دىن كۆپرەك تەڭشەك"
+    },
+    {
+      "type": "heading",
+      "text": "GitHub Pages & Supabase مىسالى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "YAML + JAVASCRIPT"
+    },
+    {
+      "type": "paragraph",
+      "text": "github_supabase.yml"
+    },
+    {
+      "type": "code",
+      "text": "# ── GitHub Actions — GitHub Pages يايدۇرۇش ────────────── \nname: Deploy to GitHub Pages\non:\n  push:\n    branches: [main]\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: {node-version: '22'}\n      - run: npm ci\n      - run: npm run build       # next.config دا output: 'export' \n      - uses: peaceiris/actions-gh-pages@v4\n        with:\n          github_token: ${{ secrets.GITHUB_TOKEN }}\n          publish_dir: ./out\n\n # ── Supabase JavaScript ئىشلىتىش ───────────────────────── \n import  { createClient }  from   '@supabase/supabase-js' \n\n const  supabase = createClient(\n  process.env.NEXT_PUBLIC_SUPABASE_URL,\n  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY\n)\n\n // Auth — كىرىش \n await  supabase.auth.signInWithOAuth({ provider:  'github'  })\n\n // سانلىق مەلۇمات ئوقۇش \n const  { data, error } =  await  supabase\n  .from( 'posts' )\n  .select( '*' )\n  .order( 'created_at' , { ascending:  false  })\n\n // يىلتىز ئاڭلاش (Realtime) \nsupabase.channel( 'messages' )\n  .on( 'postgres_changes' , { event:  'INSERT' , schema:  'public' , table:  'messages'  },\n    payload => console.log(payload)\n  ).subscribe()"
+    },
+    {
+      "type": "heading",
+      "text": "تولۇق مۇقايىسە جەدۋىلى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بارلىق سۇپىلارنى بىر جەدۋەلدە سېلىشتۇرۇش"
+    },
+    {
+      "type": "heading",
+      "text": "ھەقسىز قەۋەت مۇقايىسىسى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "سۇپا",
+          "ھەقسىز نېمە؟",
+          "چەكلىمىسى",
+          "ئەڭ ياخشى ئۈچۈن"
+        ],
+        [
+          "▲ Vercel",
+          "Hobby ($0)",
+          "ئايدا 100GB Fast Data Transfer؛ پەقەت شەخسىي، تىجارەتسىز",
+          "Next.js، Frontend"
+        ],
+        [
+          "◆ Netlify",
+          "Free ($0)",
+          "ئايدا 300 كرېدىت (deploy، bandwidth، compute)",
+          "JAMstack، Static"
+        ],
+        [
+          "🚂 Railway",
+          "$5 سىناق / Free",
+          "سىناق 30 كۈن؛ Free: $1/ئاي، 0.5GB RAM",
+          "Backend، Full-Stack"
+        ],
+        [
+          "◉ Render",
+          "Static + Web Service + Postgres",
+          "Web Service 15 مىنۇتتا ئۇخلايدۇ؛ Postgres 30 كۈن",
+          "Backend، API"
+        ],
+        [
+          "✈ Fly.io",
+          "7 كۈنلۈك سىناق",
+          "2 VM سائىتى؛ ئاندىن كارتا كېرەك",
+          "Docker، Global"
+        ],
+        [
+          "☁ Cloudflare",
+          "Workers / Pages ھەقسىز",
+          "Static Bandwidth چەكسىز؛ Workers ھەقسىزدە كۈنىگە 100K سوئال",
+          "Static، Edge"
+        ],
+        [
+          "🐙 GitHub Pages",
+          "تولۇق ھەقسىز",
+          "Public ئامبار، پەقەت Static",
+          "Portfolio، ھۆججەت"
+        ],
+        [
+          "⚡ Supabase",
+          "2 ئاكتىپ لايىھە",
+          "500MB DB؛ 1 ھەپتە ئاكتىپسىز بولسا توختىتىلىدۇ",
+          "BaaS، Auth، DB"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "ئىقتىدار مۇقايىسىسى",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "سۇپا",
+          "CDN",
+          "Docker",
+          "DB ئىچىدە"
+        ],
+        [
+          "Vercel",
+          "✅ دۇنيا CDN",
+          "❌",
+          "❌ (Marketplace: Neon، Supabase…)"
+        ],
+        [
+          "Netlify",
+          "✅ CDN",
+          "❌",
+          "✅ Netlify Database"
+        ],
+        [
+          "Railway",
+          "⚠️ يارىم",
+          "✅",
+          "✅ PostgreSQL، Redis"
+        ],
+        [
+          "Render",
+          "⚠️ Static ئۈچۈن CDN",
+          "✅",
+          "✅ PostgreSQL، Key Value"
+        ],
+        [
+          "Fly.io",
+          "✅ كۆپ مىنتاقە",
+          "✅",
+          "✅ Managed Postgres"
+        ],
+        [
+          "Cloudflare",
+          "✅ دۇنيا تورى",
+          "⚠️ Containers (يېڭى)",
+          "✅ D1 (SQLite)"
+        ],
+        [
+          "GitHub Pages",
+          "✅ CDN",
+          "❌",
+          "❌"
+        ],
+        [
+          "Supabase",
+          "✅ Storage CDN",
+          "❌",
+          "✅ PostgreSQL"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "قاچان قايسىنى تاللاش؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "لايىھىڭىزنىڭ تۈرىگە قاراپ ئەڭ مۇۋاپىق سۇپىنى تاللاش"
+    },
+    {
+      "type": "heading",
+      "text": "idirak.com ئۈچۈن تەۋسىيە Stack",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "STACK"
+    },
+    {
+      "type": "paragraph",
+      "text": "idirak_stack.md"
+    },
+    {
+      "type": "code",
+      "text": "# idirak.com ئۈچۈن ئەڭ ئىقتىساتلىق Stack \n\n ## Frontend (Next.js) \n▲ Vercel                      # ھەقسىز Hobby قەۋەت \n  - Next.js 16 App Router\n  - ھەر commit دا ئاپتوماتىك يايدۇرۇش\n  - Preview URL ھەر PR دا\n\n ## Backend (FastAPI + LangChain) \n🚂 Railway                    # Hobby $5/ئاي ($5 ئىشلىتىش بىلەن) \n  - FastAPI + Uvicorn\n  - LangChain + OpenAI API\n  - PostgreSQL ئىچىدە\n\n ## ياكى Backend ئۈچۈن \n◉ Render                      # ھەقسىز (15 مىنۇتتا ئۇخلايدۇ) \n  - FastAPI يايدۇرۇش\n  - PostgreSQL 30 كۈن ھەقسىز\n\n ## Auth + DB \n⚡ Supabase                   # ھەقسىز 2 ئاكتىپ لايىھە \n  - PostgreSQL (چەكسىز API سوئالى، 500MB)\n  - Auth (Google، GitHub OAuth)\n  - Storage (رەسىم، ھۆججەت)\n\n ## جەمئىي خىراجىتى: $0 — $5/ئاي"
+    },
+    {
+      "type": "heading",
+      "text": "CI/CD — GitHub Actions بىلەن ئاپتوماتىك يايدۇرۇش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "YAML"
+    },
+    {
+      "type": "paragraph",
+      "text": ".github/workflows/deploy.yml"
+    },
+    {
+      "type": "code",
+      "text": "name : Deploy\n on :\n   push :\n     branches : [main]\n\n jobs :\n   deploy-frontend :\n     runs-on : ubuntu-latest\n     steps :\n      -  uses : actions/checkout@v4\n      -  name : Deploy to Vercel\n         run : npx vercel --prod --token=${{ secrets.VERCEL_TOKEN }}\n\n   deploy-backend :\n     runs-on : ubuntu-latest\n     steps :\n      -  uses : actions/checkout@v4\n      -  name : Deploy to Railway\n         run : |\n          npm install -g @railway/cli\n          railway up --service idirak-api\n         env :\n          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}"
+    },
+    {
+      "type": "heading",
+      "text": "مۇھىم ئۇسۇللار ۋە تەۋسىيىلەر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "خىراجەتنى ئازايتىش، ئىقتىدارنى ئاشۇرۇش، ئورتاق خاتالىقلاردىن ساقلىنىش"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۇسۇل",
+          "چۈشەندۈرمە",
+          "سۇپا"
+        ],
+        [
+          "مۇھىت ئۆزگەرگۈچى",
+          "API ئاچقۇچى، DB URL نى ھەرگىز GitHub غا يۈكلىمەڭ. Dashboard دا Set قىلىڭ.",
+          "ھەممىسى"
+        ],
+        [
+          "Preview Deploy",
+          "ھەر PR دا ئايرىم URL ھاسىللاشقا ئىمكانىيەت بېرىدۇ — Vercel، Netlify بىلەن.",
+          "Vercel، Netlify"
+        ],
+        [
+          "Cold Start",
+          "Render ھەقسىز Web Service 15 مىنۇت ھەرىكەتسىز قالسا ئۇخلايدۇ. Production ئۈچۈن ھەقلىق instance ئىشلىتىڭ.",
+          "Render"
+        ],
+        [
+          "Supabase توختىتىلىش",
+          "ھەقسىز لايىھە 1 ھەپتە ئاكتىپسىز بولسا توختىتىلىدۇ؛ Dashboard دىن قايتا قوزغىتالايسىز.",
+          "Supabase"
+        ],
+        [
+          "Custom Domain",
+          "ھەر سۇپادا ئانىق دومىن قوشالايسىز. Vercel/Netlify HTTPS ئاپتوماتىك تەمىنلەيدۇ.",
+          "ھەممىسى"
+        ],
+        [
+          "ئاپتوماتىك مىقياسلاش",
+          "Vercel Functions ئاپتوماتىك مىقياسلىنىدۇ. Railway / Render دا Replica سانى ياكى Autoscaling نى تەڭشەيسىز.",
+          "Vercel"
+        ],
+        [
+          "Monorepo",
+          "بىر ئامباردا Turborepo بىلەن Frontend + Backend نى بىرگە باشقۇرۇش مۇمكىن.",
+          "Railway، Vercel"
+        ],
+        [
+          "ئاراتۇرۇش (Caching)",
+          "Cloudflare Pages CDN دىكى يادرولاش ئاپتوماتىك. Vercel ISR بىلەن ستاتىك ھاسىللاش.",
+          "Cloudflare، Vercel"
+        ]
+      ]
+    },
+    {
+      "type": "link",
+      "text": "Vercel باھاسى (رەسمىي)",
+      "href": "https://vercel.com/pricing"
+    },
+    {
+      "type": "link",
+      "text": "Railway باھاسى (رەسمىي)",
+      "href": "https://railway.com/pricing"
+    },
+    {
+      "type": "link",
+      "text": "Render ھەقسىز قەۋەت چەكلىمىلىرى",
+      "href": "https://render.com/docs/free"
+    },
+    {
+      "type": "link",
+      "text": "Supabase باھاسى (رەسمىي)",
+      "href": "https://supabase.com/pricing"
+    },
+    {
+      "type": "link",
+      "text": "Docker ۋە كونتاينېرلار",
+      "href": "/articles/docker-containers"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Next.js ئەپىنى قەيەرگە ھەقسىز يايدۇرىمەن؟",
+      "answer": "شەخسىي لايىھە ئۈچۈن Vercel نىڭ Hobby پىلانى ھەقسىز (ئايدا 100GB Fast Data Transfer). تىجارەت لايىھىسى ئۈچۈن Pro ($20/ئاي) كېرەك."
+    },
+    {
+      "question": "Render نىڭ ھەقسىز Web Service ى نېمىشقا ئاستا ئاچىلىدۇ؟",
+      "answer": "Render ھەقسىز Web Service نى 15 مىنۇت ھەرىكەتسىز قالسا توختىتىدۇ؛ قايتا ئويغىنىشقا تەخمىنەن 1 مىنۇت كېتىدۇ. ھەقسىز Postgres 30 كۈندە مۇددىتى توشىدۇ."
+    },
+    {
+      "question": "Railway نىڭ ھەقسىز قەۋىتى بارمۇ؟",
+      "answer": "يېڭى ئىشلەتكۈچىلەرگە 30 كۈنلۈك بىر قېتىملىق $5 سىناق كرېدىتى بېرىلىدۇ؛ ئاندىن Free پىلان ($1/ئاي ئىشلىتىش) ياكى Hobby ($5/ئاي) بار."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ئاگېنت دېگىنى پەقەت سۆزلىشىدىغان مودېل ئەمەس. ئۇ ئىش قىلىدۇ: ھۆججەت ئوقۇيدۇ، بۇيرۇق ئىجرا قىلىدۇ، نەتىجىنى تەكشۈرۈپ داۋاملاشتۇرىدۇ. ئۇنىڭ ئۈچۈن ئاگېنتقا بىر كومپيۇتېر كېرەك."
+    },
+    {
+      "type": "heading",
+      "text": "ئۆز AI ئاگېنتىڭىزنى قانداق قۇرىسىز",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare 2026-يىلى 3-ئاۋغۇست «Your agent needs a computer, not a container» ناملىق ماقالىدە @cloudflare/computer ناملىق ئوچۇق كودلۇق كۇتۇپخانىنىڭ دەسلەپكى نۇسخىسى (early preview) نى ئېلان قىلدى. بۇ ماقالە شۇ مەنبەگە ئاساسلىنىپ، ئۆز ئاگېنتىڭىزنى قۇرۇشنىڭ قەدەملىرىنى ئۇيغۇرچە چۈشەندۈرىدۇ. كود مىساللىرى ئەسلى ماقالىدىن ئېلىندى. 2026-يىلى 24-ئۆكتەبىردىكى ھالىتى: npm دىكى ئەڭ يېڭى نەشرى 0.7.0 بولۇپ، Workspace، ھۆججەت سىستېمىسى، git ۋە قوراللار «Stable» دەپ بەلگىلەندى؛ container backend يەنىلا «Experimental». تۆۋەندىكى كودلار GitHub دىكى رەسمىي README ۋە examples/think غا ماسلاپ يېڭىلاندى."
+    },
+    {
+      "type": "image",
+      "src": "/articles/images/build-your-own-agent-art.webp",
+      "alt": "سولدا ئالتۇن رەڭلىك ئاگېنت دەۋرىيلىكى (مېڭە)، ئوتتۇرىدا ئورتاق خىزمەت مۇھىتى، ئوڭدا isolate ۋە container (قول)."
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسىي ئىدىيە: مېڭە ۋە قول",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەڭ ئىقتىدارلىق ئاگېنتلارنىڭ ئورتاق نۇقتىسى ئاددىي: ئۇلارغا ئۆز كومپيۇتېرى بېرىلگەن. كود يازىدىغان ئاگېنتلار ھۆججەت سىستېمىسى، shell، قورال ۋە بوغچىلار بىلەن ئىشلەيدۇ: مۇھىتنى كۆزىتىدۇ، ئۆزگەرتىدۇ، سىنايدۇ، ئاندىن داۋاملاشتۇرىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare نىڭ تەسۋىرىچە، ھازىرقى يۈزلىنىش «مېڭە» (ئاگېنت دەۋرىيلىكى، agent loop) بىلەن «قول» (ئىش قىلىنىدىغان sandbox) نى ئايرىش. ھەر بىر ئاگېنتقا بىر container بېرىش مىليونلىغان ئاگېنتقا يەتمەيدۇ، شۇڭا ئۇلار يېنىك isolate نى ئاساس قىلىپ، ئېغىر container نى پەقەت لازىم بولغاندا چاقىرىدۇ."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "قىسىم",
+          "رولى",
+          "مىسال"
+        ],
+        [
+          "مېڭە (Agent loop)",
+          "مودېل + كۆرسەتمە + قوراللار، قارار چىقىرىدۇ",
+          "Durable Object ئىچىدىكى Think ئاگېنتى"
+        ],
+        [
+          "خىزمەت مۇھىتى (Workspace)",
+          "ئورتاق، داۋاملىق ھۆججەت سىستېمىسى",
+          "SQLite ئاساسىدىكى مەۋھۇم ھۆججەت سىستېمىسى"
+        ],
+        [
+          "Isolate",
+          "تېز، ئەرزان؛ ھۆججەت، سانلىق مەلۇمات، git",
+          "just-bash ئارقىلىق dynamic worker"
+        ],
+        [
+          "Container",
+          "تولۇق Linux؛ npm، native پروگرامما",
+          "Cloudflare Containers + FUSE"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "1-قەدەم: كۇتۇپخانىنى ئورنىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "@cloudflare/computer نى npm ئارقىلىق ئورنىتىسىز. ئۇنى ھەرقانداق Durable Object ئۈستىدە قۇرۇپ، مەۋھۇم ھۆججەت سىستېمىسى ۋە ئىجرا مۇھىتى ئالالايسىز."
+    },
+    {
+      "type": "code",
+      "text": "npm install @cloudflare/computer"
+    },
+    {
+      "type": "heading",
+      "text": "2-قەدەم: ئاگېنتنىڭ مېڭىسىنى يېزىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاگېنت بىر سىنىپ. ئۇنىڭدا ئۈچ نەرسە بار: workspace (ھۆججەت سىستېمىسى)، getModel (قايسى مودېل)، ۋە getSystemPrompt (ئاگېنتنىڭ ۋەزىپىسى). تۆۋەندىكى مىسالدا خاتالىق دوكلاتلىرىنى رەتلەيدىغان (bug triage) ئاگېنت Workers AI ئارقىلىق مودېل ئىشلىتىدۇ."
+    },
+    {
+      "type": "code",
+      "text": "import { Think } from \"@cloudflare/think\";\nimport { Workspace } from \"@cloudflare/computer\";\nimport { createGitClient } from \"@cloudflare/computer/git\";\nimport { createWorkersAI } from \"workers-ai-provider\";\n\nclass AgentBase extends Think<Env> {}\n\nexport class Agent extends AgentBase {\n  override maxSteps = 20;\n\n  override workspace = new Workspace({\n    storage: this.ctx.storage,\n    git: createGitClient(),\n  });\n\n  override getModel() {\n    return createWorkersAI({ binding: this.env.AI })(\"@cf/zai-org/glm-5.2\");\n  }\n\n  override getSystemPrompt() {\n    return `You are a bug triage agent.\nUse the project in /workspace/repo to reproduce the bug, inspect the\ncode, make a focused fix when it is safe, and run verification.`;\n  }\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "كۆرسەتمىنى ئېنىق يېزىڭ: ئاگېنت نېمە قىلىدۇ، قەيەردە ئىشلەيدۇ، ئاخىرىدا نېمىنى دوكلات قىلىدۇ. ئەسلى مىسالدا ئاگېنتتىن نېمىنى ئۆزگەرتكەنلىكى، قايسى بۇيرۇقلارنى ئىجرا قىلغانلىقى ۋە تەكشۈرۈشنىڭ ئۆتكەن-ئۆتمىگەنلىكىنى يېزىش تەلەپ قىلىنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "3-قەدەم: قول قوشۇش — ئىجرا مۇھىتى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بىر ئاددىي ئىش (ھۆججەت ئۆزگەرتىش، سانلىق مەلۇمات بىر تەرەپ قىلىش، git) isolate ئىچىدە ئىجرا بولالايدۇ. Linux، npm ياكى native پروگرامما كېرەك بولسا container ئىشلىتىلىدۇ. ئىككىلىسى ئوخشاش ھۆججەتلەر ئۈستىدە ئىشلەيدۇ. Container قوشۇش مۇنداق:"
+    },
+    {
+      "type": "code",
+      "text": "import { Workspace, WorkspaceProxy, WorkspaceServiceProxy } from \"@cloudflare/computer\";\nimport { ContainerBackend, withWorkspaceContainer } from \"@cloudflare/computer/backends/container\";\nimport { WorkerShellBackend } from \"@cloudflare/computer/backends/worker-shell\";\n\nexport { WorkspaceProxy, WorkspaceServiceProxy };\n\nconst ref = (ctx: DurableObjectState) => ({ binding: \"Agent\", id: ctx.id.toString() });\n\nexport class Agent extends withWorkspaceContainer(AgentBase) {\n  readonly #container = new ContainerBackend({\n    id: \"container\",\n    container: () => this,\n    workspace: ref(this.ctx),\n    egress: { mode: \"direct\" },\n    instance: \"standard-2\",\n  });\n\n  override workspace = new Workspace({\n    storage: this.ctx.storage,\n    backends: [\n      // بىرىنچىسى default: تېز just-bash shell (isolate)\n      new WorkerShellBackend({ id: \"shell\", loader: this.env.LOADER, workspace: ref(this.ctx), ctx: this.ctx }),\n      // تولۇق Linux: npm، node، test runner\n      this.#container,\n    ],\n  });\n\n  override async fetch(request: Request) {\n    if (new URL(request.url).pathname === \"/api\") return this.#container.handleFetch(request);\n    return super.fetch(request);\n  }\n}"
+    },
+    {
+      "type": "heading",
+      "text": "4-قەدەم: قوراللارنى بېرىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Think ئاگېنتى workspace قوراللىرىنى (read، write، edit، ls، find، grep، exec) ئۆزى قوشىدۇ. Think ئىشلەتمەي ئۆز loop ىڭىزنى يازسىڭىز، AI SDK ئۈچۈن createAITools نى ئىشلىتىسىز؛ exec قورالىدا قايسى backend نى ئىشلىتىشنى مودېل ئۆزى تاللايدۇ."
+    },
+    {
+      "type": "code",
+      "text": "import { createAITools } from \"@cloudflare/computer/tools/ai-sdk\";\n\nconst tools = createAITools({\n  workspace,\n  read: { maxBytes: 32 * 1024, maxLines: 800 },\n  exec: {\n    shell: { description: \"Try this first.\" },\n    container: { description: \"Full Linux userland: npm, node, test runners.\" },\n  },\n});"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare نىڭ سىنىقىدا ئالدىنقى قاتاردىكى مودېللار توغرا مۇھىتنى ياخشى تاللايدىكەن ۋە container نى پەقەت لازىم بولغاندا ئىشلىتىدىكەن."
+    },
+    {
+      "type": "heading",
+      "text": "5-قەدەم: مۇھىتنى تەييارلاپ ۋەزىپە بېرىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Workspace API نى ئاگېنتتىن بۇرۇن بىۋاسىتە ئىشلىتىپ مۇھىت تەييارلىيالايسىز: مۇندەرىجە قۇرۇش، دوكلات ھۆججىتى يېزىش، ئامبارنى clone قىلىش. ئاندىن ئاگېنتقا ۋەزىپە ئۇچۇرى ئەۋەتىسىز."
+    },
+    {
+      "type": "code",
+      "text": "async startTriage(report) {\n  await this.workspace.fs.mkdir(\"/workspace\", { recursive: true });\n  await this.workspace.fs.writeFile(\n    \"/workspace/BUG_REPORT.md\",\n    `# ${report.title}\\n\\n${report.body}\\n`,\n  );\n  // git: new Workspace({ git: createGitClient() }) بىلەن قوزغىتىلىدۇ\n  await this.workspace.git.clone({ url: report.repoUrl, dir: \"/workspace/repo\" });\n\n  return this.submitMessages([{\n    id: crypto.randomUUID(),\n    role: \"user\",\n    parts: [{ type: \"text\", text: `Triage this bug: ${report.title}` }],\n  }]);\n}"
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەرلىك ۋە كونترول",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاگېنتقا كومپيۇتېر بېرىش كۈچلۈك، شۇنداقلا خەتەرلىك. @cloudflare/computer دىكى بارلىق مەشغۇلاتلار تىزگىنلىنىدۇ، خاتىرىلىنىدۇ ۋە كۆزىتىلىدۇ (gated, audited, observed). شۇڭا ئاگېنتنىڭ نېمىنى ئۆزگەرتەلەيدىغانلىقىنى چەكلىيەلەيسىز ۋە ئۇنىڭ نېمە قىلغانلىقىنىڭ ئېنىق ئىزىنى كۆرەلەيسىز."
+    },
+    {
+      "type": "list-item",
+      "text": "ئاگېنتقا پەقەت ۋەزىپىگە كېرەكلىك ھۆججەت ۋە قوراللارنى بېرىڭ."
+    },
+    {
+      "type": "list-item",
+      "text": "ئاخىرقى جاۋابتا ئۆزگەرتىش ۋە ئىجرا قىلىنغان بۇيرۇقلارنى دوكلات قىلدۇرۇڭ."
+    },
+    {
+      "type": "list-item",
+      "text": "ئېغىر container نى ئاخىرقى تاللاش قىلىڭ؛ كۆپىنچە ئىش isolate دا تېز ۋە ئەرزان پۈتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئېسىڭىزدە بولسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "@cloudflare/computer نىڭ ئاساسىي قىسمى (Workspace، ھۆججەت سىستېمىسى، قوراللار، git) 0.7.0 دە Stable بولدى؛ container ۋە worker-shell backend لىرى Experimental، API ئۆزگىرىشى مۇمكىن. ئاگۇستتىكى early preview دىكى useThink تاللانمىسى ئەمدى ئىشلىتىلمەيدۇ. Cloudflare نىڭ نىشانى: ئاگېنت ئىشىنىڭ 10% تىن ئازىدا container ئىشلىتىلسۇن، قالغىنى isolate دا پۈتسۇن. ئىشلىتىشتىن بۇرۇن رەسمىي README ۋە examples نى كۆرۈڭ."
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Cloudflare Blog — Your agent needs a computer, not a container",
+      "href": "https://blog.cloudflare.com/cloudflare-computer/"
+    },
+    {
+      "type": "link",
+      "text": "@cloudflare/computer — GitHub (README ۋە examples)",
+      "href": "https://github.com/cloudflare/computer"
+    },
+    {
+      "type": "link",
+      "text": "AI ئاگېنتلىرى نېمە",
+      "href": "/articles/ai-agents"
+    },
+    {
+      "type": "link",
+      "text": "MCP — Model Context Protocol",
+      "href": "/articles/mcp-model-context-protocol"
+    }
+  ],
+  "faq": [
+    {
+      "question": "AI ئاگېنتقا نېمىشقا كومپيۇتېر كېرەك؟",
+      "answer": "ئاگېنت سۆزلەپلا قالماي ئىش قىلىدۇ. ھۆججەت سىستېمىسى، shell ۋە قوراللار ئۇنىڭغا مۇھىتنى كۆرۈش، ئۆزگەرتىش ۋە نەتىجىنى سىناشقا ئىمكان بېرىدۇ."
+    },
+    {
+      "question": "@cloudflare/computer نېمە؟",
+      "answer": "Cloudflare 2026-يىلى ئاۋغۇستتا ئېلان قىلغان ئوچۇق كودلۇق، دەسلەپكى نۇسخىدىكى كۇتۇپخانا. ئۇ ئاگېنتقا ئورتاق ھۆججەت سىستېمىسى ۋە isolate ياكى container دا ئىجرا قىلىش ئىمكانىيىتى بېرىدۇ."
+    },
+    {
+      "question": "Isolate بىلەن container نىڭ پەرقى نېمە؟",
+      "answer": "Isolate تېز ۋە ئەرزان، ھۆججەت، سانلىق مەلۇمات ۋە git ئىشلىرىغا ماس. Container تولۇق Linux بېرىدۇ، npm ياكى native پروگرامما كېرەك بولغاندا ئىشلىتىلىدۇ."
+    },
+    {
+      "question": "ئاگېنتنى قانداق كونترول قىلىمەن؟",
+      "answer": "ئۇنىڭغا پەقەت كېرەكلىك قوراللارنى بېرىڭ. @cloudflare/computer دىكى مەشغۇلاتلار تىزگىنلىنىدۇ ۋە خاتىرىلىنىدۇ، شۇڭا ئاگېنت نېمە قىلغانلىقىنى كۆرەلەيسىز."
+    }
+  ]
+}

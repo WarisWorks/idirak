@@ -1,0 +1,186 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// AI SEARCH · ANSWER ENGINES · 2026"
+    },
+    {
+      "type": "heading",
+      "text": "AI ئىزدەش ماتورلىرى",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "يېڭى دەۋر — ئۇلانما تىزىملىكىدىن جاۋابقا",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەنئەنىۋى ئىزدەش ماتورلىرى ئۇلانما تىزىملىكى قايتۇرىدۇ. AI ئىزدەش قوراللىرى بولسا سوئالغا بىۋاسىتە جاۋاب بېرىدۇ. بۇ ماقالىدە Perplexity، Google نىڭ AI Overviews ۋە AI Mode، Microsoft نىڭ Copilot Search ۋە ChatGPT search نى سېلىشتۇرىمىز."
+    },
+    {
+      "type": "paragraph",
+      "text": "يېڭىلانغان ۋە رەسمىي مەنبەلەردىن تەكشۈرۈلگەن ۋاقىت: 2026-10-24. مەھسۇلات، باھا ۋە API ۋاقىت ئۆتۈشى بىلەن ئۆزگىرىشى مۇمكىن."
+    },
+    {
+      "type": "heading",
+      "text": "AI ئىزدەش دەۋرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2023-يىلدىن باشلاپ ئىزدەش ساھەسى چوڭ ئۆزگىرىشكە ئۇچرىدى. LLM تېخنىكىسى بىلەن، ئىزدەش ماتورلىرى پەقەت ئۇلانما تىزىملىكى قايتۇرۇپلا قالماي، سوئالغا بىۋاسىتە جاۋاب بېرىدىغان «جاۋاب ماتورى» (answer engine) غا ئايلىنىۋاتىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئەنئەنىۋى ئىزدەش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاچقۇچلۇق سۆز يېزىڭ → ئۇلانما تىزىملىكى → ھەر بىرىنى ئېچىپ كۆرۈڭ → جاۋابنى ئۆزىڭىز تېپىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "AI ئىزدەش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "سوئالىڭىزنى يېزىڭ → AI تورنى ئىزدەيدۇ → نەتىجىلەرنى خۇلاسىلەيدۇ → مەنبىسى بىلەن بىۋاسىتە جاۋاب بېرىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Perplexity AI",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2022-يىلى قۇرۇلغان، AI ئىزدەشنىڭ ئالدىنقى قاتاردىكى شىركەتلىرىدىن بىرى. ھەر جاۋابتا مەنبە كۆرسىتىدۇ؛ Research ھالىتى مۇرەككەپ سوئالنى كۆپ باسقۇچتا تەتقىق قىلىدۇ. Comet ناملىق AI توركۆرگۈسى ھەممە ئادەمگە ھەقسىز. Pro ئايلىق $20، Max ئايلىق $200."
+    },
+    {
+      "type": "link",
+      "text": "Perplexity AI قوللانمىسى",
+      "href": "/articles/perplexity-ai"
+    },
+    {
+      "type": "heading",
+      "text": "Google: AI Overviews ۋە AI Mode",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Google AI Overviews نى 2024-يىلى ماي ئېيىدا ئامېرىكىدا ئىزدەش نەتىجىسىنىڭ ئۈستىگە قوشتى؛ 2025-يىلى سۆھبەت شەكلىدىكى AI Mode نى چىقاردى. ئىككىسى Gemini مودېللىرى بىلەن ئىشلەيدۇ. دەسلەپتە بەزى خاتا جاۋابلار سەۋەبىدىن تالاش-تارتىش بولغان."
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 15-ئۆكتەبىر Google AI Mode ۋە AI Overviews نى يېڭىلاپ، جاۋاب ئىچىدىكى ئۇلانمىلارنى تېخىمۇ ئۈستىدە ۋە كۆپرەك كۆرسىتىدىغان، رەسمىي تور بەتلەرنى ئايرىم بۆلەكتە كۆرسىتىشنى سىنايدىغان، يېڭى ماقالىلەر carousel نى تېخىمۇ كۆپ دۆلەت ۋە تىللارغا كېڭەيتىدىغانلىقىنى ئېلان قىلدى."
+    },
+    {
+      "type": "link",
+      "text": "Google — AI Mode ۋە AI Overviews يېڭىلىقى (2026-10-15)",
+      "href": "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/"
+    },
+    {
+      "type": "heading",
+      "text": "Microsoft: Bing دىكى Copilot Search",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Microsoft 2025-يىلى 4-ئاپرېل Bing تا Copilot Search نى رەسمىي ئېلان قىلدى. ئۇ ئادەتتىكى ئىزدەش نەتىجىسى بىلەن مەنبەلىك AI جاۋابىنى بىرلەشتۈرىدۇ ۋە داۋاملىق سوئال قويۇشقا يول قويىدۇ."
+    },
+    {
+      "type": "link",
+      "text": "Microsoft — Copilot ئېلانى (2025-04-04)",
+      "href": "https://blogs.microsoft.com/blog/2025/04/04/your-ai-companion/"
+    },
+    {
+      "type": "heading",
+      "text": "ChatGPT search",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI 2024-يىلى 31-ئۆكتەبىر ChatGPT غا تور ئىزدەش ئىقتىدارىنى قوشتى. ChatGPT زۆرۈر تاپقاندا تورنى ئىزدەپ، جاۋاب بىلەن بىللە مەنبە ئۇلانمىلىرىنى كۆرسىتىدۇ. API دا بولسا Responses API نىڭ web_search قورالى ئارقىلىق ئىشلىتىلىدۇ."
+    },
+    {
+      "type": "link",
+      "text": "OpenAI — ChatGPT search نىڭ ئېلانى",
+      "href": "https://openai.com/index/introducing-chatgpt-search/"
+    },
+    {
+      "type": "heading",
+      "text": "تولۇق سېلىشتۇرما",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ئۆلچەم",
+          "Perplexity",
+          "Google AI Mode",
+          "Copilot Search",
+          "ChatGPT search"
+        ],
+        [
+          "مەنبە كۆرسىتىش",
+          "ھەر جاۋابتا",
+          "جاۋاب ئىچىدە ئۇلانما",
+          "ھەئە",
+          "ھەئە"
+        ],
+        [
+          "ھەقسىز",
+          "ھەئە (چەكلىك)",
+          "ھەئە",
+          "ھەئە",
+          "ھەئە (چەكلىك)"
+        ],
+        [
+          "ھەقلىق پىلان",
+          "Pro $20 / Max $200",
+          "Google AI Pro / Ultra",
+          "ھەقسىز ئىشلىتىلىدۇ",
+          "ChatGPT Go / Plus / Pro"
+        ],
+        [
+          "ئۈستۈنلۈكى",
+          "مەنبە ۋە تەتقىقات",
+          "ئىزدەش كۆلىمى",
+          "Windows / Edge بىلەن بىرلىشىش",
+          "سۆھبەت ۋە agent بىلەن بىرلىشىش"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "تەۋسىيە: مەنبە ۋە تەتقىقات مۇھىم بولسا → Perplexity. كۈندىلىك ئىزدەش → Google. Windows ۋە Edge ئىچىدە → Copilot Search. سۆھبەت ئارىسىدا ئىزدەش → ChatGPT search. قايسىسىنى ئىشلەتسىڭىزمۇ، AI جاۋابى خاتا بولۇشى مۇمكىن — مۇھىم پاكىتنى ئەسلى مەنبەدىن تەكشۈرۈڭ."
+    },
+    {
+      "type": "heading",
+      "text": "داۋاملىق ئوقۇش",
+      "level": 2
+    },
+    {
+      "type": "link",
+      "text": "AI ئويدۇرما جاۋابلىرى",
+      "href": "/articles/ai-hallucinations"
+    }
+  ],
+  "faq": [
+    {
+      "question": "AI ئىزدەش بىلەن ئادەتتىكى ئىزدەشنىڭ پەرقى نېمە؟",
+      "answer": "ئادەتتىكى ئىزدەش ئۇلانما تىزىملىكى قايتۇرىدۇ. AI ئىزدەش نەتىجىلەرنى خۇلاسىلەپ، مەنبىسى بىلەن بىۋاسىتە جاۋاب بېرىدۇ."
+    },
+    {
+      "question": "قايسى AI ئىزدەش قورالىنى تاللاش كېرەك؟",
+      "answer": "مەنبە ۋە تەتقىقات ئۈچۈن Perplexity، كۈندىلىك ئىزدەش ئۈچۈن Google AI Mode، Windows ۋە Edge دا Copilot Search، سۆھبەت ئىچىدە ChatGPT search ماس."
+    },
+    {
+      "question": "AI ئىزدەشنىڭ جاۋابىغا ئىشەنسە بولامدۇ؟",
+      "answer": "ھەمىشە ئەمەس. AI خاتا خۇلاسە چىقىرىشى مۇمكىن. مۇھىم پاكىتنى جاۋابتا كۆرسىتىلگەن ئەسلى مەنبەدىن تەكشۈرۈڭ."
+    }
+  ]
+}

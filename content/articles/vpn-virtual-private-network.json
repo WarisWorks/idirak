@@ -1,0 +1,684 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "// PRIVACY · SECURITY · ENCRYPTION · ANONYMITY"
+    },
+    {
+      "type": "heading",
+      "text": "VPN — Virtual Private Network",
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "ئۇيغۇرچە تولۇق قوللانما — بىخەتەرلىك، privacy ۋە قانداق ئىشلىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN (Virtual Private Network) سىزنىڭ تور ئۇلىنىشىڭىزنى شىفىرلاپ، IP ئادرېسىڭىزنى يوشۇرۇپ، تور بىخەتەرلىكىڭىزنى ئاشۇرىدۇ. بۇ بەتتە VPN نېمە ئىكەنلىكى، قانداق ئىشلەيدىغانلىقى، تۈرلىرى، ئىشلىتىش ئۇسۇلى ۋە بىخەتەرلىك مەسىلىلىرىنى تولۇق چۈشەندۈردۇق."
+    },
+    {
+      "type": "paragraph",
+      "text": "01 — VPN نېمە 02 — قانداق ئىشلەيدۇ 03 — Protocol لار 04 — ئىشلىتىش 05 — پايدىلىرى 06 — تەمىنلىگۈچىلەر 07 — بىخەتەرلىك 08 — تەڭشەش"
+    },
+    {
+      "type": "heading",
+      "text": "vpn-stack",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "data ڭىزنى ھېچكىم ئوقۇيالمايدۇ"
+    },
+    {
+      "type": "paragraph",
+      "text": "سىز بىلەن VPN server ئارىسىدىكى tunnel"
+    },
+    {
+      "type": "paragraph",
+      "text": "IP ئادرېسىڭىز يوشۇرۇن بولىدۇ"
+    },
+    {
+      "type": "paragraph",
+      "text": "تور پائالىيىتىڭىز ئىز قالدۇرمايدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "VPN دېگەن نېمە؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تور بىخەتەرلىكى ۋە privacy نى ساقلايدىغان تېخنىكا"
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN (Virtual Private Network) — ئاممىۋى تور (internet) ئۈستىدە خۇسۇسىي، بىخەتەر ۋە شىفىرلانغان ئۇلىنىش قۇرىدىغان تېخنىكا. VPN سىزنىڭ تور ئۇلىنىشىڭىزنى «تۇنېل» ئارقىلىق VPN server غا ئۇلاپ، سىزنىڭ ھەقىقىي IP ئادرېسىڭىزنى يوشۇرۇپ، تور پائالىيىتىڭىزنى شىفىرلايدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئاددىي ئۇلىنىش",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "VPN بىلەن",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "VPN نىڭ ئاساسىي ئالاھىدىلىكلىرى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "ENCRYPTION"
+    },
+    {
+      "type": "heading",
+      "text": "شىفىرلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەممە data ڭىز AES-256 ياكى ChaCha20 (WireGuard) قاتارلىق كۈچلۈك شىفىرلاش بىلەن قوغدىلىدۇ. ISP سىزنىڭ VPN غا ئۇلانغانلىقىڭىزنى كۆرەلەيدۇ، ئەمما تۇنېل ئىچىدىكى مەزمۇننى كۆرەلمەيدۇ. ئەمما VPN تەمىنلىگۈچىنىڭ ئۆزى traffic نى كۆرەلەيدۇ — شۇڭا ئىشەنچلىك تەمىنلىگۈچى تاللاش مۇھىم."
+    },
+    {
+      "type": "paragraph",
+      "text": "IP MASKING"
+    },
+    {
+      "type": "heading",
+      "text": "IP يوشۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەقىقىي IP ئادرېسىڭىز يوشۇرۇلۇپ، VPN server نىڭ IP سى ئىشلىتىلىدۇ. بۇ سىزنىڭ ئورنۇڭىزنى ئانونىم قىلىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "TUNNEL"
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەر قانال",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سىز بىلەن VPN server ئارىسىدا «تۇنېل» قۇرۇلىدۇ. بۇ قاناڻدىن ئۆتكەن ھەممە data شىفىرلىق."
+    },
+    {
+      "type": "paragraph",
+      "text": "NO-LOGS"
+    },
+    {
+      "type": "heading",
+      "text": "ئىز قالدۇرماسلىق",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ياخشى VPN تەمىنلىگۈچىلەر سىزنىڭ تور پائالىيىتىڭىزنىڭ خاتىرىسىنى ساقلىمايدۇ (no-logs policy)."
+    },
+    {
+      "type": "heading",
+      "text": "VPN قانداق ئىشلەيدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "تېخنىكىلىق جەريان ۋە ئىشلەش قائىدىسى"
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN ئىشلەش جەريانى 4 باسقۇچتىن تەركىب تاپىدۇ: 1) VPN client قوزغىلىدۇ، 2) VPN server گە بىخەتەر ئۇلىنىش قۇرۇلىدۇ، 3) data شىفىرلىنىپ تۇنېل ئارقىلىق يوللىنىدۇ، 4) VPN server data نى يېشىپ نىشانغا يەتكۈزىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئىشلەش باسقۇچلىرى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "STEP 1"
+    },
+    {
+      "type": "heading",
+      "text": "VPN قوزغىتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سىز VPN ئەپىنى ئېچىپ، server تاللاپ «ئۇلاش» نى بېسىسىز. Client VPN server گە ئۇلىنىش تەلىپى يوللايدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "STEP 2"
+    },
+    {
+      "type": "heading",
+      "text": "دەلىللەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN server سىزنىڭ ھوقۇقىڭىزنى تەكشۈرىدۇ (username، password، certificate ئارقىلىق). دەلىللەنگەندىن كېيىن تۇنېل قۇرۇلىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "STEP 3"
+    },
+    {
+      "type": "heading",
+      "text": "شىفىرلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "سىزنىڭ ھەممە تور traffic ىڭىز AES-256 ياكى ChaCha20 قاتارلىق ئالگورىزىم بىلەن شىفىرلىنىپ، تۇنېل ئارقىلىق يوللىنىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "STEP 4"
+    },
+    {
+      "type": "heading",
+      "text": "يوللاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN server data نى يېشىپ، ئاددىي internet ئۇلىنىشى ئارقىلىق نىشان بېتىگە يوللايدۇ. جاۋاب يەنە تۇنېل ئارقىلىق قايتىپ كېلىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "Data Flow دىياگرامىسى",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "[ سىز ]\n   │\n   ├─► [ VPN Client ] — شىفىرلاش\n   │\n   └─► [ Encrypted Tunnel ] ═══════════► [ VPN Server ]\n                                                    │\n                                                    ├─► يېشىش\n                                                    │\n                                                    └─► [ Internet ] ──► نىشان بېكەت\n\n // ISP سىزنىڭ traffic ىڭىزنى كۆرەلمەيدۇ — پەقەت VPN server IP سىنى كۆرىدۇ \n // نىشان بېكەت سىزنىڭ ھەقىقىي IP ڭىزنى كۆرەلمەيدۇ — VPN server IP سىنى كۆرىدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "VPN Protocol لار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ھەر خىل protocol نىڭ پەرقى ۋە ئىشلىتىش ئەھۋاللىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN protocol لار VPN نىڭ قانداق ئىشلەيدىغانلىقىنى بەلگىلەيدۇ. ھەر بىر protocol نىڭ تېزلىك، بىخەتەرلىك ۋە ئىشلەتكۈچانلىق جەھەتتە پەرقى بار."
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسىي Protocol لار",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Protocol",
+          "تېزلىك",
+          "بىخەتەرلىك",
+          "تەۋسىيە",
+          "ئىشلىتىش"
+        ],
+        [
+          "WireGuard",
+          "تېز",
+          "يۇقىرى",
+          "ئەڭ ياخشى",
+          "زامانىۋى، ئاددىي، تېز ۋە بىخەتەر. 2026 دە ئەڭ ياخشى تاللاش."
+        ],
+        [
+          "OpenVPN",
+          "ئوتتۇرا",
+          "يۇقىرى",
+          "ياخشى",
+          "ئوچۇق كود، تۇراقلىق، كەڭ قوللىنىلىدۇ. UDP ۋە TCP قوللايدۇ."
+        ],
+        [
+          "IKEv2/IPSec",
+          "تېز",
+          "يۇقىرى",
+          "ياخشى",
+          "كۆچمە ئۈسكۈنىلەردە ياخشى، تېز قايتا ئۇلىنىدۇ."
+        ],
+        [
+          "L2TP/IPSec",
+          "ئاستا",
+          "ئوتتۇرا",
+          "ئەسكىرگەن",
+          "double encapsulation سەۋەبىدىن ئاستا. تەۋسىيە قىلىنمايدۇ."
+        ],
+        [
+          "PPTP",
+          "تېز",
+          "تۆۋەن",
+          "ئىشلەتمەڭ",
+          "بىخەتەرلىك كەمتۈكى بار، 2026 دە ئىشلىتىش تەۋسىيە قىلىنمايدۇ."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Protocol تاللاش تەۋسىيىسى",
+      "level": 3
+    },
+    {
+      "type": "heading",
+      "text": "WireGuard",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "OpenVPN",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "IKEv2/IPSec",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "VPN قانداق ئىشلىتىلىدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "باسقۇچمۇباسقۇچ ئىشلىتىش قوللانمىسى"
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN ئىشلىتىش ئىنتايىن ئاددىي — client ئەپ يۈكلەپ، ھېسابات قۇرۇپ، server تاللاپ ئۇلاشقىلا بولىدۇ. 5-10 مىنۇت ئىچىدە تامام بولىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "ئىشلىتىش باسقۇچلىرى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "1 — تاللاش"
+    },
+    {
+      "type": "heading",
+      "text": "VPN تەمىنلىگۈچى تاللاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىشەنچلىك VPN تەمىنلىگۈچىنى تاللاڭ: NordVPN، ExpressVPN، ProtonVPN، Mullvad قاتارلىقلار. No-logs policy بار بولسۇن."
+    },
+    {
+      "type": "paragraph",
+      "text": "2 — يۈكلەش"
+    },
+    {
+      "type": "heading",
+      "text": "Client يۈكلەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۈسكۈنىڭىزگە ماس client ئەپنى يۈكلەڭ (Windows، Mac، Linux، iOS، Android). رەسمىي تور بېكەتتىن يۈكلەڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "3 — ئۇلاش"
+    },
+    {
+      "type": "heading",
+      "text": "Server غا ئۇلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەپنى ئېچىپ، دۆلەت ياكى شەھەر تاللاڭ (مەسىلەن USA، UK، Japan). «ئۇلاش» نى بېسىپ، بىر نەچچە سېكۇنت كۈتۈڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "4 — تەكشۈرۈش"
+    },
+    {
+      "type": "heading",
+      "text": "ئىشلەشنى تەكشۈرۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "whatismyip.com گە كىرىپ، IP ئادرېسىڭىزنىڭ ئۆزگەرگەنلىكىنى تەكشۈرۈڭ. VPN ئىشلەۋاتقان بولسا، VPN server نىڭ IP سى كۆرۈنىدۇ."
+    },
+    {
+      "type": "heading",
+      "text": "مىسال: OpenVPN ئىشلىتىش (Linux)",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "# OpenVPN client قاچىلاش \n sudo   apt  install openvpn\n\n # VPN تەمىنلىگۈچىدىن .ovpn فايلىنى يۈكلەڭ \n wget  https://example-vpn.com/configs/us-server.ovpn\n\n # VPN غا ئۇلاش \n sudo   openvpn  --config us-server.ovpn\n\n # ئارقا سۇپىدا قوزغىتىش \n sudo   openvpn  --config us-server.ovpn --daemon\n\n # IP ئادرېسنى تەكشۈرۈش \n curl  ifconfig.me\n # Output: 203.0.113.45 (VPN server IP سى) \n\n # VPN نى توختىتىش \n sudo   killall  openvpn"
+    },
+    {
+      "type": "heading",
+      "text": "VPN نىڭ پايدىلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN نېمىلەرنى قىلىپ بېرەلەيدۇ"
+    },
+    {
+      "type": "heading",
+      "text": "ئاساسىي پايدىلار",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "PRIVACY"
+    },
+    {
+      "type": "heading",
+      "text": "شەخسىيەت ساقلاش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ISP، ھۆكۈمەت ۋە ئۈچىنچى تەرەپلەر سىزنىڭ تور پائالىيىتىڭىزنى كۆرەلمەيدۇ. No-logs VPN تاللىسىڭىز، ھېچكىم ئىز قوغلىيالمايدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "SECURITY"
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەرلىك",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئاممىۋى WiFi (قەھۋەخانا، ئاېروپورت) دا VPN ئىشلىتىش MITM (Man-in-the-Middle) ھۇجۇمىدىن ساقلايدۇ. data شىفىرلىق بولىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "GEO-BYPASS"
+    },
+    {
+      "type": "heading",
+      "text": "جۇغراپىيىلىك چەكلىمىدىن ئۆتۈش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "باشقا دۆلەتنىڭ server ىنى تاللاپ، ئۇ رايوندىكى مەزمۇنلارغا كىرىشكە بولىدۇ (Netflix، BBC iPlayer قاتارلىق)."
+    },
+    {
+      "type": "paragraph",
+      "text": "REMOTE WORK"
+    },
+    {
+      "type": "heading",
+      "text": "يىراقتىن ئىشلەش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "شىركەت تورىغا بىخەتەر ئۇلىنىپ، ئۆيدىن ياكى يولدىن شىركەت resource لىرىنى ئىشلىتەلەيسىز."
+    },
+    {
+      "type": "heading",
+      "text": "ئىشلىتىش ئەھۋاللىرى",
+      "level": 3
+    },
+    {
+      "type": "heading",
+      "text": "ساياھەتتە",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "يىراقتىن ئىش",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "Streaming",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "تېتقىقاتچىلار",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "VPN تەمىنلىگۈچىلەر",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىشەنچلىك VPN خىزمەتلىرى"
+    },
+    {
+      "type": "heading",
+      "text": "تەۋسىيە قىلىنىدىغان VPN لار",
+      "level": 3
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "VPN",
+          "No-logs سىياسىتى",
+          "ئالاھىدىلىكى (رەسمىي بەتتىن)"
+        ],
+        [
+          "Proton VPN",
+          "ھەئە (مۇستەقىل تەكشۈرۈلگەن)",
+          "بەپۇل پىلانى بار، ئەپلىرى ئوچۇق كودلۇق، Switzerland دا"
+        ],
+        [
+          "Mullvad VPN",
+          "ھەئە",
+          "ئايلىق €5 بىرلا باھا؛ ئېلخەت سورىمايدۇ، پەقەت ھېسابات نومۇرى؛ WireGuard"
+        ],
+        [
+          "NordVPN",
+          "ھەئە",
+          "Double VPN (ئىككى server ئارقىلىق ئۆتكۈزۈش)"
+        ],
+        [
+          "ExpressVPN",
+          "ھەئە",
+          "ئۆزى ياسىغان Lightway protocol"
+        ],
+        [
+          "IVPN",
+          "ھەئە",
+          "Multi-hop، WireGuard، privacy غا ئالاھىدە دىققەت"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "server سانى ۋە باھا دائىم ئۆزگىرىدۇ (ئېتىبار باھالارمۇ كۆپ)، شۇڭا بۇ جەدۋەلدىن چىقىرىۋېتىلدى؛ سېتىۋېلىشتىن بۇرۇن رەسمىي بەتنى كۆرۈڭ. Mullvad نىڭ €5 باھاسى 2026-10-24 دە mullvad.net دىن تەكشۈرۈلدى."
+    },
+    {
+      "type": "heading",
+      "text": "VPN تاللاش مېزانلىرى",
+      "level": 3
+    },
+    {
+      "type": "heading",
+      "text": "No-logs Policy",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "جۇغراپىيە",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "تېخنىكىلىق ئىقتىدار",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەرلىك مەسىلىلىرى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN نىڭ چەكلىمىلىرى ۋە خەتەرلىكلىرى"
+    },
+    {
+      "type": "paragraph",
+      "text": "مۇھىم: VPN سىزنى تامامەن ئانونىم قىلمايدۇ. بەزى خەتەرلىكلەر ھالا بار. بىخەتەرلىككە كۆڭۈل بۆلۈش ئىنتايىن مۇھىم."
+    },
+    {
+      "type": "heading",
+      "text": "ئاددىي خاتالىقلار",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "DNS LEAK"
+    },
+    {
+      "type": "heading",
+      "text": "DNS ئېقىپ كېتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN قوزغالغان بولسىمۇ، DNS تەلەپلىرى ISP ئارقىلىق ماڭسا، سىز زىيارەت قىلغان بېكەتلەر ISP گە كۆرۈنىدۇ. ھەل: VPN نىڭ DNS ىنى ئىشلىتىڭ، dnsleaktest.com دا تەكشۈرۈڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "WEBRTC LEAK"
+    },
+    {
+      "type": "heading",
+      "text": "WebRTC ئېقىپ كېتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "browser WebRTC ئارقىلىق ھەقىقىي IP ئادرېسنى ئاشكارىلىشى مۇمكىن. ھەل: browser extension ئىشلىتىپ WebRTC نى چەكلەڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "MALICIOUS VPN"
+    },
+    {
+      "type": "heading",
+      "text": "يامان VPN",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "بەپۇل VPN لار data ڭىزنى ساتسا، خاتىرىلىسە ياكى malware يۇقتۇرسا ناھايىتى خەتەرلىك. ھەل: پۇلچىقىپ ئىشەنچلىك VPN ئېلىڭ."
+    },
+    {
+      "type": "paragraph",
+      "text": "FINGERPRINTING"
+    },
+    {
+      "type": "heading",
+      "text": "Browser Fingerprinting",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "VPN IP ڭىزنى يوشۇرسىمۇ، browser fingerprinting (fonts، plugins، screen size) ئارقىلىق ئىز قوغلاش مۇمكىن. ھەل: Brave ياكى Tor Browser ئىشلىتىڭ."
+    },
+    {
+      "type": "heading",
+      "text": "بىخەتەرلىك تەكشۈرۈش تىزىملىكى",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "✓  DNS Leak تەكشۈرۈش \n  → dnsleaktest.com غا كىرىڭ\n  → «Standard Test» ياكى «Extended Test» نى بېسىڭ\n  → نەتىجە VPN تەمىنلىگۈچىنىڭ DNS ى بولسۇن (ISP نىڭكى بولمىسۇن)\n\n✓  WebRTC Leak تەكشۈرۈش \n  → browserleaks.com/webrtc غا كىرىڭ\n  → ھەقىقىي IP ئادرېسىڭىز كۆرۈنمەسلىكى كېرەك\n  → browser extension: uBlock Origin (WebRTC Leak Protect)\n\n✓  IP ئادرېس تەكشۈرۈش \n  → whatismyip.com ياكى ifconfig.me\n  → VPN server نىڭ IP سى كۆرۈنسۇن\n\n✓  Kill Switch سىناش \n  → VPN ئۇلىنىشىنى بىۋاستە ئۈزۈڭ\n  → internet ئاپتوماتىك ئۈزۈلسۇن (leak بولمىسۇن)\n\n // ئەگەر بىرەر تەكشۈرۈش مەغلۇپ بولسا، VPN تەڭشىكىڭىزنى ياكى تەمىنلىگۈچىنى ئالماشتۇرۇڭ"
+    },
+    {
+      "type": "heading",
+      "text": "خۇسۇسىي VPN Server قۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "WireGuard ئارقىلىق ئۆز VPN ىڭىزنى قۇرۇڭ"
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەگەر VPN كومپانىيىلىرىگە ئىشەنچ قىلمىسىڭىز، ئۆز VPN server ىڭىزنى قۇرۇشقا بولىدۇ. DigitalOcean، AWS ياكى Vultr دا VPS ئېلىپ، WireGuard قاچىلاڭ."
+    },
+    {
+      "type": "heading",
+      "text": "WireGuard VPN قۇرۇش (Ubuntu 24.04 LTS)",
+      "level": 3
+    },
+    {
+      "type": "code",
+      "text": "# 1. server نى يېڭىلاش ۋە WireGuard قاچىلاش \n sudo   apt  update && sudo apt upgrade -y\n sudo   apt  install wireguard -y\n\n # 2. server ئۈچۈن key جۈپى ھاسىللاش \n wg   genkey  | tee server_private.key | wg pubkey > server_public.key\n chmod  600 server_private.key\n\n # 3. WireGuard تەڭشەك فايلى ياساش \n sudo   nano  /etc/wireguard/wg0.conf\n\n # wg0.conf مەزمۇنى: \n [Interface] \n PrivateKey  =  SERVER_PRIVATE_KEY \n Address  = 10.0.0.1/24\n ListenPort  = 51820\n PostUp  = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE\n PostDown  = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE\n\n [Peer]    # client تەڭشىكى \n PublicKey  =  CLIENT_PUBLIC_KEY \n AllowedIPs  = 10.0.0.2/32\n\n # 4. IP forwarding نى قوزغىتىش \n sudo   sysctl  -w net.ipv4.ip_forward=1\n echo   \"net.ipv4.ip_forward=1\"  | sudo tee -a /etc/sysctl.conf\n\n # 5. WireGuard نى قوزغىتىش \n sudo   wg-quick  up wg0\n sudo   systemctl  enable wg-quick@wg0\n\n # 6. client تەڭشىكى (client.conf) \n [Interface] \n PrivateKey  =  CLIENT_PRIVATE_KEY \n Address  = 10.0.0.2/24\n DNS  = 1.1.1.1\n\n [Peer] \n PublicKey  =  SERVER_PUBLIC_KEY \n Endpoint  =  YOUR_SERVER_IP :51820\n AllowedIPs  = 0.0.0.0/0\n PersistentKeepalive  = 25"
+    },
+    {
+      "type": "heading",
+      "text": "خۇسۇسىي VPN نىڭ ئارتۇقچىلىق-كەمچىلىكى",
+      "level": 3
+    },
+    {
+      "type": "heading",
+      "text": "ئارتۇقچىلىقلار",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "كەمچىلىكلەر",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "مەنبەلەر",
+      "level": 2
+    },
+    {
+      "type": "link",
+      "text": "WireGuard — Protocol & Cryptography",
+      "href": "https://www.wireguard.com/protocol/"
+    },
+    {
+      "type": "link",
+      "text": "Mullvad — Pricing",
+      "href": "https://mullvad.net/en/pricing"
+    },
+    {
+      "type": "link",
+      "text": "Proton VPN — Free VPN",
+      "href": "https://protonvpn.com/free-vpn"
+    }
+  ],
+  "faq": [
+    {
+      "question": "VPN مېنى تولۇق نامسىز قىلامدۇ؟",
+      "answer": "ياق. VPN ISP دىن مەزمۇننى يوشۇرىدۇ ۋە IP نى ئالماشتۇرىدۇ، ئەمما VPN تەمىنلىگۈچى traffic نى كۆرەلەيدۇ، تور بېكەتلەر cookie ۋە ھېسابات ئارقىلىق سىزنى يەنىلا تونۇيالايدۇ."
+    },
+    {
+      "question": "قايسى VPN protocol نى ئىشلىتىش كېرەك؟",
+      "answer": "ئادەتتە WireGuard (تېز، زامانىۋى) ياكى OpenVPN. PPTP ۋە L2TP نى ئىشلەتمەڭ."
+    },
+    {
+      "question": "بەپۇل VPN ئىشلىتىشكە بولامدۇ؟",
+      "answer": "Proton VPN غا ئوخشاش رەسمىي no-logs سىياسىتى ۋە مۇستەقىل تەكشۈرۈشى بار بەپۇل پىلانلار بار؛ نامەلۇم بەپۇل VPN لار سانلىق مەلۇماتىڭىزنى سېتىشى مۇمكىن."
+    }
+  ]
+}
