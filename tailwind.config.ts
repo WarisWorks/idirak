@@ -8,6 +8,10 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./lib/**/*.{js,ts,jsx,tsx,mdx}",
+    // The admin dashboard has its own stylesheet (app/admin/admin.css) and
+    // must not add utilities to the public site's CSS.
+    "!./app/admin/**",
+    "!./lib/admin/**",
   ],
   theme: {
     extend: {

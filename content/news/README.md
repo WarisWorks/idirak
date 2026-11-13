@@ -5,6 +5,18 @@ the file and push to `main`. The index page (`/news`), the post page
 (`/news/<slug>`) and the sitemap pick it up at build time. No other file needs
 to change.
 
+There are two ways to publish, and both produce the same file:
+
+- **Routines / git:** commit the file to `main` as described below.
+- **Admin dashboard:** sign in at `https://www.idirak.com/admin` and use
+  *News → New news post*. The admin commits the file to `main` for you
+  (author: the signed-in GitHub account) and notifies IndexNow when the page
+  is live. Setup and details: `docs/admin-dashboard.md`.
+
+Drafts saved from the admin live in `content/drafts/news/` (same format).
+Nothing reads that folder, so drafts are never built or listed; publishing a
+draft moves it here. Routines should leave `content/drafts/` alone.
+
 Topics: IT only — AI, programming, new AI models, security/hacking news.
 Language: Uyghur (Arabic script). Put technical terms in Latin in parentheses
 where it helps, e.g. `ئاجىزلىق (vulnerability)`.
@@ -94,9 +106,9 @@ malformed.
 - `/news-sitemap.xml` lists posts (and newly dated articles) from the last two
   days for Google News–style crawlers. `robots.txt` points at it next to the
   main sitemap.
-- Pushing a news Markdown file (or article under `public/articles/`) to `main`
-  triggers the **IndexNow** GitHub Action, which notifies Bing and other
-  IndexNow partners. You can also run locally:
+- There is no IndexNow GitHub Action yet (see below). The admin dashboard
+  notifies IndexNow itself once a published page answers 200. After a
+  routine publishes, run locally:
 
   ```bash
   npm run indexnow -- https://www.idirak.com/news/YYYY-MM-DD-slug

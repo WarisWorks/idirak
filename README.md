@@ -13,6 +13,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Publishing content
+
+- News: one Markdown file per post in `content/news/` — see `content/news/README.md`.
+- Articles: an entry in `public/articles/index.json` plus `content/articles/<id>.json` — see `content/articles/README.md`.
+- Admin dashboard at `/admin` writes the same files as git commits, so posts can be written and published from the browser — see `docs/admin-dashboard.md` (one-time GitHub App and Vercel env setup).
+
 ## Weekly Newsletter
 
 The Stay Updated form posts to `POST /api/newsletter/subscribe`. The handler creates or restores a [Resend Contact](https://resend.com/docs/api-reference/contacts/create-contact), adds it to the configured segment, and sends new or returning subscribers a bilingual welcome email.
