@@ -1,5 +1,39 @@
 [
   {
+    "id": "satya-nadella-microsoft",
+    "title": {
+      "uy": "Satya Nadella ۋە Microsoft — Copilot، Azure ۋە OpenAI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Satya Nadella and Microsoft — Copilot, Azure and OpenAI: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Satya Nadella كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ Hyderabad دىن Microsoft نىڭ CEO لىقىغىچە، 2019-يىلىدىكى OpenAI مەبلىغى ۋە 2023-يىلىدىكى Altman ۋەقەسى، 2025–2026-يىللىرىدىكى يېڭى كېلىشىملەر، Anthropic، Copilot ۋە Azure، Microsoft نىڭ ئۆز MAI مودېللىرى، ئاگېنت بىخەتەرلىكى ۋە تەنقىدلەر.",
+      "en": "Who Satya Nadella is and what he wants from AI — from Hyderabad to Microsoft CEO, the 2019 OpenAI bet and the 2023 Altman crisis, the 2025 and 2026 deal rewrites, the Anthropic tie-up, Copilot and Azure growth, Microsoft's own MAI models and humanist superintelligence, and his view of agents as insider risks — plus Recall, layoffs and capex critics, with Microsoft, OpenAI, Reuters, CNBC, TechCrunch and The Verge sources. AI Leaders series, part 6."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cloud",
+    "date": "2026-11-13",
+    "image": "/articles/images/satya-nadella-microsoft-art.webp",
+    "keywords": [
+      "Satya Nadella",
+      "ساتيا نادېللا",
+      "Microsoft",
+      "Copilot",
+      "Azure",
+      "OpenAI",
+      "Anthropic",
+      "MAI",
+      "Mustafa Suleyman",
+      "GitHub",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-11-13"
+  },
+  {
     "id": "elon-musk-xai",
     "title": {
       "uy": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",

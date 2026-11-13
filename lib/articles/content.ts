@@ -23302,6 +23302,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   },
   {
     "type": "link",
+    "text": "Satya Nadella ۋە Microsoft — Copilot، Azure ۋە OpenAI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+    "href": "/articles/satya-nadella-microsoft"
+  },
+  {
+    "type": "link",
     "text": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
     "href": "/articles/elon-musk-xai"
   },
@@ -23655,6 +23660,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   },
   {
     "type": "link",
+    "text": "Satya Nadella ۋە Microsoft — Copilot، Azure ۋە OpenAI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+    "href": "/articles/satya-nadella-microsoft"
+  },
+  {
+    "type": "link",
     "text": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
     "href": "/articles/elon-musk-xai"
   },
@@ -23971,6 +23981,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
   },
   {
     "type": "link",
+    "text": "Satya Nadella ۋە Microsoft — Copilot، Azure ۋە OpenAI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+    "href": "/articles/satya-nadella-microsoft"
+  },
+  {
+    "type": "link",
     "text": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
     "href": "/articles/elon-musk-xai"
   },
@@ -24246,6 +24261,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "type": "link",
       "text": "مەنبە: Wikipedia — Demis Hassabis",
       "href": "https://en.wikipedia.org/wiki/Demis_Hassabis"
+    },
+    {
+      "type": "link",
+      "text": "Satya Nadella ۋە Microsoft — Copilot، Azure ۋە OpenAI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "href": "/articles/satya-nadella-microsoft"
     },
     {
       "type": "link",
@@ -24647,6 +24667,11 @@ export const articleContent: Record<string, ArticleBlock[]> = {
     },
     {
       "type": "link",
+      "text": "Satya Nadella ۋە Microsoft — Copilot، Azure ۋە OpenAI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "href": "/articles/satya-nadella-microsoft"
+    },
+    {
+      "type": "link",
       "text": "Demis Hassabis ۋە Google DeepMind — AlphaGo دىن Nobel مۇكاپاتىغىچە، ئۇ نېمە ئىستەيدۇ؟",
       "href": "/articles/demis-hassabis-deepmind"
     },
@@ -24669,6 +24694,418 @@ export const articleContent: Record<string, ArticleBlock[]> = {
       "type": "link",
       "text": "Grok ۋە xAI — 2026-يىلىدىكى قوللانما",
       "href": "/articles/grok-xai"
+    },
+    {
+      "type": "link",
+      "text": "AI بىخەتەرلىك ۋە Alignment — ئۇيغۇرچە قوللانما",
+      "href": "/articles/ai-safety-alignment"
+    }
+  ],
+  "satya-nadella-microsoft": [
+    {
+      "type": "paragraph",
+      "text": "2014-يىلى ئۇ Microsoft نىڭ ئۈچىنچى CEO سى بولغاندا، نۇرغۇن كىشىلەر بۇ شىركەتنى «كونا Windows شىركىتى» دەپ قارايتتى. 2019-يىلى Microsoft ئۇنىڭ رەھبەرلىكىدە ئەينى ۋاقىتتا تېخى كىچىك تەتقىقات ئورنى بولغان OpenAI غا 1 مىليارد دوللار مەبلەغ سالدى؛ ChatGPT چىققاندىن كېيىن Microsoft سۈنئىي ئىدراك مۇسابىقىسىنىڭ ئالدىنقى سېپىگە ئۆتتى. بۈگۈن Copilot، Azure بۇلۇتى ۋە GitHub ئارقىلىق مىليونلىغان ئادەم ۋە شىركەت ھەر كۈنى ئۇنىڭ سۈنئىي ئىدراك پىلانىنى ئىشلىتىدۇ. بۇ ئادەم — Satya Nadella (ساتيا نادېللا)."
+    },
+    {
+      "type": "heading",
+      "text": "Satya Nadella ۋە Microsoft — Copilot، Azure ۋە OpenAI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "بۇ ماقالە «AI رەھبەرلىرى» يۈرۈشلۈك ماقالىلىرىنىڭ ئالتىنچىسى (ئالدىنقىلىرى Jensen Huang، Sam Altman، Dario Amodei، Demis Hassabis ۋە Elon Musk ھەققىدە ئىدى). ھەر بىر ماقالىدە بىر رەھبەرنىڭ كىملىكى، ھايات يولى، مەقسىتى ۋە سۈنئىي ئىدراكنى قەيەرگە ئېلىپ بارماقچى ئىكەنلىكىنى ئاددىي ئۇيغۇرچە چۈشەندۈرىمىز. Nadella باشقا رەھبەرلەردىن پەرقلىق: ئۇ سۈنئىي ئىدراك تەتقىقات ئورنى قۇرمىغان، بەلكى 50 يىللىق چوڭ بىر شىركەتنى سۈنئىي ئىدراك دەۋرىگە ماسلاشتۇرۇۋاتىدۇ. ئۇچۇرلار Microsoft نىڭ رەسمىي بلوگى ۋە مالىيە دوكلاتلىرى، OpenAI، Microsoft AI، Reuters، CNBC، TechCrunch، The Verge ۋە Wikipedia قاتارلىق مەنبەلەرگە تايىنىدۇ؛ 2026-يىلى نويابىر ئوتتۇرىسىدىكى ھالەت."
+    },
+    {
+      "type": "image",
+      "src": "/articles/images/satya-nadella-microsoft-art.webp",
+      "alt": "ئابستراكت گرافىك: ئوتتۇرىدا نۇر چاچقان تۆت رەڭلىك كۆزنەك شەكلى، سول تەرەپتە بۇلۇت بەلگىسى ۋە سانلىق مەلۇمات مەركىزىدىكى مۇلازىمېتىرلار، ئوڭ تەرەپتە نوتبۇك كومپيۇتېر ۋە سۆھبەت بەلگىسى، ئاستىدا ئۆزئارا ئۇلانغان تور تۈگۈنلىرى؛ ھېچقانداق ئادەم سۈرىتى يوق، كۆك رەڭلىك تېخنىكا ئۇسلۇبى"
+    },
+    {
+      "type": "heading",
+      "text": "قىسقىچە تونۇشتۇرۇش",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "تۈر",
+          "ئۇچۇر"
+        ],
+        [
+          "ئىسمى",
+          "Satya Narayana Nadella (ساتيا نادېللا)"
+        ],
+        [
+          "تۇغۇلغان",
+          "1967-يىلى 19-ئاۋغۇست، Hyderabad، ھىندىستان؛ ھازىر ئامېرىكا پۇقراسى"
+        ],
+        [
+          "مائارىپ",
+          "Manipal Institute of Technology — ئېلېكتر ئىنژېنېرلىقى (1988)؛ University of Wisconsin–Milwaukee — كومپيۇتېر ئىلمى ماگىستىرى (1990)؛ University of Chicago — MBA (1997)"
+        ],
+        [
+          "ۋەزىپىسى",
+          "2014-يىلى 4-فېۋرالدىن بېرى Microsoft نىڭ CEO سى؛ 2021-يىلىدىن بېرى مۇدىرىيەت رەئىسى"
+        ],
+        [
+          "سۈنئىي ئىدراك بىلەن مۇناسىۋەتلىك قەدەملەر",
+          "OpenAI غا مەبلەغ (2019-يىلىدىن باشلاپ)؛ Microsoft AI بۆلۈمى (2024)؛ Anthropic غا مەبلەغ (2025)؛ Microsoft نىڭ ئۆز MAI مودېللىرى (2026)"
+        ],
+        [
+          "مەھسۇلاتلار",
+          "Copilot، Azure ۋە Foundry، GitHub Copilot، Agent 365، Maia سۈنئىي ئىدراك ئۆزەكلىرى"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "ياشلىق ۋە Microsoft تىكى دەسلەپكى يىللار",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Satya Nadella 1967-يىلى 19-ئاۋغۇست ھىندىستاننىڭ Hyderabad شەھىرىدە تۇغۇلغان. دادىسى ھىندىستان ھۆكۈمىتىنىڭ ئەمەلدارى، ئانىسى سانسكرىت تىلى ئوقۇتقۇچىسى ئىدى. ئۇ 1988-يىلى Manipal Institute of Technology نى ئېلېكتر ئىنژېنېرلىقى كەسپى بويىچە پۈتتۈرۈپ، ئامېرىكىغا ئوقۇشقا بارغان ۋە 1990-يىلى University of Wisconsin–Milwaukee دا كومپيۇتېر ئىلمى ماگىستىرلىقىنى ئالغان. كېيىن ئۇ ئىشلەۋاتقان ۋاقتىدا University of Chicago دا MBA ئوقۇغان (1997)."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۇ دەسلەپتە Sun Microsystems دا ئىشلەپ، 1992-يىلى Microsoft قا كىرگەن. Microsoft تا ئۇ ئۇزۇن يىل بۇلۇت ھېسابلاش ۋە كارخانا مەھسۇلاتلىرى بىلەن شۇغۇللانغان. 2011-يىلى ئۇ Microsoft نىڭ 19 مىليارد دوللارلىق Server and Tools بۆلۈمىنىڭ رەئىسى بولۇپ، شىركەتنىڭ ساندان، Windows Server ۋە ئىجادىيەت قوراللىرىنى Azure بۇلۇتىغا يۆتكەشكە رەھبەرلىك قىلغان. شۇ مەزگىلدە بۇلۇت مۇلازىمىتى كىرىمى 16.6 مىليارد دوللاردىن 20.3 مىليارد دوللارغا (2013-يىلى ئىيۇن) ئۆسكەن."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۇنىڭ ئائىلىسىدىكى بىر ئىش ئۇنىڭ رەھبەرلىك ئۇسلۇبىغا تەسىر قىلغان: ئوغلى Zain تۇغما مېڭە پالەچلىكى (cerebral palsy) بىلەن تۇغۇلغان، 2022-يىلى فېۋرالدا 26 يېشىدا ۋاپات بولغان. Nadella نىڭ ئېيتىشىچە، ئالاھىدە ئېھتىياجلىق بالىنىڭ دادىسى بولۇش ئۇنىڭ ھاياتىدىكى بۇرۇلۇش نۇقتىسى بولغان ۋە ئۇنىڭغا باشقىلارنىڭ ئەھۋالىنى چۈشىنىشنى (empathy) ئۆگەتكەن."
+    },
+    {
+      "type": "heading",
+      "text": "2014: CEO بولۇش ۋە مەدەنىيەتنى ئۆزگەرتىش",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2014-يىلى 4-فېۋرال Nadella، Bill Gates ۋە Steve Ballmer دىن كېيىن Microsoft نىڭ ئۈچىنچى CEO سى بولۇپ تەيىنلەندى. ئۇ شىركەتنىڭ مەقسىتىنى «يەر شارىدىكى ھەر بىر ئادەم ۋە ھەر بىر تەشكىلاتنى تېخىمۇ كۆپ ئىشنى ئەمەلگە ئاشۇرالايدىغان قىلىش» دەپ قايتا يازدى. ئۇ «ئۆسۈش تەپەككۇرى» (growth mindset) نى تەشەببۇس قىلدى؛ ئۇنىڭ سۆزى بىلەن ئېيتقاندا، «ھەممىنى بىلىدىغان ئەمەس، ھەممىنى ئۆگىنىدىغان» (learn-it-all, not a know-it-all) بولۇش كېرەك."
+    },
+    {
+      "type": "paragraph",
+      "text": "Nadella دەۋرىدە Microsoft رىقابەتچىلىرى بىلەنمۇ ھەمكارلىشىشقا باشلىدى: ئۇزۇن يىل Linux قا قارشى تۇرغان شىركەت «Microsoft ❤️ Linux» دەپ جاكارلاپ، 2016-يىلى Linux Foundation غا ئەزا بولدى. ئۇ Minecraft نى ياسىغان Mojang نى (2014، 2.5 مىليارد دوللار)، LinkedIn نى (2016، 26.2 مىليارد دوللار) ۋە GitHub نى (2018، 7.5 مىليارد دوللار) سېتىۋالدى. Wikipedia دىكى ئۇچۇرغا كۆرە، 2023-يىلى نويابىرغىچە Microsoft نىڭ پاي باھاسى ئۇ CEO بولغاندىن بۇيان تەخمىنەن 10 ھەسسە ئۆسكەن. 2017-يىلى ئۇ ئۆز ھاياتى ۋە Microsoft نىڭ ئۆزگىرىشى ھەققىدە «Hit Refresh» ناملىق كىتاب يازغان."
+    },
+    {
+      "type": "heading",
+      "text": "OpenAI بىلەن ھەمكارلىق: 2019–2023",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2019-يىلى 22-ئىيۇل Microsoft، OpenAI غا 1 مىليارد دوللار مەبلەغ سېلىپ، ئۇنىڭ بىردىنبىر بۇلۇت مۇلازىمىتى تەمىنلىگۈچىسى بولدى؛ ئىككى تەرەپ Azure ئىچىدە سۈنئىي ئىدراك ئۈچۈن سۇپېر كومپيۇتېر قۇرۇشقا كېلىشتى. OpenAI نىڭ ئۆز بېتىدە يېزىلىشىچە، بۇ مەبلەغنىڭ مەقسىتى AGI (ئادەم دەرىجىسىدىكى ئومۇمىي سۈنئىي ئىدراك) نى قۇرۇشنى قوللاش ئىدى. 2022-يىلى نويابىردا ChatGPT چىققاندىن كېيىن، 2023-يىلى يانۋاردا Microsoft كۆپ يىللىق، مىليارد دوللارلاپ مەبلەغ سېلىشنى ئېلان قىلدى. TechCrunch نىڭ خەۋىرىچە، Microsoft نىڭ OpenAI غا سالغان ئومۇمىي مەبلىغى 13 مىليارد دوللاردىن ئاشىدۇ. شۇنىڭدىن كېيىن OpenAI نىڭ مودېللىرى Bing، Office ۋە GitHub قا كىرىپ، Copilot نىڭ ئاساسى بولدى."
+    },
+    {
+      "type": "paragraph",
+      "text": "2023-يىلى 17-نويابىر OpenAI نىڭ مۇدىرىيىتى Sam Altman نى تۇيۇقسىز ۋەزىپىسىدىن ئېلىپ تاشلىدى؛ Microsoft بۇنىڭدىن ناھايىتى ئاز ئالدىن خەۋەر تاپقان ۋە پاي باھاسى چۈشكەن. 20-نويابىر Microsoft، Altman، Greg Brockman ۋە OpenAI نىڭ بىر قىسىم تەتقىقاتچىلىرىنى ئۆزىنىڭ يېڭى سۈنئىي ئىدراك تەتقىقات گۇرۇپپىسىغا ئالىدىغانلىقىنى ئېلان قىلدى. 22-نويابىر Altman قايتىدىن CEO بولدى؛ Wikipedia دىكى ئۇچۇرغا كۆرە بۇ سۆھبەتلەردە Nadella ۋاسىتىچىلىك قىلغان. بۇ ۋەقە Microsoft قا بىر ساۋاق بەردى: پەقەت بىر شىركەتكە تايىنىش خەتەرلىك."
+    },
+    {
+      "type": "heading",
+      "text": "ھەمكاردىن «ھەم ھەمكار، ھەم رىقابەتچى» گە: 2024–2026",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2024-يىلى 19-مارت Nadella، DeepMind ۋە Inflection نىڭ قۇرغۇچىلىرىدىن بىرى Mustafa Suleyman نى Microsoft قا ئېلىپ، Microsoft AI ناملىق يېڭى بۆلۈم قۇرغانلىقىنى ئېلان قىلدى. ئۇ خىزمەتچىلەرگە يازغان خېتىدە «بىزنىڭ ساھەمىزدە ئىلگىرىكى نەتىجىگە تايىنىپ ياشاشقا بولمايدۇ» (there is no franchise value in our industry) دەپ يازدى."
+    },
+    {
+      "type": "paragraph",
+      "text": "2025-يىلى 28-ئۆكتەبىر Microsoft بىلەن OpenAI يېڭى كېلىشىم ئىمزالىدى. OpenAI تىجارەت قىسمىنى «ئاممىغا مەنپەئەتلىك شىركەت» (OpenAI Group PBC) قا ئۆزگەرتتى؛ Microsoft نىڭ ئۇنىڭدىكى پايى تەخمىنەن 27 پىرسەنت، قىممىتى تەخمىنەن 135 مىليارد دوللار بولدى. OpenAI بىر كۈنى «AGI غا يەتتۇق» دەپ جاكارلىسا، بۇنى مۇستەقىل مۇتەخەسسىسلەر ئۆمىكى تەكشۈرىدىغان بولدى. Microsoft نىڭ OpenAI مودېللىرىنى ئىشلىتىش ھوقۇقى 2032-يىلىغىچە ئۇزارتىلدى؛ OpenAI يەنە 250 مىليارد دوللارلىق Azure مۇلازىمىتى سېتىۋېلىشقا ۋەدە بەردى؛ Microsoft بولسا AGI نى ئۆزى مۇستەقىل تەتقىق قىلىش ھوقۇقىغا ئېرىشتى."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئۈچ ھەپتىدىن كېيىن، 2025-يىلى 18-نويابىر Microsoft، NVIDIA ۋە Anthropic ھەمكارلىق ئېلان قىلدى: Microsoft، Anthropic غا 5 مىليارد دوللارغىچە، NVIDIA بولسا 10 مىليارد دوللارغىچە مەبلەغ سالىدىغان بولدى؛ Anthropic بولسا 30 مىليارد دوللارلىق Azure ھېسابلاش ئىقتىدارى سېتىۋېلىشقا ۋەدە بەردى. شۇنىڭ بىلەن Claude مودېللىرى Microsoft Foundry ۋە Copilot مەھسۇلاتلىرىدا ئىشلىتىلىدىغان بولدى."
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 27-ئاپرېل كېلىشىم يەنە ئۆزگەرتىلدى. Microsoft نىڭ OpenAI تېخنىكىسىنى ئىشلىتىش ئىجازىتى 2032-يىلىغىچە داۋاملىشىدۇ، ئەمما ئەمدى «ئالاھىدە» (exclusive) ئەمەس؛ OpenAI مەھسۇلاتلىرىنى Amazon ۋە Google قاتارلىق باشقا بۇلۇتلاردىمۇ ساتالايدۇ، Azure بولسا ئاساسلىق ھەمكار بولۇپ قالىدۇ. Microsoft ئەمدى OpenAI غا كىرىم ئۈلۈشى تۆلىمەيدۇ؛ OpenAI بولسا 2030-يىلىغىچە Microsoft قا ئوخشاش نىسبەتتە، ئەمما ئومۇمىي چېكى بار كىرىم ئۈلۈشى تۆلەيدۇ. CNBC نىڭ خەۋىرىچە، «AGI غا يېتىش» شەرتى ئەمدى بۇ پۇل تۆلەشكە تەسىر قىلمايدۇ. TechCrunch نىڭ خەۋىرىچە، 2026-يىلى سېنتەبىر ئاخىرلاشقان پەسىلدە Microsoft، OpenAI بىلەن بولغان سودىلاردىن 10 مىليارد دوللار كىرىم قىلغان (ئومۇمىي كىرىمىنىڭ تەخمىنەن 11 پىرسەنتى)، ئەمما ئۇنىڭ OpenAI دىكى پايى تەخمىنەن 24 پىرسەنتكە چۈشكەن."
+    },
+    {
+      "type": "heading",
+      "text": "Copilot، Azure ۋە ئاگېنتلار: 2026-يىلىدىكى ئەھۋال",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Microsoft نىڭ 2026-يىلى 28-ئۆكتەبىر ئېلان قىلغان دوكلاتىغا كۆرە، 30-سېنتەبىر ئاخىرلاشقان پەسىلدە (2027-مالىيە يىلىنىڭ بىرىنچى پەسلى) شىركەتنىڭ كىرىمى 92.3 مىليارد دوللار بولۇپ، 19 پىرسەنت ئاشقان. Microsoft Cloud كىرىمى 63.9 مىليارد دوللار (30 پىرسەنت ئۆسۈش)؛ Azure كىرىمى 48 پىرسەنت ئۆسۈپ، 33.17 مىليارد دوللارغا يەتكەن — CNBC نىڭ خەۋىرىچە، Microsoft تۇنجى قېتىم Azure كىرىمىنى دوللار بىلەن ئاشكارىلىغان. سانلىق مەلۇمات مەركىزى، GPU ۋە باشقا ئۈسكۈنىلەرگە بولغان چىقىم (capex) بىر پەسىلدە 45.2 مىليارد دوللار بولغان؛ مالىيە باشلىقى Amy Hood نىڭ ئېيتىشىچە، كېيىنكى پەسىلدە 50 مىليارد دوللاردىن ئاشىدۇ، پۈتۈن كالېندار يىلى ئۈچۈن تەخمىنەن 170 مىليارد دوللار بولىدۇ. ئۇ «ئېھتىياج يەنىلا تەمىناتتىن كۆپ» دېگەن."
+    },
+    {
+      "type": "paragraph",
+      "text": "Nadella شۇ يىغىندا Copilot نى «ئىش ئۈچۈن يېڭى مەشغۇلات سىستېمىسى» (the new OS for work) دەپ ئاتىدى. Copilot نىڭ شۇ پەسىلدىكى ئەڭ چوڭ يېڭىلىنىشىدا Chat، Cowork، Autopilot ۋە Code بىر ئەپكە بىرلەشتۈرۈلدى. ئۇنىڭ ئېيتىشىچە، Copilot نىڭ كۈندىلىك ئىشلەتكۈچىلىرى بىر پەسىلدە تەخمىنەن 50 پىرسەنت، بىر يىلدا 5 ھەسسىدىن ئارتۇق كۆپەيگەن؛ Volkswagen، Copilot نى 330 مىڭدىن ئارتۇق خىزمەتچىسىگە بېرىدىغانلىقىنى ئېلان قىلغان. GitHub تا بولسا سۈنئىي ئىدراك ئاگېنتلىرى ئاچقان PR (كود ئۆزگەرتىش تەلىپى) لار ئالتە ئايدا 6 ھەسسە ئاشقان؛ ھازىر پۈتۈن سۇپىدىكى PR لارنىڭ ئۈچتىن بىرىدىن كۆپرەكىنى ئاگېنتلار ئاچىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Microsoft پەقەت NVIDIA ۋە AMD نىڭ ئۆزەكلىرىگىلا تايانمايدۇ. Nadella نىڭ ئېيتىشىچە، شىركەتنىڭ ئۆزى لايىھەلىگەن Maia 200 سۈنئىي ئىدراك ئۆزىكى Teams ۋە Copilot تا ھەر ۋاتلىق توكقا 1.7 ھەسسىگىچە كۆپ token ھاسىل قىلىدۇ؛ كېيىنكى ئەۋلاد Maia 300 تەييارلىنىۋاتىدۇ. شۇ بىر پەسىلنىڭ ئۆزىدىلا Microsoft بەش قىتئەدە 24 يېڭى سانلىق مەلۇمات مەركىزى قوشقان."
+    },
+    {
+      "type": "heading",
+      "text": "Microsoft نىڭ ئۆز مودېللىرى ۋە «ئىنسانپەرۋەر دەرىجىدىن تاشقىرى سۈنئىي ئىدراك»",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI بىلەن كېلىشىم يېڭىلانغاندىن كېيىن Microsoft ئۆز مودېللىرىنى ياساشنى تېزلەتتى. 2025-يىلى 6-نويابىر Mustafa Suleyman، MAI Superintelligence Team ناملىق گۇرۇپپا قۇرغانلىقىنى ئېلان قىلدى. ئۇ بۇ نىشاننى «ئىنسانپەرۋەر دەرىجىدىن تاشقىرى سۈنئىي ئىدراك» (Humanist Superintelligence) دەپ ئاتايدۇ: چەكسىز ئەركىن ئىش قىلىدىغان سىستېما ئەمەس، بەلكى مەلۇم ساھەلەرگە (مەسىلەن، تېبابەتتىكى دىئاگنوز) مەركەزلەشكەن، ئىنسانلارنىڭ كونترولىدا تۇرىدىغان سۈنئىي ئىدراك. ئۇ «ئىنسانلار سۈنئىي ئىدراكتىن مۇھىم» دەپ يازغان."
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى 17-مارت Microsoft تىجارەت ۋە شەخسىي Copilot گۇرۇپپىلىرىنى Jacob Andreou رەھبەرلىكىدە بىرلەشتۈردى؛ Reuters نىڭ خەۋىرىچە، بۇ Suleyman نىڭ پۈتۈن كۈچىنى مودېل ياساش ۋە دەرىجىدىن تاشقىرى سۈنئىي ئىدراك تەتقىقاتىغا قارىتىشى ئۈچۈن قىلىنغان. 2026-يىلى 2-ئىيۇن Microsoft AI يەتتە يېڭى MAI مودېلىنى ئېلان قىلدى، جۈملىدىن MAI-Thinking-1 (ئويلىنىش مودېلى)، MAI-Code-1-Flash (كود يېزىش)، MAI-Image-2.5 (رەسىم)، MAI-Transcribe-1.5 (43 تىلدا ئاۋازنى تېكىستكە ئايلاندۇرۇش) ۋە MAI-Voice-2 (ئاۋاز ھاسىل قىلىش). شىركەت بۇ مودېللارنى باشقا تەتقىقات ئورۇنلىرىنىڭ مودېللىرىدىن تاسقىماي (distillation قىلماي)، نۆلدىن تەربىيەلىگەنلىكىنى ئېيتىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى ئۆكتەبىردە Nadella، MAI-Base-2 ناملىق ئاساس مودېلنىڭ ئالدىن تەربىيەلىنىشى تاماملانغانلىقىنى، ئۇنىڭ سىناقتىن ئۆتكۈزۈلگەن باشقا ئوچۇق مەنبەلىك LLM لاردىن ئېشىپ كەتكەنلىكىنى ئېيتتى. ئۇ نىشاننى مۇنداق چۈشەندۈردى: ئەڭ ئالدىنقى مودېللار چىققاندىن كېيىن 3–6 ئاي ئىچىدە ئۇلارغا يېقىن ئىقتىدارنى، تەربىيەلەش تەننەرخىنىڭ بىر قىسمىغىلا ياساپ چىقىش."
+    },
+    {
+      "type": "heading",
+      "text": "ئۇ نېمە ئىستەيدۇ؟",
+      "level": 2
+    },
+    {
+      "type": "heading",
+      "text": "1. سۈنئىي ئىدراك — ئىنساننىڭ ئورنىنى ئالىدىغان ئەمەس، ياردەمچى",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "2025-يىلى 29-دېكابىر Nadella ئۆزىنىڭ «sn scratchpad» ناملىق يېڭى بلوگىدا مۇنداق يازدى: سۈنئىي ئىدراكنى ھەمىشە «ئىنسان ئىقتىدارىنى ئاشۇرىدىغان تىرەك» (scaffolding) دەپ قاراش كېرەك، «ئىنساننىڭ ئورنىنى ئالىدىغان نەرسە» دەپ ئەمەس. ئۇنىڭچە مۇھىمى مودېلنىڭ كۈچى ئەمەس، كىشىلەرنىڭ ئۇنى ئۆز مەقسىتى ئۈچۈن قانداق ئىشلىتىشى. ئۇ يەنە «slop (سۈپەتسىز سۈنئىي ئىدراك مەزمۇنى) ياكى ئۇستىلىق» دېگەن تالاش-تارتىشتىن ھالقىپ كېتىش كېرەكلىكىنى ئېيتتى."
+    },
+    {
+      "type": "heading",
+      "text": "2. ھەر بىر ئادەم ۋە ھەر بىر شىركەتكە ئاگېنت",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "2025-يىلى ئىيۇلدا خىزمەتچىلەرگە يازغان خېتىدە Nadella، Microsoft نى «يۇمشاق دېتال زاۋۇتى» دىن «ھەر بىر ئادەمنى ئۆزىگە كېرەكلىك نەرسىنى ئۆزى ياسىيالايدىغان قىلىدىغان ئەقىل ماتورى» غا ئايلاندۇرماقچى ئىكەنلىكىنى يازدى. ئۇ: «8 مىليارد ئادەمنىڭ ھەممىسى بارماق ئۇچىدا بىر تەتقىقاتچى، بىر تەھلىلچى ياكى كود يازىدىغان ئاگېنتنى چاقىرالىسا قانداق بولار؟» دەپ سورىغان. Copilot نى «ئىش ئۈچۈن مەشغۇلات سىستېمىسى» قىلىش — مۇشۇ ئوينىڭ مەھسۇلاتى."
+    },
+    {
+      "type": "heading",
+      "text": "3. بىر مودېلغا باغلىنىپ قالماسلىق",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Nadella نىڭ ئىستراتېگىيەسى — بىر نەچچە مودېلنى بىرلا ۋاقىتتا ئىشلىتىش: OpenAI، Anthropic، ئوچۇق مەنبەلىك LLM لار ۋە Microsoft نىڭ ئۆز MAI مودېللىرى. ئۇنىڭ ئېيتىشىچە، Copilot تىكى سوئاللارنىڭ 90 پىرسەنتى «Auto» ھالىتىدە ئىشلەيدۇ، يەنى سىستېما ھەر بىر ۋەزىپىنى سۈپەت، تېزلىك ۋە تەننەرخكە قاراپ ئەڭ مۇۋاپىق مودېلغا ئەۋەتىدۇ. ئۇنىڭ بلوگىدىكى سۆزى بىلەن ئېيتقاندا، كەلگۈسى «مودېللاردىن سىستېمىلارغا» ئۆتىدۇ — بىر نەچچە مودېل ۋە ئاگېنتنى ئەستە ساقلاش، ھوقۇق باشقۇرۇش ۋە بىخەتەر قورال ئىشلىتىش بىلەن بىرلەشتۈرىدىغان سىستېمىلار."
+    },
+    {
+      "type": "heading",
+      "text": "4. بىخەتەرلىك: ھەر بىر ئاگېنتقا «ئىچكى خەتەر» دەپ قاراش",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-يىلى نويابىر بېشىدا گېرمانىيەنىڭ WirtschaftsWoche ژۇرنىلىغا بەرگەن سۆھبىتىدە (Microsoft نىڭ ئۆز بېتىدىمۇ ئېلان قىلىنغان) Nadella مۇنداق دېدى: سىستېمىلارنىڭ ئىقتىدارى ناھايىتى تېز ئۆسۈۋاتىدۇ، ئەمما ئۇلارنىڭ ئىچكى ئىشلەش ئۇسۇلىنى چۈشىنىشىمىز ھەمىشە شۇنداق تېز ئەمەس؛ شۇڭا Microsoft ھەر بىر ئاگېنتقا ئالدى بىلەن «ئىچكى خەتەر» (insider risk) دەپ قارايدۇ، ھەر بىر ئاگېنتنىڭ ئۆز كىملىكى بولىدۇ، ھەر بىر ھەرىكىتى خاتىرىلىنىدۇ. مالىيە يىغىنىدا ئۇ بۇنى «ئەقىلنى ھوقۇقتىن ئايرىش» دەپ ئاتىدى: كىملىك، ئىجازەت ۋە نازارەت مودېلنىڭ سىرتىدا تۇرىدۇ."
+    },
+    {
+      "type": "paragraph",
+      "text": "يەنە بىر ئىش: يېقىندا گېرمانىيەدىكى بىر يىغىندا ئۇ ئۆتكەن بىر يىلدا ئۆز پىكرىنى ئۆزگەرتكەن بىر ئىشنى ئېيتتى: «مەن ئىلگىرى alignment (سۈنئىي ئىدراكنى ئىنسانلارنىڭ مەقسىتىگە ماسلاشتۇرۇش) ئۆزلۈكىدىن ھەل بولىدۇ دەپ ئويلايتتىم. ئەمدى ئۇنداق ئويلىمايمەن. بۇ بەلكىم تېخىمۇ قىيىن، باشقىچە بىر مەسىلە.» (The Times of India)"
+    },
+    {
+      "type": "heading",
+      "text": "تەنقىد ۋە سوئاللار",
+      "level": 2
+    },
+    {
+      "type": "list-item",
+      "text": "Recall ۋە شەخسىي مەخپىيەتلىك: 2024-يىلى Microsoft، كومپيۇتېر ئېكرانىنى توختىماي رەسىمگە تارتىپ ساقلايدىغان Recall ئىقتىدارىنى ئېلان قىلغاندا، بىخەتەرلىك مۇتەخەسسىسلىرى قاتتىق ئاگاھلاندۇردى. Microsoft ئۇنى كېچىكتۈرۈپ، ئىشلەتكۈچى ئۆزى ئاچىدىغان (opt-in) قىلدى ۋە ساندانىنى شىفىرلىدى."
+    },
+    {
+      "type": "list-item",
+      "text": "خىزمەتتىن بوشىتىش: 2025-يىلى شىركەت رېكورت پايدا ئالغان ۋە سۈنئىي ئىدراككە ئەڭ كۆپ مەبلەغ سالغان بولسىمۇ، 15 مىڭدىن ئارتۇق خىزمەتچىنى بوشاتتى. Nadella بۇنى «مۇۋەپپەقىيەتنىڭ تېپىشمىقى» (the enigma of success) دەپ ئاتاپ، بۇ قارارنىڭ ئۆزىگە ئېغىر كەلگەنلىكىنى يازدى."
+    },
+    {
+      "type": "list-item",
+      "text": "«Microslop»: 2026-يىلى يانۋاردا Nadella كىشىلەرنى سۈنئىي ئىدراك مەزمۇنىنى «slop» دېمەسلىككە چاقىرغاندىن كېيىن، ئىجتىمائىي تاراتقۇلاردا ئەكسىچە «Microslop» دېگەن مەسخىرە سۆز تارقالدى."
+    },
+    {
+      "type": "list-item",
+      "text": "زور چىقىم ۋە OpenAI غا تايىنىش: يىلىغا تەخمىنەن 170 مىليارد دوللارلىق ئۈسكۈنە چىقىمى قايتۇرۇلامدۇ؟ CNBC نىڭ خەۋىرىچە، 2026-يىلى سېنتەبىر ئاخىرلاشقان پەسىلدە شىركەتنىڭ ئەركىن نەق پۇل ئېقىمى (free cash flow) 27 پىرسەنت ئازايغان؛ ئومۇمىي كىرىمنىڭ تەخمىنەن 11 پىرسەنتى يەنىلا OpenAI دىن كېلىدۇ."
+    },
+    {
+      "type": "list-item",
+      "text": "ھەمكار ياكى رىقابەتچى: Microsoft ھەم OpenAI نىڭ چوڭ پايچىكى، ھەم ئۇنىڭ بىلەن ئوخشاش خېرىدارلارنى تالىشىدىغان رىقابەتچىسى. ئۆز MAI مودېللىرى كۈچەيگەنسېرى بۇ مۇناسىۋەتنىڭ قانداق بولىدىغانلىقى ئېنىق ئەمەس."
+    },
+    {
+      "type": "heading",
+      "text": "ئاددىي ئىشلەتكۈچىلەر ئۈچۈن مەنىسى",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "ئەگەر سىز Windows، Word، Excel، Outlook، Teams، LinkedIn ياكى GitHub ئىشلەتسىڭىز، Nadella نىڭ سۈنئىي ئىدراك پىلانىنى ئاللىقاچان ھەر كۈنى كۆرۈۋاتىسىز: Copilot ئۇلارنىڭ ھەممىسىگە كىرگۈزۈلمەكتە. بۇ ئىشنى تېزلىتىدۇ، ئەمما ئىككى ئىشنى ئېسىڭىزدە تۇتۇڭ. بىرىنچى، Copilot قايسى مودېلنى ئىشلەتسۇن، جاۋابى يەنىلا خاتا بولۇشى مۇمكىن؛ مۇھىم ئۇچۇرلارنى ئۆزىڭىز تەكشۈرۈڭ. ئىككىنچى، سۈنئىي ئىدراك ئىقتىدارلىرى ھۆججەت، ئېلخەت ۋە ئېكرانىڭىزدىكى مەزمۇنلارنى كۆرەلەيدۇ؛ Recall ۋەقەسى كۆرسىتىدۇكى، يېڭى ئىقتىدارنى ئىشلىتىشتىن بۇرۇن تەڭشەكلەرنى تەكشۈرۈش ۋە نېمىنى ھەمبەھىرلەۋاتقانلىقىڭىزنى بىلىش كېرەك."
+    },
+    {
+      "type": "heading",
+      "text": "ئۇيغۇر ئوقۇرمەنلەر ئۈچۈن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Nadella نىڭ ھېكايىسىدە ئۇيغۇر قېرىنداشلار ئۈچۈن ئىككى ساۋاق بار. بىرىنچى: ئۇ ئانا يۇرتىدىن ئايرىلىپ، چەت ئەلدە ئوقۇپ، بىر شىركەتتە 22 يىل ئىشلىگەندىن كېيىن ئۇنىڭ رەھبىرى بولدى. ئۇنىڭ «ھەممىنى بىلىدىغان ئەمەس، ھەممىنى ئۆگىنىدىغان بول» دېگەن پىكرى سۈنئىي ئىدراك دەۋرىدە تېخىمۇ مۇھىم: قوراللار ھەر يىلى ئۆزگىرىدۇ، ئەمما ئۆگىنىش ئادىتى ئۆزگەرمەيدۇ. GitHub تەك ئوچۇق سۇپىلاردا كود يېزىش ۋە ئوچۇق تۈرلەرگە قاتنىشىش بۈگۈن بىلىم ۋە تەجرىبە توپلاشنىڭ ياخشى يولى."
+    },
+    {
+      "type": "paragraph",
+      "text": "ئىككىنچى: Microsoft نىڭ MAI-Transcribe-1.5 مودېلى 43 تىلنى قوللايدۇ، ئەمما چوڭ شىركەتلەرنىڭ مودېللىرىنىڭ ئۇيغۇر تىلىغا ئوخشاش مەنبەسى ئاز تىللارنى قانچىلىك ياخشى بىلىشى ئۇ تىلدا تورغا چىققان تېكىست ۋە ئاۋاز ماتېرىيالىنىڭ كۆپ-ئازلىقىغا باغلىق. ئۇيغۇرچە يازما، ماقالە، ئاۋاز ۋە سانلىق مەلۇماتلارنى ئوچۇق ۋە توغرا ئېلان قىلىش — كەلگۈسىدىكى سۈنئىي ئىدراكنىڭ ئۇيغۇرچىنى ياخشى چۈشىنىشىگە قوشىدىغان ھەممىمىزنىڭ ھەسسىسى."
+    },
+    {
+      "type": "heading",
+      "text": "ئېسىڭىزدە بولسۇن",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Satya Nadella — Microsoft نى بۇلۇت ۋە سۈنئىي ئىدراك شىركىتىگە ئايلاندۇرغان رەھبەر. ئۇ 2019-يىلى OpenAI غا بالدۇر مەبلەغ سېلىپ، ChatGPT دەۋرىدە Microsoft نى ئالدىنقى قاتارغا چىقاردى؛ 2024–2026-يىللىرى بولسا بىر شىركەتكە تايىنىشنى ئازايتىپ، Anthropic ۋە ئۆزىنىڭ MAI مودېللىرىغا يۈزلەندى. ئۇنىڭ مەقسىتى: سۈنئىي ئىدراكنى ئىنساننىڭ ئورنىنى ئالىدىغان نەرسە ئەمەس، ئۇنىڭ ئىقتىدارىنى ئاشۇرىدىغان قورال قىلىش؛ ھەر بىر ئادەم ۋە شىركەتكە ئاگېنت بېرىش؛ بىر مودېلغا باغلىنىپ قالماسلىق ۋە ئاگېنتلارنى مودېلنىڭ سىرتىدىن نازارەت قىلىش. سوئال شۇكى، يىلىغا يۈز مىليارد دوللاردىن ئارتۇق چىقىم ۋە بۇ چوڭ ۋەدىلەر ئاددىي ئىشلەتكۈچىلەرگە ھەقىقىي پايدا ئېلىپ كېلەمدۇ؟"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Wikipedia — Satya Nadella",
+      "href": "https://en.wikipedia.org/wiki/Satya_Nadella"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: OpenAI — Microsoft invests in and partners with OpenAI (2019)",
+      "href": "https://openai.com/index/microsoft-invests-in-and-partners-with-openai/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: OpenAI — OpenAI and Microsoft extend partnership (2023)",
+      "href": "https://openai.com/index/openai-and-microsoft-extend-partnership/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Wikipedia — Removal of Sam Altman from OpenAI",
+      "href": "https://en.wikipedia.org/wiki/Removal_of_Sam_Altman_from_OpenAI"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft — Mustafa Suleyman joins Microsoft to lead Copilot (2024)",
+      "href": "https://blogs.microsoft.com/blog/2024/03/19/mustafa-suleyman-deepmind-and-inflection-co-founder-joins-microsoft-to-lead-copilot/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft — The next chapter of the Microsoft–OpenAI partnership (2025)",
+      "href": "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft — Microsoft, NVIDIA and Anthropic announce strategic partnerships",
+      "href": "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft — The next phase of the Microsoft-OpenAI partnership (2026)",
+      "href": "https://blogs.microsoft.com/blog/2026/04/27/the-next-phase-of-the-microsoft-openai-partnership/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: CNBC — OpenAI shakes up partnership with Microsoft, capping revenue share payments",
+      "href": "https://www.cnbc.com/2026/04/27/openai-microsoft-partnership-revenue-cap.html"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: TechCrunch — Microsoft recorded $10 billion in revenue from OpenAI",
+      "href": "https://techcrunch.com/2026/10/28/microsoft-recorded-10-billion-in-revenue-from-openai/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft — Microsoft announces first quarter results (FY27)",
+      "href": "https://news.microsoft.com/source/2026/10/28/microsoft-announces-first-quarter-results-2/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft — FY27 Q1 earnings call transcript",
+      "href": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: CNBC — Microsoft Q1 earnings report 2027",
+      "href": "https://www.cnbc.com/2026/10/28/microsoft-msft-q1-earnings-report-2027.html"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Fortune — Microsoft's cloud growth accelerates, and so too does the spending",
+      "href": "https://fortune.com/2026/10/28/microsofts-cloud-growth-accelerates-and-so-too-does-the-spending/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft AI — Towards Humanist Superintelligence",
+      "href": "https://microsoft.ai/news/towards-humanist-superintelligence/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Reuters — Microsoft rejigs Copilot teams, freeing up AI chief for superintelligence push",
+      "href": "https://www.reuters.com/business/microsoft-unifies-copilot-commercial-consumer-product-teams-unit-rejig-2026-03-17/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft AI — Launching seven new MAI models",
+      "href": "https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: sn scratchpad (Satya Nadella) — Looking Ahead to 2026",
+      "href": "https://snscratchpad.com/posts/looking-ahead-2026/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft — Recommitting to our why, what, and how (2025)",
+      "href": "https://blogs.microsoft.com/blog/2025/07/24/recommitting-to-our-why-what-and-how/"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Microsoft Source EMEA — WirtschaftsWoche interview with Satya Nadella (German)",
+      "href": "https://news.microsoft.com/source/emea/2026/11/keine-sorge-wir-stehen-voll-hinter-unseren-plaenen-fuer-deutschland/?lang=de"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: The Times of India — Nadella on alignment and scaling laws",
+      "href": "https://timesofindia.indiatimes.com/technology/tech-news/microsoft-ceo-satya-nadella-says-that-when-dario-amodei-ilya-sutskever-sam-altman-greg-brockman-and-elon-musk-were-all-i-guess-one-happy-family-they-were-really-/articleshow/135424109.cms"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: The Verge — Microsoft's all-knowing Recall AI feature is being delayed",
+      "href": "https://www.theverge.com/2024/6/13/24178144/microsoft-windows-ai-recall-feature-delay"
+    },
+    {
+      "type": "link",
+      "text": "مەنبە: Fortune — Satya Nadella on the 'enigma of success': 15,000+ layoffs",
+      "href": "https://fortune.com/2025/07/24/satya-nadella-memo-microsoft-layoffs-enigma-of-success-artificial-intelligence/"
+    },
+    {
+      "type": "link",
+      "text": "Elon Musk ۋە xAI — راكېتا، Grok ۋە روبوت: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "href": "/articles/elon-musk-xai"
+    },
+    {
+      "type": "link",
+      "text": "Demis Hassabis ۋە Google DeepMind — AlphaGo دىن Nobel مۇكاپاتىغىچە، ئۇ نېمە ئىستەيدۇ؟",
+      "href": "/articles/demis-hassabis-deepmind"
+    },
+    {
+      "type": "link",
+      "text": "Dario Amodei ۋە Anthropic — AI نىڭ خەتىرىدىن ئاگاھلاندۇرىدىغان ئادەم نېمە ئىستەيدۇ؟",
+      "href": "/articles/dario-amodei-anthropic"
+    },
+    {
+      "type": "link",
+      "text": "Sam Altman ۋە OpenAI — ChatGPT نىڭ ئارقىسىدىكى ئادەم نېمە ئىستەيدۇ؟",
+      "href": "/articles/sam-altman-openai"
+    },
+    {
+      "type": "link",
+      "text": "Jensen Huang ۋە NVIDIA — AI دەۋرىنىڭ ماتورىنى ياسىغان ئادەم نېمە ئىستەيدۇ؟",
+      "href": "/articles/jensen-huang-nvidia"
+    },
+    {
+      "type": "link",
+      "text": "Microsoft Azure — ئۇيغۇرچە قوللانما",
+      "href": "/articles/azure"
+    },
+    {
+      "type": "link",
+      "text": "AI بىلەن پاراڭ ۋە شەخسىي مەخپىيەتلىك — يازغانلىرىڭىز نەگە بارىدۇ؟",
+      "href": "/articles/ai-chat-privacy"
     },
     {
       "type": "link",
