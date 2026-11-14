@@ -29,8 +29,15 @@ can be used side by side.
   `main`. If a routine pushed in between, the change is rebuilt on the new tip
   and retried (only the edited entry in `index.json` / `llms.txt` changes).
   If the same post or article was changed after you opened it, the save is
-  refused so nothing is overwritten.
+  refused so nothing is overwritten. Articles compare both the body/FAQ and
+  that article's metadata entry, including when a draft or browser backup is
+  reopened. Changes to other articles do not block the save. Reload the
+  published article and reapply edits after a conflict; older article drafts
+  without these original snapshots also require this step before publishing.
 - **Cover images** are converted to WebP (max 1600 px wide) in the browser.
+  Draft cover bytes are embedded in the draft JSON and shown in the editor
+  and preview. Publishing writes the public cover in the same commit as the
+  article and removes the draft; deleting a draft removes its cover bytes.
 - **IndexNow:** after publishing, the page checks every ~20 s until the new URL
   answers 200 (Vercel finished deploying), then notifies IndexNow (Bing and
   partners) once. Google does not use IndexNow; use Search Console.
@@ -38,6 +45,10 @@ can be used side by side.
 - **Drafts** are committed to `content/drafts/…`, which the site never reads.
   Note: each draft save is a commit to `main`, so Vercel starts a deployment
   for it too (the public site does not change).
+- **News drafts** may be incomplete, but must still follow the file format:
+  titles and summaries stay on one line without straight double quotes;
+  supplied categories and source URLs must also be valid. Text wraps in the
+  editor automatically, so summaries do not need manual line breaks.
 
 ## Who can sign in
 

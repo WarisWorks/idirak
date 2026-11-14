@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import type { ArticleFaqEntry } from "@/lib/articles/faq";
 import { blocksToText, textToBlocks, validateBlocks, ArticleTextError } from "./article-text";
 import {
@@ -20,6 +21,7 @@ import {
   parseNewsFile,
   serializeNews,
   validateNews,
+  validateNewsStorage,
   type NewsDraft,
 } from "./news-file";
 import { AdminInputError } from "./server-errors";
@@ -35,7 +37,7 @@ import { AdminInputError } from "./server-errors";
  * - public/articles/images/<id>-art.webp     cover images
  * - public/llms.txt                          its articles section
  * - content/drafts/news/<date>-<slug>.md     news drafts (never built)
- * - content/drafts/articles/<id>.json        article drafts (never built)
+ * - content/drafts/articles/<id>.json        article drafts + cover bytes (never built)
  */
 
 export const NEWS_DIR = "content/news";
@@ -59,6 +61,11 @@ export interface SaveResult {
   indexNowUrls?: string[];
   /** Where the draft now lives, for draft saves. */
   draftFile?: string;
+  /** Exact published snapshots for the next edit in the same editor. */
+  baseRaw?: string;
+  baseMeta?: ArticleMeta;
+  /** Draft-only cover bytes, so the editor can keep showing the saved cover. */
+  imageBase64?: string;
 }
 
 // ───────────────────────────── news ─────────────────────────────
@@ -96,6 +103,8 @@ export interface SaveNewsInput {
 }
 
 export async function saveNews(github: Client, input: SaveNewsInput): Promise<SaveResult> {
+  const storageProblems = validateNewsStorage(input.post);
+  if (storageProblems.length) throw new AdminInputError("Please fix these fields.", storageProblems);
   const post: NewsDraft = {
     ...input.post,
     sources: (input.post.sources ?? []).map((source) => source.trim()).filter(Boolean),
@@ -106,9 +115,7 @@ export async function saveNews(github: Client, input: SaveNewsInput): Promise<Sa
     if (name !== undefined && !NEWS_FILE_PATTERN.test(name)) throw new AdminInputError("Unknown news file.");
   }
 
-  const problems = validateNews(post);
-  const blocking =
-    input.mode === "publish" ? problems : problems.filter((p) => p.startsWith("slug") || p.startsWith("date"));
+  const blocking = input.mode === "publish" ? validateNews(post) : [];
   if (blocking.length) throw new AdminInputError("Please fix these fields.", blocking);
 
   if (input.publishedFile && input.publishedFile !== file) {
@@ -166,6 +173,11 @@ export interface ArticleDraftFile {
   meta: ArticleMeta;
   blocks: ArticleFile["blocks"];
   faq: ArticleFaqEntry[];
+  /** Kept outside public assets until this draft is published. */
+  imageBase64?: string;
+  /** Original published snapshots, retained when a draft is reopened. */
+  baseRaw?: string;
+  baseMeta?: ArticleMeta;
 }
 
 export async function listArticles(github: Client) {
@@ -191,14 +203,16 @@ export async function readArticle(github: Client, id: string, draft: boolean) {
       body: blocksToText(data.blocks ?? []),
       faq: data.faq ?? [],
       isPublished: published.some((entry) => entry.id === id),
-      baseRaw: undefined as string | undefined,
+      imageBase64: data.imageBase64,
+      baseRaw: data.baseRaw,
+      baseMeta: data.baseMeta,
     };
   }
   const [indexText, raw] = await Promise.all([github.readFile(INDEX_PATH), github.readFile(`${ARTICLES_DIR}/${id}.json`)]);
   const meta = (JSON.parse(indexText ?? "[]") as ArticleMeta[]).find((entry) => entry.id === id);
   if (!meta || raw === null) throw new AdminInputError("That article does not exist (any more).");
   const file = JSON.parse(raw) as ArticleFile;
-  return { meta, body: blocksToText(file.blocks), faq: file.faq ?? [], isPublished: true, baseRaw: raw };
+  return { meta, body: blocksToText(file.blocks), faq: file.faq ?? [], isPublished: true, baseRaw: raw, baseMeta: meta };
 }
 
 export interface SaveArticleInput {
@@ -209,10 +223,12 @@ export interface SaveArticleInput {
   mode: SaveMode;
   /** True when editing an article that is already published. */
   isPublished: boolean;
-  /** A new cover image, already converted to WebP in the browser. */
+  /** A new or reopened draft cover, already converted to WebP in the browser. */
   imageBase64?: string;
   /** The content file text the editor started from, to detect a clash. */
   baseRaw?: string;
+  /** The article's index entry when the editor was opened (not the whole index). */
+  baseMeta?: ArticleMeta;
 }
 
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
@@ -255,16 +271,25 @@ export async function saveArticle(github: Client, input: SaveArticleInput): Prom
     ]);
   }
 
-  const imageChange: FileChange[] = image ? [{ path: `public${coverImagePath(meta.id)}`, content: image }] : [];
   const label = meta.title?.en?.trim() || meta.id;
 
   if (input.mode === "draft") {
-    const draft: ArticleDraftFile = { meta, blocks, faq };
-    const result = await github.commit(`Draft article: ${label} (admin)`, async () => [
-      ...imageChange,
-      { path: `${ARTICLE_DRAFTS_DIR}/${meta.id}.json`, content: serializeJson(draft) },
-    ]);
-    return { commitUrl: result.url, commitSha: result.sha, draftFile: `${meta.id}.json` };
+    const draftPath = `${ARTICLE_DRAFTS_DIR}/${meta.id}.json`;
+    let savedImage: string | undefined;
+    const result = await github.commit(`Draft article: ${label} (admin)`, async (read) => {
+      const previousRaw = await read(draftPath);
+      const previous = previousRaw === null ? undefined : JSON.parse(previousRaw) as ArticleDraftFile;
+      savedImage = image?.toString("base64") ?? previous?.imageBase64;
+      const draft: ArticleDraftFile = {
+        meta: savedImage ? { ...meta, image: coverImagePath(meta.id) } : meta,
+        blocks, faq,
+        imageBase64: savedImage,
+        baseRaw: input.baseRaw,
+        baseMeta: input.baseMeta,
+      };
+      return [{ path: draftPath, content: serializeJson(draft) }];
+    });
+    return { commitUrl: result.url, commitSha: result.sha, draftFile: `${meta.id}.json`, imageBase64: savedImage };
   }
 
   const problems = [...validateArticleMeta(meta), ...validateBlocks(blocks), ...validateFaq(faq)];
@@ -272,6 +297,8 @@ export async function saveArticle(github: Client, input: SaveArticleInput): Prom
 
   const contentPath = `${ARTICLES_DIR}/${meta.id}.json`;
   const liveUrl = `${SITE}/articles/${meta.id}`;
+  let savedRaw: string | undefined;
+  let savedMeta: ArticleMeta | undefined;
   const result = await github.commit(
     `${input.isPublished ? "Update" : "Add"} article: ${meta.id} (admin)`,
     async (read) => {
@@ -282,12 +309,16 @@ export async function saveArticle(github: Client, input: SaveArticleInput): Prom
         read(`${ARTICLE_DRAFTS_DIR}/${meta.id}.json`),
       ]);
       if (indexText === null || llms === null) throw new AdminInputError("The article index is missing.");
-      const exists = (JSON.parse(indexText) as ArticleMeta[]).some((entry) => entry.id === meta.id);
+      const currentMeta = (JSON.parse(indexText) as ArticleMeta[]).find((entry) => entry.id === meta.id);
+      const exists = currentMeta !== undefined;
       if (!input.isPublished && (exists || currentContent !== null)) {
         throw new AdminInputError(`An article with the id "${meta.id}" already exists. Choose another id.`);
       }
       if (input.isPublished && !exists) throw new AdminInputError("This article is no longer in the index.");
-      if (input.isPublished && input.baseRaw !== undefined && currentContent !== input.baseRaw) {
+      if (input.isPublished && (input.baseRaw === undefined || input.baseMeta === undefined)) {
+        throw new AdminInputError("This edit has no published baseline. Reload the published article and reapply your edits before publishing.");
+      }
+      if (input.isPublished && (currentContent !== input.baseRaw || !isDeepStrictEqual(currentMeta, input.baseMeta))) {
         throw new AdminInputError("Someone changed this article after you opened it. Reload it and redo your edit.");
       }
       // An article that had a "faq" key keeps it (even empty); a new one only
@@ -295,10 +326,12 @@ export async function saveArticle(github: Client, input: SaveArticleInput): Prom
       const hadFaq = currentContent !== null && JSON.parse(currentContent).faq !== undefined;
       const file: ArticleFile = { blocks, ...(faq.length || hadFaq ? { faq } : {}) };
       const { text, index } = upsertIndex(indexText, meta);
+      savedRaw = serializeArticleFile(file);
+      savedMeta = index.find((entry) => entry.id === meta.id);
       const changes: FileChange[] = [
-        ...imageChange,
+        ...(image ? [{ path: `public${coverImagePath(meta.id)}`, content: image }] : []),
         { path: INDEX_PATH, content: text },
-        { path: contentPath, content: serializeArticleFile(file) },
+        { path: contentPath, content: savedRaw },
       ];
       const newLlms = spliceLlmsArticles(llms, index);
       if (newLlms !== llms) changes.push({ path: LLMS_PATH, content: newLlms });
@@ -311,6 +344,8 @@ export async function saveArticle(github: Client, input: SaveArticleInput): Prom
     commitSha: result.sha,
     liveUrl,
     indexNowUrls: [liveUrl, `${SITE}/articles`],
+    baseRaw: savedRaw,
+    baseMeta: savedMeta,
   };
 }
 

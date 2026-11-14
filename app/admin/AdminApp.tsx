@@ -58,6 +58,9 @@ interface SaveResult {
   liveUrl?: string;
   indexNowUrls?: string[];
   draftFile?: string;
+  baseRaw?: string;
+  baseMeta?: ArticleMeta;
+  imageBase64?: string;
 }
 
 const ICONS = ["brain", "cpu", "cloud", "code", "zap", "shield", "book", "globe", "database", "smartphone"];
@@ -619,22 +622,22 @@ function NewsEditor({ file, draft, onClose }: { file?: string; draft?: boolean; 
       </div>
 
       <div className="a-mt-4 a-grid a-gap-4 a-md-grid-cols-2">
-        <Field label="Title — Uyghur (ماۋزۇ)">
+        <Field label="Title — Uyghur (ماۋزۇ)" hint="One line, without straight double quotes. This also applies to drafts.">
           <input dir="rtl" className="admin-input admin-uy" value={post.title} onChange={(e) => update("title", e.target.value)} />
         </Field>
-        <Field label="Title — English (optional, share cards)">
+        <Field label="Title — English (optional, share cards)" hint="One line, without straight double quotes.">
           <input dir="ltr" className="admin-input admin-ltr" value={post.titleEn} onChange={(e) => update("titleEn", e.target.value)} />
         </Field>
-        <Field label="Summary — Uyghur (قىسقىچە مەزمۇن)" hint="1–2 sentences. Shown on /news and used as the meta description.">
+        <Field label="Summary — Uyghur (قىسقىچە مەزمۇن)" hint="1–2 sentences on one line, without straight double quotes, including drafts. Text wraps automatically. Shown on /news and used as the meta description.">
           <textarea dir="rtl" rows={3} className="admin-input admin-uy" value={post.summary} onChange={(e) => update("summary", e.target.value)} />
         </Field>
-        <Field label="Summary — English (optional)">
+        <Field label="Summary — English (optional)" hint="One line, without straight double quotes, including drafts. Text wraps automatically.">
           <textarea dir="ltr" rows={3} className="admin-input admin-ltr" value={post.summaryEn} onChange={(e) => update("summaryEn", e.target.value)} />
         </Field>
       </div>
 
       <div className="a-mt-4">
-        <Field label="Sources (one https:// URL per line)">
+        <Field label="Sources (one https:// URL per line)" hint="Each URL must be one line, without spaces or straight double quotes, including drafts.">
           <textarea
             dir="ltr"
             rows={3}
@@ -726,6 +729,10 @@ async function toWebp(file: File): Promise<{ base64: string; url: string; bytes:
   return { base64: btoa(binary), url: URL.createObjectURL(blob), bytes: blob.size };
 }
 
+function draftCover(base64: string) {
+  return { base64, url: `data:image/webp;base64,${base64}`, bytes: atob(base64).length };
+}
+
 function BlockPreview({ blocks }: { blocks: ArticleBlock[] }) {
   return (
     <>
@@ -780,6 +787,7 @@ function ArticleEditor({ id, draft, onClose }: { id?: string; draft?: boolean; o
   const [keywordsText, setKeywordsText] = useState("");
   const [isPublished, setIsPublished] = useState(false);
   const [baseRaw, setBaseRaw] = useState<string | undefined>();
+  const [baseMeta, setBaseMeta] = useState<ArticleMeta | undefined>();
   const [loaded, setLoaded] = useState(!id);
   const [image, setImage] = useState<{ base64: string; url: string; bytes: number } | null>(null);
   const [error, setError] = useState<Error | null>(null);
@@ -792,7 +800,7 @@ function ArticleEditor({ id, draft, onClose }: { id?: string; draft?: boolean; o
 
   useEffect(() => {
     if (!id) return;
-    api<{ meta: ArticleMeta; body: string; faq: Faq[]; isPublished: boolean; baseRaw?: string }>(
+    api<{ meta: ArticleMeta; body: string; faq: Faq[]; isPublished: boolean; baseRaw?: string; baseMeta?: ArticleMeta; imageBase64?: string }>(
       `/api/admin/articles/item?id=${encodeURIComponent(id)}${draft ? "&draft=1" : ""}`,
     )
       .then((data) => {
@@ -802,13 +810,15 @@ function ArticleEditor({ id, draft, onClose }: { id?: string; draft?: boolean; o
         setKeywordsText((data.meta.keywords ?? []).join("\n"));
         setIsPublished(data.isPublished);
         setBaseRaw(data.baseRaw);
+        setBaseMeta(data.baseMeta);
+        setImage(data.imageBase64 ? draftCover(data.imageBase64) : null);
         setLoaded(true);
       })
       .catch(setError);
   }, [id, draft]);
 
   const backupKey = `idirak-admin:article:${id ?? "new"}:${draft ? "draft" : "live"}`;
-  const snapshot = { meta, body, faq, keywordsText };
+  const snapshot = { meta, body, faq, keywordsText, baseRaw, baseMeta, isPublished, imageBase64: image?.base64 };
   const { backup, clear, dismiss } = useLocalBackup(backupKey, snapshot, loaded && dirty);
 
   const touch = () => setDirty(true);
@@ -845,16 +855,20 @@ function ArticleEditor({ id, draft, onClose }: { id?: string; draft?: boolean; o
         isPublished,
         imageBase64: image?.base64,
         baseRaw,
+        baseMeta,
       });
       setResult(saved);
       setDirty(false);
       clear();
-      if (image) setMeta((current) => ({ ...current, image: `/articles/images/${current.id}-art.webp` }));
-      setImage(null);
       if (mode === "publish") {
         setIsPublished(true);
-        setBaseRaw(undefined);
-        setMeta((current) => ({ ...current, updatedAt: sendMeta.updatedAt }));
+        setBaseRaw(saved.baseRaw);
+        setBaseMeta(saved.baseMeta);
+        setImage(null);
+        if (saved.baseMeta) setMeta(saved.baseMeta);
+      } else {
+        setImage(saved.imageBase64 ? draftCover(saved.imageBase64) : null);
+        if (saved.imageBase64) setMeta((current) => ({ ...current, image: `/articles/images/${current.id}-art.webp` }));
       }
     } catch (e) {
       setError(e as Error);
@@ -884,6 +898,10 @@ function ArticleEditor({ id, draft, onClose }: { id?: string; draft?: boolean; o
               setBody(backup.body);
               setFaq(backup.faq);
               setKeywordsText(backup.keywordsText);
+              setBaseRaw(backup.baseRaw);
+              setBaseMeta(backup.baseMeta);
+              setIsPublished(backup.isPublished ?? isPublished);
+              setImage(backup.imageBase64 ? draftCover(backup.imageBase64) : null);
               setDirty(true);
               dismiss();
             }}
@@ -994,7 +1012,7 @@ function ArticleEditor({ id, draft, onClose }: { id?: string; draft?: boolean; o
       </div>
 
       <div className="a-mt-4 a-grid a-gap-4 a-md-grid-cols-2">
-        <Field label="Cover image" hint="JPG/PNG/WebP. Converted to WebP (max 1600px wide) and saved as /articles/images/<id>-art.webp.">
+        <Field label="Cover image" hint="JPG/PNG/WebP. Converted to WebP (max 1600px wide). Stored with the draft; the public cover changes only when you publish.">
           <input
             type="file"
             accept="image/*"
@@ -1014,7 +1032,7 @@ function ArticleEditor({ id, draft, onClose }: { id?: string; draft?: boolean; o
             // eslint-disable-next-line @next/next/no-img-element
             <img src={image?.url ?? meta.image} alt="" className="a-mt-2 a-max-h-48 a-rounded a-border a-border-white-10" />
           )}
-          {image && <span className="a-mt-1 a-block a-text-xs a-opacity-70">New image, {(image.bytes / 1024).toFixed(0)} KB — uploaded when you save.</span>}
+          {image && <span className="a-mt-1 a-block a-text-xs a-opacity-70">Draft cover, {(image.bytes / 1024).toFixed(0)} KB — published with this article.</span>}
         </Field>
         <div className="a-space-y-3">
           <Field label="Logo (optional path, e.g. /icons/openai.svg)">
@@ -1059,6 +1077,10 @@ function ArticleEditor({ id, draft, onClose }: { id?: string; draft?: boolean; o
         {parseError && <p className="a-mb-2 a-text-sm a-text-red-300">{parseError}</p>}
         {preview ? (
           <div dir="rtl" className="admin-uy admin-preview a-min-h-24rem a-rounded-lg a-border a-border-white-15 a-p-4">
+            {image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={image.url} alt="Draft cover" className="a-mb-4 a-max-h-48 a-rounded" />
+            )}
             <BlockPreview blocks={parsed} />
           </div>
         ) : (

@@ -79,32 +79,41 @@ export function parseNewsFile(fileName: string, raw: string): NewsDraft {
   };
 }
 
-/** Field problems, in the words the admin shows. Empty when the post can be saved. */
-export function validateNews(post: NewsDraft): string[] {
+/** Constraints of the file format, required even for an incomplete draft. */
+export function validateNewsStorage(post: NewsDraft): string[] {
   const problems: string[] = [];
-  if (!NEWS_SLUG_PATTERN.test(post.slug)) {
+  if (!NEWS_SLUG_PATTERN.test(post.slug) || /[\r\n]/.test(post.slug)) {
     problems.push("slug: lowercase English letters, digits and single hyphens only");
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date) || Number.isNaN(Date.parse(`${post.date}T00:00:00Z`))) {
     problems.push("date must be YYYY-MM-DD");
   }
-  if (!NEWS_CATEGORY_KEYS.includes(post.category as NewsCategoryKey)) {
+  if (post.category && !NEWS_CATEGORY_KEYS.includes(post.category as NewsCategoryKey)) {
     problems.push(`category must be one of ${NEWS_CATEGORY_KEYS.join(", ")}`);
-  }
-  for (const key of ["title", "summary"] as const) {
-    if (!post[key]?.trim()) problems.push(`${key} is required`);
   }
   for (const key of ["title", "titleEn", "summary", "summaryEn"] as const) {
     const value = post[key];
     if (value && value.includes('"')) problems.push(`${key} cannot contain a straight double quote (")`);
     if (value && /[\r\n]/.test(value)) problems.push(`${key} must be one line`);
   }
-  if (!post.sources.length) problems.push("at least one source URL is required");
-  for (const source of post.sources) {
-    if (!/^https:\/\/\S+$/.test(source)) problems.push(`source must be an https URL: ${source}`);
+  for (const source of post.sources ?? []) {
+    if (/[\r\n"]/.test(source) || (source.trim() && !/^https:\/\/\S+$/.test(source.trim()))) {
+      problems.push(`source must be a single-line https URL without straight double quotes: ${source}`);
+    }
   }
-  if (!post.body.trim()) problems.push("body is empty");
   if (/^---\s*$/m.test(post.body)) problems.push("body cannot contain a line with only ---");
+  return problems;
+}
+
+/** Storage constraints plus the fields required before publication. */
+export function validateNews(post: NewsDraft): string[] {
+  const problems = validateNewsStorage(post);
+  if (!post.category) problems.push(`category must be one of ${NEWS_CATEGORY_KEYS.join(", ")}`);
+  for (const key of ["title", "summary"] as const) {
+    if (!post[key]?.trim()) problems.push(`${key} is required`);
+  }
+  if (!post.sources.length) problems.push("at least one source URL is required");
+  if (!post.body.trim()) problems.push("body is empty");
   return problems;
 }
 
