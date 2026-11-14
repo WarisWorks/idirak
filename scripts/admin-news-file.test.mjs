@@ -5,7 +5,7 @@ import test from "node:test";
 import { loadTypeScript } from "./lib/load-typescript.mjs";
 import { loadAdmin } from "./lib/load-admin.mjs";
 
-const { parseNewsFile, serializeNews, validateNews, NEWS_CATEGORY_KEYS } = await loadAdmin("news-file");
+const { parseNewsFile, serializeNews, validateNews, validateNewsStorage, NEWS_CATEGORY_KEYS } = await loadAdmin("news-file");
 const { NEWS_CATEGORIES } = await loadTypeScript(new URL("../lib/news-meta.ts", import.meta.url));
 const NEWS_DIR = path.join(process.cwd(), "content", "news");
 
@@ -50,4 +50,14 @@ test("fields the site parser cannot read are refused", () => {
   assert.ok(validateNews({ ...base, sources: ["http://a.example"] }).some((p) => p.startsWith("source")));
   assert.ok(validateNews({ ...base, body: "a\n---\nb" }).some((p) => p.includes("---")));
   assert.ok(validateNews({ ...base, summary: "two\nlines" }).some((p) => p.includes("one line")));
+});
+
+test("draft storage constraints allow missing content but reject unsafe supplied fields", () => {
+  const draft = { slug: "unfinished", date: "2026-11-14", category: "", title: "", summary: "", sources: [], body: "" };
+  assert.deepEqual(validateNewsStorage(draft), []);
+  assert.equal(validateNews(draft).length, 5);
+  assert.deepEqual(parseNewsFile("2026-11-14-unfinished.md", serializeNews(draft)), {
+    ...draft, titleEn: undefined, summaryEn: undefined,
+  });
+  assert.deepEqual(validateNewsStorage({ ...draft, title: "A ‘quoted’ title", sources: ["https://example.com/it's-valid?q=%22encoded%22"] }), []);
 });
