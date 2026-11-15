@@ -1131,4 +1131,16 @@ export const tools: Tool[] = [
     category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
     isNew: true,
   },
+  {
+    id: 103,
+    name: { uy: "كىتابخانا", en: "Reading Room" },
+    description: {
+      uy: "ئۇيغۇرچە ئەدەبىي ئەسەرلەر، خەلق چۆچەكلىرى ۋە بالىلار ھېكايىلىرىنى ئوقۇڭ، ئوقۇش ئىلگىرىلىشىڭىزنى ساقلاڭ.",
+      en: "Read Uyghur literature, folk tales, and illustrated children’s stories, and pick up where you left off.",
+    },
+    url: "https://kitab.idirak.com/",
+    icon: BookOpen,
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
+    isNew: true,
+  },
 ];

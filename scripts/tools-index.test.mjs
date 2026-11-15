@@ -71,9 +71,10 @@ test("the catalogue counts on the page are derived, not typed in", () => {
 
   assert.match(page, /const TOOL_COUNT = projectRegistry\.length/);
   assert.match(page, /const CATEGORY_COUNT = categoryRegistry\.length/);
+  // Percentages such as the "100% free to use" label are independent of the tool count.
   assert.doesNotMatch(
     page,
-    new RegExp(`\\b${projects.length}\\b`),
+    new RegExp(`\\b${projects.length}\\b(?!%)`),
     "the tool count must come from the registry, not a literal",
   );
 });

@@ -1,12 +1,12 @@
 # Idirak Website Links
 
-Updated and URL-checked: 2026-10-10.
+Catalogue updated: 2026-11-15. Last full URL check: 2026-10-10.
 
 Main website: [Idirak](https://www.idirak.com/)
 
-All 98 websites from the tools catalogue, including games, in catalogue source order. English and Uyghur names come from the catalogue; the live homepage also applies new-tool and search ranking.
+All 100 websites from the tools catalogue, including games, in catalogue source order. English and Uyghur names come from the catalogue; the live homepage also applies new-tool and search ranking.
 
-90 tools now use `idirak.com` subdomains. Tilim has moved to its verified `tilim.idirak.com` deployment; the list also includes the updated domains for Word Chain Game, Fairy Tale Treasury, Science Hub, Children, Uyghur Words for Kids, and Uyghur Cuisine. All 98 listed URLs passed the October 10 availability check; Tilim's new address additionally passed DNS, deployment-assignment, HTTPS, and browser checks.
+92 tools use `idirak.com` subdomains. Tilim's address passed DNS, deployment-assignment, HTTPS, and browser checks on October 10. Reading Room passed those checks on November 15.
 
 | # | English name | Uyghur name | URL |
 | --- | --- | --- | --- |
@@ -107,9 +107,11 @@ All 98 websites from the tools catalogue, including games, in catalogue source o
 | 95 | Iman Noor Quran | ئىمان نۇرى · قۇرئان | <https://quran.idirak.com/> |
 | 96 | Rocket — Ascent | راكېتا · ئاسېنت | <https://rocket.idirak.com/> |
 | 97 | Lughet Dictionary | لۇغەت | <https://lughet.idirak.com/> |
-| 98 | Teklimakan | تەكلىماكان | <https://teklimakan.idirak.com/> |
+| 98 | Pütük | پۈتۈك | <https://putuk.idirak.com/> |
+| 99 | Teklimakan | تەكلىماكان | <https://teklimakan.idirak.com/> |
+| 100 | Reading Room | كىتابخانا | <https://kitab.idirak.com/> |
 
-Domain policy: all 98 tools should eventually use `idirak.com` subdomains. `tilim.net` is being retired with automatic renewal disabled; its working addresses remain temporarily during Tilim's transition. Do not purchase or renew additional domains.
+Domain policy: all tools should eventually use `idirak.com` subdomains. `tilim.net` is being retired with automatic renewal disabled; its working addresses remain temporarily during Tilim's transition. Do not purchase or renew additional domains.
 
 Remaining external domains: six `vercel.app` URLs (World Clock, Ulan AI, Riwayet, Budget Manager, Stay Healthy, and Hashtag Generator) and two `netlify.app` URLs (Greeting Cards and Characters). Live provider settings confirm these eight applications have no custom domains assigned, so their working URLs are retained until custom domains are configured and verified. See [the consolidation review](docs/DOMAIN_CONSOLIDATION_2026-10-10.md) for the exact project mappings and verification results.
 
