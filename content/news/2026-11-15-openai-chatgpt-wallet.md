@@ -1,5 +1,5 @@
 ---
-title: "OpenAI ChatGPT Wallet نى ئېلان قىلدى: ۋاكالەتچىلەر سىز ئۈچۈن خەرىد قىلالايدۇ"
+title: "OpenAI ChatGPT Wallet نى ئېلان قىلدى: ۋاكالەتچىلەر سىز ئۈچۈن سېتىۋالالايدۇ"
 titleEn: "OpenAI launches ChatGPT Wallet so its agents can pay for purchases"
 date: 2026-11-15
 category: ai
