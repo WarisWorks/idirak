@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-09-27T04:35:18.897Z",
-  "total": 99,
-  "healthy": 99,
+  "total": 100,
+  "healthy": 100,
   "projects": {
     "rocket": {
       "ok": true,
@@ -778,6 +778,17 @@
       "shotVersion": "a1d98904f52d",
       "shotCapturedAt": "2026-10-24",
       "shotSourceUrl": "https://teklimakan.idirak.com/"
+    },
+    "kitab": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/kitab.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "a76496d14b72",
+      "shotCapturedAt": "2026-11-15T04:35:05.509Z",
+      "shotSourceUrl": "https://kitab.idirak.com/"
     }
   }
 }

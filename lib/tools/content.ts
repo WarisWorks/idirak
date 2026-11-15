@@ -4701,4 +4701,17 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Euphrates poplar",
     ],
   },
+  103: {
+    what: "كىتابخانا — ئۇيغۇرچە ئەدەبىي ئەسەرلەر، خەلق چۆچەكلىرى ۋە بالىلار ھېكايىلىرىنى توردا ئوقۇيدىغان رەقەملىك كىتابخانا.",
+    why: "ئوقۇش ئىلگىرىلىشىڭىز ساقلىنىدۇ، شۇڭا كېيىن قالغان بېتىڭىزدىن داۋاملاشتۇرالايسىز.",
+    how: "كىتابلارنى تۈر بويىچە كۆرۈڭ ياكى ئىسمى بىلەن ئىزدەڭ. كىتابنى ئېچىپ، ئوقۇش تەڭشىكىدىن ئەرەب، لاتىن (ULY) ياكى كىرىل يېزىقىنى تاللاڭ.",
+    who: "بالىلار، ئائىلىلەر ۋە ئۇيغۇرچە كىتاب ئوقۇشقا قىزىقىدىغانلار.",
+    en: {
+      what: "Reading Room is a digital library for Uyghur literature, folk tales, and illustrated children’s stories.",
+      why: "It saves your reading progress so you can return to the page where you left off.",
+      how: "Browse the shelves by category or search by title. Open a book and use the reader settings to choose Arabic, Latin (ULY), or Cyrillic script.",
+      who: "Children, families, and anyone who wants to read in Uyghur.",
+    },
+    keywords: ["ئۇيغۇرچە كىتاب", "ئۇيغۇر كىتابخانىسى", "Kitabxana", "Uyghur books", "Uyghur Reading Room"],
+  },
 });
