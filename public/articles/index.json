@@ -1,5 +1,40 @@
 [
   {
+    "id": "mark-zuckerberg-meta",
+    "title": {
+      "uy": "Mark Zuckerberg ۋە Meta — Llama، Muse ۋە ئەقلىي كۆزئەينەك: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Mark Zuckerberg and Meta — Llama, Muse and AI Glasses: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Mark Zuckerberg كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ Harvard دىن Facebook ۋە Meta غىچە، FAIR ۋە ئوچۇق مەنبەلىك Llama مودېللىرى، Llama 4 ۋەقەسى، 2025-يىلىدىكى Meta Superintelligence Labs، 2026-يىلىدىكى Muse مودېللىرى ۋە Muse ئاگېنتى، ئەقلىي كۆزئەينەك، Prometheus سانلىق مەلۇمات مەركىزى، «شەخسىي دەرىجىدىن تاشقىرى سۈنئىي ئىدراك» ۋە تەنقىدلەر.",
+      "en": "Who Mark Zuckerberg is and what he wants from AI — from Harvard and Facebook to Meta, FAIR and the open Llama models, the Llama 4 benchmark controversy, the 2025 Meta Superintelligence Labs hiring blitz, the 2026 Muse models (Spark, Glimmer, Wonder, Spark Open, Ember) and Muse agent, AI glasses, the Prometheus and Hyperion data centers and his personal superintelligence vision — plus teen-safety, layoffs, capex and openness critics, with Meta, CNBC, TechCrunch, The Verge, Axios, NPR and IDC sources. AI Leaders series, part 7."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "date": "2026-11-16",
+    "image": "/articles/images/mark-zuckerberg-meta-art.webp",
+    "keywords": [
+      "Mark Zuckerberg",
+      "مارك زۇكېربېرگ",
+      "Meta",
+      "Meta AI",
+      "Llama",
+      "Muse",
+      "Muse Spark",
+      "Muse Glimmer",
+      "Meta Superintelligence Labs",
+      "Alexandr Wang",
+      "Ray-Ban Meta",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-11-16"
+  },
+  {
     "id": "satya-nadella-microsoft",
     "title": {
       "uy": "Satya Nadella ۋە Microsoft — Copilot، Azure ۋە OpenAI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",

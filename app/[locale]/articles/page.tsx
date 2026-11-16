@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "mark-zuckerberg-meta": {
+    badgeClass: "border-blue-300/25 bg-blue-300/10 text-blue-100",
+    iconClass: "from-blue-400 to-cyan-300",
+    lineClass: "from-blue-400 via-cyan-300 to-violet-300",
+    chipClass: "border-blue-300/20 bg-blue-300/10 text-blue-100",
+    glow: "linear-gradient(135deg, rgba(96, 165, 250, 0.18), transparent 50%)",
+  },
   "satya-nadella-microsoft": {
     badgeClass: "border-sky-300/25 bg-sky-300/10 text-sky-100",
     iconClass: "from-sky-300 to-emerald-300",
