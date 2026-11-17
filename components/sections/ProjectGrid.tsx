@@ -7,6 +7,7 @@ import { getCategoryLabel } from "@/lib/categories";
 import { getProjectShot } from "@/lib/project-health";
 import type { ProjectRecord } from "@/lib/project-registry";
 import { useLanguage } from "@/lib/i18n/context";
+import { pagePathFor } from "@/lib/i18n/routes";
 import BorderGlow from "@/components/ui/BorderGlow";
 
 const DIRECTORY_GLOW_COLORS = ["#7c5cff", "#22d3ee", "#34d399"];
@@ -112,7 +113,7 @@ export default function ProjectGrid({ projects, mobileLimit }: ProjectGridProps)
                 </span>
               </a>
               <Link
-                href={tool.directoryPath}
+                href={pagePathFor(tool.directoryPath, language)}
                 prefetch={false}
                 className="absolute bottom-[0.2rem] end-[0.5rem] inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2.5 text-xs font-semibold text-n-3 underline-offset-4 hover:text-color-1 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-color-1"
               >

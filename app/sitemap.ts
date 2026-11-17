@@ -47,6 +47,28 @@ const learnHubAlternates = {
   },
 };
 
+/**
+ * A page with an English address (lib/i18n/routes.ts): both versions are
+ * listed, each naming the other, so a crawler finds the English one even
+ * though it sends no language cookie.
+ */
+function languagePair(
+  path: `/${string}`,
+  entry: Omit<MetadataRoute.Sitemap[number], "url" | "alternates">,
+): MetadataRoute.Sitemap {
+  const alternates = {
+    languages: {
+      ug: siteUrl(path),
+      en: siteUrl(`/en${path}`),
+      "x-default": siteUrl(path),
+    },
+  };
+  return [
+    { ...entry, url: siteUrl(path), alternates },
+    { ...entry, url: siteUrl(`/en${path}`), alternates },
+  ];
+}
+
 const mainPages: MetadataRoute.Sitemap = [
   {
     url: siteUrl("/en"),
@@ -65,16 +87,8 @@ const mainPages: MetadataRoute.Sitemap = [
     changeFrequency: "weekly",
     priority: 0.9,
   },
-  {
-    url: siteUrl("/platform"),
-    changeFrequency: "monthly",
-    priority: 0.6,
-  },
-  {
-    url: siteUrl("/about"),
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
+  ...languagePair("/platform", { changeFrequency: "monthly", priority: 0.6 }),
+  ...languagePair("/about", { changeFrequency: "monthly", priority: 0.9 }),
   {
     url: siteUrl("/what-is-idirak"),
     changeFrequency: "monthly",
@@ -170,11 +184,12 @@ const projectDirectoryPages: MetadataRoute.Sitemap = projectRegistry
     (project) =>
       project.status === "active" && project.includeInMainSitemap,
   )
-  .map((project) => ({
-    url: siteUrl(project.directoryPath),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  .flatMap((project) =>
+    languagePair(project.directoryPath as `/${string}`, {
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }),
+  );
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

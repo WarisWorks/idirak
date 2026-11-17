@@ -19,7 +19,7 @@ async function get(path, language) {
   return response;
 }
 
-for (const [path, language, locale] of [["/en", "en", "en"], ["/ug", "uy", "ug"], ["/tools/63", "en", "en"], ["/tools/63", "uy", "ug"]]) {
+for (const [path, language, locale] of [["/en", "en", "en"], ["/ug", "uy", "ug"], ["/en/tools/63", "en", "en"], ["/tools/63", "uy", "ug"]]) {
   const html = await (await get(path, language)).text();
   const htmlTag = attributes(html.match(/<html\b[^>]*>/)[0]);
   assert.equal(htmlTag.lang, locale);

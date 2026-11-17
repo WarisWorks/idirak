@@ -11,7 +11,11 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { setCookie } from "cookies-next";
-import { fixedLanguageDestination, fixedLanguageRoute } from "./routes";
+import {
+  englishAddress,
+  fixedLanguageDestination,
+  fixedLanguageRoute,
+} from "./routes";
 
 export type Language = "uy" | "en";
 
@@ -67,10 +71,11 @@ export function LanguageProvider({
     if (root.dir !== dir) root.dir = dir;
   }, [language, initialLanguage]);
 
-  // Opening /ug or /en is a choice of language for the pages that follow.
-  // It is recorded here, once the page is really shown, rather than in the
-  // proxy, which cannot tell a visit from the router prefetching the link.
-  const homepageLanguage = /^\/(ug|en)\/?$/.test(pathname) ? routeLanguage : null;
+  // Opening /ug, /en or an /en/… page is a choice of language for the pages
+  // that follow. It is recorded here, once the page is really shown, rather
+  // than in the proxy, which cannot tell a visit from the router prefetching
+  // the link. (Other /ug/… paths only ever redirect, so are never shown.)
+  const homepageLanguage = /^\/(ug|en)(?:\/|$)/.test(pathname) ? routeLanguage : null;
   const [seenHomepage, setSeenHomepage] = useState(homepageLanguage);
   if (homepageLanguage !== seenHomepage) {
     setSeenHomepage(homepageLanguage);
@@ -96,8 +101,19 @@ export function LanguageProvider({
 
       if (routeLanguage) {
         const segments = pathname.split("/");
+        if (segments.length > 2 && lang === "uy") {
+          // An /en/… page: its Uyghur version is the plain path.
+          router.push(`/${segments.slice(2).join("/")}`);
+          return;
+        }
         segments[1] = lang === "uy" ? "ug" : "en";
         router.push(segments.join("/") || "/");
+        return;
+      }
+
+      const english = lang === "en" ? englishAddress(pathname) : undefined;
+      if (english) {
+        router.push(english);
         return;
       }
 

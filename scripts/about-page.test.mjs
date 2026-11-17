@@ -38,5 +38,6 @@ test("the ecosystem cards are derived from the project registry", () => {
 
 test("the About route is discoverable from the footer and sitemap", () => {
   assert.match(readSource("components/layout/Footer.tsx"), /href: "\/about"/);
-  assert.match(readSource("app/sitemap.ts"), /siteUrl\("\/about"\)/);
+  // Listed on its own or, now that it has an English address, as a language pair.
+  assert.match(readSource("app/sitemap.ts"), /(?:siteUrl|languagePair)\("\/about"/);
 });

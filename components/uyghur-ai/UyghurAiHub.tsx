@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pagePathFor } from "@/lib/i18n/routes";
 import { ArrowRight } from "lucide-react";
 import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import Header from "@/components/layout/Header";
@@ -119,7 +120,7 @@ export default function UyghurAiHub({ language }: { language: HubLanguage }) {
                               <div className="min-w-0">
                                 <h4 className="font-semibold text-n-1">
                                   <Link
-                                    href={tool.directoryPath}
+                                    href={pagePathFor(tool.directoryPath, language)}
                                     prefetch={false}
                                     className="hover:text-color-1"
                                   >
@@ -148,7 +149,7 @@ export default function UyghurAiHub({ language }: { language: HubLanguage }) {
                             </p>
                             <div className="mt-4 flex gap-5 text-sm font-semibold">
                               <Link
-                                href={tool.directoryPath}
+                                href={pagePathFor(tool.directoryPath, language)}
                                 prefetch={false}
                                 className="text-color-1 hover:underline"
                               >

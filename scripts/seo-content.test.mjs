@@ -5,9 +5,9 @@ import { loadTypeScript } from "./lib/load-typescript.mjs";
 import { readProjectCatalogue } from "./lib/project-data.mjs";
 
 const { getHomeFaq } = await loadTypeScript(new URL("../lib/home-faq.ts", import.meta.url));
-const { faqPageJsonLd, pageSocialMetadata, serializeJsonLd } = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
+const { faqPageJsonLd, languagePairAlternates, pageSocialMetadata, serializeJsonLd } = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
 const { learningLaunchUrl, ogenPracticeLinks } = await loadTypeScript(new URL("../lib/learning-links.ts", import.meta.url));
-const { fixedLanguageDestination, fixedLanguageRoute, LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } = await loadTypeScript(new URL("../lib/i18n/routes.ts", import.meta.url));
+const { englishAddress, fixedLanguageDestination, fixedLanguageRoute, hasEnglishAddress, LEARN_HUB_PATHS, pagePathFor, UYGHUR_AI_HUB_PATHS } = await loadTypeScript(new URL("../lib/i18n/routes.ts", import.meta.url));
 
 test("homepage FAQ schema preserves the visible answers and language", () => {
   for (const [language, locale] of [["uy", "ug"], ["en", "en"]]) {
@@ -113,4 +113,34 @@ test("Oyun launches its verified Uyghur homepage while English and other origins
   assert.equal(learningLaunchUrl(63, "https://oyun.idirak.com", "en"), "https://oyun.idirak.com");
   assert.equal(learningLaunchUrl(31, url, "uy"), url, "another tool is not redirected to Oyun");
   assert.equal(learningLaunchUrl(63, "https://ogen.idirak.com/", "uy"), "https://ogen.idirak.com/", "another origin is not redirected");
+});
+
+test("tool, About and Platform pages have an English address; Uyghur-only content does not", () => {
+  for (const path of ["/tools/63", "/tools/1", "/about", "/platform", "/about/"]) {
+    assert.equal(hasEnglishAddress(path), true, path);
+  }
+  assert.equal(englishAddress("/tools/63"), "/en/tools/63");
+  assert.equal(englishAddress("/about/"), "/en/about");
+  // Article and news bodies are written in Uyghur only, so an English address
+  // would be a near-duplicate; category pages already print both languages.
+  for (const path of ["/articles/ai-agents", "/news", "/tools", "/tools/category/games", "/tools/63/opengraph-image", "/workspace", "/"]) {
+    assert.equal(hasEnglishAddress(path), false, path);
+    assert.equal(englishAddress(path), undefined, path);
+  }
+  assert.equal(pagePathFor("/tools/63", "en"), "/en/tools/63");
+  assert.equal(pagePathFor("/tools/63", "uy"), "/tools/63");
+  assert.equal(pagePathFor("/articles/ai-agents", "en"), "/articles/ai-agents");
+});
+
+test("each language version is canonical for itself and Uyghur is the x-default", () => {
+  const origin = "https://www.idirak.com";
+  for (const locale of ["ug", "en"]) {
+    const alternates = languagePairAlternates("/tools/63", locale);
+    assert.equal(alternates.canonical, locale === "en" ? `${origin}/en/tools/63` : `${origin}/tools/63`);
+    assert.deepEqual(alternates.languages, {
+      ug: `${origin}/tools/63`,
+      en: `${origin}/en/tools/63`,
+      "x-default": `${origin}/tools/63`,
+    });
+  }
 });

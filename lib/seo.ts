@@ -44,6 +44,19 @@ export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();
 }
 
+/**
+ * Canonical and hreflang for a page with an English address (lib/i18n/routes):
+ * each version is canonical for itself, and Uyghur is the x-default.
+ */
+export function languagePairAlternates(path: `/${string}`, locale: string) {
+  const ug = absoluteUrl(path);
+  const en = absoluteUrl(`/en${path}`);
+  return {
+    canonical: locale === "en" ? en : ug,
+    languages: { ug, en, "x-default": ug },
+  };
+}
+
 export function localizedHomeUrl(locale: "en" | "ug") {
   return `${SITE_URL}/${locale}`;
 }

@@ -13,6 +13,7 @@ import type { ToolGuide } from "@/lib/tools/content";
 import { CATEGORY_BASE_PATH, TOOLS_INDEX_PATH } from "@/lib/categories";
 import { absoluteUrl, faqPageJsonLd, serializeJsonLd } from "@/lib/seo";
 import ShareButton from "@/components/ui/ShareButton";
+import { pagePathFor } from "@/lib/i18n/routes";
 
 type SerializableTool = {
   id: number;
@@ -90,7 +91,8 @@ export default function ToolView({
   const guideContent = language === "en" && guide?.en ? guide.en : guide;
   const guideLanguage = language === "en" && guide?.en ? "en" : "ug";
   const guideDirection = guideLanguage === "en" ? "ltr" : "rtl";
-  const faqLd = faqPageJsonLd(absoluteUrl(`/tools/${tool.id}`), guideContent?.faq ?? [], guideLanguage);
+  const pageUrl = absoluteUrl(pagePathFor(`/tools/${tool.id}`, language));
+  const faqLd = faqPageJsonLd(pageUrl, guideContent?.faq ?? [], guideLanguage);
   const guideSections = guideContent
     ? [
         { title: copy.what, body: guideContent.what },
@@ -184,7 +186,7 @@ export default function ToolView({
                     {copy.back}
                   </Link>
                   <ShareButton
-                    url={absoluteUrl(`/tools/${tool.id}`)}
+                    url={pageUrl}
                     title={tool.name[language]}
                     summary={tool.description[language]}
                     language={language}
@@ -348,7 +350,7 @@ export default function ToolView({
                   return (
                     <Link
                       key={rel.id}
-                      href={`/tools/${rel.id}`}
+                      href={pagePathFor(`/tools/${rel.id}`, language)}
                       className="group block rounded-2xl border border-n-1/10 bg-n-7/40 p-5 transition-colors hover:border-color-1"
                     >
                       <div className="mb-3 flex items-center gap-3">
