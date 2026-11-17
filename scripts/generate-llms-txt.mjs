@@ -79,9 +79,11 @@ const MAIN_PAGES = [
   ["سۈنئىي ئىدراك (Uyghur AI in Uyghur)", "/suniy-idrak", "The same Uyghur AI guide written in Uyghur"],
   ["Learn Uyghur", "/learn-uyghur", "English guide for families and learners: a four-step path from games to conversation, learning tools by age, parent tips and FAQ"],
   ["ئۇيغۇرچە ئۆگىنىش (Learn Uyghur in Uyghur)", "/uyghurche-oginish", "The same learning guide written in Uyghur"],
+  ["Platform", "/platform", "How the Idirak platform works: ecosystem, featured products, AI models, demo videos and getting-started steps"],
   ["Articles", "/articles", "Technical articles and educational content in Uyghur"],
   ["IT News (Uyghur)", "/news", "Daily news in Uyghur about AI, programming, new AI models and security, each post citing its sources"],
   ["Tool categories", "/tools/category", "Every tool grouped by category"],
+  ["News feed (RSS)", "/feed.xml", "RSS feed of the latest Uyghur IT news posts"],
 ];
 
 const SOCIAL_LABELS = {

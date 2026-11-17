@@ -20,9 +20,11 @@
 - [سۈنئىي ئىدراك (Uyghur AI in Uyghur)](https://www.idirak.com/suniy-idrak): The same Uyghur AI guide written in Uyghur
 - [Learn Uyghur](https://www.idirak.com/learn-uyghur): English guide for families and learners: a four-step path from games to conversation, learning tools by age, parent tips and FAQ
 - [ئۇيغۇرچە ئۆگىنىش (Learn Uyghur in Uyghur)](https://www.idirak.com/uyghurche-oginish): The same learning guide written in Uyghur
+- [Platform](https://www.idirak.com/platform): How the Idirak platform works: ecosystem, featured products, AI models, demo videos and getting-started steps
 - [Articles](https://www.idirak.com/articles): Technical articles and educational content in Uyghur
 - [IT News (Uyghur)](https://www.idirak.com/news): Daily news in Uyghur about AI, programming, new AI models and security, each post citing its sources
 - [Tool categories](https://www.idirak.com/tools/category): Every tool grouped by category
+- [News feed (RSS)](https://www.idirak.com/feed.xml): RSS feed of the latest Uyghur IT news posts
 
 ## Categories
 

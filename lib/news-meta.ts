@@ -4,6 +4,8 @@
  */
 
 export const NEWS_PATH = "/news";
+/** RSS feed of the newest posts (app/feed.xml/route.ts). */
+export const NEWS_FEED_PATH = "/feed.xml";
 
 export const NEWS_CATEGORIES = {
   ai: { uy: "AI", en: "AI" },

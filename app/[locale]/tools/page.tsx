@@ -114,7 +114,38 @@ function categoryRows(count: number) {
   the layout still reads the way the rest of the site does in either language.
 */
 
-export default function ToolsIndexPage() {
+/*
+  The reader's own language leads and the other follows as the smaller line,
+  so a Uyghur reader meets a Uyghur page and both texts stay in the HTML.
+*/
+const COPY = {
+  uy: {
+    home: "ئىدراك",
+    crumb: "بارلىق قوراللار",
+    indexed: (count: number) => `${count} قورال تىزىملاندى`,
+    jump: "تۈرگە ئاتلاش",
+    browse: "تۈر بويىچە كۆرۈش",
+    view: "تۈرنى كۆرۈش",
+  },
+  en: {
+    home: "Idirak",
+    crumb: "All tools",
+    indexed: (count: number) => `${count} tools indexed`,
+    jump: "Jump to a category",
+    browse: "Browse by category",
+    view: "View category",
+  },
+} as const;
+
+export default async function ToolsIndexPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const isUy = locale !== "en";
+  const copy = COPY[isUy ? "uy" : "en"];
+
   const collectionLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -176,55 +207,88 @@ export default function ToolsIndexPage() {
 
             <div className="container relative z-10 py-16 lg:py-24">
               <nav aria-label="Breadcrumb" className="text-xs text-n-4">
-                <span dir="ltr">
+                <span className={isUy ? "font-uyghur text-sm" : undefined}>
                   <Link
                     href={DEFAULT_HOMEPAGE_URL}
                     className="hover:text-color-1"
                   >
-                    Idirak
+                    {copy.home}
                   </Link>
                   <span className="mx-2" aria-hidden="true">
                     /
                   </span>
-                  <span className="text-n-2">All tools</span>
+                  <span className="text-n-2">{copy.crumb}</span>
                 </span>
               </nav>
 
               <div className="mt-8 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
                 <div className="max-w-2xl">
-                  <span dir="ltr" className="v2-eyebrow">
+                  <span className="v2-eyebrow">
                     <span className={styles.pulseDot} aria-hidden="true" />
-                    <span className="font-code text-[0.68rem] uppercase tracking-[0.16em]">
-                      {TOOL_COUNT} tools indexed
+                    <span
+                      className={
+                        isUy
+                          ? "font-uyghur text-xs"
+                          : "font-code text-[0.68rem] uppercase tracking-[0.16em]"
+                      }
+                    >
+                      {copy.indexed(TOOL_COUNT)}
                     </span>
                   </span>
 
-                  <h1 className="mt-7 text-[2.25rem] font-semibold leading-[1.05] tracking-tight text-n-1 lg:text-[3.5rem]">
-                    <span className="block">
-                      <bdi>All tools,</bdi>
-                    </span>
-                    <span className="v2-gradient-text block">
-                      <bdi>one page</bdi>
-                    </span>
-                    <span
-                      dir="rtl"
-                      lang="ug"
-                      className="mt-3 block w-fit font-uyghur text-[1.35rem] font-normal leading-loose tracking-normal text-n-3 lg:text-[1.75rem]"
-                    >
-                      بارلىق قوراللار بىر بەتتە
-                    </span>
-                  </h1>
+                  {isUy ? (
+                    <h1 className="mt-7 font-uyghur text-[2.25rem] font-semibold leading-[1.4] text-n-1 lg:text-[3.5rem]">
+                      <span className="block">بارلىق قوراللار</span>
+                      <span className="v2-gradient-text block">بىر بەتتە</span>
+                      <span
+                        dir="ltr"
+                        lang="en"
+                        className="mt-3 block w-fit font-sans text-[1.1rem] font-normal leading-normal text-n-3 lg:text-[1.35rem]"
+                      >
+                        All tools, one page
+                      </span>
+                    </h1>
+                  ) : (
+                    <h1 className="mt-7 text-[2.25rem] font-semibold leading-[1.05] tracking-tight text-n-1 lg:text-[3.5rem]">
+                      <span className="block">
+                        <bdi>All tools,</bdi>
+                      </span>
+                      <span className="v2-gradient-text block">
+                        <bdi>one page</bdi>
+                      </span>
+                      <span
+                        dir="rtl"
+                        lang="ug"
+                        className="mt-3 block w-fit font-uyghur text-[1.35rem] font-normal leading-loose tracking-normal text-n-3 lg:text-[1.75rem]"
+                      >
+                        بارلىق قوراللار بىر بەتتە
+                      </span>
+                    </h1>
+                  )}
 
-                  <p className="mt-6 text-n-3">
-                    <bdi dir="ltr">{DESCRIPTION}</bdi>
-                  </p>
-                  <p
-                    dir="rtl"
-                    lang="ug"
-                    className="mt-3 font-uyghur leading-loose text-n-3"
-                  >
-                    {DESCRIPTION_UY}
-                  </p>
+                  {isUy ? (
+                    <>
+                      <p className="mt-6 font-uyghur text-lg leading-loose text-n-3">
+                        {DESCRIPTION_UY}
+                      </p>
+                      <p lang="en" className="mt-3 text-sm text-n-4">
+                        <bdi dir="ltr">{DESCRIPTION}</bdi>
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="mt-6 text-n-3">
+                        <bdi dir="ltr">{DESCRIPTION}</bdi>
+                      </p>
+                      <p
+                        dir="rtl"
+                        lang="ug"
+                        className="mt-3 font-uyghur leading-loose text-n-3"
+                      >
+                        {DESCRIPTION_UY}
+                      </p>
+                    </>
+                  )}
 
                   <dl className="mt-8 flex flex-wrap gap-3">
                     {stats.map((stat) => (
@@ -232,19 +296,18 @@ export default function ToolsIndexPage() {
                         key={stat.key}
                         className="rounded-2xl border border-n-1/10 bg-n-8/60 px-5 py-3 backdrop-blur-sm"
                       >
-                        <dt className="sr-only">{stat.en}</dt>
-                        <dd dir="ltr" className="flex items-baseline gap-2">
-                          <span className="text-xl font-semibold text-n-1">
+                        <dt className="sr-only">{isUy ? stat.uy : stat.en}</dt>
+                        <dd className="flex items-baseline gap-2">
+                          <span dir="ltr" className="text-xl font-semibold text-n-1">
                             {stat.value}
                           </span>
-                          <span className="text-sm text-n-4">{stat.en}</span>
-                          <span
-                            dir="rtl"
-                            lang="ug"
-                            className="font-uyghur text-sm text-n-4"
-                          >
-                            {stat.uy}
-                          </span>
+                          {isUy ? (
+                            <span className="font-uyghur text-sm text-n-3">
+                              {stat.uy}
+                            </span>
+                          ) : (
+                            <span className="text-sm text-n-4">{stat.en}</span>
+                          )}
                         </dd>
                       </div>
                     ))}
@@ -316,30 +379,32 @@ export default function ToolsIndexPage() {
             <nav aria-labelledby="jump-to-category" className="mt-12">
               <h2
                 id="jump-to-category"
-                className="text-sm font-semibold uppercase tracking-wider text-n-4"
+                className={
+                  isUy
+                    ? "font-uyghur text-base font-semibold text-n-3"
+                    : "text-sm font-semibold uppercase tracking-wider text-n-4"
+                }
               >
-                Jump to a category
+                {copy.jump}
               </h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {categoryRegistry.map((category) => (
                   <li key={category.slug}>
                     <a
-                      dir="ltr"
                       href={`#${category.slug}`}
-                      className="v2-filter-chip inline-flex items-center gap-1.5"
+                      className={`v2-filter-chip inline-flex items-center gap-1.5 ${isUy ? "font-uyghur" : ""}`}
                     >
-                      {category.label.en}
-                      <span className="text-n-4">{category.count}</span>
+                      {isUy ? category.label.uy : category.label.en}
+                      <span dir="ltr" className="text-n-4">{category.count}</span>
                     </a>
                   </li>
                 ))}
                 <li>
                   <Link
-                    dir="ltr"
                     href={CATEGORY_BASE_PATH}
-                    className="v2-filter-chip inline-flex items-center gap-1.5"
+                    className={`v2-filter-chip inline-flex items-center gap-1.5 ${isUy ? "font-uyghur" : ""}`}
                   >
-                    Browse by category
+                    {copy.browse}
                     <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </Link>
                 </li>
@@ -360,25 +425,45 @@ export default function ToolsIndexPage() {
                       id={`${category.slug}-heading`}
                       className="flex flex-wrap items-baseline gap-3 text-xl font-semibold text-n-1 lg:text-2xl"
                     >
-                      {category.label.en}
-                      <span
-                        dir="rtl"
-                        lang="ug"
-                        className="font-uyghur text-base font-normal text-n-3"
-                      >
-                        {category.label.uy}
-                      </span>
+                      {isUy ? (
+                        <>
+                          <span className="font-uyghur">{category.label.uy}</span>
+                          <span
+                            dir="ltr"
+                            lang="en"
+                            className="text-sm font-normal text-n-4"
+                          >
+                            {category.label.en}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          {category.label.en}
+                          <span
+                            dir="rtl"
+                            lang="ug"
+                            className="font-uyghur text-base font-normal text-n-3"
+                          >
+                            {category.label.uy}
+                          </span>
+                        </>
+                      )}
                     </h2>
                     <div className="flex items-center gap-4 text-xs">
-                      <span dir="ltr" className="text-n-4">
-                        {categoryToolCount(category)}
-                      </span>
+                      {isUy ? (
+                        <span className="font-uyghur text-sm text-n-4">
+                          {category.count} قورال
+                        </span>
+                      ) : (
+                        <span dir="ltr" className="text-n-4">
+                          {categoryToolCount(category)}
+                        </span>
+                      )}
                       <Link
-                        dir="ltr"
                         href={category.path}
-                        className="inline-flex min-h-6 items-center gap-1 font-medium text-color-1 hover:underline"
+                        className={`inline-flex min-h-11 items-center gap-1 font-medium text-color-1 hover:underline ${isUy ? "font-uyghur text-sm" : ""}`}
                       >
-                        View category
+                        {copy.view}
                         <ArrowUpRight
                           aria-hidden="true"
                           className="h-3.5 w-3.5"

@@ -31,6 +31,12 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - `lib/tools/content.ts` holds verified tool guides, with optional English translations, steps, examples and FAQs. `ToolView` renders the selected-language FAQ and matching JSON-LD together; older guides remain explicitly marked as Uyghur.
 - Decorative text loops use `useVisibleMotion` to run only while visible on desktop without reduced motion. The ecosystem name animation is dynamically imported; the featured text uses native Web Animations.
 - Resend handles newsletter subscriptions and broadcasts.
+- The homepage is deliberately short: Hero, directory, `LatestNews` (the six newest `/news` posts, three on phones), family learning path, core projects, games, extensions, `Community`, FAQ and newsletter. The longer explanatory sections (ecosystem, featured products, collaboration, how-to-use, demo videos, models, getting started) live on `/platform`; their directory links point at `/tools` because `#products` does not exist there.
+- `Community` (`#community`) lists the official channels and a feedback form (suggest a tool, report a mistake, other). `app/api/feedback/route.ts` emails it as plain text through Resend to `FEEDBACK_TO`, falling back to `NEWSLETTER_REPLY_TO`; `lib/feedback.ts` holds the kinds and limits both sides share. Unconfigured, the route answers 503 and the form shows its retry message.
+- `/feed.xml` (`app/feed.xml/route.ts`) is a static RSS 2.0 feed of the 30 newest news posts; `/news` advertises it in metadata and links it.
+- `/tools` leads with the reader's language (from the `[locale]` segment) and prints the other as the smaller line, so both stay in the HTML. Because that text is server-rendered, `setLanguage` calls `router.refresh()` on cookie-following pages.
+- The language switch (`.v2-header-language`) is in the header at every width. There is no floating donate widget; Ko-fi is linked from the footer and the About page.
+- The homepage shows no testimonials or usage statistics: add them only with real, attributable quotes and measured numbers.
 
 - Article content supports native source links and illustrations. Article index dates accept historical publication months or exact days; optional `updatedAt` records an actual editorial review and feeds visible labels, metadata and sitemap dates.
 

@@ -1,20 +1,13 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
-import AIEcosystem from "@/components/sections/AIEcosystem";
-import AIModels from "@/components/sections/AIModels";
-import Benefits from "@/components/sections/Benefits";
-import Collaboration from "@/components/sections/Collaboration";
-import Services from "@/components/sections/Services";
-import AIVideos from "@/components/sections/AIVideos";
 import Projects from "@/components/sections/Projects";
+import LatestNews from "@/components/sections/LatestNews";
+import Community from "@/components/sections/Community";
 import LearningPath from "@/components/sections/LearningPath";
 import Games from "@/components/sections/Games";
 import ChromeExtensions from "@/components/sections/ChromeExtensions";
 import Pricing from "@/components/sections/Pricing";
-import Roadmap from "@/components/sections/Roadmap";
-import Stats from "@/components/sections/Stats";
-import Testimonials from "@/components/sections/Testimonials";
 import Newsletter from "@/components/sections/Newsletter";
 import HomeFaq from "@/components/sections/HomeFaq";
 import { getHomeFaq } from "@/lib/home-faq";
@@ -23,6 +16,7 @@ import KeyboardShortcuts from "@/components/ui/KeyboardShortcuts";
 import ServiceWorkerRegister from "@/components/ui/ServiceWorkerRegister";
 import ButtonGradient from "@/components/svg/ButtonGradient";
 import { tools } from "@/lib/constants";
+import { getNewsPosts } from "@/lib/news";
 import {
   AUTHOR_NAME,
   AUTHOR_URL,
@@ -149,6 +143,18 @@ export default function LocalizedHomePage({
     locale,
   );
   const breadcrumbJsonLd = createBreadcrumbJsonLd(pageUrl);
+  // Only what the strip shows crosses to the client; bodies stay here.
+  const latestNews = getNewsPosts()
+    .slice(0, 6)
+    .map(({ slug, title, titleEn, date, category, summary, summaryEn }) => ({
+      slug,
+      title,
+      titleEn,
+      date,
+      category,
+      summary,
+      summaryEn,
+    }));
 
   return (
     <>
@@ -187,28 +193,18 @@ export default function LocalizedHomePage({
         <Header />
 
         <main className="v2-home-main">
-          {/* Tools first, then the family learning path, then the flagship
-              projects and what the AI tools do, then proof, then what comes
-              next. */}
+          {/* Tools first, then what is new, then the family learning path,
+              the flagship projects, games and extensions, and last the ways
+              to talk back and keep in touch. The longer explanatory sections
+              live on /platform. */}
           <Hero />
           <Projects />
+          <LatestNews posts={latestNews} />
           <LearningPath />
           <Pricing />
-          <AIEcosystem />
-          <Benefits />
-          <Collaboration />
-          <Services />
-          <div id="research">
-            <AIVideos />
-          </div>
           <Games />
           <ChromeExtensions />
-          <Stats />
-          <div id="community">
-            <Testimonials />
-          </div>
-          <AIModels />
-          <Roadmap />
+          <Community />
           <HomeFaq projectCount={tools.length} />
           <Newsletter projectCount={tools.length} />
         </main>

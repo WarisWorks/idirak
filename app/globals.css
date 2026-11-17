@@ -930,12 +930,6 @@ main > div[id] {
   animation: v2-dialog-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Keep the third-party support overlay from covering modal controls. */
-body:has(.v2-mobile-nav-open, .v2-search-backdrop)
-  :is(.floatingchat-container-wrap, .floatingchat-container-wrap-mobi, div[id^="kofi-widget-overlay-"]) {
-  display: none !important;
-}
-
 .v2-search-input-wrap {
   display: flex;
   align-items: center;
@@ -1964,6 +1958,14 @@ blockquote,
   display: inline-flex !important;
 }
 
+/* The language switch stays in the header at every width: readers who came
+   for the other language should not have to open the menu to find it. */
+.v2-header-language {
+  display: inline-flex;
+  min-width: 2.75rem;
+  padding-inline: 0.55rem;
+}
+
 .v2-header-zaman {
   min-height: 2.75rem;
   padding-inline: 0.8rem;
@@ -2651,7 +2653,7 @@ html.dark .v2-path-stage {
 
 /* Hero "who are you?" persona chips. */
 .v2-persona-chip {
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   border: 1px solid rgb(var(--n-1) / 0.1);
   border-radius: 999px;
   background: rgb(var(--n-8) / 0.5);

@@ -66,6 +66,11 @@ const mainPages: MetadataRoute.Sitemap = [
     priority: 0.9,
   },
   {
+    url: siteUrl("/platform"),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  },
+  {
     url: siteUrl("/about"),
     changeFrequency: "monthly",
     priority: 0.9,

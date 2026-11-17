@@ -17,12 +17,14 @@ test("the About support CTA uses the shared Ko-fi destination", () => {
   assert.doesNotMatch(about, /https:\/\/ko-fi\.com/);
 });
 
-test("the About page does not mount another floating Ko-fi widget", () => {
+test("no page mounts a floating Ko-fi widget", () => {
+  // The floating button covered the main call to action on phones; support
+  // links live in the footer and on the About page instead.
   const about = readSource("components/about/AboutPageView.tsx");
   const layout = readSource("app/[locale]/layout.tsx");
 
   assert.doesNotMatch(about, /BmcWidget|kofiWidgetOverlay|overlay-widget\.js/);
-  assert.equal((layout.match(/<BmcWidget \/>/g) ?? []).length, 1);
+  assert.doesNotMatch(layout, /BmcWidget|kofiWidgetOverlay|overlay-widget\.js/);
 });
 
 test("the ecosystem cards are derived from the project registry", () => {

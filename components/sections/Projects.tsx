@@ -282,6 +282,9 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
   return (
     <section
       id="products"
+      // OffscreenMotion can mark this section `data-offscreen` before the
+      // Suspense boundary around it hydrates; that attribute is not React's.
+      suppressHydrationWarning
       className="relative overflow-hidden border-y border-n-1/10 bg-n-8 py-20 lg:py-28"
       dir={dir}
       aria-labelledby="tool-directory-title"
@@ -366,7 +369,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
           <div className="flex items-center gap-4">
             <Link
               href={TOOLS_INDEX_PATH}
-              className="flex items-center gap-1 text-xs font-medium text-color-1 hover:underline"
+              className="flex min-h-11 items-center gap-1 text-xs font-medium text-color-1 hover:underline"
             >
               {content.allTools}
               <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -374,7 +377,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
             {activeCategoryPath && (
               <Link
                 href={activeCategoryPath}
-                className="flex items-center gap-1 text-xs font-medium text-color-1 hover:underline"
+                className="flex min-h-11 items-center gap-1 text-xs font-medium text-color-1 hover:underline"
               >
                 {content.categoryPage}
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />

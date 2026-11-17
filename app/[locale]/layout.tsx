@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
-import BmcWidget from "@/components/BmcWidget";
 import { SpriteDefs } from "@/components/ui/SpriteIcon";
 import OffscreenMotion from "@/components/ui/OffscreenMotion";
 import GlobalSearch from "@/components/ui/GlobalSearch";
@@ -194,7 +193,6 @@ export default async function RootLayout({
           <GlobalSearch />
         </LanguageProvider>
         <OffscreenMotion />
-        <BmcWidget />
       </body>
     </html>
   );

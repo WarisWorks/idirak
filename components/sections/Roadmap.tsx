@@ -56,10 +56,10 @@ export default function Roadmap() {
                 {copy.primary}
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </Link>
-              <a href="#integrations" className={styles.secondary}>
+              <Link href="/tools" className={styles.secondary}>
                 {copy.secondary}
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
           </div>
 
