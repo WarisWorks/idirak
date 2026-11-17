@@ -36,6 +36,9 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - `/feed.xml` (`app/feed.xml/route.ts`) is a static RSS 2.0 feed of the 30 newest news posts; `/news` advertises it in metadata and links it.
 - `/tools` leads with the reader's language (from the `[locale]` segment) and prints the other as the smaller line, so both stay in the HTML. Because that text is server-rendered, `setLanguage` calls `router.refresh()` on cookie-following pages.
 - The language switch (`.v2-header-language`) is in the header at every width. There is no floating donate widget; Ko-fi is linked from the footer and the About page.
+- `/tools/category` and each category page lead with the reader's language like `/tools`, with the other language as the smaller line.
+- `components/ui/ShareButton.tsx` (phone share sheet, otherwise X, Telegram, WhatsApp, Facebook and copy link) is shared by news posts (Uyghur labels), articles and tool pages (labels in the reader's language).
+- `ArticleView` links the first mention of each glossary term through plain `richText`/`articleBody` functions, not components, so the `seen` set lives in one render and server and client markup match.
 - The homepage shows no testimonials or usage statistics: add them only with real, attributable quotes and measured numbers.
 
 - Article content supports native source links and illustrations. Article index dates accept historical publication months or exact days; optional `updatedAt` records an actual editorial review and feeds visible labels, metadata and sitemap dates.

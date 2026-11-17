@@ -31,7 +31,7 @@ import {
   newsPostPath,
 } from "../NewsParts";
 import Reactions from "../Reactions";
-import ShareButton from "../ShareButton";
+import ShareButton from "@/components/ui/ShareButton";
 
 interface Props {
   params: Promise<{ slug: string }>;

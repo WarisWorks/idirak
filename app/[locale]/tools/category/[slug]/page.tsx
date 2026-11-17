@@ -19,7 +19,7 @@ import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
 import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 
 interface Props {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; locale?: string }>;
 }
 
 export function generateStaticParams() {
@@ -98,7 +98,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
+  // The reader's language leads; the other stays in the HTML as the smaller line.
+  const isUy = locale !== "en";
   const category = getCategory(slug);
   if (!category) notFound();
 
@@ -160,27 +162,45 @@ export default async function CategoryPage({ params }: Props) {
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />
         <main className="container py-14 lg:py-20">
-          <nav aria-label="Breadcrumb" className="text-xs text-n-4">
-            <Link href={CATEGORY_BASE_PATH} className="hover:text-color-1">
-              Categories
+          <nav aria-label="Breadcrumb" className={isUy ? "font-uyghur text-sm text-n-4" : "text-xs text-n-4"}>
+            <Link href={CATEGORY_BASE_PATH} className="inline-flex min-h-11 items-center hover:text-color-1">
+              {isUy ? "تۈرلەر" : "Categories"}
             </Link>
             <span className="mx-2" aria-hidden="true">
               /
             </span>
-            <span className="text-n-2">{category.label.en}</span>
+            <span className="text-n-2">{isUy ? category.label.uy : category.label.en}</span>
           </nav>
 
-          <h1 className="mt-5 text-[2rem] font-semibold leading-tight text-n-1 lg:text-[2.75rem]">
-            {category.label.en}
-            <span className="block text-n-3">{category.label.uy}</span>
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-n-3">
-            {describeCategory(category, "en")}
-          </p>
-          <p className="mt-2 max-w-2xl text-n-3" dir="rtl" lang="ug">
-            {describeCategory(category, "uy")}
-          </p>
+          {isUy ? (
+            <>
+              <h1 className="mt-3 font-uyghur text-[2rem] font-semibold leading-snug text-n-1 lg:text-[2.75rem]">
+                {category.label.uy}
+                <span dir="ltr" lang="en" className="mt-2 block w-fit font-sans text-lg font-normal text-n-4">
+                  {category.label.en}
+                </span>
+              </h1>
+              <p className="mt-5 max-w-2xl font-uyghur text-lg leading-loose text-n-3">
+                {describeCategory(category, "uy")}
+              </p>
+              <p lang="en" className="mt-2 max-w-2xl text-sm text-n-4">
+                <bdi dir="ltr">{describeCategory(category, "en")}</bdi>
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 className="mt-3 text-[2rem] font-semibold leading-tight text-n-1 lg:text-[2.75rem]">
+                {category.label.en}
+                <span dir="rtl" lang="ug" className="block font-uyghur text-n-3">{category.label.uy}</span>
+              </h1>
+              <p className="mt-5 max-w-2xl text-n-3">
+                {describeCategory(category, "en")}
+              </p>
+              <p className="mt-2 max-w-2xl font-uyghur text-n-3" dir="rtl" lang="ug">
+                {describeCategory(category, "uy")}
+              </p>
+            </>
+          )}
 
           {category.slug === "ai" && (
             <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-color-1">
@@ -192,7 +212,7 @@ export default async function CategoryPage({ params }: Props) {
                 hrefLang="ug"
                 lang="ug"
                 dir="rtl"
-                className="hover:underline"
+                className={`font-uyghur hover:underline ${isUy ? "order-first" : ""}`}
               >
                 سۈنئىي ئىدراك قوللانمىسى
               </Link>
@@ -202,11 +222,13 @@ export default async function CategoryPage({ params }: Props) {
           <section aria-labelledby="category-tools" className="mt-10">
             <h2
               id="category-tools"
-              className="text-sm font-semibold uppercase tracking-wider text-n-4"
+              className={isUy ? "font-uyghur text-base font-semibold text-n-3" : "text-sm font-semibold uppercase tracking-wider text-n-4"}
             >
-              <bdi dir="ltr">{categoryToolCount(category)}</bdi>
-              {" · "}
-              <bdi lang="ug" dir="rtl">{category.count} قورال</bdi>
+              {isUy ? (
+                <>{category.count} قورال</>
+              ) : (
+                <bdi dir="ltr">{categoryToolCount(category)}</bdi>
+              )}
             </h2>
             <div className="mt-4">
               <CategoryProjectGrid slug={category.slug} />
@@ -216,16 +238,16 @@ export default async function CategoryPage({ params }: Props) {
           <section aria-labelledby="other-categories" className="mt-16">
             <h2
               id="other-categories"
-              className="text-sm font-semibold uppercase tracking-wider text-n-4"
+              className={isUy ? "font-uyghur text-base font-semibold text-n-3" : "text-sm font-semibold uppercase tracking-wider text-n-4"}
             >
-              Other categories
+              {isUy ? "باشقا تۈرلەر" : "Other categories"}
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {siblings.map((entry) => (
                 <li key={entry.slug}>
-                  <Link href={entry.path} className="v2-filter-chip">
-                    {entry.label.en}
-                    <span className="ms-1 text-n-4">{entry.count}</span>
+                  <Link href={entry.path} className={`v2-filter-chip ${isUy ? "font-uyghur" : ""}`}>
+                    {isUy ? entry.label.uy : entry.label.en}
+                    <span dir="ltr" className="ms-1 text-n-4">{entry.count}</span>
                   </Link>
                 </li>
               ))}

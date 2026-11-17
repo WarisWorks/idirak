@@ -238,7 +238,9 @@ export default function AIModels() {
             </h2>
             <p className="v2-section-copy mt-5">{content.description}</p>
           </div>
-          <aside
+          {/* A note inside the section, not a page-level landmark. */}
+          <div
+            role="note"
             className="rounded-3xl border border-color-2/25 bg-n-7/70 p-6 backdrop-blur-xl"
             aria-label={content.disclosureTitle}
           >
@@ -256,7 +258,7 @@ export default function AIModels() {
                 </p>
               </div>
             </div>
-          </aside>
+          </div>
         </div>
 
         <div className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-2">

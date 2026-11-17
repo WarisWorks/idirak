@@ -7,7 +7,24 @@ interface Props {
   url: string;
   title: string;
   summary?: string;
+  /** Language of the labels; news is Uyghur-only, articles and tools follow the reader. */
+  language?: "uy" | "en";
 }
+
+const COPY = {
+  uy: {
+    share: "ھەمبەھىرلەش",
+    shareOn: (name: string) => `${name} دا ھەمبەھىرلەش`,
+    copy: "ئۇلانمىنى كۆچۈرۈش",
+    copied: "ئۇلانما كۆچۈرۈلدى",
+  },
+  en: {
+    share: "Share",
+    shareOn: (name: string) => `Share on ${name}`,
+    copy: "Copy link",
+    copied: "Link copied",
+  },
+} as const;
 
 function XIcon() {
   return (
@@ -38,7 +55,9 @@ function FacebookIcon() {
   );
 }
 
-export default function ShareButton({ url, title, summary }: Props) {
+export default function ShareButton({ url, title, summary, language = "uy" }: Props) {
+  const text = COPY[language];
+  const uyghurFont = language === "uy" ? "font-uyghur" : "";
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -108,10 +127,10 @@ export default function ShareButton({ url, title, summary }: Props) {
         onClick={onShare}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-n-1/10 bg-n-7/50 px-4 py-2 font-uyghur text-sm text-n-1 transition-colors hover:border-color-1/50 hover:bg-color-1/10"
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-n-1/10 bg-n-7/50 px-4 py-2 ${uyghurFont} text-sm text-n-1 transition-colors hover:border-color-1/50 hover:bg-color-1/10`}
       >
         <Share2 size={16} aria-hidden />
-        ھەمبەھىرلەش
+        {text.share}
       </button>
 
       {open ? (
@@ -132,7 +151,7 @@ export default function ShareButton({ url, title, summary }: Props) {
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-n-1/5 text-n-1">
                 {target.icon}
               </span>
-              <span className="font-uyghur">{target.name} دا ھەمبەھىرلەش</span>
+              <span className={uyghurFont}>{text.shareOn(target.name)}</span>
             </a>
           ))}
           <button
@@ -144,7 +163,7 @@ export default function ShareButton({ url, title, summary }: Props) {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-n-1/5 text-n-1">
               <Link2 size={18} aria-hidden />
             </span>
-            <span className="font-uyghur">ئۇلانمىنى كۆچۈرۈش</span>
+            <span className={uyghurFont}>{text.copy}</span>
           </button>
         </div>
       ) : null}
@@ -157,9 +176,9 @@ export default function ShareButton({ url, title, summary }: Props) {
         }`}
       >
         {copied ? (
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-n-8/95 px-5 py-3 font-uyghur text-sm text-n-1 shadow-2xl backdrop-blur-xl">
+          <span className={`inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-n-8/95 px-5 py-3 ${uyghurFont} text-sm text-n-1 shadow-2xl backdrop-blur-xl`}>
             <Check size={16} className="text-emerald-400" aria-hidden />
-            ئۇلانما كۆچۈرۈلدى
+            {text.copied}
           </span>
         ) : null}
       </div>

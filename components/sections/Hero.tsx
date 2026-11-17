@@ -141,7 +141,7 @@ export default function Hero() {
       <div aria-hidden="true" className="v2-atlas-band" />
 
       <div className="container relative z-10">
-        <div className="grid items-center gap-10 pb-12 pt-24 lg:min-h-[calc(100svh-2rem)] lg:grid-cols-[minmax(0,1.04fr)_minmax(25rem,0.96fr)] lg:gap-10 lg:pb-24 lg:pt-32 xl:gap-20">
+        <div className="grid items-center gap-10 pb-12 pt-20 sm:pt-24 lg:min-h-[calc(100svh-2rem)] lg:grid-cols-[minmax(0,1.04fr)_minmax(25rem,0.96fr)] lg:gap-10 lg:pb-24 lg:pt-32 xl:gap-20">
           <div className="max-w-[47rem]">
             <AnnouncementBar />
             <div className="v2-eyebrow">
@@ -152,16 +152,16 @@ export default function Hero() {
               <span>{content.eyebrow}</span>
             </div>
 
-            <h1 className="v2-hero-title mt-8">
+            <h1 className="v2-hero-title mt-5 sm:mt-8">
               <span className="block text-n-1">{content.titleA}</span>
               <span className="v2-gradient-text block">{content.titleB}</span>
             </h1>
 
-            <p className="mt-7 max-w-[41rem] text-base leading-8 text-n-3 sm:text-lg lg:text-xl lg:leading-9">
+            <p className="mt-4 max-w-[41rem] text-base leading-8 sm:mt-7 text-n-3 sm:text-lg lg:text-xl lg:leading-9">
               {content.description}
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
               <Link
                 href="#products"
                 className="v2-primary-button h-12 px-6 sm:w-auto"
