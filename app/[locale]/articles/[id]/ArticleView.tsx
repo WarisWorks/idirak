@@ -220,8 +220,9 @@ export default function ArticleView({
 
   return (
     <div dir={dir}>
-      <header className="relative overflow-hidden border-b border-n-1/10 bg-n-8/80">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(92,124,250,.16),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(34,211,238,.10),transparent_35%)]" />
+      {/* Only the backdrop is clipped: the share menu has to open past the header. */}
+      <header className="relative border-b border-n-1/10 bg-n-8/80">
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_20%_10%,rgba(92,124,250,.16),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(34,211,238,.10),transparent_35%)]" />
         <div className="container relative py-8 sm:py-14">
           <ScrollReveal>
             <nav className="mb-7 flex items-center gap-2 text-sm text-n-4">
