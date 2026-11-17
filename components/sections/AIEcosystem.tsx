@@ -123,7 +123,7 @@ function Core({ language, count }: { language: "uy" | "en"; count: number }) {
           <p className={styles.connectionCount}>
             <span>{count} {content.connected}</span>
           </p>
-          <Link href="#products" className={`v2-primary-button ${styles.coreButton}`}>
+          <Link href="/tools" className={`v2-primary-button ${styles.coreButton}`}>
             <Grid2x2 aria-hidden="true" className="h-4 w-4" />
             {content.all}
           </Link>

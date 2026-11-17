@@ -34,13 +34,13 @@ const pages = [
     icon: LayoutDashboard,
   },
   {
-    href: "#ecosystem",
+    href: "/platform#ecosystem",
     uy: "AI ئېكولوگىيە سىستېمىسى",
     en: "AI Ecosystem",
     icon: Bot,
   },
-  { href: "#models", uy: "AI مودېللىرى", en: "AI Models", icon: FlaskConical },
-  { href: "#research", uy: "تەتقىقات", en: "Research", icon: FileText },
+  { href: "/platform#models", uy: "AI مودېللىرى", en: "AI Models", icon: FlaskConical },
+  { href: "/platform#research", uy: "تەتقىقات", en: "Research", icon: FileText },
   { href: "/articles", uy: "ماقالىلەر", en: "Articles", icon: BookOpen },
   {
     href: "/what-is-idirak",

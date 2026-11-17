@@ -83,7 +83,7 @@ test("the anchor scan finds the links it is meant to guard", () => {
   assert.ok(directory, "expected the tool directory anchor");
   const files = new Set([...directory].map((place) => place.split(":")[0]));
   for (const file of [
-    "components/sections/Benefits.tsx",
+    "components/sections/Pricing.tsx",
     "components/layout/Header.tsx",
   ]) {
     assert.ok(files.has(file), `expected a directory link in ${file}`);

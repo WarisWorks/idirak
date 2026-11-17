@@ -39,7 +39,9 @@ for (const [url, sources] of references) {
   // Next.js serves these file-based metadata assets from app/.
   const appMetadata = ["/favicon.ico", "/icon.svg"].includes(url)
     && existsSync(path.join(root, "app", url.slice(1)));
-  if (!appMetadata && !existsSync(path.join(root, "public", url.slice(1)))) {
+  // A route handler such as app/feed.xml/route.ts serves its URL itself.
+  const routeHandler = existsSync(path.join(root, "app", url.slice(1), "route.ts"));
+  if (!appMetadata && !routeHandler && !existsSync(path.join(root, "public", url.slice(1)))) {
     missing.push(`${url} — ${[...sources].join(", ")}`);
   }
 }

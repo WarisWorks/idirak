@@ -8,7 +8,8 @@ import {
   pageSocialMetadata,
   serializeJsonLd,
 } from "@/lib/seo";
-import { NEWS_PATH, getNewsPosts, toNewsCard } from "@/lib/news";
+import { Rss } from "lucide-react";
+import { NEWS_FEED_PATH, NEWS_PATH, getNewsPosts, toNewsCard } from "@/lib/news";
 import { newsPostPath } from "./NewsParts";
 import NewsIndex from "./NewsIndex";
 
@@ -20,7 +21,10 @@ export const metadata: Metadata = {
   // The brand is written out: the root " | Idirak" template is kept by plain titles too.
   title: { absolute: `${TITLE} | Idirak` },
   description: DESCRIPTION,
-  alternates: { canonical: absoluteUrl(NEWS_PATH) },
+  alternates: {
+    canonical: absoluteUrl(NEWS_PATH),
+    types: { "application/rss+xml": absoluteUrl(NEWS_FEED_PATH) },
+  },
   ...pageSocialMetadata(`${TITLE} | Idirak`, DESCRIPTION, NEWS_PATH),
 };
 
@@ -79,11 +83,8 @@ export default function NewsIndexPage() {
 
               <header className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p
-                    className="mb-3 font-code text-xs uppercase tracking-tagline text-color-1"
-                    dir="ltr"
-                  >
-                    Idirak · IT News
+                  <p className="mb-3 font-uyghur text-sm font-semibold text-color-1">
+                    ئىدراك · تېخنىكا خەۋەرلىرى
                   </p>
                   <h1 className="font-uyghur text-[2.1rem] font-semibold leading-[1.5] text-n-1 md:text-5xl">
                     ئۇچۇر تېخنىكىسى خەۋەرلىرى
@@ -105,6 +106,14 @@ export default function NewsIndexPage() {
                     <span className="block font-uyghur text-2xl text-n-1">ھەر كۈنى</span>
                     يېڭىلىنىدۇ
                   </span>
+                  <span className="h-10 w-px bg-n-1/10" aria-hidden />
+                  <a
+                    href={NEWS_FEED_PATH}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-color-1 hover:underline"
+                  >
+                    <Rss aria-hidden className="h-4 w-4" />
+                    <span dir="ltr">RSS</span>
+                  </a>
                 </div>
               </header>
 

@@ -172,13 +172,13 @@ function ArticleBody({
         }
         if (block.type === "list-item") {
           return (
-            <div key={key} className="flex gap-3 rounded-xl border border-n-1/[0.06] bg-n-1/[0.025] px-4 py-3 leading-7">
+            <div key={key} className="flex gap-3 rounded-xl border border-n-1/[0.06] bg-n-1/[0.025] px-4 py-3 text-[1.0625rem] leading-8">
               <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-color-1" />
               <p><RichText text={block.text} terms={terms} seen={seen} /></p>
             </div>
           );
         }
-        return <p key={key} className="text-base leading-8 text-n-3 sm:text-lg"><RichText text={block.text} terms={terms} seen={seen} /></p>;
+        return <p key={key} className="text-lg leading-9 text-n-3"><RichText text={block.text} terms={terms} seen={seen} /></p>;
       })}
     </article>
   );

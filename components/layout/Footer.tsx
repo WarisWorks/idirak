@@ -116,7 +116,7 @@ export default function Footer() {
         aria-label={isUy ? "قانۇنىي ئۇلانمىلار" : "Site information"}
         className={isUy ? "font-uyghur" : undefined}
       >
-        <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-n-4">
+        <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0 text-sm text-n-4">
           {legalLinks.map((link, index) => (
             <li key={link.href} className="flex items-center gap-3">
               {index > 0 && (
@@ -126,7 +126,7 @@ export default function Footer() {
               )}
               <Link
                 href={link.href}
-                className="rounded transition-colors hover:text-n-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-color-1 focus-visible:ring-offset-4 focus-visible:ring-offset-n-8"
+                className="inline-flex min-h-11 items-center rounded transition-colors hover:text-n-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-color-1 focus-visible:ring-offset-4 focus-visible:ring-offset-n-8"
               >
                 {link.label[language]}
               </Link>

@@ -26,26 +26,22 @@ const navigation = {
     { title: "قوراللار", url: "#products" },
     { title: "ئويۇنلار", url: "/tools/category/games" },
     { title: "ئائىلە ئۆگىنىشى", url: "#learn" },
-    { title: "ئاساسلىق تۈرلەر", url: "#integrations" },
-    { title: "مودېللار", url: "#models" },
-    { title: "ئاچقۇچىلار", url: "#ecosystem" },
-    { title: "تەتقىقات", url: "#research" },
     { title: "ماقالىلەر", url: "/articles" },
     { title: "خەۋەرلەر", url: "/news" },
+    { title: "ئاساسلىق تۈرلەر", url: "#integrations" },
     { title: "جەمئىيەت", url: "#community" },
+    { title: "سۇپا ھەققىدە", url: "/platform" },
   ],
   en: [
     { title: "Workspace", url: "/workspace" },
     { title: "Tools", url: "#products" },
     { title: "Games", url: "/tools/category/games" },
     { title: "Family learning", url: "#learn" },
-    { title: "Core projects", url: "#integrations" },
-    { title: "Models", url: "#models" },
-    { title: "Developers", url: "#ecosystem" },
-    { title: "Research", url: "#research" },
     { title: "Blog", url: "/articles" },
     { title: "News", url: "/news" },
+    { title: "Core projects", url: "#integrations" },
     { title: "Community", url: "#community" },
+    { title: "Platform", url: "/platform" },
   ],
 };
 
@@ -130,7 +126,7 @@ export default function Header() {
 
           <Link
             href={localeHomePath}
-            className="group flex shrink-0 items-center gap-2 sm:gap-3"
+            className="group flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 sm:gap-3"
             // Starts with the visible wordmark and tagline (the space between
             // their spans keeps them two words), so speech control users can
             // say what they see (WCAG 2.5.3).
@@ -196,7 +192,7 @@ export default function Header() {
               <Link
                 href={alternateLocalePath}
                 hrefLang={language === "uy" ? "en" : "ug"}
-                className="v2-language-button v2-desktop-header-control"
+                className="v2-language-button v2-header-language"
                 aria-label={
                   language === "uy"
                     ? "Switch to English"
@@ -209,7 +205,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={toggleLanguage}
-                className="v2-language-button v2-desktop-header-control"
+                className="v2-language-button v2-header-language"
                 aria-label={
                   language === "uy"
                     ? "Switch to English"
@@ -271,7 +267,7 @@ export default function Header() {
                 className="v2-mobile-nav-link"
               >
                 <span className="font-code text-[0.68rem] text-n-3">
-                  0{index + 1}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 <span>{item.title}</span>
                 <ArrowUpRight

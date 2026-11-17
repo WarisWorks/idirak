@@ -98,7 +98,13 @@ export function LanguageProvider({
         const segments = pathname.split("/");
         segments[1] = lang === "uy" ? "ug" : "en";
         router.push(segments.join("/") || "/");
+        return;
       }
+
+      // Every other page follows the `lang` cookie just written, and some of
+      // its text is rendered on the server (the /tools headings), so ask for
+      // the page again in the new language instead of leaving that text behind.
+      router.refresh();
     },
     [pathname, routeLanguage, router],
   );

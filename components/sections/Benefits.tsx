@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { benefits } from "@/lib/constants";
@@ -149,10 +150,10 @@ export default function Benefits() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <a href="#products" className="v2-secondary-button px-5 py-3">
+          <Link href="/tools" className="v2-secondary-button px-5 py-3">
             {content.all}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
