@@ -12,6 +12,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import type { ToolGuide } from "@/lib/tools/content";
 import { CATEGORY_BASE_PATH, TOOLS_INDEX_PATH } from "@/lib/categories";
 import { absoluteUrl, faqPageJsonLd, serializeJsonLd } from "@/lib/seo";
+import ShareButton from "@/components/ui/ShareButton";
 
 type SerializableTool = {
   id: number;
@@ -182,6 +183,12 @@ export default function ToolView({
                     <ArrowLeft className="h-4 w-4" />
                     {copy.back}
                   </Link>
+                  <ShareButton
+                    url={absoluteUrl(`/tools/${tool.id}`)}
+                    title={tool.name[language]}
+                    summary={tool.description[language]}
+                    language={language}
+                  />
                 </div>
               </div>
 

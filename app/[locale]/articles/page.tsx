@@ -630,9 +630,9 @@ export default function ArticlesPage() {
       subtitle:
         "تېخنىكا ۋە سۈنئىي ئىدراكقا دائىر ماقالىلەر بۇ يەردە داۋاملىق قوشۇلۇپ بارىدۇ. ھەر بىر بەت تېخىمۇ راھەت ئوقۇش، تېز كۆرۈش ۋە RTL تەجرىبىسى ئۈچۈن تەرتىپلەنگەن.",
       stats: [
-        { value: `${articles.length}`, label: "TypeScript ماقالە" },
+        { value: `${articles.length}`, label: "ماقالە" },
         { value: `${categories.length}`, label: "تۈركۈم" },
-        { value: "Motion UI", label: "ئوقۇش تەجرىبىسى" },
+        { value: "100%", label: "ھەقسىز ئوقۇش" },
       ],
       panelEyebrow: "تېز باشلاش",
       panelTitle: "بۇ يەردىن تىك باشلاپ ئوقۇڭ",
@@ -643,7 +643,6 @@ export default function ArticlesPage() {
       featuredAction: "ماقالىنى ئېچىش",
       queueLabel: "كېيىنكى ئوقۇش",
       liveLabel: "ھازىر تەييار",
-      staticLabel: "Native React",
       note:
         "بۇ ماقالە بۆلىكى تېخىمۇ كۆپ مەزمۇن قوشۇشقا ماسلاشتۇرۇلدى: تېز يولباشچى، راھەت ئوقۇش ۋە بىر خىل كۆرۈنۈش تەجرىبىسى.",
       searchPlaceholder: "AI ئىزدەڭ... (ChatGPT، Claude، Gemini)",
@@ -656,9 +655,9 @@ export default function ArticlesPage() {
       subtitle:
         "This article section will keep growing with more technology and AI guides. Each page is arranged for cleaner reading, faster scanning, and a better RTL-friendly experience.",
       stats: [
-        { value: `${articles.length}`, label: "TypeScript articles" },
+        { value: `${articles.length}`, label: "articles" },
         { value: `${categories.length}`, label: "categories" },
-        { value: "Motion UI", label: "reading experience" },
+        { value: "100%", label: "free to read" },
       ],
       panelEyebrow: "Start Here",
       panelTitle: "Jump into the core reads",
@@ -669,7 +668,6 @@ export default function ArticlesPage() {
       featuredAction: "Open article",
       queueLabel: "Read next",
       liveLabel: "Now live",
-      staticLabel: "Native React",
       note:
         "This article section is now set up to scale with more content while keeping the reading experience consistent and clean.",
       searchPlaceholder: "Search AI... (ChatGPT, Claude, Gemini)",
@@ -895,7 +893,6 @@ export default function ArticlesPage() {
                           article={article}
                           language={language}
                           liveLabel={content.liveLabel}
-                          staticLabel={content.staticLabel}
                           snippet={snippetById.get(article.id)}
                           query={searchQuery}
                         />
@@ -955,7 +952,6 @@ function FeaturedArticleCard({
     featuredAction: string;
     queueLabel: string;
     liveLabel: string;
-    staticLabel: string;
   };
   snippet?: string;
   query: string;
@@ -1016,7 +1012,6 @@ function FeaturedArticleCard({
               <Calendar className="h-4 w-4" />
               {article.updatedAt ? (language === "uy" ? "يېڭىلانغان " : "Updated ") : ""}{article.updatedAt ?? article.date}
             </span>
-            <span className={styles.chip}>{content.staticLabel}</span>
           </div>
 
           <div className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-color-1 transition-transform duration-200 group-hover:translate-x-1">
@@ -1067,14 +1062,12 @@ function ArticleCard({
   article,
   language,
   liveLabel,
-  staticLabel,
   snippet,
   query,
 }: {
   article: ArticleData;
   language: "uy" | "en";
   liveLabel: string;
-  staticLabel: string;
   snippet?: string;
   query: string;
 }) {
@@ -1131,7 +1124,6 @@ function ArticleCard({
           <Calendar className="h-4 w-4" />
           {article.updatedAt ? (language === "uy" ? "يېڭىلانغان " : "Updated ") : ""}{article.updatedAt ?? article.date}
         </span>
-        <span className={styles.chip}>{staticLabel}</span>
       </div>
 
       <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-color-1 transition-transform duration-200 group-hover:translate-x-1">

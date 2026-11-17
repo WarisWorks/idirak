@@ -17,6 +17,8 @@ import {
   type GlossaryTerm,
 } from "@/lib/articles/glossary";
 import type { PathNav } from "@/lib/articles/path";
+import { absoluteUrl } from "@/lib/seo";
+import ShareButton from "@/components/ui/ShareButton";
 
 interface RelatedTool {
   id: number;
@@ -43,15 +45,15 @@ const iconMap: Record<string, LucideIcon> = {
   globe: Globe, smartphone: Smartphone, database: Database, shield: Shield, zap: Zap,
 };
 
-function RichText({
-  text,
-  terms,
-  seen,
-}: {
-  text: string;
-  terms: GlossaryTerm[];
-  seen: Set<string>;
-}) {
+/*
+  `richText` and `articleBody` are plain functions, not components, on purpose.
+  The first mention of each glossary term is linked, which they track in a
+  `seen` set that ArticleView creates fresh on every render. As components,
+  React renders each of them on its own (twice in development), so the second
+  pass found every term already seen and the client markup stopped matching
+  the server's. Called from ArticleView, they share its one render.
+*/
+function richText(text: string, terms: GlossaryTerm[], seen: Set<string>) {
   const parts = linkGlossaryText(text, terms, seen);
   return (
     <>
@@ -77,17 +79,12 @@ function headingId(index: number) {
   return `section-${index}`;
 }
 
-function ArticleBody({
-  blocks,
-  terms,
-  seen,
-  glossary,
-}: {
-  blocks: ArticleBlock[];
-  terms: GlossaryTerm[];
-  seen: Set<string>;
-  glossary: boolean;
-}) {
+function articleBody(
+  blocks: ArticleBlock[],
+  terms: GlossaryTerm[],
+  seen: Set<string>,
+  glossary: boolean,
+) {
   return (
     <article lang="ug" dir="rtl" className="mx-auto max-w-4xl space-y-6 text-n-2">
       {blocks.map((block, index) => {
@@ -96,7 +93,7 @@ function ArticleBody({
           const Heading = block.level === 1 ? "h2" : block.level === 2 ? "h2" : "h3";
           return (
             <Heading id={headingId(index)} key={key} className={`scroll-mt-28 ${Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}`}>
-              <RichText text={block.text} terms={terms} seen={seen} />
+              {richText(block.text, terms, seen)}
             </Heading>
           );
         }
@@ -116,7 +113,7 @@ function ArticleBody({
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
               </div>
-              <pre dir="ltr" className="max-w-full overflow-x-auto overscroll-x-contain p-4 text-left font-mono text-xs leading-6 text-sky-100 sm:p-5 sm:text-[0.82rem]"><code>{block.text}</code></pre>
+              <pre dir="ltr" tabIndex={0} aria-label="كود" className="max-w-full overflow-x-auto overscroll-x-contain focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-color-1 p-4 text-left font-mono text-xs leading-6 text-sky-100 sm:p-5 sm:text-[0.82rem]"><code>{block.text}</code></pre>
             </div>
           );
         }
@@ -132,7 +129,7 @@ function ArticleBody({
                 sizes="(min-width: 1024px) 56rem, 100vw"
               />
               <figcaption className="px-4 py-3 text-sm leading-6 text-n-4">
-                <RichText text={block.alt} terms={terms} seen={seen} />
+                {richText(block.alt, terms, seen)}
               </figcaption>
             </figure>
           );
@@ -149,7 +146,7 @@ function ArticleBody({
                   <tr className="border-b border-n-1/10">
                     {(block.rows[0] ?? []).map((cell, cellIndex) => (
                       <th key={cellIndex} scope="col" className="bg-n-1/[0.06] px-4 py-3 text-start align-top font-semibold leading-6 text-n-1">
-                        {glossary ? cell : <RichText text={cell} terms={terms} seen={seen} />}
+                        {glossary ? cell : richText(cell, terms, seen)}
                       </th>
                     ))}
                   </tr>
@@ -160,7 +157,7 @@ function ArticleBody({
                   <tr key={bodyIndex} id={rowId || undefined} className={`border-b border-n-1/10 last:border-0 ${rowId ? "scroll-mt-28 target:bg-color-1/10" : ""}`}>
                     {row.map((cell, cellIndex) => (
                       <td key={cellIndex} className="px-4 py-3 align-top leading-6 text-n-3">
-                        {glossary ? cell : <RichText text={cell} terms={terms} seen={seen} />}
+                        {glossary ? cell : richText(cell, terms, seen)}
                       </td>
                     ))}
                   </tr>
@@ -174,11 +171,11 @@ function ArticleBody({
           return (
             <div key={key} className="flex gap-3 rounded-xl border border-n-1/[0.06] bg-n-1/[0.025] px-4 py-3 text-[1.0625rem] leading-8">
               <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-color-1" />
-              <p><RichText text={block.text} terms={terms} seen={seen} /></p>
+              <p>{richText(block.text, terms, seen)}</p>
             </div>
           );
         }
-        return <p key={key} className="text-lg leading-9 text-n-3"><RichText text={block.text} terms={terms} seen={seen} /></p>;
+        return <p key={key} className="text-lg leading-9 text-n-3">{richText(block.text, terms, seen)}</p>;
       })}
     </article>
   );
@@ -223,8 +220,9 @@ export default function ArticleView({
 
   return (
     <div dir={dir}>
-      <header className="relative overflow-hidden border-b border-n-1/10 bg-n-8/80">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(92,124,250,.16),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(34,211,238,.10),transparent_35%)]" />
+      {/* Only the backdrop is clipped: the share menu has to open past the header. */}
+      <header className="relative border-b border-n-1/10 bg-n-8/80">
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_20%_10%,rgba(92,124,250,.16),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(34,211,238,.10),transparent_35%)]" />
         <div className="container relative py-8 sm:py-14">
           <ScrollReveal>
             <nav className="mb-7 flex items-center gap-2 text-sm text-n-4">
@@ -252,6 +250,14 @@ export default function ArticleView({
                   </p>
                 ) : null}
                 <p className="mt-5 max-w-3xl text-base leading-8 text-n-3 sm:text-lg">{article.description[language]}</p>
+                <div className="mt-6">
+                  <ShareButton
+                    url={absoluteUrl(`/articles/${article.id}`)}
+                    title={article.title[language]}
+                    summary={article.description[language]}
+                    language={language}
+                  />
+                </div>
               </div>
               {article.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-n-1/10"><Image src={article.image} alt="" fill className="object-cover" sizes="21rem" /></div> : null}
             </div>
@@ -326,7 +332,7 @@ export default function ArticleView({
             </nav>
           );
         })()}
-        {blocks.length ? <ArticleBody blocks={blocks} terms={glossaryTerms} seen={seen} glossary={isGlossary} /> : <p className="text-center text-n-3">{copy.empty}</p>}
+        {blocks.length ? articleBody(blocks, glossaryTerms, seen, isGlossary) : <p className="text-center text-n-3">{copy.empty}</p>}
       </section>
 
       {faq.length > 0 && (
@@ -336,8 +342,8 @@ export default function ArticleView({
             <dl className="mt-6 space-y-4">
               {faq.map((entry) => (
                 <div key={entry.question} className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4">
-                  <dt className="text-lg font-semibold text-n-1"><RichText text={entry.question} terms={glossaryTerms} seen={seen} /></dt>
-                  <dd className="mt-2 text-base leading-8 text-n-3"><RichText text={entry.answer} terms={glossaryTerms} seen={seen} /></dd>
+                  <dt className="text-lg font-semibold text-n-1">{richText(entry.question, glossaryTerms, seen)}</dt>
+                  <dd className="mt-2 text-base leading-8 text-n-3">{richText(entry.answer, glossaryTerms, seen)}</dd>
                 </div>
               ))}
             </dl>

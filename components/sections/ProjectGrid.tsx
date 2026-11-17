@@ -34,7 +34,7 @@ export default function ProjectGrid({ projects, mobileLimit }: ProjectGridProps)
   const content = copy[language];
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
       {projects.map((tool, index) => {
         const Icon = tool.icon;
         const categoryLabel = getCategoryLabel(
@@ -77,7 +77,7 @@ export default function ProjectGrid({ projects, mobileLimit }: ProjectGridProps)
                       width={640}
                       height={400}
                       sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                      className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="aspect-[2/1] w-full object-cover object-top sm:aspect-[16/10] transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
                 )}
@@ -97,13 +97,13 @@ export default function ProjectGrid({ projects, mobileLimit }: ProjectGridProps)
                     </span>
                   </div>
                 </div>
-                <h3 className="mt-5 text-lg font-semibold text-n-1 transition-colors group-hover:text-color-1">
+                <h3 className="mt-3 text-lg font-semibold sm:mt-5 text-n-1 transition-colors group-hover:text-color-1">
                   {tool.name[language]}
                 </h3>
                 <p className="mt-2 line-clamp-3 text-sm leading-6 text-n-3">
                   {tool.description[language]}
                 </p>
-                <span className="mt-auto flex items-center gap-2 pt-5 pe-24 text-xs font-semibold text-color-1">
+                <span className="mt-auto flex items-center gap-2 pt-4 pe-24 text-xs sm:pt-5 font-semibold text-color-1">
                   {content.open}
                   <ArrowUpRight
                     aria-hidden="true"
