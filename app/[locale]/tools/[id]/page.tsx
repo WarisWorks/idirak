@@ -1,3 +1,4 @@
+import { projectHeading } from "@/lib/tools/headings";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
@@ -50,7 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // segment has no layout of its own to stop it, so the brand must NOT be
   // repeated here — doing so rendered "… | Idirak | Idirak" on all 88 pages.
   // og:title and twitter:title are not templated, so they carry it explicitly.
-  const title = `${tool.name.uy} — ${tool.name.en}`;
+  const heading = projectHeading(tool);
+  const title = `${heading.uy} — ${heading.en}`;
   const socialTitle = `${title} | Idirak`;
   const description = metaDescription(guide?.what ?? tool.description.uy, tool.description.en);
   const url = absoluteUrl(`/tools/${id}`);
