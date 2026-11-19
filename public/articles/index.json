@@ -1,5 +1,42 @@
 [
   {
+    "id": "fei-fei-li-world-labs",
+    "title": {
+      "uy": "Fei-Fei Li ۋە World Labs — ImageNet، دۇنيا مودېللىرى ۋە AMD: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Fei-Fei Li and World Labs — ImageNet, World Models and AMD: What Does She Want From AI?"
+    },
+    "description": {
+      "uy": "Fei-Fei Li كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ چېڭدۇدىن New Jersey دىكى كىر يۇيۇش دۇكىنىغا، Princeton دا باشلانغان ImageNet ۋە 2012-يىلدىكى AlexNet بۇرۇلۇشى، Google Cloud ۋە Project Maven، Stanford HAI، 2024-يىلى قۇرۇلغان World Labs، «بوشلۇق ئىدراكى» ۋە دۇنيا مودېللىرى، Marble ۋە Atlas، 2026-يىلى AMD نىڭ 8.2 مىليارد دوللارلىق سېتىۋېلىشى ۋە تەنقىدلەر.",
+      "en": "Who Fei-Fei Li is and what she wants from AI — from Chengdu and her family's New Jersey dry-cleaning shop to Princeton, ImageNet and the 2012 AlexNet breakthrough, Google Cloud and Project Maven, Stanford HAI, World Labs (2024), spatial intelligence and world models, the Marble and Atlas models, and AMD's $8.2 billion acquisition completed on Nov 16, 2026 — plus critiques, with World Labs, AMD, CNBC, TechCrunch, Ars Technica, Fortune, Stanford and QEPrize sources. AI Leaders series, part 8."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "date": "2026-11-19",
+    "image": "/articles/images/fei-fei-li-world-labs-art.webp",
+    "keywords": [
+      "Fei-Fei Li",
+      "فېي-فېي لى",
+      "World Labs",
+      "ImageNet",
+      "AlexNet",
+      "Marble",
+      "Atlas",
+      "world model",
+      "دۇنيا مودېلى",
+      "spatial intelligence",
+      "بوشلۇق ئىدراكى",
+      "AMD",
+      "Stanford HAI",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-11-19"
+  },
+  {
     "id": "mark-zuckerberg-meta",
     "title": {
       "uy": "Mark Zuckerberg ۋە Meta — Llama، Muse ۋە ئەقلىي كۆزئەينەك: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
