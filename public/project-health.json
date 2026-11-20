@@ -278,10 +278,10 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "kitaphumar": {
+    "kitabhumar": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/kitaphumar.jpg",
+      "shot": "/shots/kitabhumar.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
