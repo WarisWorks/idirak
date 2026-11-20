@@ -283,7 +283,11 @@
       "status": 200,
       "shot": "/shots/kitabhumar.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "ca75d0f24df2",
+      "shotCapturedAt": "2026-11-20T23:42:21Z",
+      "shotSourceUrl": "https://kitabhumar.idirak.com/"
     },
     "konupka": {
       "ok": true,
