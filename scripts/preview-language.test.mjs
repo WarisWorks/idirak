@@ -20,10 +20,10 @@ test("unhealthy projects and missing screenshots still use the fallback", () => 
   assert.equal(projectPreviewUrl(undefined), undefined);
 });
 
-test("Writers, Uyghur English and Characters resolve to their saved previews", () => {
+test("Catalogue projects resolve to their saved previews", () => {
   const catalogue = readProjectCatalogue();
   const manifest = JSON.parse(readFileSync(new URL("../public/project-health.json", import.meta.url)));
-  for (const [id, slug] of [[62, "writers"], [64, "english"], [33, "characters"]]) {
+  for (const [id, slug] of [[62, "writers"], [64, "english"], [33, "characters"], [37, "kitabhumar"]]) {
     assert.equal(catalogue.find(project => project.id === id)?.slug, slug);
     const entry = manifest.projects[slug];
     const shot = projectPreviewUrl(entry);
