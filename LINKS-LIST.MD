@@ -4,9 +4,9 @@ Catalogue updated: 2026-11-21. Last full URL check: 2026-10-10.
 
 Main website: [Idirak](https://www.idirak.com/)
 
-All 100 websites from the tools catalogue, including games, in catalogue source order. English and Uyghur names come from the catalogue. The live homepage also applies new-tool and search ranking.
+All 101 websites from the tools catalogue, including games, in catalogue source order. English and Uyghur names come from the catalogue. The live homepage also applies new-tool and search ranking.
 
-93 tools use `idirak.com` subdomains. Tilim's address passed DNS, deployment-assignment, HTTPS, and browser checks on October 10. Reading Room passed those checks on November 15. Yezam returned HTTP 200 and rendered its Uyghur village scene for the preview on November 21.
+101 tools use `idirak.com` subdomains. Tilim's address passed DNS, deployment-assignment, HTTPS, and browser checks on October 10. Reading Room passed those checks on November 15. Yezam returned HTTP 200 and rendered its Uyghur village scene for the preview on November 21.
 
 | # | English name | Uyghur name | URL |
 | --- | --- | --- | --- |
@@ -110,6 +110,7 @@ All 100 websites from the tools catalogue, including games, in catalogue source 
 | 98 | Teklimakan | تەكلىماكان | <https://teklimakan.idirak.com/> |
 | 99 | Reading Room | كىتابخانا | <https://kitab.idirak.com/> |
 | 100 | Yezam — Uyghur Village | يېزام · ئۇيغۇر كەنتى | <https://yezam.idirak.com/> |
+| 101 | Uyghur Subtitle Studio | ئاستى يېزىق ئىشخانىسى | <https://subtitle.idirak.com/> |
 
 Domain policy: all tools should eventually use `idirak.com` subdomains. `tilim.net` is being retired with automatic renewal disabled; its working addresses remain temporarily during Tilim's transition. Do not purchase or renew additional domains.
 

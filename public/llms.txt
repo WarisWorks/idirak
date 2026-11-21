@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 100 free tools for the Uyghur language community across 10 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 101 free tools for the Uyghur language community across 10 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -34,7 +34,7 @@
 - [Education](https://www.idirak.com/tools/category/education): 23 tools
 - [Games](https://www.idirak.com/tools/category/games): 17 tools
 - [AI](https://www.idirak.com/tools/category/ai): 16 tools
-- [Design & Art](https://www.idirak.com/tools/category/design): 12 tools
+- [Design & Art](https://www.idirak.com/tools/category/design): 13 tools
 - [Culture](https://www.idirak.com/tools/category/culture): 11 tools
 - [Productivity](https://www.idirak.com/tools/category/productivity): 7 tools
 - [Language](https://www.idirak.com/tools/category/language): 4 tools
@@ -42,7 +42,7 @@
 - [Faith](https://www.idirak.com/tools/category/faith): 3 tools
 - [Lifestyle](https://www.idirak.com/tools/category/lifestyle): 3 tools
 
-## All Tools (100)
+## All Tools (101)
 
 ### Education
 
@@ -123,6 +123,7 @@
 - [Arzu](https://arzu.idirak.com/) (ئارزۇ) — Share your wishes and dreams.
 - [Neqish](https://neqish.idirak.com/) (نەقىش) — Traditional Uyghur motifs, doppa symbols and what they mean.
 - [Uyghur Sketchbook](https://sizma.idirak.com/) (ئۇيغۇر سىزما دەپتىرى) — Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan.
+- [Uyghur Subtitle Studio](https://subtitle.idirak.com/) (ئاستى يېزىق ئىشخانىسى) — Edit video captions locally in your browser: import SRT or WebVTT, adjust Uyghur and bilingual text and timing, split or merge cues, preview caption styles, export SRT, VTT or JSON, and save drafts on this device. No account required.
 
 ### Culture
 

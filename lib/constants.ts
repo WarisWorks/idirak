@@ -7,6 +7,7 @@ import {
   Brain,
   Braces,
   CalendarDays,
+  Captions,
   Crosshair,
   CheckSquare,
   ChefHat,
@@ -1145,6 +1146,18 @@ export const tools: Tool[] = [
     url: "https://yezam.idirak.com/",
     icon: Home,
     category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
+    isNew: true,
+  },
+  {
+    id: 105,
+    name: { uy: "ئاستى يېزىق ئىشخانىسى", en: "Uyghur Subtitle Studio" },
+    description: {
+      uy: "توركۆرگۈدە سىن ئاستى يېزىقلىرىنى تەھرىرلەڭ: SRT ۋە WebVTT كىرگۈزۈش، ئۇيغۇرچە ۋە قوش تىللىق تېكىست ۋە ۋاقىتنى تەڭشەش، بۆلەكلەرنى بۆلۈش ياكى بىرلەشتۈرۈش، ئۇسلۇبنى ئالدىن كۆرۈش، SRT/VTT/JSON چىقىرىش ۋە لايىھىلەرنى ئۈسكۈنىدە ساقلاش. ھېسابات ھاجەتسىز.",
+      en: "Edit video captions locally in your browser: import SRT or WebVTT, adjust Uyghur and bilingual text and timing, split or merge cues, preview caption styles, export SRT, VTT or JSON, and save drafts on this device. No account required.",
+    },
+    url: "https://subtitle.idirak.com/",
+    icon: Captions,
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
     isNew: true,
   },
 ];
