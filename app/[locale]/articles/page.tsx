@@ -140,6 +140,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "fei-fei-li-world-labs": {
+    badgeClass: "border-orange-300/25 bg-orange-300/10 text-orange-100",
+    iconClass: "from-orange-400 to-teal-300",
+    lineClass: "from-orange-400 via-amber-300 to-teal-300",
+    chipClass: "border-orange-300/20 bg-orange-300/10 text-orange-100",
+    glow: "linear-gradient(135deg, rgba(251, 146, 60, 0.18), transparent 50%)",
+  },
   "mark-zuckerberg-meta": {
     badgeClass: "border-blue-300/25 bg-blue-300/10 text-blue-100",
     iconClass: "from-blue-400 to-cyan-300",

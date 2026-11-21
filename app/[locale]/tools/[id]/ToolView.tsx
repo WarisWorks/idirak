@@ -2,6 +2,7 @@
 
 import { learningLaunchUrl, ogenPracticeLinks } from "@/lib/learning-links";
 
+import { projectHeading } from "@/lib/tools/headings";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ExternalLink, ArrowLeft } from "lucide-react";
@@ -159,7 +160,7 @@ export default function ToolView({
                       )}
                     </div>
                     <h1 className="text-3xl lg:text-4xl font-bold text-n-1 leading-tight">
-                      {tool.name[language]}
+                      {projectHeading(tool)[language]}
                     </h1>
                   </div>
                 </div>

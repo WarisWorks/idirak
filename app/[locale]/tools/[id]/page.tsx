@@ -1,3 +1,4 @@
+import { projectHeading } from "@/lib/tools/headings";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
@@ -54,9 +55,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // repeated here — doing so rendered "… | Idirak | Idirak" on all 88 pages.
   // og:title and twitter:title are not templated, so they carry it explicitly.
   // The English address (/en/tools/…) leads with English instead.
+  const heading = projectHeading(tool);
   const title = isEn
-    ? `${tool.name.en} — ${tool.name.uy}`
-    : `${tool.name.uy} — ${tool.name.en}`;
+    ? `${heading.en} — ${heading.uy}`
+    : `${heading.uy} — ${heading.en}`;
   const socialTitle = `${title} | Idirak`;
   const description = isEn
     ? metaDescription(guide?.en?.what ?? tool.description.en, tool.description.uy)

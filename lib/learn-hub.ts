@@ -45,10 +45,10 @@ const LEARN_GROUPS: readonly {
     key: "lessons",
     title: { uy: "سىستېمىلىق دەرس ۋە سۆزلەر", en: "Lessons and words" },
     summary: {
-      uy: "ئۇيغۇر تىلىنى قەدەممۇ-قەدەم ئۆگىنىڭ، رەسىملىك سۆزلەرنى ئاۋازى بىلەن ئۆگىنىڭ، ئۇيغۇرچە يېزىشنى مەشىق قىلىڭ.",
-      en: "Learn Uyghur step by step, learn picture words with audio, and practise typing in Uyghur.",
+      uy: "رەسىم ۋە ئاۋاز ئارقىلىق يېڭى سۆزلەرنى ئۆگىنىڭ، مەنىسىنى لۇغەتتىن ئىزدەڭ ۋە ئۇيغۇرچە خەت بېسىشنى مەشىق قىلىڭ.",
+      en: "Learn new words with pictures and audio, look up their meanings in Lughet, and practise typing in Uyghur.",
     },
-    toolIds: [31, 36, 7],
+    toolIds: [31, 36, 100, 7],
   },
   {
     key: "practice",
@@ -57,7 +57,7 @@ const LEARN_GROUPS: readonly {
       uy: "تەلەپپۇزنى ئاڭلاڭ، ئىملانى تەكشۈرۈڭ، ئۇيغۇرچە سۆزلىشىشنى مەشىق قىلىڭ.",
       en: "Hear pronunciation, check spelling and practise conversation in Uyghur.",
     },
-    toolIds: [52, 85, 28],
+    toolIds: [103, 52, 85, 28],
   },
 ];
 
