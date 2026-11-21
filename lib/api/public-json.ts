@@ -1,3 +1,4 @@
+import { CONTENT_USE_ANCHOR } from "@/lib/content-license";
 import { SITE_URL } from "@/lib/seo";
 
 /**
@@ -9,7 +10,7 @@ export const API_LICENSE = {
   name: "CC BY-NC 4.0",
   url: "https://creativecommons.org/licenses/by-nc/4.0/",
   attribution: "Idirak — https://www.idirak.com/",
-  terms: `${SITE_URL}/what-is-idirak#content-use`,
+  terms: `${SITE_URL}/what-is-idirak#${CONTENT_USE_ANCHOR}`,
 } as const;
 
 export function publicJson(

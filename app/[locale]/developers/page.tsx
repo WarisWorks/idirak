@@ -4,6 +4,7 @@ import Script from "next/script";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { API_LICENSE } from "@/lib/api/public-json";
+import { CONTENT_USE_ANCHOR } from "@/lib/content-license";
 import { absoluteUrl, pageSocialMetadata } from "@/lib/seo";
 
 const TITLE = "Idirak Open Data API for Developers | ئاچقۇچىلار ئۈچۈن";
@@ -124,7 +125,7 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
             {isUy ? (
               <>
                 مەزمۇنلار <a href={API_LICENSE.url} dir="ltr" className="text-color-1 underline">{API_LICENSE.name}</a> ئىجازىتى بىلەن: Idirak نىڭ نامىنى كۆرسىتىپ ۋە www.idirak.com غا ئۇلانما بېرىپ، سودا مەقسىتى بولمىغان ئىشلارغا ھەقسىز ئىشلىتىڭ.{" "}
-                <Link href="/what-is-idirak#content-use" className="text-color-1 underline">تولۇق شەرتلەر</Link>
+                <Link href={`/what-is-idirak#${CONTENT_USE_ANCHOR}`} className="text-color-1 underline">تولۇق شەرتلەر</Link>
               </>
             ) : (
               <>
@@ -132,7 +133,7 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
                 <a href={API_LICENSE.url} className="text-color-1 underline">{API_LICENSE.name}</a>: free for
                 non-commercial use with credit to Idirak and a link to www.idirak.com. Please cache responses
                 rather than calling on every page view.{" "}
-                <Link href="/what-is-idirak#content-use" className="text-color-1 underline">Full terms</Link>
+                <Link href={`/what-is-idirak#${CONTENT_USE_ANCHOR}`} className="text-color-1 underline">Full terms</Link>
               </>
             )}
           </p>
