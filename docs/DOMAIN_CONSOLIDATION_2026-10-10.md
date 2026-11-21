@@ -46,4 +46,5 @@ An initial local DNS lookup retained a negative cache from before the CNAME was 
 - Greeting Cards needed no new domain. The Netlify `tebrik` project already had `card.idirak.com` as its primary domain, and the app's own canonical names it. Only the catalogue still pointed at `tebrik.netlify.app`.
 - Each new origin was checked over HTTPS with certificate validation before the catalogue changed. `lib/constants.ts`, `LINKS-LIST.MD`, `public/project-health.json` (`shotSourceUrl`) and the generated `public/llms.txt` now use the `idirak.com` addresses.
 - The old `vercel.app` and `netlify.app` addresses still answer, so existing links keep working.
+- The registry derives a subdomain app's slug from its hostname, so seven slugs changed. Their manifest keys and screenshot files were renamed together (`public/shots/<slug>.jpg`, where the capture script looks). Their former slugs are kept in `legacyToolSlugs` in `next.config.ts`, so `/tools/greeting-cards` and the like still redirect to `/tools/<id>`.
 - Still to do in each app's own repository: canonical, Open Graph and sitemap URLs that still name the old host.

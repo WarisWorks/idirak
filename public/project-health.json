@@ -99,7 +99,7 @@
     "maliye": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/budget-manager.jpg",
+      "shot": "/shots/maliye.jpg",
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "ug",
@@ -124,7 +124,7 @@
     "haraktir": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/characters.jpg",
+      "shot": "/shots/haraktir.jpg",
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "en",
@@ -236,14 +236,14 @@
     "card": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/greeting-cards.jpg",
+      "shot": "/shots/card.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
     "teswir": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/hashtag-generator.jpg",
+      "shot": "/shots/teswir.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -587,7 +587,7 @@
     "saghlam": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/stay-healthy.jpg",
+      "shot": "/shots/saghlam.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -659,7 +659,7 @@
     "ulan": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/ulan-ai.jpg",
+      "shot": "/shots/ulan.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -719,7 +719,7 @@
     "waqit": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/world-clock.jpg",
+      "shot": "/shots/waqit.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },

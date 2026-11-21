@@ -80,3 +80,13 @@ test("all refreshed screenshots exist, match their cache version and record Uygh
     assert.equal(new URL(entry.shotSourceUrl).protocol,"https:");
   }
 });
+
+test("every saved preview lives at public/shots/<slug>.jpg, where the capture script looks for it", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../public/project-health.json", import.meta.url)));
+  for (const [slug, entry] of Object.entries(manifest.projects)) {
+    if (!entry.shot) continue;
+    // A query string is only a cache key; the file name is what matters.
+    assert.equal(entry.shot.split("?")[0], `/shots/${slug}.jpg`, `${slug} preview path`);
+    assert.equal(readFileSync(new URL(`../public/shots/${slug}.jpg`, import.meta.url)).readUInt16BE(0), 0xffd8);
+  }
+});
