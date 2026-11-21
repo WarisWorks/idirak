@@ -71,6 +71,10 @@ const legalLinks = [
     label: { uy: "مەخپىيەتلىك", en: "Privacy" },
   },
   {
+    href: "/status",
+    label: { uy: "مۇلازىمەت ھالىتى", en: "Status" },
+  },
+  {
     href: "/what-is-idirak",
     label: { uy: "ئىدراك نېمە؟", en: "What is Idirak" },
   },
