@@ -445,14 +445,6 @@ export const tools: Tool[] = [
     category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
   },
   {
-    id: 16,
-    name: { uy: "ئۇلىنىش AI", en: "Ulan AI" },
-    description: { uy: "AI قوراللىرى ۋە ئۇيغۇر تېخنىكا", en: "Uyghur AI tools and technology resources." },
-    url: "https://ulan.idirak.com/",
-    icon: Brain,
-    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
-  },
-  {
     id: 17,
     name: { uy: "رىۋايەت", en: "Riwayet" },
     description: { uy: "ئويۇن تەشۋىقات بېتى", en: "Promotional site for a game." },

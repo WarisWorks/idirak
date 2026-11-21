@@ -71,7 +71,6 @@ const legacyToolSlugs: Partial<Record<number, readonly string[]>> = {
   // from their names; the slug is now the idirak.com subdomain label.
   2: ["greeting-cards"],
   9: ["world-clock"],
-  16: ["ulan-ai"],
   21: ["budget-manager"],
   23: ["stay-healthy"],
   29: ["hashtag-generator"],
@@ -94,6 +93,28 @@ const retiredCategories: Readonly<Record<string, string>> = {
   research: "culture",
   crypto: "tools",
 };
+
+// Tools taken down for good. Their directory pages send visitors and search
+// engines to the category they were in, rather than answering 404.
+const removedTools: ReadonlyArray<{ id: number; slugs: readonly string[]; category: string }> = [
+  // Ulan AI (ulan.idirak.com), retired 2026-11-21.
+  { id: 16, slugs: ["ulan", "ulan-ai"], category: "ai" },
+];
+
+const removedToolRedirects = removedTools.flatMap(({ id, slugs, category }) => {
+  const destination = canonicalUrl(`/tools/category/${category}`);
+  const sources = [
+    `/tools/${id}`,
+    `/tools/${id}.html`,
+    // The English address of a tool page, and the internal Uyghur form.
+    `/en/tools/${id}`,
+    `/ug/tools/${id}`,
+    ...slugs.flatMap((slug) =>
+      [`/tools/${slug}`, `/projects/${slug}`, `/tool/${slug}`].flatMap((path) => [path, `${path}.html`]),
+    ),
+  ];
+  return sources.map((source) => ({ source, destination, permanent: true }));
+});
 
 const retiredCategoryRedirects = Object.entries(retiredCategories).map(
   ([from, to]) => ({
@@ -277,6 +298,7 @@ const nextConfig: NextConfig = {
       ...canonicalArticleRedirects,
       ...canonicalToolRedirects,
       ...retiredCategoryRedirects,
+      ...removedToolRedirects,
       {
         source: "/:path*",
         has: [{ type: "host", value: "idirak.com" }],
