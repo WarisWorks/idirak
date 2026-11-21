@@ -585,7 +585,11 @@
       "status": 200,
       "shot": "/shots/tap.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "d9067acf021e",
+      "shotCapturedAt": "2026-11-21T00:43:33Z",
+      "shotSourceUrl": "https://tap.idirak.com/"
     },
     "teglik": {
       "ok": true,
