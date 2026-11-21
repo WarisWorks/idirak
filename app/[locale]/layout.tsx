@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
 import { SpriteDefs } from "@/components/ui/SpriteIcon";
 import SiteAnalytics from "@/components/ui/SiteAnalytics";
+import ThemeSync from "@/components/ui/ThemeSync";
+import { THEME_SCRIPT } from "@/lib/theme";
 import OffscreenMotion from "@/components/ui/OffscreenMotion";
 import GlobalSearch from "@/components/ui/GlobalSearch";
 import localFont from "next/font/local";
@@ -149,23 +151,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(() => {
-              try {
-                const stored = localStorage.getItem("idirak-theme");
-                const dark = stored
-                  ? stored === "dark"
-                  : window.matchMedia("(prefers-color-scheme: dark)").matches;
-                document.documentElement.classList.toggle("dark", dark);
-                document.documentElement.style.colorScheme = dark ? "dark" : "light";
-              } catch {
-                document.documentElement.classList.add("dark");
-                document.documentElement.style.colorScheme = "dark";
-              }
-            })();`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* The Uyghur face (app/globals.css): most pages open on Uyghur text. */}
         <link
           rel="preload"
@@ -193,6 +179,7 @@ export default async function RootLayout({
           */}
           <GlobalSearch />
         </LanguageProvider>
+        <ThemeSync />
         <OffscreenMotion />
         {/*
           Page view counts only on the Vercel production host, which serves the
