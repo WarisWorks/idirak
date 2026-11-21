@@ -96,7 +96,7 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "budget-manager": {
+    "maliye": {
       "ok": true,
       "status": 200,
       "shot": "/shots/budget-manager.jpg",
@@ -105,7 +105,7 @@
       "shotLanguage": "ug",
       "shotVersion": "cc8c829cefe8",
       "shotCapturedAt": "2026-11-21T00:32:03.868Z",
-      "shotSourceUrl": "https://maliye.vercel.app/"
+      "shotSourceUrl": "https://maliye.idirak.com/"
     },
     "bulbulbagh": {
       "ok": true,
@@ -121,7 +121,7 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "characters": {
+    "haraktir": {
       "ok": true,
       "status": 200,
       "shot": "/shots/characters.jpg",
@@ -130,7 +130,7 @@
       "shotLanguage": "en",
       "shotVersion": "2f7646d94f09",
       "shotCapturedAt": "2026-11-21T02:06:54Z",
-      "shotSourceUrl": "https://haraktir.netlify.app/"
+      "shotSourceUrl": "https://haraktir.idirak.com/"
     },
     "chat": {
       "ok": true,
@@ -233,14 +233,14 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "greeting-cards": {
+    "card": {
       "ok": true,
       "status": 200,
       "shot": "/shots/greeting-cards.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "hashtag-generator": {
+    "teswir": {
       "ok": true,
       "status": 200,
       "shot": "/shots/hashtag-generator.jpg",
@@ -584,7 +584,7 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "stay-healthy": {
+    "saghlam": {
       "ok": true,
       "status": 200,
       "shot": "/shots/stay-healthy.jpg",
@@ -656,7 +656,7 @@
       "shotCapturedAt": "2026-10-03",
       "shotSourceUrl": "https://tts.idirak.com/"
     },
-    "ulan-ai": {
+    "ulan": {
       "ok": true,
       "status": 200,
       "shot": "/shots/ulan-ai.jpg",
@@ -716,7 +716,7 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "world-clock": {
+    "waqit": {
       "ok": true,
       "status": 200,
       "shot": "/shots/world-clock.jpg",

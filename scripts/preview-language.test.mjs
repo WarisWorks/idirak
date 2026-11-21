@@ -24,7 +24,7 @@ test("unhealthy projects and missing screenshots still use the fallback", () => 
 test("Catalogue projects resolve to their saved previews", () => {
   const catalogue = readProjectCatalogue();
   const manifest = JSON.parse(readFileSync(new URL("../public/project-health.json", import.meta.url)));
-  for (const [id, slug] of [[62, "writers"], [64, "english"], [33, "characters"], [37, "kitabhumar"]]) {
+  for (const [id, slug] of [[62, "writers"], [64, "english"], [33, "haraktir"], [37, "kitabhumar"]]) {
     assert.equal(catalogue.find(project => project.id === id)?.slug, slug);
     const entry = manifest.projects[slug];
     const shot = projectPreviewUrl(entry);
@@ -44,7 +44,7 @@ test("new preview bytes invalidate stale image caches without breaking old manif
 
 test("classification checks actual heading content rather than an English page's Uyghur label", () => {
   assert.equal(previewLanguage({heading:"ئۇيغۇرچىنى AI كۈچى بىلەن تەرجىمە قىلىڭ", lang:"en"}), "ug");
-  assert.equal(previewLanguage({slug:"characters",heading:"Uyghur stories, forms, and memory",lang:"ug",text:"ئۇيغۇرچە"}), "en");
+  assert.equal(previewLanguage({slug:"haraktir",heading:"Uyghur stories, forms, and memory",lang:"ug",text:"ئۇيغۇرچە"}), "en");
   assert.equal(previewLanguage({heading:"Learn English the way you think",text:"ئۇيغۇرچە ئىنگلىزچە ئۆگىنىش",lang:"en"}), "en");
   assert.equal(previewLanguage({heading:"",text:""}), "en");
 });

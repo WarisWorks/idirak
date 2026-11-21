@@ -87,8 +87,8 @@
 - [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI translation between Uyghur and other Turkic languages.
 - [Idirak Search](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — AI search that answers questions in Uyghur directly.
 - [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
-- [Ulan AI](https://ulan-ai.vercel.app/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
-- [Characters](https://haraktir.netlify.app/) (خاراكتېر) — Uyghur family characters, illustrated stories and architecture in one collection.
+- [Ulan AI](https://ulan.idirak.com/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
+- [Characters](https://haraktir.idirak.com/) (خاراكتېر) — Uyghur family characters, illustrated stories and architecture in one collection.
 - [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
 - [Zerre +](https://zerre.idirak.com/) (زەررە) — Interactive 3D particle art with Uyghur cultural and cosmic forms.
 - [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
@@ -100,7 +100,7 @@
 ### Games
 
 - [Word Chain Game](https://zenjirsoz.idirak.com/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
-- [Riwayet](https://riwayet-six.vercel.app/) (رىۋايەت) — Promotional site for a game.
+- [Riwayet](https://riwayet.idirak.com/) (رىۋايەت) — Promotional site for a game.
 - [Rhythm Game](https://retim.idirak.com/) (رېتىم- ئويۇن) — Read Uyghur words aloud to a metronome: a rhythm practice game with 60 levels.
 - [Bazar](https://bazar.idirak.com/) (بازار) — Build your own Kashgar bazaar in a city-building game.
 - [Oyun Idirak](https://oyun.idirak.com/) (ئويۇن ئىدراك) — Uyghur games hub — all games in one place.
@@ -118,7 +118,7 @@
 ### Tools
 
 - [Map](https://map.idirak.com/) (خەرىتە) — Uyghur location map and exploration platform.
-- [World Clock](https://waqit.vercel.app/) (دۇنيا سائىتى) — Check time around the globe.
+- [World Clock](https://waqit.idirak.com/) (دۇنيا سائىتى) — Check time around the globe.
 - [Power QR](https://qr.idirak.com/) (Power QR) — Create Uyghur QR codes and tools.
 - [Heads Up!](https://tap.idirak.com/) (تېپىڭ) — Family & Party Game.
 - [Speed Test](https://speed.idirak.com/) (تېزلىك سىنىقى) — Test your internet speed - Download, Upload & Ping.
@@ -137,7 +137,7 @@
 ### Graphics
 
 - [Wallpaper](https://teglik.idirak.com/) (تەگلىكلەر) — Downloadable wallpaper collection.
-- [Greeting Cards](https://tebrik.netlify.app/) (تەبرىكنامە) — Create personalised greeting cards.
+- [Greeting Cards](https://card.idirak.com/) (تەبرىكنامە) — Create personalised greeting cards.
 - [Background Remover](https://tegsiz.idirak.com/) (تەگسىز) — Remove image backgrounds instantly.
 - [Resimger](https://resimger.idirak.com/) (رەسىمگەر) — Convert, resize and compress images: WebP, AVIF, PNG, JPG, TIFF and GIF.
 - [Paint](https://boyash.idirak.com/) (بوياش) — Free colouring pages for children to colour online or print.
@@ -179,7 +179,7 @@
 ### Intelligence
 
 - [AI Chat](https://chat.idirak.com/) (AI پاراڭ) — Currently in internal testing.
-- [Hashtag Generator](https://teswir.vercel.app/) (ھەشتەگ ھاسىللىغۇچ) — Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key.
+- [Hashtag Generator](https://teswir.idirak.com/) (ھەشتەگ ھاسىللىغۇچ) — Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key.
 
 ### Service
 
@@ -197,11 +197,11 @@
 
 ### Finance
 
-- [Budget Manager](https://maliye.vercel.app/) (كىرىم-چىقىم باشقۇرۇش) — Manage income and expenses easily.
+- [Budget Manager](https://maliye.idirak.com/) (كىرىم-چىقىم باشقۇرۇش) — Manage income and expenses easily.
 
 ### Health
 
-- [Stay Healthy](https://saghlam.vercel.app/) (سالامەت بولۇڭ) — Stay mindful about your health.
+- [Stay Healthy](https://saghlam.idirak.com/) (سالامەت بولۇڭ) — Stay mindful about your health.
 
 ### Productivity
 

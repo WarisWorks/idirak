@@ -22,36 +22,36 @@ All 101 websites from the tools catalogue, including games, in catalogue source 
 | 10 | Islam | ئىسلام | <https://islam.idirak.com/> |
 | 11 | Wallpaper | تەگلىكلەر | <https://teglik.idirak.com/> |
 | 12 | Uyghur Cuisine | ئۇيغۇر تائاملىرى | <https://recipe.idirak.com/> |
-| 13 | Greeting Cards | تەبرىكنامە | <https://tebrik.netlify.app/> |
+| 13 | Greeting Cards | تەبرىكنامە | <https://card.idirak.com/> |
 | 14 | Background Remover | تەگسىز | <https://tegsiz.idirak.com/> |
 | 15 | Planets Explorer | پىلانىتلار تور بېتى | <https://planit.idirak.com/> |
 | 16 | Trace & Write | ئىزلاپ يېزىش | <https://depter.idirak.com/> |
 | 17 | Wisdom Treasury | ھېكىمەت خەزىنىسى | <https://hekimet.idirak.com/> |
 | 18 | KeyDrill | كونۇپكا - قول كۆندۈرۈش | <https://konupka.idirak.com/> |
 | 19 | Word Chain Game | سۆز زەنجىرى ئويۇنى | <https://zenjirsoz.idirak.com/> |
-| 20 | World Clock | دۇنيا سائىتى | <https://waqit.vercel.app/> |
+| 20 | World Clock | دۇنيا سائىتى | <https://waqit.idirak.com/> |
 | 21 | Oghuz AI | ئوغۇز AI | <https://oghuzai.idirak.com/> |
 | 22 | Qolay | قولاي | <https://qolay.idirak.com/> |
 | 23 | Idirak Search | ئىدراك ئىزدەش بېتى | <https://search.idirak.com/> |
 | 24 | Idrak AI | ئۇيغۇر سۈنئىي ئەقىل بېتى | <https://ai.idirak.com/> |
 | 25 | Uyghur Scholar | ئۇيغۇر ئالىم | <https://uyghur.idirak.com/> |
-| 26 | Ulan AI | ئۇلىنىش AI | <https://ulan-ai.vercel.app/> |
-| 27 | Riwayet | رىۋايەت | <https://riwayet-six.vercel.app/> |
+| 26 | Ulan AI | ئۇلىنىش AI | <https://ulan.idirak.com/> |
+| 27 | Riwayet | رىۋايەت | <https://riwayet.idirak.com/> |
 | 28 | Tilim | تىلىم | <https://tilim.idirak.com/> |
 | 29 | Fairy Tale Treasury | چۆچەكلەر خەزىنىسى | <https://chochek.idirak.com/> |
-| 30 | Budget Manager | كىرىم-چىقىم باشقۇرۇش | <https://maliye.vercel.app/> |
+| 30 | Budget Manager | كىرىم-چىقىم باشقۇرۇش | <https://maliye.idirak.com/> |
 | 31 | Resimger | رەسىمگەر | <https://resimger.idirak.com/> |
-| 32 | Stay Healthy | سالامەت بولۇڭ | <https://saghlam.vercel.app/> |
+| 32 | Stay Healthy | سالامەت بولۇڭ | <https://saghlam.idirak.com/> |
 | 33 | Programming Languages | پروگرامما تىلى | <https://programmer.idirak.com/> |
 | 34 | Crypto Market | كىرىپتو بازار Crypto | <https://crypto.idirak.com/> |
 | 35 | Qolay Mini Tools | قولاي كىچىك قوراللار | <https://widget.idirak.com/> |
 | 36 | Translation Hub | تەرجىمە تىللار | <https://terjime.idirak.com/> |
 | 37 | AI Chat | AI پاراڭ | <https://chat.idirak.com/> |
-| 38 | Hashtag Generator | ھەشتەگ ھاسىللىغۇچ | <https://teswir.vercel.app/> |
+| 38 | Hashtag Generator | ھەشتەگ ھاسىللىغۇچ | <https://teswir.idirak.com/> |
 | 39 | Forum | مۇنبەر | <https://munber.idirak.com/> |
 | 40 | Learn Uyghur | ئۇيغۇر تىلى ئۆگىنىش | <https://ogen.idirak.com/> |
 | 41 | Science Hub | ئىلمپەن | <https://ilimpen.idirak.com/> |
-| 42 | Characters | خاراكتېر | <https://haraktir.netlify.app/> |
+| 42 | Characters | خاراكتېر | <https://haraktir.idirak.com/> |
 | 43 | Children | بالىلار | <https://sheir.idirak.com/> |
 | 44 | Power QR | Power QR | <https://qr.idirak.com/> |
 | 45 | Uyghur Words for Kids | سۆزلۈكلەر | <https://sozluk.idirak.com/> |
@@ -114,6 +114,6 @@ All 101 websites from the tools catalogue, including games, in catalogue source 
 
 Domain policy: all tools should eventually use `idirak.com` subdomains. `tilim.net` is being retired with automatic renewal disabled; its working addresses remain temporarily during Tilim's transition. Do not purchase or renew additional domains.
 
-Remaining external domains: six `vercel.app` URLs (World Clock, Ulan AI, Riwayet, Budget Manager, Stay Healthy, and Hashtag Generator) and two `netlify.app` URLs (Greeting Cards and Characters). Live provider settings confirm these eight applications have no custom domains assigned, so their working URLs are retained until custom domains are configured and verified. See [the consolidation review](docs/DOMAIN_CONSOLIDATION_2026-10-10.md) for the exact project mappings and verification results.
+Every tool now uses an `idirak.com` subdomain. The last eight moved on 2026-11-21: six from `vercel.app` (World Clock, Ulan AI, Riwayet, Budget Manager, Stay Healthy, Hashtag Generator) and two from `netlify.app` (Characters, and Greeting Cards, which already served `card.idirak.com`). Their old addresses still answer. See [the consolidation review](docs/DOMAIN_CONSOLIDATION_2026-10-10.md).
 
 Source: `lib/constants.ts`, read with `scripts/lib/project-data.mjs`. This is a snapshot; update it when catalogue links or their order change, after confirming replacement destinations.
