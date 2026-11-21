@@ -101,7 +101,11 @@
       "status": 200,
       "shot": "/shots/budget-manager.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "cc8c829cefe8",
+      "shotCapturedAt": "2026-11-21T00:32:03.868Z",
+      "shotSourceUrl": "https://maliye.vercel.app/"
     },
     "bulbulbagh": {
       "ok": true,
@@ -151,7 +155,11 @@
       "status": 200,
       "shot": "/shots/crypto.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "0f7a3c3021dc",
+      "shotCapturedAt": "2026-11-21T00:32:16.401Z",
+      "shotSourceUrl": "https://crypto.idirak.com/"
     },
     "depter": {
       "ok": true,
@@ -362,7 +370,11 @@
       "status": 200,
       "shot": "/shots/munber.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "6ba5b9f4d2e6",
+      "shotCapturedAt": "2026-11-21T00:32:46.145Z",
+      "shotSourceUrl": "https://munber.idirak.com/"
     },
     "muqam": {
       "ok": true,
@@ -404,8 +416,8 @@
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "ug",
-      "shotVersion": "2b3f9b0affe9",
-      "shotCapturedAt": "2026-10-03",
+      "shotVersion": "fb90b793c8c1",
+      "shotCapturedAt": "2026-11-21T00:32:29.938Z",
       "shotSourceUrl": "https://ogen.idirak.com/ug"
     },
     "oghuzai": {
@@ -513,7 +525,11 @@
       "status": 200,
       "shot": "/shots/ilimpen.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "def1c0c73419",
+      "shotCapturedAt": "2026-11-21T00:31:54.097Z",
+      "shotSourceUrl": "https://ilimpen.idirak.com/"
     },
     "search": {
       "ok": true,
