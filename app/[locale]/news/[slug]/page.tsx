@@ -32,6 +32,9 @@ import {
 } from "../NewsParts";
 import Reactions from "../Reactions";
 import ShareButton from "@/components/ui/ShareButton";
+import ScriptScope from "@/components/script/ScriptScope";
+import ScriptSwitcher from "@/components/script/ScriptSwitcher";
+import ScriptText from "@/components/script/ScriptText";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -180,12 +183,14 @@ export default async function NewsPostPage({ params }: Props) {
                   <MetaDot />
                   <ReadingTime minutes={minutes} />
                 </div>
-                <h1 className="mt-5 font-uyghur text-[1.9rem] font-semibold leading-[1.6] text-n-1 md:text-[2.6rem]">
-                  {post.title}
-                </h1>
-                <p className="mt-5 font-uyghur text-lg leading-[2] text-n-3 md:text-xl">
-                  {post.summary}
-                </p>
+                <ScriptScope>
+                  <h1 className="mt-5 font-uyghur text-[1.9rem] font-semibold leading-[1.6] text-n-1 md:text-[2.6rem]">
+                    <ScriptText>{post.title}</ScriptText>
+                  </h1>
+                  <p className="mt-5 font-uyghur text-lg leading-[2] text-n-3 md:text-xl">
+                    <ScriptText>{post.summary}</ScriptText>
+                  </p>
+                </ScriptScope>
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-n-1/10 py-4">
                   <div className="flex items-center gap-3">
                     <span
@@ -199,7 +204,11 @@ export default async function NewsPostPage({ params }: Props) {
                       <span className="text-n-4">{post.sources.length} مەنبەگە ئاساسلانغان</span>
                     </span>
                   </div>
-                  <ShareButton url={url} title={post.title} summary={post.summary} />
+                  <div className="flex flex-wrap items-center gap-3">
+                    {/* Read the post in Arabic, Latin or Cyrillic script. */}
+                    <ScriptSwitcher />
+                    <ShareButton url={url} title={post.title} summary={post.summary} />
+                  </div>
                 </div>
               </header>
 
@@ -208,7 +217,9 @@ export default async function NewsPostPage({ params }: Props) {
                   <div className="mb-8 lg:hidden">
                     <TableOfContents headings={headings} />
                   </div>
-                  <NewsBody body={post.body} />
+                  <ScriptScope>
+                    <NewsBody body={post.body} />
+                  </ScriptScope>
 
                   <section
                     className="mt-14 rounded-2xl border border-n-1/10 bg-n-7/30 p-5 md:p-6"

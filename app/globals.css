@@ -1960,6 +1960,16 @@ blockquote,
   display: inline-flex !important;
 }
 
+/* Uyghur text shown in Latin or Cyrillic (components/script): ALKATIP only
+   covers Arabic script, so without this `font-uyghur` would fall back to the
+   browser's default serif for those letters. */
+[lang="ug-Latn"] .font-uyghur,
+[lang="ug-Cyrl"] .font-uyghur,
+.font-uyghur[lang="ug-Latn"],
+.font-uyghur[lang="ug-Cyrl"] {
+  font-family: var(--font-uyghur), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 /* Donate: a warm red pill like other Uyghur community sites use. Icon only on
    phones (it stays a 44px target), icon and label from 640px. */
 .v2-header-support {

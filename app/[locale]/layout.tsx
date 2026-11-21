@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
 import { SpriteDefs } from "@/components/ui/SpriteIcon";
+import SiteAnalytics from "@/components/ui/SiteAnalytics";
 import OffscreenMotion from "@/components/ui/OffscreenMotion";
 import GlobalSearch from "@/components/ui/GlobalSearch";
 import localFont from "next/font/local";
@@ -193,6 +194,12 @@ export default async function RootLayout({
           <GlobalSearch />
         </LanguageProvider>
         <OffscreenMotion />
+        {/*
+          Page view counts only on the Vercel production host, which serves the
+          analytics script; the Netlify copy would request it and get a 404.
+          VERCEL is set by Vercel at build time.
+        */}
+        {process.env.VERCEL ? <SiteAnalytics /> : null}
       </body>
     </html>
   );
