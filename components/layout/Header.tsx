@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Bot,
   Command,
+  Heart,
   Menu,
   Search,
   X,
@@ -19,6 +20,7 @@ import { openGlobalSearch } from "@/lib/open-search";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import InstallAppButton from "@/components/ui/InstallAppButton";
 import { projectUrl } from "@/lib/project-registry";
+import { SOCIAL_PROFILES } from "@/lib/seo";
 
 const navigation = {
   uy: [
@@ -186,6 +188,22 @@ export default function Header() {
               </kbd>
             </button>
 
+            {/* Every tool is free; this is how visitors can help keep it so.
+                A plain link in the header, not a floating widget, so it
+                never covers the page on a phone. */}
+            <a
+              href={SOCIAL_PROFILES.koFi}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="v2-header-support"
+              aria-label={language === "uy" ? "Ko-fi دا Idirak نى قوللاش" : "Support Idirak on Ko-fi"}
+            >
+              <Heart aria-hidden="true" className="h-4 w-4" fill="currentColor" />
+              <span className="v2-header-support-label">
+                {language === "uy" ? "قوللاش" : "Support"}
+              </span>
+            </a>
+
             <ThemeToggle className="v2-desktop-header-control v2-header-action" />
 
             {isLocalizedHomePage ? (
@@ -299,6 +317,16 @@ export default function Header() {
               <Sparkles aria-hidden="true" className="h-4 w-4" />
               {language === "uy" ? "زامان" : "Zaman"}
             </Link>
+            <a
+              href={SOCIAL_PROFILES.koFi}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="v2-mobile-support col-span-2"
+            >
+              <Heart aria-hidden="true" className="h-4 w-4" fill="currentColor" />
+              {language === "uy" ? "Ko-fi دا Idirak نى قوللاش" : "Support Idirak on Ko-fi"}
+            </a>
             <InstallAppButton className="col-span-2" />
             {isLocalizedHomePage ? (
               <Link
