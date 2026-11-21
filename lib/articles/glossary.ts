@@ -5,11 +5,13 @@ export type GlossaryTerm = {
   en: string;
   uy: string;
   forms: string[];
+  /** The term's own page (/word/<id>), when it has one; links prefer it to the glossary row. */
+  page?: string;
 };
 
 export type GlossaryTextPart =
   | { kind: "text"; text: string }
-  | { kind: "term"; text: string; id: string; hint: string };
+  | { kind: "term"; text: string; id: string; hint: string; page?: string };
 
 const WORD = /[\p{L}\p{N}\-_/]/u;
 
@@ -104,6 +106,7 @@ export function linkGlossaryText(
     .flatMap((term) =>
       term.forms.map((form) => ({
         id: term.id,
+        page: term.page,
         lower: form.toLowerCase(),
         hint: form.toLowerCase() === term.uy.toLowerCase() ? term.en : term.uy,
       })),
@@ -115,7 +118,7 @@ export function linkGlossaryText(
   let pos = 0;
 
   while (pos < text.length) {
-    let best: { index: number; length: number; id: string; hint: string } | null = null;
+    let best: { index: number; length: number; id: string; hint: string; page?: string } | null = null;
     for (const form of active) {
       if (seen.has(form.id)) continue;
       let from = pos;
@@ -128,7 +131,7 @@ export function linkGlossaryText(
             index < best.index ||
             (index === best.index && form.lower.length > best.length)
           ) {
-            best = { index, length: form.lower.length, id: form.id, hint: form.hint };
+            best = { index, length: form.lower.length, id: form.id, hint: form.hint, page: form.page };
           }
           break;
         }
@@ -145,6 +148,7 @@ export function linkGlossaryText(
       text: text.slice(best.index, best.index + best.length),
       id: best.id,
       hint: best.hint,
+      page: best.page,
     });
     seen.add(best.id);
     pos = best.index + best.length;

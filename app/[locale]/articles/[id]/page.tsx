@@ -16,6 +16,7 @@ import ArticleView from "./ArticleView";
 import { articleContent } from "@/lib/articles/content";
 import { articleFaq } from "@/lib/articles/faq";
 import { glossaryTermsFrom } from "@/lib/articles/glossary";
+import { getWord, wordPath } from "@/lib/glossary-words";
 import { pathNavFor } from "@/lib/articles/path";
 import { toolsForArticle } from "@/lib/tools/related";
 import { metaDescription, metaTitle } from "@/lib/meta-text";
@@ -253,7 +254,10 @@ export default async function ArticlePage({ params }: Props) {
             blocks={articleContent[article.id] ?? []}
             faq={faq}
             relatedTools={relatedTools}
-            glossaryTerms={glossaryTermsFrom(articleContent["uyghur-ai-glossary"] ?? [])}
+            glossaryTerms={glossaryTermsFrom(articleContent["uyghur-ai-glossary"] ?? []).map((term) => {
+              const word = getWord(term.id);
+              return word ? { ...term, page: wordPath(word) } : term;
+            })}
             pathNav={pathNavFor(article.id, (id) => articles.find((item) => item.id === id)?.title)}
           />
         </main>

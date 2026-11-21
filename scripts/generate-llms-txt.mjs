@@ -85,7 +85,7 @@ const MAIN_PAGES = [
   ["Tool categories", "/tools/category", "Every tool grouped by category"],
   ["News feed (RSS)", "/feed.xml", "RSS feed of the latest Uyghur IT news posts"],
   ["Developers", "/developers", "Free, keyless JSON API (tools, Uyghur AI glossary, word of the day, news, status) and an embeddable word-of-the-day widget"],
-  ["Uyghur tech word of the day", "/word", "Today's Uyghur AI term with its English equivalent and explanation; JSON at /api/v1/word-of-the-day"],
+  ["Uyghur tech word of the day", "/word", "Today's Uyghur AI term with its English equivalent and explanation; JSON at /api/v1/word-of-the-day. Every glossary term has its own page at /word/<id> (for example /word/rag), with Latin and Cyrillic spellings and the Idirak tools that use it"],
   ["Status", "/status", "Live status of every Idirak tool"],
 ];
 

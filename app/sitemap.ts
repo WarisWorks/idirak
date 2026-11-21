@@ -9,6 +9,7 @@ import {
 import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 import { LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 import { NEWS_PATH, getNewsPosts } from "@/lib/news";
+import { glossaryWords, wordPath } from "@/lib/glossary-words";
 
 interface ArticleSitemapData {
   id: string;
@@ -201,6 +202,13 @@ const projectDirectoryPages: MetadataRoute.Sitemap = projectRegistry
     }),
   );
 
+// One page per row of the AI glossary: "RAG نېمە؟", "مودېل نېمە؟".
+const wordPages: MetadataRoute.Sitemap = glossaryWords.map((word) => ({
+  url: siteUrl(wordPath(word) as `/${string}`),
+  changeFrequency: "monthly",
+  priority: 0.5,
+}));
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...mainPages,
@@ -208,5 +216,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articlePages,
     ...newsPages,
     ...projectDirectoryPages,
+    ...wordPages,
   ];
 }
