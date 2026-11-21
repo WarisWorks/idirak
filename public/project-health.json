@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-09-27T04:35:18.897Z",
+  "checkedAt": "2026-11-21T02:06:23.746Z",
   "total": 100,
   "healthy": 100,
   "projects": {
@@ -127,7 +127,10 @@
       "shot": "/shots/characters.jpg",
       "captureStatus": "ok",
       "shotUpdated": true,
-      "shotLanguage": "en"
+      "shotLanguage": "en",
+      "shotVersion": "2f7646d94f09",
+      "shotCapturedAt": "2026-11-21T02:06:54Z",
+      "shotSourceUrl": "https://haraktir.netlify.app/"
     },
     "chat": {
       "ok": true,
@@ -141,7 +144,11 @@
       "status": 200,
       "shot": "/shots/sheir.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "2c2d1b6016ba",
+      "shotCapturedAt": "2026-11-21T02:03:00.209Z",
+      "shotSourceUrl": "https://sheir.idirak.com/"
     },
     "chochek": {
       "ok": true,
@@ -474,8 +481,8 @@
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "ug",
-      "shotVersion": "bec43ff68af7",
-      "shotCapturedAt": "2026-10-03",
+      "shotVersion": "b331adc334a9",
+      "shotCapturedAt": "2026-11-21T02:02:59.600Z",
       "shotSourceUrl": "https://qr.idirak.com/"
     },
     "quran": {
@@ -504,7 +511,11 @@
       "status": 200,
       "shot": "/shots/resimger.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "88fd660f115f",
+      "shotCapturedAt": "2026-11-21T02:02:59.734Z",
+      "shotSourceUrl": "https://resimger.idirak.com/image-converter"
     },
     "retim": {
       "ok": true,
@@ -587,8 +598,8 @@
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "ug",
-      "shotVersion": "d9067acf021e",
-      "shotCapturedAt": "2026-11-21T00:43:33Z",
+      "shotVersion": "eb2c60bf150f",
+      "shotCapturedAt": "2026-11-21T02:03:04.581Z",
       "shotSourceUrl": "https://tap.idirak.com/"
     },
     "teglik": {
