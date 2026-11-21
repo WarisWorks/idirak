@@ -17,6 +17,10 @@ import {
 import { toolGuides } from "@/lib/tools/content";
 import { metaDescription } from "@/lib/meta-text";
 import { articleIdsForTool } from "@/lib/tools/related";
+import { toolSearchNames } from "@/lib/tools/search-names";
+import { wordIdsForTool } from "@/lib/glossary-tools";
+import { getWord, wordPath } from "@/lib/glossary-words";
+import { toCyrillic, toLatin } from "@/lib/uyghur-script";
 import articleIndex from "@/public/articles/index.json";
 import ToolView from "./ToolView";
 
@@ -159,13 +163,19 @@ export default async function ToolPage({ params }: Props) {
   const relatedArticles = articleIdsForTool(tool.id)
     .map((articleId) => articles.find((entry) => entry.id === articleId))
     .filter((entry): entry is ArticleLinkData => Boolean(entry));
+  const searchNames = toolSearchNames(tool.name, guide?.keywords);
+  // Glossary terms this tool puts to work; their pages link back here.
+  const terms = wordIdsForTool(tool.id)
+    .map((wordId) => getWord(wordId))
+    .filter((word) => word !== undefined)
+    .map((word) => ({ href: wordPath(word), uy: word.uy, en: word.en }));
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": `${tool.url}#application`,
     name: tool.name.en,
-    alternateName: tool.name.uy,
+    alternateName: [...new Set([tool.name.uy, toLatin(tool.name.uy), toCyrillic(tool.name.uy)])],
     description: tool.description.en,
     url: tool.url,
     mainEntityOfPage: { "@type": "WebPage", "@id": directoryUrl },
@@ -238,6 +248,8 @@ export default async function ToolPage({ params }: Props) {
             guide={guide}
             relatedArticles={relatedArticles}
             shot={shot}
+            searchNames={searchNames}
+            terms={terms}
           />
         </main>
         <Footer />

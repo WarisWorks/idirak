@@ -66,7 +66,7 @@ function richText(text: string, terms: GlossaryTerm[], seen: Set<string>, script
         ) : (
           <Link
             key={index}
-            href={`/articles/uyghur-ai-glossary#${part.id}`}
+            href={part.page ?? `/articles/uyghur-ai-glossary#${part.id}`}
             title={part.hint}
             className="underline decoration-color-1/50 underline-offset-4 transition-colors hover:text-color-1"
           >
@@ -158,11 +158,17 @@ function articleBody(
                 </thead>
                 <tbody>{block.rows.slice(1).map((row, bodyIndex) => {
                   const rowId = glossary ? glossarySlug(row[0] ?? "") : "";
+                  // The Uyghur term links to its own page, where it has one.
+                  const rowPage = rowId ? terms.find((term) => term.id === rowId)?.page : undefined;
                   return (
                   <tr key={bodyIndex} id={rowId || undefined} className={`border-b border-n-1/10 last:border-0 ${rowId ? "scroll-mt-28 target:bg-color-1/10" : ""}`}>
                     {row.map((cell, cellIndex) => (
                       <td key={cellIndex} className="px-4 py-3 align-top leading-6 text-n-3">
-                        {glossary ? inScript(cell, script) : richText(cell, terms, seen, script)}
+                        {glossary && cellIndex === 1 && rowPage ? (
+                          <Link href={rowPage} className="font-semibold text-n-1 underline decoration-color-1/50 underline-offset-4 hover:text-color-1">
+                            {inScript(cell, script)}
+                          </Link>
+                        ) : glossary ? inScript(cell, script) : richText(cell, terms, seen, script)}
                       </td>
                     ))}
                   </tr>

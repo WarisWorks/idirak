@@ -62,12 +62,18 @@ export default function ToolView({
   guide = null,
   relatedArticles = [],
   shot,
+  searchNames = [],
+  terms = [],
 }: {
   tool: SerializableTool;
   related: SerializableTool[];
   guide?: ToolGuide | null;
   relatedArticles?: RelatedArticle[];
   shot?: string;
+  /** Names and phrases people search for this tool by (lib/tools/search-names.ts). */
+  searchNames?: string[];
+  /** Glossary terms this tool puts to work (lib/glossary-tools.ts). */
+  terms?: { href: string; uy: string; en: string }[];
 }) {
   const { language, dir } = useLanguage();
   const gradient = categoryGradients[tool.category.key] ?? "from-color-1 to-color-5";
@@ -87,6 +93,8 @@ export default function ToolView({
     who: language === "uy" ? "كىمگە ماس كېلىدۇ؟" : "Who is it for?",
     faq: language === "uy" ? "كۆپ سورىلىدىغان سوئاللار" : "Frequently asked questions",
     articles: language === "uy" ? "مۇناسىۋەتلىك ماقالىلەر" : "Related articles",
+    searchNames: language === "uy" ? "باشقا ئاتىلىشى ۋە ئىزدەش سۆزلىرى" : "Also known as",
+    terms: language === "uy" ? "مۇناسىۋەتلىك ئاتالغۇلار" : "Terms behind this tool",
   };
 
   const guideContent = language === "en" && guide?.en ? guide.en : guide;
@@ -305,6 +313,48 @@ export default function ToolView({
             </div>
           </ScrollReveal>
         ) : null}
+
+        {/* The names people search by, in every script, as visible text:
+            search engines match only what a reader can see. */}
+        {searchNames.length > 1 && (
+          <ScrollReveal delay={112}>
+            <div className="mt-14">
+              <h2 className="mb-4 text-xl font-bold text-n-1">{copy.searchNames}</h2>
+              <ul className="flex flex-wrap gap-2">
+                {searchNames.map((name) => (
+                  <li
+                    key={name}
+                    dir="auto"
+                    className="rounded-full border border-n-1/10 bg-n-7/40 px-3 py-1.5 text-sm text-n-3"
+                  >
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
+        )}
+
+        {terms.length > 0 && (
+          <ScrollReveal delay={113}>
+            <div className="mt-14">
+              <h2 className="mb-4 text-xl font-bold text-n-1">{copy.terms}</h2>
+              <ul className="flex flex-wrap gap-3">
+                {terms.map((term) => (
+                  <li key={term.href}>
+                    <Link
+                      href={term.href}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-n-1/10 bg-n-7/40 px-4 py-2 text-sm transition-colors hover:border-color-1"
+                    >
+                      <span lang="ug" dir="rtl" className="font-uyghur font-semibold text-n-1">{term.uy}</span>
+                      <span lang="en" dir="ltr" className="text-n-4">{term.en}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
+        )}
 
         {/* Related articles — the anchor is the article's own title, so the link
             text says what the reader will get. */}

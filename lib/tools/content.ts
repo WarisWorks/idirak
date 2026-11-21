@@ -3236,6 +3236,12 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur élipbe",
       "Uyghur alphabet",
       "Uyghur letters",
+      "ئېلىپبە",
+      "ئۇيغۇرچە ئېلىپبە",
+      "ئېلىپبە ئۆگىنىش",
+      "ئېلىپبە بېتى",
+      "Elipbe",
+      "Uyghur alphabet for kids",
     ],
   },
   73: {
@@ -4644,6 +4650,75 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "چاغاتايچە لۇغەت",
       "Uyghur dictionary online",
       "Uyghur Chagatai dictionary",
+    ],
+  },
+  101: {
+    what: "پۈتۈك — ئۇيغۇرچە يېزىش، پىلانلاش ۋە بىللە ئىشلەش ئۈچۈن ياسالغان ھەقسىز خىزمەت بوشلۇقى. خاتىرە، ھۆججەت، ۋەزىپە ۋە ساندان بىر يەردە. «پۈتۈك» سۆزى يېزىق، خاتىرە، ھۆججەت ياكى قوليازما دېگەن مەنىدە.",
+    why: "ئۇيغۇرچە خاتىرە ۋە ھۆججەتنى ئوڭدىن سولغا توغرا كۆرسىتىدىغان، كۆرۈنمە يۈزى ئۇيغۇرچە خىزمەت بوشلۇقى ئاز. پۈتۈك شەخسىي خاتىرە، ئائىلە پىلانى، دەرس ۋە ئەترەت خىزمىتىنى ئانا تىلدا رەتلەشكە ياردەم بېرىدۇ.",
+    how: "بىر تېما ياكى تۈر ئۈچۈن بەت قۇرۇپ، ئۇنىڭغا تارماق بەت قوشۇڭ. تەھرىرلىگۈچتە / نى كىرگۈزۈپ، ماۋزۇ، تەكشۈرۈش تىزىملىكى، جەدۋەل ياكى رەسىم قاتارلىق بۆلەكلەرنى تاللاڭ. ۋەزىپىلەرنى تاختا كۆرۈنۈشىدە سۆرەپ يۆتكەڭ؛ ساندان جەدۋەل، تاختا، كالېندار، رەسىمخانا ۋە ۋاقىت سىزىقى كۆرۈنۈشلىرىدە ئېچىلىدۇ. يىغىن خاتىرىسى، تۈر پىلانى ۋە كۈندىلىك قېلىپلىرى بار. ئەزا تەكلىپ قىلىپ بىللە ئىشلىيەلەيسىز، تېكىستنى ئەرەب، لاتىن ۋە كىرىل يېزىقى ئارىسىدا ئايلاندۇرالايسىز.",
+    who: "ئۇيغۇرچە خاتىرە، كۈندىلىك ياكى ھۆججەت يازىدىغانلار، ئوقۇغۇچى ۋە ئوقۇتقۇچىلار، بىللە ئىشلەيدىغان ئەترەت ۋە جەمئىيەتلەر.",
+    steps: [
+      "پۈتۈكنى ئېچىپ، ھەقسىز تىزىملىتىڭ.",
+      "بىرىنچى بېتىڭىزنى قۇرۇڭ ياكى بىر قېلىپ تاللاڭ.",
+      "/ نى كىرگۈزۈپ ماۋزۇ، تىزىملىك، جەدۋەل ياكى رەسىم قوشۇڭ.",
+      "ئەزالارنى تەكلىپ قىلىپ، بەتنى بىللە تەھرىرلەڭ.",
+    ],
+    faq: [
+      {
+        question: "پۈتۈك ھەقسىزمۇ؟",
+        answer: "ھەئە، پۈتۈك ھەقسىز. تور كۆرگۈ، تېلېفون ۋە كومپيۇتېردا ئىشلەيدۇ.",
+      },
+      {
+        question: "«پۈتۈك» دېگەن نېمە مەنىدە؟",
+        answer:
+          "«پۈتۈك» يېزىق، خاتىرە، ھۆججەت ياكى قوليازما دېگەن مەنىنى بىلدۈرىدىغان ئۇيغۇرچە سۆز. لاتىن يېزىقىدا Pütük، كىرىل يېزىقىدا Пүтүк دەپ يېزىلىدۇ.",
+      },
+      {
+        question: "لاتىن ياكى كىرىل يېزىقىدا ئىشلىتەلەمدىم؟",
+        answer:
+          "ھەئە. پۈتۈك ئۇيغۇرچە تېكىستنى ئەرەب ھەرپلىك ئۇيغۇر يېزىقى، لاتىن يېزىقى ۋە كىرىل يېزىقى ئارىسىدا ئايلاندۇرالايدۇ.",
+      },
+    ],
+    en: {
+      what: "Pütük is a free workspace made for writing, planning and working together in Uyghur: notes, documents, tasks and databases in one place. The word «pütük» means writing, note, document or manuscript.",
+      why: "Few workspaces show Uyghur notes and documents correctly right to left, with a Uyghur interface. Pütük helps you organise personal notes, family plans, lessons and team work in your mother tongue.",
+      how: "Create a page for a topic or project and add sub-pages to it. Type / in the editor to add blocks such as headings, checklists, tables or images. Drag tasks across a board; databases open as table, board, calendar, gallery and timeline views. Templates for meeting notes, project plans and a journal are included. Invite members to work together, and switch text between Arabic, Latin and Cyrillic Uyghur script.",
+      who: "Anyone who writes notes, a journal or documents in Uyghur, students and teachers, and teams and community groups working together.",
+      steps: [
+        "Open Pütük and sign up for free.",
+        "Create your first page or choose a template.",
+        "Type / to add headings, lists, tables or images.",
+        "Invite members and edit the page together.",
+      ],
+      faq: [
+        {
+          question: "Is Pütük free?",
+          answer: "Yes, Pütük is free. It works in the browser, on phones and on computers.",
+        },
+        {
+          question: "What does «pütük» mean?",
+          answer:
+            "«Pütük» is a Uyghur word meaning writing, note, document or manuscript. It is written Pütük in Latin script and Пүтүк in Cyrillic.",
+        },
+        {
+          question: "Can I use it in Latin or Cyrillic script?",
+          answer:
+            "Yes. Pütük converts Uyghur text between Arabic-script Uyghur, Latin script and Cyrillic script.",
+        },
+      ],
+    },
+    keywords: [
+      "پۈتۈك",
+      "پۈتۈك ئەپ",
+      "ئۇيغۇرچە خاتىرە",
+      "ئۇيغۇرچە خاتىرە ئەپى",
+      "ئۇيغۇرچە ھۆججەت يېزىش",
+      "ئۇيغۇرچە ۋەزىپە باشقۇرۇش",
+      "Putuk",
+      "Pütük",
+      "Пүтүк",
+      "Uyghur notes app",
+      "Uyghur workspace",
     ],
   },
   102: {
