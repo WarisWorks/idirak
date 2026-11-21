@@ -106,7 +106,12 @@ const removedToolRedirects = removedTools.flatMap(({ id, slugs, category }) => {
   const sources = [
     `/tools/${id}`,
     `/tools/${id}.html`,
-    ...slugs.flatMap((slug) => [`/tools/${slug}`, `/projects/${slug}`, `/tool/${slug}`]),
+    // The English address of a tool page, and the internal Uyghur form.
+    `/en/tools/${id}`,
+    `/ug/tools/${id}`,
+    ...slugs.flatMap((slug) =>
+      [`/tools/${slug}`, `/projects/${slug}`, `/tool/${slug}`].flatMap((path) => [path, `${path}.html`]),
+    ),
   ];
   return sources.map((source) => ({ source, destination, permanent: true }));
 });

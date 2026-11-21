@@ -27,6 +27,10 @@ test("removed tools redirect to a live category and are gone from the catalogue"
   const list = config.slice(start, config.indexOf("];", start));
   const entries = [...list.matchAll(/\{ id: (\d+), slugs: \[[^\]]*\], category: "([a-z-]+)" \}/g)];
   assert.ok(entries.length >= 1, "found the removed tools");
+  // Bookmarked forms: the English address and the .html variants of each slug.
+  const redirects = config.slice(config.indexOf("const removedToolRedirects"), config.indexOf("const retiredCategoryRedirects"));
+  assert.match(redirects, /`\/en\/tools\/\$\{id\}`/, "the English tool address redirects");
+  assert.match(redirects, /`\$\{path\}\.html`/, "the .html form of each slug redirects");
   for (const [, id, category] of entries) {
     assert.ok(!catalogue.some((project) => project.id === Number(id)), `tool ${id} is no longer listed`);
     assert.ok(live.has(category), `tool ${id} redirects to ${category}, which must exist`);
