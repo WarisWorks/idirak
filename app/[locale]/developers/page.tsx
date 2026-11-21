@@ -55,6 +55,8 @@ const CURL_EXAMPLE = `curl https://www.idirak.com/api/v1/glossary`;
 const WIDGET_SNIPPET = `<div data-idirak-word></div>
 <script src="https://www.idirak.com/embed/word.js" async></script>`;
 
+const NETWORK_SNIPPET = `<script src="https://www.idirak.com/embed/network.js" defer></script>`;
+
 function Code({ children }: { children: string }) {
   return (
     <pre dir="ltr" tabIndex={0} className="mt-3 overflow-x-auto rounded-xl border border-n-1/10 bg-[#080b12] p-4 text-left font-mono text-xs leading-6 text-sky-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1 sm:text-[0.82rem]">
@@ -117,6 +119,16 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
           </p>
           <div className="mt-3" data-idirak-word="" data-lang={isUy ? "ug" : "en"} />
           <Script src="/embed/word.js" strategy="afterInteractive" />
+        </section>
+
+        <section className="mt-14" aria-labelledby="network">
+          <h2 id="network" className={heading}>{isUy ? "ئىدراك ئائىلىسى بالدىقى" : "Idirak network bar"}</h2>
+          <p className={`mt-3 ${prose}`}>
+            {isUy
+              ? "ئىدراكتىكى ھەر بىر ئەپ بۇ بىر قۇرنى بېتىگە قوشسا، بەتنىڭ ئاخىرىدا ئىنچىكە بىر بالداق كۆرۈنىدۇ: ئەپنىڭ ئىدراكتىكى تونۇشتۇرۇش بېتى، مۇناسىۋەتلىك ئۈچ ئەپ ۋە بارلىق ئەپلەر تىزىملىكىگە ئۇلانما. ئەپ ئادرېسىدىن ئۆزلۈكىدىن تونۇلىدۇ؛ data-tool=\"101\" بىلەن ئېنىق بەلگىلىگىلى، data-lang=\"en\" بىلەن ئىنگلىزچە قىلغىلى بولىدۇ."
+              : "Every Idirak app adds this one line to its pages. It draws a thin bar at the end of the page linking to the app's page on Idirak, three related apps and the full catalogue. The app is recognised from its address; data-tool=\"101\" names it explicitly and data-lang=\"en\" switches the labels to English."}
+          </p>
+          <Code>{NETWORK_SNIPPET}</Code>
         </section>
 
         <section className="mt-14" aria-labelledby="terms">
