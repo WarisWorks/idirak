@@ -4,6 +4,7 @@ import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Projects";
 import LatestNews from "@/components/sections/LatestNews";
 import Community from "@/components/sections/Community";
+import SupportBand from "@/components/sections/SupportBand";
 import LearningPath from "@/components/sections/LearningPath";
 import Games from "@/components/sections/Games";
 import ChromeExtensions from "@/components/sections/ChromeExtensions";
@@ -205,6 +206,7 @@ export default function LocalizedHomePage({
           <Games />
           <ChromeExtensions />
           <Community />
+          <SupportBand projectCount={tools.length} />
           <HomeFaq projectCount={tools.length} />
           <Newsletter projectCount={tools.length} />
         </main>
