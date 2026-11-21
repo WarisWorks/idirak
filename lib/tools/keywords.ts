@@ -9,7 +9,6 @@
  * every key is a tool without a guide.
  */
 export const toolKeywords: Readonly<Record<number, readonly string[]>> = Object.freeze({
-  16: ["ئۇيغۇرچە AI قوراللىرى", "ئۇيغۇر تېخنىكىسى", "Uyghur AI tools", "Ulan"],
   17: ["رىۋايەت ئويۇنى", "ئۇيغۇرچە ئويۇن", "Riwayet game", "Uyghur game"],
   43: ["ئۇيغۇرچە خاتىرە", "پىلان يېزىش", "خاتىرە دەپتىرى", "Uyghur notes", "Uyghur planner"],
   44: ["تېپىڭ ئويۇنى", "ئائىلە ئويۇنى", "ئۇيغۇرچە سورۇن ئويۇنى", "Teping", "Uyghur party game", "Heads Up in Uyghur"],

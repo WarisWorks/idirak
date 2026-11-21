@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-11-21T02:25:12.730Z",
-  "total": 101,
-  "healthy": 101,
+  "total": 100,
+  "healthy": 100,
   "projects": {
     "rocket": {
       "ok": true,
@@ -655,13 +655,6 @@
       "shotVersion": "362589f6e24e",
       "shotCapturedAt": "2026-10-03",
       "shotSourceUrl": "https://tts.idirak.com/"
-    },
-    "ulan": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/ulan.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
     },
     "uyghur": {
       "ok": true,

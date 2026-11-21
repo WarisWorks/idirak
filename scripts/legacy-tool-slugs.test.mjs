@@ -10,13 +10,26 @@ test("tools that moved to an idirak.com subdomain keep their former directory sl
   for (const [id, slug] of [
     [2, "greeting-cards"],
     [9, "world-clock"],
-    [16, "ulan-ai"],
     [21, "budget-manager"],
     [23, "stay-healthy"],
     [29, "hashtag-generator"],
     [33, "characters"],
   ]) {
     assert.match(block, new RegExp(`\\n  ${id}: \\[[^\\]]*"${slug}"`), `tool ${id} keeps /tools/${slug}`);
+  }
+});
+
+test("removed tools redirect to a live category and are gone from the catalogue", async () => {
+  const { readProjectCatalogue } = await import("./lib/project-data.mjs");
+  const catalogue = readProjectCatalogue();
+  const live = new Set(catalogue.map((project) => project.categoryKey));
+  const start = config.indexOf("= [", config.indexOf("const removedTools"));
+  const list = config.slice(start, config.indexOf("];", start));
+  const entries = [...list.matchAll(/\{ id: (\d+), slugs: \[[^\]]*\], category: "([a-z-]+)" \}/g)];
+  assert.ok(entries.length >= 1, "found the removed tools");
+  for (const [, id, category] of entries) {
+    assert.ok(!catalogue.some((project) => project.id === Number(id)), `tool ${id} is no longer listed`);
+    assert.ok(live.has(category), `tool ${id} redirects to ${category}, which must exist`);
   }
 });
 

@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 101 free tools for the Uyghur language community across 10 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 100 free tools for the Uyghur language community across 10 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -32,8 +32,8 @@
 ## Categories
 
 - [Education](https://www.idirak.com/tools/category/education): 23 tools
-- [AI](https://www.idirak.com/tools/category/ai): 17 tools
 - [Games](https://www.idirak.com/tools/category/games): 17 tools
+- [AI](https://www.idirak.com/tools/category/ai): 16 tools
 - [Design & Art](https://www.idirak.com/tools/category/design): 12 tools
 - [Culture](https://www.idirak.com/tools/category/culture): 11 tools
 - [Productivity](https://www.idirak.com/tools/category/productivity): 7 tools
@@ -42,7 +42,7 @@
 - [Faith](https://www.idirak.com/tools/category/faith): 3 tools
 - [Lifestyle](https://www.idirak.com/tools/category/lifestyle): 3 tools
 
-## All Tools (101)
+## All Tools (100)
 
 ### Education
 
@@ -70,26 +70,6 @@
 - [Rocket — Ascent](https://rocket.idirak.com/) (راكېتا · ئاسېنت) — Scroll through a rocket launch and explore rocket anatomy, engines, flight and staging with interactive Uyghur and English guides.
 - [Reading Room](https://kitab.idirak.com/) (كىتابخانا) — Read Uyghur literature, folk tales, and illustrated children’s stories, and pick up where you left off.
 
-### AI
-
-- [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
-- [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — The Uyghur-first UyghurAI model family and its roadmap.
-- [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
-- [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI translation between Uyghur and other Turkic languages.
-- [Idirak Search](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — AI search that answers questions in Uyghur directly.
-- [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
-- [Ulan AI](https://ulan.idirak.com/) (ئۇلىنىش AI) — Uyghur AI tools and technology resources.
-- [AI Chat](https://chat.idirak.com/) (AI پاراڭ) — Currently in internal testing.
-- [Hashtag Generator](https://teswir.idirak.com/) (ھەشتەگ ھاسىللىغۇچ) — Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key.
-- [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
-- [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
-- [Voice to Text](https://voice.idirak.com/) (ئاۋازنى تېكىستقا) — Convert Uyghur speech to text automatically.
-- [ASR Voice Recognition](https://asr.idirak.com/) (ASR ئاۋاز تونۇش) — AI-powered automatic speech recognition system.
-- [Text to Speech](https://tts.idirak.com/) (تېكىستنى ئاۋازغا) — Convert Uyghur text to natural speech with AI.
-- [Kelgusi](https://kelgusi.idirak.com/) (كەلگۈسى) — A Uyghur workspace for building image prompts to copy into any AI image tool.
-- [Generate](https://generate.idirak.com/) (رەسىم ھاسىللىغۇچ) — Content generation platform.
-- [Betim](https://betim.idirak.com/) (بېتىم) — Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.
-
 ### Games
 
 - [Word Chain Game](https://zenjirsoz.idirak.com/) (سۆز زەنجىرى ئويۇنى) — Challenge your Uyghur vocabulary.
@@ -109,6 +89,25 @@
 - [Ink — Turf Battle](https://seyah.idirak.com/) (سىياھ — زېمىن توپىلىڭى) — Paint the arena, swim through your ink, and challenge the opposing team in Seyah, a 4-on-4 turf battle.
 - [Ink Wave](https://seyah-purkush.idirak.com/) (سىياھ دولقۇنى) — Claim territory in Seyah Purkush, a colorful 6-on-6 ink battle. Choose your loadout and paint the arena in your team's color.
 - [Journey to the Homeland](https://ziyaret.idirak.com/) (ۋەتەنگە ساياھەت) — Explore ancient streets, a bazaar, a Muqam courtyard, and vineyards on foot or from the air in Ziyaret.
+
+### AI
+
+- [Yardem](https://yardem.idirak.com/) (ياردەمچى ئورلاشتۇرغۇچ) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks.
+- [AI Model](https://model.idirak.com/) (سۈنئىي ئەقىل مودېلى) — The Uyghur-first UyghurAI model family and its roadmap.
+- [AI OCR](https://aiocr.idirak.com/) (OCR - تېكىست ئاجرىتىش) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur.
+- [Oghuz AI](https://oghuzai.idirak.com/) (ئوغۇز AI) — AI translation between Uyghur and other Turkic languages.
+- [Idirak Search](https://search.idirak.com/) (ئىدراك ئىزدەش بېتى) — AI search that answers questions in Uyghur directly.
+- [Idrak AI](https://ai.idirak.com/) (ئۇيغۇر سۈنئىي ئەقىل بېتى) — A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check.
+- [AI Chat](https://chat.idirak.com/) (AI پاراڭ) — Currently in internal testing.
+- [Hashtag Generator](https://teswir.idirak.com/) (ھەشتەگ ھاسىللىغۇچ) — Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key.
+- [Zaman Idrak](https://zaman.idirak.com/) (زامان ئىدراك) — Discover the future beyond human intelligence.
+- [OCR Scanner](https://ocr.idirak.com/) (OCR سكانېر) — Extract Uyghur text from images.
+- [Voice to Text](https://voice.idirak.com/) (ئاۋازنى تېكىستقا) — Convert Uyghur speech to text automatically.
+- [ASR Voice Recognition](https://asr.idirak.com/) (ASR ئاۋاز تونۇش) — AI-powered automatic speech recognition system.
+- [Text to Speech](https://tts.idirak.com/) (تېكىستنى ئاۋازغا) — Convert Uyghur text to natural speech with AI.
+- [Kelgusi](https://kelgusi.idirak.com/) (كەلگۈسى) — A Uyghur workspace for building image prompts to copy into any AI image tool.
+- [Generate](https://generate.idirak.com/) (رەسىم ھاسىللىغۇچ) — Content generation platform.
+- [Betim](https://betim.idirak.com/) (بېتىم) — Build quality Uyghur web pages in seconds with AI, preview them live, and start from ready-made templates.
 
 ### Design & Art
 
