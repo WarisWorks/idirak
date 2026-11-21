@@ -17,6 +17,17 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# The word-of-the-day widget and its font are loaded by other sites.
+[[headers]]
+  for = "/embed/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/fonts/alkatip-basma.woff2"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

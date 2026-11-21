@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Projects";
 import LatestNews from "@/components/sections/LatestNews";
+import WordOfTheDay from "@/components/sections/WordOfTheDay";
 import Community from "@/components/sections/Community";
 import SupportBand from "@/components/sections/SupportBand";
 import LearningPath from "@/components/sections/LearningPath";
@@ -18,6 +19,7 @@ import ServiceWorkerRegister from "@/components/ui/ServiceWorkerRegister";
 import ButtonGradient from "@/components/svg/ButtonGradient";
 import { tools } from "@/lib/constants";
 import { getNewsPosts } from "@/lib/news";
+import { glossaryWords, tokyoDay } from "@/lib/glossary-words";
 import {
   AUTHOR_NAME,
   AUTHOR_URL,
@@ -201,6 +203,7 @@ export default function LocalizedHomePage({
           <Hero />
           <Projects />
           <LatestNews posts={latestNews} />
+          <WordOfTheDay words={glossaryWords} buildDay={tokyoDay()} />
           <LearningPath />
           <Pricing />
           <Games />

@@ -22,6 +22,7 @@ import { tools } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";
 import { searchContent } from "@/lib/search-content";
+import { matchesSearch } from "@/lib/search-normalize";
 import { OPEN_SEARCH_EVENT } from "@/lib/open-search";
 
 type SearchArticle = (typeof import("@/public/articles/index.json"))[number];
@@ -59,6 +60,8 @@ export default function GlobalSearch() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [articles, setArticles] = useState<SearchArticle[] | null>(null);
   const [articleLoadError, setArticleLoadError] = useState(false);
+  // Articles whose body mentions the query, from /api/articles/search.
+  const [bodyHits, setBodyHits] = useState<{ query: string; ids: string[] } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const optionRefs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -111,6 +114,26 @@ export default function GlobalSearch() {
     return () => { active = false; };
   }, [open, articles]);
 
+  // Article text is searched on the server (bodies never ship to the browser),
+  // after a short pause in typing so each keystroke does not send a request.
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!open || trimmed.length < 2) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      fetch(`/api/articles/search?q=${encodeURIComponent(trimmed)}`, { signal: controller.signal })
+        .then((response) => (response.ok ? response.json() : { hits: [] }))
+        .then((data: { hits?: { id: string }[] }) =>
+          setBodyHits({ query: trimmed, ids: (data.hits ?? []).map((hit) => hit.id) }),
+        )
+        .catch(() => { /* Title matches still show; body hits are a bonus. */ });
+    }, 250);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [open, query]);
+
   /**
    * The dialog covers the page, so Tab stays inside it and Escape closes it,
    * returning focus to whatever opened it — the header trigger or the page.
@@ -143,16 +166,24 @@ export default function GlobalSearch() {
     return list.slice(0, 10);
   }, [normalizedQuery]);
 
-  const matchingArticles = useMemo(() => searchContent(articles ?? [], normalizedQuery, (article) => ({
-    titles: [article.title.uy, article.title.en],
-    details: [article.id.replaceAll("-", " "), article.description.uy, article.description.en, article.category.uy, article.category.en],
-  }), 8), [articles, normalizedQuery]);
+  const matchingArticles = useMemo(() => {
+    const byMetadata = searchContent(articles ?? [], normalizedQuery, (article) => ({
+      titles: [article.title.uy, article.title.en],
+      details: [article.id.replaceAll("-", " "), article.description.uy, article.description.en, article.category.uy, article.category.en],
+    }), 8);
+    // Then articles that only mention the query in their text, for this query.
+    if (!articles || !bodyHits || bodyHits.query !== query.trim()) return byMetadata;
+    const listed = new Set(byMetadata.map((article) => article.id));
+    const byText = bodyHits.ids
+      .filter((id) => !listed.has(id))
+      .map((id) => articles.find((article) => article.id === id))
+      .filter((article): article is SearchArticle => Boolean(article));
+    return [...byMetadata, ...byText].slice(0, 8);
+  }, [articles, normalizedQuery, bodyHits, query]);
 
   const matchingPages = useMemo(() => {
     if (!normalizedQuery) return pages;
-    return pages.filter((page) =>
-      `${page.uy} ${page.en}`.toLocaleLowerCase().includes(normalizedQuery),
-    );
+    return pages.filter((page) => matchesSearch(`${page.uy} ${page.en}`, normalizedQuery));
   }, [normalizedQuery]);
 
   const resultCount = matchingPages.length + matchingTools.length + matchingArticles.length;

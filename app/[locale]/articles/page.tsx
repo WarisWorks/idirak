@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import styles from "./articles.module.css";
 import { LEARNING_PATH } from "@/lib/articles/path";
+import { matchesSearch } from "@/lib/search-normalize";
 
 interface ArticleData {
   id: string;
@@ -607,17 +608,22 @@ export default function ArticlesPage() {
 
   // Titles match immediately. The body index fills in from the search API.
   const filteredArticles = articles.filter((article) => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) return true;
-    const inCard =
-      article.title.uy.toLowerCase().includes(query) ||
-      article.title.en.toLowerCase().includes(query) ||
-      article.description.uy.toLowerCase().includes(query) ||
-      article.description.en.toLowerCase().includes(query) ||
-      article.category.uy.toLowerCase().includes(query) ||
-      article.category.en.toLowerCase().includes(query) ||
-      article.id.toLowerCase().includes(query) ||
-      (article.keywords ?? []).some((keyword) => keyword.toLowerCase().includes(query));
+    if (!searchQuery.trim()) return true;
+    // Folded matching (lib/search-normalize.ts): look-alike letters, a missing
+    // hamza seat or Latin-script Uyghur still find the card.
+    const inCard = matchesSearch(
+      [
+        article.title.uy,
+        article.title.en,
+        article.description.uy,
+        article.description.en,
+        article.category.uy,
+        article.category.en,
+        article.id,
+        ...(article.keywords ?? []),
+      ].join(" "),
+      searchQuery,
+    );
     return inCard || snippetById.has(article.id);
   });
 

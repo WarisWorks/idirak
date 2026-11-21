@@ -1,4 +1,5 @@
 import type { Tool } from "./constants";
+import { matchesSearch } from "./search-normalize";
 
 /** Search the complete catalogue, with category and saved filters combined. */
 export function filterWorkspaceTools(
@@ -7,13 +8,13 @@ export function filterWorkspaceTools(
   category = "all",
   savedIds?: readonly number[],
 ): Tool[] {
-  const tokens = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const searching = query.trim().length > 0;
   const saved = savedIds === undefined ? undefined : new Set(savedIds);
 
   return catalog.filter((tool) => {
     if (category !== "all" && tool.category.key !== category) return false;
     if (saved && !saved.has(tool.id)) return false;
-    if (tokens.length === 0) return true;
+    if (!searching) return true;
 
     const searchable = [
       tool.name.uy,
@@ -22,9 +23,10 @@ export function filterWorkspaceTools(
       tool.description.en,
       tool.category.label.uy,
       tool.category.label.en,
-    ].join(" ").toLocaleLowerCase();
+    ].join(" ");
 
-    return tokens.every((token) => searchable.includes(token));
+    // Folded matching: look-alike letters and Latin-script Uyghur still find it.
+    return matchesSearch(searchable, query);
   });
 }
 

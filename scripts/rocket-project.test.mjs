@@ -50,5 +50,7 @@ test("Rocket capture uses its SVG anatomy guide, without invoking audio or 3D", 
   await selectUyghurPreview(page, "rocket");
   assert.equal(calls.length, 1, "the correct preview route is not reloaded");
   const worker = readFileSync(new URL("./lib/capture-worker.mjs", import.meta.url), "utf8");
-  assert.match(worker, /job\.slug === "rocket" \|\| previewLanguage/);
+  // Rocket is always sent to its anatomy guide, whatever language it opened in;
+  // other always-switched slugs (such as Yezam) may share the same condition.
+  assert.match(worker, /job\.slug === "rocket" \|\|[^\n]*previewLanguage/);
 });

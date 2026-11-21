@@ -84,6 +84,9 @@ const MAIN_PAGES = [
   ["IT News (Uyghur)", "/news", "Daily news in Uyghur about AI, programming, new AI models and security, each post citing its sources"],
   ["Tool categories", "/tools/category", "Every tool grouped by category"],
   ["News feed (RSS)", "/feed.xml", "RSS feed of the latest Uyghur IT news posts"],
+  ["Developers", "/developers", "Free, keyless JSON API (tools, Uyghur AI glossary, word of the day, news, status) and an embeddable word-of-the-day widget"],
+  ["Uyghur tech word of the day", "/word", "Today's Uyghur AI term with its English equivalent and explanation; JSON at /api/v1/word-of-the-day"],
+  ["Status", "/status", "Live status of every Idirak tool"],
 ];
 
 const SOCIAL_LABELS = {

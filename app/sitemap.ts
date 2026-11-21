@@ -119,6 +119,16 @@ const mainPages: MetadataRoute.Sitemap = [
     alternates: learnHubAlternates,
   },
   {
+    url: siteUrl("/developers"),
+    changeFrequency: "monthly",
+    priority: 0.4,
+  },
+  {
+    url: siteUrl("/status"),
+    changeFrequency: "daily",
+    priority: 0.3,
+  },
+  {
     url: siteUrl("/privacy"),
     changeFrequency: "yearly",
     priority: 0.3,
