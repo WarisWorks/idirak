@@ -254,6 +254,19 @@ const nextConfig: NextConfig = {
   // Headers for caching static assets
   async headers() {
     return [
+      // The word-of-the-day widget (public/embed/word.js) runs on other
+      // sites: it and the Uyghur font it draws with must be loadable from them.
+      {
+        source: "/embed/:file*",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Cache-Control", value: "public, max-age=3600" },
+        ],
+      },
+      {
+        source: "/fonts/alkatip-basma.woff2",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      },
       {
         source: "/:all*(svg|jpg|png|webp|mp4|woff|woff2)",
         headers: [
