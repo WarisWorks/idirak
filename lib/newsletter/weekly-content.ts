@@ -5,6 +5,7 @@ import {
 } from "../project-registry";
 import { SITE_URL } from "../seo";
 import { newsletterAnnouncement, type Announcement } from "../announcements";
+import { wordOfTheDay, wordPath, type GlossaryWord } from "../glossary-words";
 import {
   getIsoWeekKey,
   getWeeklyProjectIndex,
@@ -63,6 +64,37 @@ function renderSpotlightHtml(announcement: Announcement | undefined) {
             </tr>`;
 }
 
+/** The Monday word: the site's word of the day on the day the email goes out. */
+function renderWordHtml(word: GlossaryWord) {
+  const url = escapeHtml(new URL(wordPath(word), SITE_URL).toString());
+  return `
+            <tr>
+              <td style="padding:24px 0 4px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #2d3150;border-radius:10px;background:#11142a;">
+                  <tr>
+                    <td style="padding:18px 20px;">
+                      <div dir="rtl" style="font-size:12px;line-height:1.6;font-weight:700;color:#a99cff;">ھەپتىنىڭ ئاتالغۇسى · WORD OF THE WEEK</div>
+                      <div dir="rtl" style="margin-top:8px;font-size:24px;line-height:1.5;font-weight:800;color:#ffffff;">${escapeHtml(word.uy)}</div>
+                      <div style="margin-top:2px;font-size:16px;line-height:1.5;font-weight:700;color:#a99cff;">${escapeHtml(word.en)}</div>
+                      <p dir="rtl" style="margin:10px 0 0;font-size:15px;line-height:1.8;color:#e2e3e9;">${escapeHtml(word.definition)}</p>
+                      <div style="margin-top:12px;font-size:14px;font-weight:700;"><a href="${url}" style="color:#a99cff;text-decoration:underline;">ھەمبەھىرلەش · Share this word</a></div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>`;
+}
+
+function renderWordText(word: GlossaryWord) {
+  return `ھەپتىنىڭ ئاتالغۇسى | WORD OF THE WEEK
+${word.uy}
+${word.en}
+${word.definition}
+${new URL(wordPath(word), SITE_URL).toString()}
+
+`;
+}
+
 function renderSpotlightText(announcement: Announcement | undefined) {
   if (!announcement) return "";
   const project = projectRegistry.find((entry) => entry.id === announcement.toolId);
@@ -85,6 +117,7 @@ function renderHtml(
   total: number,
   year: number,
   announcement?: Announcement,
+  word?: GlossaryWord,
 ) {
   const projectUrl = escapeHtml(project.canonicalUrl);
   const projectNameUy = escapeHtml(project.name.uy);
@@ -134,6 +167,7 @@ function renderHtml(
                 <a href="${projectUrl}" style="display:inline-block;padding:13px 22px;border-radius:7px;background:#6c5ce7;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;">تۈرنى ئېچىڭ · Open project</a>
               </td>
             </tr>
+            ${word ? renderWordHtml(word) : ""}
             <tr>
               <td style="padding:24px 0 0;border-top:1px solid #282b3a;text-align:center;">
                 <p dir="rtl" style="margin:0;font-size:14px;line-height:1.8;color:#9fa3b5;">كېلەر دۈشەنبە كۈنى يەنە بىر ئىدراك تۈرىنى تونۇشتۇرىمىز.</p>
@@ -163,6 +197,7 @@ function renderText(
   position: number,
   total: number,
   announcement?: Announcement,
+  word?: GlossaryWord,
 ) {
   return `IDIRAK ئىدراك WEEKLY PROJECT
 
@@ -178,7 +213,7 @@ ${project.description.en}
 تۈرنى ئېچىڭ | Open project
 ${project.canonicalUrl}
 
-كېلەر دۈشەنبە كۈنى يەنە بىر ئىدراك تۈرىنى تونۇشتۇرىمىز.
+${word ? renderWordText(word) : ""}كېلەر دۈشەنبە كۈنى يەنە بىر ئىدراك تۈرىنى تونۇشتۇرىمىز.
 Next Monday, we'll introduce another Idirak project.
 
 بارلىق ${total} تۈرنى كۆرۈڭ | Explore all ${total} projects
@@ -201,6 +236,7 @@ export function getWeeklyNewsletter(date = new Date()) {
   const weekKey = getIsoWeekKey(date);
   const position = projectIndex + 1;
   const announcement = newsletterAnnouncement(weekKey);
+  const word = wordOfTheDay(date);
 
   return {
     name: `idirak-weekly-${weekKey}`,
@@ -210,8 +246,9 @@ export function getWeeklyNewsletter(date = new Date()) {
     previewText: announcement
       ? announcement.text.en
       : `Project ${position} of ${total}: ${project.description.en}`,
-    html: renderHtml(project, position, total, date.getUTCFullYear(), announcement),
-    text: renderText(project, position, total, announcement),
+    html: renderHtml(project, position, total, date.getUTCFullYear(), announcement, word),
+    text: renderText(project, position, total, announcement, word),
+    wordId: word.id,
     projectId: project.id,
     projectSlug: project.slug,
     projectPosition: position,

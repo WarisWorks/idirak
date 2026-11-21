@@ -40,6 +40,7 @@ Idirak is the main website at `https://www.idirak.com`, helping Uyghur and Engli
 - `/tools/category` and each category page lead with the reader's language like `/tools`, with the other language as the smaller line.
 - `components/ui/ShareButton.tsx` (phone share sheet, otherwise X, Telegram, WhatsApp, Facebook and copy link) is shared by news posts (Uyghur labels), articles and tool pages (labels in the reader's language).
 - `ArticleView` links the first mention of each glossary term through plain `richText`/`articleBody` functions, not components, so the `seen` set lives in one render and server and client markup match.
+- Uyghur tech word of the day: `lib/word-of-the-day.ts` (import-free picking, Tokyo calendar, every word once per cycle) and `lib/glossary-words.ts` (reads the AI glossary article's tables, ids = `glossarySlug`, so links land on the glossary row). The homepage `WordOfTheDay` card picks the day in the browser via `useSyncExternalStore`; `/word` redirects to today's word; `/word/<id>` is a noindex share page with its own share image; the Monday newsletter carries it as the word of the week.
 - The homepage shows no testimonials or usage statistics: add them only with real, attributable quotes and measured numbers.
 
 - Article content supports native source links and illustrations. Article index dates accept historical publication months or exact days; optional `updatedAt` records an actual editorial review and feeds visible labels, metadata and sitemap dates.
