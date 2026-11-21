@@ -96,16 +96,16 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "budget-manager": {
+    "maliye": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/budget-manager.jpg",
+      "shot": "/shots/maliye.jpg",
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "ug",
       "shotVersion": "cc8c829cefe8",
       "shotCapturedAt": "2026-11-21T00:32:03.868Z",
-      "shotSourceUrl": "https://maliye.vercel.app/"
+      "shotSourceUrl": "https://maliye.idirak.com/"
     },
     "bulbulbagh": {
       "ok": true,
@@ -121,16 +121,16 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "characters": {
+    "haraktir": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/characters.jpg",
+      "shot": "/shots/haraktir.jpg",
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "en",
       "shotVersion": "2f7646d94f09",
       "shotCapturedAt": "2026-11-21T02:06:54Z",
-      "shotSourceUrl": "https://haraktir.netlify.app/"
+      "shotSourceUrl": "https://haraktir.idirak.com/"
     },
     "chat": {
       "ok": true,
@@ -233,17 +233,17 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "greeting-cards": {
+    "card": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/greeting-cards.jpg",
+      "shot": "/shots/card.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "hashtag-generator": {
+    "teswir": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/hashtag-generator.jpg",
+      "shot": "/shots/teswir.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -584,10 +584,10 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "stay-healthy": {
+    "saghlam": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/stay-healthy.jpg",
+      "shot": "/shots/saghlam.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -656,10 +656,10 @@
       "shotCapturedAt": "2026-10-03",
       "shotSourceUrl": "https://tts.idirak.com/"
     },
-    "ulan-ai": {
+    "ulan": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/ulan-ai.jpg",
+      "shot": "/shots/ulan.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -716,10 +716,10 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "world-clock": {
+    "waqit": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/world-clock.jpg",
+      "shot": "/shots/waqit.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },

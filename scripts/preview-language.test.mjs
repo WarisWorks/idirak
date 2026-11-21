@@ -24,7 +24,7 @@ test("unhealthy projects and missing screenshots still use the fallback", () => 
 test("Catalogue projects resolve to their saved previews", () => {
   const catalogue = readProjectCatalogue();
   const manifest = JSON.parse(readFileSync(new URL("../public/project-health.json", import.meta.url)));
-  for (const [id, slug] of [[62, "writers"], [64, "english"], [33, "characters"], [37, "kitabhumar"]]) {
+  for (const [id, slug] of [[62, "writers"], [64, "english"], [33, "haraktir"], [37, "kitabhumar"]]) {
     assert.equal(catalogue.find(project => project.id === id)?.slug, slug);
     const entry = manifest.projects[slug];
     const shot = projectPreviewUrl(entry);
@@ -44,7 +44,7 @@ test("new preview bytes invalidate stale image caches without breaking old manif
 
 test("classification checks actual heading content rather than an English page's Uyghur label", () => {
   assert.equal(previewLanguage({heading:"ئۇيغۇرچىنى AI كۈچى بىلەن تەرجىمە قىلىڭ", lang:"en"}), "ug");
-  assert.equal(previewLanguage({slug:"characters",heading:"Uyghur stories, forms, and memory",lang:"ug",text:"ئۇيغۇرچە"}), "en");
+  assert.equal(previewLanguage({slug:"haraktir",heading:"Uyghur stories, forms, and memory",lang:"ug",text:"ئۇيغۇرچە"}), "en");
   assert.equal(previewLanguage({heading:"Learn English the way you think",text:"ئۇيغۇرچە ئىنگلىزچە ئۆگىنىش",lang:"en"}), "en");
   assert.equal(previewLanguage({heading:"",text:""}), "en");
 });
@@ -78,5 +78,15 @@ test("all refreshed screenshots exist, match their cache version and record Uygh
     const bytes=readFileSync(new URL("../public"+entry.shot,import.meta.url));
     assert.equal(entry.shotVersion,createHash("sha256").update(bytes).digest("hex").slice(0,12));
     assert.equal(new URL(entry.shotSourceUrl).protocol,"https:");
+  }
+});
+
+test("every saved preview lives at public/shots/<slug>.jpg, where the capture script looks for it", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../public/project-health.json", import.meta.url)));
+  for (const [slug, entry] of Object.entries(manifest.projects)) {
+    if (!entry.shot) continue;
+    // A query string is only a cache key; the file name is what matters.
+    assert.equal(entry.shot.split("?")[0], `/shots/${slug}.jpg`, `${slug} preview path`);
+    assert.equal(readFileSync(new URL(`../public/shots/${slug}.jpg`, import.meta.url)).readUInt16BE(0), 0xffd8);
   }
 });

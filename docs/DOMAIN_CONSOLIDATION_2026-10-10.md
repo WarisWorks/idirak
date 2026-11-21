@@ -38,3 +38,13 @@ An initial local DNS lookup retained a negative cache from before the CNAME was 
 2. For each project, verify production assignment, the provider's exact DNS target, public DNS, HTTPS certificate validation, and the rendered application before changing the catalogue.
 3. Update `lib/constants.ts`, `LINKS-LIST.MD`, generated catalogue data, any affected preview keys and legacy directory aliases, and the application's own canonical/share/sitemap URLs together. Preserve temporary working addresses until the migration is confirmed.
 4. After Tilim's transition is stable, add old-domain redirects to the new origin while `tilim.net` remains registered. The domain will not be renewed.
+
+## Final eight — November 21, 2026
+
+- Attached `waqit.idirak.com`, `riwayet.idirak.com`, `maliye.idirak.com`, `saghlam.idirak.com`, `teswir.idirak.com` and `ulan.idirak.com` to their Vercel projects (`waqit`, `riwayet`, `maliye`, `saghlam`, `teswir`, `ulan-ai`) for production, with no branch or redirect. Vercel reported each one verified.
+- The owner added one Cloudflare DNS-only CNAME per subdomain, to the target Vercel returned for that project (`<hash>.vercel-dns-017.com`). Characters uses `haraktir` → `haraktir.netlify.app`, with `haraktir.idirak.com` added under the Netlify project's domain management.
+- Greeting Cards needed no new domain. The Netlify `tebrik` project already had `card.idirak.com` as its primary domain, and the app's own canonical names it. Only the catalogue still pointed at `tebrik.netlify.app`.
+- Each new origin was checked over HTTPS with certificate validation before the catalogue changed. `lib/constants.ts`, `LINKS-LIST.MD`, `public/project-health.json` (`shotSourceUrl`) and the generated `public/llms.txt` now use the `idirak.com` addresses.
+- The old `vercel.app` and `netlify.app` addresses still answer, so existing links keep working.
+- The registry derives a subdomain app's slug from its hostname, so seven slugs changed. Their manifest keys and screenshot files were renamed together (`public/shots/<slug>.jpg`, where the capture script looks). Their former slugs are kept in `legacyToolSlugs` in `next.config.ts`, so `/tools/greeting-cards` and the like still redirect to `/tools/<id>`.
+- Still to do in each app's own repository: canonical, Open Graph and sitemap URLs that still name the old host.

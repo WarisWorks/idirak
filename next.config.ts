@@ -67,6 +67,15 @@ const legacyToolSlugs: Partial<Record<number, readonly string[]>> = {
   52: ["text-to-speech", "uyghur-tts"],
   85: ["uyghur-spell-checker"],
   87: ["uyghur-names-dictionary", "names-dictionary"],
+  // Moved from vercel.app / netlify.app on 2026-11-21, where their slugs came
+  // from their names; the slug is now the idirak.com subdomain label.
+  2: ["greeting-cards"],
+  9: ["world-clock"],
+  16: ["ulan-ai"],
+  21: ["budget-manager"],
+  23: ["stay-healthy"],
+  29: ["hashtag-generator"],
+  33: ["characters"],
 };
 
 const canonicalToolRedirects = projectRegistry.flatMap(
