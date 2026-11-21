@@ -43,8 +43,8 @@ const principles = [
   },
   {
     icon: Eye,
-    title: "No Tracking",
-    description: "We don't use analytics trackers or sell your information to third parties",
+    title: "No Personal Tracking",
+    description: "idirak.com counts page views with Vercel Web Analytics: no cookies, no personal data, and no search words. We never sell or share your information",
   },
   {
     icon: Server,
