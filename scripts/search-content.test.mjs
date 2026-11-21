@@ -43,3 +43,18 @@ test("empty queries, empty catalogues and zero limits produce no matches", () =>
   assert.deepEqual(searchContent([], "vpn", fields), []);
   assert.deepEqual(searchContent(articles, "vpn", fields, 0), []);
 });
+
+test("search forgives look-alike letters, a missing hamza seat and Latin script", () => {
+  const items = [
+    { uy: "كىتابخانا", en: "Reading Room" },
+    { uy: "تەرجىمە", en: "Translate" },
+    { uy: "ئۆگىنىش", en: "Learning" },
+  ];
+  const fields = (item) => ({ titles: [item.uy, item.en] });
+  const names = (query) => searchContent(items, query, fields).map((item) => item.en);
+  assert.deepEqual(names("کىتاب"), ["Reading Room"], "Persian keheh for Uyghur kaf");
+  assert.deepEqual(names("ترجيمه"), [], "a Persian spelling that drops vowels stays a different word");
+  assert.deepEqual(names("terjime"), ["Translate"], "Latin-script Uyghur");
+  assert.deepEqual(names("وگىنىش"), ["Learning"], "plain waw and no hamza seat");
+  assert.deepEqual(names("reading"), ["Reading Room"], "English still matches");
+});
