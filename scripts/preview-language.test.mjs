@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { previewLanguage } from "./lib/preview-language.mjs";
+import { createHash } from "node:crypto";
+import { previewLanguage, selectUyghurPreview } from "./lib/preview-language.mjs";
 import { readProjectCatalogue } from "./lib/project-data.mjs";
 import { loadTypeScript } from "./lib/load-typescript.mjs";
 const { projectPreviewUrl } = await loadTypeScript(new URL("../lib/project-preview.ts", import.meta.url));
@@ -46,6 +47,27 @@ test("classification checks actual heading content rather than an English page's
   assert.equal(previewLanguage({slug:"characters",heading:"Uyghur stories, forms, and memory",lang:"ug",text:"ئۇيغۇرچە"}), "en");
   assert.equal(previewLanguage({heading:"Learn English the way you think",text:"ئۇيغۇرچە ئىنگلىزچە ئۆگىنىش",lang:"en"}), "en");
   assert.equal(previewLanguage({heading:"",text:""}), "en");
+});
+
+test("Yezam uses a versioned Uyghur screenshot of the village", async () => {
+  const project = readProjectCatalogue().find((item) => item.slug === "yezam");
+  assert.equal(project?.id, 104);
+  assert.equal(project.url, "https://yezam.idirak.com/");
+  const manifest = JSON.parse(readFileSync(new URL("../public/project-health.json", import.meta.url)));
+  const entry = manifest.projects.yezam;
+  assert.equal(entry.shotLanguage, "ug");
+  const bytes = readFileSync(new URL("../public" + entry.shot, import.meta.url));
+  const version = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+  assert.equal(bytes.readUInt16BE(0), 0xffd8);
+  assert.equal(projectPreviewUrl(entry), `/shots/yezam.jpg?v=${version}`);
+
+  let url = project.url;
+  await selectUyghurPreview({
+    url: () => url,
+    goto: async (next) => { url = next; },
+  }, project.slug);
+  assert.equal(url, "https://yezam.idirak.com/?lang=ug");
+  assert.equal(url, entry.shotSourceUrl);
 });
 
 test("all refreshed screenshots exist, match their cache version and record Uyghur source pages", async () => {

@@ -13,6 +13,12 @@ export function previewLanguage({ slug, lang = "", heading = "", text = "" }) {
 export async function selectUyghurPreview(page, slug) {
   const click = async (role, name) => page.getByRole(role, { name, exact: true }).click({ timeout: 2500 });
   switch (slug) {
+    case "yezam": {
+      const route = new URL(page.url());
+      route.searchParams.set("lang", "ug");
+      if (page.url() !== route.href) await page.goto(route.href, { waitUntil: "load", timeout: 15000 });
+      break;
+    }
     case "rocket": {
       // Its SVG anatomy guide renders even when the launch page has no WebGL.
       const route = new URL(page.url());
