@@ -4714,4 +4714,17 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
     },
     keywords: ["ئۇيغۇرچە كىتاب", "ئۇيغۇر كىتابخانىسى", "Kitabxana", "Uyghur books", "Uyghur Reading Room"],
   },
+  104: {
+    what: "يېزام — بازار، ناۋايخانا، سۇغىرىش ئۆستىڭى ۋە تۆت سەيلە يولى بار ئۈچ ئۆلچەملىك ئۇيغۇر كەنتى.",
+    why: "كەنت تۇرمۇشىنى بايقاڭ، بازار بۇيۇملىرىنىڭ ئۇيغۇرچە تەلەپپۇزىنى ئاڭلاڭ ۋە كۈن ۋاقتى بىلەن پەسىل ئۆزگەرگەندە كەنتنىڭ قانداق ئۆزگىرىدىغانلىقىنى كۆرۈڭ.",
+    how: "كەنتنى ئايلاندۇرۇپ كۆرۈش ئۈچۈن كۆرۈنۈشنى سۆرەڭ. قۇياش ۋاقتىنى تەڭشەڭ ياكى كەنت يېتەكچىسىدىن بازار، ئۆستەڭ، سەيلە يوللىرى ۋە ئاسمان خاتىرىسىنى ئېچىڭ.",
+    who: "ئۇيغۇر كەنت تۇرمۇشى، بىناكارلىق ۋە تەبىئەتكە قىزىقىدىغانلار.",
+    en: {
+      what: "Yezam is an interactive 3D Uyghur village with a bazaar, a bakery, an irrigation canal, and four walking trails.",
+      why: "Explore village life, hear how everyday objects are named in Uyghur, and see how the landscape changes with the time of day and season.",
+      how: "Drag to rotate the village and adjust the solar time to move from day to night. Open Village guide to visit shops, route water to the fields, walk the trails, or record a sky time-lapse.",
+      who: "Anyone interested in Uyghur village life, architecture, and landscapes.",
+    },
+    keywords: ["يېزام", "ئۇيغۇر كەنتى", "ئۇيغۇر يېزىسى", "Yezam", "Uyghur Village", "Uyghur village simulator"],
+  },
 });

@@ -1143,4 +1143,16 @@ export const tools: Tool[] = [
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
     isNew: true,
   },
+  {
+    id: 104,
+    name: { uy: "يېزام · ئۇيغۇر كەنتى", en: "Yezam — Uyghur Village" },
+    description: {
+      uy: "ئۈچ ئۆلچەملىك ئۇيغۇر كەنتىنى كېزىڭ، بازارغا بېرىڭ، ئېتىزلارنى سۇغىرىڭ، سەيلە يوللىرىنى بويلاپ مېڭىڭ ۋە ئاسماندىكى ئۆزگىرىشلەرنى خاتىرىلەڭ.",
+      en: "Explore a 3D Uyghur village with a living bazaar, an irrigation puzzle, four walking trails, and a sky journal.",
+    },
+    url: "https://yezam.idirak.com/",
+    icon: Home,
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
+    isNew: true,
+  },
 ];

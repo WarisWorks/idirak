@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 100 free tools for the Uyghur language community across 21 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 101 free tools for the Uyghur language community across 21 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -34,7 +34,7 @@
 - [Tools](https://www.idirak.com/tools/category/tools): 7 tools
 - [Design](https://www.idirak.com/tools/category/design): 6 tools
 - [Graphics](https://www.idirak.com/tools/category/graphics): 6 tools
-- [Culture](https://www.idirak.com/tools/category/culture): 4 tools
+- [Culture](https://www.idirak.com/tools/category/culture): 5 tools
 - [Language](https://www.idirak.com/tools/category/language): 4 tools
 - [Utility](https://www.idirak.com/tools/category/utility): 4 tools
 - [Faith](https://www.idirak.com/tools/category/faith): 3 tools
@@ -50,7 +50,7 @@
 - [Research](https://www.idirak.com/tools/category/research): 1 tool
 - [Smart Home](https://www.idirak.com/tools/category/smarthome): 1 tool
 
-## All Tools (100)
+## All Tools (101)
 
 ### Education
 
@@ -146,6 +146,7 @@
 - [Classic Player](https://kuy.idirak.com/) (كىلاسسىك قويغۇچ) — Listen to Uyghur music with an interactive 3D vinyl record player.
 - [12 Muqam](https://muqam.idirak.com/) (12 مۇقام تورى) — A site dedicated to the Uyghur Twelve Muqam.
 - [Teklimakan](https://teklimakan.idirak.com/) (تەكلىماكان) — An interactive story of life in the Taklamakan Desert through its poplar, river, oasis and sand sections, with a plant-a-poplar community grove and an Ask the desert guide.
+- [Yezam — Uyghur Village](https://yezam.idirak.com/) (يېزام · ئۇيغۇر كەنتى) — Explore a 3D Uyghur village with a living bazaar, an irrigation puzzle, four walking trails, and a sky journal.
 
 ### Language
 

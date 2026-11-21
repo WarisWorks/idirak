@@ -63,6 +63,13 @@ async function collectSignals(page, job) {
 
 async function screenshot(page, job) {
   try {
+    if (job.slug === "yezam") {
+      // The translated controls and WebGL fallback can appear before the village.
+      await page.waitForFunction(() => window.__diorama?.renderer?.info?.render?.frame > 0, undefined, {
+        timeout: job.captureTimeout,
+        polling: job.readyInterval,
+      });
+    }
     return await page.screenshot({
       type: "jpeg",
       quality: job.quality,
@@ -101,7 +108,7 @@ async function capture(job) {
     status = response ? response.status() : null;
 
     const initial = await collectSignals(page, job);
-    if (job.slug === "rocket" || previewLanguage({ ...initial, slug: job.slug }) !== "ug") {
+    if (job.slug === "rocket" || job.slug === "yezam" || previewLanguage({ ...initial, slug: job.slug }) !== "ug") {
       try { await selectUyghurPreview(page, job.slug); } catch { /* Keep the existing thumbnail if the language control has changed. */ }
     }
     await page.waitForTimeout(job.settle);

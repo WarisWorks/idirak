@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-21T02:06:23.746Z",
-  "total": 100,
-  "healthy": 100,
+  "checkedAt": "2026-11-21T02:25:12.730Z",
+  "total": 101,
+  "healthy": 101,
   "projects": {
     "rocket": {
       "ok": true,
@@ -824,6 +824,17 @@
       "shotVersion": "a76496d14b72",
       "shotCapturedAt": "2026-11-15T04:35:05.509Z",
       "shotSourceUrl": "https://kitab.idirak.com/"
+    },
+    "yezam": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/yezam.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "c1de159f6166",
+      "shotCapturedAt": "2026-11-21T02:25:12.730Z",
+      "shotSourceUrl": "https://yezam.idirak.com/?lang=ug"
     }
   }
 }
