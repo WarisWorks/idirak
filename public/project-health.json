@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-11-21T02:25:12.730Z",
-  "total": 100,
-  "healthy": 100,
+  "total": 101,
+  "healthy": 101,
   "projects": {
     "rocket": {
       "ok": true,
@@ -828,6 +828,17 @@
       "shotVersion": "c1de159f6166",
       "shotCapturedAt": "2026-11-21T02:25:12.730Z",
       "shotSourceUrl": "https://yezam.idirak.com/?lang=ug"
+    },
+    "subtitle": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/subtitle.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "en",
+      "shotVersion": "24bc4619f252",
+      "shotCapturedAt": "2026-11-21",
+      "shotSourceUrl": "https://subtitle.idirak.com/"
     }
   }
 }

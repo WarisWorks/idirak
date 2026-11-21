@@ -20,4 +20,5 @@ export const toolKeywords: Readonly<Record<number, readonly string[]>> = Object.
   60: ["رەسىم ھاسىللاش", "مەزمۇن ياساش", "AI رەسىم", "Uyghur content generator"],
   67: ["ئەقلىي ئۆي", "ئەقلىي ئۆي باشقۇرۇش", "Makanim", "Uyghur smart home dashboard"],
   93: ["چۈشۈش ئويۇنى", "تەڭرى تاغ ئويۇنى", "مۇسابىقە ئويۇنى", "Descent game", "Tianshan game"],
+  105: ["ئۇيغۇرچە ئاستى يېزىق ئىشخانىسى", "ئۇيغۇرچە ئاستى يېزىق", "قوش تىللىق ئاستى يېزىق", "Uyghur subtitles", "bilingual captions", "SRT editor", "WebVTT editor", "Subtitle Studio"],
 });
