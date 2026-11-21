@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
+import { rememberTheme } from "@/lib/theme";
 
 type Theme = "light" | "dark";
 
@@ -38,11 +39,9 @@ export default function ThemeToggle({
   const toggleTheme = () => {
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
     document.documentElement.style.colorScheme = nextTheme;
-    try {
-      window.localStorage.setItem("idirak-theme", nextTheme);
-    } catch {
-      // The theme still works when the browser disallows persistent storage.
-    }
+    // Kept in memory too, so ThemeSync does not undo it on the next page
+    // when the browser refuses storage.
+    rememberTheme(nextTheme);
   };
 
   return (
