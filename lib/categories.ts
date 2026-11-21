@@ -59,8 +59,28 @@ const CATEGORY_INTROS: Readonly<Record<string, CategoryLabel>> = Object.freeze(
       en: "Find Uyghur dictionaries, translation, spelling tools, and name meanings in one place.",
     },
     culture: {
-      uy: "ئۇيغۇر ئون ئىككى مۇقامى، مۇزىكا قويغۇچ ۋە مەدەنىيەت مەنبەلىرىنى بايقاڭ.",
-      en: "Explore the Uyghur Twelve Muqam, music players, and cultural resources from the Idirak collection.",
+      uy: "ئۇيغۇر ئون ئىككى مۇقامى، يازغۇچىلار، ئالىملار، قەھرىمانلار، ئەنئەنىۋى ئىشىكلەر ۋە يېزا ھاياتى ئارقىلىق ئۇيغۇر مەدەنىيىتىنى بايقاڭ.",
+      en: "Explore Uyghur culture through the Twelve Muqam, writers and scholars, heroes, traditional doors, and village life.",
+    },
+    productivity: {
+      uy: "ئۇيغۇرچە خاتىرە، ھۆججەت، ۋەزىپە تىزىملىكى، كالېندار ۋە دۇنيا سائىتى: كۈندىلىك ئىشلىرىڭىزنى ئانا تىلىڭىزدا رەتلەڭ.",
+      en: "Uyghur notes, documents, to-do lists, a calendar, and a world clock: organise your day in your own language.",
+    },
+    design: {
+      uy: "تەبرىك كارتىسى، رەسىم بىر تەرەپ قىلىش، بوياش، تەگلىكلەر، ئەنئەنىۋى نەقىش ۋە مودا: ئۇيغۇرچە لايىھە ۋە سەنئەت قوراللىرى.",
+      en: "Greeting cards, image tools, colouring pages, wallpapers, traditional motifs, and fashion: Uyghur design and art tools.",
+    },
+    tools: {
+      uy: "خەرىتە، QR كود، تور تېزلىكى سىنىقى ۋە كىرىپتو بازار: كۈندىلىك ئىشلىتىدىغان ئاددىي قوراللار.",
+      en: "Maps, QR codes, an internet speed test, and a crypto market tracker: simple tools for every day.",
+    },
+    lifestyle: {
+      uy: "ئۇيغۇر تائاملىرى، ساغلاملىق بىلىملىرى ۋە كىرىم-چىقىم باشقۇرۇش: كۈندىلىك تۇرمۇش ئۈچۈن ئۇيغۇرچە قوراللار.",
+      en: "Uyghur recipes, health knowledge, and budgeting: Uyghur tools for everyday life.",
+    },
+    faith: {
+      uy: "قۇرئان كەرىم ئۇيغۇرچە تەرجىمىسى بىلەن، رامىزان ياردەمچىسى ۋە ئىسلامىي بىلىملەر.",
+      en: "The Quran with Uyghur translation, a Ramadan assistant, and Islamic knowledge.",
     },
   },
 );

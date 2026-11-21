@@ -78,6 +78,31 @@ const legacyToolSlugs: Partial<Record<number, readonly string[]>> = {
   33: ["characters"],
 };
 
+// Categories merged on 2026-11-21 (21 → 10): each retired category page
+// sends visitors and search engines to the group its tools moved to.
+const retiredCategories: Readonly<Record<string, string>> = {
+  utility: "productivity",
+  service: "productivity",
+  software: "productivity",
+  intelligence: "ai",
+  hero: "games",
+  smarthome: "design",
+  graphics: "design",
+  recipe: "lifestyle",
+  finance: "lifestyle",
+  health: "lifestyle",
+  research: "culture",
+  crypto: "tools",
+};
+
+const retiredCategoryRedirects = Object.entries(retiredCategories).map(
+  ([from, to]) => ({
+    source: `/tools/category/${from}`,
+    destination: canonicalUrl(`/tools/category/${to}`),
+    permanent: true,
+  }),
+);
+
 const canonicalToolRedirects = projectRegistry.flatMap(
   ({ id, slug, directoryPath }) => {
     const destination = canonicalUrl(directoryPath);
@@ -251,6 +276,7 @@ const nextConfig: NextConfig = {
       ...legacyStaticPageRedirects,
       ...canonicalArticleRedirects,
       ...canonicalToolRedirects,
+      ...retiredCategoryRedirects,
       {
         source: "/:path*",
         has: [{ type: "host", value: "idirak.com" }],

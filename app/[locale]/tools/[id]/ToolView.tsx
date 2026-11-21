@@ -52,6 +52,7 @@ const categoryGradients: Record<string, string> = {
   intelligence: "from-color-1 to-color-2",
   health: "from-red-400 to-rose-500",
   productivity: "from-violet-400 to-indigo-500",
+  lifestyle: "from-orange-400 to-rose-500",
   design: "from-color-5 to-color-6",
   hero: "from-amber-400 to-yellow-500",
 };
