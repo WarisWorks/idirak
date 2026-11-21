@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl, pageSocialMetadata } from "@/lib/seo";
+import { languagePairAlternates, pageSocialMetadata } from "@/lib/seo";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
@@ -17,12 +17,19 @@ const TITLE = "The Idirak Platform — Ecosystem, Models and How It Works";
 const DESCRIPTION =
   "How the Idirak Uyghur AI platform fits together: the ecosystem, featured products, AI models, demo videos and the steps to get started.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: absoluteUrl("/platform") },
-  ...pageSocialMetadata(TITLE, DESCRIPTION, "/platform"),
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: TITLE,
+    description: DESCRIPTION,
+    alternates: languagePairAlternates("/platform", locale),
+    ...pageSocialMetadata(TITLE, DESCRIPTION, locale === "en" ? "/en/platform" : "/platform"),
+  };
+}
 
 /**
  * The explanatory sections that used to trail the homepage. They moved here so

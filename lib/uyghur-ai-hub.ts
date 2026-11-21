@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import articleIndex from "@/public/articles/index.json";
 import { projectRegistry, type ProjectRecord } from "./project-registry";
 import { getCategory } from "./categories";
-import { UYGHUR_AI_HUB_PATHS } from "./i18n/routes";
+import { UYGHUR_AI_HUB_PATHS, pagePathFor } from "./i18n/routes";
 import {
   DEFAULT_HOMEPAGE_URL,
   ORGANIZATION_ID,
@@ -343,7 +343,7 @@ export function hubJsonLd(language: HubLanguage) {
         "@type": "ListItem",
         position: index + 1,
         name: project.name[language],
-        url: absoluteUrl(project.directoryPath),
+        url: absoluteUrl(pagePathFor(project.directoryPath, language)),
       })),
     },
   };

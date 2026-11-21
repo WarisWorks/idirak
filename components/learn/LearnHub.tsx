@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pagePathFor } from "@/lib/i18n/routes";
 import Link from "next/link";
 import { ArrowRight, HeartHandshake } from "lucide-react";
 import { ArrowUpRight } from "@/components/ui/SpriteIcon";
@@ -114,7 +115,7 @@ export default function LearnHub({ language }: { language: LearnLanguage }) {
                         </p>
                         <h3 className="mt-2 text-lg font-semibold text-n-1">
                           <Link
-                            href={project.directoryPath}
+                            href={pagePathFor(project.directoryPath, language)}
                             prefetch={false}
                             className="hover:text-color-1"
                           >
@@ -179,7 +180,7 @@ export default function LearnHub({ language }: { language: LearnLanguage }) {
                               <div className="min-w-0">
                                 <h4 className="font-semibold text-n-1">
                                   <Link
-                                    href={tool.directoryPath}
+                                    href={pagePathFor(tool.directoryPath, language)}
                                     prefetch={false}
                                     className="hover:text-color-1"
                                   >
@@ -206,7 +207,7 @@ export default function LearnHub({ language }: { language: LearnLanguage }) {
                             </p>
                             <div className="mt-4 flex gap-5 text-sm font-semibold">
                               <Link
-                                href={tool.directoryPath}
+                                href={pagePathFor(tool.directoryPath, language)}
                                 prefetch={false}
                                 className="text-color-1 hover:underline"
                               >

@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { fixedLanguageRoute, type RouteLanguage } from "@/lib/i18n/routes";
+import {
+  englishAddress,
+  fixedLanguageRoute,
+  hasEnglishAddress,
+  type RouteLanguage,
+} from "@/lib/i18n/routes";
 
 /**
  * Every page lives under app/[locale] and is prerendered once per language,
@@ -12,6 +17,10 @@ import { fixedLanguageRoute, type RouteLanguage } from "@/lib/i18n/routes";
  *   redirects to that page and remembers the language it asked for.
  * - The single-language hubs (lib/i18n/routes.ts) always use their own
  *   language, whatever the visitor chose elsewhere.
+ * - Pages with an English address (lib/i18n/routes.ts) answer /en/… in
+ *   English and their plain path in Uyghur. A visitor who chose English is
+ *   sent from the plain path to /en/…; a crawler, sending no cookie, reads
+ *   both addresses, each in its own language.
  * - Every other page follows the visitor's `lang` cookie, Uyghur by default —
  *   which is also what a crawler, carrying no cookie, receives.
  */
@@ -57,14 +66,34 @@ export function proxy(request: NextRequest) {
       return NextResponse.next();
     }
 
+    // The English version's public address: served as it is.
+    if (language === "en" && hasEnglishAddress(`/${subpath}`)) {
+      return NextResponse.next();
+    }
+
     const url = request.nextUrl.clone();
     url.pathname = `/${subpath}`;
     return remember(NextResponse.redirect(url, 308), language);
   }
 
-  const language: RouteLanguage =
-    fixedLanguageRoute(pathname)?.language ??
-    (request.cookies.get("lang")?.value === "en" ? "en" : "uy");
+  const chosen: RouteLanguage =
+    request.cookies.get("lang")?.value === "en" ? "en" : "uy";
+
+  const english = englishAddress(pathname);
+  if (english && chosen === "en") {
+    // Temporary: where this address leads depends on the visitor's cookie.
+    const url = request.nextUrl.clone();
+    url.pathname = english;
+    const response = NextResponse.redirect(url, 307);
+    response.headers.set("Cache-Control", "private, no-store");
+    return response;
+  }
+
+  // A page with an English address is Uyghur at its plain path, whatever the
+  // cookie says; anything else follows the cookie.
+  const language: RouteLanguage = english
+    ? "uy"
+    : (fixedLanguageRoute(pathname)?.language ?? chosen);
 
   const url = request.nextUrl.clone();
   url.pathname = `/${SEGMENT[language]}${pathname === "/" ? "" : pathname}`;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { projectRegistry, type ProjectRecord } from "./project-registry";
-import { LEARN_HUB_PATHS } from "./i18n/routes";
+import { LEARN_HUB_PATHS, pagePathFor } from "./i18n/routes";
 import { LEARNING_STAGES } from "./learning-path";
 import {
   DEFAULT_HOMEPAGE_URL,
@@ -287,7 +287,7 @@ export function learnJsonLd(language: LearnLanguage) {
         "@type": "ListItem",
         position: index + 1,
         name: project.name[language],
-        url: absoluteUrl(project.directoryPath),
+        url: absoluteUrl(pagePathFor(project.directoryPath, language)),
       })),
     },
   };

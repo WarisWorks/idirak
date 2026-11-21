@@ -58,6 +58,12 @@ async function page(path, language) {
   return { html, meta, links, jsonLd };
 }
 
+// Tool pages have an English address (lib/i18n/routes.ts); a visitor who
+// chose English is redirected there, so English requests go to it directly.
+function inLanguage(path, language) {
+  return language === "en" && /^\/tools\/\d+$/.test(path) ? `/en${path}` : path;
+}
+
 function checkToolLinks(result, expected, path) {
   const detailLinks = new Set(result.links.filter((href) => /^\/tools\/\d+$/.test(href)));
   assert.deepEqual([...detailLinks].sort(), expected.map((project) => `/tools/${project.id}`).sort(), `${path}: tool detail pages must be reachable through HTML links`);
@@ -148,17 +154,17 @@ for (const path of ["/what-is-idirak", "/workspace", "/privacy", "/privacy/namaz
 }
 for (const [language, paths, prefix] of [["uy", ["/uyghurche-oginish", "/tools/31"], "/ug"], ["en", ["/learn-uyghur", "/tools/31"], ""]]) {
   for (const path of paths) {
-    const result = await page(path, language);
+    const result = await page(inLanguage(path, language), language);
     for (const route of [prefix || "/", `${prefix}/alphabet`, `${prefix}/phrases`]) {
       assert.ok(result.links.includes(`https://ogen.idirak.com${route}`), `${path}: Ogen learning link ${route}`);
     }
   }
 }
 for (const language of ["uy", "en"]) {
-  assert.ok((await page("/tools/100", language)).links.includes("https://lughet.idirak.com/browse"), "dictionary guide: visible browse link");
+  assert.ok((await page(inLanguage("/tools/100", language), language)).links.includes("https://lughet.idirak.com/browse"), "dictionary guide: visible browse link");
 }
 for (const [language, hub, destination] of [["uy", "/uyghurche-oginish", "https://oyun.idirak.com/ug/"], ["en", "/learn-uyghur", projects.find(project => project.id === 63).url]]) {
-  for (const path of [hub, "/tools/63"]) {
+  for (const path of [hub, inLanguage("/tools/63", language)]) {
     const result = await page(path, language);
     const oyunLinks = new Set(result.links.filter(href => href.startsWith("https://oyun.idirak.com")));
     assert.deepEqual([...oyunLinks], [destination], `${path}: Oyun follows the visitor's language`);
@@ -168,11 +174,35 @@ for (const path of ["/seo-missing-20261010", "/tools/999999", "/articles/seo-mis
   const response = await fetch(new URL(path, base), { redirect: "manual" });
   assert.equal(response.status, 404, `${path}: real HTTP 404`);
 }
-for (const [path, target] of [["/en/articles", "/articles"], ["/ug/articles", "/articles"], ["/en/articles/uyghur-ai-glossary", "/articles/uyghur-ai-glossary"], ["/ug/articles/uyghur-ai-glossary.html", "/articles/uyghur-ai-glossary"], ["/en/tools/31", "/tools/31"], ["/ug/tools/31", "/tools/31"], ["/what-is-idirak.html", "/what-is-idirak"], ["/tools/learn-uyghur", "/tools/31"]]) {
+for (const [path, target] of [["/en/articles", "/articles"], ["/ug/articles", "/articles"], ["/en/articles/uyghur-ai-glossary", "/articles/uyghur-ai-glossary"], ["/ug/articles/uyghur-ai-glossary.html", "/articles/uyghur-ai-glossary"], ["/ug/tools/31", "/tools/31"], ["/en/tools/category/games", "/tools/category/games"], ["/what-is-idirak.html", "/what-is-idirak"], ["/tools/learn-uyghur", "/tools/31"]]) {
   const response = await fetch(new URL(path, base), { redirect: "manual" });
   assert.equal(response.status, 308, `${path}: permanent legacy redirect`);
   assert.equal(new URL(response.headers.get("location"), base).pathname, target, `${path}: preserved redirect destination`);
 }
+
+// Pages with an English address: /en/… answers in English, the plain path in
+// Uyghur, each canonical for itself and naming the other through hreflang.
+for (const path of ["/tools/31", "/tools/63", "/about", "/platform"]) {
+  for (const [address, language] of [[path, "ug"], [`/en${path}`, "en"]]) {
+    const result = await page(address);
+    const html = tags(result.html, "html")[0];
+    assert.equal(html.lang, language, `${address}: <html lang>`);
+    assert.equal(html.dir, language === "ug" ? "rtl" : "ltr", `${address}: <html dir>`);
+    const alternateLinks = tags(result.html, "link").filter((tag) => tag.rel === "alternate" && tag.hreflang);
+    for (const [hreflang, target] of [["ug", path], ["en", `/en${path}`], ["x-default", path]]) {
+      assert.ok(alternateLinks.some((tag) => tag.hreflang === hreflang && tag.href === `${origin}${target}`), `${address}: language alternate ${hreflang}`);
+    }
+    assert.ok(sitemapUrls.includes(`${origin}${address}`), `${address}: listed in the sitemap`);
+  }
+  // A visitor who chose English is sent to the English address; one who
+  // chose Uyghur, or a crawler with no cookie, stays on the plain path.
+  const english = await fetch(new URL(path, base), { redirect: "manual", headers: { Cookie: "lang=en" } });
+  assert.equal(english.status, 307, `${path}: English visitors are redirected`);
+  assert.equal(new URL(english.headers.get("location"), base).pathname, `/en${path}`, `${path}: to the English address`);
+  await page(path, "uy");
+}
+// The English homepage links straight to English tool pages.
+assert.ok((await page("/en")).links.some((href) => /^\/en\/tools\/\d+$/.test(href)), "/en: links to English tool pages");
 
 const index = await page("/tools");
 checkToolLinks(index, projects, "/tools");
@@ -208,7 +238,7 @@ for (const id of [7, 79, 94, 95, 96, 97]) {
 // Every tool with a bilingual guide: the featured directory tools and the games.
 for (const id of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 46, 48, 49, 50, 51, 52, 53, 58, 59, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 94, 95, 96, 97, 98, 99, 100, 102]) {
   for (const language of ["uy", "en"]) {
-    const result = await page(`/tools/${id}`, language);
+    const result = await page(inLanguage(`/tools/${id}`, language), language);
     const faqs = result.jsonLd.filter((node) => node["@type"] === "FAQPage");
     assert.equal(faqs.length, 1, `tool ${id}: exactly one FAQ schema`);
     assert.equal(faqs[0].inLanguage, language === "uy" ? "ug" : "en");

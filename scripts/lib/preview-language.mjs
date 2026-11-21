@@ -42,6 +42,10 @@ export async function selectUyghurPreview(page, slug) {
       await click("button", "Language");
       await page.getByText("ئۇيغۇرچە", { exact: true }).click({ timeout: 2500 });
       break;
+    // Haraktir: its Uyghur option translates the navigation; the hero copy stays English.
+    case "characters":
+      await page.getByRole("combobox", { name: "Interface language", exact: true }).selectOption("ug", { timeout: 2500 });
+      break;
     case "fashion": await page.locator("#languageSelect").selectOption({ label: "ئۇيغۇرچە" }, { timeout: 2500 }); break;
     case "isim": await page.getByText("ئۇيغۇرچە", { exact: true }).click({ timeout: 2500 }); break;
     case "model":

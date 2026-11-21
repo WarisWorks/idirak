@@ -6,6 +6,7 @@ import {
   SITE_NAME,
   WEBSITE_ID,
   absoluteUrl,
+  languagePairAlternates,
   serializeJsonLd,
 } from "@/lib/seo";
 
@@ -14,32 +15,48 @@ const pageTitle = "About Idirak | Uyghur Technology, AI & Digital Learning";
 const pageDescription =
   "Learn about Idirak, an independent digital platform creating AI, language, education, and cultural technology tools for the global Uyghur community.";
 
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    type: "website",
-    title: pageTitle,
-    description: pageDescription,
-    url: pageUrl,
-    siteName: SITE_NAME,
-    images: [
-      {
-        url: absoluteUrl("/og-image.png"),
-        width: 1200,
-        height: 630,
-        alt: "Idirak — Uyghur technology, AI, and digital learning",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-    images: [absoluteUrl("/og-image.png")],
-  },
-};
+const pageTitleUy = "ئىدراك ھەققىدە — ئۇيغۇرچە تېخنىكا، AI ۋە رەقەملىك ئۆگىنىش";
+const pageDescriptionUy =
+  "ئىدراك — دۇنيادىكى ئۇيغۇر جامائىتى ئۈچۈن AI، تىل، مائارىپ ۋە مەدەنىيەت قوراللىرىنى ياسايدىغان مۇستەقىل رەقەملىك سۇپا.";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isEn = locale === "en";
+  const title = isEn ? pageTitle : pageTitleUy;
+  const description = isEn ? pageDescription : pageDescriptionUy;
+  const alternates = languagePairAlternates("/about", locale);
+  return {
+    title: { absolute: title },
+    description,
+    alternates,
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: alternates.canonical,
+      siteName: SITE_NAME,
+      locale: isEn ? "en_US" : "ug_CN",
+      images: [
+        {
+          url: absoluteUrl("/og-image.png"),
+          width: 1200,
+          height: 630,
+          alt: "Idirak — Uyghur technology, AI, and digital learning",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [absoluteUrl("/og-image.png")],
+    },
+  };
+}
 
 const aboutPageJsonLd = {
   "@context": "https://schema.org",

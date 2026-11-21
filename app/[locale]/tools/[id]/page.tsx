@@ -10,6 +10,8 @@ import { getProjectShot } from "@/lib/project-health";
 import {
   DEFAULT_HOMEPAGE_URL,
   absoluteUrl,
+  languagePairAlternates,
+  localizedHomeUrl,
   serializeJsonLd,
 } from "@/lib/seo";
 import { toolGuides } from "@/lib/tools/content";
@@ -28,7 +30,7 @@ interface ArticleLinkData {
 const articles = articleIndex as ArticleLinkData[];
 
 interface Props {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; locale?: string }>;
 }
 
 export function generateStaticParams() {
@@ -36,7 +38,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
+  const { id, locale = "ug" } = await params;
+  const isEn = locale === "en";
   const tool = tools.find((t) => String(t.id) === id);
   if (!tool) return {};
 
@@ -51,11 +54,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // segment has no layout of its own to stop it, so the brand must NOT be
   // repeated here — doing so rendered "… | Idirak | Idirak" on all 88 pages.
   // og:title and twitter:title are not templated, so they carry it explicitly.
+  // The English address (/en/tools/…) leads with English instead.
   const heading = projectHeading(tool);
-  const title = `${heading.uy} — ${heading.en}`;
+  const title = isEn
+    ? `${heading.en} — ${heading.uy}`
+    : `${heading.uy} — ${heading.en}`;
   const socialTitle = `${title} | Idirak`;
-  const description = metaDescription(guide?.what ?? tool.description.uy, tool.description.en);
-  const url = absoluteUrl(`/tools/${id}`);
+  const description = isEn
+    ? metaDescription(guide?.en?.what ?? tool.description.en, tool.description.uy)
+    : metaDescription(guide?.what ?? tool.description.uy, tool.description.en);
+  const alternates = languagePairAlternates(`/tools/${id}`, locale);
+  const url = alternates.canonical;
   const categoryLabel = getCategoryLabel(tool.category.key, tool.category.label);
 
   const keywords = [
@@ -74,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords,
-    alternates: { canonical: url },
+    alternates,
     robots: {
       index: true,
       follow: true,
@@ -90,8 +99,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       siteName: "Idirak",
       type: "website",
-      locale: "ug_CN",
-      alternateLocale: ["en_US"],
+      locale: isEn ? "en_US" : "ug_CN",
+      alternateLocale: [isEn ? "ug_CN" : "en_US"],
     },
     twitter: {
       card: "summary_large_image",
@@ -129,7 +138,7 @@ function serialize(tool: (typeof tools)[number]): SerializableTool {
 }
 
 export default async function ToolPage({ params }: Props) {
-  const { id } = await params;
+  const { id, locale = "ug" } = await params;
   const tool = tools.find((t) => String(t.id) === id);
   if (!tool) return notFound();
 
@@ -141,7 +150,7 @@ export default async function ToolPage({ params }: Props) {
   const toolData = serialize(tool);
   const project = projectRegistry.find((entry) => entry.id === tool.id);
   const shot = project ? getProjectShot(project.slug) : undefined;
-  const directoryUrl = absoluteUrl(`/tools/${id}`);
+  const directoryUrl = languagePairAlternates(`/tools/${id}`, locale).canonical;
   const categoryLabel = getCategoryLabel(tool.category.key, tool.category.label);
   const guide = toolGuides[tool.id] ?? null;
 
@@ -187,7 +196,7 @@ export default async function ToolPage({ params }: Props) {
         "@type": "ListItem",
         position: 1,
         name: "Idirak",
-        item: DEFAULT_HOMEPAGE_URL,
+        item: locale === "en" ? localizedHomeUrl("en") : DEFAULT_HOMEPAGE_URL,
       },
       {
         "@type": "ListItem",
