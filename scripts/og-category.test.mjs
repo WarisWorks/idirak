@@ -75,12 +75,12 @@ test("every category has an English label for the card", () => {
   }
 });
 
-test("the tool count reads singular for a category of one", () => {
-  // The card writes `${count} ${count === 1 ? "tool" : "tools"}`; this pins the
-  // registry state that makes both branches reachable.
+test("every category groups several tools", () => {
+  // The 2026-11-21 regrouping folded the one- and two-tool categories into
+  // broader ones, so a category page always has a real list to show. The card
+  // still words a count of one as "tool" should a category ever shrink to one.
   const counts = [...categories.values()].map((group) => group.count);
-  assert.ok(counts.includes(1), "expected at least one single-project category");
-  assert.ok(counts.some((count) => count > 1), "expected a multi-project category");
+  assert.ok(counts.every((count) => count >= 3), `small category: ${counts.join(", ")}`);
 });
 
 test("every category has a Uyghur label, which is what the card renders", () => {
@@ -121,8 +121,11 @@ test("the guard measures Uyghur, proven by a label that differs by script", () =
   assert.ok(uyghur.length > english.length);
 });
 
-test("the registry yields 21 categories after retiring Danishmen AI", () => {
-  assert.equal(categories.size, 21);
+test("the registry yields the ten categories of the 2026-11-21 regrouping", () => {
+  assert.deepEqual(
+    [...categories.keys()].sort(),
+    ["ai", "culture", "design", "education", "faith", "games", "language", "lifestyle", "productivity", "tools"],
+  );
 });
 
 test("no two categories would produce the same card description", () => {

@@ -19,3 +19,16 @@ test("tools that moved to an idirak.com subdomain keep their former directory sl
     assert.match(block, new RegExp(`\\n  ${id}: \\[[^\\]]*"${slug}"`), `tool ${id} keeps /tools/${slug}`);
   }
 });
+
+test("every retired category redirects to a category that still exists", async () => {
+  const { readProjectCatalogue } = await import("./lib/project-data.mjs");
+  const live = new Set(readProjectCatalogue().map((project) => project.categoryKey));
+  const start = config.indexOf("const retiredCategories");
+  const map = config.slice(start, config.indexOf("};", start));
+  const pairs = [...map.matchAll(/\n  (\w+): "([a-z-]+)",/g)];
+  assert.ok(pairs.length >= 12, "found the retired categories");
+  for (const [, from, to] of pairs) {
+    assert.ok(!live.has(from), `${from} is retired, so no tool may still use it`);
+    assert.ok(live.has(to), `${from} redirects to ${to}, which must exist`);
+  }
+});

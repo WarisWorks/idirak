@@ -258,7 +258,7 @@ export const tools: Tool[] = [
     description: { uy: "ئەنئەنىۋى ئۇيغۇر ئىشىكلىرى ھەققىدىكى مەدەنىي مىراس تور بېكىتى.", en: "A cultural-heritage site about traditional Uyghur doors." },
     url: "https://doors.idirak.com/",
     icon: Home,
-    category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
   },
   {
     id: 73,
@@ -266,7 +266,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇر كىيىم-كېچەك ۋە مودا سۇپىسى", en: "Uyghur fashion and clothing platform." },
     url: "https://fashion.idirak.com/",
     icon: ShoppingBag,
-    category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 72,
@@ -298,7 +298,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇرچە كالېندار ئارقىلىق پىلانلىرىڭىزنى باشقۇرۇڭ. ئاي، ھەپتە، كۈن كۆرۈنۈشلىرى بار.", en: "Manage your schedule with the Uyghur calendar. Includes month, week and day views." },
     url: "https://calendar.idirak.com/",
     icon: CalendarDays,
-    category: { key: "productivity", label: { uy: "ئىشلەتكۈچلۈك", en: "Productivity" } },
+    category: { key: "productivity", label: { uy: "ئىش ئۈنۈمى", en: "Productivity" } },
   },
   {
     id: 68,
@@ -314,7 +314,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇرچە ئەقلىي ئۆي باشقۇرۇش تاختىسىنىڭ لايىھەسى: ئۆيلەر، ئۈسكۈنىلەر، ھاۋارايى ۋە ئېنېرگىيە (ئۈلگە سانلىق مەلۇمات)", en: "A Uyghur smart-home dashboard design: rooms, devices, weather and energy, with sample data." },
     url: "https://makanim.idirak.com/",
     icon: Home,
-    category: { key: "smarthome", label: { uy: "ئەقلىي ئۆي", en: "Smart Home" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 47,
@@ -330,7 +330,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۈستەل سۈرىتى توپلىمى ۋە يۈكلەش", en: "Downloadable wallpaper collection." },
     url: "https://teglik.idirak.com/",
     icon: ImageIcon,
-    category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 1,
@@ -338,7 +338,7 @@ export const tools: Tool[] = [
     description: { uy: "24 ئەنئەنىۋى ئۇيغۇر تائامىنىڭ ئۇيغۇرچە-ئىنگلىزچە رېتسېپى، ۋاقىت ھېسابلىغۇچ ۋە ھەپتىلىك تاماق پىلانى", en: "24 traditional Uyghur recipes in Uyghur and English, with a cooking timer and a weekly meal planner." },
     url: "https://recipe.idirak.com/",
     icon: ChefHat,
-    category: { key: "recipe", label: { uy: "تائام", en: "Recipe" } },
+    category: { key: "lifestyle", label: { uy: "تۇرمۇش", en: "Lifestyle" } },
   },
   {
     id: 2,
@@ -346,7 +346,7 @@ export const tools: Tool[] = [
     description: { uy: "تەبرىك كارتىسى ياساش بېتى", en: "Create personalised greeting cards." },
     url: "https://card.idirak.com/",
     icon: Gift,
-    category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 3,
@@ -354,7 +354,7 @@ export const tools: Tool[] = [
     description: { uy: "رەسىمنى تەگسىز قىلىش قورالى", en: "Remove image backgrounds instantly." },
     url: "https://tegsiz.idirak.com/",
     icon: Scissors,
-    category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 4,
@@ -362,7 +362,7 @@ export const tools: Tool[] = [
     description: { uy: "قۇياش سىستېمىسىنى ئۈچ ئۆلچەملىك مودېل، ھېسابلىغۇچ ۋە سىناق ئارقىلىق ئۇيغۇرچە ئۆگىنىڭ", en: "Learn the solar system in Uyghur with a 3D model, calculators and a daily quiz." },
     url: "https://planit.idirak.com/",
     icon: CheckSquare,
-    category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },
   {
     id: 5,
@@ -402,7 +402,7 @@ export const tools: Tool[] = [
     description: { uy: "دۇنياۋى ۋاقىتنى كۆرۈش قورالى", en: "Check time around the globe." },
     url: "https://waqit.idirak.com/",
     icon: HandHelping,
-    category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
+    category: { key: "productivity", label: { uy: "ئىش ئۈنۈمى", en: "Productivity" } },
   },
   {
     id: 10,
@@ -410,7 +410,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇرچە ۋە باشقا تۈركىي تىللار ئارىسىدا سۈنئىي ئىدراك تەرجىمىسى", en: "AI translation between Uyghur and other Turkic languages." },
     url: "https://oghuzai.idirak.com/",
     icon: Layout,
-    category: { key: "ai", label: { uy: "تەرجىمان", en: "AI Site" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 11,
@@ -418,7 +418,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇرچە ۋەزىپە تىزىملىكى: تىزىملىك، ۋاقىت، «بۈگۈن» كۆرۈنۈشى ۋە زاپاسلاش، ھەممىسى تور كۆرگۈچىڭىزدە", en: "A Uyghur to-do list: lists, due dates, a Today view and backups, all kept in your browser." },
     url: "https://qolay.idirak.com/",
     icon: Sparkles,
-    category: { key: "service", label: { uy: "مۇلازىمەت", en: "Service" } },
+    category: { key: "productivity", label: { uy: "ئىش ئۈنۈمى", en: "Productivity" } },
   },
   {
     id: 12,
@@ -426,7 +426,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇرچە سوئالغا بىۋاسىتە جاۋاب قايتۇرىدىغان AI ئىزدەش", en: "AI search that answers questions in Uyghur directly." },
     url: "https://search.idirak.com/",
     icon: Brain,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 13,
@@ -434,7 +434,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇرچە سۈنئىي ئىدراك قوراللىرى: خەت تونۇش، ئاۋاز ۋە تېكىست ئايلاندۇرۇش، ئىملا", en: "A workspace for Uyghur AI tools: OCR, speech-to-text, text-to-speech and spell-check." },
     url: "https://ai.idirak.com/",
     icon: Sparkles,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 15,
@@ -442,7 +442,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇر ئالىم، شائىر ۋە تارىخچىلىرىنىڭ رەسىملىرى ۋە تەرجىمىھالى", en: "Portraits and biographies of Uyghur scholars, poets and historians." },
     url: "https://uyghur.idirak.com/",
     icon: BookOpen,
-    category: { key: "research", label: { uy: "تەتقىقات", en: "Research" } },
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
   },
   {
     id: 16,
@@ -450,7 +450,7 @@ export const tools: Tool[] = [
     description: { uy: "AI قوراللىرى ۋە ئۇيغۇر تېخنىكا", en: "Uyghur AI tools and technology resources." },
     url: "https://ulan.idirak.com/",
     icon: Brain,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 17,
@@ -482,7 +482,7 @@ export const tools: Tool[] = [
     description: { uy: "كىرىم - چىقىمىڭزنى باشقۇرۇشقا قولاي سۇپا", en: "Manage income and expenses easily." },
     url: "https://maliye.idirak.com/",
     icon: Landmark,
-    category: { key: "finance", label: { uy: "ئىقتىساد", en: "Finance" } },
+    category: { key: "lifestyle", label: { uy: "تۇرمۇش", en: "Lifestyle" } },
   },
   {
     id: 22,
@@ -490,7 +490,7 @@ export const tools: Tool[] = [
     description: { uy: "رەسىم فورماتىنى ئالماشتۇرۇش، چوڭلۇقىنى ئۆزگەرتىش ۋە پىرىسلاش قورالى", en: "Convert, resize and compress images: WebP, AVIF, PNG, JPG, TIFF and GIF." },
     url: "https://resimger.idirak.com/",
     icon: ImageIcon,
-    category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 23,
@@ -498,7 +498,7 @@ export const tools: Tool[] = [
     description: { uy: "ساغلاملىقىڭىز ئۈچۈن بەدىنىڭزگە دىققەت قىلىپ تۇرۇڭ", en: "Stay mindful about your health." },
     url: "https://saghlam.idirak.com/",
     icon: ScanHeart,
-    category: { key: "health", label: { uy: "ساغلاملىق", en: "Health" } },
+    category: { key: "lifestyle", label: { uy: "تۇرمۇش", en: "Lifestyle" } },
   },
   {
     id: 24,
@@ -506,7 +506,7 @@ export const tools: Tool[] = [
     description: { uy: "ھەرخىل پروگرامما تىلى ۋە AI ھەققىدە", en: "Discover programming languages and AI topics." },
     url: "https://programmer.idirak.com/",
     icon: Braces,
-    category: { key: "software", label: { uy: "پروگرامما", en: "Software" } },
+    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },
   {
     id: 25,
@@ -514,7 +514,7 @@ export const tools: Tool[] = [
     description: { uy: "شىفىرلىق تەڭگە ھەققىدە بىلىملەر", en: "Insights on digital currencies." },
     url: "https://crypto.idirak.com/",
     icon: Bitcoin,
-    category: { key: "crypto", label: { uy: "شىفىرلىق", en: "Crypto" } },
+    category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
   },
   {
     id: 26,
@@ -522,7 +522,7 @@ export const tools: Tool[] = [
     description: { uy: "كۆرۈنمە يۈزگە كۆپلىگەن ئەپچاقلارنى كۆرسىتىپ ئىشلىتەلەيسىز", en: "Access a suite of handy desktop widgets." },
     url: "https://widget.idirak.com/",
     icon: AppWindow,
-    category: { key: "software", label: { uy: "پروگرامما", en: "Software" } },
+    category: { key: "productivity", label: { uy: "ئىش ئۈنۈمى", en: "Productivity" } },
   },
   {
     id: 27,
@@ -538,7 +538,7 @@ export const tools: Tool[] = [
     description: { uy: "ئىچكى سىناق باسقۇچىدا...", en: "Currently in internal testing." },
     url: "https://chat.idirak.com/",
     icon: Bot,
-    category: { key: "intelligence", label: { uy: "ئىدراك", en: "Intelligence" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 29,
@@ -546,7 +546,7 @@ export const tools: Tool[] = [
     description: { uy: "ئىجتىمائىي تاراتقۇ ئۈچۈن ئۇيغۇرچە، ئىنگلىزچە ياكى خەنزۇچە ھەشتەگ ھاسىل قىلىش (ئۆز OpenAI ئاچقۇچىڭىز بىلەن)", en: "Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key." },
     url: "https://teswir.idirak.com/",
     icon: Bot,
-    category: { key: "intelligence", label: { uy: "ئىدراك", en: "Intelligence" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 30,
@@ -554,7 +554,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇر دىئاسپوراسىنىڭ يېزىش ۋە مۇلاھىزە مەيدانى", en: "A writing space and discussion forum for the Uyghur diaspora." },
     url: "https://munber.idirak.com/",
     icon: Layout,
-    category: { key: "service", label: { uy: "مۇلازىمەت", en: "Service" } },
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
   },
   {
     id: 31,
@@ -578,7 +578,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇر ئائىلىسىدىكى خاراكتېرلار، رەسىملىك ھېكايىلەر ۋە ئۇيغۇر بىناكارلىقى توپلىمى", en: "Uyghur family characters, illustrated stories and architecture in one collection." },
     url: "https://haraktir.idirak.com/",
     icon: ImageIcon,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
   },
   {
     id: 34,
@@ -626,7 +626,7 @@ export const tools: Tool[] = [
     description: { uy: "بالىلار ئۈچۈن توردا بوياش ياكى بېسىپ چىقىرىشقا بولىدىغان ھەقسىز رەسىملەر", en: "Free colouring pages for children to colour online or print." },
     url: "https://boyash.idirak.com/",
     icon: ImageIcon,
-    category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 41,
@@ -634,7 +634,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇرچە تېكىست ۋە خەت نۇسخىلىرى بىلەن ئىجتىمائىي تاراتقۇ رەسىمى لايىھەلەش", en: "Design social media graphics with Uyghur text and fonts." },
     url: "https://design.idirak.com/",
     icon: Layout,
-    category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 42,
@@ -650,7 +650,7 @@ export const tools: Tool[] = [
     description: { uy: "خاتىرە ۋە پىلان يېزىش سۇپىسى", en: "Memory and plan writing platform." },
     url: "https://note.idirak.com/",
     icon: PenTool,
-    category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
+    category: { key: "productivity", label: { uy: "ئىش ئۈنۈمى", en: "Productivity" } },
   },
   {
     id: 44,
@@ -658,7 +658,7 @@ export const tools: Tool[] = [
     description: { uy: "تېپىڭ ئويۇنى", en: "Family & Party Game." },
     url: "https://tap.idirak.com/",
     icon: HandHelping,
-    category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
   },
   {
     id: 46,
@@ -666,7 +666,7 @@ export const tools: Tool[] = [
     description: { uy: "كىشى ئەقىلىدىن ئاشىدىغان كەلگۈسىنى كۆرۈڭ.", en: "Discover the future beyond human intelligence." },
     url: "https://zaman.idirak.com/",
     icon: Sparkles,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 48,
@@ -674,7 +674,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇر مەدەنىيىتى ۋە كائىنات شەكىللىرىنى كۆرسىتىدىغان 3D زەررىچە سەنئىتى", en: "Interactive 3D particle art with Uyghur cultural and cosmic forms." },
     url: "https://zerre.idirak.com/",
     icon: Sparkles,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 49,
@@ -682,7 +682,7 @@ export const tools: Tool[] = [
     description: { uy: "رەسىمدىن ئۇيغۇرچە تېكىست ئېلىش قورالى", en: "Extract Uyghur text from images." },
     url: "https://ocr.idirak.com/",
     icon: ImageIcon,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 50,
@@ -690,7 +690,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇرچە سۆزلىگەنلىرىڭىزنى ئاپتوماتىك تېكىستقا ئايلاندۇرىدۇ", en: "Convert Uyghur speech to text automatically." },
     url: "https://voice.idirak.com/",
     icon: Bot,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 51,
@@ -698,7 +698,7 @@ export const tools: Tool[] = [
     description: { uy: "سۈنئىي ئىدراك ئارقىلىق ئاۋاز تونۇش سىستېمىسى", en: "AI-powered automatic speech recognition system." },
     url: "https://asr.idirak.com/",
     icon: Bot,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 52,
@@ -706,7 +706,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇرچە تېكىستنى سۈنئىي ئىدراك ئارقىلىق تەبىئىي ئاۋازغا ئايلاندۇرۇش", en: "Convert Uyghur text to natural speech with AI." },
     url: "https://tts.idirak.com/",
     icon: Volume2,
-    category: { key: "ai", label: { uy: "AI", en: "AI" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 53,
@@ -722,7 +722,7 @@ export const tools: Tool[] = [
     description: { uy: "ئارزۇ-ئۈمىد ئورتاقلىشىش سۇپىسى", en: "Share your wishes and dreams." },
     url: "https://arzu.idirak.com/",
     icon: Heart,
-    category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 55,
@@ -730,7 +730,7 @@ export const tools: Tool[] = [
     description: { uy: "ۋەتەن مەدەنىيىتى ۋە لايىھە سۇپىسى", en: "Homeland culture and design platform." },
     url: "https://weten.idirak.com/",
     icon: Flag,
-    category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
   },
   {
     id: 56,
@@ -738,7 +738,7 @@ export const tools: Tool[] = [
     description: { uy: "قەھرىمانلار ۋە تارىخىي شەخسلەر سۇپىسى", en: "Heroes and historical figures platform." },
     url: "https://palwan.idirak.com/",
     icon: Sword,
-    category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
   },
   {
     id: 57,
@@ -762,7 +762,7 @@ export const tools: Tool[] = [
     description: { uy: "رەسىم سىزدۇرۇش تەلىپى (prompt) يازىدىغان ئۇيغۇرچە ئىجادىيەت بوشلۇقى", en: "A Uyghur workspace for building image prompts to copy into any AI image tool." },
     url: "https://kelgusi.idirak.com/",
     icon: Sparkles,
-    category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 60,
@@ -770,7 +770,7 @@ export const tools: Tool[] = [
     description: { uy: "مەزمۇن ياساش سۇپىسى", en: "Content generation platform." },
     url: "https://generate.idirak.com/",
     icon: Bot,
-    category: { key: "tools", label: { uy: "قورال", en: "Tools" } },
+    category: { key: "ai", label: { uy: "سۈنئىي ئەقىل", en: "AI" } },
   },
   {
     id: 61,
@@ -778,7 +778,7 @@ export const tools: Tool[] = [
     description: { uy: "ئاددى ۋە تېز خاتىرە يېزىش سۇپىسى", en: "Simple and fast note-taking platform." },
     url: "https://write.idirak.com/",
     icon: FileText,
-    category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
+    category: { key: "productivity", label: { uy: "ئىش ئۈنۈمى", en: "Productivity" } },
   },
   {
     id: 62,
@@ -810,7 +810,7 @@ export const tools: Tool[] = [
     description: { uy: "يىپەك يولى قوغدىغۇچىلىرى: بەش قەھرىمانلىق ھەقسىز ئۇيغۇرچە تور ئويۇنى", en: "Guardians of the Silk Road: a free Uyghur browser game with five heroes." },
     url: "https://heroes.idirak.com/",
     icon: Sword,
-    category: { key: "hero", label: { uy: "قەھرىمان", en: "Hero" } },
+    category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
   },
   {
     id: 66,
@@ -818,7 +818,7 @@ export const tools: Tool[] = [
     description: { uy: "ئۇيغۇر ئەنئەنىۋى نەقىشلىرى، دوپپا بەلگىلىرى ۋە ئۇلارنىڭ مەنىسى", en: "Traditional Uyghur motifs, doppa symbols and what they mean." },
     url: "https://neqish.idirak.com/",
     icon: Palette,
-    category: { key: "design", label: { uy: "لايىھە", en: "Design" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 76,
@@ -895,7 +895,7 @@ export const tools: Tool[] = [
     },
     url: "https://sizma.idirak.com/",
     icon: Palette,
-    category: { key: "graphics", label: { uy: "رەسىم", en: "Graphics" } },
+    category: { key: "design", label: { uy: "لايىھە ۋە سەنئەت", en: "Design & Art" } },
   },
   {
     id: 83,
@@ -1116,7 +1116,7 @@ export const tools: Tool[] = [
     },
     url: "https://putuk.idirak.com/",
     icon: NotebookPen,
-    category: { key: "utility", label: { uy: "قوللىنىشچان", en: "Utility" } },
+    category: { key: "productivity", label: { uy: "ئىش ئۈنۈمى", en: "Productivity" } },
     isNew: true,
   },
   {
