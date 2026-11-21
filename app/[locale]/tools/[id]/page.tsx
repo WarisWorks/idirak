@@ -18,6 +18,7 @@ import { toolGuides } from "@/lib/tools/content";
 import { metaDescription } from "@/lib/meta-text";
 import { articleIdsForTool } from "@/lib/tools/related";
 import { toolSearchNames } from "@/lib/tools/search-names";
+import { toolKeywords } from "@/lib/tools/keywords";
 import { wordIdsForTool } from "@/lib/glossary-tools";
 import { getWord, wordPath } from "@/lib/glossary-words";
 import { toCyrillic, toLatin } from "@/lib/uyghur-script";
@@ -72,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const categoryLabel = getCategoryLabel(tool.category.key, tool.category.label);
 
   const keywords = [
-    ...(guide?.keywords ?? []),
+    ...(guide?.keywords ?? toolKeywords[tool.id] ?? []),
     tool.name.uy,
     tool.name.en,
     categoryLabel.uy,
@@ -163,7 +164,7 @@ export default async function ToolPage({ params }: Props) {
   const relatedArticles = articleIdsForTool(tool.id)
     .map((articleId) => articles.find((entry) => entry.id === articleId))
     .filter((entry): entry is ArticleLinkData => Boolean(entry));
-  const searchNames = toolSearchNames(tool.name, guide?.keywords);
+  const searchNames = toolSearchNames(tool.name, guide?.keywords ?? toolKeywords[tool.id]);
   // Glossary terms this tool puts to work; their pages link back here.
   const terms = wordIdsForTool(tool.id)
     .map((wordId) => getWord(wordId))
@@ -184,7 +185,7 @@ export default async function ToolPage({ params }: Props) {
     screenshot: shot ? absoluteUrl(shot) : undefined,
     operatingSystem: "Web",
     inLanguage: ["ug", "en"],
-    keywords: guide?.keywords ? [...guide.keywords] : undefined,
+    keywords: guide?.keywords ? [...guide.keywords] : toolKeywords[tool.id] ? [...toolKeywords[tool.id]] : undefined,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     isPartOf: {
       "@type": "WebSite",

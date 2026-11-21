@@ -37,3 +37,17 @@ test("a tool is listed under its name in every script, then its search phrases",
   const names = toolSearchNames({ uy: "پۈتۈك", en: "Pütük" }, ["Putuk", "pütük", "ئۇيغۇرچە خاتىرە"]);
   assert.deepEqual(names, ["پۈتۈك", "Pütük", "Пүтүк", "Putuk", "ئۇيغۇرچە خاتىرە"]);
 });
+
+test("every tool has search phrases, from its guide or from lib/tools/keywords.ts", async () => {
+  const { toolKeywords } = await loadTypeScript(new URL("../lib/tools/keywords.ts", import.meta.url));
+  const guides = readFileSync(new URL("../lib/tools/content.ts", import.meta.url), "utf8");
+  const guided = new Set([...guides.matchAll(/^  (\d+): \{$/gm)].map((match) => Number(match[1])));
+  for (const id of Object.keys(toolKeywords).map(Number)) {
+    assert.ok(toolIds.has(id), `toolKeywords names tool ${id}, which does not exist`);
+    assert.ok(!guided.has(id), `tool ${id} has a guide: keep its phrases in the guide`);
+    assert.ok(toolKeywords[id].length > 0);
+  }
+  for (const id of toolIds) {
+    assert.ok(guided.has(id) || id in toolKeywords, `tool ${id} has no search phrases`);
+  }
+});
