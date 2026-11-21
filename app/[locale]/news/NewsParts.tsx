@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ScriptScope from "@/components/script/ScriptScope";
+import ScriptText from "@/components/script/ScriptText";
 import {
   NEWS_CATEGORIES,
   NEWS_PATH,
@@ -45,7 +47,7 @@ function Inline({ parts }: { parts: NewsInline[] }) {
           case "strong":
             return (
               <strong key={index} className="font-semibold text-n-1">
-                {part.text}
+                <ScriptText>{part.text}</ScriptText>
               </strong>
             );
           case "code":
@@ -67,11 +69,15 @@ function Inline({ parts }: { parts: NewsInline[] }) {
                 rel="noopener noreferrer"
                 className="text-color-1 underline underline-offset-4 hover:text-n-1"
               >
-                {part.text}
+                <ScriptText>{part.text}</ScriptText>
               </a>
             );
           default:
-            return <span key={index}>{part.text}</span>;
+            return (
+              <span key={index}>
+                <ScriptText>{part.text}</ScriptText>
+              </span>
+            );
         }
       })}
     </>
@@ -148,6 +154,7 @@ export function TableOfContents({
       <h2 id="news-toc" className="font-uyghur text-sm font-semibold text-n-1">
         مەزمۇن تىزىملىكى
       </h2>
+      <ScriptScope>
       <ol className="mt-3 space-y-1.5">
         {headings.map((heading) => (
           <li key={heading.id} className={heading.level === 3 ? "ps-4" : ""}>
@@ -155,11 +162,12 @@ export function TableOfContents({
               href={`#${heading.id}`}
               className="block rounded-lg px-2 py-1.5 font-uyghur text-sm leading-relaxed text-n-3 transition-colors hover:bg-n-1/5 hover:text-color-1"
             >
-              {heading.text}
+              <ScriptText>{heading.text}</ScriptText>
             </a>
           </li>
         ))}
       </ol>
+      </ScriptScope>
     </nav>
   );
 }

@@ -19,6 +19,9 @@ import {
 import type { PathNav } from "@/lib/articles/path";
 import { absoluteUrl } from "@/lib/seo";
 import ShareButton from "@/components/ui/ShareButton";
+import ScriptSwitcher from "@/components/script/ScriptSwitcher";
+import { inScript, scriptAttributes, type UyghurScript } from "@/lib/uyghur-script";
+import { useUyghurScript } from "@/lib/use-uyghur-script";
 
 interface RelatedTool {
   id: number;
@@ -53,13 +56,13 @@ const iconMap: Record<string, LucideIcon> = {
   pass found every term already seen and the client markup stopped matching
   the server's. Called from ArticleView, they share its one render.
 */
-function richText(text: string, terms: GlossaryTerm[], seen: Set<string>) {
+function richText(text: string, terms: GlossaryTerm[], seen: Set<string>, script: UyghurScript) {
   const parts = linkGlossaryText(text, terms, seen);
   return (
     <>
       {parts.map((part, index) =>
         part.kind === "text" ? (
-          <span key={index}>{part.text}</span>
+          <span key={index}>{inScript(part.text, script)}</span>
         ) : (
           <Link
             key={index}
@@ -67,7 +70,7 @@ function richText(text: string, terms: GlossaryTerm[], seen: Set<string>) {
             title={part.hint}
             className="underline decoration-color-1/50 underline-offset-4 transition-colors hover:text-color-1"
           >
-            {part.text}
+            {inScript(part.text, script)}
           </Link>
         ),
       )}
@@ -84,16 +87,18 @@ function articleBody(
   terms: GlossaryTerm[],
   seen: Set<string>,
   glossary: boolean,
+  script: UyghurScript,
 ) {
+  const { lang, dir } = scriptAttributes(script);
   return (
-    <article lang="ug" dir="rtl" className="mx-auto max-w-4xl space-y-6 text-n-2">
+    <article lang={lang} dir={dir} className="mx-auto max-w-4xl space-y-6 text-n-2">
       {blocks.map((block, index) => {
         const key = `${block.type}-${index}`;
         if (block.type === "heading") {
           const Heading = block.level === 1 ? "h2" : block.level === 2 ? "h2" : "h3";
           return (
             <Heading id={headingId(index)} key={key} className={`scroll-mt-28 ${Heading === "h2" ? "pt-8 text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl" : "pt-5 text-xl font-semibold text-n-1"}`}>
-              {richText(block.text, terms, seen)}
+              {richText(block.text, terms, seen, script)}
             </Heading>
           );
         }
@@ -129,7 +134,7 @@ function articleBody(
                 sizes="(min-width: 1024px) 56rem, 100vw"
               />
               <figcaption className="px-4 py-3 text-sm leading-6 text-n-4">
-                {richText(block.alt, terms, seen)}
+                {richText(block.alt, terms, seen, script)}
               </figcaption>
             </figure>
           );
@@ -146,7 +151,7 @@ function articleBody(
                   <tr className="border-b border-n-1/10">
                     {(block.rows[0] ?? []).map((cell, cellIndex) => (
                       <th key={cellIndex} scope="col" className="bg-n-1/[0.06] px-4 py-3 text-start align-top font-semibold leading-6 text-n-1">
-                        {glossary ? cell : richText(cell, terms, seen)}
+                        {glossary ? inScript(cell, script) : richText(cell, terms, seen, script)}
                       </th>
                     ))}
                   </tr>
@@ -157,7 +162,7 @@ function articleBody(
                   <tr key={bodyIndex} id={rowId || undefined} className={`border-b border-n-1/10 last:border-0 ${rowId ? "scroll-mt-28 target:bg-color-1/10" : ""}`}>
                     {row.map((cell, cellIndex) => (
                       <td key={cellIndex} className="px-4 py-3 align-top leading-6 text-n-3">
-                        {glossary ? cell : richText(cell, terms, seen)}
+                        {glossary ? inScript(cell, script) : richText(cell, terms, seen, script)}
                       </td>
                     ))}
                   </tr>
@@ -171,11 +176,11 @@ function articleBody(
           return (
             <div key={key} className="flex gap-3 rounded-xl border border-n-1/[0.06] bg-n-1/[0.025] px-4 py-3 text-[1.0625rem] leading-8">
               <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-color-1" />
-              <p>{richText(block.text, terms, seen)}</p>
+              <p>{richText(block.text, terms, seen, script)}</p>
             </div>
           );
         }
-        return <p key={key} className="text-lg leading-9 text-n-3">{richText(block.text, terms, seen)}</p>;
+        return <p key={key} className="text-lg leading-9 text-n-3">{richText(block.text, terms, seen, script)}</p>;
       })}
     </article>
   );
@@ -199,6 +204,10 @@ export default function ArticleView({
   pathNav?: PathNav | null;
 }) {
   const { language, dir } = useLanguage();
+  const script = useUyghurScript();
+  // Article text is Uyghur; titles follow the reader's script when the page is Uyghur.
+  const uyghurText = (text: string) => (language === "uy" ? inScript(text, script) : text);
+  const titleScript = language === "uy" ? scriptAttributes(script) : {};
   const Icon = iconMap[article.icon] ?? Cloud;
   const seen = new Set<string>();
   const isGlossary = article.id === "uyghur-ai-glossary";
@@ -243,14 +252,16 @@ export default function ArticleView({
                   <span className="inline-flex items-center gap-1.5 text-xs text-n-4"><Calendar className="h-3.5 w-3.5" /><span dir="ltr">{article.date}</span></span>
                   {article.updatedAt && <span className="text-xs text-n-4">{language === "uy" ? "يېڭىلانغان" : "Updated"}: <time dateTime={article.updatedAt} dir="ltr">{article.updatedAt}</time></span>}
                 </div>
-                <h1 className="max-w-4xl text-2xl font-semibold tracking-tight text-n-1 min-[380px]:text-3xl sm:text-5xl">{article.title[language]}</h1>
+                <h1 {...titleScript} className="max-w-4xl text-2xl font-semibold tracking-tight text-n-1 min-[380px]:text-3xl sm:text-5xl">{uyghurText(article.title[language])}</h1>
                 {language === "uy" && article.showEnglishTitle ? (
                   <p className="mt-3 max-w-4xl text-base font-medium text-n-3 sm:text-xl">
                     <bdi lang="en" dir="ltr">({article.title.en})</bdi>
                   </p>
                 ) : null}
-                <p className="mt-5 max-w-3xl text-base leading-8 text-n-3 sm:text-lg">{article.description[language]}</p>
-                <div className="mt-6">
+                <p {...titleScript} className="mt-5 max-w-3xl text-base leading-8 text-n-3 sm:text-lg">{uyghurText(article.description[language])}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {/* Read the article in Arabic, Latin or Cyrillic script. */}
+                  <ScriptSwitcher />
                   <ShareButton
                     url={absoluteUrl(`/articles/${article.id}`)}
                     title={article.title[language]}
@@ -332,7 +343,7 @@ export default function ArticleView({
             </nav>
           );
         })()}
-        {blocks.length ? articleBody(blocks, glossaryTerms, seen, isGlossary) : <p className="text-center text-n-3">{copy.empty}</p>}
+        {blocks.length ? articleBody(blocks, glossaryTerms, seen, isGlossary, script) : <p className="text-center text-n-3">{copy.empty}</p>}
       </section>
 
       {faq.length > 0 && (
@@ -342,8 +353,8 @@ export default function ArticleView({
             <dl className="mt-6 space-y-4">
               {faq.map((entry) => (
                 <div key={entry.question} className="rounded-2xl border border-n-1/10 bg-n-7/40 px-5 py-4">
-                  <dt className="text-lg font-semibold text-n-1">{richText(entry.question, glossaryTerms, seen)}</dt>
-                  <dd className="mt-2 text-base leading-8 text-n-3">{richText(entry.answer, glossaryTerms, seen)}</dd>
+                  <dt className="text-lg font-semibold text-n-1">{richText(entry.question, glossaryTerms, seen, script)}</dt>
+                  <dd className="mt-2 text-base leading-8 text-n-3">{richText(entry.answer, glossaryTerms, seen, script)}</dd>
                 </div>
               ))}
             </dl>
