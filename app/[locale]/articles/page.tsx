@@ -141,6 +141,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "liang-wenfeng-deepseek": {
+    badgeClass: "border-cyan-300/25 bg-cyan-300/10 text-cyan-100",
+    iconClass: "from-cyan-400 to-emerald-300",
+    lineClass: "from-cyan-400 via-sky-300 to-emerald-300",
+    chipClass: "border-cyan-300/20 bg-cyan-300/10 text-cyan-100",
+    glow: "linear-gradient(135deg, rgba(34, 211, 238, 0.18), transparent 50%)",
+  },
   "fei-fei-li-world-labs": {
     badgeClass: "border-orange-300/25 bg-orange-300/10 text-orange-100",
     iconClass: "from-orange-400 to-teal-300",

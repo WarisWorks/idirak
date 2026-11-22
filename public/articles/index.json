@@ -1,5 +1,42 @@
 [
   {
+    "id": "liang-wenfeng-deepseek",
+    "title": {
+      "uy": "Liang Wenfeng ۋە DeepSeek — R1 زىلزىلىسى، ئوچۇق ئېغىرلىق ۋە IPO: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Liang Wenfeng and DeepSeek — the R1 Shock, Open Weights and an IPO: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Liang Wenfeng كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ گۇاڭدۇڭدىكى ئوقۇتقۇچى ئائىلىسىدىن Zhejiang ئۇنىۋېرسىتېتىغا، High-Flyer مىقدارلىق سودا فوندى ۋە 10 مىڭ GPU غا، 2023-يىلى قۇرۇلغان DeepSeek، 2025-يىلى NVIDIA نى 593 مىليارد دوللار زىيانغا ئۇچراتقان R1 زىلزىلىسى، Nature ماقالىسى، V4 ۋە V4.1 مودېللىرى، 2026-يىلى نويابىردىكى 100 مىليارد يۈەنلىك مەبلەغ ۋە IPO تەييارلىقى، شۇنداقلا تەكشۈرۈش، سانلىق مەلۇمات بىخەتەرلىكى ۋە Anthropic نىڭ ئەيىبلىشى.",
+      "en": "Who Liang Wenfeng is and what he wants from AI — from a teachers' family in Guangdong and Zhejiang University to the High-Flyer quant fund and its 10,000 GPUs, the founding of DeepSeek (2023), the January 2025 R1 shock that wiped $593 billion off Nvidia, the Nature paper and the real cost debate, the V4 and V4.1 models, the ~100 billion yuan round registered on Nov 17, 2026 ahead of a STAR Market IPO — plus censorship, data stored in China, Anthropic's distillation accusation and government bans, with DeepSeek, Nature, Reuters, Caixin, 36Kr, Anthropic, DW, The Register and ChinaTalk sources. AI Leaders series, part 9."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "zap",
+    "date": "2026-11-22",
+    "image": "/articles/images/liang-wenfeng-deepseek-art.webp",
+    "keywords": [
+      "Liang Wenfeng",
+      "لياڭ ۋېنفېڭ",
+      "DeepSeek",
+      "DeepSeek-R1",
+      "DeepSeek-V3",
+      "DeepSeek-V4",
+      "V4.1-Flash",
+      "High-Flyer",
+      "open-weight",
+      "ئوچۇق ئېغىرلىق",
+      "reasoning model",
+      "ئويلىنىش مودېلى",
+      "IPO",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-11-22"
+  },
+  {
     "id": "fei-fei-li-world-labs",
     "title": {
       "uy": "Fei-Fei Li ۋە World Labs — ImageNet، دۇنيا مودېللىرى ۋە AMD: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
