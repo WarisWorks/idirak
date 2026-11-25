@@ -141,6 +141,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "geoffrey-hinton-deep-learning": {
+    badgeClass: "border-amber-300/25 bg-amber-300/10 text-amber-100",
+    iconClass: "from-amber-400 to-cyan-300",
+    lineClass: "from-amber-400 via-orange-300 to-cyan-300",
+    chipClass: "border-amber-300/20 bg-amber-300/10 text-amber-100",
+    glow: "linear-gradient(135deg, rgba(251, 191, 36, 0.18), transparent 50%)",
+  },
   "liang-wenfeng-deepseek": {
     badgeClass: "border-cyan-300/25 bg-cyan-300/10 text-cyan-100",
     iconClass: "from-cyan-400 to-emerald-300",

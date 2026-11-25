@@ -1,5 +1,43 @@
 [
   {
+    "id": "geoffrey-hinton-deep-learning",
+    "title": {
+      "uy": "Geoffrey Hinton — نېرۋا تورى، Nobel مۇكاپاتى ۋە ئاگاھلاندۇرۇش: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Geoffrey Hinton — Neural Networks, a Nobel Prize and a Warning: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Geoffrey Hinton كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ لوندون ۋە Cambridge دىن Edinburgh ۋە Toronto غا، «سۈنئىي ئىدراك قىشى» دا نېرۋا تورىغا ئىشىنىش، 1985-يىلدىكى Boltzmann ماشىنىسى ۋە 1986-يىلدىكى كەينىگە تارقىتىش (backpropagation)، 2012-يىلدىكى AlexNet ۋە Google، 2018-يىلدىكى Turing ۋە 2024-يىلدىكى فىزىكا Nobel مۇكاپاتى، 2023-يىلى Google دىن ئايرىلىشى، شۇنداقلا 2026-يىلى نويابىردا Dublin دا ياۋروپا رەھبەرلىرىگە بەرگەن ئاگاھلاندۇرۇشى ۋە ئۇنىڭغا قارىتىلغان تەنقىدلەر؛ نېرۋا تورىنىڭ قانداق ئۆگىنىدىغانلىقىنىڭ ئاددىي چۈشەندۈرۈلۈشى بىلەن.",
+      "en": "Who Geoffrey Hinton is and what he wants from AI — from London, Cambridge and Edinburgh to Toronto, keeping faith in neural networks through the AI winters, the 1985 Boltzmann machine and the 1986 backpropagation paper, AlexNet and Google (2012–2013), the 2018 Turing Award and the 2024 Nobel Prize in Physics, leaving Google in 2023, and his November 13, 2026 warning to EU leaders in Dublin — plus a plain-language explanation of how neural networks learn and the critiques of his views, with Nobel, ACM, Nature, NeurIPS, Guardian, European Council, Irish Examiner and PBS sources. AI Leaders series, part 10."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-11-25",
+    "image": "/articles/images/geoffrey-hinton-deep-learning-art.webp",
+    "keywords": [
+      "Geoffrey Hinton",
+      "جېفرى ھىنتون",
+      "Godfather of AI",
+      "neural network",
+      "نېرۋا تورى",
+      "deep learning",
+      "چوڭقۇر ئۆگىنىش",
+      "backpropagation",
+      "كەينىگە تارقىتىش",
+      "Boltzmann machine",
+      "AlexNet",
+      "Nobel Prize",
+      "Turing Award",
+      "AI safety",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-11-25"
+  },
+  {
     "id": "liang-wenfeng-deepseek",
     "title": {
       "uy": "Liang Wenfeng ۋە DeepSeek — R1 زىلزىلىسى، ئوچۇق ئېغىرلىق ۋە IPO: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
