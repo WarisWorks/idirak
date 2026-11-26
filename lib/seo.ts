@@ -18,10 +18,9 @@ export const SITE_DESCRIPTION =
   "Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com: chat, translation, voice recognition, OCR, education and AI tools for the Uyghur language.";
 export const SITE_DISAMBIGUATION =
   "Idirak is the official Uyghur AI platform at idirak.com and is distinct from other similarly named domains, including idrak.com.";
-// Single source of truth for the brand's official profiles. The footer, the
-// `socials` list and the schema.org `sameAs` array all read from here so the
-// three can never drift apart on host or spelling (x.com vs twitter.com,
-// instagram.com vs www.instagram.com).
+// Single source of truth for the brand's official social profiles. The footer
+// and `socials` list read from here so they cannot drift apart on host or
+// spelling (x.com vs twitter.com, instagram.com vs www.instagram.com).
 export const SOCIAL_PROFILES = {
   x: "https://x.com/uyghurai",
   instagram: "https://www.instagram.com/uyghurai",
@@ -34,6 +33,16 @@ export const SITE_SOCIALS: string[] = [
   SOCIAL_PROFILES.instagram,
   SOCIAL_PROFILES.youtube,
   SOCIAL_PROFILES.koFi,
+];
+
+// Organization identity can include official profiles that are not represented
+// in the visitor-facing social footer. Keep the social links first so existing
+// schema consumers retain their stable ordering.
+export const ORGANIZATION_SAME_AS: string[] = [
+  ...SITE_SOCIALS,
+  "https://github.com/WarisWorks",
+  "https://huggingface.co/UyghurAI",
+  // TODO(waris): append the verified Wikidata entity URL after D5 is complete.
 ];
 
 // Author information

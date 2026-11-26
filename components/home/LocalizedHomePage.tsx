@@ -24,6 +24,7 @@ import {
   AUTHOR_NAME,
   AUTHOR_URL,
   DEFAULT_HOMEPAGE_URL,
+  ORGANIZATION_SAME_AS,
   ORGANIZATION_ID,
   SITE_DESCRIPTION,
   SITE_DISAMBIGUATION,
@@ -67,7 +68,7 @@ const organizationJsonLd = {
     "Optical character recognition",
     "Machine translation",
   ],
-  sameAs: SITE_SOCIALS,
+  sameAs: ORGANIZATION_SAME_AS,
 };
 
 const websiteJsonLd = {
