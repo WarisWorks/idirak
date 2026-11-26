@@ -186,8 +186,9 @@ export function readProjectCatalogue() {
 }
 
 /**
- * The canonical social profiles, read from lib/seo.ts so llms.txt cannot drift
- * from what the site's schema.org `sameAs` and footer already use.
+ * The canonical visitor-facing social profiles, read from lib/seo.ts so
+ * llms.txt and the footer cannot drift apart. Organization JSON-LD may include
+ * additional official identity profiles.
  */
 export function readSocialProfiles() {
   const source = ts.createSourceFile(
