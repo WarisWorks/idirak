@@ -5,7 +5,14 @@ import { loadTypeScript } from "./lib/load-typescript.mjs";
 import { readProjectCatalogue } from "./lib/project-data.mjs";
 
 const { getHomeFaq } = await loadTypeScript(new URL("../lib/home-faq.ts", import.meta.url));
-const { faqPageJsonLd, languagePairAlternates, pageSocialMetadata, serializeJsonLd } = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
+const {
+  faqPageJsonLd,
+  languagePairAlternates,
+  ORGANIZATION_SAME_AS,
+  pageSocialMetadata,
+  serializeJsonLd,
+  SITE_SOCIALS,
+} = await loadTypeScript(new URL("../lib/seo.ts", import.meta.url));
 const { learningLaunchUrl, ogenPracticeLinks } = await loadTypeScript(new URL("../lib/learning-links.ts", import.meta.url));
 const { englishAddress, fixedLanguageDestination, fixedLanguageRoute, hasEnglishAddress, LEARN_HUB_PATHS, pagePathFor, UYGHUR_AI_HUB_PATHS } = await loadTypeScript(new URL("../lib/i18n/routes.ts", import.meta.url));
 
@@ -39,6 +46,20 @@ test("JSON-LD escapes script boundaries while preserving content", () => {
   const serialized = serializeJsonLd(content);
   assert.ok(!serialized.includes("<"));
   assert.deepEqual(JSON.parse(serialized), content);
+});
+
+test("Organization JSON-LD includes the official code and model profiles", () => {
+  assert.deepEqual(ORGANIZATION_SAME_AS, [
+    ...SITE_SOCIALS,
+    "https://github.com/WarisWorks",
+    "https://huggingface.co/UyghurAI",
+  ]);
+
+  const homepage = readFileSync(
+    new URL("../components/home/LocalizedHomePage.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(homepage, /sameAs: ORGANIZATION_SAME_AS/);
 });
 
 test("the Uyghur AI hub pages are a reciprocal language pair", () => {
