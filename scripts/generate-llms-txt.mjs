@@ -22,6 +22,30 @@ import {
  */
 
 const OUTPUT = "public/llms.txt";
+const FULL_OUTPUT = "public/llms-full.txt";
+const HUB_CATEGORIES = [["learning", "Learning"], ["dictionary", "Dictionary"], ["tales", "Tales"], ["ai", "AI tools"], ["games", "Games"], ["books", "Books"], ["culture", "Culture"], ["other", "Other tools"]];
+
+function readHubProjects() {
+  return JSON.parse(fs.readFileSync(path.join(process.cwd(), "lib/projects-hub-data.json"), "utf8"));
+}
+
+function hubLines(full = false) {
+  const projects = readHubProjects();
+  return HUB_CATEGORIES.flatMap(([key, label]) => {
+    const items = projects.filter((project) => project.category === key);
+    if (!items.length) return [];
+    return [`### ${label}`, "", ...items.map((project) => {
+      const description = project.description.en || project.description.uy;
+      const uy = full && project.description.uy && project.description.uy !== description ? ` | Uyghur: ${project.description.uy}` : "";
+      const sitemap = project.sitemap ? ` | Sitemap: ${project.sitemap}` : " | Sitemap: unavailable at last check";
+      return `- [${project.name.en}](${project.url})${description ? ` — ${description}` : ""}${uy}${sitemap}`;
+    }), ""];
+  });
+}
+
+export function buildLlmsFullTxt() {
+  return [`# Idirak projects — full directory`, "", `> Public sites in the Idirak network. See ${SITE}/projects for the directory.`, "", ...hubLines(true)].join("\n").trimEnd() + "\n";
+}
 const SITE = "https://www.idirak.com";
 
 const EDITORIAL = {
@@ -185,6 +209,7 @@ export function buildLlmsTxt() {
   toolLines.pop();
   section(`All Tools (${projects.length})`, toolLines);
 
+  section("Idirak projects and sitemaps", [`- Directory: ${SITE}/projects`, "", ...hubLines()]);
   section("Features", EDITORIAL.features);
   section("Languages Supported", EDITORIAL.languages);
 
@@ -215,28 +240,21 @@ export function buildLlmsTxt() {
 
 async function main() {
   const check = process.argv.includes("--check");
-  const outputPath = path.join(process.cwd(), OUTPUT);
-  const generated = buildLlmsTxt();
-
-  if (check) {
-    let current = "";
-    try {
-      current = await fsp.readFile(outputPath, "utf8");
-    } catch {
-      // Missing file is a mismatch.
+  const outputs = [[OUTPUT, buildLlmsTxt()], [FULL_OUTPUT, buildLlmsFullTxt()]];
+  for (const [file, generated] of outputs) {
+    const outputPath = path.join(process.cwd(), file);
+    if (check) {
+      let current = "";
+      try { current = await fsp.readFile(outputPath, "utf8"); } catch { /* missing */ }
+      if (current !== generated) {
+        console.error(`${file} is out of date. Run npm run generate:llms and commit the result.`);
+        process.exitCode = 1;
+      } else console.log(`${file} is up to date.`);
+    } else {
+      await fsp.writeFile(outputPath, generated);
+      console.log(`Wrote ${file} (${generated.split("\n").length} lines).`);
     }
-    if (current !== generated) {
-      console.error(
-        `${OUTPUT} is out of date. Run \`npm run generate:llms\` and commit the result.`,
-      );
-      process.exit(1);
-    }
-    console.log(`${OUTPUT} is up to date.`);
-    return;
   }
-
-  await fsp.writeFile(outputPath, generated);
-  console.log(`Wrote ${OUTPUT} (${generated.split("\n").length} lines).`);
 }
 
 if (import.meta.filename === process.argv[1]) {

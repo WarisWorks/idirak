@@ -133,6 +133,7 @@ export function mountNetworkBar(
         about: "About this app",
         related: "More from Idirak:",
         all: `All ${entries.length} apps`,
+        projects: "Projects",
       }
     : {
         aria: "ئىدراك ئائىلىسىدىكى ئۇيغۇرچە ئەپلەر",
@@ -141,6 +142,7 @@ export function mountNetworkBar(
         about: "بۇ ئەپ ھەققىدە",
         related: "باشقا ئەپلەر:",
         all: `بارلىق ${entries.length} ئەپ`,
+        projects: "بارلىق تۈرلەرنى كۆرۈش",
       };
 
   const css =
@@ -197,6 +199,7 @@ export function mountNetworkBar(
       }
     }
     row.appendChild(link(`${origin}/tools`, labels.all));
+    row.appendChild(link(`${origin}/projects`, labels.projects));
     bar.appendChild(row);
 
     const slot = document.querySelector("div[data-idirak-network], section[data-idirak-network], footer[data-idirak-network]");

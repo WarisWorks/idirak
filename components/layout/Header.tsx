@@ -26,6 +26,7 @@ const navigation = {
   uy: [
     { title: "خىزمەت بوشلۇقى", url: "/workspace" },
     { title: "قوراللار", url: "#products" },
+    { title: "بارلىق تۈرلەرنى كۆرۈش", url: "/projects" },
     { title: "ئويۇنلار", url: "/tools/category/games" },
     { title: "ئائىلە ئۆگىنىشى", url: "#learn" },
     { title: "ماقالىلەر", url: "/articles" },
@@ -37,6 +38,7 @@ const navigation = {
   en: [
     { title: "Workspace", url: "/workspace" },
     { title: "Tools", url: "#products" },
+    { title: "Projects", url: "/projects" },
     { title: "Games", url: "/tools/category/games" },
     { title: "Family learning", url: "#learn" },
     { title: "Blog", url: "/articles" },

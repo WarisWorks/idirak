@@ -54,6 +54,7 @@ const footerLinks: FooterLink[] = [
  * site's navigation.
  */
 const legalLinks = [
+  { href: "/projects", label: { uy: "بارلىق تۈرلەرنى كۆرۈش", en: "Projects" } },
   {
     href: "/tools",
     label: { uy: "بارلىق قوراللار", en: "All tools" },

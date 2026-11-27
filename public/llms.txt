@@ -175,6 +175,148 @@
 - [Budget Manager](https://maliye.idirak.com/) (كىرىم-چىقىم باشقۇرۇش) — Manage income and expenses easily.
 - [Stay Healthy](https://saghlam.idirak.com/) (سالامەت بولۇڭ) — Stay mindful about your health.
 
+## Idirak projects and sitemaps
+
+- Directory: https://www.idirak.com/projects
+
+### Learning
+
+- [Anatomy Studio](https://anatomy.idirak.com/) — A free interactive 3D anatomy atlas for Uyghur learners. It is part of Idirak, the Uyghur AI platform at https://www.idirak.com/. | Sitemap: https://anatomy.idirak.com/sitemap.xml
+- [Atlas](https://atlas.idirak.com/) — An interactive 3D anatomy reference with a Uyghur interface. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Sitemap: https://atlas.idirak.com/sitemap.xml
+- [Trace & Write](https://depter.idirak.com/) — Free printable Uyghur handwriting worksheets and learning activities from the Idirak network. | Sitemap: https://depter.idirak.com/sitemap.xml
+- [Elipbe](https://elipbe.idirak.com/) — Free interactive lessons for the 32-letter Uyghur alphabet, with letter forms, illustrations, and pronunciation audio. Part of Idirak (https://www.idirak.com), the Uyghur AI platform. | Sitemap: https://elipbe.idirak.com/sitemap.xml
+- [Uyghur English](https://english.idirak.com/) — AI-powered English learning platform for Uyghur speakers. | Sitemap: https://english.idirak.com/sitemap.xml
+- [Wisdom Treasury](https://hekimet.idirak.com/) — Collection of proverbs and sayings. | Sitemap: https://hekimet.idirak.com/sitemap.xml
+- [Science Hub](https://ilimpen.idirak.com/) — Uyghur science learning hub. | Sitemap: https://ilimpen.idirak.com/sitemap.xml
+- [KeyDrill](https://konupka.idirak.com/) — Uyghur typing practice utility. | Sitemap: https://konupka.idirak.com/sitemap.xml
+- [Mektep](https://mektep.idirak.com/) — Classes, homework and progress for weekend Uyghur schools. | Sitemap: https://mektep.idirak.com/sitemap.xml
+- [Mimar](https://mimar.idirak.com/) — An atlas of Uyghur architecture: eight buildings, a map, a timeline and an architecture glossary. Its 3D models are still being prepared. | Sitemap: https://mimar.idirak.com/sitemap.xml
+- [Learn Uyghur](https://ogen.idirak.com/) — Free interactive platform to learn the Uyghur language — alphabet, vocabulary, grammar, pronunciation, stories and cultural notes for beginners and intermediate learners. | Sitemap: https://ogen.idirak.com/sitemap.xml
+- [Planets Explorer](https://planit.idirak.com/) — Uyghur-language educational reference on the Solar System: the Sun, the | Sitemap: https://planit.idirak.com/sitemap.xml
+- [Programming Languages](https://programmer.idirak.com/) — Uyghur Programming is an Idirak learning platform offering programming courses and practice in Uyghur. | Sitemap: https://programmer.idirak.com/sitemap.xml
+- [Quran Derisi](https://quran-derisi.idirak.com/) — A Uyghur-language resource for learning Arabic letters, tajwid and prayers, with an original PDF and a Uyghur translation. | Sitemap: https://quran-derisi.idirak.com/sitemap.xml
+- [Rocket — Ascent](https://rocket.idirak.com/) — Ascent is an Idirak educational experience about rockets, launch, flight, engines and staging, with Uyghur and English interfaces. It is an illustrative experience and is not affiliated with SpaceX. | Sitemap: https://rocket.idirak.com/sitemap.xml
+- [Seed Atlas](https://seeds.idirak.com/) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops. | Sitemap: https://seeds.idirak.com/sitemap.xml
+- [Children](https://sheir.idirak.com/) — Poems, songs, and games for kids. | Sitemap: https://sheir.idirak.com/sitemap.xml
+- [Tilim](https://tilim.idirak.com/) — Uyghur learning platform (in progress). | Sitemap: https://tilim.idirak.com/sitemap.xml
+- [Circuitz](https://tokyoli.idirak.com/) — An interactive circuit-drawing lab that teaches electrical circuits by playing, in Uyghur. | Sitemap: https://tokyoli.idirak.com/sitemap.xml
+
+### Dictionary
+
+- [Imla](https://imla.idirak.com/) — Quickly and safely check spelling errors in Uyghur text. | Sitemap: https://imla.idirak.com/sitemap.xml
+- [Uyghur Names Dictionary](https://isim.idirak.com/) — Search 7,132 Uyghur names and explore their meanings, variants, and origins. | Sitemap: https://isim.idirak.com/sitemap.xml
+- [Lughet Dictionary](https://lughet.idirak.com/) — A free online dictionary for Uyghur and Chagatai. Search Uyghur, Chagatai, English, Chinese, Turkish, and Kazakh entries. Lughet is part of Idirak, a platform for Uyghur language and AI tools. | Sitemap: https://lughet.idirak.com/sitemap.xml
+- [Uyghur Words for Kids](https://sozluk.idirak.com/) — A free, kid-friendly Uyghur vocabulary website with illustrated word cards, pronunciation practice, and quizzes. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Sitemap: https://sozluk.idirak.com/sitemap.xml
+- [Translation Hub](https://terjime.idirak.com/) — Terjime is an online translation tool in the Idirak network: https://www.idirak.com/. | Sitemap: https://terjime.idirak.com/sitemap.xml
+
+### Tales
+
+- [Fairy Tale Treasury](https://chochek.idirak.com/) — A collection of Uyghur folk tales and children's stories for reading and learning. | Sitemap: https://chochek.idirak.com/sitemap.xml
+- [Chöchek](https://tale.idirak.com/) — A collection of Uyghur folk tales and children's stories for reading and learning. | Sitemap: https://tale.idirak.com/sitemap.xml
+
+### AI tools
+
+- [Idrak AI](https://ai.idirak.com/) — A free directory of Idirak AI tools and guides for the Uyghur language. Part of Idirak, the Uyghur AI platform by Waris Ruzi. | Sitemap: https://ai.idirak.com/sitemap.xml
+- [AI OCR](https://aiocr.idirak.com/) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur. | Sitemap: https://aiocr.idirak.com/sitemap.xml
+- [ASR Voice Recognition](https://asr.idirak.com/) — AI-powered automatic speech recognition system. | Sitemap: https://asr.idirak.com/sitemap.xml
+- [Awaz](https://awaz.idirak.com/) — Awaz is an Uyghur-first AI voice studio for text to speech, consent-based voice cloning, dubbing, speech to text, and voice changing. | Sitemap: https://awaz.idirak.com/sitemap.xml
+- [Betim](https://betim.idirak.com/) — Betim is an Uyghur-language web design platform and part of the Idirak network. | Sitemap: https://betim.idirak.com/sitemap.xml
+- [AI Chat](https://chat.idirak.com/) — Parang is an Uyghur-language conversation and learning application in the Idirak network. | Sitemap: https://chat.idirak.com/sitemap.xml
+- [Generate](https://generate.idirak.com/) — Content generation platform. | Sitemap: unavailable at last check
+- [Idirak Search](https://izde.idirak.com/) — Idirak Search is a free AI-powered search and language tools service for the Uyghur community, part of the Idirak network. | Sitemap: https://izde.idirak.com/sitemap.xml
+- [Kelgusi](https://kelgusi.idirak.com/) — A Uyghur-first creative workspace and interactive AI technology experience from Idirak. | Sitemap: https://kelgusi.idirak.com/sitemap.xml
+- [AI Model](https://model.idirak.com/) — The Uyghur-first UyghurAI model family and its roadmap. | Sitemap: https://model.idirak.com/sitemap.xml
+- [OCR Scanner](https://ocr.idirak.com/) — Extract Uyghur text from images. | Sitemap: https://ocr.idirak.com/sitemap.xml
+- [Oghuz AI](https://oghuzai.idirak.com/) — Oghuz Translator AI is an Idirak site for Turkic languages: https://www.idirak.com/. | Sitemap: https://oghuzai.idirak.com/sitemap.xml
+- [Idirak Search](https://search.idirak.com/) — Idirak Search is a free AI-powered search and language tools service for the Uyghur community, part of the Idirak network. | Sitemap: https://search.idirak.com/sitemap.xml
+- [Hashtag Generator](https://teswir.idirak.com/) — Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key. | Sitemap: https://teswir.idirak.com/sitemap.xml
+- [Text to Speech](https://tts.idirak.com/) — Free web application for converting Uyghur text into natural AI speech. Part of Idirak (https://www.idirak.com/), an Uyghur AI platform. | Sitemap: https://tts.idirak.com/sitemap.xml
+- [Voice to Text](https://voice.idirak.com/) — Idirak Voice is a web workspace for Uyghur speech-to-text transcription and text-to-speech generation. It is part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Sitemap: https://voice.idirak.com/sitemap.xml
+- [Yardem](https://yardem.idirak.com/) — Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks. | Sitemap: https://yardem.idirak.com/sitemap.xml
+- [Zaman Idrak](https://zaman.idirak.com/) — Discover the future beyond human intelligence. | Sitemap: https://zaman.idirak.com/sitemap.xml
+
+### Games
+
+- [Attack Game](https://attack-game.idirak.com/) — A free browser-based tactical game in Uyghur. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Sitemap: https://attack-game.idirak.com/sitemap.xml
+- [Chin Tömür Batur](https://batur.idirak.com/) — Join the legendary Uyghur hero Chin Tömür Batur and his horse on an exciting 3D journey through a colorful garden courtyard inspired by Uyghur architecture. | Sitemap: unavailable at last check
+- [Bazar](https://bazar.idirak.com/) — Kashgar Bazaar is an Uyghur cultural city-building simulation game, part of Idirak: https://www.idirak.com/. | Sitemap: https://bazar.idirak.com/sitemap.xml
+- [Bulbulbagh](https://bulbulbagh.idirak.com/) — Explore a hand-painted 3D Uyghur oasis town inspired by Kashgar, learn real Uyghur words, and climb the Idirak Tower. | Sitemap: https://bulbulbagh.idirak.com/sitemap.xml
+- [Heroes](https://heroes.idirak.com/) — Uyghur Heroes is a free single-player browser game and character showcase in the Idirak network. | Sitemap: https://heroes.idirak.com/sitemap.xml
+- [Operation Safe Return](https://mergen.idirak.com/) — Explore a military base in Mergen, a first-person 3D game in Uyghur. | Sitemap: https://mergen.idirak.com/sitemap.xml
+- [Meydan Battle Game](https://meydan.idirak.com/) — A colorful battle in a three-level Silk City. | Sitemap: https://meydan.idirak.com/sitemap.xml
+- [Motor Game](https://motor-game.idirak.com/) — An exciting motor racing game. | Sitemap: https://motor-game.idirak.com/sitemap.xml
+- [Oyun Idirak](https://oyun.idirak.com/) — Uyghur games hub — all games in one place. | Sitemap: https://oyun.idirak.com/sitemap.xml
+- [Car Race](https://race.idirak.com/) — Fast-paced car racing game. | Sitemap: https://race.idirak.com/sitemap.xml
+- [Rhythm Game](https://retim.idirak.com/) — Read Uyghur words aloud to a metronome: a rhythm practice game with 60 levels. | Sitemap: unavailable at last check
+- [Riwayet](https://riwayet.idirak.com/) — Promotional site for a game. | Sitemap: https://riwayet.idirak.com/sitemap.xml
+- [Ink — Turf Battle](https://seyah.idirak.com/) — Paint the arena, swim through your ink, and challenge the opposing team in Seyah, a 4-on-4 turf battle. | Sitemap: unavailable at last check
+- [Ink Wave](https://seyah-purkush.idirak.com/) — A Uyghur-language browser game from Idirak. | Sitemap: https://seyah-purkush.idirak.com/sitemap.xml
+- [Heads Up!](https://tap.idirak.com/) — Family & Party Game. | Sitemap: https://tap.idirak.com/sitemap.xml
+- [Descent](https://welspit.idirak.com/) — A Uyghur-language downhill BMX game set in the Tengri Tagh mountains. | Sitemap: https://welspit.idirak.com/sitemap.xml
+- [Word Chain Game](https://zenjirsoz.idirak.com/) — Challenge your Uyghur vocabulary. | Sitemap: https://zenjirsoz.idirak.com/sitemap.xml
+- [Journey to the Homeland](https://ziyaret.idirak.com/) — Ziyaret is a walkable 3D oasis town in the Idirak network: https://www.idirak.com/. | Sitemap: https://ziyaret.idirak.com/sitemap.xml
+
+### Books
+
+- [Arzu](https://arzu.idirak.com/) — An Idirak reading space for discovering Uyghur books, writers, stories, and reading habits. | Sitemap: https://arzu.idirak.com/sitemap.xml
+- [Kidsbook](https://aynuri.idirak.com/) — An interactive collection of Uyghur children’s picture stories. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Sitemap: https://aynuri.idirak.com/sitemap.xml
+- [Qutadghu Bilig](https://bilik.idirak.com/) — An interactive archive of selections from Kutadgu Bilig, a poem by Yusuf Khass Hajib. Part of the Idirak network: https://www.idirak.com/. | Sitemap: https://bilik.idirak.com/sitemap.xml
+- [Reading Room](https://kitab.idirak.com/) — Read Uyghur literature, folk tales, and illustrated children’s stories, and pick up where you left off. | Sitemap: https://kitab.idirak.com/sitemap.xml
+- [Kitaphumar](https://kitabhumar.idirak.com/) — Resources for Uyghur book lovers. | Sitemap: https://kitabhumar.idirak.com/sitemap.xml
+
+### Culture
+
+- [Doors](https://doors.idirak.com/) — Uyghur Doors is an archive of traditional Uyghur door art, architecture, and interactive 3D models. It is part of Idirak: https://www.idirak.com/. | Sitemap: https://doors.idirak.com/sitemap.xml
+- [Characters](https://haraktir.idirak.com/) — Uyghur family characters, illustrated stories and architecture in one collection. | Sitemap: https://haraktir.idirak.com/sitemap.xml
+- [Idirak Gallery](https://insta.idirak.com/) — A photo and video gallery from Idirak, the Uyghur AI and language tools network. | Sitemap: https://insta.idirak.com/sitemap.xml
+- [Islam](https://islam.idirak.com/) — Islamic knowledge and resources. | Sitemap: https://islam.idirak.com/sitemap.xml
+- [Classic Player](https://kuy.idirak.com/) — Kuy is a three-dimensional Uyghur music player in the Idirak network: https://www.idirak.com/. | Sitemap: https://kuy.idirak.com/sitemap.xml
+- [Forum](https://munber.idirak.com/) — A writing space and discussion forum for the Uyghur diaspora. | Sitemap: https://munber.idirak.com/sitemap.xml
+- [12 Muqam](https://muqam.idirak.com/) — A site dedicated to the Uyghur Twelve Muqam. | Sitemap: https://muqam.idirak.com/sitemap.xml
+- [Palwan](https://palwan.idirak.com/) — Heroes and historical figures platform. | Sitemap: https://palwan.idirak.com/sitemap.xml
+- [Iman Noor Quran](https://quran.idirak.com/) — Read the Quran like a printed Mushaf with Uyghur translation, tafsir, and recitation, plus offline reading and memorization tools. | Sitemap: https://quran.idirak.com/sitemap.xml
+- [Ramadan Assistant](https://ramizan.idirak.com/) — Ramizan is an Idirak Ramadan planner and year-round worship companion in Uyghur. It offers an optional Uyghur Latin-script display. | Sitemap: https://ramizan.idirak.com/sitemap.xml
+- [Teklimakan](https://teklimakan.idirak.com/) — An interactive, bilingual (English and Uyghur) story of the Teklimakan (Taklamakan) Desert in the Tarim Basin: how Euphrates poplars (Populus euphratica, Uyghur: toghraq) live on groundwater, how wind moves sand, and how rivers feed the oases. Built with 3D scenes, simulations and a source-linked archive. | Sitemap: https://teklimakan.idirak.com/sitemap.xml
+- [Uyghur Scholar](https://uyghur.idirak.com/) — A bilingual Uyghur and English archive of portraits and biographies of Uyghur scholars, poets, historians and educators, from Idirak. | Sitemap: https://uyghur.idirak.com/sitemap.xml
+- [Weten](https://weten.idirak.com/) — Weten is a Uyghur-language site in the Idirak network: https://www.idirak.com/. | Sitemap: https://weten.idirak.com/sitemap.xml
+- [Writers](https://writers.idirak.com/) — Uyghur Writers is a digital archive of Uyghur literary figures, part of Idirak: https://www.idirak.com/. | Sitemap: https://writers.idirak.com/sitemap.xml
+- [Yezam — Uyghur Village](https://yezam.idirak.com/) — Explore a 3D Uyghur village with a living bazaar, an irrigation puzzle, four walking trails, and a sky journal. | Sitemap: unavailable at last check
+
+### Other tools
+
+- [Paint](https://boyash.idirak.com/) — Free colouring pages for children to colour online or print. | Sitemap: https://boyash.idirak.com/sitemap.xml
+- [Uyghur Calendar](https://calendar.idirak.com/) — A Uyghur-language calendar and planning application, part of the Idirak network. | Sitemap: https://calendar.idirak.com/sitemap.xml
+- [Greeting Cards](https://card.idirak.com/) — Tebrik is a greeting card maker in the Idirak network (https://www.idirak.com/). | Sitemap: https://card.idirak.com/sitemap.xml
+- [Crypto Market](https://crypto.idirak.com/) — A multilingual cryptocurrency market tracker from Idirak. | Sitemap: https://crypto.idirak.com/sitemap.xml
+- [Design](https://design.idirak.com/) — A free browser-based design tool for Uyghur text and right-to-left layouts, part of Idirak: https://www.idirak.com/. | Sitemap: https://design.idirak.com/sitemap.xml
+- [Diet](https://diet.idirak.com/) — Habit Flow is a local-first habit tracker for daily health routines, part of the Idirak network: https://www.idirak.com/. | Sitemap: https://diet.idirak.com/sitemap.xml
+- [Fashion](https://fashion.idirak.com/) — Uyghur fashion and clothing platform. | Sitemap: https://fashion.idirak.com/sitemap.xml
+- [Uyghur Font Foundry](https://fonts.idirak.com/) — Uyghur Font Foundry is an Idirak catalog of Uyghur typefaces: https://www.idirak.com/. | Sitemap: https://fonts.idirak.com/sitemap.xml
+- [Makanim](https://makanim.idirak.com/) — Makanim is a Uyghur-language smart home dashboard interface in the Idirak network. | Sitemap: https://makanim.idirak.com/sitemap.xml
+- [Budget Manager](https://maliye.idirak.com/) — Manage income and expenses easily. | Sitemap: https://maliye.idirak.com/sitemap.xml
+- [Map](https://map.idirak.com/) — Uyghur location map and exploration platform. | Sitemap: https://map.idirak.com/sitemap.xml
+- [Neqish](https://neqish.idirak.com/) — Uyghur Neqish is a bilingual collection of traditional Uyghur decorative patterns and motifs, part of the Idirak network. | Sitemap: https://neqish.idirak.com/sitemap.xml
+- [Memory](https://note.idirak.com/) — A daily diary for Uyghur users with paper journal aesthetics. | Sitemap: https://note.idirak.com/sitemap.xml
+- [AuraStream](https://player.idirak.com/) — Discover amazing AI-generated content and YouTube videos on AuraStream. Available in English and Uyghur. | Sitemap: unavailable at last check
+- [Pütük](https://putuk.idirak.com/) — Pütük is a free browser-based workspace for Uyghur writing, notes, documents, planning, and collaboration. It is part of [Idirak](https://www.idirak.com/), the Uyghur AI platform. | Sitemap: https://putuk.idirak.com/sitemap.xml
+- [Qolay](https://qolay.idirak.com/) — A Uyghur to-do list: lists, due dates, a Today view and backups, all kept in your browser. | Sitemap: https://qolay.idirak.com/sitemap.xml
+- [QolayApp](https://qolayapp.idirak.com/) — ئەڭ ئاددىي تىزىملىك ئەپ ئارايۈزى لايىھە توپلىمى + باش بەت | Sitemap: unavailable at last check
+- [Power QR](https://qr.idirak.com/) — QR Studio is an Idirak tool for generating and scanning QR codes, converting images, and creating app icons. The interface supports English, Uyghur, Japanese, Uzbek, and Turkish. | Sitemap: https://qr.idirak.com/sitemap.xml
+- [Uyghur Cuisine](https://recipe.idirak.com/) — Uyghur recipes and food culture, with content in English and Uyghur. | Sitemap: https://recipe.idirak.com/sitemap.xml
+- [Resimger](https://resimger.idirak.com/) — Convert, resize and compress images: WebP, AVIF, PNG, JPG, TIFF and GIF. | Sitemap: https://resimger.idirak.com/sitemap.xml
+- [Stay Healthy](https://saghlam.idirak.com/) — Stay mindful about your health. | Sitemap: https://saghlam.idirak.com/sitemap.xml
+- [Uyghur Sketchbook](https://sizma.idirak.com/) — Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan. | Sitemap: https://sizma.idirak.com/sitemap.xml
+- [Speed Test](https://speed.idirak.com/) — A browser-based internet speed test from Idirak. | Sitemap: https://speed.idirak.com/sitemap.xml
+- [Uyghur Subtitle Studio](https://subtitle.idirak.com/) — Edit video captions locally in your browser: import SRT or WebVTT, adjust Uyghur and bilingual text and timing, split or merge cues, preview caption styles, export SRT, VTT or JSON, and save drafts on this device. No account required. | Sitemap: https://subtitle.idirak.com/sitemap.xml
+- [Wallpaper](https://teglik.idirak.com/) — Downloadable wallpaper collection. | Sitemap: https://teglik.idirak.com/sitemap.xml
+- [Background Remover](https://tegsiz.idirak.com/) — An Uyghur-language browser tool from Idirak for removing image backgrounds. | Sitemap: https://tegsiz.idirak.com/sitemap.xml
+- [World Clock](https://waqit.idirak.com/) — Check time around the globe. | Sitemap: https://waqit.idirak.com/sitemap.xml
+- [Qolay Mini Tools](https://widget.idirak.com/) — Access a suite of handy desktop widgets. | Sitemap: https://widget.idirak.com/sitemap.xml
+- [Simple Notes](https://write.idirak.com/) — A browser-based Markdown writing app from Idirak. | Sitemap: https://write.idirak.com/sitemap.xml
+- [Xatire](https://xatire.idirak.com/) — Xatire is a Uyghur-language diary interface for daily reflection. | Sitemap: https://xatire.idirak.com/sitemap.xml
+- [Zerre +](https://zerre.idirak.com/) — Interactive 3D particle art with Uyghur cultural and cosmic forms. | Sitemap: https://zerre.idirak.com/sitemap.xml
+
+
 ## Features
 
 - **Translation**: Translate between Uyghur and 50+ languages
