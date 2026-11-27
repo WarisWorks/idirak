@@ -58,7 +58,7 @@ export function fixedLanguageRoute(
  *
  * The Uyghur path stays the canonical, x-default address it always was.
  */
-const ENGLISH_ADDRESS = /^\/(?:tools\/\d+|about|platform)$/;
+const ENGLISH_ADDRESS = /^\/(?:tools\/\d+|about|platform|projects)$/;
 
 export function hasEnglishAddress(pathname: string) {
   return ENGLISH_ADDRESS.test(pathname.replace(/\/+$/, "") || "/");

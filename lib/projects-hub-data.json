@@ -1,0 +1,1556 @@
+[
+  {
+    "slug": "ai",
+    "url": "https://ai.idirak.com/",
+    "name": {
+      "uy": "ئۇيغۇر سۈنئىي ئەقىل بېتى",
+      "en": "Idrak AI"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە سۈنئىي ئىدراك قوراللىرى: خەت تونۇش، ئاۋاز ۋە تېكىست ئايلاندۇرۇش، ئىملا",
+      "en": "A free directory of Idirak AI tools and guides for the Uyghur language. Part of Idirak, the Uyghur AI platform by Waris Ruzi."
+    },
+    "category": "ai",
+    "sitemap": "https://ai.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "aiocr",
+    "url": "https://aiocr.idirak.com/",
+    "name": {
+      "uy": "OCR - تېكىست ئاجرىتىش",
+      "en": "AI OCR"
+    },
+    "description": {
+      "uy": "سۈنئىي ئەقىل ئارقىلىق رەسىم ۋە PDF دىن تېكىست ئاجرىتىش. 18 دىن ئارتۇق تىلنى قوللايدۇ.",
+      "en": "Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur."
+    },
+    "category": "ai",
+    "sitemap": "https://aiocr.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "anatomy",
+    "url": "https://anatomy.idirak.com/",
+    "name": {
+      "uy": "ئاناتومىيە دەرىسخانىسى",
+      "en": "Anatomy Studio"
+    },
+    "description": {
+      "uy": "يۈرەك، مېڭە، ئۆپكە قاتارلىق ئەزالارنىڭ تەپسىلىي 3D ئۈلگىلىرى ئارقىلىق ئاناتومىيەنى رەسسامدەك ئۆگىنىڭ.",
+      "en": "A free interactive 3D anatomy atlas for Uyghur learners. It is part of Idirak, the Uyghur AI platform at https://www.idirak.com/."
+    },
+    "category": "learning",
+    "sitemap": "https://anatomy.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "arzu",
+    "url": "https://arzu.idirak.com/",
+    "name": {
+      "uy": "ئارزۇ",
+      "en": "Arzu"
+    },
+    "description": {
+      "uy": "ئارزۇ-ئۈمىد ئورتاقلىشىش سۇپىسى",
+      "en": "An Idirak reading space for discovering Uyghur books, writers, stories, and reading habits."
+    },
+    "category": "books",
+    "sitemap": "https://arzu.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "asr",
+    "url": "https://asr.idirak.com/",
+    "name": {
+      "uy": "ASR ئاۋاز تونۇش",
+      "en": "ASR Voice Recognition"
+    },
+    "description": {
+      "uy": "سۈنئىي ئىدراك ئارقىلىق ئاۋاز تونۇش سىستېمىسى",
+      "en": "AI-powered automatic speech recognition system."
+    },
+    "category": "ai",
+    "sitemap": "https://asr.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "atlas",
+    "url": "https://atlas.idirak.com/",
+    "name": {
+      "uy": "Atlas",
+      "en": "Atlas"
+    },
+    "description": {
+      "uy": "ئىنسان بەدىنىنىڭ ئەزالىرى ۋە سىستېمىلىرىنى 3D ھالەتتە ئۆگىنىدىغان ئىنتېراكتىپ ئاتلاس.",
+      "en": "An interactive 3D anatomy reference with a Uyghur interface. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi."
+    },
+    "category": "learning",
+    "sitemap": "https://atlas.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "attack-game",
+    "url": "https://attack-game.idirak.com/",
+    "name": {
+      "uy": "Attack Game",
+      "en": "Attack Game"
+    },
+    "description": {
+      "uy": "توركۆرگۈدە ئوينىلىدىغان ئۇيغۇرچە ھۇجۇم ئويۇنى.",
+      "en": "A free browser-based tactical game in Uyghur. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi."
+    },
+    "category": "games",
+    "sitemap": "https://attack-game.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "awaz",
+    "url": "https://awaz.idirak.com/",
+    "name": {
+      "uy": "Awaz",
+      "en": "Awaz"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە تېكىستنى تەبىئىي ئاۋازغا ئايلاندۇرىدىغان سۈنئىي ئىدراك قورالى.",
+      "en": "Awaz is an Uyghur-first AI voice studio for text to speech, consent-based voice cloning, dubbing, speech to text, and voice changing."
+    },
+    "category": "ai",
+    "sitemap": "https://awaz.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "aynuri",
+    "url": "https://aynuri.idirak.com/",
+    "name": {
+      "uy": "بالىلار كىتابلىرى",
+      "en": "Kidsbook"
+    },
+    "description": {
+      "uy": "بالىلار ئۈچۈن ئۇخلاش ئالدىدا ئوقۇيدىغان ئۇيغۇرچە رەسىملىك ھېكايىلەر.",
+      "en": "An interactive collection of Uyghur children’s picture stories. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi."
+    },
+    "category": "books",
+    "sitemap": "https://aynuri.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "batur",
+    "url": "https://batur.idirak.com/",
+    "name": {
+      "uy": "چىن تۆمۈر باتۇر",
+      "en": "Chin Tömür Batur"
+    },
+    "description": {
+      "uy": "ئۇيغۇر رىۋايىتىدىكى قەھرىمان چىن تۆمۈر باتۇر ۋە ئۇنىڭ ئېتى بىلەن ئۇيغۇر بىناكارلىقىدىن ئىلھاملانغان رەڭدار بوستان ھويلىسىدا قىزىقارلىق ئۈچ ئۆلچەملىك سەپەرگە چىقىڭ.",
+      "en": "Join the legendary Uyghur hero Chin Tömür Batur and his horse on an exciting 3D journey through a colorful garden courtyard inspired by Uyghur architecture."
+    },
+    "category": "games",
+    "sitemap": null
+  },
+  {
+    "slug": "bazar",
+    "url": "https://bazar.idirak.com/",
+    "name": {
+      "uy": "بازار",
+      "en": "Bazar"
+    },
+    "description": {
+      "uy": "ئۆزىڭىزنىڭ قەشقەر بازىرىنى قۇرىدىغان شەھەر قۇرۇش ئويۇنى",
+      "en": "Kashgar Bazaar is an Uyghur cultural city-building simulation game, part of Idirak: https://www.idirak.com/."
+    },
+    "category": "games",
+    "sitemap": "https://bazar.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "betim",
+    "url": "https://betim.idirak.com/",
+    "name": {
+      "uy": "بېتىم",
+      "en": "Betim"
+    },
+    "description": {
+      "uy": "سۈنئىي ئەقىل بىلەن نەچچە سېكۇنتتا سۈپەتلىك ئۇيغۇرچە تور بەتلىرىنى قۇرۇڭ، جانلىق كۆرۈڭ ۋە تەييار قېلىپلاردىن باشلاڭ.",
+      "en": "Betim is an Uyghur-language web design platform and part of the Idirak network."
+    },
+    "category": "ai",
+    "sitemap": "https://betim.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "bilik",
+    "url": "https://bilik.idirak.com/",
+    "name": {
+      "uy": "قۇتادغۇبىلىك",
+      "en": "Qutadghu Bilig"
+    },
+    "description": {
+      "uy": "قۇتادغۇبىلىكتىن ئېلىنغان دانالىق بايتلىرىنى پادىشاھلىق خەت-چېكىت ئارخىۋى شەكلىدە ئوقۇپ سەيلە قىلىڭ.",
+      "en": "An interactive archive of selections from Kutadgu Bilig, a poem by Yusuf Khass Hajib. Part of the Idirak network: https://www.idirak.com/."
+    },
+    "category": "books",
+    "sitemap": "https://bilik.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "boyash",
+    "url": "https://boyash.idirak.com/",
+    "name": {
+      "uy": "بوياش",
+      "en": "Paint"
+    },
+    "description": {
+      "uy": "بالىلار ئۈچۈن توردا بوياش ياكى بېسىپ چىقىرىشقا بولىدىغان ھەقسىز رەسىملەر",
+      "en": "Free colouring pages for children to colour online or print."
+    },
+    "category": "other",
+    "sitemap": "https://boyash.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "bulbulbagh",
+    "url": "https://bulbulbagh.idirak.com/",
+    "name": {
+      "uy": "بۈلبۈلباغ",
+      "en": "Bulbulbagh"
+    },
+    "description": {
+      "uy": "قەشقەردىن ئىلھاملانغان قولدا سىزىلغان 3D ئۇيغۇر ۋاھە شەھىرىنى ئارىلاڭ، ھەقىقىي ئۇيغۇرچە سۆزلەرنى ئۆگىنىڭ ۋە ئىدراك مۇنارىغا چىقىڭ.",
+      "en": "Explore a hand-painted 3D Uyghur oasis town inspired by Kashgar, learn real Uyghur words, and climb the Idirak Tower."
+    },
+    "category": "games",
+    "sitemap": "https://bulbulbagh.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "calendar",
+    "url": "https://calendar.idirak.com/",
+    "name": {
+      "uy": "ئۇيغۇرچە كالېندار",
+      "en": "Uyghur Calendar"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە كالېندار ئارقىلىق پىلانلىرىڭىزنى باشقۇرۇڭ. ئاي، ھەپتە، كۈن كۆرۈنۈشلىرى بار.",
+      "en": "A Uyghur-language calendar and planning application, part of the Idirak network."
+    },
+    "category": "other",
+    "sitemap": "https://calendar.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "card",
+    "url": "https://card.idirak.com/",
+    "name": {
+      "uy": "تەبرىكنامە",
+      "en": "Greeting Cards"
+    },
+    "description": {
+      "uy": "تەبرىك كارتىسى ياساش بېتى",
+      "en": "Tebrik is a greeting card maker in the Idirak network (https://www.idirak.com/)."
+    },
+    "category": "other",
+    "sitemap": "https://card.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "chat",
+    "url": "https://chat.idirak.com/",
+    "name": {
+      "uy": "AI پاراڭ",
+      "en": "AI Chat"
+    },
+    "description": {
+      "uy": "ئىچكى سىناق باسقۇچىدا...",
+      "en": "Parang is an Uyghur-language conversation and learning application in the Idirak network."
+    },
+    "category": "ai",
+    "sitemap": "https://chat.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "chochek",
+    "url": "https://chochek.idirak.com/",
+    "name": {
+      "uy": "چۆچەكلەر خەزىنىسى",
+      "en": "Fairy Tale Treasury"
+    },
+    "description": {
+      "uy": "بالىلار ئۈچۈن ئۇيغۇر خەلق چۆچەكلىرى ۋە سۈنئىي ئىدراك چۆچەك يازغۇچ",
+      "en": "A collection of Uyghur folk tales and children's stories for reading and learning."
+    },
+    "category": "tales",
+    "sitemap": "https://chochek.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "crypto",
+    "url": "https://crypto.idirak.com/",
+    "name": {
+      "uy": "كىرىپتو بازار Crypto",
+      "en": "Crypto Market"
+    },
+    "description": {
+      "uy": "شىفىرلىق تەڭگە ھەققىدە بىلىملەر",
+      "en": "A multilingual cryptocurrency market tracker from Idirak."
+    },
+    "category": "other",
+    "sitemap": "https://crypto.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "depter",
+    "url": "https://depter.idirak.com/",
+    "name": {
+      "uy": "ئىزلاپ يېزىش",
+      "en": "Trace & Write"
+    },
+    "description": {
+      "uy": "بالىلار ۋە ئۇيغۇرچە ئۆگىنىۋاتقانلار ئۈچۈن",
+      "en": "Free printable Uyghur handwriting worksheets and learning activities from the Idirak network."
+    },
+    "category": "learning",
+    "sitemap": "https://depter.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "design",
+    "url": "https://design.idirak.com/",
+    "name": {
+      "uy": "لايىھە",
+      "en": "Design"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە تېكىست ۋە خەت نۇسخىلىرى بىلەن ئىجتىمائىي تاراتقۇ رەسىمى لايىھەلەش",
+      "en": "A free browser-based design tool for Uyghur text and right-to-left layouts, part of Idirak: https://www.idirak.com/."
+    },
+    "category": "other",
+    "sitemap": "https://design.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "diet",
+    "url": "https://diet.idirak.com/",
+    "name": {
+      "uy": "Diet",
+      "en": "Diet"
+    },
+    "description": {
+      "uy": "ساغلام يېمەك-ئىچمەك ۋە پەرھىز پىلانلاشقا ياردەم بېرىدىغان قورال.",
+      "en": "Habit Flow is a local-first habit tracker for daily health routines, part of the Idirak network: https://www.idirak.com/."
+    },
+    "category": "other",
+    "sitemap": "https://diet.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "doors",
+    "url": "https://doors.idirak.com/",
+    "name": {
+      "uy": "ئىشىك",
+      "en": "Doors"
+    },
+    "description": {
+      "uy": "ئەنئەنىۋى ئۇيغۇر ئىشىكلىرى ھەققىدىكى مەدەنىي مىراس تور بېكىتى.",
+      "en": "Uyghur Doors is an archive of traditional Uyghur door art, architecture, and interactive 3D models. It is part of Idirak: https://www.idirak.com/."
+    },
+    "category": "culture",
+    "sitemap": "https://doors.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "elipbe",
+    "url": "https://elipbe.idirak.com/",
+    "name": {
+      "uy": "ئېلىپبە",
+      "en": "Elipbe"
+    },
+    "description": {
+      "uy": "ئۇيغۇر ئېلىپبەسىنى ئۆگىنىش ۋە مەشىق قىلىش سۇپىسى",
+      "en": "Free interactive lessons for the 32-letter Uyghur alphabet, with letter forms, illustrations, and pronunciation audio. Part of Idirak (https://www.idirak.com), the Uyghur AI platform."
+    },
+    "category": "learning",
+    "sitemap": "https://elipbe.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "english",
+    "url": "https://english.idirak.com/",
+    "name": {
+      "uy": "ئىنگلىزچە ئۆگىنىش",
+      "en": "Uyghur English"
+    },
+    "description": {
+      "uy": "ئۇيغۇرلار ئۈچۈن AI ئىنگلىزچە ئۆگىنىش سۇپىسى",
+      "en": "AI-powered English learning platform for Uyghur speakers."
+    },
+    "category": "learning",
+    "sitemap": "https://english.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "fashion",
+    "url": "https://fashion.idirak.com/",
+    "name": {
+      "uy": "مودا",
+      "en": "Fashion"
+    },
+    "description": {
+      "uy": "ئۇيغۇر كىيىم-كېچەك ۋە مودا سۇپىسى",
+      "en": "Uyghur fashion and clothing platform."
+    },
+    "category": "other",
+    "sitemap": "https://fashion.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "generate",
+    "url": "https://generate.idirak.com/",
+    "name": {
+      "uy": "رەسىم ھاسىللىغۇچ",
+      "en": "Generate"
+    },
+    "description": {
+      "uy": "مەزمۇن ياساش سۇپىسى",
+      "en": "Content generation platform."
+    },
+    "category": "ai",
+    "sitemap": null
+  },
+  {
+    "slug": "haraktir",
+    "url": "https://haraktir.idirak.com/",
+    "name": {
+      "uy": "خاراكتېر",
+      "en": "Characters"
+    },
+    "description": {
+      "uy": "ئۇيغۇر ئائىلىسىدىكى خاراكتېرلار، رەسىملىك ھېكايىلەر ۋە ئۇيغۇر بىناكارلىقى توپلىمى",
+      "en": "Uyghur family characters, illustrated stories and architecture in one collection."
+    },
+    "category": "culture",
+    "sitemap": "https://haraktir.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "hekimet",
+    "url": "https://hekimet.idirak.com/",
+    "name": {
+      "uy": "ھېكىمەت خەزىنىسى",
+      "en": "Wisdom Treasury"
+    },
+    "description": {
+      "uy": "ماقال-تەمسىل ۋە مەسەللەر",
+      "en": "Collection of proverbs and sayings."
+    },
+    "category": "learning",
+    "sitemap": "https://hekimet.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "heroes",
+    "url": "https://heroes.idirak.com/",
+    "name": {
+      "uy": "قەھرىمانلار",
+      "en": "Heroes"
+    },
+    "description": {
+      "uy": "يىپەك يولى قوغدىغۇچىلىرى: بەش قەھرىمانلىق ھەقسىز ئۇيغۇرچە تور ئويۇنى",
+      "en": "Uyghur Heroes is a free single-player browser game and character showcase in the Idirak network."
+    },
+    "category": "games",
+    "sitemap": "https://heroes.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "ilimpen",
+    "url": "https://ilimpen.idirak.com/",
+    "name": {
+      "uy": "ئىلمپەن",
+      "en": "Science Hub"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە پەن-ئىلىم ئۆگىنىش سۇپىسى",
+      "en": "Uyghur science learning hub."
+    },
+    "category": "learning",
+    "sitemap": "https://ilimpen.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "imla",
+    "url": "https://imla.idirak.com/",
+    "name": {
+      "uy": "ئىملا",
+      "en": "Imla"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە تېكىستتىكى ئىملا خاتالىرىنى تېز ۋە بىخەتەر تەكشۈرۈڭ.",
+      "en": "Quickly and safely check spelling errors in Uyghur text."
+    },
+    "category": "dictionary",
+    "sitemap": "https://imla.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "isim",
+    "url": "https://isim.idirak.com/",
+    "name": {
+      "uy": "ئۇيغۇرچە ئىسىملار لۇغىتى",
+      "en": "Uyghur Names Dictionary"
+    },
+    "description": {
+      "uy": "7132 ئۇيغۇرچە ئىسىمنىڭ مەنىسى، باشقا شەكىللىرى ۋە كېلىپ چىقىشىنى ئىزدەڭ.",
+      "en": "Search 7,132 Uyghur names and explore their meanings, variants, and origins."
+    },
+    "category": "dictionary",
+    "sitemap": "https://isim.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "islam",
+    "url": "https://islam.idirak.com/",
+    "name": {
+      "uy": "ئىسلام",
+      "en": "Islam"
+    },
+    "description": {
+      "uy": "ئىسلام دىنى ھەققىدە بىلىم ۋە قوللانمىلار",
+      "en": "Islamic knowledge and resources."
+    },
+    "category": "culture",
+    "sitemap": "https://islam.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "izde",
+    "url": "https://izde.idirak.com/",
+    "name": {
+      "uy": "Idirak Search",
+      "en": "Idirak Search"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە سوئاللارغا جاۋاب تاپىدىغان سۈنئىي ئىدراك ئىزدەش ماتورى.",
+      "en": "Idirak Search is a free AI-powered search and language tools service for the Uyghur community, part of the Idirak network."
+    },
+    "category": "ai",
+    "sitemap": "https://izde.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "kelgusi",
+    "url": "https://kelgusi.idirak.com/",
+    "name": {
+      "uy": "كەلگۈسى",
+      "en": "Kelgusi"
+    },
+    "description": {
+      "uy": "رەسىم سىزدۇرۇش تەلىپى (prompt) يازىدىغان ئۇيغۇرچە ئىجادىيەت بوشلۇقى",
+      "en": "A Uyghur-first creative workspace and interactive AI technology experience from Idirak."
+    },
+    "category": "ai",
+    "sitemap": "https://kelgusi.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "kitab",
+    "url": "https://kitab.idirak.com/",
+    "name": {
+      "uy": "كىتابخانا",
+      "en": "Reading Room"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە ئەدەبىي ئەسەرلەر، خەلق چۆچەكلىرى ۋە بالىلار ھېكايىلىرىنى ئوقۇڭ، ئوقۇش ئىلگىرىلىشىڭىزنى ساقلاڭ.",
+      "en": "Read Uyghur literature, folk tales, and illustrated children’s stories, and pick up where you left off."
+    },
+    "category": "books",
+    "sitemap": "https://kitab.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "kitabhumar",
+    "url": "https://kitabhumar.idirak.com/",
+    "name": {
+      "uy": "كىتابخۇمار",
+      "en": "Kitaphumar"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە كىتاب مەزمۇنلىرىغا قىزىققانلار ئۈچۈن",
+      "en": "Resources for Uyghur book lovers."
+    },
+    "category": "books",
+    "sitemap": "https://kitabhumar.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "konupka",
+    "url": "https://konupka.idirak.com/",
+    "name": {
+      "uy": "كونۇپكا - قول كۆندۈرۈش",
+      "en": "KeyDrill"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە قول كۆندۈرۈش قورالى",
+      "en": "Uyghur typing practice utility."
+    },
+    "category": "learning",
+    "sitemap": "https://konupka.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "kuy",
+    "url": "https://kuy.idirak.com/",
+    "name": {
+      "uy": "كىلاسسىك قويغۇچ",
+      "en": "Classic Player"
+    },
+    "description": {
+      "uy": "ئۆزئارا تەسىرلىشىدىغان ئۈچ ئۆلچەملىك پىلاستىنكا قويغۇچتا ئۇيغۇر مۇزىكىلىرىنى ئاڭلاڭ.",
+      "en": "Kuy is a three-dimensional Uyghur music player in the Idirak network: https://www.idirak.com/."
+    },
+    "category": "culture",
+    "sitemap": "https://kuy.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "lughet",
+    "url": "https://lughet.idirak.com/",
+    "name": {
+      "uy": "لۇغەت",
+      "en": "Lughet Dictionary"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە ۋە چاغاتايچە ئۈچۈن ھەقسىز تور لۇغىتى. ئۇيغۇرچە، چاغاتايچە، ئىنگلىزچە، خەنزۇچە، تۈركچە ۋە قازاقچە سۆزلەرنى ئىزدەڭ. لۇغەت ئۇيغۇر تىلى ۋە سۈنئىي ئەقىل قوراللىرى سۇپىسى بولغان ئىدراكنىڭ بىر قىسمى.",
+      "en": "A free online dictionary for Uyghur and Chagatai. Search Uyghur, Chagatai, English, Chinese, Turkish, and Kazakh entries. Lughet is part of Idirak, a platform for Uyghur language and AI tools."
+    },
+    "category": "dictionary",
+    "sitemap": "https://lughet.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "makanim",
+    "url": "https://makanim.idirak.com/",
+    "name": {
+      "uy": "ماكانىم",
+      "en": "Makanim"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە ئەقلىي ئۆي باشقۇرۇش تاختىسىنىڭ لايىھەسى: ئۆيلەر، ئۈسكۈنىلەر، ھاۋارايى ۋە ئېنېرگىيە (ئۈلگە سانلىق مەلۇمات)",
+      "en": "Makanim is a Uyghur-language smart home dashboard interface in the Idirak network."
+    },
+    "category": "other",
+    "sitemap": "https://makanim.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "maliye",
+    "url": "https://maliye.idirak.com/",
+    "name": {
+      "uy": "كىرىم-چىقىم باشقۇرۇش",
+      "en": "Budget Manager"
+    },
+    "description": {
+      "uy": "كىرىم - چىقىمىڭزنى باشقۇرۇشقا قولاي سۇپا",
+      "en": "Manage income and expenses easily."
+    },
+    "category": "other",
+    "sitemap": "https://maliye.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "map",
+    "url": "https://map.idirak.com/",
+    "name": {
+      "uy": "خەرىتە",
+      "en": "Map"
+    },
+    "description": {
+      "uy": "ئۇيغۇر ماكان خەرىتىسى ۋە ئىزدەش سۇپىسى",
+      "en": "Uyghur location map and exploration platform."
+    },
+    "category": "other",
+    "sitemap": "https://map.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "mektep",
+    "url": "https://mektep.idirak.com/",
+    "name": {
+      "uy": "Mektep",
+      "en": "Mektep"
+    },
+    "description": {
+      "en": "Classes, homework and progress for weekend Uyghur schools.",
+      "uy": "ھەپتە ئاخىرىدىكى ئۇيغۇر مەكتەپلىرى ئۈچۈن سىنىپ، تاپشۇرۇق ۋە ئىلگىرىلەش."
+    },
+    "category": "learning",
+    "sitemap": "https://mektep.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "mergen",
+    "url": "https://mergen.idirak.com/",
+    "name": {
+      "uy": "بىخەتەر قايتىش ھەرىكىتى",
+      "en": "Operation Safe Return"
+    },
+    "description": {
+      "uy": "بىرىنچى شەخس نۇقتىسىدىن ھەربىي بازىنى تەكشۈرىدىغان ئۇيغۇرچە ئۈچ ئۆلچەملىك ئويۇن.",
+      "en": "Explore a military base in Mergen, a first-person 3D game in Uyghur."
+    },
+    "category": "games",
+    "sitemap": "https://mergen.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "meydan",
+    "url": "https://meydan.idirak.com/",
+    "name": {
+      "uy": "مەيدان سوقۇش ئويۇنى",
+      "en": "Meydan Battle Game"
+    },
+    "description": {
+      "uy": "ئۈچ قەۋەتلىك يىپەك شەھەرچىسىدىكى رەڭ مۇسابىقىسى",
+      "en": "A colorful battle in a three-level Silk City."
+    },
+    "category": "games",
+    "sitemap": "https://meydan.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "mimar",
+    "url": "https://mimar.idirak.com/",
+    "name": {
+      "uy": "مېمار",
+      "en": "Mimar"
+    },
+    "description": {
+      "uy": "ئۇيغۇر مېمارچىلىقى ئاتلىسى: سەككىز ئىمارەت، خەرىتە، تارىخ سىزىقى ۋە مېمارچىلىق لۇغىتى. ئۈچ ئۆلچەملىك ماكېتلار تەييارلىنىۋاتىدۇ.",
+      "en": "An atlas of Uyghur architecture: eight buildings, a map, a timeline and an architecture glossary. Its 3D models are still being prepared."
+    },
+    "category": "learning",
+    "sitemap": "https://mimar.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "model",
+    "url": "https://model.idirak.com/",
+    "name": {
+      "uy": "سۈنئىي ئەقىل مودېلى",
+      "en": "AI Model"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچىنى ئاساس قىلغان UyghurAI مودېل ئائىلىسى ۋە ئۇنىڭ يول خەرىتىسى.",
+      "en": "The Uyghur-first UyghurAI model family and its roadmap."
+    },
+    "category": "ai",
+    "sitemap": "https://model.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "motor-game",
+    "url": "https://motor-game.idirak.com/",
+    "name": {
+      "uy": "موتور ئويۇنى",
+      "en": "Motor Game"
+    },
+    "description": {
+      "uy": "قىزىقارلىق موتور مۇسابىقە ئويۇنى",
+      "en": "An exciting motor racing game."
+    },
+    "category": "games",
+    "sitemap": "https://motor-game.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "munber",
+    "url": "https://munber.idirak.com/",
+    "name": {
+      "uy": "مۇنبەر",
+      "en": "Forum"
+    },
+    "description": {
+      "uy": "ئۇيغۇر دىئاسپوراسىنىڭ يېزىش ۋە مۇلاھىزە مەيدانى",
+      "en": "A writing space and discussion forum for the Uyghur diaspora."
+    },
+    "category": "culture",
+    "sitemap": "https://munber.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "muqam",
+    "url": "https://muqam.idirak.com/",
+    "name": {
+      "uy": "12 مۇقام تورى",
+      "en": "12 Muqam"
+    },
+    "description": {
+      "uy": "ئۇيغۇر ئون ئىككى مۇقامىنى تونۇشتۇرىدىغان تور بەت.",
+      "en": "A site dedicated to the Uyghur Twelve Muqam."
+    },
+    "category": "culture",
+    "sitemap": "https://muqam.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "neqish",
+    "url": "https://neqish.idirak.com/",
+    "name": {
+      "uy": "نەقىش",
+      "en": "Neqish"
+    },
+    "description": {
+      "uy": "ئۇيغۇر ئەنئەنىۋى نەقىشلىرى، دوپپا بەلگىلىرى ۋە ئۇلارنىڭ مەنىسى",
+      "en": "Uyghur Neqish is a bilingual collection of traditional Uyghur decorative patterns and motifs, part of the Idirak network."
+    },
+    "category": "other",
+    "sitemap": "https://neqish.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "note",
+    "url": "https://note.idirak.com/",
+    "name": {
+      "uy": "خاتىرە",
+      "en": "Memory"
+    },
+    "description": {
+      "uy": "خاتىرە ۋە پىلان يېزىش سۇپىسى",
+      "en": "A daily diary for Uyghur users with paper journal aesthetics."
+    },
+    "category": "other",
+    "sitemap": "https://note.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "ocr",
+    "url": "https://ocr.idirak.com/",
+    "name": {
+      "uy": "OCR سكانېر",
+      "en": "OCR Scanner"
+    },
+    "description": {
+      "uy": "رەسىمدىن ئۇيغۇرچە تېكىست ئېلىش قورالى",
+      "en": "Extract Uyghur text from images."
+    },
+    "category": "ai",
+    "sitemap": "https://ocr.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "ogen",
+    "url": "https://ogen.idirak.com/",
+    "name": {
+      "uy": "ئۇيغۇر تىلى ئۆگىنىش",
+      "en": "Learn Uyghur"
+    },
+    "description": {
+      "uy": "باشقا تىل ئارقىلق ئۇيغۇر تىلى ئۆگىنىش سۇپىسى",
+      "en": "Free interactive platform to learn the Uyghur language — alphabet, vocabulary, grammar, pronunciation, stories and cultural notes for beginners and intermediate learners."
+    },
+    "category": "learning",
+    "sitemap": "https://ogen.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "oghuzai",
+    "url": "https://oghuzai.idirak.com/",
+    "name": {
+      "uy": "ئوغۇز AI",
+      "en": "Oghuz AI"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە ۋە باشقا تۈركىي تىللار ئارىسىدا سۈنئىي ئىدراك تەرجىمىسى",
+      "en": "Oghuz Translator AI is an Idirak site for Turkic languages: https://www.idirak.com/."
+    },
+    "category": "ai",
+    "sitemap": "https://oghuzai.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "oyun",
+    "url": "https://oyun.idirak.com/",
+    "name": {
+      "uy": "ئويۇن ئىدراك",
+      "en": "Oyun Idirak"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە ئويۇنلار مەركىزى — بارلىق ئويۇنلار بىر جايدا",
+      "en": "Uyghur games hub — all games in one place."
+    },
+    "category": "games",
+    "sitemap": "https://oyun.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "palwan",
+    "url": "https://palwan.idirak.com/",
+    "name": {
+      "uy": "پالۋان",
+      "en": "Palwan"
+    },
+    "description": {
+      "uy": "قەھرىمانلار ۋە تارىخىي شەخسلەر سۇپىسى",
+      "en": "Heroes and historical figures platform."
+    },
+    "category": "culture",
+    "sitemap": "https://palwan.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "planit",
+    "url": "https://planit.idirak.com/",
+    "name": {
+      "uy": "پىلانىتلار تور بېتى",
+      "en": "Planets Explorer"
+    },
+    "description": {
+      "uy": "قۇياش سىستېمىسىنى ئۈچ ئۆلچەملىك مودېل، ھېسابلىغۇچ ۋە سىناق ئارقىلىق ئۇيغۇرچە ئۆگىنىڭ",
+      "en": "Uyghur-language educational reference on the Solar System: the Sun, the"
+    },
+    "category": "learning",
+    "sitemap": "https://planit.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "player",
+    "url": "https://player.idirak.com/",
+    "name": {
+      "uy": "AuraStream",
+      "en": "AuraStream"
+    },
+    "description": {
+      "en": "Discover amazing AI-generated content and YouTube videos on AuraStream. Available in English and Uyghur.",
+      "uy": "ئۇيغۇرچە ناخشا ۋە ئاۋازلىق مەزمۇنلارنى ئاڭلايدىغان تور قويغۇچ."
+    },
+    "category": "other",
+    "sitemap": null
+  },
+  {
+    "slug": "programmer",
+    "url": "https://programmer.idirak.com/",
+    "name": {
+      "uy": "پروگرامما تىلى",
+      "en": "Programming Languages"
+    },
+    "description": {
+      "uy": "ھەرخىل پروگرامما تىلى ۋە AI ھەققىدە",
+      "en": "Uyghur Programming is an Idirak learning platform offering programming courses and practice in Uyghur."
+    },
+    "category": "learning",
+    "sitemap": "https://programmer.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "putuk",
+    "url": "https://putuk.idirak.com/",
+    "name": {
+      "uy": "پۈتۈك",
+      "en": "Pütük"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە خاتىرە، ھۆججەت، ۋەزىپە ۋە ساندان بىر يەردە: بىللە تەھرىرلەش، ئۇيغۇرچە ئىزدەش ۋە تورغا ئېلان قىلىش ئىقتىدارى بار خىزمەت بوشلۇقى.",
+      "en": "Pütük is a free browser-based workspace for Uyghur writing, notes, documents, planning, and collaboration. It is part of [Idirak](https://www.idirak.com/), the Uyghur AI platform."
+    },
+    "category": "other",
+    "sitemap": "https://putuk.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "qolay",
+    "url": "https://qolay.idirak.com/",
+    "name": {
+      "uy": "قولاي",
+      "en": "Qolay"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە ۋەزىپە تىزىملىكى: تىزىملىك، ۋاقىت، «بۈگۈن» كۆرۈنۈشى ۋە زاپاسلاش، ھەممىسى تور كۆرگۈچىڭىزدە",
+      "en": "A Uyghur to-do list: lists, due dates, a Today view and backups, all kept in your browser."
+    },
+    "category": "other",
+    "sitemap": "https://qolay.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "qolayapp",
+    "url": "https://qolayapp.idirak.com/",
+    "name": {
+      "uy": "QolayApp",
+      "en": "QolayApp"
+    },
+    "description": {
+      "en": "",
+      "uy": "ئەڭ ئاددىي تىزىملىك ئەپ ئارايۈزى لايىھە توپلىمى + باش بەت"
+    },
+    "category": "other",
+    "sitemap": null
+  },
+  {
+    "slug": "qr",
+    "url": "https://qr.idirak.com/",
+    "name": {
+      "uy": "Power QR",
+      "en": "Power QR"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە QR كود ياساش ۋە قوراللىرى",
+      "en": "QR Studio is an Idirak tool for generating and scanning QR codes, converting images, and creating app icons. The interface supports English, Uyghur, Japanese, Uzbek, and Turkish."
+    },
+    "category": "other",
+    "sitemap": "https://qr.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "quran",
+    "url": "https://quran.idirak.com/",
+    "name": {
+      "uy": "ئىمان نۇرى · قۇرئان",
+      "en": "Iman Noor Quran"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە تەرجىمە، تەفسىر ۋە تەلاۋەت بىلەن مۇسھەفتەك قۇرئان ئوقۇش؛ تورسىز ئوقۇش ۋە يادلاش قوراللىرى بىلەن.",
+      "en": "Read the Quran like a printed Mushaf with Uyghur translation, tafsir, and recitation, plus offline reading and memorization tools."
+    },
+    "category": "culture",
+    "sitemap": "https://quran.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "quran-derisi",
+    "url": "https://quran-derisi.idirak.com/",
+    "name": {
+      "uy": "Quran Derisi",
+      "en": "Quran Derisi"
+    },
+    "description": {
+      "en": "A Uyghur-language resource for learning Arabic letters, tajwid and prayers, with an original PDF and a Uyghur translation.",
+      "uy": "قۇرئان كەرىمنى ئۇيغۇرچە ئۆگىنىش ۋە ئوقۇش دەرسلىكى."
+    },
+    "category": "learning",
+    "sitemap": "https://quran-derisi.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "race",
+    "url": "https://race.idirak.com/",
+    "name": {
+      "uy": "ماشىنا مۇسابىقىسى",
+      "en": "Car Race"
+    },
+    "description": {
+      "uy": "تېز سۈرئەتلىك ماشىنا مۇسابىقە ئويۇنى",
+      "en": "Fast-paced car racing game."
+    },
+    "category": "games",
+    "sitemap": "https://race.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "ramizan",
+    "url": "https://ramizan.idirak.com/",
+    "name": {
+      "uy": "رامىزان ياردەمچىسى",
+      "en": "Ramadan Assistant"
+    },
+    "description": {
+      "uy": "رامىزانغا كۆڭۈل بۆلۈپ، ئىسلامىي قوللانمىلارغا تېز يېتىڭ.",
+      "en": "Ramizan is an Idirak Ramadan planner and year-round worship companion in Uyghur. It offers an optional Uyghur Latin-script display."
+    },
+    "category": "culture",
+    "sitemap": "https://ramizan.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "recipe",
+    "url": "https://recipe.idirak.com/",
+    "name": {
+      "uy": "ئۇيغۇر تائاملىرى",
+      "en": "Uyghur Cuisine"
+    },
+    "description": {
+      "uy": "24 ئەنئەنىۋى ئۇيغۇر تائامىنىڭ ئۇيغۇرچە-ئىنگلىزچە رېتسېپى، ۋاقىت ھېسابلىغۇچ ۋە ھەپتىلىك تاماق پىلانى",
+      "en": "Uyghur recipes and food culture, with content in English and Uyghur."
+    },
+    "category": "other",
+    "sitemap": "https://recipe.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "resimger",
+    "url": "https://resimger.idirak.com/",
+    "name": {
+      "uy": "رەسىمگەر",
+      "en": "Resimger"
+    },
+    "description": {
+      "uy": "رەسىم فورماتىنى ئالماشتۇرۇش، چوڭلۇقىنى ئۆزگەرتىش ۋە پىرىسلاش قورالى",
+      "en": "Convert, resize and compress images: WebP, AVIF, PNG, JPG, TIFF and GIF."
+    },
+    "category": "other",
+    "sitemap": "https://resimger.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "retim",
+    "url": "https://retim.idirak.com/",
+    "name": {
+      "uy": "رېتىم- ئويۇن",
+      "en": "Rhythm Game"
+    },
+    "description": {
+      "uy": "مېترونوم رېتىمىغا ئەگىشىپ ئۇيغۇرچە سۆزلەرنى ئاۋاز چىقىرىپ ئوقۇيدىغان مەشىق ئويۇنى: 60 باسقۇچ",
+      "en": "Read Uyghur words aloud to a metronome: a rhythm practice game with 60 levels."
+    },
+    "category": "games",
+    "sitemap": null
+  },
+  {
+    "slug": "riwayet",
+    "url": "https://riwayet.idirak.com/",
+    "name": {
+      "uy": "رىۋايەت",
+      "en": "Riwayet"
+    },
+    "description": {
+      "uy": "ئويۇن تەشۋىقات بېتى",
+      "en": "Promotional site for a game."
+    },
+    "category": "games",
+    "sitemap": "https://riwayet.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "rocket",
+    "url": "https://rocket.idirak.com/",
+    "name": {
+      "uy": "راكېتا · ئاسېنت",
+      "en": "Rocket — Ascent"
+    },
+    "description": {
+      "uy": "دومىلىتىش ئارقىلىق راكېتا قويۇپ بېرىشنى كۆرۈڭ؛ ئۇيغۇرچە ۋە ئىنگلىزچە قوللانمىلاردا راكېتا قۇرۇلمىسى، موتور، ئۇچۇش ۋە باسقۇچ ئايرىلىشىنى ئۆگىنىڭ.",
+      "en": "Ascent is an Idirak educational experience about rockets, launch, flight, engines and staging, with Uyghur and English interfaces. It is an illustrative experience and is not affiliated with SpaceX."
+    },
+    "category": "learning",
+    "sitemap": "https://rocket.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "saghlam",
+    "url": "https://saghlam.idirak.com/",
+    "name": {
+      "uy": "سالامەت بولۇڭ",
+      "en": "Stay Healthy"
+    },
+    "description": {
+      "uy": "ساغلاملىقىڭىز ئۈچۈن بەدىنىڭزگە دىققەت قىلىپ تۇرۇڭ",
+      "en": "Stay mindful about your health."
+    },
+    "category": "other",
+    "sitemap": "https://saghlam.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "search",
+    "url": "https://search.idirak.com/",
+    "name": {
+      "uy": "ئىدراك ئىزدەش بېتى",
+      "en": "Idirak Search"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە سوئالغا بىۋاسىتە جاۋاب قايتۇرىدىغان AI ئىزدەش",
+      "en": "Idirak Search is a free AI-powered search and language tools service for the Uyghur community, part of the Idirak network."
+    },
+    "category": "ai",
+    "sitemap": "https://search.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "seeds",
+    "url": "https://seeds.idirak.com/",
+    "name": {
+      "uy": "ئۇرۇق ئاتلىسى",
+      "en": "Seed Atlas"
+    },
+    "description": {
+      "uy": "سەككىز ئاساسىي زىرائەتنىڭ ئۇرۇق قۇرۇلۇشى، ساقلاش توقۇلمىسى، تۆرەلمىسى، بىخلىنىشى ۋە جۇغراپىيەسىنى 3D شەكىلدە ئۆگىنىڭ.",
+      "en": "Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops."
+    },
+    "category": "learning",
+    "sitemap": "https://seeds.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "seyah",
+    "url": "https://seyah.idirak.com/",
+    "name": {
+      "uy": "سىياھ — زېمىن توپىلىڭى",
+      "en": "Ink — Turf Battle"
+    },
+    "description": {
+      "uy": "تۆتكە تۆت زېمىن تالىشىش ئويۇنىدا مەيداننى بوياڭ، ئۆز سىياھىڭىزدا ئۈزۈڭ ۋە قارشى كوماندىغا جەڭ ئېلان قىلىڭ.",
+      "en": "Paint the arena, swim through your ink, and challenge the opposing team in Seyah, a 4-on-4 turf battle."
+    },
+    "category": "games",
+    "sitemap": null
+  },
+  {
+    "slug": "seyah-purkush",
+    "url": "https://seyah-purkush.idirak.com/",
+    "name": {
+      "uy": "سىياھ دولقۇنى",
+      "en": "Ink Wave"
+    },
+    "description": {
+      "uy": "سىياھ دولقۇنىدا ئالتەگە ئالتە رەڭدار زېمىن جېڭىگە قاتنىشىڭ، قورالىڭىزنى تاللاڭ ۋە مەيداننى گۇرۇپپىڭىزنىڭ رەڭگىگە بوياڭ.",
+      "en": "A Uyghur-language browser game from Idirak."
+    },
+    "category": "games",
+    "sitemap": "https://seyah-purkush.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "sheir",
+    "url": "https://sheir.idirak.com/",
+    "name": {
+      "uy": "بالىلار",
+      "en": "Children"
+    },
+    "description": {
+      "uy": "بالىلار ئۈچۈن شېئىر-ناخشا ۋە ئويۇن سۇپىسى",
+      "en": "Poems, songs, and games for kids."
+    },
+    "category": "learning",
+    "sitemap": "https://sheir.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "sizma",
+    "url": "https://sizma.idirak.com/",
+    "name": {
+      "uy": "ئۇيغۇر سىزما دەپتىرى",
+      "en": "Uyghur Sketchbook"
+    },
+    "description": {
+      "uy": "قەشقەردىن تەڭرىتاغقىچە سوزۇلغان 31 سۇلۇق بوياق سىزمىسى ئارقىلىق ئۇيغۇر مەدەنىيىتى، تارىخى، شەھەرلىرى ۋە ھۈنەرلىرىنى بايقاڭ.",
+      "en": "Discover Uyghur culture, history, cities, and crafts through 31 watercolour drawings stretching from Kashgar to the Tianshan."
+    },
+    "category": "other",
+    "sitemap": "https://sizma.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "sozluk",
+    "url": "https://sozluk.idirak.com/",
+    "name": {
+      "uy": "سۆزلۈكلەر",
+      "en": "Uyghur Words for Kids"
+    },
+    "description": {
+      "uy": "بالىلار ئۈچۈن رەسىملىك ئۇيغۇرچە سۆزلەر: 21 تۈر، 250 دىن ئارتۇق سۆز",
+      "en": "A free, kid-friendly Uyghur vocabulary website with illustrated word cards, pronunciation practice, and quizzes. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi."
+    },
+    "category": "dictionary",
+    "sitemap": "https://sozluk.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "speed",
+    "url": "https://speed.idirak.com/",
+    "name": {
+      "uy": "تېزلىك سىنىقى",
+      "en": "Speed Test"
+    },
+    "description": {
+      "uy": "تور تېزلىكىڭىزنى سىناش قورالى - چۈشۈرۈش، يۈكلەش ۋە Ping",
+      "en": "A browser-based internet speed test from Idirak."
+    },
+    "category": "other",
+    "sitemap": "https://speed.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "subtitle",
+    "url": "https://subtitle.idirak.com/",
+    "name": {
+      "uy": "ئاستى يېزىق ئىشخانىسى",
+      "en": "Uyghur Subtitle Studio"
+    },
+    "description": {
+      "uy": "توركۆرگۈدە سىن ئاستى يېزىقلىرىنى تەھرىرلەڭ: SRT ۋە WebVTT كىرگۈزۈش، ئۇيغۇرچە ۋە قوش تىللىق تېكىست ۋە ۋاقىتنى تەڭشەش، بۆلەكلەرنى بۆلۈش ياكى بىرلەشتۈرۈش، ئۇسلۇبنى ئالدىن كۆرۈش، SRT/VTT/JSON چىقىرىش ۋە لايىھىلەرنى ئۈسكۈنىدە ساقلاش. ھېسابات ھاجەتسىز.",
+      "en": "Edit video captions locally in your browser: import SRT or WebVTT, adjust Uyghur and bilingual text and timing, split or merge cues, preview caption styles, export SRT, VTT or JSON, and save drafts on this device. No account required."
+    },
+    "category": "other",
+    "sitemap": "https://subtitle.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "tale",
+    "url": "https://tale.idirak.com/",
+    "name": {
+      "uy": "Chöchek",
+      "en": "Chöchek"
+    },
+    "description": {
+      "uy": "ئۇيغۇر خەلق چۆچەكلىرى ۋە بالىلار ھېكايىلىرى توپلىمى.",
+      "en": "A collection of Uyghur folk tales and children's stories for reading and learning."
+    },
+    "category": "tales",
+    "sitemap": "https://tale.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "tap",
+    "url": "https://tap.idirak.com/",
+    "name": {
+      "uy": "تېپىڭ",
+      "en": "Heads Up!"
+    },
+    "description": {
+      "uy": "تېپىڭ ئويۇنى",
+      "en": "Family & Party Game."
+    },
+    "category": "games",
+    "sitemap": "https://tap.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "teglik",
+    "url": "https://teglik.idirak.com/",
+    "name": {
+      "uy": "تەگلىكلەر",
+      "en": "Wallpaper"
+    },
+    "description": {
+      "uy": "ئۈستەل سۈرىتى توپلىمى ۋە يۈكلەش",
+      "en": "Downloadable wallpaper collection."
+    },
+    "category": "other",
+    "sitemap": "https://teglik.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "tegsiz",
+    "url": "https://tegsiz.idirak.com/",
+    "name": {
+      "uy": "تەگسىز",
+      "en": "Background Remover"
+    },
+    "description": {
+      "uy": "رەسىمنى تەگسىز قىلىش قورالى",
+      "en": "An Uyghur-language browser tool from Idirak for removing image backgrounds."
+    },
+    "category": "other",
+    "sitemap": "https://tegsiz.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "teklimakan",
+    "url": "https://teklimakan.idirak.com/",
+    "name": {
+      "uy": "تەكلىماكان",
+      "en": "Teklimakan"
+    },
+    "description": {
+      "uy": "تەكلىماكان چۆلىدىكى ھاياتنى توغراق، دەريا، بوستانلىق ۋە قۇم بۆلەكلىرى ئارقىلىق بايقايدىغان ئۆزئارا تەسىرلىك ھېكايە؛ مەۋھۇم توغراقلىققا توغراق تىكىش ۋە «چۆلدىن سوراڭ» يېتەكچىسى بار.",
+      "en": "An interactive, bilingual (English and Uyghur) story of the Teklimakan (Taklamakan) Desert in the Tarim Basin: how Euphrates poplars (Populus euphratica, Uyghur: toghraq) live on groundwater, how wind moves sand, and how rivers feed the oases. Built with 3D scenes, simulations and a source-linked archive."
+    },
+    "category": "culture",
+    "sitemap": "https://teklimakan.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "terjime",
+    "url": "https://terjime.idirak.com/",
+    "name": {
+      "uy": "تەرجىمە تىللار",
+      "en": "Translation Hub"
+    },
+    "description": {
+      "uy": "دۇنيادىكى تىللارنى ئۆز-ئارا تەرجىمە قىلدىغان سۇپا",
+      "en": "Terjime is an online translation tool in the Idirak network: https://www.idirak.com/."
+    },
+    "category": "dictionary",
+    "sitemap": "https://terjime.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "teswir",
+    "url": "https://teswir.idirak.com/",
+    "name": {
+      "uy": "ھەشتەگ ھاسىللىغۇچ",
+      "en": "Hashtag Generator"
+    },
+    "description": {
+      "uy": "ئىجتىمائىي تاراتقۇ ئۈچۈن ئۇيغۇرچە، ئىنگلىزچە ياكى خەنزۇچە ھەشتەگ ھاسىل قىلىش (ئۆز OpenAI ئاچقۇچىڭىز بىلەن)",
+      "en": "Generate Uyghur, English or Chinese social media hashtags with your own OpenAI key."
+    },
+    "category": "ai",
+    "sitemap": "https://teswir.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "tilim",
+    "url": "https://tilim.idirak.com/",
+    "name": {
+      "uy": "تىلىم",
+      "en": "Tilim"
+    },
+    "description": {
+      "uy": "ئۇيغۇر تىلى ئۆگىنىش سۇپىسى-ياسىلىۋاتىدۇ",
+      "en": "Uyghur learning platform (in progress)."
+    },
+    "category": "learning",
+    "sitemap": "https://tilim.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "tokyoli",
+    "url": "https://tokyoli.idirak.com/",
+    "name": {
+      "uy": "توك يولى",
+      "en": "Circuitz"
+    },
+    "description": {
+      "uy": "ئېلېكتر توك تىزمىسىنى قول بىلەن سىزىپ، ئويناپ تۇرۇپ ئۆگىنىدىغان ئۆز-ئارا تەسىرلىشىدىغان لابوراتورىيە.",
+      "en": "An interactive circuit-drawing lab that teaches electrical circuits by playing, in Uyghur."
+    },
+    "category": "learning",
+    "sitemap": "https://tokyoli.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "tts",
+    "url": "https://tts.idirak.com/",
+    "name": {
+      "uy": "تېكىستنى ئاۋازغا",
+      "en": "Text to Speech"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە تېكىستنى سۈنئىي ئىدراك ئارقىلىق تەبىئىي ئاۋازغا ئايلاندۇرۇش",
+      "en": "Free web application for converting Uyghur text into natural AI speech. Part of Idirak (https://www.idirak.com/), an Uyghur AI platform."
+    },
+    "category": "ai",
+    "sitemap": "https://tts.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "uyghur",
+    "url": "https://uyghur.idirak.com/",
+    "name": {
+      "uy": "ئۇيغۇر ئالىم",
+      "en": "Uyghur Scholar"
+    },
+    "description": {
+      "uy": "ئۇيغۇر ئالىم، شائىر ۋە تارىخچىلىرىنىڭ رەسىملىرى ۋە تەرجىمىھالى",
+      "en": "A bilingual Uyghur and English archive of portraits and biographies of Uyghur scholars, poets, historians and educators, from Idirak."
+    },
+    "category": "culture",
+    "sitemap": "https://uyghur.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "voice",
+    "url": "https://voice.idirak.com/",
+    "name": {
+      "uy": "ئاۋازنى تېكىستقا",
+      "en": "Voice to Text"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە سۆزلىگەنلىرىڭىزنى ئاپتوماتىك تېكىستقا ئايلاندۇرىدۇ",
+      "en": "Idirak Voice is a web workspace for Uyghur speech-to-text transcription and text-to-speech generation. It is part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi."
+    },
+    "category": "ai",
+    "sitemap": "https://voice.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "waqit",
+    "url": "https://waqit.idirak.com/",
+    "name": {
+      "uy": "دۇنيا سائىتى",
+      "en": "World Clock"
+    },
+    "description": {
+      "uy": "دۇنياۋى ۋاقىتنى كۆرۈش قورالى",
+      "en": "Check time around the globe."
+    },
+    "category": "other",
+    "sitemap": "https://waqit.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "welspit",
+    "url": "https://welspit.idirak.com/",
+    "name": {
+      "uy": "چۈشۈش",
+      "en": "Descent"
+    },
+    "description": {
+      "uy": "تەڭرى تاغدىكى قىيالاردا ئۆتكۈزۈلىدىغان تېز سۈرئەتلىك مۇسابىقە ئويۇنى.",
+      "en": "A Uyghur-language downhill BMX game set in the Tengri Tagh mountains."
+    },
+    "category": "games",
+    "sitemap": "https://welspit.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "weten",
+    "url": "https://weten.idirak.com/",
+    "name": {
+      "uy": "ۋەتەن",
+      "en": "Weten"
+    },
+    "description": {
+      "uy": "ۋەتەن مەدەنىيىتى ۋە لايىھە سۇپىسى",
+      "en": "Weten is a Uyghur-language site in the Idirak network: https://www.idirak.com/."
+    },
+    "category": "culture",
+    "sitemap": "https://weten.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "widget",
+    "url": "https://widget.idirak.com/",
+    "name": {
+      "uy": "قولاي كىچىك قوراللار",
+      "en": "Qolay Mini Tools"
+    },
+    "description": {
+      "uy": "كۆرۈنمە يۈزگە كۆپلىگەن ئەپچاقلارنى كۆرسىتىپ ئىشلىتەلەيسىز",
+      "en": "Access a suite of handy desktop widgets."
+    },
+    "category": "other",
+    "sitemap": "https://widget.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "write",
+    "url": "https://write.idirak.com/",
+    "name": {
+      "uy": "ئاددى خاتىرە",
+      "en": "Simple Notes"
+    },
+    "description": {
+      "uy": "ئاددى ۋە تېز خاتىرە يېزىش سۇپىسى",
+      "en": "A browser-based Markdown writing app from Idirak."
+    },
+    "category": "other",
+    "sitemap": "https://write.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "writers",
+    "url": "https://writers.idirak.com/",
+    "name": {
+      "uy": "يازغۇچىلار",
+      "en": "Writers"
+    },
+    "description": {
+      "uy": "ئۇيغۇر يازغۇچىلار ۋە شائىرلارنىڭ رەقەملىك ئارخىپى",
+      "en": "Uyghur Writers is a digital archive of Uyghur literary figures, part of Idirak: https://www.idirak.com/."
+    },
+    "category": "culture",
+    "sitemap": "https://writers.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "xatire",
+    "url": "https://xatire.idirak.com/",
+    "name": {
+      "uy": "Xatire",
+      "en": "Xatire"
+    },
+    "description": {
+      "en": "Xatire is a Uyghur-language diary interface for daily reflection.",
+      "uy": "كۈندىلىك خاتىرە يېزىپ، ئۈسكۈنىڭىزدە ساقلايدىغان ئۇيغۇرچە خاتىرە دەپتىرى."
+    },
+    "category": "other",
+    "sitemap": "https://xatire.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "yardem",
+    "url": "https://yardem.idirak.com/",
+    "name": {
+      "uy": "ياردەمچى ئورلاشتۇرغۇچ",
+      "en": "Yardem"
+    },
+    "description": {
+      "uy": "AI ئاگېنت ئىش ئېقىمى قۇرۇش ۋە ئورلاشتۇرۇش سۇپىسى. ئاگېنتلارنى سۆرەپ قويۇش ئارقىلىق بىرلەشتۈرۈڭ.",
+      "en": "Visual AI agent workflow builder and orchestrator — drag, drop and connect agents to automate tasks."
+    },
+    "category": "ai",
+    "sitemap": "https://yardem.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "yezam",
+    "url": "https://yezam.idirak.com/",
+    "name": {
+      "uy": "يېزام · ئۇيغۇر كەنتى",
+      "en": "Yezam — Uyghur Village"
+    },
+    "description": {
+      "uy": "ئۈچ ئۆلچەملىك ئۇيغۇر كەنتىنى كېزىڭ، بازارغا بېرىڭ، ئېتىزلارنى سۇغىرىڭ، سەيلە يوللىرىنى بويلاپ مېڭىڭ ۋە ئاسماندىكى ئۆزگىرىشلەرنى خاتىرىلەڭ.",
+      "en": "Explore a 3D Uyghur village with a living bazaar, an irrigation puzzle, four walking trails, and a sky journal."
+    },
+    "category": "culture",
+    "sitemap": null
+  },
+  {
+    "slug": "zaman",
+    "url": "https://zaman.idirak.com/",
+    "name": {
+      "uy": "زامان ئىدراك",
+      "en": "Zaman Idrak"
+    },
+    "description": {
+      "uy": "كىشى ئەقىلىدىن ئاشىدىغان كەلگۈسىنى كۆرۈڭ.",
+      "en": "Discover the future beyond human intelligence."
+    },
+    "category": "ai",
+    "sitemap": "https://zaman.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "zenjirsoz",
+    "url": "https://zenjirsoz.idirak.com/",
+    "name": {
+      "uy": "سۆز زەنجىرى ئويۇنى",
+      "en": "Word Chain Game"
+    },
+    "description": {
+      "uy": "ئۇيغۇرچە سۆزلۈك مىقدارىڭىزنى دەڭسەپ بېقىڭ",
+      "en": "Challenge your Uyghur vocabulary."
+    },
+    "category": "games",
+    "sitemap": "https://zenjirsoz.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "zerre",
+    "url": "https://zerre.idirak.com/",
+    "name": {
+      "uy": "زەررە",
+      "en": "Zerre +"
+    },
+    "description": {
+      "uy": "ئۇيغۇر مەدەنىيىتى ۋە كائىنات شەكىللىرىنى كۆرسىتىدىغان 3D زەررىچە سەنئىتى",
+      "en": "Interactive 3D particle art with Uyghur cultural and cosmic forms."
+    },
+    "category": "other",
+    "sitemap": "https://zerre.idirak.com/sitemap.xml"
+  },
+  {
+    "slug": "ziyaret",
+    "url": "https://ziyaret.idirak.com/",
+    "name": {
+      "uy": "ۋەتەنگە ساياھەت",
+      "en": "Journey to the Homeland"
+    },
+    "description": {
+      "uy": "قەدىمىي كوچىلار، بازار، مۇقام ھويلىسى ۋە ئۈزۈمزارلارنى پىيادە ياكى ھاۋادىن سەيلە قىلىپ بايقاڭ.",
+      "en": "Ziyaret is a walkable 3D oasis town in the Idirak network: https://www.idirak.com/."
+    },
+    "category": "games",
+    "sitemap": "https://ziyaret.idirak.com/sitemap.xml"
+  }
+]

@@ -88,6 +88,7 @@ const mainPages: MetadataRoute.Sitemap = [
     changeFrequency: "weekly",
     priority: 0.9,
   },
+  ...languagePair("/projects", { changeFrequency: "weekly", priority: 0.8 }),
   ...languagePair("/platform", { changeFrequency: "monthly", priority: 0.6 }),
   ...languagePair("/about", { changeFrequency: "monthly", priority: 0.9 }),
   {
