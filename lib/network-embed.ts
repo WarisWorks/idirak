@@ -17,7 +17,8 @@
  * inlined, so a page makes one request and never waits on an API. The app is
  * found by its hostname; a page can name itself with data-tool="101" instead.
  * Other options on the script tag: data-lang="ug" | "en" (default: the page's
- * own <html lang>), data-theme="auto" | "light" | "dark". To place the bar
+ * own <html lang>), data-follow-lang (update when <html lang> changes unless
+ * data-lang is set), data-theme="auto" | "light" | "dark". To place the bar
  * somewhere other than the end of <body>, add <div data-idirak-network></div>
  * (a <section> or <footer> with the attribute works too).
  *
@@ -117,33 +118,11 @@ export function mountNetworkBar(
   flag.__idirakNetwork = true;
 
   const data = (script && script.dataset) || ({} as DOMStringMap);
-  const pageLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
-  const lang = data.lang === "en" || data.lang === "ug" ? data.lang : pageLang.indexOf("en") === 0 ? "en" : "ug";
+  const explicitLang = data.lang === "en" || data.lang === "ug" ? data.lang : null;
   const theme = data.theme === "light" || data.theme === "dark" ? data.theme : "auto";
   const tool = find(entries, location.hostname, data.tool ? Number(data.tool) : null);
   const others = related(entries, tool, relatedCount);
-  const isEn = lang === "en";
   const font = "Idirak ALKATIP Basma";
-
-  const labels = isEn
-    ? {
-        aria: "Idirak family of Uyghur apps",
-        brand: "Idirak",
-        member: tool ? `${tool.e} is part of Idirak` : "Part of Idirak",
-        about: "About this app",
-        related: "More from Idirak:",
-        all: `All ${entries.length} apps`,
-        projects: "Projects",
-      }
-    : {
-        aria: "ئىدراك ئائىلىسىدىكى ئۇيغۇرچە ئەپلەر",
-        brand: "ئىدراك",
-        member: tool ? `«${tool.n}» ئىدراك ئائىلىسىنىڭ بىر ئەزاسى` : "ئىدراك ئائىلىسىنىڭ بىر ئەزاسى",
-        about: "بۇ ئەپ ھەققىدە",
-        related: "باشقا ئەپلەر:",
-        all: `بارلىق ${entries.length} ئەپ`,
-        projects: "بارلىق تۈرلەرنى كۆرۈش",
-      };
 
   const css =
     `@font-face{font-family:'${font}';src:url('${origin}/fonts/alkatip-basma.woff2') format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;}` +
@@ -172,7 +151,33 @@ export function mountNetworkBar(
     return anchor;
   }
 
+  let bar: HTMLElement | null = null;
+  let renderedLang: "en" | "ug" | null = null;
+
   function draw() {
+    const pageLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    const lang = explicitLang ?? (pageLang.startsWith("en") ? "en" : "ug");
+    if (lang === renderedLang) return;
+    const isEn = lang === "en";
+    const labels = isEn
+      ? {
+          aria: "Idirak family of Uyghur apps",
+          brand: "Idirak",
+          member: tool ? `${tool.e} is part of Idirak` : "Part of Idirak",
+          about: "About this app",
+          related: "More from Idirak:",
+          all: `All ${entries.length} apps`,
+          projects: "Projects",
+        }
+      : {
+          aria: "ئىدراك ئائىلىسىدىكى ئۇيغۇرچە ئەپلەر",
+          brand: "ئىدراك",
+          member: tool ? `«${tool.n}» ئىدراك ئائىلىسىنىڭ بىر ئەزاسى` : "ئىدراك ئائىلىسىنىڭ بىر ئەزاسى",
+          about: "بۇ ئەپ ھەققىدە",
+          related: "باشقا ئەپلەر:",
+          all: `بارلىق ${entries.length} ئەپ`,
+          projects: "بارلىق تۈرلەرنى كۆرۈش",
+        };
     if (!document.querySelector("style[data-idirak-network-style]")) {
       const style = document.createElement("style");
       // Not "data-idirak-network": that attribute marks the page's own slot.
@@ -180,10 +185,11 @@ export function mountNetworkBar(
       style.textContent = css;
       document.head.appendChild(style);
     }
-    const bar = el("aside", "idk-net");
+    const firstDraw = bar === null;
+    bar ??= el("aside", "idk-net");
     bar.setAttribute("aria-label", labels.aria);
     bar.setAttribute("dir", isEn ? "ltr" : "rtl");
-    bar.setAttribute("lang", isEn ? "en" : "ug");
+    bar.setAttribute("lang", lang);
     bar.setAttribute("data-theme", theme);
 
     const row = el("p", "idk-row");
@@ -199,16 +205,23 @@ export function mountNetworkBar(
       }
     }
     row.appendChild(link(`${origin}/tools`, labels.all));
-    row.appendChild(link(`${origin}/projects`, labels.projects));
-    bar.appendChild(row);
+    row.appendChild(link(`${origin}${isEn ? "/en/projects" : "/projects"}`, labels.projects));
+    bar.replaceChildren(row);
+    renderedLang = lang;
 
-    const slot = document.querySelector("div[data-idirak-network], section[data-idirak-network], footer[data-idirak-network]");
-    if (slot) slot.appendChild(bar);
-    else document.body.appendChild(bar);
+    if (firstDraw) {
+      const slot = document.querySelector("div[data-idirak-network], section[data-idirak-network], footer[data-idirak-network]");
+      (slot ?? document.body).appendChild(bar);
+    }
   }
 
   if (document.body) draw();
   else document.addEventListener("DOMContentLoaded", draw);
+  if (!explicitLang && data.followLang !== undefined) {
+    new MutationObserver(() => {
+      if (document.body) draw();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
 }
 
 /** The served script: the helpers above and the catalogue, in one self-running file. */
