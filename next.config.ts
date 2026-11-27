@@ -75,6 +75,8 @@ const legacyToolSlugs: Partial<Record<number, readonly string[]>> = {
   23: ["stay-healthy"],
   29: ["hashtag-generator"],
   33: ["characters"],
+  // Renamed from dunyarim.idirak.com to dunyayim.idirak.com on 2026-11-27.
+  57: ["dunyarim"],
 };
 
 // Categories merged on 2026-11-21 (21 → 10): each retired category page

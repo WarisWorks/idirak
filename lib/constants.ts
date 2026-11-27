@@ -735,9 +735,9 @@ export const tools: Tool[] = [
   },
   {
     id: 57,
-    name: { uy: "دۇنيارىم", en: "Dunyarim" },
+    name: { uy: "دۇنيايىم", en: "Dunyayim" },
     description: { uy: "بالىلار ئۈچۈن ئىجادىي تەربىيە سۇپىسى", en: "Creative education platform for children." },
-    url: "https://dunyarim.idirak.com/",
+    url: "https://dunyayim.idirak.com/",
     icon: Palette,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
   },
