@@ -182,7 +182,7 @@ for (const [path, target] of [["/en/articles", "/articles"], ["/ug/articles", "/
 
 // Pages with an English address: /en/… answers in English, the plain path in
 // Uyghur, each canonical for itself and naming the other through hreflang.
-for (const path of ["/tools/31", "/tools/63", "/about", "/platform"]) {
+for (const path of ["/tools/31", "/tools/63", "/about", "/platform", "/projects"]) {
   for (const [address, language] of [[path, "ug"], [`/en${path}`, "en"]]) {
     const result = await page(address);
     const html = tags(result.html, "html")[0];
