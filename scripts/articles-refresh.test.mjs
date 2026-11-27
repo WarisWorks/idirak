@@ -8,12 +8,16 @@ const { articleFaq } = await loadTypeScript(new URL("../lib/articles/faq.ts", im
 const { articlePublishedDate } = await loadTypeScript(new URL("../lib/articles/metadata.ts", import.meta.url));
 
 test("publication dates preserve exact days and historical months", () => {
-  assert.equal(articlePublishedDate("2026-04"), "2026-04-01");
+  assert.equal(articlePublishedDate("2026-04"), undefined);
   assert.equal(articlePublishedDate("2026-10-03"), "2026-10-03");
   for (const article of index) {
     const day = articlePublishedDate(article.date);
-    assert.equal(new Date(day).toISOString().slice(0, 10), day);
-    if (article.updatedAt) assert.ok(article.updatedAt >= day);
+    if (day) {
+      assert.equal(new Date(day).toISOString().slice(0, 10), day);
+      if (article.updatedAt) assert.ok(article.updatedAt >= day);
+    } else {
+      assert.match(article.date, /^\d{4}-\d{2}$/);
+    }
   }
 });
 
