@@ -31,3 +31,12 @@ test("both text directories include every audited site and available sitemap", (
   }
   assert.equal(fs.readFileSync("public/llms-full.txt", "utf8"), buildLlmsFullTxt());
 });
+
+// These sites are deliberately excluded until their owner says they are ready.
+test("unready Fonts and Insta sites are omitted from the hub and text directories", () => {
+  for (const host of ["fonts.idirak.com", "insta.idirak.com"]) {
+    assert.ok(projects.every((project) => new URL(project.url).hostname !== host));
+    assert.ok(!buildLlmsTxt().includes(host));
+    assert.ok(!buildLlmsFullTxt().includes(host));
+  }
+});

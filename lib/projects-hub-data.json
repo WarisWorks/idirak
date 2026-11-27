@@ -378,20 +378,6 @@
     "sitemap": "https://fashion.idirak.com/sitemap.xml"
   },
   {
-    "slug": "fonts",
-    "url": "https://fonts.idirak.com/",
-    "name": {
-      "uy": "Uyghur Font Foundry",
-      "en": "Uyghur Font Foundry"
-    },
-    "description": {
-      "uy": "ئۇيغۇرچە خەت نۇسخىلىرىنى كۆرۈش، سېلىشتۇرۇش ۋە چۈشۈرۈش ئۈچۈن خەت نۇسخا ئامبىرى.",
-      "en": "Uyghur Font Foundry is an Idirak catalog of Uyghur typefaces: https://www.idirak.com/."
-    },
-    "category": "other",
-    "sitemap": "https://fonts.idirak.com/sitemap.xml"
-  },
-  {
     "slug": "generate",
     "url": "https://generate.idirak.com/",
     "name": {
@@ -474,20 +460,6 @@
     },
     "category": "dictionary",
     "sitemap": "https://imla.idirak.com/sitemap.xml"
-  },
-  {
-    "slug": "insta",
-    "url": "https://insta.idirak.com/",
-    "name": {
-      "uy": "Idirak Gallery",
-      "en": "Idirak Gallery"
-    },
-    "description": {
-      "uy": "ئىنستاگرام مەزمۇنلىرىنى تەييارلاشقا ياردەم بېرىدىغان قورال.",
-      "en": "A photo and video gallery from Idirak, the Uyghur AI and language tools network."
-    },
-    "category": "culture",
-    "sitemap": "https://insta.idirak.com/sitemap.xml"
   },
   {
     "slug": "isim",
