@@ -42,7 +42,7 @@ export const ORGANIZATION_SAME_AS: string[] = [
   ...SITE_SOCIALS,
   "https://github.com/WarisWorks",
   "https://huggingface.co/UyghurAI",
-  // TODO(waris): append the verified Wikidata entity URL after D5 is complete.
+  "https://www.wikidata.org/wiki/Q142307546",
 ];
 
 // Author information

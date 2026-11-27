@@ -53,6 +53,7 @@ test("Organization JSON-LD includes the official code and model profiles", () =>
     ...SITE_SOCIALS,
     "https://github.com/WarisWorks",
     "https://huggingface.co/UyghurAI",
+    "https://www.wikidata.org/wiki/Q142307546",
   ]);
 
   const homepage = readFileSync(
