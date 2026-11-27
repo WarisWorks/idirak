@@ -5,7 +5,7 @@
 ### Learning
 
 - [Anatomy Studio](https://anatomy.idirak.com/) — A free interactive 3D anatomy atlas for Uyghur learners. It is part of Idirak, the Uyghur AI platform at https://www.idirak.com/. | Uyghur: يۈرەك، مېڭە، ئۆپكە قاتارلىق ئەزالارنىڭ تەپسىلىي 3D ئۈلگىلىرى ئارقىلىق ئاناتومىيەنى رەسسامدەك ئۆگىنىڭ. | Sitemap: https://anatomy.idirak.com/sitemap.xml
-- [Atlas](https://atlas.idirak.com/) — An interactive 3D anatomy reference with a Uyghur interface. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Sitemap: https://atlas.idirak.com/sitemap.xml
+- [Atlas](https://atlas.idirak.com/) — An interactive 3D anatomy reference with a Uyghur interface. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Uyghur: ئىنسان بەدىنىنىڭ ئەزالىرى ۋە سىستېمىلىرىنى 3D ھالەتتە ئۆگىنىدىغان ئىنتېراكتىپ ئاتلاس. | Sitemap: https://atlas.idirak.com/sitemap.xml
 - [Trace & Write](https://depter.idirak.com/) — Free printable Uyghur handwriting worksheets and learning activities from the Idirak network. | Uyghur: بالىلار ۋە ئۇيغۇرچە ئۆگىنىۋاتقانلار ئۈچۈن | Sitemap: https://depter.idirak.com/sitemap.xml
 - [Elipbe](https://elipbe.idirak.com/) — Free interactive lessons for the 32-letter Uyghur alphabet, with letter forms, illustrations, and pronunciation audio. Part of Idirak (https://www.idirak.com), the Uyghur AI platform. | Uyghur: ئۇيغۇر ئېلىپبەسىنى ئۆگىنىش ۋە مەشىق قىلىش سۇپىسى | Sitemap: https://elipbe.idirak.com/sitemap.xml
 - [Uyghur English](https://english.idirak.com/) — AI-powered English learning platform for Uyghur speakers. | Uyghur: ئۇيغۇرلار ئۈچۈن AI ئىنگلىزچە ئۆگىنىش سۇپىسى | Sitemap: https://english.idirak.com/sitemap.xml
@@ -17,7 +17,7 @@
 - [Learn Uyghur](https://ogen.idirak.com/) — Free interactive platform to learn the Uyghur language — alphabet, vocabulary, grammar, pronunciation, stories and cultural notes for beginners and intermediate learners. | Uyghur: باشقا تىل ئارقىلق ئۇيغۇر تىلى ئۆگىنىش سۇپىسى | Sitemap: https://ogen.idirak.com/sitemap.xml
 - [Planets Explorer](https://planit.idirak.com/) — Uyghur-language educational reference on the Solar System: the Sun, the | Uyghur: قۇياش سىستېمىسىنى ئۈچ ئۆلچەملىك مودېل، ھېسابلىغۇچ ۋە سىناق ئارقىلىق ئۇيغۇرچە ئۆگىنىڭ | Sitemap: https://planit.idirak.com/sitemap.xml
 - [Programming Languages](https://programmer.idirak.com/) — Uyghur Programming is an Idirak learning platform offering programming courses and practice in Uyghur. | Uyghur: ھەرخىل پروگرامما تىلى ۋە AI ھەققىدە | Sitemap: https://programmer.idirak.com/sitemap.xml
-- [Quran Derisi](https://quran-derisi.idirak.com/) — A Uyghur-language resource for learning Arabic letters, tajwid and prayers, with an original PDF and a Uyghur translation. | Sitemap: https://quran-derisi.idirak.com/sitemap.xml
+- [Quran Derisi](https://quran-derisi.idirak.com/) — A Uyghur-language resource for learning Arabic letters, tajwid and prayers, with an original PDF and a Uyghur translation. | Uyghur: قۇرئان كەرىمنى ئۇيغۇرچە ئۆگىنىش ۋە ئوقۇش دەرسلىكى. | Sitemap: https://quran-derisi.idirak.com/sitemap.xml
 - [Rocket — Ascent](https://rocket.idirak.com/) — Ascent is an Idirak educational experience about rockets, launch, flight, engines and staging, with Uyghur and English interfaces. It is an illustrative experience and is not affiliated with SpaceX. | Uyghur: دومىلىتىش ئارقىلىق راكېتا قويۇپ بېرىشنى كۆرۈڭ؛ ئۇيغۇرچە ۋە ئىنگلىزچە قوللانمىلاردا راكېتا قۇرۇلمىسى، موتور، ئۇچۇش ۋە باسقۇچ ئايرىلىشىنى ئۆگىنىڭ. | Sitemap: https://rocket.idirak.com/sitemap.xml
 - [Seed Atlas](https://seeds.idirak.com/) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops. | Uyghur: سەككىز ئاساسىي زىرائەتنىڭ ئۇرۇق قۇرۇلۇشى، ساقلاش توقۇلمىسى، تۆرەلمىسى، بىخلىنىشى ۋە جۇغراپىيەسىنى 3D شەكىلدە ئۆگىنىڭ. | Sitemap: https://seeds.idirak.com/sitemap.xml
 - [Children](https://sheir.idirak.com/) — Poems, songs, and games for kids. | Uyghur: بالىلار ئۈچۈن شېئىر-ناخشا ۋە ئويۇن سۇپىسى | Sitemap: https://sheir.idirak.com/sitemap.xml
@@ -35,18 +35,18 @@
 ### Tales
 
 - [Fairy Tale Treasury](https://chochek.idirak.com/) — A collection of Uyghur folk tales and children's stories for reading and learning. | Uyghur: بالىلار ئۈچۈن ئۇيغۇر خەلق چۆچەكلىرى ۋە سۈنئىي ئىدراك چۆچەك يازغۇچ | Sitemap: https://chochek.idirak.com/sitemap.xml
-- [Chöchek](https://tale.idirak.com/) — A collection of Uyghur folk tales and children's stories for reading and learning. | Sitemap: https://tale.idirak.com/sitemap.xml
+- [Chöchek](https://tale.idirak.com/) — A collection of Uyghur folk tales and children's stories for reading and learning. | Uyghur: ئۇيغۇر خەلق چۆچەكلىرى ۋە بالىلار ھېكايىلىرى توپلىمى. | Sitemap: https://tale.idirak.com/sitemap.xml
 
 ### AI tools
 
 - [Idrak AI](https://ai.idirak.com/) — A free directory of Idirak AI tools and guides for the Uyghur language. Part of Idirak, the Uyghur AI platform by Waris Ruzi. | Uyghur: ئۇيغۇرچە سۈنئىي ئىدراك قوراللىرى: خەت تونۇش، ئاۋاز ۋە تېكىست ئايلاندۇرۇش، ئىملا | Sitemap: https://ai.idirak.com/sitemap.xml
 - [AI OCR](https://aiocr.idirak.com/) — Extract text from images & PDFs with AI. Supports 18+ languages including Uyghur. | Uyghur: سۈنئىي ئەقىل ئارقىلىق رەسىم ۋە PDF دىن تېكىست ئاجرىتىش. 18 دىن ئارتۇق تىلنى قوللايدۇ. | Sitemap: https://aiocr.idirak.com/sitemap.xml
 - [ASR Voice Recognition](https://asr.idirak.com/) — AI-powered automatic speech recognition system. | Uyghur: سۈنئىي ئىدراك ئارقىلىق ئاۋاز تونۇش سىستېمىسى | Sitemap: https://asr.idirak.com/sitemap.xml
-- [Awaz](https://awaz.idirak.com/) — Awaz is an Uyghur-first AI voice studio for text to speech, consent-based voice cloning, dubbing, speech to text, and voice changing. | Sitemap: https://awaz.idirak.com/sitemap.xml
+- [Awaz](https://awaz.idirak.com/) — Awaz is an Uyghur-first AI voice studio for text to speech, consent-based voice cloning, dubbing, speech to text, and voice changing. | Uyghur: ئۇيغۇرچە تېكىستنى تەبىئىي ئاۋازغا ئايلاندۇرىدىغان سۈنئىي ئىدراك قورالى. | Sitemap: https://awaz.idirak.com/sitemap.xml
 - [Betim](https://betim.idirak.com/) — Betim is an Uyghur-language web design platform and part of the Idirak network. | Uyghur: سۈنئىي ئەقىل بىلەن نەچچە سېكۇنتتا سۈپەتلىك ئۇيغۇرچە تور بەتلىرىنى قۇرۇڭ، جانلىق كۆرۈڭ ۋە تەييار قېلىپلاردىن باشلاڭ. | Sitemap: https://betim.idirak.com/sitemap.xml
 - [AI Chat](https://chat.idirak.com/) — Parang is an Uyghur-language conversation and learning application in the Idirak network. | Uyghur: ئىچكى سىناق باسقۇچىدا... | Sitemap: https://chat.idirak.com/sitemap.xml
 - [Generate](https://generate.idirak.com/) — Content generation platform. | Uyghur: مەزمۇن ياساش سۇپىسى | Sitemap: unavailable at last check
-- [Idirak Search](https://izde.idirak.com/) — Idirak Search is a free AI-powered search and language tools service for the Uyghur community, part of the Idirak network. | Sitemap: https://izde.idirak.com/sitemap.xml
+- [Idirak Search](https://izde.idirak.com/) — Idirak Search is a free AI-powered search and language tools service for the Uyghur community, part of the Idirak network. | Uyghur: ئۇيغۇرچە سوئاللارغا جاۋاب تاپىدىغان سۈنئىي ئىدراك ئىزدەش ماتورى. | Sitemap: https://izde.idirak.com/sitemap.xml
 - [Kelgusi](https://kelgusi.idirak.com/) — A Uyghur-first creative workspace and interactive AI technology experience from Idirak. | Uyghur: رەسىم سىزدۇرۇش تەلىپى (prompt) يازىدىغان ئۇيغۇرچە ئىجادىيەت بوشلۇقى | Sitemap: https://kelgusi.idirak.com/sitemap.xml
 - [AI Model](https://model.idirak.com/) — The Uyghur-first UyghurAI model family and its roadmap. | Uyghur: ئۇيغۇرچىنى ئاساس قىلغان UyghurAI مودېل ئائىلىسى ۋە ئۇنىڭ يول خەرىتىسى. | Sitemap: https://model.idirak.com/sitemap.xml
 - [OCR Scanner](https://ocr.idirak.com/) — Extract Uyghur text from images. | Uyghur: رەسىمدىن ئۇيغۇرچە تېكىست ئېلىش قورالى | Sitemap: https://ocr.idirak.com/sitemap.xml
@@ -60,7 +60,7 @@
 
 ### Games
 
-- [Attack Game](https://attack-game.idirak.com/) — A free browser-based tactical game in Uyghur. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Sitemap: https://attack-game.idirak.com/sitemap.xml
+- [Attack Game](https://attack-game.idirak.com/) — A free browser-based tactical game in Uyghur. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Uyghur: توركۆرگۈدە ئوينىلىدىغان ئۇيغۇرچە ھۇجۇم ئويۇنى. | Sitemap: https://attack-game.idirak.com/sitemap.xml
 - [Chin Tömür Batur](https://batur.idirak.com/) — Join the legendary Uyghur hero Chin Tömür Batur and his horse on an exciting 3D journey through a colorful garden courtyard inspired by Uyghur architecture. | Uyghur: ئۇيغۇر رىۋايىتىدىكى قەھرىمان چىن تۆمۈر باتۇر ۋە ئۇنىڭ ئېتى بىلەن ئۇيغۇر بىناكارلىقىدىن ئىلھاملانغان رەڭدار بوستان ھويلىسىدا قىزىقارلىق ئۈچ ئۆلچەملىك سەپەرگە چىقىڭ. | Sitemap: unavailable at last check
 - [Bazar](https://bazar.idirak.com/) — Kashgar Bazaar is an Uyghur cultural city-building simulation game, part of Idirak: https://www.idirak.com/. | Uyghur: ئۆزىڭىزنىڭ قەشقەر بازىرىنى قۇرىدىغان شەھەر قۇرۇش ئويۇنى | Sitemap: https://bazar.idirak.com/sitemap.xml
 - [Bulbulbagh](https://bulbulbagh.idirak.com/) — Explore a hand-painted 3D Uyghur oasis town inspired by Kashgar, learn real Uyghur words, and climb the Idirak Tower. | Uyghur: قەشقەردىن ئىلھاملانغان قولدا سىزىلغان 3D ئۇيغۇر ۋاھە شەھىرىنى ئارىلاڭ، ھەقىقىي ئۇيغۇرچە سۆزلەرنى ئۆگىنىڭ ۋە ئىدراك مۇنارىغا چىقىڭ. | Sitemap: https://bulbulbagh.idirak.com/sitemap.xml
@@ -91,7 +91,7 @@
 
 - [Doors](https://doors.idirak.com/) — Uyghur Doors is an archive of traditional Uyghur door art, architecture, and interactive 3D models. It is part of Idirak: https://www.idirak.com/. | Uyghur: ئەنئەنىۋى ئۇيغۇر ئىشىكلىرى ھەققىدىكى مەدەنىي مىراس تور بېكىتى. | Sitemap: https://doors.idirak.com/sitemap.xml
 - [Characters](https://haraktir.idirak.com/) — Uyghur family characters, illustrated stories and architecture in one collection. | Uyghur: ئۇيغۇر ئائىلىسىدىكى خاراكتېرلار، رەسىملىك ھېكايىلەر ۋە ئۇيغۇر بىناكارلىقى توپلىمى | Sitemap: https://haraktir.idirak.com/sitemap.xml
-- [Idirak Gallery](https://insta.idirak.com/) — A photo and video gallery from Idirak, the Uyghur AI and language tools network. | Sitemap: https://insta.idirak.com/sitemap.xml
+- [Idirak Gallery](https://insta.idirak.com/) — A photo and video gallery from Idirak, the Uyghur AI and language tools network. | Uyghur: ئىنستاگرام مەزمۇنلىرىنى تەييارلاشقا ياردەم بېرىدىغان قورال. | Sitemap: https://insta.idirak.com/sitemap.xml
 - [Islam](https://islam.idirak.com/) — Islamic knowledge and resources. | Uyghur: ئىسلام دىنى ھەققىدە بىلىم ۋە قوللانمىلار | Sitemap: https://islam.idirak.com/sitemap.xml
 - [Classic Player](https://kuy.idirak.com/) — Kuy is a three-dimensional Uyghur music player in the Idirak network: https://www.idirak.com/. | Uyghur: ئۆزئارا تەسىرلىشىدىغان ئۈچ ئۆلچەملىك پىلاستىنكا قويغۇچتا ئۇيغۇر مۇزىكىلىرىنى ئاڭلاڭ. | Sitemap: https://kuy.idirak.com/sitemap.xml
 - [Forum](https://munber.idirak.com/) — A writing space and discussion forum for the Uyghur diaspora. | Uyghur: ئۇيغۇر دىئاسپوراسىنىڭ يېزىش ۋە مۇلاھىزە مەيدانى | Sitemap: https://munber.idirak.com/sitemap.xml
@@ -112,15 +112,15 @@
 - [Greeting Cards](https://card.idirak.com/) — Tebrik is a greeting card maker in the Idirak network (https://www.idirak.com/). | Uyghur: تەبرىك كارتىسى ياساش بېتى | Sitemap: https://card.idirak.com/sitemap.xml
 - [Crypto Market](https://crypto.idirak.com/) — A multilingual cryptocurrency market tracker from Idirak. | Uyghur: شىفىرلىق تەڭگە ھەققىدە بىلىملەر | Sitemap: https://crypto.idirak.com/sitemap.xml
 - [Design](https://design.idirak.com/) — A free browser-based design tool for Uyghur text and right-to-left layouts, part of Idirak: https://www.idirak.com/. | Uyghur: ئۇيغۇرچە تېكىست ۋە خەت نۇسخىلىرى بىلەن ئىجتىمائىي تاراتقۇ رەسىمى لايىھەلەش | Sitemap: https://design.idirak.com/sitemap.xml
-- [Diet](https://diet.idirak.com/) — Habit Flow is a local-first habit tracker for daily health routines, part of the Idirak network: https://www.idirak.com/. | Sitemap: https://diet.idirak.com/sitemap.xml
+- [Diet](https://diet.idirak.com/) — Habit Flow is a local-first habit tracker for daily health routines, part of the Idirak network: https://www.idirak.com/. | Uyghur: ساغلام يېمەك-ئىچمەك ۋە پەرھىز پىلانلاشقا ياردەم بېرىدىغان قورال. | Sitemap: https://diet.idirak.com/sitemap.xml
 - [Fashion](https://fashion.idirak.com/) — Uyghur fashion and clothing platform. | Uyghur: ئۇيغۇر كىيىم-كېچەك ۋە مودا سۇپىسى | Sitemap: https://fashion.idirak.com/sitemap.xml
-- [Uyghur Font Foundry](https://fonts.idirak.com/) — Uyghur Font Foundry is an Idirak catalog of Uyghur typefaces: https://www.idirak.com/. | Sitemap: https://fonts.idirak.com/sitemap.xml
+- [Uyghur Font Foundry](https://fonts.idirak.com/) — Uyghur Font Foundry is an Idirak catalog of Uyghur typefaces: https://www.idirak.com/. | Uyghur: ئۇيغۇرچە خەت نۇسخىلىرىنى كۆرۈش، سېلىشتۇرۇش ۋە چۈشۈرۈش ئۈچۈن خەت نۇسخا ئامبىرى. | Sitemap: https://fonts.idirak.com/sitemap.xml
 - [Makanim](https://makanim.idirak.com/) — Makanim is a Uyghur-language smart home dashboard interface in the Idirak network. | Uyghur: ئۇيغۇرچە ئەقلىي ئۆي باشقۇرۇش تاختىسىنىڭ لايىھەسى: ئۆيلەر، ئۈسكۈنىلەر، ھاۋارايى ۋە ئېنېرگىيە (ئۈلگە سانلىق مەلۇمات) | Sitemap: https://makanim.idirak.com/sitemap.xml
 - [Budget Manager](https://maliye.idirak.com/) — Manage income and expenses easily. | Uyghur: كىرىم - چىقىمىڭزنى باشقۇرۇشقا قولاي سۇپا | Sitemap: https://maliye.idirak.com/sitemap.xml
 - [Map](https://map.idirak.com/) — Uyghur location map and exploration platform. | Uyghur: ئۇيغۇر ماكان خەرىتىسى ۋە ئىزدەش سۇپىسى | Sitemap: https://map.idirak.com/sitemap.xml
 - [Neqish](https://neqish.idirak.com/) — Uyghur Neqish is a bilingual collection of traditional Uyghur decorative patterns and motifs, part of the Idirak network. | Uyghur: ئۇيغۇر ئەنئەنىۋى نەقىشلىرى، دوپپا بەلگىلىرى ۋە ئۇلارنىڭ مەنىسى | Sitemap: https://neqish.idirak.com/sitemap.xml
 - [Memory](https://note.idirak.com/) — A daily diary for Uyghur users with paper journal aesthetics. | Uyghur: خاتىرە ۋە پىلان يېزىش سۇپىسى | Sitemap: https://note.idirak.com/sitemap.xml
-- [AuraStream](https://player.idirak.com/) — Discover amazing AI-generated content and YouTube videos on AuraStream. Available in English and Uyghur. | Sitemap: unavailable at last check
+- [AuraStream](https://player.idirak.com/) — Discover amazing AI-generated content and YouTube videos on AuraStream. Available in English and Uyghur. | Uyghur: ئۇيغۇرچە ناخشا ۋە ئاۋازلىق مەزمۇنلارنى ئاڭلايدىغان تور قويغۇچ. | Sitemap: unavailable at last check
 - [Pütük](https://putuk.idirak.com/) — Pütük is a free browser-based workspace for Uyghur writing, notes, documents, planning, and collaboration. It is part of [Idirak](https://www.idirak.com/), the Uyghur AI platform. | Uyghur: ئۇيغۇرچە خاتىرە، ھۆججەت، ۋەزىپە ۋە ساندان بىر يەردە: بىللە تەھرىرلەش، ئۇيغۇرچە ئىزدەش ۋە تورغا ئېلان قىلىش ئىقتىدارى بار خىزمەت بوشلۇقى. | Sitemap: https://putuk.idirak.com/sitemap.xml
 - [Qolay](https://qolay.idirak.com/) — A Uyghur to-do list: lists, due dates, a Today view and backups, all kept in your browser. | Uyghur: ئۇيغۇرچە ۋەزىپە تىزىملىكى: تىزىملىك، ۋاقىت، «بۈگۈن» كۆرۈنۈشى ۋە زاپاسلاش، ھەممىسى تور كۆرگۈچىڭىزدە | Sitemap: https://qolay.idirak.com/sitemap.xml
 - [QolayApp](https://qolayapp.idirak.com/) — ئەڭ ئاددىي تىزىملىك ئەپ ئارايۈزى لايىھە توپلىمى + باش بەت | Sitemap: unavailable at last check
@@ -136,5 +136,5 @@
 - [World Clock](https://waqit.idirak.com/) — Check time around the globe. | Uyghur: دۇنياۋى ۋاقىتنى كۆرۈش قورالى | Sitemap: https://waqit.idirak.com/sitemap.xml
 - [Qolay Mini Tools](https://widget.idirak.com/) — Access a suite of handy desktop widgets. | Uyghur: كۆرۈنمە يۈزگە كۆپلىگەن ئەپچاقلارنى كۆرسىتىپ ئىشلىتەلەيسىز | Sitemap: https://widget.idirak.com/sitemap.xml
 - [Simple Notes](https://write.idirak.com/) — A browser-based Markdown writing app from Idirak. | Uyghur: ئاددى ۋە تېز خاتىرە يېزىش سۇپىسى | Sitemap: https://write.idirak.com/sitemap.xml
-- [Xatire](https://xatire.idirak.com/) — Xatire is a Uyghur-language diary interface for daily reflection. | Sitemap: https://xatire.idirak.com/sitemap.xml
+- [Xatire](https://xatire.idirak.com/) — Xatire is a Uyghur-language diary interface for daily reflection. | Uyghur: كۈندىلىك خاتىرە يېزىپ، ئۈسكۈنىڭىزدە ساقلايدىغان ئۇيغۇرچە خاتىرە دەپتىرى. | Sitemap: https://xatire.idirak.com/sitemap.xml
 - [Zerre +](https://zerre.idirak.com/) — Interactive 3D particle art with Uyghur cultural and cosmic forms. | Uyghur: ئۇيغۇر مەدەنىيىتى ۋە كائىنات شەكىللىرىنى كۆرسىتىدىغان 3D زەررىچە سەنئىتى | Sitemap: https://zerre.idirak.com/sitemap.xml

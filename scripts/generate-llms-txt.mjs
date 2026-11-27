@@ -29,14 +29,14 @@ function readHubProjects() {
   return JSON.parse(fs.readFileSync(path.join(process.cwd(), "lib/projects-hub-data.json"), "utf8"));
 }
 
-function hubLines(full = false) {
+function hubLines() {
   const projects = readHubProjects();
   return HUB_CATEGORIES.flatMap(([key, label]) => {
     const items = projects.filter((project) => project.category === key);
     if (!items.length) return [];
     return [`### ${label}`, "", ...items.map((project) => {
       const description = project.description.en || project.description.uy;
-      const uy = full && project.description.uy && project.description.uy !== description ? ` | Uyghur: ${project.description.uy}` : "";
+      const uy = project.description.uy && project.description.uy !== description ? ` | Uyghur: ${project.description.uy}` : "";
       const sitemap = project.sitemap ? ` | Sitemap: ${project.sitemap}` : " | Sitemap: unavailable at last check";
       return `- [${project.name.en}](${project.url})${description ? ` — ${description}` : ""}${uy}${sitemap}`;
     }), ""];
@@ -44,7 +44,7 @@ function hubLines(full = false) {
 }
 
 export function buildLlmsFullTxt() {
-  return [`# Idirak projects — full directory`, "", `> Public sites in the Idirak network. See ${SITE}/projects for the directory.`, "", ...hubLines(true)].join("\n").trimEnd() + "\n";
+  return [`# Idirak projects — full directory`, "", `> Public sites in the Idirak network. See ${SITE}/projects for the directory.`, "", ...hubLines()].join("\n").trimEnd() + "\n";
 }
 const SITE = "https://www.idirak.com";
 

@@ -23,6 +23,9 @@ test("both text directories include every audited site and available sitemap", (
   for (const text of [buildLlmsTxt(), buildLlmsFullTxt()]) {
     for (const project of projects) {
       assert.ok(text.includes(project.url), `missing ${project.slug}`);
+      for (const description of Object.values(project.description)) {
+        if (description) assert.ok(text.includes(description), `missing ${project.slug} description`);
+      }
       if (project.sitemap) assert.ok(text.includes(project.sitemap), `missing ${project.slug} sitemap`);
     }
   }

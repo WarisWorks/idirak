@@ -10,8 +10,7 @@ const categories = [
   { key: "tales", uy: "چۆچەكلەر", en: "Tales" },
   { key: "ai", uy: "سۈنئىي ئىدراك", en: "AI tools" },
   { key: "games", uy: "ئويۇنلار", en: "Games" },
-  // TODO(waris): approved Uyghur heading for the books category.
-  { key: "books", uy: "Books", en: "Books" },
+  { key: "books", uy: "كىتابلار", en: "Books" },
   { key: "culture", uy: "مەدەنىيەت", en: "Culture" },
   { key: "other", uy: "قورال", en: "Other tools" },
 ] as const;
@@ -48,7 +47,7 @@ export default async function ProjectsPage({ params }: Props) {
         const entries = projects.filter((project) => project.category === category.key);
         if (!entries.length) return null;
         return <section key={category.key} className="mb-14" aria-labelledby={`category-${category.key}`}>
-          <h2 id={`category-${category.key}`} className="mb-5 text-2xl font-semibold text-n-1" lang={!isEnglish && category.key !== "books" ? "ug" : "en"}>{isEnglish ? category.en : category.uy}</h2>
+          <h2 id={`category-${category.key}`} className="mb-5 text-2xl font-semibold text-n-1" lang={isEnglish ? "en" : "ug"}>{isEnglish ? category.en : category.uy}</h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {entries.map((project) => {
               const hasUyghur = Boolean(project.description.uy);
@@ -56,7 +55,7 @@ export default async function ProjectsPage({ params }: Props) {
               const descriptionIsUyghur = isEnglish ? !project.description.en : hasUyghur;
               return <li key={project.slug} className="rounded-2xl border border-n-1/10 bg-n-8/50 p-5">
                 <a href={project.url} className="text-lg font-semibold text-n-1 underline underline-offset-4 hover:text-color-1" lang={isEnglish || project.name.uy === project.name.en ? "en" : "ug"}>{isEnglish ? project.name.en : project.name.uy}</a>
-                {/* TODO(waris): provide approved Uyghur/English wording for missing descriptions; see docs/projects-hub-review.md. */}
+                {/* TODO(waris): provide an English description for QolayApp; see docs/projects-hub-review.md. */}
                 {description && <p className="mt-3 text-sm leading-loose text-n-3" lang={descriptionIsUyghur ? "ug" : "en"} dir={descriptionIsUyghur ? "rtl" : "ltr"}>{description}</p>}
               </li>;
             })}

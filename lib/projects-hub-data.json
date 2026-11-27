@@ -77,7 +77,7 @@
       "en": "Atlas"
     },
     "description": {
-      "uy": "",
+      "uy": "ئىنسان بەدىنىنىڭ ئەزالىرى ۋە سىستېمىلىرىنى 3D ھالەتتە ئۆگىنىدىغان ئىنتېراكتىپ ئاتلاس.",
       "en": "An interactive 3D anatomy reference with a Uyghur interface. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi."
     },
     "category": "learning",
@@ -91,7 +91,7 @@
       "en": "Attack Game"
     },
     "description": {
-      "uy": "",
+      "uy": "توركۆرگۈدە ئوينىلىدىغان ئۇيغۇرچە ھۇجۇم ئويۇنى.",
       "en": "A free browser-based tactical game in Uyghur. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi."
     },
     "category": "games",
@@ -105,7 +105,7 @@
       "en": "Awaz"
     },
     "description": {
-      "uy": "",
+      "uy": "ئۇيغۇرچە تېكىستنى تەبىئىي ئاۋازغا ئايلاندۇرىدىغان سۈنئىي ئىدراك قورالى.",
       "en": "Awaz is an Uyghur-first AI voice studio for text to speech, consent-based voice cloning, dubbing, speech to text, and voice changing."
     },
     "category": "ai",
@@ -315,7 +315,7 @@
       "en": "Diet"
     },
     "description": {
-      "uy": "",
+      "uy": "ساغلام يېمەك-ئىچمەك ۋە پەرھىز پىلانلاشقا ياردەم بېرىدىغان قورال.",
       "en": "Habit Flow is a local-first habit tracker for daily health routines, part of the Idirak network: https://www.idirak.com/."
     },
     "category": "other",
@@ -385,7 +385,7 @@
       "en": "Uyghur Font Foundry"
     },
     "description": {
-      "uy": "",
+      "uy": "ئۇيغۇرچە خەت نۇسخىلىرىنى كۆرۈش، سېلىشتۇرۇش ۋە چۈشۈرۈش ئۈچۈن خەت نۇسخا ئامبىرى.",
       "en": "Uyghur Font Foundry is an Idirak catalog of Uyghur typefaces: https://www.idirak.com/."
     },
     "category": "other",
@@ -483,7 +483,7 @@
       "en": "Idirak Gallery"
     },
     "description": {
-      "uy": "",
+      "uy": "ئىنستاگرام مەزمۇنلىرىنى تەييارلاشقا ياردەم بېرىدىغان قورال.",
       "en": "A photo and video gallery from Idirak, the Uyghur AI and language tools network."
     },
     "category": "culture",
@@ -525,7 +525,7 @@
       "en": "Idirak Search"
     },
     "description": {
-      "uy": "",
+      "uy": "ئۇيغۇرچە سوئاللارغا جاۋاب تاپىدىغان سۈنئىي ئىدراك ئىزدەش ماتورى.",
       "en": "Idirak Search is a free AI-powered search and language tools service for the Uyghur community, part of the Idirak network."
     },
     "category": "ai",
@@ -890,7 +890,7 @@
     },
     "description": {
       "en": "Discover amazing AI-generated content and YouTube videos on AuraStream. Available in English and Uyghur.",
-      "uy": ""
+      "uy": "ئۇيغۇرچە ناخشا ۋە ئاۋازلىق مەزمۇنلارنى ئاڭلايدىغان تور قويغۇچ."
     },
     "category": "other",
     "sitemap": null
@@ -988,7 +988,7 @@
     },
     "description": {
       "en": "A Uyghur-language resource for learning Arabic letters, tajwid and prayers, with an original PDF and a Uyghur translation.",
-      "uy": ""
+      "uy": "قۇرئان كەرىمنى ئۇيغۇرچە ئۆگىنىش ۋە ئوقۇش دەرسلىكى."
     },
     "category": "learning",
     "sitemap": "https://quran-derisi.idirak.com/sitemap.xml"
@@ -1239,7 +1239,7 @@
       "en": "Chöchek"
     },
     "description": {
-      "uy": "",
+      "uy": "ئۇيغۇر خەلق چۆچەكلىرى ۋە بالىلار ھېكايىلىرى توپلىمى.",
       "en": "A collection of Uyghur folk tales and children's stories for reading and learning."
     },
     "category": "tales",
@@ -1492,7 +1492,7 @@
     },
     "description": {
       "en": "Xatire is a Uyghur-language diary interface for daily reflection.",
-      "uy": ""
+      "uy": "كۈندىلىك خاتىرە يېزىپ، ئۈسكۈنىڭىزدە ساقلايدىغان ئۇيغۇرچە خاتىرە دەپتىرى."
     },
     "category": "other",
     "sitemap": "https://xatire.idirak.com/sitemap.xml"

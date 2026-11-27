@@ -2,13 +2,9 @@
 
 The initial inventory combines the existing Idirak catalogue with the earlier network audit. Home pages were checked on 27 November 2026. The 113 responding sites are included; `dunyarim.idirak.com` timed out, and `relay.idirak.com` is a WebSocket service rather than a separate user-facing site. The main `www` host is the directory itself. Other accessible aliases remain listed. Review this snapshot as sites change.
 
-## TODO(waris): Uyghur wording
+## TODO(waris): English wording
 
-Descriptions absent in existing approved catalogue or live `llms.txt`: atlas, attack-game, awaz, diet, fonts, insta, izde, player, quran-derisi, tale, xatire. An existing English description is shown when available. The books category heading also needs approved Uyghur wording. The currently published catalogue supplied the remaining Uyghur text.
-
-## Missing English wording
-
-qolayapp.
+QolayApp needs an English description. The owner approved the 11 previously missing Uyghur descriptions and the books category heading.
 
 ## Sitemaps not available during audit
 
