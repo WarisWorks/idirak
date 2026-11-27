@@ -7,11 +7,14 @@ test("urlsFromChangedFiles maps news and article paths", () => {
     "content/news/2026-10-27-openai-gpt-6-1-terra.md",
     "content/news/README.md",
     "public/articles/uyghur-ai-glossary/index.json",
+    "content/articles/sample-article.json",
+    "public/articles/images/sample-article-art.webp",
     "public/articles/index.json",
     "lib/news.ts",
   ]);
   assert.deepEqual(urls, [
     "https://www.idirak.com/articles",
+    "https://www.idirak.com/articles/sample-article",
     "https://www.idirak.com/articles/uyghur-ai-glossary",
     "https://www.idirak.com/news",
     "https://www.idirak.com/news/2026-10-27-openai-gpt-6-1-terra",

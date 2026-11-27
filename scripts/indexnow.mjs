@@ -20,8 +20,8 @@ const HOST = "www.idirak.com";
 const ORIGIN = `https://${HOST}`;
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 
-function readKey() {
-  const fromEnv = process.env.INDEXNOW_KEY?.trim();
+export function readKey({ allowEnv = true } = {}) {
+  const fromEnv = allowEnv ? process.env.INDEXNOW_KEY?.trim() : undefined;
   if (fromEnv) return fromEnv;
 
   const publicDir = path.join(ROOT, "public");
@@ -59,8 +59,8 @@ function normalizeUrl(raw) {
 export function urlsFromChangedFiles(files) {
   const urls = new Set();
   for (const file of files) {
-    const news = file.match(/^content\/news\/(.+)\.md$/);
-    if (news && news[1] !== "README") {
+    const news = file.match(/^content\/news\/(\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)\.md$/);
+    if (news) {
       urls.add(`${ORIGIN}/news/${news[1]}`);
       urls.add(`${ORIGIN}/news`);
       continue;
@@ -68,6 +68,13 @@ export function urlsFromChangedFiles(files) {
     const articleJson = file.match(/^public\/articles\/([^/]+)\/index\.json$/);
     if (articleJson) {
       urls.add(`${ORIGIN}/articles/${articleJson[1]}`);
+      urls.add(`${ORIGIN}/articles`);
+      continue;
+    }
+    const articleBody = file.match(/^content\/articles\/([a-z0-9-]+)\.json$/);
+    const articleImage = file.match(/^public\/articles\/images\/([a-z0-9-]+)-art\.(?:webp|png|jpe?g)$/i);
+    if (articleBody || articleImage) {
+      urls.add(`${ORIGIN}/articles/${(articleBody || articleImage)[1]}`);
       urls.add(`${ORIGIN}/articles`);
       continue;
     }
@@ -81,7 +88,7 @@ export function urlsFromChangedFiles(files) {
 function changedFilesBetween(fromRef, toRef) {
   const out = execFileSync(
     "git",
-    ["diff", "--name-only", "--diff-filter=ACMR", fromRef, toRef],
+    ["diff", "--name-only", "--no-renames", "--diff-filter=ACDMRT", fromRef, toRef],
     { cwd: ROOT, encoding: "utf8" },
   );
   return out.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
@@ -134,6 +141,7 @@ export async function submitIndexNow(urlList, { key, dryRun = false, fetchImpl =
   return {
     ok: response.ok || response.status === 202,
     status: response.status,
+    retryAfter: response.headers?.get?.("retry-after") ?? null,
     body,
     payload,
   };
