@@ -71,7 +71,7 @@ All 101 websites from the tools catalogue, including games, in catalogue source 
 | 59 | Arzu | ئارزۇ | <https://arzu.idirak.com/> |
 | 60 | Weten | ۋەتەن | <https://weten.idirak.com/> |
 | 61 | Palwan | پالۋان | <https://palwan.idirak.com/> |
-| 62 | Dunyarim | دۇنيارىم | <https://dunyarim.idirak.com/> |
+| 62 | Dunyayim | دۇنيايىم | <https://dunyayim.idirak.com/> |
 | 63 | Bazar | بازار | <https://bazar.idirak.com/> |
 | 64 | Kelgusi | كەلگۈسى | <https://kelgusi.idirak.com/> |
 | 65 | Generate | رەسىم ھاسىللىغۇچ | <https://generate.idirak.com/> |

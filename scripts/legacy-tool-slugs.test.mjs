@@ -14,6 +14,7 @@ test("tools that moved to an idirak.com subdomain keep their former directory sl
     [23, "stay-healthy"],
     [29, "hashtag-generator"],
     [33, "characters"],
+    [57, "dunyarim"],
   ]) {
     assert.match(block, new RegExp(`\\n  ${id}: \\[[^\\]]*"${slug}"`), `tool ${id} keeps /tools/${slug}`);
   }

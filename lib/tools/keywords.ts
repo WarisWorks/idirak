@@ -16,7 +16,7 @@ export const toolKeywords: Readonly<Record<number, readonly string[]>> = Object.
   54: ["ئارزۇ-ئۈمىد", "ئارزۇ ئورتاقلىشىش", "Arzu", "Uyghur wishes"],
   55: ["ۋەتەن مەدەنىيىتى", "ئۇيغۇر مەدەنىيىتى", "Weten", "Uyghur homeland culture"],
   56: ["ئۇيغۇر قەھرىمانلىرى", "تارىخىي شەخسلەر", "Palwan", "Uyghur heroes", "Uyghur historical figures"],
-  57: ["بالىلار تەربىيەسى", "بالىلار ئۈچۈن ئۇيغۇرچە", "Dunyarim", "Uyghur for children"],
+  57: ["بالىلار تەربىيەسى", "بالىلار ئۈچۈن ئۇيغۇرچە", "Dunyarim", "دۇنيارىم", "Uyghur for children"],
   60: ["رەسىم ھاسىللاش", "مەزمۇن ياساش", "AI رەسىم", "Uyghur content generator"],
   67: ["ئەقلىي ئۆي", "ئەقلىي ئۆي باشقۇرۇش", "Makanim", "Uyghur smart home dashboard"],
   93: ["چۈشۈش ئويۇنى", "تەڭرى تاغ ئويۇنى", "مۇسابىقە ئويۇنى", "Descent game", "Tianshan game"],

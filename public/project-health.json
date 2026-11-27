@@ -3,17 +3,6 @@
   "total": 101,
   "healthy": 101,
   "projects": {
-    "rocket": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/rocket.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "ug",
-      "shotVersion": "5cf43091ae79",
-      "shotCapturedAt": "2026-10-03",
-      "shotSourceUrl": "https://rocket.idirak.com/learn#anatomy"
-    },
     "ai": {
       "ok": true,
       "status": 200,
@@ -96,17 +85,6 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "maliye": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/maliye.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "ug",
-      "shotVersion": "cc8c829cefe8",
-      "shotCapturedAt": "2026-11-21T00:32:03.868Z",
-      "shotSourceUrl": "https://maliye.idirak.com/"
-    },
     "bulbulbagh": {
       "ok": true,
       "status": 200,
@@ -121,16 +99,12 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "haraktir": {
+    "card": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/haraktir.jpg",
+      "shot": "/shots/card.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "en",
-      "shotVersion": "2f7646d94f09",
-      "shotCapturedAt": "2026-11-21T02:06:54Z",
-      "shotSourceUrl": "https://haraktir.idirak.com/"
+      "shotUpdated": true
     },
     "chat": {
       "ok": true,
@@ -138,17 +112,6 @@
       "shot": "/shots/chat.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
-    },
-    "sheir": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/sheir.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "ug",
-      "shotVersion": "2c2d1b6016ba",
-      "shotCapturedAt": "2026-11-21T02:03:00.209Z",
-      "shotSourceUrl": "https://sheir.idirak.com/"
     },
     "chochek": {
       "ok": true,
@@ -193,10 +156,10 @@
       "shotCapturedAt": "2026-10-03",
       "shotSourceUrl": "https://doors.idirak.com/"
     },
-    "dunyarim": {
+    "dunyayim": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/dunyarim.jpg",
+      "shot": "/shots/dunyayim.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -233,19 +196,16 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "card": {
+    "haraktir": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/card.jpg",
+      "shot": "/shots/haraktir.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
-    },
-    "teswir": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/teswir.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "en",
+      "shotVersion": "2f7646d94f09",
+      "shotCapturedAt": "2026-11-21T02:06:54Z",
+      "shotSourceUrl": "https://haraktir.idirak.com/"
     },
     "hekimet": {
       "ok": true,
@@ -260,6 +220,17 @@
       "shot": "/shots/heroes.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
+    },
+    "ilimpen": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/ilimpen.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "def1c0c73419",
+      "shotCapturedAt": "2026-11-21T00:31:54.097Z",
+      "shotSourceUrl": "https://ilimpen.idirak.com/"
     },
     "imla": {
       "ok": true,
@@ -293,6 +264,17 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "kitab": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/kitab.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "a76496d14b72",
+      "shotCapturedAt": "2026-11-15T04:35:05.509Z",
+      "shotSourceUrl": "https://kitab.idirak.com/"
+    },
     "kitabhumar": {
       "ok": true,
       "status": 200,
@@ -318,12 +300,34 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "lughet": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/lughet.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "e03666fd19ef",
+      "shotCapturedAt": "2026-10-06",
+      "shotSourceUrl": "https://lughet.idirak.com/?lang=uy"
+    },
     "makanim": {
       "ok": true,
       "status": 200,
       "shot": "/shots/makanim.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
+    },
+    "maliye": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/maliye.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "cc8c829cefe8",
+      "shotCapturedAt": "2026-11-21T00:32:03.868Z",
+      "shotSourceUrl": "https://maliye.idirak.com/"
     },
     "map": {
       "ok": true,
@@ -467,6 +471,17 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "putuk": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/putuk.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "1096bfb71392",
+      "shotCapturedAt": "2026-10-15",
+      "shotSourceUrl": "https://putuk.idirak.com/"
+    },
     "qolay": {
       "ok": true,
       "status": 200,
@@ -506,6 +521,13 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "recipe": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/recipe.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
     "resimger": {
       "ok": true,
       "status": 200,
@@ -531,16 +553,23 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "ilimpen": {
+    "rocket": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/ilimpen.jpg",
+      "shot": "/shots/rocket.jpg",
       "captureStatus": "ok",
       "shotUpdated": true,
       "shotLanguage": "ug",
-      "shotVersion": "def1c0c73419",
-      "shotCapturedAt": "2026-11-21T00:31:54.097Z",
-      "shotSourceUrl": "https://ilimpen.idirak.com/"
+      "shotVersion": "5cf43091ae79",
+      "shotCapturedAt": "2026-10-03",
+      "shotSourceUrl": "https://rocket.idirak.com/learn#anatomy"
+    },
+    "saghlam": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/saghlam.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
     },
     "search": {
       "ok": true,
@@ -570,12 +599,34 @@
       "shotUpdated": true,
       "shot": "/shots/seyah-purkush.jpg"
     },
+    "sheir": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/sheir.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "2c2d1b6016ba",
+      "shotCapturedAt": "2026-11-21T02:03:00.209Z",
+      "shotSourceUrl": "https://sheir.idirak.com/"
+    },
     "sizma": {
       "ok": true,
       "status": 200,
       "shot": "/shots/sizma.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
+    },
+    "sozluk": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/sozluk.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "en",
+      "shotVersion": "8881d750465c",
+      "shotCapturedAt": "2026-10-06T13:08:58.644Z",
+      "shotSourceUrl": "https://sozluk.idirak.com/"
     },
     "speed": {
       "ok": true,
@@ -584,12 +635,16 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "saghlam": {
+    "subtitle": {
       "ok": true,
       "status": 200,
-      "shot": "/shots/saghlam.jpg",
+      "shot": "/shots/subtitle.jpg",
       "captureStatus": "ok",
-      "shotUpdated": true
+      "shotUpdated": true,
+      "shotLanguage": "en",
+      "shotVersion": "24bc4619f252",
+      "shotCapturedAt": "2026-11-21",
+      "shotSourceUrl": "https://subtitle.idirak.com/"
     },
     "tap": {
       "ok": true,
@@ -620,6 +675,17 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "teklimakan": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/teklimakan.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "a1d98904f52d",
+      "shotCapturedAt": "2026-10-24",
+      "shotSourceUrl": "https://teklimakan.idirak.com/"
+    },
     "terjime": {
       "ok": true,
       "status": 200,
@@ -630,6 +696,13 @@
       "shotVersion": "73b1f3aedaae",
       "shotCapturedAt": "2026-10-03",
       "shotSourceUrl": "https://terjime.idirak.com/"
+    },
+    "teswir": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/teswir.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
     },
     "tilim": {
       "ok": true,
@@ -663,13 +736,6 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
-    "recipe": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/recipe.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
-    },
     "voice": {
       "ok": true,
       "status": 200,
@@ -680,6 +746,13 @@
       "shotVersion": "59b77f000759",
       "shotCapturedAt": "2026-10-03",
       "shotSourceUrl": "https://voice.idirak.com/ug"
+    },
+    "waqit": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/waqit.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
     },
     "welspit": {
       "ok": true,
@@ -699,20 +772,6 @@
       "ok": true,
       "status": 200,
       "shot": "/shots/widget.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
-    },
-    "zenjirsoz": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/zenjirsoz.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true
-    },
-    "waqit": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/waqit.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -742,10 +801,28 @@
       "captureStatus": "ok",
       "shotUpdated": true
     },
+    "yezam": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/yezam.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true,
+      "shotLanguage": "ug",
+      "shotVersion": "c1de159f6166",
+      "shotCapturedAt": "2026-11-21T02:25:12.730Z",
+      "shotSourceUrl": "https://yezam.idirak.com/?lang=ug"
+    },
     "zaman": {
       "ok": true,
       "status": 200,
       "shot": "/shots/zaman.jpg",
+      "captureStatus": "ok",
+      "shotUpdated": true
+    },
+    "zenjirsoz": {
+      "ok": true,
+      "status": 200,
+      "shot": "/shots/zenjirsoz.jpg",
       "captureStatus": "ok",
       "shotUpdated": true
     },
@@ -762,83 +839,6 @@
       "captureStatus": "ok",
       "shotUpdated": true,
       "shot": "/shots/ziyaret.jpg"
-    },
-    "sozluk": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/sozluk.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "en",
-      "shotVersion": "8881d750465c",
-      "shotCapturedAt": "2026-10-06T13:08:58.644Z",
-      "shotSourceUrl": "https://sozluk.idirak.com/"
-    },
-    "lughet": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/lughet.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "ug",
-      "shotVersion": "e03666fd19ef",
-      "shotCapturedAt": "2026-10-06",
-      "shotSourceUrl": "https://lughet.idirak.com/?lang=uy"
-    },
-    "putuk": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/putuk.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "ug",
-      "shotVersion": "1096bfb71392",
-      "shotCapturedAt": "2026-10-15",
-      "shotSourceUrl": "https://putuk.idirak.com/"
-    },
-    "teklimakan": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/teklimakan.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "ug",
-      "shotVersion": "a1d98904f52d",
-      "shotCapturedAt": "2026-10-24",
-      "shotSourceUrl": "https://teklimakan.idirak.com/"
-    },
-    "kitab": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/kitab.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "ug",
-      "shotVersion": "a76496d14b72",
-      "shotCapturedAt": "2026-11-15T04:35:05.509Z",
-      "shotSourceUrl": "https://kitab.idirak.com/"
-    },
-    "yezam": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/yezam.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "ug",
-      "shotVersion": "c1de159f6166",
-      "shotCapturedAt": "2026-11-21T02:25:12.730Z",
-      "shotSourceUrl": "https://yezam.idirak.com/?lang=ug"
-    },
-    "subtitle": {
-      "ok": true,
-      "status": 200,
-      "shot": "/shots/subtitle.jpg",
-      "captureStatus": "ok",
-      "shotUpdated": true,
-      "shotLanguage": "en",
-      "shotVersion": "24bc4619f252",
-      "shotCapturedAt": "2026-11-21",
-      "shotSourceUrl": "https://subtitle.idirak.com/"
     }
   }
 }
