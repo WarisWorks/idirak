@@ -1,5 +1,44 @@
 [
   {
+    "id": "yann-lecun-world-models",
+    "title": {
+      "uy": "Yann LeCun — LeNet، دۇنيا مودېلى ۋە AMI Labs: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Yann LeCun — LeNet, World Models and AMI Labs: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Yann LeCun كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ پارىژدىن Toronto ۋە Bell Labs قا، قول يازمىسىنى ئوقۇيدىغان قاتلاما نېرۋا تورى (CNN) ۋە LeNet، NYU ۋە 2013-يىلى Facebook تا FAIR نى قۇرۇش، 2018-يىلدىكى Turing مۇكاپاتى، 2022-يىلدىكى JEPA، I-JEPA ۋە V-JEPA 2، 2025-يىلى Meta دىن ئايرىلىش، 2026-يىلى 1.03 مىليارد دوللار توپلىغان AMI Labs ۋە ئۇنىڭ سەككىز ئايلىق تەتقىقاتلىرى، شۇنداقلا ئۇنىڭغا قارىتىلغان تەنقىدلەر؛ دۇنيا مودېلى ۋە ئۆزلۈكىدىن نازارەتلىك ئۆگىنىشنىڭ ئاددىي چۈشەندۈرۈلۈشى بىلەن.",
+      "en": "Who Yann LeCun is and what he wants from AI — from Paris to Toronto and Bell Labs, the convolutional neural networks (LeNet) that taught computers to read handwriting, NYU and founding FAIR at Facebook in 2013, the 2018 Turing Award, JEPA (2022), I-JEPA and V-JEPA 2, leaving Meta in 2025, and AMI Labs' $1.03 billion raise and first eight months of research in 2026 — plus a plain-language explanation of world models and self-supervised learning and the critiques of his views, with ACM, Meta, AMI Labs, BBC, Reuters, TechCrunch, NTU, Rift Capital and The Decoder sources. AI Leaders series, part 11."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-11-28",
+    "image": "/articles/images/yann-lecun-world-models-art.webp",
+    "keywords": [
+      "Yann LeCun",
+      "يان لېكۇن",
+      "world model",
+      "دۇنيا مودېلى",
+      "JEPA",
+      "V-JEPA 2",
+      "self-supervised learning",
+      "ئۆزلۈكىدىن نازارەتلىك ئۆگىنىش",
+      "convolutional neural network",
+      "CNN",
+      "قاتلاما نېرۋا تورى",
+      "LeNet",
+      "AMI Labs",
+      "Meta FAIR",
+      "Turing Award",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-11-28"
+  },
+  {
     "id": "geoffrey-hinton-deep-learning",
     "title": {
       "uy": "Geoffrey Hinton — نېرۋا تورى، Nobel مۇكاپاتى ۋە ئاگاھلاندۇرۇش: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",

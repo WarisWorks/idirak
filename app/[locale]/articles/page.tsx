@@ -141,6 +141,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "yann-lecun-world-models": {
+    badgeClass: "border-teal-300/25 bg-teal-300/10 text-teal-100",
+    iconClass: "from-teal-400 to-amber-300",
+    lineClass: "from-teal-400 via-sky-300 to-amber-300",
+    chipClass: "border-teal-300/20 bg-teal-300/10 text-teal-100",
+    glow: "linear-gradient(135deg, rgba(45, 212, 191, 0.18), transparent 50%)",
+  },
   "geoffrey-hinton-deep-learning": {
     badgeClass: "border-amber-300/25 bg-amber-300/10 text-amber-100",
     iconClass: "from-amber-400 to-cyan-300",

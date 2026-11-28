@@ -49,7 +49,7 @@ test("llms.txt articles section matches the generator", () => {
   assert.equal(articles.spliceLlmsArticles(llms, index), llms);
   const { index: next } = articles.upsertIndex(indexText, sample);
   const updated = articles.spliceLlmsArticles(llms, next);
-  assert.match(updated, /## Articles \(64\)\n\n- \[Test\]\(https:\/\/www\.idirak\.com\/articles\/admin-test-article\): Description\n/);
+  assert.match(updated, /## Articles \(65\)\n\n- \[Test\]\(https:\/\/www\.idirak\.com\/articles\/admin-test-article\): Description\n/);
   // Everything outside the section is untouched.
   const outside = (text) => text.replace(/## Articles \(\d+\)[\s\S]*?(?=\n## )/, "");
   assert.equal(outside(updated), outside(llms));

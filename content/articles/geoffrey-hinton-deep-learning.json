@@ -375,6 +375,11 @@
     },
     {
       "type": "link",
+      "text": "Yann LeCun — LeNet، دۇنيا مودېلى ۋە AMI Labs: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "href": "/articles/yann-lecun-world-models"
+    },
+    {
+      "type": "link",
       "text": "Liang Wenfeng ۋە DeepSeek — R1 زىلزىلىسى، ئوچۇق ئېغىرلىق ۋە IPO: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
       "href": "/articles/liang-wenfeng-deepseek"
     },
