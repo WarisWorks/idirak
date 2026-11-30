@@ -9,14 +9,16 @@ export const INDEXNOW_HOST = "www.idirak.com";
 export const SITE_ORIGIN = `https://${INDEXNOW_HOST}`;
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 
-export function readIndexNowKey(publicDir = path.join(process.cwd(), "public")): string | null {
+export function readIndexNowKey(): string | null {
   const fromEnv = process.env.INDEXNOW_KEY?.trim();
   if (fromEnv) return fromEnv;
   try {
-    for (const name of fs.readdirSync(publicDir)) {
+    // Paths stay statically scoped to public/ so the server bundle traces only
+    // that folder instead of the whole project.
+    for (const name of fs.readdirSync(path.join(process.cwd(), "public"))) {
       if (!/^[a-f0-9]{32}\.txt$/i.test(name)) continue;
       const key = name.slice(0, -4);
-      if (fs.readFileSync(path.join(publicDir, name), "utf8").trim() === key) return key;
+      if (fs.readFileSync(path.join(process.cwd(), "public", name), "utf8").trim() === key) return key;
     }
   } catch {
     // no public folder in this bundle
