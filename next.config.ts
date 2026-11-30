@@ -313,6 +313,15 @@ const nextConfig: NextConfig = {
   // Headers for caching static assets
   async headers() {
     return [
+      // Baseline security headers for every response. Framing is left open
+      // on purpose: the network embed may be loaded inside other sites.
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
       // The word-of-the-day widget (public/embed/word.js) runs on other
       // sites: it and the Uyghur font it draws with must be loadable from them.
       {
