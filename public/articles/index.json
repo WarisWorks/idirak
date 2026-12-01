@@ -1,5 +1,45 @@
 [
   {
+    "id": "ilya-sutskever-safe-superintelligence",
+    "title": {
+      "uy": "Ilya Sutskever — AlexNet، ChatGPT ۋە SSI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Ilya Sutskever — AlexNet, ChatGPT and SSI: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Ilya Sutskever كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ Gorky ۋە يېرۇسالېمدىن Toronto غا، Geoffrey Hinton نىڭ ئوقۇغۇچىسى بولۇپ 2012-يىلى AlexNet نى يارىتىش، Google دىكى sequence-to-sequence، 2015-يىلى OpenAI نى بىرلىكتە قۇرۇش ۋە GPT، ChatGPT ۋە o1 غا ئېلىپ بارغان تەتقىقاتلار، 2023-يىلدىكى Superalignment ۋە Sam Altman نىڭ قوغلىنىشى، 2024-يىلى Safe Superintelligence (SSI) نى قۇرۇش، 2026-يىلدىكى NAS مۇكاپاتى، سوت گۇۋاھلىقى ۋە NVIDIA ھەمكارلىقى، شۇنداقلا ئۇنىڭغا قارىتىلغان تەنقىدلەر؛ كېڭەيتىش، ئالدىن تەربىيەلەش ۋە ئومۇملاشتۇرۇشنىڭ ئاددىي چۈشەندۈرۈلۈشى بىلەن.",
+      "en": "Who Ilya Sutskever is and what he wants from AI — from Gorky and Jerusalem to Toronto, co-creating AlexNet in 2012 as Geoffrey Hinton's student, sequence-to-sequence learning at Google, co-founding OpenAI in 2015 and leading the research behind GPT, ChatGPT and o1, Superalignment and Sam Altman's 2023 ouster, founding Safe Superintelligence (SSI) in 2024, and his 2026 NAS award, trial testimony and NVIDIA partnership — plus a plain-language explanation of scaling, pre-training and generalization and the critiques of his approach, with University of Toronto, CHM, NeurIPS, OpenAI, SSI, NVIDIA, NAS, TechCrunch, The Verge, CNBC, WIRED, BBC and Dwarkesh Podcast sources. AI Leaders series, part 12."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-01",
+    "image": "/articles/images/ilya-sutskever-safe-superintelligence-art.webp",
+    "keywords": [
+      "Ilya Sutskever",
+      "ئىليا سۇتسكېۋېر",
+      "Safe Superintelligence",
+      "SSI",
+      "superintelligence",
+      "ئادەمدىن ئەقىللىق سۈنئىي ئىدراك",
+      "AlexNet",
+      "sequence-to-sequence",
+      "OpenAI",
+      "Superalignment",
+      "scaling",
+      "كېڭەيتىش",
+      "pre-training",
+      "ئالدىن تەربىيەلەش",
+      "generalization",
+      "ئومۇملاشتۇرۇش",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-01"
+  },
+  {
     "id": "yann-lecun-world-models",
     "title": {
       "uy": "Yann LeCun — LeNet، دۇنيا مودېلى ۋە AMI Labs: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",

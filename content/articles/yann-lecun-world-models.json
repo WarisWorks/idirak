@@ -397,6 +397,11 @@
     },
     {
       "type": "link",
+      "text": "Ilya Sutskever — AlexNet، ChatGPT ۋە SSI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "href": "/articles/ilya-sutskever-safe-superintelligence"
+    },
+    {
+      "type": "link",
       "text": "Geoffrey Hinton — نېرۋا تورى، Nobel مۇكاپاتى ۋە ئاگاھلاندۇرۇش: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
       "href": "/articles/geoffrey-hinton-deep-learning"
     },

@@ -286,7 +286,7 @@ test("article: all published articles round-trip through complete save operation
   for (const { id } of index) repo.files.set(`content/articles/${id}.json`, read(`content/articles/${id}.json`));
   const before = new Map(repo.files);
   for (const { id } of index) await ops.saveArticle(repo, { ...await ops.readArticle(repo, id, false), mode: "publish" });
-  assert.equal(index.length, 64);
+  assert.equal(index.length, 65);
   assert.deepEqual(repo.files, before);
 });
 
