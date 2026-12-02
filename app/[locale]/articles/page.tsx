@@ -141,6 +141,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "ai-cyberattacks-defense": {
+    badgeClass: "border-cyan-300/25 bg-cyan-300/10 text-cyan-100",
+    iconClass: "from-cyan-400 to-orange-400",
+    lineClass: "from-cyan-400 via-sky-300 to-orange-400",
+    chipClass: "border-cyan-300/20 bg-cyan-300/10 text-cyan-100",
+    glow: "linear-gradient(135deg, rgba(34, 211, 238, 0.18), transparent 50%)",
+  },
   "ilya-sutskever-safe-superintelligence": {
     badgeClass: "border-violet-300/25 bg-violet-300/10 text-violet-100",
     iconClass: "from-violet-400 to-amber-300",

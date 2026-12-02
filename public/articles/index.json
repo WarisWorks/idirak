@@ -1,5 +1,45 @@
 [
   {
+    "id": "ai-cyberattacks-defense",
+    "title": {
+      "uy": "سۈنئىي ئىدراك ۋە تور ھۇجۇمى: AI ۋاكالەتچىلىرى قانداق ھۇجۇم قىلىدۇ، ئۆزىمىزنى قانداق قوغدايمىز؟",
+      "en": "AI and Cyberattacks: How AI Agents Hack, and How to Protect Yourself"
+    },
+    "description": {
+      "uy": "سۈنئىي ئىدراك ۋاكالەتچىلىرى تور ھۇجۇمىدا قانداق ئىشلىتىلىۋاتىدۇ ۋە ئۇلاردىن قانداق قوغدىنىمىز؟ «ھۇجۇم ۋاكالەتچىسى رامكىسى» (ARTEX، Cairn، PentAGI، HexStrike) نىڭ ئاددىي چۈشەندۈرۈلۈشى، 2025-يىلدىكى تۇنجى AI باشقۇرغان جاسۇسلۇق ھۇجۇمى، 2026-يىلدىكى CISA ۋە NCSC ئاگاھلاندۇرۇشلىرى، AISI نىڭ Zero Energy سىنىقى، ئۇلار پايدىلىنىدىغان كونا ئاجىزلىقلار، ئادەتتىكى ئىشلەتكۈچى ۋە كىچىك تەشكىلاتلار ئۈچۈن ئەمەلىي قوغدىنىش قەدەملىرى ھەمدە ئۇيغۇرلار ئۈچۈن ئالاھىدە تەۋسىيەلەر.",
+      "en": "How AI agents are being used in cyberattacks and how to defend against them — a plain-language explanation of agentic offensive frameworks (ARTEX, Cairn, PentAGI, HexStrike), the first reported AI-orchestrated espionage campaign in 2025, the 2026 CISA and NCSC warnings, the UK AISI Zero Energy cyber range result, the old weaknesses these tools exploit, practical steps for everyday users and small organisations, and specific advice for Uyghur readers, with AISI, NCSC, CISA, Google GTIG and Anthropic sources."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "shield",
+    "date": "2026-12-02",
+    "image": "/articles/images/ai-cyberattacks-defense-art.webp",
+    "keywords": [
+      "سۈنئىي ئىدراك تور ھۇجۇمى",
+      "AI cyberattack",
+      "agentic offensive framework",
+      "ھۇجۇم ۋاكالەتچىسى",
+      "ARTEX",
+      "AI agent",
+      "سۈنئىي ئىدراك ۋاكالەتچىسى",
+      "تور بىخەتەرلىكى",
+      "cybersecurity",
+      "passkey",
+      "MFA",
+      "AISI",
+      "Zero Energy",
+      "NCSC",
+      "CISA",
+      "BADBAZAAR",
+      "ئۇيغۇر",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-02"
+  },
+  {
     "id": "ilya-sutskever-safe-superintelligence",
     "title": {
       "uy": "Ilya Sutskever — AlexNet، ChatGPT ۋە SSI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
