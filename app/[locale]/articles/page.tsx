@@ -141,6 +141,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "mustafa-suleyman-microsoft-ai": {
+    badgeClass: "border-indigo-300/25 bg-indigo-300/10 text-indigo-100",
+    iconClass: "from-indigo-400 to-amber-300",
+    lineClass: "from-indigo-400 via-violet-300 to-amber-300",
+    chipClass: "border-indigo-300/20 bg-indigo-300/10 text-indigo-100",
+    glow: "linear-gradient(135deg, rgba(129, 140, 248, 0.18), transparent 50%)",
+  },
   "ai-cyberattacks-defense": {
     badgeClass: "border-cyan-300/25 bg-cyan-300/10 text-cyan-100",
     iconClass: "from-cyan-400 to-orange-400",

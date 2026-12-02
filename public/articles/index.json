@@ -1,5 +1,43 @@
 [
   {
+    "id": "mustafa-suleyman-microsoft-ai",
+    "title": {
+      "uy": "Mustafa Suleyman — DeepMind، Inflection ۋە Microsoft AI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Mustafa Suleyman — DeepMind, Inflection and Microsoft AI: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Mustafa Suleyman كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ لوندوندىكى تاكسى شوپۇرىنىڭ ئوغلى، Oxford تىن ئوقۇش تاشلاش ۋە Muslim Youth Helpline، 2010-يىلى DeepMind نى بىرلىكتە قۇرۇش ۋە 2019-يىلدىكى شىكايەتلەر، Inflection AI ۋە Pi، «The Coming Wave» كىتابى، 2024-يىلدىن بۇيان Microsoft AI، MAI مودېللىرى ۋە MAI Base 2، «ئىنسانپەرۋەر دەرىجىدىن تاشقىرى سۈنئىي ئىدراك» ۋە «ئاڭلىقتەك كۆرۈنىدىغان سۈنئىي ئىدراك» نىڭ ئاددىي چۈشەندۈرۈلۈشى، شۇنداقلا ئۇنىڭغا قارىتىلغان تەنقىدلەر.",
+      "en": "Who Mustafa Suleyman is and what he wants from AI — a London taxi driver's son who left Oxford at 19 and helped start the Muslim Youth Helpline, co-founded DeepMind in 2010, left after 2019 complaints, co-founded Inflection AI and Pi, wrote The Coming Wave, and since 2024 runs Microsoft AI, its MAI models and MAI Base 2 — plus plain-language explanations of humanist superintelligence and seemingly conscious AI and the critiques of his record and views, with Microsoft, Microsoft AI, Suleyman's blog, Axios, GeekWire and Wikipedia sources. AI Leaders series, part 13."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-02",
+    "image": "/articles/images/mustafa-suleyman-microsoft-ai-art.webp",
+    "keywords": [
+      "Mustafa Suleyman",
+      "مۇستافا سۇلەيمان",
+      "Microsoft AI",
+      "MAI",
+      "DeepMind",
+      "Inflection AI",
+      "Pi",
+      "The Coming Wave",
+      "Humanist Superintelligence",
+      "ئىنسانپەرۋەر دەرىجىدىن تاشقىرى سۈنئىي ئىدراك",
+      "Seemingly Conscious AI",
+      "دەرىجىدىن تاشقىرى سۈنئىي ئىدراك",
+      "superintelligence",
+      "Copilot",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-02"
+  },
+  {
     "id": "ai-cyberattacks-defense",
     "title": {
       "uy": "سۈنئىي ئىدراك ۋە تور ھۇجۇمى: AI ۋاكالەتچىلىرى قانداق ھۇجۇم قىلىدۇ، ئۆزىمىزنى قانداق قوغدايمىز؟",
