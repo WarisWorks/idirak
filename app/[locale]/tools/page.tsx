@@ -12,7 +12,7 @@ import {
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
 import { projectRegistry } from "@/lib/project-registry";
-import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
+import { TWITTER_SITE, IDIRAK_PUBLISHER, DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
 import styles from "./toolsHero.module.css";
 import catalogue from "./catalogue.module.css";
 
@@ -49,6 +49,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    site: TWITTER_SITE,
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
@@ -158,6 +159,7 @@ export default async function ToolsIndexPage({
       "@type": "WebSite",
       name: "Idirak",
       url: DEFAULT_HOMEPAGE_URL,
+      publisher: IDIRAK_PUBLISHER,
     },
     mainEntity: {
       "@type": "ItemList",

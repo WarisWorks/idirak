@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import articleIndex from "@/public/articles/index.json";
-import { absoluteUrl } from "@/lib/seo";
+import { TWITTER_SITE, absoluteUrl } from "@/lib/seo";
 
 const articleCount = articleIndex.length;
 
@@ -47,20 +47,6 @@ export const metadata: Metadata = {
     "بۇلۇت ھىسابلاش",
     "تېخنىكا ماقالە",
   ],
-  alternates: {
-    canonical: absoluteUrl("/articles"),
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
   openGraph: {
     title: "ماقالىلەر | Articles - Idirak",
     description,
@@ -83,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ماقالىلەر | Articles - Idirak",
     description,
-    site: "@uyghurai",
+    site: TWITTER_SITE,
     creator: "@uyghurai",
     images: [
       {
