@@ -9,7 +9,7 @@ import {
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
 import { projectRegistry } from "@/lib/project-registry";
-import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
+import { TWITTER_SITE, IDIRAK_PUBLISHER, DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
 
 const TITLE = "Browse Idirak Tools by Category | ئىدراك قوراللىرى";
 const DESCRIPTION_UY = `ئىدراكتىكى ${projectRegistry.length} قورال ${categoryRegistry.length} تۈرگە ئايرىلغان — AI، تىل، مائارىپ، لايىھە، ئويۇن ۋە باشقىلار. ھەممىسى ئۇيغۇر تىلى جامائىتى ئۈچۈن ھەقسىز.`;
@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    site: TWITTER_SITE,
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
@@ -66,6 +67,7 @@ export default async function CategoryIndexPage({
       "@type": "WebSite",
       name: "Idirak",
       url: DEFAULT_HOMEPAGE_URL,
+      publisher: IDIRAK_PUBLISHER,
     },
     mainEntity: {
       "@type": "ItemList",

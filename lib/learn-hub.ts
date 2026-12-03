@@ -3,6 +3,7 @@ import { projectRegistry, type ProjectRecord } from "./project-registry";
 import { LEARN_HUB_PATHS, pagePathFor } from "./i18n/routes";
 import { LEARNING_STAGES } from "./learning-path";
 import {
+  TWITTER_SITE,
   DEFAULT_HOMEPAGE_URL,
   ORGANIZATION_ID,
   WEBSITE_ID,
@@ -242,6 +243,7 @@ export function learnMetadata(language: LearnLanguage): Metadata {
       images: [image],
     },
     twitter: {
+      site: TWITTER_SITE,
       card: "summary_large_image",
       title: `${title} | Idirak`,
       description,

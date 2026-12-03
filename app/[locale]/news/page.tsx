@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import {
+  IDIRAK_PUBLISHER,
+  breadcrumbJsonLd,
   DEFAULT_HOMEPAGE_URL,
   absoluteUrl,
   pageSocialMetadata,
@@ -39,7 +41,7 @@ export default function NewsIndexPage() {
     alternateName: "ئۇچۇر تېخنىكىسى خەۋەرلىرى",
     url: absoluteUrl(NEWS_PATH),
     inLanguage: "ug",
-    isPartOf: { "@type": "WebSite", name: "Idirak", url: DEFAULT_HOMEPAGE_URL },
+    isPartOf: { "@type": "WebSite", name: "Idirak", url: DEFAULT_HOMEPAGE_URL, publisher: IDIRAK_PUBLISHER },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: posts.length,
@@ -52,11 +54,20 @@ export default function NewsIndexPage() {
     },
   };
 
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", item: DEFAULT_HOMEPAGE_URL },
+    { name: "IT News", item: absoluteUrl(NEWS_PATH) },
+  ]);
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }}
       />
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
         <Header />

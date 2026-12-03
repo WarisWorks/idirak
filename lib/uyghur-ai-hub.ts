@@ -4,6 +4,7 @@ import { projectRegistry, type ProjectRecord } from "./project-registry";
 import { getCategory } from "./categories";
 import { UYGHUR_AI_HUB_PATHS, pagePathFor } from "./i18n/routes";
 import {
+  TWITTER_SITE,
   DEFAULT_HOMEPAGE_URL,
   ORGANIZATION_ID,
   WEBSITE_ID,
@@ -294,6 +295,7 @@ export function hubMetadata(language: HubLanguage): Metadata {
       images: [image],
     },
     twitter: {
+      site: TWITTER_SITE,
       card: "summary_large_image",
       title: `${title} | Idirak`,
       description,

@@ -7,6 +7,26 @@ export const CANONICAL_SITE_ORIGIN = "https://www.idirak.com";
 export const SITE_HOST = CANONICAL_SITE_ORIGIN.replace("https://", "");
 export const SITE_URL = CANONICAL_SITE_ORIGIN;
 export const SITE_WWW_URL = SITE_URL;
+export const TWITTER_SITE = "@UyghurAI";
+export const IDIRAK_PUBLISHER = {
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  sameAs: ["https://www.wikidata.org/wiki/Q142307546"],
+};
+
+export function breadcrumbJsonLd(items: readonly { name: string; item: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      ...item,
+    })),
+  };
+}
+
 export const DEFAULT_LOCALE = "ug";
 export const DEFAULT_HOMEPAGE_URL = `${SITE_URL}/${DEFAULT_LOCALE}`;
 export const ORGANIZATION_ID = `${DEFAULT_HOMEPAGE_URL}#organization`;
@@ -88,7 +108,7 @@ export function pageSocialMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      site: "@uyghurai",
+      site: TWITTER_SITE,
       creator: "@uyghurai",
       title,
       description,
