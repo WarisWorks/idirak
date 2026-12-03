@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LocalizedHomePage from "@/components/home/LocalizedHomePage";
 import {
+  TWITTER_SITE,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -36,15 +37,26 @@ export async function generateMetadata({
   const title =
     locale === "en"
       ? "Idirak | Uyghur AI Platform"
-      : "ئىدراك | ئۇيغۇرچە سۈنئىي ئىدراك سۇپىسى";
+      : "Uyghur AI Platform | ئىدراك | ئۇيغۇرچە سۈنئىي ئىدراك سۇپىسى | Idirak";
   const description =
     locale === "en"
       ? SITE_DESCRIPTION
-      : "ئىدراك — ئۇيغۇر تىلى ئۈچۈن AI پاراڭ، تەرجىمە، ئاۋاز تونۇش، OCR، مائارىپ ۋە باشقا ھەقسىز سۈنئىي ئىدراك قوراللىرى سۇپىسى.";
+      : "Free Uyghur AI tools. ئىدراك — ئۇيغۇر تىلى ئۈچۈن AI پاراڭ، تەرجىمە، ئاۋاز تونۇش، OCR، مائارىپ ۋە باشقا ھەقسىز سۈنئىي ئىدراك قوراللىرى سۇپىسى.";
 
   return {
     title: { absolute: title },
     description,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     alternates: {
       canonical: url,
       languages: {
@@ -71,6 +83,7 @@ export async function generateMetadata({
       ],
     },
     twitter: {
+      site: TWITTER_SITE,
       card: "summary_large_image",
       title,
       description,

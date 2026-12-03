@@ -7,6 +7,7 @@ import Image from "next/image";
 import articleIndex from "@/public/articles/index.json";
 import { useLanguage } from "@/lib/i18n/context";
 import {
+  IDIRAK_PUBLISHER,
   DEFAULT_HOMEPAGE_URL,
   SITE_URL,
   absoluteUrl,
@@ -72,6 +73,7 @@ const articlesCollectionJsonLd = {
     "@type": "WebSite",
     name: "Idirak",
     url: DEFAULT_HOMEPAGE_URL,
+    publisher: IDIRAK_PUBLISHER,
   },
   mainEntity: {
     "@type": "ItemList",

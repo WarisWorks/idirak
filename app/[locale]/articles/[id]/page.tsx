@@ -5,6 +5,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import articleIndex from "@/public/articles/index.json";
 import {
+  TWITTER_SITE,
+  IDIRAK_PUBLISHER,
   absoluteUrl,
   faqPageJsonLd,
   serializeJsonLd,
@@ -125,7 +127,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      site: "@uyghurai",
+      site: TWITTER_SITE,
       creator: "@uyghurai",
       title: socialTitle,
       description,
@@ -197,6 +199,7 @@ export default async function ArticlePage({ params }: Props) {
       "@type": "WebSite",
       name: "Idirak",
       url: DEFAULT_HOMEPAGE_URL,
+      publisher: IDIRAK_PUBLISHER,
     },
   };
 

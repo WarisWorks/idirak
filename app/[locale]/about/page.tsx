@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AboutPageView from "@/components/about/AboutPageView";
 import {
+  TWITTER_SITE,
   DEFAULT_HOMEPAGE_URL,
   ORGANIZATION_ID,
   SITE_NAME,
@@ -50,6 +51,7 @@ export async function generateMetadata({
       ],
     },
     twitter: {
+      site: TWITTER_SITE,
       card: "summary_large_image",
       title,
       description,

@@ -6,6 +6,7 @@ import {
   CATEGORY_BASE_PATH,
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
+import { articlePublishedDate } from "@/lib/articles/metadata";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 import { LEARN_HUB_PATHS, UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 import { NEWS_PATH, getNewsPosts } from "@/lib/news";
@@ -13,10 +14,12 @@ import { glossaryWords, wordPath } from "@/lib/glossary-words";
 
 interface ArticleSitemapData {
   id: string;
+  date: string;
   updatedAt?: string;
 }
 
 const articles = articleIndex as ArticleSitemapData[];
+const newsPosts = getNewsPosts();
 
 function siteUrl(path: `/${string}`) {
   return path === "/" ? CANONICAL_SITE_ORIGIN : `${CANONICAL_SITE_ORIGIN}${path}`;
@@ -152,6 +155,7 @@ const mainPages: MetadataRoute.Sitemap = [
   },
   {
     url: siteUrl(NEWS_PATH),
+    lastModified: newsPosts[0]?.date,
     changeFrequency: "daily",
     priority: 0.8,
   },
@@ -177,14 +181,13 @@ const categoryPages: MetadataRoute.Sitemap = categoryRegistry.map(
 
 const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
   url: siteUrl(`/articles/${article.id}`),
-  // Only use dates recorded during an actual editorial review.
-  lastModified: article.updatedAt,
+  lastModified: article.updatedAt ?? articlePublishedDate(article.date),
   changeFrequency: "monthly",
   priority: 0.7,
 }));
 
 // One entry per file in content/news; adding a post adds its URL here.
-const newsPages: MetadataRoute.Sitemap = getNewsPosts().map((post) => ({
+const newsPages: MetadataRoute.Sitemap = newsPosts.map((post) => ({
   url: siteUrl(`${NEWS_PATH}/${post.slug}`),
   lastModified: post.date,
   changeFrequency: "monthly",
@@ -210,7 +213,10 @@ const wordPages: MetadataRoute.Sitemap = glossaryWords.map((word) => ({
   priority: 0.5,
 }));
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  const buildDate = new Date().toISOString().slice(0, 10);
   return [
     ...mainPages,
     ...categoryPages,
@@ -218,5 +224,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...newsPages,
     ...projectDirectoryPages,
     ...wordPages,
-  ];
+  ].map((entry) => ({ ...entry, lastModified: entry.lastModified ?? buildDate }));
 }
