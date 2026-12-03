@@ -21,6 +21,7 @@ import { tools } from "@/lib/constants";
 import { getNewsPosts } from "@/lib/news";
 import { glossaryWords, tokyoDay } from "@/lib/glossary-words";
 import {
+  IDIRAK_PUBLISHER,
   AUTHOR_NAME,
   AUTHOR_URL,
   DEFAULT_HOMEPAGE_URL,
@@ -49,7 +50,7 @@ const organizationJsonLd = {
   alternateName: [SITE_UYGHUR_NAME, "Uyghur AI", "Uyghur AI Platform"],
   description: SITE_DESCRIPTION,
   disambiguatingDescription: SITE_DISAMBIGUATION,
-  url: DEFAULT_HOMEPAGE_URL,
+  url: IDIRAK_PUBLISHER.url,
   mainEntityOfPage: DEFAULT_HOMEPAGE_URL,
   identifier: [SITE_DOMAIN, SITE_WWW_URL],
   logo: {
@@ -83,6 +84,7 @@ const websiteJsonLd = {
   inLanguage: ["ug", "en"],
   publisher: {
     "@id": ORGANIZATION_ID,
+    ...IDIRAK_PUBLISHER,
   },
 };
 

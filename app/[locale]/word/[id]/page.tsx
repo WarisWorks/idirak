@@ -15,7 +15,7 @@ import {
 } from "@/lib/glossary-words";
 import { toolIdsForWord } from "@/lib/glossary-tools";
 import { toCyrillic, toLatin } from "@/lib/uyghur-script";
-import { DEFAULT_HOMEPAGE_URL, absoluteUrl, faqPageJsonLd, serializeJsonLd } from "@/lib/seo";
+import { TWITTER_SITE, DEFAULT_HOMEPAGE_URL, absoluteUrl, faqPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ id: string; locale?: string }>;
@@ -68,6 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "ug_CN",
     },
     twitter: {
+      site: TWITTER_SITE,
       card: "summary_large_image",
       title: `${title} | Idirak`,
       description,

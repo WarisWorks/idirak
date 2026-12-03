@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import {
+  TWITTER_SITE,
   AUTHOR_NAME,
   AUTHOR_URL,
   DEFAULT_HOMEPAGE_URL,
@@ -80,7 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      site: "@uyghurai",
+      site: TWITTER_SITE,
       creator: "@uyghurai",
       title: socialTitle,
       description,

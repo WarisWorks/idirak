@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import projects from "@/lib/projects-hub-data.json";
-import { absoluteUrl, languagePairAlternates, serializeJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, localizedHomeUrl, absoluteUrl, languagePairAlternates, serializeJsonLd } from "@/lib/seo";
 
 const categories = [
   { key: "learning", uy: "ئۆگىنىش", en: "Learning" },
@@ -37,8 +37,13 @@ export default async function ProjectsPage({ params }: Props) {
       item: { "@type": "WebSite", url: project.url, name: isEnglish ? project.name.en : project.name.uy },
     })),
   };
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", item: localizedHomeUrl(isEnglish ? "en" : "ug") },
+    { name: "Idirak Projects", item: jsonLd.url },
+  ]);
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} />
     <Header />
     <main className="container pb-24 pt-32 sm:pt-36">
       <h1 className="mb-4 text-3xl font-bold text-n-1 sm:text-5xl">{isEnglish ? "Idirak projects" : "بارلىق تۈرلەرنى كۆرۈش"}</h1>
