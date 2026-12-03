@@ -15,7 +15,7 @@ import {
 } from "@/lib/categories";
 import { metaDescription } from "@/lib/meta-text";
 import { ogCardVersion } from "@/lib/og-card-version";
-import { DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
+import { TWITTER_SITE, IDIRAK_PUBLISHER, DEFAULT_HOMEPAGE_URL, absoluteUrl, serializeJsonLd } from "@/lib/seo";
 import { UYGHUR_AI_HUB_PATHS } from "@/lib/i18n/routes";
 
 interface Props {
@@ -89,6 +89,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [image],
     },
     twitter: {
+      site: TWITTER_SITE,
       card: "summary_large_image",
       title: socialTitle,
       description,
@@ -119,6 +120,7 @@ export default async function CategoryPage({ params }: Props) {
       "@type": "WebSite",
       name: "Idirak",
       url: DEFAULT_HOMEPAGE_URL,
+      publisher: IDIRAK_PUBLISHER,
     },
     mainEntity: {
       "@type": "ItemList",

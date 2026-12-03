@@ -8,6 +8,7 @@ import OffscreenMotion from "@/components/ui/OffscreenMotion";
 import GlobalSearch from "@/components/ui/GlobalSearch";
 import localFont from "next/font/local";
 import {
+  TWITTER_SITE,
   AUTHOR_NAME,
   AUTHOR_URL,
   SITE_DESCRIPTION,
@@ -63,17 +64,6 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
   openGraph: {
     type: "website",
     locale: "ug_CN",
@@ -92,7 +82,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@uyghurai",
+    site: TWITTER_SITE,
     creator: "@uyghurai",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

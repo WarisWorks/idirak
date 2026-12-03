@@ -8,6 +8,8 @@ import { CATEGORY_BASE_PATH, TOOLS_INDEX_PATH, getCategoryLabel } from "@/lib/ca
 import { projectRegistry } from "@/lib/project-registry";
 import { getProjectShot } from "@/lib/project-health";
 import {
+  TWITTER_SITE,
+  IDIRAK_PUBLISHER,
   DEFAULT_HOMEPAGE_URL,
   absoluteUrl,
   languagePairAlternates,
@@ -109,7 +111,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      site: "@uyghurai",
+      site: TWITTER_SITE,
       creator: "@uyghurai",
       title: socialTitle,
       description,
@@ -191,6 +193,7 @@ export default async function ToolPage({ params }: Props) {
       "@type": "WebSite",
       name: "Idirak",
       url: DEFAULT_HOMEPAGE_URL,
+      publisher: IDIRAK_PUBLISHER,
     },
     author: {
       "@type": "Organization",

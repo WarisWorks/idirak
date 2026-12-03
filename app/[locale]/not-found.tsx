@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import NotFoundView from "@/components/ui/NotFoundView";
 
 export const metadata: Metadata = {
-  title: "تېپىلمىدى — Page not found",
+  title: "Page not found — تېپىلمىدى",
 };
 
 export default function NotFound() {
