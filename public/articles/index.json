@@ -1,5 +1,44 @@
 [
   {
+    "id": "andrej-karpathy-ai-education",
+    "title": {
+      "uy": "Andrej Karpathy — Tesla، vibe coding ۋە AI مائارىپى: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Andrej Karpathy — Tesla, Vibe Coding and AI Education: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Andrej Karpathy كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ براتىسلاۋادىن تورونتوغا كۆچكەن ياش ۋە رۇبىك كۇبى ئوقۇتقۇچىسى، Fei-Fei Li نىڭ دوكتور ئوقۇغۇچىسى ۋە Stanford نىڭ تۇنجى چوڭقۇر ئۆگىنىش دەرسى CS231n، OpenAI نىڭ قۇرغۇچى ئەزاسى، Tesla Autopilot نىڭ كۆرۈش سىستېمىسى، Eureka Labs، vibe coding، nanochat ۋە autoresearch، 2026-يىلى Anthropic قا قوشۇلۇشى، «Software 3.0» ۋە AI ئىقتىدارىنى بىلىشتىكى پەرقنىڭ ئاددىي چۈشەندۈرۈلۈشى، شۇنداقلا ئۇنىڭغا قارىتىلغان تەنقىدلەر.",
+      "en": "Who Andrej Karpathy is and what he wants from AI — the Bratislava-born Rubik's Cube YouTuber who moved to Toronto at 15, studied under Fei-Fei Li and built Stanford's first deep learning course CS231n, co-founded OpenAI, led Tesla Autopilot vision, founded Eureka Labs, coined vibe coding, built nanochat and autoresearch and joined Anthropic's pretraining team in 2026 — plus plain-language explanations of Software 1.0/2.0/3.0 and his four tiers of AI awareness and the critiques, with Karpathy, Eureka Labs, CNBC, Dwarkesh, Latent Space, GitHub, The Decoder, Mint and Wikipedia sources. AI Leaders series, part 14."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-04",
+    "image": "/articles/images/andrej-karpathy-ai-education-art.webp",
+    "keywords": [
+      "Andrej Karpathy",
+      "ئاندرېي كارپاتى",
+      "vibe coding",
+      "Software 2.0",
+      "Software 3.0",
+      "Eureka Labs",
+      "LLM101n",
+      "nanochat",
+      "autoresearch",
+      "CS231n",
+      "Tesla Autopilot",
+      "OpenAI",
+      "Anthropic",
+      "Zero to Hero",
+      "AI مائارىپى",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-04"
+  },
+  {
     "id": "mustafa-suleyman-microsoft-ai",
     "title": {
       "uy": "Mustafa Suleyman — DeepMind، Inflection ۋە Microsoft AI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",

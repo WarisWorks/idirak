@@ -143,6 +143,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "andrej-karpathy-ai-education": {
+    badgeClass: "border-teal-300/25 bg-teal-300/10 text-teal-100",
+    iconClass: "from-teal-400 to-amber-300",
+    lineClass: "from-teal-400 via-sky-300 to-amber-300",
+    chipClass: "border-teal-300/20 bg-teal-300/10 text-teal-100",
+    glow: "linear-gradient(135deg, rgba(45, 212, 191, 0.18), transparent 50%)",
+  },
   "mustafa-suleyman-microsoft-ai": {
     badgeClass: "border-indigo-300/25 bg-indigo-300/10 text-indigo-100",
     iconClass: "from-indigo-400 to-amber-300",
