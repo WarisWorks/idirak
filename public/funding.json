@@ -1,12 +1,12 @@
 {
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "entity": {
     "type": "individual",
     "role": "owner",
     "name": "Waris Ruzi",
     "email": "waris@idirak.com",
     "phone": "",
-    "description": "Independent developer based in Japan, building Idirak: free, open-source tools and resources that preserve the Uyghur language and culture. Idirak digitizes Uyghur books and documents, develops Uyghur OCR and AI technology for a low-resource language, and creates free educational content for children and families. The project is non-commercial and has no income.",
+    "description": "I am an independent software engineer and UX/UI designer based in Japan, and the founder and maintainer of Idirak, a digital ecosystem dedicated to preserving and advancing the Uyghur language through open-source technology. My work focuses on developing accessible language-learning platforms, digital dictionaries, speech technologies, OCR, AI-assisted language tools, digital libraries and educational software for an underrepresented, low-resource language. Idirak aims to reduce digital inequality by making Uyghur language technologies and educational resources freely accessible to learners, families, educators, researchers and developers worldwide. The initiative operates without commercial revenue. Its long-term sustainability depends on independent development, community support, grants, and funding for software maintenance, cloud infrastructure, computing resources and language technology development.",
     "webpageUrl": { "url": "https://www.idirak.com" }
   },
   "projects": [
@@ -33,6 +33,51 @@
       },
       "licenses": ["spdx:MIT"],
       "tags": ["ocr", "uyghur", "arabic-script", "machine-learning", "nlp", "low-resource-languages", "dataset"]
+    },
+    {
+      "guid": "uyghur-text",
+      "name": "Uyghur Text",
+      "description": "A dependency-free JavaScript SDK and browser-local workbench for Uyghur Unicode text engineering. It inspects, segments, validates and normalizes Uyghur text, detects scripts, shows invisible joining and bidi controls, and generates reusable right-to-left test fixtures for developers.",
+      "webpageUrl": {
+        "url": "https://github.com/UyghurCommunity/uyghur-text",
+        "wellKnown": "https://github.com/UyghurCommunity/uyghur-text/blob/main/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/UyghurCommunity/uyghur-text",
+        "wellKnown": "https://github.com/UyghurCommunity/uyghur-text/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["uyghur", "unicode", "nlp", "text-processing", "rtl", "sdk", "low-resource-languages"]
+    },
+    {
+      "guid": "lughet",
+      "name": "Lughet",
+      "description": "An open Uyghur lexicon with a dependency-free JavaScript SDK and a read-only HTTP API. It provides word search by Uyghur, Latin or English, autocomplete, entry lookup and a word of the day, with an OpenAPI description and a downloadable dataset released into the public domain.",
+      "webpageUrl": {
+        "url": "https://github.com/UyghurCommunity/lughet-api",
+        "wellKnown": "https://github.com/UyghurCommunity/lughet-api/blob/main/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/UyghurCommunity/lughet-api",
+        "wellKnown": "https://github.com/UyghurCommunity/lughet-api/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT", "spdx:CC0-1.0"],
+      "tags": ["uyghur", "dictionary", "lexicon", "api", "sdk", "open-data", "low-resource-languages"]
+    },
+    {
+      "guid": "uyghur-keyboard",
+      "name": "Uyghur Keyboard",
+      "description": "An accessible, dependency-free virtual keyboard and Web Component for typing Uyghur in any web page, with optional phonetic key mapping and right-to-left support. It runs entirely in the browser and sends no text to a server.",
+      "webpageUrl": {
+        "url": "https://github.com/UyghurCommunity/uyghur-keyboard",
+        "wellKnown": "https://github.com/UyghurCommunity/uyghur-keyboard/blob/main/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/UyghurCommunity/uyghur-keyboard",
+        "wellKnown": "https://github.com/UyghurCommunity/uyghur-keyboard/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["uyghur", "keyboard", "input-method", "accessibility", "web-components", "rtl", "low-resource-languages"]
     }
   ],
   "funding": {
@@ -41,13 +86,11 @@
       { "guid": "github-sponsors", "type": "payment-provider", "address": "https://github.com/sponsors/WarisWorks", "description": "Monthly or one-time donations through GitHub Sponsors." }
     ],
     "plans": [
-      { "guid": "ocr-ai", "status": "active", "name": "Uyghur OCR and AI development", "description": "Build and train the open-source Uyghur OCR engine, create an open ground-truth dataset, and develop AI tools for Uyghur text, including compute costs for training.", "amount": 15000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
-      { "guid": "digitization", "status": "active", "name": "Book digitization and open library", "description": "Scan and convert Uyghur books and PDF documents into searchable text and publish them in a free, open online library.", "amount": 12000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
-      { "guid": "kids-education", "status": "active", "name": "Free educational content for children", "description": "Create free Uyghur e-books, audio stories and learning materials for children and families.", "amount": 8000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
-      { "guid": "infrastructure", "status": "active", "name": "Technical infrastructure", "description": "Hosting, database and storage costs for Idirak: Supabase, Cloudflare, Vercel, file storage for scanned books, and backups.", "amount": 5000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] }
-    ],
-    "history": [
-      { "year": 2026, "income": 3300, "expenses": 0, "taxes": 0, "currency": "USD", "description": "Grant from the Uyghur Projects Foundation." }
+      { "guid": "maintenance", "status": "active", "name": "Open-source software development and maintenance", "description": "Maintain and improve the Idirak platform and its open-source Uyghur libraries: bug fixes, security updates, dependency upgrades, accessibility, tests and releases.", "amount": 8000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
+      { "guid": "ocr-ai", "status": "active", "name": "Uyghur OCR and AI technology", "description": "Develop the open-source Uyghur OCR engine and AI tools for Uyghur text, including an open ground-truth dataset and compute costs for training and evaluation.", "amount": 6000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
+      { "guid": "infrastructure", "status": "active", "name": "Cloud hosting, databases and storage", "description": "Hosting, database, storage and API costs for Idirak and its public services: Vercel, Cloudflare, Supabase, AI APIs and backups.", "amount": 5000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
+      { "guid": "digital-library", "status": "active", "name": "Digital library and data processing", "description": "Convert Uyghur books and documents into searchable text, and curate open lexicon and text datasets that other projects can reuse.", "amount": 4000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
+      { "guid": "education", "status": "active", "name": "Educational software and resources", "description": "Build and maintain free Uyghur learning software and materials for children and families.", "amount": 2000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] }
     ]
   }
 }
