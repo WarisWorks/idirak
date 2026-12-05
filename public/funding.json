@@ -7,14 +7,14 @@
     "email": "waris@idirak.com",
     "phone": "",
     "description": "I am an independent software engineer and UX/UI designer based in Japan, and the founder and maintainer of Idirak, a digital ecosystem dedicated to preserving and advancing the Uyghur language through open-source technology. My work focuses on developing accessible language-learning platforms, digital dictionaries, speech technologies, OCR, AI-assisted language tools, digital libraries and educational software for an underrepresented, low-resource language. Idirak aims to reduce digital inequality by making Uyghur language technologies and educational resources freely accessible to learners, families, educators, researchers and developers worldwide. The initiative operates without commercial revenue. Its long-term sustainability depends on independent development, community support, grants, and funding for software maintenance, cloud infrastructure, computing resources and language technology development.",
-    "webpageUrl": { "url": "https://www.idirak.com" }
+    "webpageUrl": { "url": "https://www.idirak.com", "wellKnown": "https://www.idirak.com/.well-known/funding-manifest-urls" }
   },
   "projects": [
     {
       "guid": "idirak",
       "name": "Idirak",
       "description": "Idirak is a free, open platform for the Uyghur language. It digitizes Uyghur books and PDF documents into searchable text, publishes them in an open digital library, and provides free learning resources for children and families. Uyghur is a low-resource language with very few digital tools, and its printed heritage is at risk of being lost. Idirak runs on Supabase, Cloudflare and Vercel.",
-      "webpageUrl": { "url": "https://www.idirak.com" },
+      "webpageUrl": { "url": "https://www.idirak.com", "wellKnown": "https://www.idirak.com/.well-known/funding-manifest-urls" },
       "repositoryUrl": {
         "url": "https://github.com/WarisWorks/idirak",
         "wellKnown": "https://github.com/WarisWorks/idirak/blob/main/.well-known/funding-manifest-urls"
@@ -26,7 +26,7 @@
       "guid": "uyghur-ocr",
       "name": "Uyghur OCR",
       "description": "Open-source OCR engine and training dataset for printed Uyghur in Arabic script. It turns scanned Uyghur books and PDFs into accurate, searchable Unicode text, and its models and data are shared openly so other researchers and communities can reuse them.",
-      "webpageUrl": { "url": "https://www.idirak.com" },
+      "webpageUrl": { "url": "https://www.idirak.com", "wellKnown": "https://www.idirak.com/.well-known/funding-manifest-urls" },
       "repositoryUrl": {
         "url": "https://github.com/WarisWorks/uyghur-ocr",
         "wellKnown": "https://github.com/WarisWorks/uyghur-ocr/blob/main/.well-known/funding-manifest-urls"
