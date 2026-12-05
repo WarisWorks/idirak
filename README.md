@@ -77,3 +77,11 @@ npm run check:seo-pages -- http://localhost:3001
 See `SEO-OPTIMIZATION.md` for the implementation and post-deployment checks.
 
 The Vercel schedule is configured in `vercel.json`. `CRON_SECRET` must be set in the Production environment before deployment so Vercel can authenticate its requests.
+
+## License and brand
+
+The source code is released under the [MIT License](LICENSE).
+
+The Idirak name, logo, icons and other brand assets are **not** covered by that licence. See [`TRADEMARK.md`](TRADEMARK.md): forks and other deployments are welcome, but they must use their own name and branding and must not present themselves as the official Idirak.
+
+Secrets (API keys, session secrets, the cron token) are never committed. They live in the hosting provider's environment variables; `.env.example` lists the names only.
