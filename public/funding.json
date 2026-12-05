@@ -78,6 +78,21 @@
       },
       "licenses": ["spdx:MIT"],
       "tags": ["uyghur", "keyboard", "input-method", "accessibility", "web-components", "rtl", "low-resource-languages"]
+    },
+    {
+      "guid": "uyghur-spell",
+      "name": "Uyghur Spell",
+      "description": "A dependency-free JavaScript spell checker for Uyghur in Arabic script. It recognises inflected words through Uyghur morphology and vowel harmony, ranks corrections with a model of easily confused letters, and reports issues with exact offsets without rewriting text. It ships with an optional 60,000-word frequency list built from Uyghur Wikipedia.",
+      "webpageUrl": {
+        "url": "https://github.com/UyghurCommunity/uyghur-spell",
+        "wellKnown": "https://github.com/UyghurCommunity/uyghur-spell/blob/main/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/UyghurCommunity/uyghur-spell",
+        "wellKnown": "https://github.com/UyghurCommunity/uyghur-spell/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT", "spdx:CC-BY-SA-4.0"],
+      "tags": ["uyghur", "spellcheck", "nlp", "morphology", "arabic-script", "low-resource-languages"]
     }
   ],
   "funding": {
