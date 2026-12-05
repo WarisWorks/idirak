@@ -1,0 +1,53 @@
+{
+  "version": "v1.0.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Waris Ruzi",
+    "email": "waris@idirak.com",
+    "phone": "",
+    "description": "Independent developer based in Japan, building Idirak: free, open-source tools and resources that preserve the Uyghur language and culture. Idirak digitizes Uyghur books and documents, develops Uyghur OCR and AI technology for a low-resource language, and creates free educational content for children and families. The project is non-commercial and has no income.",
+    "webpageUrl": { "url": "https://www.idirak.com" }
+  },
+  "projects": [
+    {
+      "guid": "idirak",
+      "name": "Idirak",
+      "description": "Idirak is a free, open platform for the Uyghur language. It digitizes Uyghur books and PDF documents into searchable text, publishes them in an open digital library, and provides free learning resources for children and families. Uyghur is a low-resource language with very few digital tools, and its printed heritage is at risk of being lost. Idirak runs on Supabase, Cloudflare and Vercel.",
+      "webpageUrl": { "url": "https://www.idirak.com" },
+      "repositoryUrl": {
+        "url": "https://github.com/WarisWorks/idirak",
+        "wellKnown": "https://github.com/WarisWorks/idirak/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["uyghur", "language-preservation", "digital-library", "education", "cultural-heritage", "low-resource-languages", "open-data"]
+    },
+    {
+      "guid": "uyghur-ocr",
+      "name": "Uyghur OCR",
+      "description": "Open-source OCR engine and training dataset for printed Uyghur in Arabic script. It turns scanned Uyghur books and PDFs into accurate, searchable Unicode text, and its models and data are shared openly so other researchers and communities can reuse them.",
+      "webpageUrl": { "url": "https://www.idirak.com" },
+      "repositoryUrl": {
+        "url": "https://github.com/WarisWorks/uyghur-ocr",
+        "wellKnown": "https://github.com/WarisWorks/uyghur-ocr/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["ocr", "uyghur", "arabic-script", "machine-learning", "nlp", "low-resource-languages", "dataset"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      { "guid": "bank-japan", "type": "bank", "address": "Bank transfer to a bank account in Japan. Details are shared by email on request.", "description": "Preferred channel for grants." },
+      { "guid": "github-sponsors", "type": "payment-provider", "address": "https://github.com/sponsors/WarisWorks", "description": "Monthly or one-time donations through GitHub Sponsors." }
+    ],
+    "plans": [
+      { "guid": "ocr-ai", "status": "active", "name": "Uyghur OCR and AI development", "description": "Build and train the open-source Uyghur OCR engine, create an open ground-truth dataset, and develop AI tools for Uyghur text, including compute costs for training.", "amount": 15000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
+      { "guid": "digitization", "status": "active", "name": "Book digitization and open library", "description": "Scan and convert Uyghur books and PDF documents into searchable text and publish them in a free, open online library.", "amount": 12000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
+      { "guid": "kids-education", "status": "active", "name": "Free educational content for children", "description": "Create free Uyghur e-books, audio stories and learning materials for children and families.", "amount": 8000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] },
+      { "guid": "infrastructure", "status": "active", "name": "Technical infrastructure", "description": "Hosting, database and storage costs for Idirak: Supabase, Cloudflare, Vercel, file storage for scanned books, and backups.", "amount": 5000, "currency": "USD", "frequency": "yearly", "channels": ["bank-japan", "github-sponsors"] }
+    ],
+    "history": [
+      { "year": 2026, "income": 3300, "expenses": 0, "taxes": 0, "currency": "USD", "description": "Grant from the Uyghur Projects Foundation." }
+    ]
+  }
+}
