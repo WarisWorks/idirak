@@ -322,6 +322,11 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      // FLOSS/fund ownership check for www.idirak.com (see public/funding.json).
+      {
+        source: "/.well-known/funding-manifest-urls",
+        headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
+      },
       // The word-of-the-day widget (public/embed/word.js) runs on other
       // sites: it and the Uyghur font it draws with must be loadable from them.
       {
