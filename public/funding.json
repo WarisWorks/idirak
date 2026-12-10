@@ -17,7 +17,7 @@
       "webpageUrl": { "url": "https://www.idirak.com", "wellKnown": "https://www.idirak.com/.well-known/funding-manifest-urls" },
       "repositoryUrl": {
         "url": "https://github.com/WarisWorks/idirak",
-        "wellKnown": "https://github.com/WarisWorks/idirak/blob/main/.well-known/funding-manifest-urls"
+        "wellKnown": "https://raw.githubusercontent.com/WarisWorks/idirak/main/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:MIT"],
       "tags": ["uyghur", "language-preservation", "digital-library", "education", "cultural-heritage", "low-resource-languages", "open-data"]
