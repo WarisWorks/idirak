@@ -1,5 +1,40 @@
 [
   {
+    "id": "mira-murati-thinking-machines",
+    "title": {
+      "uy": "Mira Murati ۋە Thinking Machines Lab — Tinker، Inkling ۋە «ئۆزىڭىزنىڭ مودېلى»: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Mira Murati and Thinking Machines Lab — Tinker, Inkling and Your Own Model: What Does She Want From AI?"
+    },
+    "description": {
+      "uy": "Mira Murati كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ ئالبانىيەنىڭ ۋلورە شەھىرىدە تۇغۇلۇپ Tesla، Leap Motion ۋە OpenAI دا ئىشلىگەن، 2023-يىلى ئۈچ كۈن OpenAI نىڭ ۋاقىتلىق CEO سى بولغان، 2025-يىلى Thinking Machines Lab نى قۇرغان ئايال. Tinker (ئىنچىكە تەڭشەش API سى)، 975B لىق Inkling، يان كومپيۇتېردا ئىشلەيدىغان Inkling 2 Mini، Tinker Serving، fine-tuning، open-weight مودېل ۋە looped transformer ئاددىي تىلدا چۈشەندۈرۈلىدۇ؛ خادىملارنىڭ كېتىشى، باشقۇرۇش قۇرۇلمىسى ۋە بىخەتەرلىك تەنقىدلىرىمۇ بار.",
+      "en": "Who Mira Murati is and what she wants from AI — the Albanian-born former OpenAI CTO who was interim CEO for three days in 2023 and founded Thinking Machines Lab in 2025. Plain-language explanations of Tinker (a fine-tuning API), the 975B open-weight Inkling, the laptop-sized Inkling 2 Mini, Tinker Serving, fine-tuning, open weights and looped transformers, plus critiques on departures, governance and open-weight safety, with Wikipedia, Thinking Machines Lab, TechCrunch and Business Insider sources. AI Leaders series, part 15."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-10",
+    "image": "/articles/images/mira-murati-thinking-machines-art.webp",
+    "keywords": [
+      "Mira Murati",
+      "مىرا مۇراتى",
+      "Thinking Machines Lab",
+      "Tinker",
+      "Inkling",
+      "Inkling 2 Mini",
+      "fine-tuning",
+      "open-weight",
+      "Tinker Serving",
+      "OpenAI",
+      "AI مودېلىنى ئىنچىكە تەڭشەش",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-10"
+  },
+  {
     "id": "andrej-karpathy-ai-education",
     "title": {
       "uy": "Andrej Karpathy — Tesla، vibe coding ۋە AI مائارىپى: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",

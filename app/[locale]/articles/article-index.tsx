@@ -143,6 +143,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "mira-murati-thinking-machines": {
+    badgeClass: "border-cyan-300/25 bg-cyan-300/10 text-cyan-100",
+    iconClass: "from-cyan-400 to-amber-300",
+    lineClass: "from-cyan-400 via-teal-300 to-amber-300",
+    chipClass: "border-cyan-300/20 bg-cyan-300/10 text-cyan-100",
+    glow: "linear-gradient(135deg, rgba(34, 211, 238, 0.18), transparent 50%)",
+  },
   "andrej-karpathy-ai-education": {
     badgeClass: "border-teal-300/25 bg-teal-300/10 text-teal-100",
     iconClass: "from-teal-400 to-amber-300",
