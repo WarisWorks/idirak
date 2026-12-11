@@ -51,7 +51,7 @@ export function GET() {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     "  <channel>",
-    `    <title>${escapeXml(`${SITE_NAME} — ئۇچۇر تېخنىكىسى خەۋەرلىرى`)}</title>`,
+    `    <title>${escapeXml(`${SITE_NAME} — تېخنىكا خەۋەرلىرى`)}</title>`,
     `    <link>${newsUrl}</link>`,
     `    <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />`,
     "    <description>سۈنئىي ئىدراك، پروگرامما، يېڭى مودېللار ۋە تور بىخەتەرلىكى ھەققىدىكى خەۋەرلەر ئۇيغۇرچە.</description>",

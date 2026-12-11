@@ -30,7 +30,7 @@ const navigation = {
     { title: "ئويۇنلار", url: "/tools/category/games" },
     { title: "ئائىلە ئۆگىنىشى", url: "#learn" },
     { title: "ماقالىلەر", url: "/articles" },
-    { title: "خەۋەرلەر", url: "/news" },
+    { title: "تېخنىكا خەۋەرلىرى", url: "/news" },
     { title: "ئاساسلىق تۈرلەر", url: "#integrations" },
     { title: "جەمئىيەت", url: "#community" },
     { title: "سۇپا ھەققىدە", url: "/platform" },

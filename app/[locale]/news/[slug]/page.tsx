@@ -135,7 +135,7 @@ export default async function NewsPostPage({ params }: Props) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Idirak", item: DEFAULT_HOMEPAGE_URL },
-      { "@type": "ListItem", position: 2, name: "News", item: absoluteUrl(NEWS_PATH) },
+      { "@type": "ListItem", position: 2, name: "تېخنىكا خەۋەرلىرى", item: absoluteUrl(NEWS_PATH) },
       { "@type": "ListItem", position: 3, name: post.titleEn ?? post.title, item: url },
     ],
   };
@@ -169,7 +169,7 @@ export default async function NewsPostPage({ params }: Props) {
                   <li aria-hidden>‹</li>
                   <li>
                     <Link href={NEWS_PATH} className="hover:text-color-1">
-                      خەۋەرلەر
+                      تېخنىكا خەۋەرلىرى
                     </Link>
                   </li>
                   <li aria-hidden>‹</li>
@@ -268,7 +268,7 @@ export default async function NewsPostPage({ params }: Props) {
                         href={NEWS_PATH}
                         className="mt-3 inline-flex font-uyghur text-sm text-color-1 hover:text-n-1"
                       >
-                        بارلىق خەۋەرلەر ←
+                        تېخنىكا خەۋەرلىرى ←
                       </Link>
                     </div>
                   </div>

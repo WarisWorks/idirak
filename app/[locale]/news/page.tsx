@@ -15,9 +15,9 @@ import { NEWS_FEED_PATH, NEWS_PATH, getNewsPosts, toNewsCard } from "@/lib/news"
 import { newsPostPath } from "./NewsParts";
 import NewsIndex from "./NewsIndex";
 
-const TITLE = "ئۇچۇر تېخنىكىسى خەۋەرلىرى | IT News";
+const TITLE = "تېخنىكا خەۋەرلىرى | ئۇيغۇرچە IT ۋە سۈنئىي ئىدراك خەۋەرلىرى";
 const DESCRIPTION =
-  "سۈنئىي ئىدراك، پروگرامما، يېڭى مودېللار ۋە تور بىخەتەرلىكى ھەققىدىكى ئەڭ يېڭى خەۋەرلەر ئۇيغۇرچە. Daily IT news in Uyghur.";
+  "ئىدراك تېخنىكا خەۋەرلىرى — سۈنئىي ئىدراك، پروگرامما، يېڭى مودېللار ۋە تور بىخەتەرلىكى ھەققىدىكى ئەڭ يېڭى ئۇچۇر تېخنىكىسى خەۋەرلىرى ئۇيغۇرچە.";
 
 export const metadata: Metadata = {
   // The brand is written out: the root " | Idirak" template is kept by plain titles too.
@@ -37,8 +37,8 @@ export default function NewsIndexPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Idirak IT News",
-    alternateName: "ئۇچۇر تېخنىكىسى خەۋەرلىرى",
+    name: "تېخنىكا خەۋەرلىرى",
+    alternateName: "Idirak IT News",
     url: absoluteUrl(NEWS_PATH),
     inLanguage: "ug",
     isPartOf: { "@type": "WebSite", name: "Idirak", url: DEFAULT_HOMEPAGE_URL, publisher: IDIRAK_PUBLISHER },
@@ -56,7 +56,7 @@ export default function NewsIndexPage() {
 
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", item: DEFAULT_HOMEPAGE_URL },
-    { name: "IT News", item: absoluteUrl(NEWS_PATH) },
+    { name: "تېخنىكا خەۋەرلىرى", item: absoluteUrl(NEWS_PATH) },
   ]);
 
   return (
@@ -87,7 +87,7 @@ export default function NewsIndexPage() {
                   </li>
                   <li aria-hidden>‹</li>
                   <li aria-current="page" className="text-n-2">
-                    خەۋەرلەر
+                    تېخنىكا خەۋەرلىرى
                   </li>
                 </ol>
               </nav>
@@ -98,11 +98,12 @@ export default function NewsIndexPage() {
                     ئىدراك · تېخنىكا خەۋەرلىرى
                   </p>
                   <h1 className="font-uyghur text-[2.1rem] font-semibold leading-[1.5] text-n-1 md:text-5xl">
-                    ئۇچۇر تېخنىكىسى خەۋەرلىرى
+                    تېخنىكا خەۋەرلىرى
                   </h1>
                   <p className="mt-4 max-w-2xl font-uyghur text-lg leading-[2] text-n-3">
-                    سۈنئىي ئىدراك، پروگرامما، يېڭى مودېللار ۋە تور بىخەتەرلىكى ساھەسىدىكى
-                    مۇھىم خەۋەرلەر — ھەر كۈنى ئۇيغۇرچە، ئىشەنچلىك مەنبەلەر بىلەن.
+                    ئىدراك تېخنىكا خەۋەرلىرى سۈنئىي ئىدراك، پروگرامما، يېڭى مودېللار ۋە تور
+                    بىخەتەرلىكى ساھەسىدىكى مۇھىم يېڭىلىقلارنى ھەر كۈنى ئۇيغۇرچە يەتكۈزىدۇ.
+                    ھەر بىر خەۋەر ئىشەنچلىك مەنبەلەرگە ئاساسلىنىپ يېزىلىدۇ.
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-6 font-uyghur text-sm text-n-3">

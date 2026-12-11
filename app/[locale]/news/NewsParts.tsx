@@ -178,7 +178,7 @@ export function NewsBackLink() {
       href={NEWS_PATH}
       className="inline-flex items-center gap-2 text-sm text-n-3 transition-colors hover:text-color-1 font-uyghur"
     >
-      → بارلىق خەۋەرلەر
+      → تېخنىكا خەۋەرلىرى
     </Link>
   );
 }
