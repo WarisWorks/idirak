@@ -11,7 +11,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Cloudflare 2026-يىلى 3-ئاۋغۇست «Your agent needs a computer, not a container» ناملىق ماقالىدە @cloudflare/computer ناملىق ئوچۇق كودلۇق كۇتۇپخانىنىڭ دەسلەپكى نۇسخىسى (early preview) نى ئېلان قىلدى. بۇ ماقالە شۇ مەنبەگە ئاساسلىنىپ، ئۆز ئاگېنتىڭىزنى قۇرۇشنىڭ قەدەملىرىنى ئۇيغۇرچە چۈشەندۈرىدۇ. كود مىساللىرى ئەسلى ماقالىدىن ئېلىندى. 2026-يىلى 24-ئۆكتەبىردىكى ھالىتى: npm دىكى ئەڭ يېڭى نەشرى 0.7.0 بولۇپ، Workspace، ھۆججەت سىستېمىسى، git ۋە قوراللار «Stable» دەپ بەلگىلەندى؛ container backend يەنىلا «Experimental». تۆۋەندىكى كودلار GitHub دىكى رەسمىي README ۋە examples/think غا ماسلاپ يېڭىلاندى."
+      "text": "Cloudflare 2026-يىلى 3-ئاۋغۇست «Your agent needs a computer, not a container» ناملىق ماقالىدە @cloudflare/computer ناملىق ئوچۇق كودلۇق كۇتۇپخانىنىڭ دەسلەپكى نۇسخىسى (early preview) نى ئېلان قىلدى. بۇ ماقالە شۇ مەنبەگە ئاساسلىنىپ، ئۆز ئاگېنتىڭىزنى قۇرۇشنىڭ قەدەملىرىنى ئۇيغۇرچە چۈشەندۈرىدۇ. كود مىساللىرى ئەسلى ماقالىدىن ئېلىندى. 2026-يىلى 12-دېكابىردىكى ھالىتى: npm دىكى ئەڭ يېڭى نەشرى 0.11.5. Workspace، ھۆججەت سىستېمىسى، git ۋە قوراللار «Stable»؛ container ۋە worker-shell backend لىرى يەنىلا «Experimental». 0.10.0 دىن باشلاپ createAITools دىكى backend تاللانمىلىرى exec.backends ئىچىگە يېزىلىدۇ. تۆۋەندىكى كودلار GitHub دىكى رەسمىي README ۋە examples/think غا ماسلاپ يېڭىلاندى."
     },
     {
       "type": "image",
@@ -115,7 +115,7 @@
     },
     {
       "type": "code",
-      "text": "import { createAITools } from \"@cloudflare/computer/tools/ai-sdk\";\n\nconst tools = createAITools({\n  workspace,\n  read: { maxBytes: 32 * 1024, maxLines: 800 },\n  exec: {\n    shell: { description: \"Try this first.\" },\n    container: { description: \"Full Linux userland: npm, node, test runners.\" },\n  },\n});"
+      "text": "import { createAITools } from \"@cloudflare/computer/tools/ai-sdk\";\n\nconst tools = createAITools({\n  workspace,\n  read: { maxBytes: 32 * 1024, maxLines: 800 },\n  // 0.10.0 دىن باشلاپ backend لار exec.backends ئىچىگە يېزىلىدۇ\n  exec: {\n    backends: {\n      shell: { description: \"Try this first.\" },\n      container: { description: \"Full Linux userland: npm, node, test runners.\" },\n    },\n  },\n});"
     },
     {
       "type": "paragraph",
@@ -162,7 +162,7 @@
     },
     {
       "type": "paragraph",
-      "text": "@cloudflare/computer نىڭ ئاساسىي قىسمى (Workspace، ھۆججەت سىستېمىسى، قوراللار، git) 0.7.0 دە Stable بولدى؛ container ۋە worker-shell backend لىرى Experimental، API ئۆزگىرىشى مۇمكىن. ئاگۇستتىكى early preview دىكى useThink تاللانمىسى ئەمدى ئىشلىتىلمەيدۇ. Cloudflare نىڭ نىشانى: ئاگېنت ئىشىنىڭ 10% تىن ئازىدا container ئىشلىتىلسۇن، قالغىنى isolate دا پۈتسۇن. ئىشلىتىشتىن بۇرۇن رەسمىي README ۋە examples نى كۆرۈڭ."
+      "text": "@cloudflare/computer نىڭ ئاساسىي قىسمى (Workspace، ھۆججەت سىستېمىسى، قوراللار، git) Stable؛ container ۋە worker-shell backend لىرى Experimental، API ئۆزگىرىشى مۇمكىن. 0.7.0 دىن 0.11.5 كىچە بىر نەچچە ئۆزگىرىش بولدى: 0.9.0 دە isolate JavaScript نىڭ host module ناملىرى ws:* دىن codemode:* گە ئۆزگەرتىلدى؛ 0.10.0 دە WorkerJavaScriptBackend نىڭ نامى CodemodeBackend بولدى (كونا نام قالدۇرۇلمىدى)، قوراللاردىكى exec تاللانمىسى exec: { backends: {...} } شەكلىگە كۆچتى — كونا يېزىلىش ئەمدى خاتالىق بېرىدۇ؛ 0.11.0 دە container غا بۇيرۇق ئەۋەتىشنىڭ ئۈچىنچى، Experimental ئۇسۇلى @cloudflare/computer/remote-exec قوشۇلدى. ئاگۇستتىكى early preview دىكى useThink تاللانمىسى ئەمدى ئىشلىتىلمەيدۇ. Cloudflare نىڭ نىشانى: ئاگېنت ئىشىنىڭ 10% تىن ئازىدا container ئىشلىتىلسۇن، قالغىنى isolate دا پۈتسۇن. ئىشلىتىشتىن بۇرۇن رەسمىي README، CHANGELOG ۋە examples نى كۆرۈڭ."
     },
     {
       "type": "link",
@@ -173,6 +173,11 @@
       "type": "link",
       "text": "@cloudflare/computer — GitHub (README ۋە examples)",
       "href": "https://github.com/cloudflare/computer"
+    },
+    {
+      "type": "link",
+      "text": "@cloudflare/computer — CHANGELOG (نەشر خاتىرىلىرى)",
+      "href": "https://github.com/cloudflare/computer/blob/main/packages/computer/CHANGELOG.md"
     },
     {
       "type": "link",
@@ -192,7 +197,7 @@
     },
     {
       "question": "@cloudflare/computer نېمە؟",
-      "answer": "Cloudflare 2026-يىلى ئاۋغۇستتا ئېلان قىلغان ئوچۇق كودلۇق، دەسلەپكى نۇسخىدىكى كۇتۇپخانا. ئۇ ئاگېنتقا ئورتاق ھۆججەت سىستېمىسى ۋە isolate ياكى container دا ئىجرا قىلىش ئىمكانىيىتى بېرىدۇ."
+      "answer": "Cloudflare 2026-يىلى ئاۋغۇستتا دەسلەپكى نۇسخىسىنى (early preview) ئېلان قىلغان ئوچۇق كودلۇق كۇتۇپخانا. ئۇ ئاگېنتقا ئورتاق ھۆججەت سىستېمىسى ۋە isolate ياكى container دا ئىجرا قىلىش ئىمكانىيىتى بېرىدۇ. 2026-يىلى 12-دېكابىردىكى ھالىتى: ئەڭ يېڭى نەشرى 0.11.5، ئاساسىي قىسمى Stable دەپ بەلگىلەنگەن."
     },
     {
       "question": "Isolate بىلەن container نىڭ پەرقى نېمە؟",
