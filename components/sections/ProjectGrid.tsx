@@ -3,7 +3,7 @@
 import { recordToolOpen } from "@/lib/workspace";
 
 import Image from "next/image";
-import Link from "next/link";
+import IntentLink from "@/components/ui/IntentLink";
 import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { getCategoryLabel } from "@/lib/categories";
@@ -118,14 +118,13 @@ export default function ProjectGrid({ projects, mobileLimit, withFrame }: Projec
                   />
                 </span>
               </a>
-              <Link
+              <IntentLink
                 href={pagePathFor(tool.directoryPath, language)}
-                prefetch={false}
                 className="absolute bottom-[0.2rem] end-[0.5rem] inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2.5 text-xs font-semibold text-n-3 underline-offset-4 hover:text-color-1 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-color-1"
               >
                 {content.details}
                 <span className="sr-only">: {tool.name[language]}</span>
-              </Link>
+              </IntentLink>
             </div>
           </BorderGlow>
         );

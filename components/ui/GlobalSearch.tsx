@@ -10,6 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import Link from "next/link";
+import IntentLink from "@/components/ui/IntentLink";
 import {
   BookOpen,
   Bot,
@@ -398,7 +399,7 @@ export default function GlobalSearch() {
                   const index = matchingPages.length + matchingTools.length + position;
                   const active = index === activeOption;
                   return (
-                    <Link key={article.id} href={`/articles/${article.id}`} prefetch={false}
+                    <IntentLink key={article.id} href={`/articles/${article.id}`}
                       ref={(element) => { optionRefs.current[index] = element; }}
                       id={optionId(index)} role="option" aria-selected={active} tabIndex={-1}
                       onClick={close} onPointerMove={() => setActiveIndex(index)}
@@ -408,7 +409,7 @@ export default function GlobalSearch() {
                         <strong className="block truncate font-medium text-n-1">{article.title[language]}</strong>
                         <span className="block truncate text-xs text-n-3">{article.description[language]}</span>
                       </span>
-                    </Link>
+                    </IntentLink>
                   );
                 })}
               </div>
