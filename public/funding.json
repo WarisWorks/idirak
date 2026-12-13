@@ -16,8 +16,7 @@
       "description": "Idirak is a free, open platform for the Uyghur language. It digitizes Uyghur books and PDF documents into searchable text, publishes them in an open digital library, and provides free learning resources for children and families. Uyghur is a low-resource language with very few digital tools, and its printed heritage is at risk of being lost. Idirak runs on Supabase, Cloudflare and Vercel.",
       "webpageUrl": { "url": "https://www.idirak.com", "wellKnown": "https://www.idirak.com/.well-known/funding-manifest-urls" },
       "repositoryUrl": {
-        "url": "https://github.com/WarisWorks/idirak",
-        "wellKnown": "https://github.com/WarisWorks/idirak/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/WarisWorks/idirak"
       },
       "licenses": ["spdx:MIT"],
       "tags": ["uyghur", "language-preservation", "digital-library", "education", "cultural-heritage", "low-resource-languages", "open-data"]
@@ -28,8 +27,7 @@
       "description": "Open-source OCR engine and training dataset for printed Uyghur in Arabic script. It turns scanned Uyghur books and PDFs into accurate, searchable Unicode text, and its models and data are shared openly so other researchers and communities can reuse them.",
       "webpageUrl": { "url": "https://www.idirak.com", "wellKnown": "https://www.idirak.com/.well-known/funding-manifest-urls" },
       "repositoryUrl": {
-        "url": "https://github.com/WarisWorks/uyghur-ocr",
-        "wellKnown": "https://github.com/WarisWorks/uyghur-ocr/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/WarisWorks/uyghur-ocr"
       },
       "licenses": ["spdx:MIT"],
       "tags": ["ocr", "uyghur", "arabic-script", "machine-learning", "nlp", "low-resource-languages", "dataset"]
@@ -39,12 +37,10 @@
       "name": "Uyghur Text",
       "description": "A dependency-free JavaScript SDK and browser-local workbench for Uyghur Unicode text engineering. It inspects, segments, validates and normalizes Uyghur text, detects scripts, shows invisible joining and bidi controls, and generates reusable right-to-left test fixtures for developers.",
       "webpageUrl": {
-        "url": "https://github.com/UyghurCommunity/uyghur-text",
-        "wellKnown": "https://github.com/UyghurCommunity/uyghur-text/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/UyghurCommunity/uyghur-text"
       },
       "repositoryUrl": {
-        "url": "https://github.com/UyghurCommunity/uyghur-text",
-        "wellKnown": "https://github.com/UyghurCommunity/uyghur-text/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/UyghurCommunity/uyghur-text"
       },
       "licenses": ["spdx:MIT"],
       "tags": ["uyghur", "unicode", "nlp", "text-processing", "rtl", "sdk", "low-resource-languages"]
@@ -54,12 +50,10 @@
       "name": "Lughet",
       "description": "An open Uyghur lexicon with a dependency-free JavaScript SDK and a read-only HTTP API. It provides word search by Uyghur, Latin or English, autocomplete, entry lookup and a word of the day, with an OpenAPI description and a downloadable dataset released into the public domain.",
       "webpageUrl": {
-        "url": "https://github.com/UyghurCommunity/lughet-api",
-        "wellKnown": "https://github.com/UyghurCommunity/lughet-api/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/UyghurCommunity/lughet-api"
       },
       "repositoryUrl": {
-        "url": "https://github.com/UyghurCommunity/lughet-api",
-        "wellKnown": "https://github.com/UyghurCommunity/lughet-api/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/UyghurCommunity/lughet-api"
       },
       "licenses": ["spdx:MIT", "spdx:CC0-1.0"],
       "tags": ["uyghur", "dictionary", "lexicon", "api", "sdk", "open-data", "low-resource-languages"]
@@ -69,12 +63,10 @@
       "name": "Uyghur Keyboard",
       "description": "An accessible, dependency-free virtual keyboard and Web Component for typing Uyghur in any web page, with optional phonetic key mapping and right-to-left support. It runs entirely in the browser and sends no text to a server.",
       "webpageUrl": {
-        "url": "https://github.com/UyghurCommunity/uyghur-keyboard",
-        "wellKnown": "https://github.com/UyghurCommunity/uyghur-keyboard/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/UyghurCommunity/uyghur-keyboard"
       },
       "repositoryUrl": {
-        "url": "https://github.com/UyghurCommunity/uyghur-keyboard",
-        "wellKnown": "https://github.com/UyghurCommunity/uyghur-keyboard/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/UyghurCommunity/uyghur-keyboard"
       },
       "licenses": ["spdx:MIT"],
       "tags": ["uyghur", "keyboard", "input-method", "accessibility", "web-components", "rtl", "low-resource-languages"]
@@ -84,12 +76,10 @@
       "name": "Uyghur Spell",
       "description": "A dependency-free JavaScript spell checker for Uyghur in Arabic script. It recognises inflected words through Uyghur morphology and vowel harmony, ranks corrections with a model of easily confused letters, and reports issues with exact offsets without rewriting text. It ships with an optional 60,000-word frequency list built from Uyghur Wikipedia.",
       "webpageUrl": {
-        "url": "https://github.com/UyghurCommunity/uyghur-spell",
-        "wellKnown": "https://github.com/UyghurCommunity/uyghur-spell/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/UyghurCommunity/uyghur-spell"
       },
       "repositoryUrl": {
-        "url": "https://github.com/UyghurCommunity/uyghur-spell",
-        "wellKnown": "https://github.com/UyghurCommunity/uyghur-spell/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/UyghurCommunity/uyghur-spell"
       },
       "licenses": ["spdx:MIT", "spdx:CC-BY-SA-4.0"],
       "tags": ["uyghur", "spellcheck", "nlp", "morphology", "arabic-script", "low-resource-languages"]
