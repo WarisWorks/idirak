@@ -34,7 +34,7 @@ import {
 } from "@/lib/categories";
 import { useLanguage } from "@/lib/i18n/context";
 import { featuredDirectoryOrder } from "@/lib/directory-order";
-import { searchContent } from "@/lib/search-content";
+import { searchTools } from "@/lib/tool-search";
 import ProjectGrid from "@/components/sections/ProjectGrid";
 
 const ALL_CATEGORIES = "ALL";
@@ -235,20 +235,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
         ? featuredProjects
         : projectRegistry.filter((tool) => tool.category.key === activeCategory);
     if (!query.trim()) return scope;
-    return searchContent(
-      scope,
-      query,
-      (tool) => ({
-        titles: [tool.name.uy, tool.name.en],
-        details: [
-          tool.description.uy,
-          tool.description.en,
-          tool.category.label.uy,
-          tool.category.label.en,
-        ],
-      }),
-      scope.length,
-    );
+    return searchTools(scope, query);
   }, [activeCategory, query]);
 
   const pageCount = getPageCount(filteredTools.length, pageSize);

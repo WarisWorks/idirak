@@ -1,5 +1,5 @@
 import type { Tool } from "./constants";
-import { matchesSearch } from "./search-normalize";
+import { searchTools } from "./tool-search";
 
 /** Search the complete catalogue, with category and saved filters combined. */
 export function filterWorkspaceTools(
@@ -11,23 +11,10 @@ export function filterWorkspaceTools(
   const searching = query.trim().length > 0;
   const saved = savedIds === undefined ? undefined : new Set(savedIds);
 
-  return catalog.filter((tool) => {
-    if (category !== "all" && tool.category.key !== category) return false;
-    if (saved && !saved.has(tool.id)) return false;
-    if (!searching) return true;
-
-    const searchable = [
-      tool.name.uy,
-      tool.name.en,
-      tool.description.uy,
-      tool.description.en,
-      tool.category.label.uy,
-      tool.category.label.en,
-    ].join(" ");
-
-    // Folded matching: look-alike letters and Latin-script Uyghur still find it.
-    return matchesSearch(searchable, query);
-  });
+  const scope = catalog.filter(tool =>
+    (category === "all" || tool.category.key === category) && (!saved || saved.has(tool.id)),
+  );
+  return searching ? searchTools(scope, query) : scope;
 }
 
 export function getWorkspaceCategories(

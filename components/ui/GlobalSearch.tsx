@@ -21,6 +21,7 @@ import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { tools } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";
+import { searchTools } from "@/lib/tool-search";
 import { searchContent } from "@/lib/search-content";
 import { matchesSearch } from "@/lib/search-normalize";
 import { OPEN_SEARCH_EVENT } from "@/lib/open-search";
@@ -155,10 +156,7 @@ export default function GlobalSearch() {
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const matchingTools = useMemo(() => {
     const list = normalizedQuery
-      ? searchContent(tools, normalizedQuery, (tool) => ({
-          titles: [tool.name.uy, tool.name.en],
-          details: [tool.description.uy, tool.description.en, tool.category.label.uy, tool.category.label.en],
-        }))
+      ? searchTools(tools, normalizedQuery, 10)
       : tools
           .filter((tool) => tool.isNew)
           .slice(-8)
