@@ -235,7 +235,7 @@ export default function NamazPrivacy() {
         <div className="mx-auto mt-10 max-w-2xl rounded-3xl border border-n-1/10 bg-n-1/[0.035] p-7 text-center">
           <h2 className="font-semibold text-n-1">{language === "uy" ? "بىز بىلەن ئالاقىلىشىڭ" : "Contact us"}</h2>
           <p className="mt-3 text-sm text-n-3">{language === "uy" ? "بۇ سىياسەت ھەققىدە سوئالىڭىز بولسا:" : "Questions about this privacy policy:"}</p>
-          <a href="mailto:uyghur@nate.com" className="mt-4 inline-flex font-semibold text-color-1 hover:underline">uyghur@nate.com</a>
+          <a href="mailto:support@idirak.com" className="mt-4 inline-flex font-semibold text-color-1 hover:underline">support@idirak.com</a>
         </div>
       </section>
     </div>

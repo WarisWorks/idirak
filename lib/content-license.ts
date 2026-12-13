@@ -9,5 +9,5 @@
 export const CONTENT_LICENSE_URL =
   "https://creativecommons.org/licenses/by-nc/4.0/";
 export const CONTENT_LICENSE_LABEL = "CC BY-NC 4.0";
-export const PERMISSION_EMAIL = "uyghur@nate.com";
+export const PERMISSION_EMAIL = "support@idirak.com";
 export const CONTENT_USE_ANCHOR = "content-use";
