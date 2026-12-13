@@ -10,6 +10,7 @@ import { ChangeEvent, DragEvent, useEffect, useMemo, useRef, useState } from "re
 import { useLanguage } from "@/lib/i18n/context";
 import { Tool, tools } from "@/lib/constants";
 import { FAVORITES_KEY, RECENTS_KEY, recordToolOpen, filterWorkspaceTools, getWorkspaceCategories, readWorkspaceIds, writeWorkspaceIds } from "@/lib/workspace";
+import TextToAwaz from "./TextToAwaz";
 import styles from "./WorkspaceShell.module.css";
 
 const QUICK_TOOL_IDS = [68, 27, 52, 50, 85, 31];
@@ -446,6 +447,8 @@ export default function WorkspaceShell() {
               </div>
               <div className={styles.fileSuggestions} aria-live="polite">
                 {stagedFile ? <><h3>{suggestions.length ? content.useWith : content.fileUnsupported}</h3>{suggestions.map((tool) => { const Icon = tool.icon; return <a key={tool.id} href={tool.url} target="_blank" rel="noopener noreferrer" onClick={() => rememberOpen(tool.id)}><Icon aria-hidden="true" /><span>{tool.name[language]}</span><ArrowUpRight aria-hidden="true" /></a>; })}{suggestions.length > 0 && <p>{content.fileNext}</p>}</> : <><div className={styles.fileTypes} aria-hidden="true"><FileImage /><FileText /><FileAudio /></div><h3>{content.fileTitle}</h3><p>{content.fileDescription}</p></>}
+                {stagedFile && /\.txt$/i.test(stagedFile.name) &&
+                  <TextToAwaz key={stagedFile.name + stagedFile.lastModified} file={stagedFile} uy={language === "uy"} />}
                 <p className={styles.localNote}><ShieldCheck aria-hidden="true" />{content.localOnly}</p>
               </div>
             </div>
