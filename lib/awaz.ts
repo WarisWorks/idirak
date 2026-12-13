@@ -50,3 +50,31 @@ export function downloadScript(title: string, text: string) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
+
+// A returned project can contain earlier versions, unrelated scripts and
+// editor clips. Only play takes whose recorded text matches the current page.
+export function matchingTakes(file: unknown, text: string): Blob[] {
+  if (!file || typeof file !== "object" || !("format" in file) || file.format !== "awaz-project" ||
+      !("items" in file) || !Array.isArray(file.items)) return [];
+  const takes = new Map<string, { data: string; type: string; created: number }>();
+  for (const item of file.items) {
+    if (item?.kind !== "script" || !Array.isArray(item.takes)) continue;
+    for (const take of item.takes) {
+      if (typeof take?.text !== "string" || typeof take.data !== "string" || !take.data.length ||
+        !["audio/wav", "audio/mpeg", "audio/ogg"].includes(take.type)) continue;
+      const key = take.text.trim();
+      if (!takes.has(key) || take.created > takes.get(key)!.created) takes.set(key, take);
+    }
+  }
+  const parts = awazScripts(text).map(part => takes.get(part.trim()));
+  if (parts.some(part => !part)) return [];
+  const decoded = new Map<string, Blob>();
+  return parts.map(part => {
+    const { data, type } = part!;
+    if (!decoded.has(data)) {
+      const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+      decoded.set(data, new Blob([bytes], { type }));
+    }
+    return decoded.get(data)!;
+  });
+}

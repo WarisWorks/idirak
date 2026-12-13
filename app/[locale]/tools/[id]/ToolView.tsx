@@ -1,5 +1,6 @@
 "use client";
 
+import AwazReader from "@/components/ui/AwazReader";
 import { learningLaunchUrl, ogenPracticeLinks } from "@/lib/learning-links";
 
 import { projectHeading } from "@/lib/tools/headings";
@@ -195,6 +196,7 @@ export default function ToolView({
                     <ArrowLeft className="h-4 w-4" />
                     {copy.back}
                   </Link>
+                  <AwazReader key={tool.id} source={`tool/${tool.id}`} title={tool.name.uy} text={tool.description.uy} />
                   <ShareButton
                     url={pageUrl}
                     title={tool.name[language]}

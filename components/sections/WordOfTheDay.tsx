@@ -1,5 +1,6 @@
 "use client";
 
+import AwazReader from "@/components/ui/AwazReader";
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import CardFrame from "@/components/ui/CardFrame";
@@ -83,6 +84,7 @@ export default function WordOfTheDay({
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
+            <AwazReader key={word.id} source={`word/${word.id}`} title={word.uy} text={word.uy + ". " + word.definition} />
             <Link href={wordPath(word)} prefetch={false} className="v2-primary-button px-5 py-3">
               {text.share}
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
