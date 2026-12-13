@@ -21,6 +21,8 @@ export default function TextToAwaz({ file, uy }: { file: File; uy: boolean }) {
       {uy ? "ئاۋاز تۈرىنى چۈشۈرۈش" : "Download Awaz project"}
     </button>
     {failed ? <p role="alert">{uy ? "512 KB دىن ئاشمىغان UTF-8 تېكىست ھۆججىتىنى تاللاڭ." : "Choose a non-empty UTF-8 text file up to 512 KB."}</p> :
-      <p>{uy ? "ئۇيغۇرچە تېكىستنى ئاۋازنىڭ تۈرلەر بېتىدە ئەكىرىڭ." : "Import the Uyghur script in Awaz → Projects."}</p>}
+      <a href="https://awaz.idirak.com/#projects" target="_blank" rel="noopener noreferrer" className="block text-color-1 underline">
+        {uy ? "ئۇيغۇرچە تېكىستنى ئاۋازنىڭ تۈرلەر بېتىدە ئەكىرىڭ." : "Import the Uyghur script in Awaz → Projects."}
+      </a>}
   </div>;
 }

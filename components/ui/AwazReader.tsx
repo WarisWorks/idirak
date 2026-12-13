@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { downloadScript, matchingTakes } from "@/lib/awaz";
 import { useLanguage } from "@/lib/i18n/context";
 import published from "@/content/narrations.json";
 
-const recordings: Record<string, string> = published;
+const recordings: Record<string, string[]> = published;
 
 export default function AwazReader({ title, text, source }: { title: string; text: string; source: string }) {
   const { language } = useLanguage();
@@ -15,9 +15,15 @@ export default function AwazReader({ title, text, source }: { title: string; tex
   const [clips, setClips] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
   const recording = recordings[source];
+  const loading = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const playlist = clips.length ? clips : (recording ?? []);
   useEffect(() => () => clips.forEach(url => URL.revokeObjectURL(url)), [clips]);
 
   async function load(file: File) {
+    if (loading.current) return;
+    loading.current = true;
+    setBusy(true);
     try {
       if (file.size > 40 * 1024 * 1024) throw Error();
       const parts = matchingTakes(JSON.parse(await file.text()), text);
@@ -27,6 +33,9 @@ export default function AwazReader({ title, text, source }: { title: string; tex
     } catch {
       setClips([]);
       setFailed(true);
+    } finally {
+      loading.current = false;
+      setBusy(false);
     }
   }
 
@@ -37,7 +46,8 @@ export default function AwazReader({ title, text, source }: { title: string; tex
       {recording ? (uy ? "ئاۋازدا ئاڭلاش" : "Listen with Awaz") : (uy ? "ئاۋاز تۈرى" : "Awaz project")}
     </button>
     {open && <>
-      {recording && <audio controls preload="none" className="max-w-full" src={recording} onError={() => setFailed(true)} />}
+      {playlist.map((url, index) => <audio key={index + url} aria-label={uy ? `${index + 1}-قىسىم` : `Part ${index + 1}`}
+        className="max-w-full" controls preload={clips.length ? "metadata" : "none"} src={url} onError={() => setFailed(true)} />)}
       <p>{uy ? "ئۇيغۇرچە تېكىستنى چۈشۈرۈپ، ئاۋازدا تۈر سۈپىتىدە ئەكىرىڭ. ئاۋاز ھاسىل قىلىش ئۈچۈن ستۇدىيەگە كىرىش كېرەك." :
         "Download the Uyghur script and import it in Awaz Projects. Generating a recording requires studio access."}</p>
       <div className="flex flex-wrap items-center gap-4">
@@ -49,15 +59,13 @@ export default function AwazReader({ title, text, source }: { title: string; tex
         </a>
       </div>
       <label className="block">{uy ? "ئاۋازلىق تۈر ھۆججىتىنى بۇ ئۈسكۈنىدە ئاڭلاش" : "Play a matching Awaz project with audio on this device"}
-        <input type="file" accept=".json,application/json" className="mt-2 block max-w-full text-xs"
+        <input disabled={busy} type="file" accept=".json,application/json" className="mt-2 block max-w-full text-xs"
           onChange={event => {
             const file = event.currentTarget.files?.[0];
             event.currentTarget.value = "";
             if (file) void load(file);
           }} />
       </label>
-      {clips.map((url, index) => <audio key={url} aria-label={uy ? `${index + 1}-قىسىم` : `Part ${index + 1}`}
-        className="max-w-full" controls preload="metadata" src={url} onError={() => setFailed(true)} />)}
       {failed && <p role="alert">{uy ? "ئاۋازنى قويغىلى بولمىدى. تېكىستكە ماس تولۇق ئاۋازلىق تۈر ھۆججىتىنى تاللاڭ." :
         "Audio unavailable. Select an Awaz export with a matching recording for every part."}</p>}
     </>}
