@@ -183,10 +183,10 @@ export default function PrivacyHub() {
                 feel free to reach out.
               </p>
               <a
-                href="mailto:uyghur@nate.com"
+                href="mailto:support@idirak.com"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-color-1 hover:bg-color-1/80 transition-colors text-n-8 font-semibold"
               >
-                <span>uyghur@nate.com</span>
+                <span>support@idirak.com</span>
               </a>
             </div>
           </div>

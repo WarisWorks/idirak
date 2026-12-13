@@ -85,7 +85,7 @@ const content = {
       {
         heading: "9. Contact",
         content: ["For questions about this privacy policy, contact us at:"],
-        email: "uyghur@nate.com",
+        email: "support@idirak.com",
       },
     ],
   },
@@ -146,7 +146,7 @@ const content = {
       {
         heading: "6. お問い合わせ",
         content: ["プライバシーポリシーに関するご質問は："],
-        email: "uyghur@nate.com",
+        email: "support@idirak.com",
       },
     ],
   },
@@ -207,7 +207,7 @@ const content = {
       {
         heading: "6. ئالاقىلىشىش",
         content: ["مەخپىيەتلىك سىياسىتى توغرىسىدا سوئاللىرىڭىز بولسا:"],
-        email: "uyghur@nate.com",
+        email: "support@idirak.com",
       },
     ],
   },
@@ -345,7 +345,7 @@ export default function AetherNewTabPrivacy() {
           </Link>{" "}
           ·{" "}
           <a
-            href="mailto:uyghur@nate.com"
+            href="mailto:support@idirak.com"
             className="text-violet-400 hover:underline"
           >
             Contact
