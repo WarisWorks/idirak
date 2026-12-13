@@ -26,6 +26,7 @@ import BackToTop from "@/components/ui/BackToTop";
 import { useLanguage, type Language } from "@/lib/i18n/context";
 import { projectRegistry } from "@/lib/project-registry";
 import { SOCIAL_PROFILES } from "@/lib/seo";
+import impact from "@/content/impact.json";
 import styles from "./AboutPageView.module.css";
 
 type LocalizedText = Record<Language, string>;
@@ -245,9 +246,17 @@ function SectionHeading({
   );
 }
 
-export default function AboutPageView() {
+export default function AboutPageView({ articleCount }: { articleCount: number }) {
   const { language, dir } = useLanguage();
   const content = copy[language];
+  const uy = language === "uy";
+  const lastDay = new Date(Date.parse(impact.untilExclusive) - 86400000).toISOString().slice(0, 10);
+  const figures = [
+    [uy ? "زىيارەتچى" : "Visitors", impact.visitors],
+    [uy ? "بەت كۆرۈلۈش قېتىم سانى" : "Page views", impact.pageviews],
+    [uy ? "ھازىرقى قوراللار" : "Tools listed now", projectRegistry.length],
+    [uy ? "ھازىرقى ماقالىلەر" : "Articles listed now", articleCount],
+  ] as const;
   const homePath = language === "uy" ? "/ug" : "/en";
 
   return (
@@ -354,6 +363,23 @@ export default function AboutPageView() {
                 <span>01</span><span>∞</span><span>06</span>
               </div>
             </div>
+            <details id="impact" className="my-6 border-y border-n-1/10 py-4">
+              <summary className="cursor-pointer text-lg font-semibold text-n-1">
+                {uy ? "ئىدراكنىڭ تەسىرى ۋە ئىشلىتىلىش ئەھۋالى" : "Idirak impact and usage"}
+              </summary>
+              <dl className="my-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {figures.map(([name, value]) => (
+                  <div key={name}>
+                    <dt className="text-sm text-n-3">{name}</dt>
+                    <dd className="text-2xl font-semibold text-n-1" dir="ltr">{value.toLocaleString("en-US")}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="text-sm leading-7 text-n-3">
+                {uy ? "ئاساسىي تور بېكەتنىڭ زىيارەت سانلىق مەلۇماتى" : "Main site traffic only"} · {" "}
+                <bdi dir="ltr">{impact.from} – {lastDay} UTC · {impact.source}</bdi>
+              </p>
+            </details>
             <div className={styles.projectHeader}>
               <p>{content.selectedProjects}</p>
               <Link href={`${homePath}#products`}>
