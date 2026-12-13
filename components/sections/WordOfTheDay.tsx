@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
+import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import {
@@ -57,7 +58,8 @@ export default function WordOfTheDay({
       aria-labelledby="word-title"
     >
       <div className="container">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-color-1/20 bg-color-1/[0.05] p-6 sm:p-10">
+        <div className="relative mx-auto max-w-4xl rounded-3xl border border-color-1/20 bg-color-1/[0.05] p-6 sm:p-10">
+          <CardFrame />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="v2-eyebrow">
               <Sparkles aria-hidden="true" className="h-4 w-4" />

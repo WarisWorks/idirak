@@ -404,7 +404,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
           className="mt-6 scroll-mt-28 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1"
           aria-label={`${content.results}: ${filteredTools.length}, ${content.page} ${currentPage} / ${pageCount}`}
         >
-          <ProjectGrid projects={visibleTools} mobileLimit={MOBILE_PAGE_SIZE} />
+          <ProjectGrid projects={visibleTools} mobileLimit={MOBILE_PAGE_SIZE} withFrame />
         </div>
 
         {pageCount > 1 && (

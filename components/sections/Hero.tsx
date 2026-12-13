@@ -13,6 +13,7 @@ import {
   ScanText,
   Search,
 } from "lucide-react";
+import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import { tools } from "@/lib/constants";
@@ -226,6 +227,7 @@ export default function Hero() {
             </div>
 
             <div className="v2-command-center">
+              <CardFrame />
               <div className="flex items-center justify-between border-b border-n-1/10 px-5 py-4">
                 <div className="flex items-center gap-3">
                   <span className="v2-logo-mark h-9 w-9">
@@ -268,9 +270,10 @@ export default function Hero() {
                   {personaTiles.map((item) => {
                     const Icon = item.icon;
                     return (
-                      <Link key={item.key} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="v2-capability-tile focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1">
+                      <Link key={item.key} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="v2-capability-tile relative focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1">
                         <Icon aria-hidden="true" className="h-5 w-5" />
                         <span>{item.label}</span>
+                        <CardFrame />
                       </Link>
                     );
                   })}
