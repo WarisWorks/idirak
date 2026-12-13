@@ -735,6 +735,10 @@ main > div[id] {
   .v2-header-home .v2-nav-link { font-size: .84rem; }
   .v2-header-home[dir="rtl"] .v2-nav-link { font-size: .95rem; }
 }
+/* Leave space for the controls when the long Uyghur links first appear. */
+@media (min-width: 1024px) and (max-width: 1100px), (min-width: 1536px) {
+  .v2-header-home[dir="rtl"] .v2-nav-link { padding-inline: .42rem; }
+}
 .v2-header-scrolled {
   border-color: rgb(var(--n-1) / 0.1);
   background: rgb(var(--n-8) / 0.84);
