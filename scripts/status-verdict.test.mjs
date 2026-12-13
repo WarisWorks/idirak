@@ -20,3 +20,12 @@ test("the report counts each state and lists problems first", () => {
   assert.deepEqual(report.counts, { up: 2, slow: 1, error: 1, down: 1 });
   assert.deepEqual(report.tools.map((entry) => entry.id), [2, 4, 3, 1, 5]);
 });
+
+test("only fresh failures trigger availability hints", async () => {
+  const { unavailableTools } = await loadTypeScript(new URL("../lib/status-verdict.ts", import.meta.url));
+  const now = Date.now();
+  const report = { checkedAt: new Date(now).toISOString(), tools: ["up","down","slow","error"].map((state,id)=>({ state,id })) };
+  assert.deepEqual(unavailableTools(report, now), [1,3]);
+  assert.deepEqual(unavailableTools(report, now + 16*60000), []);
+  assert.deepEqual(unavailableTools({...report, checkedAt:"invalid"}, now), []);
+});

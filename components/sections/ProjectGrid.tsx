@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolStatus } from "@/components/ui/use-tool-status";
 import { recordToolOpen } from "@/lib/workspace";
 
 import Image from "next/image";
@@ -37,9 +38,10 @@ interface ProjectGridProps {
 export default function ProjectGrid({ projects, mobileLimit, withFrame }: ProjectGridProps) {
   const { language } = useLanguage();
   const content = copy[language];
+  const { grid, unavailable } = useToolStatus();
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+    <div ref={grid} className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
       {projects.map((tool, index) => {
         const Icon = tool.icon;
         const categoryLabel = getCategoryLabel(
@@ -93,7 +95,11 @@ export default function ProjectGrid({ projects, mobileLimit, withFrame }: Projec
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </span>
                   <div className="flex flex-wrap justify-end gap-1.5">
-                    {tool.isNew && (
+                    {unavailable.includes(tool.id) ? (
+                      <span className="v2-category-badge" role="status">
+                        {language === "uy" ? "ئۇلانماسلىقى مۇمكىن" : "May be unavailable"}
+                      </span>
+                    ) : tool.isNew && (
                       <span className="v2-new-badge">
                         <Sparkles aria-hidden="true" className="h-3 w-3" />
                         {content.new}
