@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import {
   Languages,
   MousePointer2,

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";

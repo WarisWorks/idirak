@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { CheckCircle2 } from "lucide-react";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { benefits } from "@/lib/constants";

@@ -4,7 +4,7 @@ import AwazReader from "@/components/ui/AwazReader";
 import { learningLaunchUrl, ogenPracticeLinks } from "@/lib/learning-links";
 
 import { projectHeading } from "@/lib/tools/headings";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import Image from "next/image";
 import { ArrowRight, ExternalLink, ArrowLeft } from "lucide-react";
 import { Sparkles } from "@/components/ui/SpriteIcon";
