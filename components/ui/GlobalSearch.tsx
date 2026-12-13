@@ -9,7 +9,7 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import IntentLink from "@/components/ui/IntentLink";
 import {
   BookOpen,

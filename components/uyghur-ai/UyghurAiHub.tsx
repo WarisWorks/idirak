@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { pagePathFor } from "@/lib/i18n/routes";
 import { ArrowRight } from "lucide-react";
 import { ArrowUpRight } from "@/components/ui/SpriteIcon";

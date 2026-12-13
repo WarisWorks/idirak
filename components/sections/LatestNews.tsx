@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";

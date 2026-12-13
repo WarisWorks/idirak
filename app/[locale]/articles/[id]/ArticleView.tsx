@@ -3,7 +3,7 @@
 import { spokenArticle } from "@/lib/awaz";
 import AwazReader from "@/components/ui/AwazReader";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import {
   ArrowLeft, ArrowRight, BookOpen, Brain, Calendar, Cloud, Code, Cpu, Database,
   Globe, Shield, Smartphone, Wrench, Zap, type LucideIcon,

@@ -1,7 +1,7 @@
 import AwazReader from "@/components/ui/AwazReader";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ShareButton from "@/components/ui/ShareButton";

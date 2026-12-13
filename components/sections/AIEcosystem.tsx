@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Brain, Grid2x2 } from "lucide-react";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";

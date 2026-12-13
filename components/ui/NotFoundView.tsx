@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { Search } from "lucide-react";
 import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Eye, X } from "lucide-react";
 import { NEWS_CATEGORIES, type NewsCategory } from "@/lib/news-meta";

@@ -8,7 +8,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { useSearchParams } from "next/navigation";
 import {
   Command,

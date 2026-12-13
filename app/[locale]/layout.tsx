@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PrefetchProvider } from "@/components/ui/SiteLink";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
 import { SpriteDefs } from "@/components/ui/SpriteIcon";
 import SiteAnalytics from "@/components/ui/SiteAnalytics";
@@ -158,17 +159,19 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen bg-n-8 font-sans text-n-1 antialiased">
         <SpriteDefs />
-        <LanguageProvider initialLanguage={pageLanguage}>
-          {children}
-          {/*
-            Rendered once here rather than in each page's header: the search
-            carries the whole tool catalogue, and with the header as its only
-            parent Turbopack bundled it twice on some pages — once for the
-            page and once for the 404 boundary Next loads alongside it. Here
-            both inherit it from the layout.
-          */}
-          <GlobalSearch />
-        </LanguageProvider>
+        <PrefetchProvider>
+          <LanguageProvider initialLanguage={pageLanguage}>
+            {children}
+            {/*
+              Rendered once here rather than in each page's header: the search
+              carries the whole tool catalogue, and with the header as its only
+              parent Turbopack bundled it twice on some pages — once for the
+              page and once for the 404 boundary Next loads alongside it. Here
+              both inherit it from the layout.
+            */}
+            <GlobalSearch />
+          </LanguageProvider>
+        </PrefetchProvider>
         <ThemeSync />
         <OffscreenMotion />
         {/*

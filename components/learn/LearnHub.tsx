@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { pagePathFor } from "@/lib/i18n/routes";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { ArrowRight, HeartHandshake } from "lucide-react";
 import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import Header from "@/components/layout/Header";

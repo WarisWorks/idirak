@@ -11,7 +11,7 @@ import {
   serializeJsonLd,
 } from "@/lib/seo";
 import { metaDescription, metaTitle } from "@/lib/meta-text";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import {
   NEWS_CATEGORIES,
   NEWS_PATH,
