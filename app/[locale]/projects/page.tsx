@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import Link from "@/components/ui/SiteLink";
 import projects from "@/lib/projects-hub-data.json";
+import { NPM_PACKAGES_ANCHOR } from "@/lib/open-source-packages";
 import { breadcrumbJsonLd, localizedHomeUrl, absoluteUrl, languagePairAlternates, serializeJsonLd } from "@/lib/seo";
 
 const categories = [
@@ -47,7 +49,12 @@ export default async function ProjectsPage({ params }: Props) {
     <Header />
     <main className="container pb-24 pt-32 sm:pt-36">
       <h1 className="mb-4 text-3xl font-bold text-n-1 sm:text-5xl">{isEnglish ? "Idirak projects" : "بارلىق تۈرلەرنى كۆرۈش"}</h1>
-      <p className="mb-10 text-n-3" lang="en" dir="ltr">{projects.length} sites in the Idirak network</p>
+      <p className="text-n-3" lang="en" dir="ltr">{projects.length} sites in the Idirak network</p>
+      <p className="mb-10 mt-3">
+        <Link href={`/developers#${NPM_PACKAGES_ANCHOR}`} className={`font-semibold text-color-1 underline underline-offset-4 ${isEnglish ? "" : "font-uyghur"}`}>
+          {isEnglish ? "Open-source npm packages" : "ئوچۇق مەنبەلىك npm بوغچىلىرى"}
+        </Link>
+      </p>
       {categories.map((category) => {
         const entries = projects.filter((project) => project.category === category.key);
         if (!entries.length) return null;

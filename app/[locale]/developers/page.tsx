@@ -3,13 +3,15 @@ import Link from "@/components/ui/SiteLink";
 import Script from "next/script";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import InstallCommand from "@/components/ui/InstallCommand";
 import { API_LICENSE } from "@/lib/api/public-json";
 import { CONTENT_USE_ANCHOR } from "@/lib/content-license";
+import { NPM_DOWNLOAD_SNAPSHOT, NPM_PACKAGES_ANCHOR, OPEN_SOURCE_PACKAGES } from "@/lib/open-source-packages";
 import { absoluteUrl, pageSocialMetadata } from "@/lib/seo";
 
-const TITLE = "Idirak Open Data API for Developers | ئاچقۇچىلار ئۈچۈن";
+const TITLE = "Idirak Developer APIs and npm Packages | ئاچقۇچىلار ئۈچۈن";
 const DESCRIPTION =
-  "Free, keyless JSON API for the Idirak tools catalogue, the Uyghur AI glossary, the Uyghur tech word of the day, Uyghur IT news and live tool status — plus an embeddable widget.";
+  "Build with open-source Uyghur npm packages, Idirak's free Open Data API, and embeddable widgets. Get install commands, licenses, and source links.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -57,6 +59,12 @@ const WIDGET_SNIPPET = `<div data-idirak-word></div>
 
 const NETWORK_SNIPPET = `<script src="https://www.idirak.com/embed/network.js" defer></script>`;
 
+const formattedDownloads = NPM_DOWNLOAD_SNAPSHOT.downloads.toLocaleString("en-US");
+const downloadsDate = new Date(NPM_DOWNLOAD_SNAPSHOT.through).toLocaleDateString("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
 function Code({ children }: { children: string }) {
   return (
     <pre dir="ltr" tabIndex={0} className="mt-3 overflow-x-auto rounded-xl border border-n-1/10 bg-[#080b12] p-4 text-left font-mono text-xs leading-6 text-sky-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1 sm:text-[0.82rem]">
@@ -82,6 +90,11 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
             ? "ئىدراكنىڭ ئوچۇق سانلىق مەلۇماتلىرىنى ئۆز ئەپ ۋە تور بەتلىرىڭىزدە ئىشلىتىڭ. ھەممىسى ھەقسىز، ئاچقۇچ (API key) ياكى تىزىملىتىش كېرەك ئەمەس، ھەر قانداق تور بەتتىن چاقىرغىلى بولىدۇ."
             : "Use Idirak's open data in your own apps and sites. It is free, needs no API key or sign-up, and can be called from any website (CORS is open)."}
         </p>
+        <p className={`mt-4 ${prose}`}>
+          <a href={`#${NPM_PACKAGES_ANCHOR}`} className="font-semibold text-color-1 underline underline-offset-4">
+            {isUy ? "ئوچۇق مەنبەلىك npm بوغچىلىرىنى كۆرۈش" : "Browse open-source npm packages"}
+          </a>
+        </p>
 
         <section className="mt-12" aria-labelledby="endpoints">
           <h2 id="endpoints" className={heading}>{isUy ? "ئۇلىنىش نۇقتىلىرى" : "Endpoints"}</h2>
@@ -104,6 +117,41 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
           </p>
           <Code>{CURL_EXAMPLE}</Code>
           <Code>{FETCH_EXAMPLE}</Code>
+        </section>
+
+        <section className="mt-14 scroll-mt-28" aria-labelledby="npm-packages-heading" id={NPM_PACKAGES_ANCHOR}>
+          <h2 id="npm-packages-heading" className={heading}>{isUy ? "ئوچۇق مەنبەلىك npm بوغچىلىرى" : "Open-source npm packages"}</h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {OPEN_SOURCE_PACKAGES.map((pkg) => (
+              <li key={pkg.name} className="flex min-w-0 flex-col rounded-2xl border border-n-1/10 bg-n-7/40 p-4 sm:p-5">
+                <h3 className="font-mono text-sm font-semibold text-n-1 [overflow-wrap:anywhere]">
+                  <bdi lang="en" dir="ltr">{pkg.name}</bdi>
+                </h3>
+                <p className={`mb-1 mt-2 flex-1 text-sm leading-7 text-n-3 ${isUy ? "font-uyghur" : ""}`}>
+                  {isUy ? pkg.summary.ug : pkg.summary.en}
+                </p>
+                <InstallCommand command={pkg.installCommand ?? `npm install ${pkg.name}`} packageName={pkg.name} isUy={isUy} />
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                  <a href={`https://www.npmjs.com/package/${pkg.name}`} className="font-semibold text-color-1 underline underline-offset-4" aria-label={`${pkg.name} npm`}>npm</a>
+                  <a href={pkg.source} className="font-semibold text-color-1 underline underline-offset-4" aria-label={`${pkg.name} GitHub`}>GitHub</a>
+                  <bdi dir="ltr" lang="en" className="text-xs text-n-4">{pkg.license}</bdi>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className={`mt-4 text-sm leading-7 text-n-3 ${isUy ? "font-uyghur" : ""}`}>
+            <a href="https://github.com/npm/registry/blob/main/docs/download-counts.md" className="underline underline-offset-4">
+              <bdi dir="ltr">{formattedDownloads}</bdi>{" "}
+              {isUy ? "قېتىم npm دىن چۈشۈرۈلدى" : "npm downloads"}
+            </a>{" "}
+            {isUy ? (
+              <>
+                (<time dir="ltr" dateTime={NPM_DOWNLOAD_SNAPSHOT.through}>{NPM_DOWNLOAD_SNAPSHOT.through} UTC</time> غىچە)
+              </>
+            ) : (
+              <>through <time dateTime={NPM_DOWNLOAD_SNAPSHOT.through}>{downloadsDate} (UTC)</time></>
+            )}
+          </p>
         </section>
 
         <section className="mt-14" aria-labelledby="widget">
@@ -151,8 +199,8 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
           </p>
           <p className={`mt-4 ${prose}`}>
             {isUy
-              ? "لۇغەت ئىزدەش ۋە ئىملا تەكشۈرۈش قاتارلىق قوراللارنىڭ API سى ھازىرچە يوق. ئېھتىياجىڭىز بولسا، جەمئىيەت بۆلىكىدىكى جەدۋەل ئارقىلىق بىزگە يېزىڭ."
-              : "There is no API yet for tools such as dictionary lookup or spell checking. If you need one, tell us through the form in the community section."}{" "}
+              ? "يۇقىرىدىكى ئىجازەت ئىدراكنىڭ ئوچۇق سانلىق مەلۇمات API سىغا ماس كېلىدۇ. ھەر بىر npm بوغچىسىنىڭ ئىجازىتى ئۆز كود ئامبىرىدا كۆرسىتىلگەن."
+              : "The terms above apply to the Idirak Open Data API. Each npm package lists its own license in its source repository."}{" "}
             <Link href="/ug#community" className="text-color-1 underline">{isUy ? "بىزگە يېزىش" : "Write to us"}</Link>
           </p>
         </section>

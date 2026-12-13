@@ -1,6 +1,9 @@
 # Project Progress
 
 ## Current Status
+
+Developer npm catalog (2026-12-13): On local branch `codex/developer-npm-catalog` from `d8e9ee9`, added 13 published UyghurCommunity packages under `/developers#npm-packages` and linked the section from Projects. The cards use the community catalog's English and Uyghur descriptions, package licenses, npm and GitHub links, and copyable installation commands. The verified npm snapshot shows 6,746 downloads through December 12 UTC. All 336 tests, lint, typecheck, production build and its prebuild gates, and the 450-URL SEO check passed. Chrome verified desktop English and mobile Uyghur RTL, including the Projects link, all 13 cards and clipboard copying. The change is prepared locally.
+
 ASI term renamed (2026-10-27): Waris chose «دەرىجىدىن تاشقىرى سۈنئىي ئىدراك» for Superintelligence (ASI) — updated in `uyghur-ai-glossary` and `ai-encyclopedia` heading (replacing «ئىنساندىن ئۈستۈن سۈنئىي ئىدراك»).
 Glossary ASI term fixed (2026-10-27): `uyghur-ai-glossary` Superintelligence (ASI) Uyghur corrected from «ئىنساندىن ئۈستۈن ئىدراك» to «ئىنساندىن ئۈستۈن سۈنئىي ئىدراك» (aligned with `ai-encyclopedia`); explanation clarified; Attention row typo كۆپرەق→كۆپرەك; `updatedAt` 2026-10-27.
 Audit batch 1 (2026-10-24): `anthropic-claude`, `claude-sonnet-5-5`, `claude-fable-mythos-5-1`, `ai-models-2026-comparison`, `openai-gpt-6-astra`, `openai-gpt-6-1-sol` and `openai-dots` re-checked against official sources — Claude Haiku 5.5 (2026-10-07) replaces Haiku 4.5 in lineups, Sonnet 5.5 cache reads $0.10, Anthropic Series G/H funding and run-rate revenue, current Claude products/plans, adaptive thinking, GPT-6 in ChatGPT, release dates and dots availability; ئابونىت→ئابونت; English subtitles shown; `updatedAt` 2026-10-24.
