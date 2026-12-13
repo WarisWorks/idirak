@@ -1,5 +1,7 @@
 "use client";
 
+import { recordToolOpen } from "@/lib/workspace";
+
 import {
   useEffect,
   useMemo,
@@ -8,6 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import Link from "next/link";
+import IntentLink from "@/components/ui/IntentLink";
 import {
   BookOpen,
   Bot,
@@ -21,6 +24,7 @@ import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { tools } from "@/lib/constants";
 import { useLanguage } from "@/lib/i18n/context";
 import { bindFocusTrap } from "@/lib/focus-trap";
+import { searchTools } from "@/lib/tool-search";
 import { searchContent } from "@/lib/search-content";
 import { matchesSearch } from "@/lib/search-normalize";
 import { OPEN_SEARCH_EVENT } from "@/lib/open-search";
@@ -155,10 +159,7 @@ export default function GlobalSearch() {
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const matchingTools = useMemo(() => {
     const list = normalizedQuery
-      ? searchContent(tools, normalizedQuery, (tool) => ({
-          titles: [tool.name.uy, tool.name.en],
-          details: [tool.description.uy, tool.description.en, tool.category.label.uy, tool.category.label.en],
-        }))
+      ? searchTools(tools, normalizedQuery, 10)
       : tools
           .filter((tool) => tool.isNew)
           .slice(-8)
@@ -360,7 +361,7 @@ export default function GlobalSearch() {
                     href={tool.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={close}
+                    onClick={() => { recordToolOpen(tool.id); close(); }}
                     onPointerMove={() => setActiveIndex(index)}
                     className={`v2-search-result group ${active ? "v2-search-result-active" : ""}`}
                   >
@@ -398,7 +399,7 @@ export default function GlobalSearch() {
                   const index = matchingPages.length + matchingTools.length + position;
                   const active = index === activeOption;
                   return (
-                    <Link key={article.id} href={`/articles/${article.id}`} prefetch={false}
+                    <IntentLink key={article.id} href={`/articles/${article.id}`}
                       ref={(element) => { optionRefs.current[index] = element; }}
                       id={optionId(index)} role="option" aria-selected={active} tabIndex={-1}
                       onClick={close} onPointerMove={() => setActiveIndex(index)}
@@ -408,7 +409,7 @@ export default function GlobalSearch() {
                         <strong className="block truncate font-medium text-n-1">{article.title[language]}</strong>
                         <span className="block truncate text-xs text-n-3">{article.description[language]}</span>
                       </span>
-                    </Link>
+                    </IntentLink>
                   );
                 })}
               </div>

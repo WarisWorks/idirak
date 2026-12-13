@@ -9,11 +9,10 @@ import { ArrowUpRight, Star } from "@/components/ui/SpriteIcon";
 import { ChangeEvent, DragEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/context";
 import { Tool, tools } from "@/lib/constants";
-import { filterWorkspaceTools, getWorkspaceCategories, readWorkspaceIds, writeWorkspaceIds } from "@/lib/workspace";
+import { FAVORITES_KEY, recentToolsSnapshot, recordToolOpen, WORKSPACE_CHANGE, filterWorkspaceTools, getWorkspaceCategories, readWorkspaceIds, writeWorkspaceIds } from "@/lib/workspace";
+import TextToAwaz from "./TextToAwaz";
 import styles from "./WorkspaceShell.module.css";
 
-const FAVORITES_KEY = "idirak-workspace-favorites-v1";
-const RECENTS_KEY = "idirak-workspace-recents-v1";
 const QUICK_TOOL_IDS = [68, 27, 52, 50, 85, 31];
 const PAGE_SIZE = 12;
 
@@ -250,13 +249,18 @@ export default function WorkspaceShell() {
   const [activeSection, setActiveSection] = useState("#workspace-overview");
 
   useEffect(() => {
+    const restoreRecents = () => setRecents(recentToolsSnapshot());
     const restore = () => {
       setFavorites(readWorkspaceIds(FAVORITES_KEY));
-      setRecents(readWorkspaceIds(RECENTS_KEY));
+      restoreRecents();
     };
     restore();
     window.addEventListener("storage", restore);
-    return () => window.removeEventListener("storage", restore);
+    window.addEventListener(WORKSPACE_CHANGE, restoreRecents);
+    return () => {
+      window.removeEventListener("storage", restore);
+      window.removeEventListener(WORKSPACE_CHANGE, restoreRecents);
+    };
   }, []);
 
   useEffect(() => {
@@ -311,9 +315,7 @@ export default function WorkspaceShell() {
   }, [stagedFile]);
 
   const rememberOpen = (toolId: number) => {
-    const next = [toolId, ...recents.filter((id) => id !== toolId)].slice(0, 8);
-    setRecents(next);
-    writeWorkspaceIds(RECENTS_KEY, next);
+    recordToolOpen(toolId);
   };
   const toggleFavorite = (toolId: number) => {
     const removing = favorites.includes(toolId);
@@ -450,6 +452,8 @@ export default function WorkspaceShell() {
               </div>
               <div className={styles.fileSuggestions} aria-live="polite">
                 {stagedFile ? <><h3>{suggestions.length ? content.useWith : content.fileUnsupported}</h3>{suggestions.map((tool) => { const Icon = tool.icon; return <a key={tool.id} href={tool.url} target="_blank" rel="noopener noreferrer" onClick={() => rememberOpen(tool.id)}><Icon aria-hidden="true" /><span>{tool.name[language]}</span><ArrowUpRight aria-hidden="true" /></a>; })}{suggestions.length > 0 && <p>{content.fileNext}</p>}</> : <><div className={styles.fileTypes} aria-hidden="true"><FileImage /><FileText /><FileAudio /></div><h3>{content.fileTitle}</h3><p>{content.fileDescription}</p></>}
+                {stagedFile && /\.txt$/i.test(stagedFile.name) &&
+                  <TextToAwaz key={stagedFile.name + stagedFile.lastModified} file={stagedFile} uy={language === "uy"} />}
                 <p className={styles.localNote}><ShieldCheck aria-hidden="true" />{content.localOnly}</p>
               </div>
             </div>

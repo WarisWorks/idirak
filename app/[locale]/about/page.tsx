@@ -1,3 +1,4 @@
+import articles from "@/public/articles/index.json";
 import type { Metadata } from "next";
 import AboutPageView from "@/components/about/AboutPageView";
 import {
@@ -103,7 +104,7 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
-      <AboutPageView />
+      <AboutPageView articleCount={articles.length} />
     </>
   );
 }

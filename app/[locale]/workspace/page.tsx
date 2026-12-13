@@ -1,3 +1,4 @@
+import ServiceWorkerRegister from "@/components/ui/ServiceWorkerRegister";
 import type { Metadata } from "next";
 import { pageSocialMetadata } from "@/lib/seo";
 import Header from "@/components/layout/Header";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 export default function WorkspacePage() {
   return (
     <>
+      <ServiceWorkerRegister />
       <Header />
       <main>
         <WorkspaceShell />

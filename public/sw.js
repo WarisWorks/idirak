@@ -1,5 +1,6 @@
-const CACHE_NAME = 'idirak-v4';
+const CACHE_NAME = 'idirak-v5';
 const urlsToCache = [
+  '/api/offline',
   '/ug',
   '/en',
   '/assets/brainwave-symbol.svg',
@@ -22,7 +23,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
+          if (/^idirak-v\d+$/.test(cacheName) && cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
         })
@@ -72,7 +73,13 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     networkResponse.catch(async () => {
-      const cachedResponse = await caches.match(event.request);
+      const navigation = event.request.mode === 'navigate';
+      const savedPage = navigation && /^\/(?:en\/|ug\/)?workspace\/?$/.test(requestUrl.pathname);
+      const cachedResponse = await caches.match(savedPage ? '/api/offline' : event.request);
+      if (navigation && !cachedResponse) {
+        const fallback = await caches.match('/api/offline');
+        if (fallback) return fallback;
+      }
 
       if (cachedResponse) {
         return cachedResponse;

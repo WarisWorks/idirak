@@ -1,0 +1,8 @@
+{
+  "source": "Vercel Web Analytics",
+  "environment": "production",
+  "from": "2026-11-15",
+  "untilExclusive": "2026-12-13",
+  "visitors": 1226,
+  "pageviews": 1905
+}

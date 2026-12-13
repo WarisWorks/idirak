@@ -16,6 +16,7 @@ import {
 import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
+import { recordToolOpen, shortcutSnapshot, subscribeShortcuts } from "@/lib/workspace";
 import { tools } from "@/lib/constants";
 import { projectRegistry, projectUrl } from "@/lib/project-registry";
 import {
@@ -121,6 +122,13 @@ export default function Hero() {
   const content = useMemo(() => copy[language], [language]);
   const personaId = useSyncExternalStore(subscribePersona, readPersona, readServerPersona);
   const persona = findPersona(personaId);
+  const snapshot = useSyncExternalStore(subscribeShortcuts, shortcutSnapshot, () => "");
+  const personal = snapshot.split(",").flatMap(id => {
+    const project = projectsById.get(Number(id));
+    return project ? [{ icon: project.icon, key: id, label: project.name[language], href: project.canonicalUrl, external: true }] : [];
+  });
+  const defaults = capabilities.filter(item => !personal.some(tool => tool.href === item.href))
+    .map(item => ({ key: item.en, icon: item.icon, label: item[language], href: item.href, external: item.external }));
   const personaTiles = persona
     ? persona.tiles.flatMap((tile) => {
         const project = projectsById.get(tile.toolId);
@@ -128,7 +136,7 @@ export default function Hero() {
           ? [{ key: `${persona.id}-${tile.toolId}`, icon: project.icon, label: tile.label[language], href: project.canonicalUrl, external: true }]
           : [];
       })
-    : capabilities.map((item) => ({ key: item.en, icon: item.icon, label: item[language], href: item.href, external: item.external }));
+    : [...personal, ...defaults].slice(0, capabilities.length);
   const personaChoices = [
     { id: QUICK_PERSONA_ID, label: content.quickStart },
     ...PERSONAS.map((item) => ({ id: item.id, label: item.label[language] })),
@@ -270,9 +278,12 @@ export default function Hero() {
                   {personaTiles.map((item) => {
                     const Icon = item.icon;
                     return (
-                      <Link key={item.key} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="v2-capability-tile relative focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1">
+                      <Link key={item.key} href={item.href} onClick={() => {
+                        const tool = projectRegistry.find(project => project.canonicalUrl === item.href);
+                        if (tool) recordToolOpen(tool.id);
+                      }} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className="v2-capability-tile relative focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1">
                         <Icon aria-hidden="true" className="h-5 w-5" />
-                        <span>{item.label}</span>
+                        <span className="max-w-full truncate" title={item.label}>{item.label}</span>
                         <CardFrame />
                       </Link>
                     );

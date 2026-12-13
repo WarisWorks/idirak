@@ -1,5 +1,7 @@
 "use client";
 
+import { spokenArticle } from "@/lib/awaz";
+import AwazReader from "@/components/ui/AwazReader";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -268,6 +270,7 @@ export default function ArticleView({
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {/* Read the article in Arabic, Latin or Cyrillic script. */}
                   <ScriptSwitcher />
+                  <AwazReader key={article.id} source={`article/${article.id}`} title={article.title.uy} text={spokenArticle(article.title.uy, blocks)} />
                   <ShareButton
                     url={absoluteUrl(`/articles/${article.id}`)}
                     title={article.title[language]}

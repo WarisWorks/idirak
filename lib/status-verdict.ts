@@ -46,3 +46,10 @@ export function summarize(checkedAt: string, tools: ToolCheck[]): StatusReport {
   const sorted = [...tools].sort((a, b) => order[a.state] - order[b.state] || a.id - b.id);
   return { checkedAt, total: tools.length, counts, tools: sorted };
 }
+
+/** Never report a stale failure as current or treat a slow response as down. */
+export function unavailableTools(report: StatusReport, now = Date.now()) {
+  const age = now - Date.parse(report.checkedAt);
+  if (!Number.isFinite(age) || age < -60000 || age > 15 * 60000) return [];
+  return report.tools.filter(tool => tool.state === "down" || tool.state === "error").map(tool => tool.id);
+}

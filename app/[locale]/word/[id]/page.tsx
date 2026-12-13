@@ -1,3 +1,4 @@
+import AwazReader from "@/components/ui/AwazReader";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -160,6 +161,7 @@ export default async function WordPage({ params }: Props) {
           {word.definition}
         </p>
 
+        <AwazReader key={word.id} source={`word/${word.id}`} title={word.uy} text={word.uy + ". " + word.definition} />
         <section aria-labelledby="word-spellings" className="mt-12">
           <h2 id="word-spellings" className={isEn ? "text-lg font-bold text-n-1" : "font-uyghur text-lg font-bold text-n-1"}>
             {isEn ? "How it is written" : "يېزىلىشى"}

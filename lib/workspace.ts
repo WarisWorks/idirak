@@ -1,5 +1,5 @@
 import type { Tool } from "./constants";
-import { matchesSearch } from "./search-normalize";
+import { searchTools } from "./tool-search";
 
 /** Search the complete catalogue, with category and saved filters combined. */
 export function filterWorkspaceTools(
@@ -11,23 +11,10 @@ export function filterWorkspaceTools(
   const searching = query.trim().length > 0;
   const saved = savedIds === undefined ? undefined : new Set(savedIds);
 
-  return catalog.filter((tool) => {
-    if (category !== "all" && tool.category.key !== category) return false;
-    if (saved && !saved.has(tool.id)) return false;
-    if (!searching) return true;
-
-    const searchable = [
-      tool.name.uy,
-      tool.name.en,
-      tool.description.uy,
-      tool.description.en,
-      tool.category.label.uy,
-      tool.category.label.en,
-    ].join(" ");
-
-    // Folded matching: look-alike letters and Latin-script Uyghur still find it.
-    return matchesSearch(searchable, query);
-  });
+  const scope = catalog.filter(tool =>
+    (category === "all" || tool.category.key === category) && (!saved || saved.has(tool.id)),
+  );
+  return searching ? searchTools(scope, query) : scope;
 }
 
 export function getWorkspaceCategories(
@@ -67,4 +54,38 @@ export function writeWorkspaceIds(key: string, ids: readonly number[]): boolean 
   } catch {
     return false;
   }
+}
+
+export const FAVORITES_KEY = "idirak-workspace-favorites-v1";
+export const RECENTS_KEY = "idirak-workspace-recents-v1";
+export const WORKSPACE_CHANGE = "idirak:workspace-change";
+
+// Always merge with current storage. A second launch can happen before a
+// component has rendered the previous one (including a global search click).
+let sessionRecents: number[] | undefined;
+export function recentToolsSnapshot() {
+  return sessionRecents ?? readWorkspaceIds(RECENTS_KEY);
+}
+
+export function recordToolOpen(id: number) {
+  const previous = recentToolsSnapshot();
+  const next = [id, ...previous.filter(value => value !== id)].slice(0, 8);
+  sessionRecents = writeWorkspaceIds(RECENTS_KEY, next) ? undefined : next;
+  window.dispatchEvent(new Event(WORKSPACE_CHANGE));
+  return next;
+}
+
+// A stable primitive snapshot for useSyncExternalStore. Only catalogue IDs
+// are persisted, never search phrases, article contents or destination URLs.
+export function shortcutSnapshot() {
+  return [...new Set([...readWorkspaceIds(FAVORITES_KEY), ...recentToolsSnapshot()])].join(",");
+}
+
+export function subscribeShortcuts(refresh: () => void) {
+  window.addEventListener("storage", refresh);
+  window.addEventListener(WORKSPACE_CHANGE, refresh);
+  return () => {
+    window.removeEventListener("storage", refresh);
+    window.removeEventListener(WORKSPACE_CHANGE, refresh);
+  };
 }
