@@ -143,6 +143,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "sundar-pichai-google-ai": {
+    badgeClass: "border-blue-300/25 bg-blue-300/10 text-blue-100",
+    iconClass: "from-blue-400 to-emerald-300",
+    lineClass: "from-blue-400 via-rose-300 to-emerald-300",
+    chipClass: "border-blue-300/20 bg-blue-300/10 text-blue-100",
+    glow: "linear-gradient(135deg, rgba(96, 165, 250, 0.18), transparent 50%)",
+  },
   "mira-murati-thinking-machines": {
     badgeClass: "border-cyan-300/25 bg-cyan-300/10 text-cyan-100",
     iconClass: "from-cyan-400 to-amber-300",

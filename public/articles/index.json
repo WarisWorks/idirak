@@ -1,5 +1,42 @@
 [
   {
+    "id": "sundar-pichai-google-ai",
+    "title": {
+      "uy": "Sundar Pichai — «AI-first» Google، TPU ۋە Gemini 4: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Sundar Pichai — AI-First Google, TPUs and Gemini 4: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Sundar Pichai كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ Chennai دا تېلېفون ئۈچۈن بەش يىل كۈتۈپ چوڭ بولغان، Chrome ۋە Android غا يېتەكچىلىك قىلغان، 2015-يىلى Google نىڭ، 2019-يىلى Alphabet نىڭ CEO سى بولغان ئادەم. «AI-first» قارارى، TPU ئۆزەكلىرى (8t ۋە 8i)، Google DeepMind نىڭ قۇرۇلۇشى، Gemini 4 Argon ۋە Carbon، AI Overviews، AI Mode ۋە Gemini ۋاكالەتچىسى ئاددىي تىلدا چۈشەندۈرۈلىدۇ؛ Bard ۋە Gemini خاتالىقلىرى، مونوپولىيە ھۆكۈمى ۋە غايەت زور چىقىم ھەققىدىكى تەنقىدلەرمۇ بار.",
+      "en": "Who Sundar Pichai is and what he wants from AI — the Chennai-raised engineer whose family waited five years for a telephone, who led Chrome and Android and became CEO of Google in 2015 and Alphabet in 2019. Plain-language explanations of the AI-first pivot, full-stack AI, TPUs (8t and 8i), the Google DeepMind merger, Gemini 4 Argon and Carbon, AI Overviews, AI Mode and the Gemini agent, plus critiques on the Bard and Gemini mistakes, the search antitrust ruling and record AI spending, with Google, Lex Fridman, U.S. Department of Justice, CNBC, BBC, The Verge, TechRadar and Wikipedia sources. AI Leaders series, part 16."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-13",
+    "image": "/articles/images/sundar-pichai-google-ai-art.webp",
+    "keywords": [
+      "Sundar Pichai",
+      "سۇندار پىچاي",
+      "Google",
+      "Alphabet",
+      "Gemini 4",
+      "Gemini 4 Argon",
+      "Gemini 4 Carbon",
+      "TPU",
+      "AI-first",
+      "AI Overviews",
+      "AI Mode",
+      "Gemini agent",
+      "Google DeepMind",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-13"
+  },
+  {
     "id": "mira-murati-thinking-machines",
     "title": {
       "uy": "Mira Murati ۋە Thinking Machines Lab — Tinker، Inkling ۋە «ئۆزىڭىزنىڭ مودېلى»: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
