@@ -13,6 +13,7 @@ import {
   Share2,
   Sprout,
 } from "lucide-react";
+import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import { projectRegistry, type ProjectRecord } from "@/lib/project-registry";
@@ -110,7 +111,8 @@ function StageCard({
 
   return (
     <li className="v2-path-step relative flex min-w-0">
-      <article className="v2-product-card group w-full">
+      <article className="v2-product-card group relative w-full">
+        <CardFrame />
         <div className="v2-product-preview aspect-[16/10]">
           {shot ? (
             <Image

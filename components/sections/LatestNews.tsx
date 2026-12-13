@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { useLanguage } from "@/lib/i18n/context";
 import {
@@ -87,8 +88,9 @@ export default function LatestNews({ posts }: { posts: LatestNewsItem[] }) {
               <li key={post.slug} className={index >= 3 ? "hidden md:block" : undefined}>
                 <Link
                   href={`${NEWS_PATH}/${post.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-n-1/10 bg-n-7/40 p-6 transition-colors hover:border-color-1/40 hover:bg-n-7/70"
+                  className="group relative flex h-full flex-col rounded-2xl border border-n-1/10 bg-n-7/40 p-6 transition-colors hover:border-color-1/40 hover:bg-n-7/70"
                 >
+                  <CardFrame />
                   <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-n-4">
                     <span className="rounded-full border border-color-1/25 bg-color-1/10 px-2.5 py-1 font-semibold text-color-1">
                       {NEWS_CATEGORIES[post.category][language]}

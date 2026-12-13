@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight } from "@/components/ui/SpriteIcon";
 import { getProjectShot } from "@/lib/project-health";
 import { projectRegistry } from "@/lib/project-registry";
@@ -70,6 +71,7 @@ export default function PricingList() {
             rel="noopener noreferrer"
             className={styles.card}
           >
+            <CardFrame />
             <div className={styles.preview} aria-hidden="true">
               <div className={styles.browserFrame}>
                 <div className={styles.browserBar} dir="ltr">

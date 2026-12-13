@@ -7,6 +7,7 @@ import {
   MousePointer2,
   Trophy,
 } from "lucide-react";
+import CardFrame from "@/components/ui/CardFrame";
 import { Gamepad2, Play, Sparkles, Star, Zap } from "@/components/ui/SpriteIcon";
 import Section from "@/components/ui/Section";
 import Heading from "@/components/ui/Heading";
@@ -221,6 +222,7 @@ const Games: React.FC = () => {
                 onPointerLeave={resetScene}
                 onPointerCancel={resetScene}
               >
+                <CardFrame />
                 <div className={styles.preview}>
                   <div aria-hidden="true" className={styles.pixelGrid} />
                   <div aria-hidden="true" className={styles.previewGlow} />

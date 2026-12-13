@@ -12,6 +12,7 @@ import {
   Sun,
   Type,
 } from "lucide-react";
+import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight, Chromium as Chrome } from "@/components/ui/SpriteIcon";
 import type { LucideIcon } from "lucide-react";
 import Section from "@/components/ui/Section";
@@ -221,6 +222,7 @@ const ChromeExtensions: React.FC = () => {
                 className={styles.extensionCard}
                 style={style}
               >
+                <CardFrame />
                 <div aria-hidden="true" className={styles.cardGlow} />
 
                 <div className={styles.browserBar} aria-hidden="true">

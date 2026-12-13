@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import CardFrame from "@/components/ui/CardFrame";
 import { ArrowUpRight, Sparkles } from "@/components/ui/SpriteIcon";
 import { getCategoryLabel } from "@/lib/categories";
 import { getProjectShot } from "@/lib/project-health";
@@ -24,13 +25,14 @@ interface ProjectGridProps {
    * wins over the card's own `display: grid`).
    */
   mobileLimit?: number;
+  withFrame?: boolean;
 }
 
 /**
  * The tool card grid, shared by the homepage directory and the category
  * landing pages so a card looks and behaves the same wherever it appears.
  */
-export default function ProjectGrid({ projects, mobileLimit }: ProjectGridProps) {
+export default function ProjectGrid({ projects, mobileLimit, withFrame }: ProjectGridProps) {
   const { language } = useLanguage();
   const content = copy[language];
 
@@ -62,6 +64,7 @@ export default function ProjectGrid({ projects, mobileLimit }: ProjectGridProps)
             colors={DIRECTORY_GLOW_COLORS}
             fillOpacity={0.18}
           >
+            {withFrame && <CardFrame />}
             <div className="relative h-full">
               <a
                 href={tool.canonicalUrl}
