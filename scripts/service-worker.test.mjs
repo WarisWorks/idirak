@@ -19,7 +19,7 @@ function worker({ fetch = async () => new Response("online"), put = async () => 
     caches: {
       open: async () => ({ put, addAll: async () => {} }),
       match,
-      keys: async () => ["idirak-v3", "idirak-v4"],
+      keys: async () => ["idirak-v3", "idirak-v4", "idirak-v5", "another-app"],
       delete: async (key) => { deleted.push(key); },
     },
   });
@@ -91,5 +91,15 @@ test("cache failures preserve online responses; offline requests retain fallback
 test("activation removes the previous cache containing videos", async () => {
   const sw = worker();
   await sw.dispatch("activate").lifetime;
-  assert.deepEqual(sw.deleted, ["idirak-v3"]);
+  assert.deepEqual(sw.deleted, ["idirak-v3", "idirak-v4"]);
+});
+
+test("offline Workspace uses the install-time saved list without stale app bundles", async () => {
+  const sw = worker({ fetch: async () => { throw Error("offline"); },
+    match: async key => key === "/api/offline" ? new Response("saved list") : undefined });
+  for (const path of ["/workspace", "/en/workspace", "/ug/workspace", "/not-cached"]) {
+    const result = sw.dispatch("fetch", request(path, { mode: "navigate" }));
+    assert.equal(await (await result.response).text(), "saved list");
+  }
+  assert.equal((await sw.dispatch("fetch", request("/missing.js")).response).status, 503);
 });
