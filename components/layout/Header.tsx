@@ -111,7 +111,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`v2-header ${scrolled || menuOpen ? "v2-header-scrolled" : ""}`}
+        className={`v2-header ${isHomePage ? "v2-header-home" : ""} ${scrolled || menuOpen ? "v2-header-scrolled" : ""}`}
         dir={dir}
       >
         <div className="container v2-header-inner flex items-center gap-2 sm:gap-3">
@@ -146,7 +146,7 @@ export default function Header() {
                 className="h-6 w-6 sm:h-7 sm:w-7"
               />
             </span>
-            <span className="min-w-0 max-[419px]:hidden">
+            <span className={isHomePage ? "min-w-0 max-[359px]:hidden" : "min-w-0 max-[419px]:hidden"}>
               <span className="block text-[1.05rem] font-semibold leading-none tracking-[-0.02em] text-n-1">
                 Idirak
               </span>{" "}

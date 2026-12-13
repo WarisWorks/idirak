@@ -141,8 +141,8 @@ export default function Hero() {
       <div aria-hidden="true" className="v2-atlas-band" />
 
       <div className="container relative z-10">
-        <div className="grid items-center gap-10 pb-12 pt-20 sm:pt-24 lg:min-h-[calc(100svh-2rem)] lg:grid-cols-[minmax(0,1.04fr)_minmax(25rem,0.96fr)] lg:gap-10 lg:pb-24 lg:pt-32 xl:gap-20">
-          <div className="max-w-[47rem]">
+        <div className="grid items-center gap-9 pb-12 pt-20 sm:pt-24 lg:min-h-[calc(100svh-2rem)] lg:grid-cols-[minmax(0,1fr)_minmax(25rem,1fr)] lg:gap-12 lg:pb-24 lg:pt-28 xl:gap-16">
+          <div className="mx-auto w-full max-w-[38rem] lg:mx-0 lg:max-w-none">
             <AnnouncementBar />
             <div className="v2-eyebrow">
               <span className="relative flex h-2 w-2">
@@ -152,54 +152,54 @@ export default function Hero() {
               <span>{content.eyebrow}</span>
             </div>
 
-            <h1 className="v2-hero-title mt-5 sm:mt-8">
+            <h1 className="v2-hero-title mt-4 sm:mt-6">
               <span className="block text-n-1">{content.titleA}</span>
               <span className="v2-gradient-text block">{content.titleB}</span>
             </h1>
 
-            <p className="mt-4 max-w-[41rem] text-base leading-8 sm:mt-7 text-n-3 sm:text-lg lg:text-xl lg:leading-9">
+            <p className="mt-4 max-w-[38rem] text-pretty text-base leading-7 text-n-3 sm:mt-5 sm:text-lg sm:leading-8 rtl:leading-8 sm:rtl:leading-9">
               {content.description}
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
+            <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
               <Link
                 href="#products"
-                className="v2-primary-button h-12 px-6 sm:w-auto"
+                className="v2-primary-button h-12 grow px-6 sm:grow-0"
               >
                 <Search aria-hidden="true" className="h-4 w-4" />
                 {content.primary}
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
               </Link>
               <Link
                 href={projectUrl("zaman")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="v2-secondary-button h-12 px-6 sm:w-auto"
+                className="v2-secondary-button h-12 grow px-6 sm:grow-0"
               >
                 {content.secondary}
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
               </Link>
             </div>
 
-            <dl className="mt-10 grid max-w-[39rem] grid-cols-3 gap-2 border-t border-n-1/10 pt-6 sm:gap-3">
+            <dl className="v2-hero-stats mt-6 grid max-w-[39rem] grid-cols-3 gap-2 border-t border-n-1/10 pt-4 sm:mt-8 sm:gap-3 sm:pt-5">
               <div>
-                <dt className="text-2xl font-semibold tracking-tight text-n-1 sm:text-3xl">
+                <dt className="text-xl font-semibold tracking-tight text-n-1 sm:text-2xl">
                   {tools.length}
                 </dt>
                 <dd className="mt-1 text-xs leading-5 text-n-3 sm:text-sm">
                   {content.tools}
                 </dd>
               </div>
-              <div className="border-s border-n-1/10 ps-4">
-                <dt className="text-sm font-semibold text-n-1 sm:text-base">
+              <div className="border-s border-n-1/10 ps-2 sm:ps-4">
+                <dt className="text-base font-semibold text-n-1 sm:text-lg">
                   ئۇيغۇرچە
                 </dt>
                 <dd className="mt-1 text-xs leading-5 text-n-3 sm:text-sm">
                   {content.languages}
                 </dd>
               </div>
-              <div className="border-s border-n-1/10 ps-4">
-                <dt className="text-sm font-semibold text-n-1 sm:text-base">
+              <div className="border-s border-n-1/10 ps-2 sm:ps-4">
+                <dt className="text-base font-semibold text-n-1 sm:text-lg">
                   24/7
                 </dt>
                 <dd className="mt-1 text-xs leading-5 text-n-3 sm:text-sm">
@@ -232,22 +232,22 @@ export default function Hero() {
                     <Sparkles aria-hidden="true" className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-n-1">
+                    <p className="text-base font-semibold leading-6 text-n-1 rtl:text-lg">
                       {content.panelLabel}
                     </p>
-                    <p className="mt-0.5 text-[0.68rem] uppercase tracking-[0.16em] text-n-3">
+                    <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-n-3 rtl:text-sm rtl:tracking-normal">
                       {content.quickStart}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="p-5 sm:p-7">
+              <div className="p-4 sm:p-6">
                 <p id="hero-persona-label" className="v2-kicker">{content.whoAreYou}</p>
                 <div
                   role="group"
                   aria-labelledby="hero-persona-label"
-                  className="mt-3 flex flex-wrap gap-1.5"
+                  className="mt-3 grid grid-cols-3 gap-2"
                 >
                   {personaChoices.map((choice) => (
                     <button
@@ -261,7 +261,7 @@ export default function Hero() {
                     </button>
                   ))}
                 </div>
-                <p className="mt-3 min-h-10 text-xs leading-5 text-n-3" aria-live="polite">
+                <p className="mt-4 text-sm leading-6 text-n-3 rtl:text-base" aria-live="polite">
                   {persona ? persona.hint[language] : content.panelTitle}
                 </p>
                 <div className="mt-3 grid grid-cols-3 gap-2">
@@ -292,12 +292,12 @@ export default function Hero() {
                 >
                   <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-color-1" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-n-1">{content.search}</span>
-                    <span className="mt-1 block text-xs leading-5 text-n-3">{content.searchHint}</span>
+                    <span className="block text-sm font-semibold text-n-1 rtl:text-base">{content.search}</span>
+                    <span className="mt-1 block text-xs leading-5 text-n-3 rtl:text-sm">{content.searchHint}</span>
                   </span>
-                  <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-n-3" />
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-n-3 rtl:-scale-x-100" />
                 </button>
-                <p className="mt-4 text-xs leading-5 text-n-3">{content.shortcutHint}</p>
+                <p className="mt-3 text-xs leading-5 text-n-3 rtl:text-sm">{content.shortcutHint}</p>
               </div>
             </div>
 
@@ -315,7 +315,7 @@ export default function Hero() {
               />
               <span>ASR · TTS</span>
             </div>
-            <div className="v2-floating-chip start-1/2 -translate-x-1/2 -top-4 sm:-top-6">
+            <div className="v2-floating-chip left-1/2 -top-4 sm:-top-7">
               <Network
                 aria-hidden="true"
                 className="h-4 w-4 text-emerald-500 dark:text-emerald-300"
@@ -327,7 +327,7 @@ export default function Hero() {
 
         <Link
           href="#products"
-          className="absolute bottom-6 start-1/2 hidden -translate-x-1/2 items-center gap-3 text-xs font-medium text-n-3 transition-colors hover:text-n-1 lg:flex"
+          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-3 text-xs font-medium text-n-3 transition-colors hover:text-n-1 lg:flex"
         >
           <span>{content.explore}</span>
           <ArrowDown aria-hidden="true" className="h-4 w-4 animate-bounce" />
