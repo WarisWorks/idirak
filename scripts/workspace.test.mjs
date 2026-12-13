@@ -138,3 +138,22 @@ test("quick shortcuts use saved order first, deduplicate and limit recents", asy
     assert.equal(shortcutSnapshot(), "68,27,52,50,85,31,1,2,3");
   });
 });
+
+test("same-tab launches notify Workspace and merge the latest persisted history", async () => {
+  const { recordToolOpen, recentToolsSnapshot, WORKSPACE_CHANGE } =
+    await loadTypeScript(new URL("../lib/workspace.ts", import.meta.url));
+  let stored = "[27]";
+  const tab = new EventTarget();
+  const seen = [];
+  tab.localStorage = { getItem: () => stored, setItem: (_, value) => { stored = value; } };
+  tab.addEventListener(WORKSPACE_CHANGE, () => seen.push(recentToolsSnapshot()));
+  withWindow(tab, () => {
+    recordToolOpen(68);
+    stored = "[85,68,27]";
+    recordToolOpen(52);
+    tab.localStorage.setItem = () => { throw Error("Quota exceeded"); };
+    recordToolOpen(50);
+    recordToolOpen(31);
+    assert.deepEqual(seen, [[68,27],[52,85,68,27],[50,52,85,68,27],[31,50,52,85,68,27]]);
+  });
+});

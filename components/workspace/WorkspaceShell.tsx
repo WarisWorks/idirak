@@ -9,7 +9,7 @@ import { ArrowUpRight, Star } from "@/components/ui/SpriteIcon";
 import { ChangeEvent, DragEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/context";
 import { Tool, tools } from "@/lib/constants";
-import { FAVORITES_KEY, RECENTS_KEY, recordToolOpen, filterWorkspaceTools, getWorkspaceCategories, readWorkspaceIds, writeWorkspaceIds } from "@/lib/workspace";
+import { FAVORITES_KEY, recentToolsSnapshot, recordToolOpen, WORKSPACE_CHANGE, filterWorkspaceTools, getWorkspaceCategories, readWorkspaceIds, writeWorkspaceIds } from "@/lib/workspace";
 import TextToAwaz from "./TextToAwaz";
 import styles from "./WorkspaceShell.module.css";
 
@@ -249,13 +249,18 @@ export default function WorkspaceShell() {
   const [activeSection, setActiveSection] = useState("#workspace-overview");
 
   useEffect(() => {
+    const restoreRecents = () => setRecents(recentToolsSnapshot());
     const restore = () => {
       setFavorites(readWorkspaceIds(FAVORITES_KEY));
-      setRecents(readWorkspaceIds(RECENTS_KEY));
+      restoreRecents();
     };
     restore();
     window.addEventListener("storage", restore);
-    return () => window.removeEventListener("storage", restore);
+    window.addEventListener(WORKSPACE_CHANGE, restoreRecents);
+    return () => {
+      window.removeEventListener("storage", restore);
+      window.removeEventListener(WORKSPACE_CHANGE, restoreRecents);
+    };
   }, []);
 
   useEffect(() => {
@@ -310,7 +315,7 @@ export default function WorkspaceShell() {
   }, [stagedFile]);
 
   const rememberOpen = (toolId: number) => {
-    setRecents(recordToolOpen(toolId, recents));
+    recordToolOpen(toolId);
   };
   const toggleFavorite = (toolId: number) => {
     const removing = favorites.includes(toolId);
