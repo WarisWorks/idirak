@@ -1,5 +1,7 @@
 "use client";
 
+import { recordToolOpen } from "@/lib/workspace";
+
 import {
   useEffect,
   useMemo,
@@ -358,7 +360,7 @@ export default function GlobalSearch() {
                     href={tool.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={close}
+                    onClick={() => { recordToolOpen(tool.id); close(); }}
                     onPointerMove={() => setActiveIndex(index)}
                     className={`v2-search-result group ${active ? "v2-search-result-active" : ""}`}
                   >

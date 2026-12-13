@@ -55,3 +55,28 @@ export function writeWorkspaceIds(key: string, ids: readonly number[]): boolean 
     return false;
   }
 }
+
+export const FAVORITES_KEY = "idirak-workspace-favorites-v1";
+export const RECENTS_KEY = "idirak-workspace-recents-v1";
+export const WORKSPACE_CHANGE = "idirak:workspace-change";
+
+export function recordToolOpen(id: number, previous = readWorkspaceIds(RECENTS_KEY)) {
+  const next = [id, ...previous.filter(value => value !== id)].slice(0, 8);
+  if (writeWorkspaceIds(RECENTS_KEY, next)) window.dispatchEvent(new Event(WORKSPACE_CHANGE));
+  return next;
+}
+
+// A stable primitive snapshot for useSyncExternalStore. Only catalogue IDs
+// are persisted, never search phrases, article contents or destination URLs.
+export function shortcutSnapshot() {
+  return [...new Set([...readWorkspaceIds(FAVORITES_KEY), ...readWorkspaceIds(RECENTS_KEY)])].join(",");
+}
+
+export function subscribeShortcuts(refresh: () => void) {
+  window.addEventListener("storage", refresh);
+  window.addEventListener(WORKSPACE_CHANGE, refresh);
+  return () => {
+    window.removeEventListener("storage", refresh);
+    window.removeEventListener(WORKSPACE_CHANGE, refresh);
+  };
+}

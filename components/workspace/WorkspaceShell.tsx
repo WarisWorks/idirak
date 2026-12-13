@@ -9,11 +9,9 @@ import { ArrowUpRight, Star } from "@/components/ui/SpriteIcon";
 import { ChangeEvent, DragEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/context";
 import { Tool, tools } from "@/lib/constants";
-import { filterWorkspaceTools, getWorkspaceCategories, readWorkspaceIds, writeWorkspaceIds } from "@/lib/workspace";
+import { FAVORITES_KEY, RECENTS_KEY, recordToolOpen, filterWorkspaceTools, getWorkspaceCategories, readWorkspaceIds, writeWorkspaceIds } from "@/lib/workspace";
 import styles from "./WorkspaceShell.module.css";
 
-const FAVORITES_KEY = "idirak-workspace-favorites-v1";
-const RECENTS_KEY = "idirak-workspace-recents-v1";
 const QUICK_TOOL_IDS = [68, 27, 52, 50, 85, 31];
 const PAGE_SIZE = 12;
 
@@ -311,9 +309,7 @@ export default function WorkspaceShell() {
   }, [stagedFile]);
 
   const rememberOpen = (toolId: number) => {
-    const next = [toolId, ...recents.filter((id) => id !== toolId)].slice(0, 8);
-    setRecents(next);
-    writeWorkspaceIds(RECENTS_KEY, next);
+    setRecents(recordToolOpen(toolId, recents));
   };
   const toggleFavorite = (toolId: number) => {
     const removing = favorites.includes(toolId);

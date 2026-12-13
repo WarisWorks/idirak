@@ -1,5 +1,7 @@
 "use client";
 
+import { recordToolOpen } from "@/lib/workspace";
+
 import Image from "next/image";
 import Link from "next/link";
 import CardFrame from "@/components/ui/CardFrame";
@@ -68,6 +70,7 @@ export default function ProjectGrid({ projects, mobileLimit, withFrame }: Projec
             <div className="relative h-full">
               <a
                 href={tool.canonicalUrl}
+                onClick={() => recordToolOpen(tool.id)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative flex min-h-60 h-full flex-col p-[1.1rem]"

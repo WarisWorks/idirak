@@ -125,3 +125,16 @@ test("unavailable or denied storage does not break the workspace", () => {
     assert.equal(writeWorkspaceIds("saved", [68]), false);
   });
 });
+
+test("quick shortcuts use saved order first, deduplicate and limit recents", async () => {
+  const { FAVORITES_KEY, RECENTS_KEY, recordToolOpen, shortcutSnapshot } =
+    await loadTypeScript(new URL("../lib/workspace.ts", import.meta.url));
+  const data = new Map([[FAVORITES_KEY, "[68,27]"], [RECENTS_KEY, "[68,52,85,31,1,2,3,4]"]]);
+  withWindow({ localStorage: { getItem: key => data.get(key), setItem: (key, v) => data.set(key, v) },
+    dispatchEvent() {} }, () => {
+    recordToolOpen(50);
+    assert.equal(shortcutSnapshot(), "68,27,50,52,85,31,1,2,3");
+    recordToolOpen(52);
+    assert.equal(shortcutSnapshot(), "68,27,52,50,85,31,1,2,3");
+  });
+});
