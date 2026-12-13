@@ -285,21 +285,21 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
       // OffscreenMotion can mark this section `data-offscreen` before the
       // Suspense boundary around it hydrates; that attribute is not React's.
       suppressHydrationWarning
-      className="relative overflow-hidden border-y border-n-1/10 bg-n-8 py-20 lg:py-28"
+      className="relative overflow-hidden border-y border-n-1/10 bg-n-8 py-12 lg:py-16"
       dir={dir}
       aria-labelledby="tool-directory-title"
     >
       <div className="container">
-        <header className="grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+        <header className="grid gap-5 lg:grid-cols-[1fr_0.72fr] lg:items-end lg:gap-10">
           <div>
             <span className="v2-eyebrow">
               <Grid2x2 aria-hidden="true" className="h-4 w-4" />
               {content.eyebrow}
             </span>
-            <h2 id="tool-directory-title" className="v2-section-title mt-6">
+            <h2 id="tool-directory-title" className="v2-section-title mt-4">
               {content.title}
             </h2>
-            <p className="v2-section-copy mt-5">{content.description}</p>
+            <p className="v2-section-copy mt-3">{content.description}</p>
           </div>
 
           <div className="v2-directory-search-wrap">
@@ -313,7 +313,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
               value={query}
               onChange={(event) => applyQuery(event.target.value)}
               placeholder={content.search}
-              className="min-w-0 flex-1 bg-transparent text-sm text-n-1 outline-none placeholder:text-n-4"
+              className="min-w-0 flex-1 bg-transparent text-base text-n-1 outline-none placeholder:text-n-4"
             />
             {query ? (
               <button
@@ -333,7 +333,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
         </header>
 
         <div
-          className="mt-10 flex items-center gap-2 overflow-x-auto pb-3 no-scrollbar"
+          className="mt-6 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-wrap"
           role="group"
           aria-label="Tool categories"
         >
@@ -343,6 +343,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
           <button
             type="button"
             onClick={() => applyCategory(ALL_CATEGORIES)}
+            aria-pressed={activeCategory === ALL_CATEGORIES}
             className={`v2-filter-chip ${activeCategory === ALL_CATEGORIES ? "v2-filter-chip-active" : ""}`}
           >
             {content.all}
@@ -352,6 +353,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
               key={category.key}
               type="button"
               onClick={() => applyCategory(category.key)}
+              aria-pressed={activeCategory === category.key}
               className={`v2-filter-chip ${activeCategory === category.key ? "v2-filter-chip-active" : ""}`}
             >
               {category.label}
@@ -359,17 +361,17 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
           ))}
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-4">
-          <p className="text-xs text-n-4">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <p className="text-sm text-n-3 rtl:text-base">
             <strong className="font-semibold text-n-2">
               {filteredTools.length}
             </strong>{" "}
             {content.results}
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4">
             <Link
               href={TOOLS_INDEX_PATH}
-              className="flex min-h-11 items-center gap-1 text-xs font-medium text-color-1 hover:underline"
+              className="flex min-h-11 items-center gap-1 text-sm font-medium text-color-1 hover:underline rtl:text-base"
             >
               {content.allTools}
               <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -377,7 +379,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
             {activeCategoryPath && (
               <Link
                 href={activeCategoryPath}
-                className="flex min-h-11 items-center gap-1 text-xs font-medium text-color-1 hover:underline"
+                className="flex min-h-11 items-center gap-1 text-sm font-medium text-color-1 hover:underline rtl:text-base"
               >
                 {content.categoryPage}
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -387,7 +389,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
               <button
                 type="button"
                 onClick={clear}
-                className="text-xs font-medium text-color-1 hover:underline"
+                className="min-h-11 text-sm font-medium text-color-1 hover:underline rtl:text-base"
               >
                 {content.clear}
               </button>
