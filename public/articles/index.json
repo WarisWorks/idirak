@@ -1,5 +1,41 @@
 [
   {
+    "id": "yoshua-bengio-lawzero",
+    "title": {
+      "uy": "Yoshua Bengio ۋە LawZero — چوڭقۇر ئۆگىنىش، «ئالىم AI» ۋە بىخەتەرلىك: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
+      "en": "Yoshua Bengio and LawZero — Deep Learning, Scientist AI and Safety: What Does He Want From AI?"
+    },
+    "description": {
+      "uy": "Yoshua Bengio كىم ۋە ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟ Paris دا تۇغۇلۇپ Montreal دا Mila نى قۇرغان، نېرۋا تورى ئارقىلىق تىل مودېلى، سۆز ۋېكتورى ۋە «دىققەت» مېخانىزمى ئارقىلىق چوڭ تىل مودېللىرىنىڭ ئۇلىنى سالغان، 2018-يىلى Hinton ۋە LeCun بىلەن بىللە Turing مۇكاپاتىغا ئېرىشكەن ئالىم. LawZero ۋە «ئالىم AI» (Scientist AI)، International AI Safety Report، BDT نىڭ ئىلمىي ھەيئىتى، «مۇكاپاتنى ئالداپ ئېلىش» (reward hacking) ئاددىي تىلدا چۈشەندۈرۈلىدۇ؛ خەتەرنى ئاشۇرۇۋېتىش، مەبلەغ مەنبەسى ۋە ئىسپاتلانمىغان ئۇسۇل ھەققىدىكى تەنقىدلەرمۇ بار.",
+      "en": "Who Yoshua Bengio is and what he wants from AI — the Paris-born Montreal scientist who founded Mila, helped lay the foundations of large language models with neural language models, word embeddings and attention, and shared the 2018 Turing Award with Hinton and LeCun. Plain-language explanations of LawZero and its Scientist AI, the International AI Safety Report 2026, the UN Independent International Scientific Panel on AI, reward hacking and evaluation awareness, plus the C$300M Canada–Germany commitment and critiques on alarmism, funding and an unproven method, with LawZero, Mila, United Nations, Government of Canada, ACM, The Guardian, BBC, The Logic and Wikipedia sources. AI Leaders series, part 17."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-16",
+    "image": "/articles/images/yoshua-bengio-lawzero-art.webp",
+    "keywords": [
+      "Yoshua Bengio",
+      "يوشۇئا بېنجىيو",
+      "LawZero",
+      "Scientist AI",
+      "ئالىم AI",
+      "Mila",
+      "International AI Safety Report",
+      "reward hacking",
+      "Turing Award",
+      "deep learning",
+      "چوڭقۇر ئۆگىنىش",
+      "AI بىخەتەرلىكى",
+      "AI رەھبەرلىرى",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-16"
+  },
+  {
     "id": "sundar-pichai-google-ai",
     "title": {
       "uy": "Sundar Pichai — «AI-first» Google، TPU ۋە Gemini 4: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",

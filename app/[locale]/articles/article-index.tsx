@@ -143,6 +143,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "yoshua-bengio-lawzero": {
+    badgeClass: "border-sky-300/25 bg-sky-300/10 text-sky-100",
+    iconClass: "from-sky-400 to-amber-300",
+    lineClass: "from-sky-400 via-indigo-300 to-amber-300",
+    chipClass: "border-sky-300/20 bg-sky-300/10 text-sky-100",
+    glow: "linear-gradient(135deg, rgba(56, 189, 248, 0.18), transparent 50%)",
+  },
   "sundar-pichai-google-ai": {
     badgeClass: "border-blue-300/25 bg-blue-300/10 text-blue-100",
     iconClass: "from-blue-400 to-emerald-300",
