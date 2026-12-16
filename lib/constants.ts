@@ -454,14 +454,6 @@ export const tools: Tool[] = [
     category: { key: "games", label: { uy: "ئويۇن", en: "Games" } },
   },
   {
-    id: 18,
-    name: { uy: "تىلىم", en: "Tilim" },
-    description: { uy: "ئۇيغۇر تىلى ئۆگىنىش سۇپىسى-ياسىلىۋاتىدۇ", en: "Uyghur learning platform (in progress)." },
-    url: "https://tilim.idirak.com/",
-    icon: Globe,
-    category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },
-  },
-  {
     id: 19,
     name: { uy: "چۆچەكلەر خەزىنىسى", en: "Fairy Tale Treasury" },
     description: { uy: "بالىلار ئۈچۈن ئۇيغۇر خەلق چۆچەكلىرى ۋە سۈنئىي ئىدراك چۆچەك يازغۇچ", en: "Uyghur folk tales for children, plus an AI tale writer that uses your own API key." },
@@ -599,8 +591,8 @@ export const tools: Tool[] = [
   },
   {
     id: 37,
-    name: { uy: "كىتابخۇمار", en: "Kitaphumar" },
-    description: { uy: "ئۇيغۇرچە كىتاب مەزمۇنلىرىغا قىزىققانلار ئۈچۈن", en: "Resources for Uyghur book lovers." },
+    name: { uy: "كىتابخۇمار", en: "Kitabhumar" },
+    description: { uy: "ئۇيغۇرچە كىتابلار ۋە يازغۇچىلار — كىتابخۇمار", en: "Resources for Uyghur book lovers." },
     url: "https://kitabhumar.idirak.com/",
     icon: BookOpen,
     category: { key: "education", label: { uy: "مائارىپ", en: "Education" } },

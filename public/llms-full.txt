@@ -21,7 +21,6 @@
 - [Rocket — Ascent](https://rocket.idirak.com/) — Ascent is an Idirak educational experience about rockets, launch, flight, engines and staging, with Uyghur and English interfaces. It is an illustrative experience and is not affiliated with SpaceX. | Uyghur: دومىلىتىش ئارقىلىق راكېتا قويۇپ بېرىشنى كۆرۈڭ؛ ئۇيغۇرچە ۋە ئىنگلىزچە قوللانمىلاردا راكېتا قۇرۇلمىسى، موتور، ئۇچۇش ۋە باسقۇچ ئايرىلىشىنى ئۆگىنىڭ. | Sitemap: https://rocket.idirak.com/sitemap.xml
 - [Seed Atlas](https://seeds.idirak.com/) — Learn, in 3D, the seed structure, storage tissue, germination, sprouting, and geography of eight essential crops. | Uyghur: سەككىز ئاساسىي زىرائەتنىڭ ئۇرۇق قۇرۇلۇشى، ساقلاش توقۇلمىسى، تۆرەلمىسى، بىخلىنىشى ۋە جۇغراپىيەسىنى 3D شەكىلدە ئۆگىنىڭ. | Sitemap: https://seeds.idirak.com/sitemap.xml
 - [Children](https://sheir.idirak.com/) — Poems, songs, and games for kids. | Uyghur: بالىلار ئۈچۈن شېئىر-ناخشا ۋە ئويۇن سۇپىسى | Sitemap: https://sheir.idirak.com/sitemap.xml
-- [Tilim](https://tilim.idirak.com/) — Uyghur learning platform (in progress). | Uyghur: ئۇيغۇر تىلى ئۆگىنىش سۇپىسى-ياسىلىۋاتىدۇ | Sitemap: https://tilim.idirak.com/sitemap.xml
 - [Circuitz](https://tokyoli.idirak.com/) — An interactive circuit-drawing lab that teaches electrical circuits by playing, in Uyghur. | Uyghur: ئېلېكتر توك تىزمىسىنى قول بىلەن سىزىپ، ئويناپ تۇرۇپ ئۆگىنىدىغان ئۆز-ئارا تەسىرلىشىدىغان لابوراتورىيە. | Sitemap: https://tokyoli.idirak.com/sitemap.xml
 
 ### Dictionary
@@ -85,7 +84,7 @@
 - [Kidsbook](https://aynuri.idirak.com/) — An interactive collection of Uyghur children’s picture stories. Part of Idirak (https://www.idirak.com), the Uyghur AI platform by Waris Ruzi. | Uyghur: بالىلار ئۈچۈن ئۇخلاش ئالدىدا ئوقۇيدىغان ئۇيغۇرچە رەسىملىك ھېكايىلەر. | Sitemap: https://aynuri.idirak.com/sitemap.xml
 - [Qutadghu Bilig](https://bilik.idirak.com/) — An interactive archive of selections from Kutadgu Bilig, a poem by Yusuf Khass Hajib. Part of the Idirak network: https://www.idirak.com/. | Uyghur: قۇتادغۇبىلىكتىن ئېلىنغان دانالىق بايتلىرىنى پادىشاھلىق خەت-چېكىت ئارخىۋى شەكلىدە ئوقۇپ سەيلە قىلىڭ. | Sitemap: https://bilik.idirak.com/sitemap.xml
 - [Reading Room](https://kitab.idirak.com/) — Read Uyghur literature, folk tales, and illustrated children’s stories, and pick up where you left off. | Uyghur: ئۇيغۇرچە ئەدەبىي ئەسەرلەر، خەلق چۆچەكلىرى ۋە بالىلار ھېكايىلىرىنى ئوقۇڭ، ئوقۇش ئىلگىرىلىشىڭىزنى ساقلاڭ. | Sitemap: https://kitab.idirak.com/sitemap.xml
-- [Kitaphumar](https://kitabhumar.idirak.com/) — Resources for Uyghur book lovers. | Uyghur: ئۇيغۇرچە كىتاب مەزمۇنلىرىغا قىزىققانلار ئۈچۈن | Sitemap: https://kitabhumar.idirak.com/sitemap.xml
+- [Kitabhumar](https://kitabhumar.idirak.com/) — Resources for Uyghur book lovers. | Uyghur: ئۇيغۇرچە كىتابلار ۋە يازغۇچىلار — كىتابخۇمار | Sitemap: https://kitabhumar.idirak.com/sitemap.xml
 
 ### Culture
 

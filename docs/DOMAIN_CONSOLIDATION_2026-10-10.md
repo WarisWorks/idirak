@@ -6,7 +6,7 @@ The owner is consolidating all 98 active tools under `idirak.com` subdomains and
 
 | Tool ID | Application | Repository | Hosting project | Catalogue URL | Domain status |
 | --- | --- | --- | --- | --- | --- |
-| 18 | Tilim | `WarisWorks/Tillar` | Vercel `tillar` | <https://tilim.idirak.com/> | New custom domain configured and verified |
+| 18 | Tilim | `WarisWorks/Tillar` | Vercel `tillar` | `tilim.idirak.com` | New custom domain configured and verified |
 | 9 | World Clock | `WarisWorks/waqit` | Vercel `waqit` | <https://waqit.vercel.app/> | No custom domain assigned |
 | 16 | Ulan AI | `WarisWorks/UlanAI` | Vercel `ulan-ai` | <https://ulan-ai.vercel.app/> | No custom domain assigned |
 | 17 | Riwayet | `WarisWorks/Riwayet` | Vercel `riwayet` | <https://riwayet-six.vercel.app/> | No custom domain assigned |

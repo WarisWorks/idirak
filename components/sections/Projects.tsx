@@ -356,6 +356,24 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
             {content.results}
           </p>
           <div className="flex flex-wrap items-center gap-x-4">
+            {[
+              { id: 37, uy: "ئۇيغۇرچە كىتابلار — كىتابخۇمار", en: "Uyghur books — Kitabhumar" },
+              { id: 101, uy: "ئۇيغۇرچە خاتىرە ئەپى — پۈتۈك", en: "Uyghur notes — Pütük" },
+            ].map((entry) => {
+              const project = projectRegistry.find(({ id }) => id === entry.id);
+              return project && (
+                <a
+                  key={entry.id}
+                  href={project.canonicalUrl}
+                  lang={language === "uy" ? "ug" : "en"}
+                  dir={dir}
+                  className="flex min-h-11 items-center gap-1 text-sm font-medium text-color-1 hover:underline rtl:text-base rtl:font-['ALKATIP_Basma']"
+                >
+                  {entry[language]}
+                  <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </a>
+              );
+            })}
             <Link
               href={TOOLS_INDEX_PATH}
               className="flex min-h-11 items-center gap-1 text-sm font-medium text-color-1 hover:underline rtl:text-base"

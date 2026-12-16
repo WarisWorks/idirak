@@ -201,6 +201,17 @@ for (const path of ["/tools/31", "/tools/63", "/about", "/platform", "/projects"
   assert.equal(new URL(english.headers.get("location"), base).pathname, `/en${path}`, `${path}: to the English address`);
   await page(path, "uy");
 }
+// The production hostname permanently redirects the root. Local Next uses 307.
+const root = await fetch(new URL("/", base), { redirect: "manual" });
+assert.equal(root.status, base.hostname === "www.idirak.com" ? 308 : 307);
+assert.equal(new URL(root.headers.get("location"), base).pathname, "/ug");
+for (const path of ["/ug", "/en"]) {
+  const { links } = await page(path);
+  for (const host of ["kitabhumar", "putuk"]) {
+    assert.ok(links.includes(`https://${host}.idirak.com/`), `${path} links directly to ${host}`);
+  }
+}
+assert.ok(!sitemapUrls.includes(`${origin}/tools/18`), "retired directory entry is absent");
 // The English homepage links straight to English tool pages.
 assert.ok((await page("/en")).links.some((href) => /^\/en\/tools\/\d+$/.test(href)), "/en: links to English tool pages");
 
@@ -236,7 +247,8 @@ for (const id of [7, 79, 94, 95, 96, 97]) {
 }
 
 // Every tool with a bilingual guide: the featured directory tools and the games.
-for (const id of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 46, 48, 49, 50, 51, 52, 53, 58, 59, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 94, 95, 96, 97, 98, 99, 100, 102]) {
+const bilingualGuideIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 46, 48, 49, 50, 51, 52, 53, 58, 59, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 94, 95, 96, 97, 98, 99, 100, 102];
+for (const id of bilingualGuideIds) {
   for (const language of ["uy", "en"]) {
     const result = await page(inLanguage(`/tools/${id}`, language), language);
     const faqs = result.jsonLd.filter((node) => node["@type"] === "FAQPage");
@@ -253,4 +265,4 @@ for (const id of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 19, 21, 22,
 
 await page("/articles");
 for (const article of articleIndex) await page(`/articles/${article.id}`);
-console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, 85 bilingual tool guides, ${articleIndex.length} articles, robots, and sitemap (${sitemapUrls.length} URLs).`);
+console.log(`SEO pages passed: bilingual homepages, the bilingual Uyghur AI hub, ${projects.length} crawlable tool links, ${categories.length} category pages, six tool pages, ${bilingualGuideIds.length} bilingual tool guides, ${articleIndex.length} articles, robots, and sitemap (${sitemapUrls.length} URLs).`);

@@ -812,61 +812,6 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "Uyghur poets",
     ],
   },
-  18: {
-    what: "تىلىم — ئانا تىلنى ئۆزى بىلىدىغان تىل ئارقىلىق ئۆگىنىدىغان ئۇيغۇر تىلى ئۆگىنىش سۇپىسى. تۈركچە، ياپونچە ياكى ئىنگلىزچە بىلىدىغانلار ئۇيغۇرچىنى دەرس، ئېلىپبە كارتىلىرى، سىناق ۋە ئويۇنلار ئارقىلىق ئۆگىنەلەيدۇ.",
-    why: "چەتئەلدە چوڭ بولغان ئۇيغۇر بالىلىرى ئانا تىلىنى كۆپىنچە ئىككىنچى تىل سۈپىتىدە ئۆگىنىدۇ. ئۇلارغا ئۇيغۇرچىنى ئۆزلىرى ياخشى بىلىدىغان تىل ئارقىلىق چۈشەندۈرۈش ئۆگىنىشنى ئاسانلاشتۇرىدۇ.",
-    how: "ھېساباتىڭىزغا كىرىپ، بىلىدىغان تىلىڭىزنىڭ دەرسىنى تاللاڭ؛ دەرسلەر بۆلەكلەرگە ئايرىلغان بولۇپ، ھەر بىرىدە تاللاش سوئاللىرى بار. «ئېلىپبە» بېتىدە ھەر بىر ھەرپنىڭ باش، ئوتتۇرا، ئاياغ ۋە يالغۇز شەكلى مىسال سۆز بىلەن كۆرسىتىلىدۇ. سىناق، ئويۇن ۋە يېزىش مەشىقىمۇ بار.",
-    who: "چەتئەلدىكى ئۇيغۇر بالىلىرى ۋە ئاتا-ئانىلار، شۇنداقلا ئۇيغۇرچە ئۆگەنمەكچى بولغان باشقا تىللىق ئۆگەنگۈچىلەر.",
-    steps: [
-      "ھېساباتىڭىزغا كىرىڭ.",
-      "بىلىدىغان تىلىڭىزنىڭ دەرسىنى تاللاڭ — تۈركچە، ياپونچە ياكى ئىنگلىزچە.",
-      "«ئېلىپبە» بېتىدە ھەرپلەر ۋە ئۇلارنىڭ شەكىللىرىنى ئۆگىنىڭ.",
-      "دەرسلەرنى تاماملاپ، سىناق ۋە ئويۇنلار بىلەن تەكرارلاڭ.",
-    ],
-    faq: [
-      {
-        question: "تىلىم تولۇق تەييار بولدىمۇ؟",
-        answer:
-          "تېخى تەييارلىنىۋاتىدۇ، دەرسلەر ئاستا-ئاستا قوشۇلىۋاتىدۇ. ئېلىپبە بېتى ۋە تۇنجى دەرسلەرنى ھازىرلا ئىشلەتكىلى بولىدۇ.",
-      },
-      {
-        question: "ھېسابات كېرەكمۇ؟",
-        answer:
-          "كېرەك. باش بەتتىن باشقا بەتلەرنى ئىشلىتىش ئۈچۈن ھېساباتقا كىرىسىز؛ ئۆگىنىش ئىلگىرىلىشىڭىز ھېساباتىڭىزدا ساقلىنىدۇ.",
-      },
-    ],
-    en: {
-      what: "Tilim is a platform for learning Uyghur, your mother tongue, through a language you already know. Speakers of Turkish, Japanese or English can learn Uyghur through lessons, alphabet cards, quizzes and games.",
-      why: "Uyghur children who grow up abroad often learn their mother tongue as a second language. Explaining Uyghur through the language they know best makes learning easier.",
-      how: "Sign in and choose the course for the language you know; lessons are grouped into units, each with multiple-choice questions. The Alphabet page shows every letter's initial, medial, final and isolated forms with an example word. There are also quizzes, games and writing practice.",
-      who: "Uyghur children abroad and their parents, and learners of other backgrounds who want to learn Uyghur.",
-      steps: [
-        "Sign in to your account.",
-        "Choose the course for the language you know — Turkish, Japanese or English.",
-        "Learn the letters and their forms on the Alphabet page.",
-        "Complete the lessons, then review with quizzes and games.",
-      ],
-      faq: [
-        {
-          question: "Is Tilim finished?",
-          answer:
-            "It is still being built, and lessons are being added gradually. The Alphabet page and the first lessons are ready to use now.",
-        },
-        {
-          question: "Do I need an account?",
-          answer:
-            "Yes. You sign in to use anything beyond the home page, and your progress is saved to your account.",
-        },
-      ],
-    },
-    keywords: [
-      "تىلىم",
-      "ئۇيغۇر تىلى ئۆگىنىش",
-      "Tilim",
-      "learn Uyghur online",
-      "Uyghur for kids abroad",
-    ],
-  },
   19: {
     what: "چۆچەكلەر خەزىنىسى (چۆچەك) — بالىلار ئۈچۈن ئۇيغۇر خەلق چۆچەكلىرى ۋە ھېكايىلەر توپلىمى. چۆچەكلەرنى خەلق چۆچەكلىرى، ئەپەندى ھېكايىلىرى، ھايۋانلار ۋە ئۇخلاش ئالدىدا قاتارلىق تۈرلەر ۋە ياش بويىچە تاللاپ ئوقۇيالايسىز؛ سۈنئىي ئىدراك بىلەن يېڭى چۆچەك يازىدىغان قورالىمۇ بار.",
     why: "چۆچەك ئاڭلاش ۋە ئوقۇش بالىلارنىڭ ئانا تىلىنى بېيىتىدۇ ۋە مەدەنىيىتىمىزنى ئەۋلادتىن ئەۋلادقا يەتكۈزىدۇ. خەلق چۆچەكلىرىنى بىر يەرگە توپلاش ئاتا-ئانىلارنىڭ كەچتە ئوقۇپ بېرىشىنى ئاسانلاشتۇرىدۇ.",
@@ -1790,7 +1735,7 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       },
     ],
     en: {
-      what: "Kitaphumar is a reading hub for Uyghur literature. Discover new books through curated collections, rankings, a Book of the Week and quotes from books.",
+      what: "Kitabhumar is a reading hub for Uyghur literature. Discover new books through curated collections, rankings, a Book of the Week and quotes from books.",
       why: "Information about Uyghur books is scattered and it is hard to choose what to read. Bringing books together and showing what readers are doing makes reading more inviting.",
       how: "Browse the curated collections and rankings on the home page, and find inspiration in the Book of the Week and quotes sections. What readers are currently reading and their reading statistics are shown too.",
       who: "People who love reading in Uyghur, readers looking for new books, and anyone interested in Uyghur literature.",
@@ -1801,7 +1746,7 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       ],
       faq: [
         {
-          question: "What is on Kitaphumar?",
+          question: "What is on Kitabhumar?",
           answer:
             "Curated book collections, rankings, a Book of the Week, quotes from books and readers' reading statistics.",
         },
@@ -1813,7 +1758,7 @@ export const toolGuides: Readonly<Record<number, ToolGuide>> = Object.freeze({
       "كىتابخۇمار",
       "Uyghur books",
       "Uyghur literature",
-      "Kitaphumar",
+      "Kitabhumar",
     ],
   },
   38: {

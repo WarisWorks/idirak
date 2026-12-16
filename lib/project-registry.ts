@@ -38,7 +38,6 @@ const MISSPELLED_AI_OCR_HOST = ["ai", "cor.idirak.com"].join("");
 const PROJECT_STATUS_OVERRIDES: Readonly<
   Partial<Record<number, ProjectStatus>>
 > = Object.freeze({
-  18: "beta",
   28: "beta",
 });
 

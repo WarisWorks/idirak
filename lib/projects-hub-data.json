@@ -536,10 +536,10 @@
     "url": "https://kitabhumar.idirak.com/",
     "name": {
       "uy": "كىتابخۇمار",
-      "en": "Kitaphumar"
+      "en": "Kitabhumar"
     },
     "description": {
-      "uy": "ئۇيغۇرچە كىتاب مەزمۇنلىرىغا قىزىققانلار ئۈچۈن",
+      "uy": "ئۇيغۇرچە كىتابلار ۋە يازغۇچىلار — كىتابخۇمار",
       "en": "Resources for Uyghur book lovers."
     },
     "category": "books",
@@ -1300,20 +1300,6 @@
     },
     "category": "ai",
     "sitemap": "https://teswir.idirak.com/sitemap.xml"
-  },
-  {
-    "slug": "tilim",
-    "url": "https://tilim.idirak.com/",
-    "name": {
-      "uy": "تىلىم",
-      "en": "Tilim"
-    },
-    "description": {
-      "uy": "ئۇيغۇر تىلى ئۆگىنىش سۇپىسى-ياسىلىۋاتىدۇ",
-      "en": "Uyghur learning platform (in progress)."
-    },
-    "category": "learning",
-    "sitemap": "https://tilim.idirak.com/sitemap.xml"
   },
   {
     "slug": "tokyoli",
