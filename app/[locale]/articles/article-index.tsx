@@ -143,6 +143,13 @@ const defaultTheme: ArticleTheme = {
 };
 
 const articleThemes: Record<string, ArticleTheme> = {
+  "andrew-ng-deeplearning-ai": {
+    badgeClass: "border-cyan-300/25 bg-cyan-300/10 text-cyan-100",
+    iconClass: "from-cyan-400 to-amber-300",
+    lineClass: "from-cyan-400 via-blue-400 to-amber-300",
+    chipClass: "border-cyan-300/20 bg-cyan-300/10 text-cyan-100",
+    glow: "linear-gradient(135deg, rgba(34, 211, 238, 0.18), transparent 50%)",
+  },
   "yoshua-bengio-lawzero": {
     badgeClass: "border-sky-300/25 bg-sky-300/10 text-sky-100",
     iconClass: "from-sky-400 to-amber-300",
