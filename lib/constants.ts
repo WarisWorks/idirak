@@ -246,6 +246,18 @@ export const collabContent: Record<Language, { id: string; title: string; text?:
 // Tools - Full list
 export const tools: Tool[] = [
   {
+    id: 106,
+    name: { uy: "ئىدراك پلېيېر", en: "Idirak Player" },
+    description: {
+      uy: "ئۇيغۇرچە YouTube سىنلىرى ۋە قىسقا سىنلارنى بىر يەردە كۆرۈڭ، سىن بۆلەكلىرى ئارقىلىق يۆتكىلىڭ ۋە كۆرۈشنى توختىغان يېرىڭىزدىن داۋاملاشتۇرۇڭ.",
+      en: "Watch Uyghur YouTube videos and Shorts in one place, navigate video chapters, and resume watching where you left off.",
+    },
+    url: "https://player.idirak.com/",
+    icon: Captions,
+    category: { key: "culture", label: { uy: "مەدەنىيەت", en: "Culture" } },
+    isNew: true,
+  },
+  {
     id: 75,
     name: { uy: "خەرىتە", en: "Map" },
     description: { uy: "ئۇيغۇر ماكان خەرىتىسى ۋە ئىزدەش سۇپىسى", en: "Uyghur location map and exploration platform." },
