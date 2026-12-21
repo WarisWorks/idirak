@@ -857,14 +857,14 @@
     "slug": "player",
     "url": "https://player.idirak.com/",
     "name": {
-      "uy": "AuraStream",
-      "en": "AuraStream"
+      "uy": "ئىدراك قويغۇچ",
+      "en": "Idirak Player"
     },
     "description": {
-      "en": "Discover amazing AI-generated content and YouTube videos on AuraStream. Available in English and Uyghur.",
-      "uy": "ئۇيغۇرچە ناخشا ۋە ئاۋازلىق مەزمۇنلارنى ئاڭلايدىغان تور قويغۇچ."
+      "en": "Watch Uyghur YouTube videos and Shorts in one place, navigate video chapters, and resume watching where you left off.",
+      "uy": "ئۇيغۇرچە YouTube سىنلىرى ۋە قىسقا سىنلارنى بىر يەردە كۆرۈڭ، سىن بۆلەكلىرى ئارقىلىق يۆتكىلىڭ ۋە كۆرۈشنى توختىغان يېرىڭىزدىن داۋاملاشتۇرۇڭ."
     },
-    "category": "other",
+    "category": "culture",
     "sitemap": null
   },
   {
