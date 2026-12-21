@@ -1,6 +1,6 @@
 # Idirak — Uyghur AI Platform
 
-> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 100 free tools for the Uyghur language community across 10 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
+> Idirak (ئىدراك) is the official Uyghur AI platform at idirak.com, built by Waris Ruzi. It offers 101 free tools for the Uyghur language community across 10 categories, including translation, OCR, voice recognition (ASR), text-to-speech (TTS), AI chat, image generation, and educational resources.
 
 ## Identity
 
@@ -35,14 +35,14 @@
 - [Games](https://www.idirak.com/tools/category/games): 17 tools
 - [AI](https://www.idirak.com/tools/category/ai): 16 tools
 - [Design & Art](https://www.idirak.com/tools/category/design): 13 tools
-- [Culture](https://www.idirak.com/tools/category/culture): 11 tools
+- [Culture](https://www.idirak.com/tools/category/culture): 12 tools
 - [Productivity](https://www.idirak.com/tools/category/productivity): 7 tools
 - [Language](https://www.idirak.com/tools/category/language): 4 tools
 - [Tools](https://www.idirak.com/tools/category/tools): 4 tools
 - [Faith](https://www.idirak.com/tools/category/faith): 3 tools
 - [Lifestyle](https://www.idirak.com/tools/category/lifestyle): 3 tools
 
-## All Tools (100)
+## All Tools (101)
 
 ### Education
 
@@ -126,6 +126,7 @@
 
 ### Culture
 
+- [Idirak Player](https://player.idirak.com/) (ئىدراك پلېيېر) — Watch Uyghur YouTube videos and Shorts in one place, navigate video chapters, and resume watching where you left off.
 - [Doors](https://doors.idirak.com/) (ئىشىك) — A cultural-heritage site about traditional Uyghur doors.
 - [Uyghur Scholar](https://uyghur.idirak.com/) (ئۇيغۇر ئالىم) — Portraits and biographies of Uyghur scholars, poets and historians.
 - [Forum](https://munber.idirak.com/) (مۇنبەر) — A writing space and discussion forum for the Uyghur diaspora.
