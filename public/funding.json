@@ -37,10 +37,10 @@
       "name": "Uyghur Text",
       "description": "A dependency-free JavaScript SDK and browser-local workbench for Uyghur Unicode text engineering. It inspects, segments, validates and normalizes Uyghur text, detects scripts, shows invisible joining and bidi controls, and generates reusable right-to-left test fixtures for developers.",
       "webpageUrl": {
-        "url": "https://github.com/UyghurCommunity/uyghur-text"
+        "url": "https://github.com/UyghurCommunity/uyghur-text", "wellKnown": "https://github.com/UyghurCommunity/uyghur-text/blob/main/.well-known/funding-manifest-urls"
       },
       "repositoryUrl": {
-        "url": "https://github.com/UyghurCommunity/uyghur-text"
+        "url": "https://github.com/UyghurCommunity/uyghur-text", "wellKnown": "https://github.com/UyghurCommunity/uyghur-text/blob/main/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:MIT"],
       "tags": ["uyghur", "unicode", "nlp", "text-processing", "rtl", "sdk", "low-resource-languages"]
