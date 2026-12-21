@@ -247,7 +247,7 @@ export const collabContent: Record<Language, { id: string; title: string; text?:
 export const tools: Tool[] = [
   {
     id: 106,
-    name: { uy: "ئىدراك پلېيېر", en: "Idirak Player" },
+    name: { uy: "ئىدراك قويغۇچ", en: "Idirak Player" },
     description: {
       uy: "ئۇيغۇرچە YouTube سىنلىرى ۋە قىسقا سىنلارنى بىر يەردە كۆرۈڭ، سىن بۆلەكلىرى ئارقىلىق يۆتكىلىڭ ۋە كۆرۈشنى توختىغان يېرىڭىزدىن داۋاملاشتۇرۇڭ.",
       en: "Watch Uyghur YouTube videos and Shorts in one place, navigate video chapters, and resume watching where you left off.",
