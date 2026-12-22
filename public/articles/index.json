@@ -1,5 +1,40 @@
 [
   {
+    "id": "ai-benchmarks-evaluation",
+    "title": {
+      "uy": "سۈنئىي ئىدراك ئۆلچەملىرى (Benchmarks) — AI نىڭ نەقەدەر ئەقىللىق ئىكەنلىكى قانداق ئۆلچىنىدۇ؟",
+      "en": "AI Benchmarks & Evaluations — How Do We Measure How Smart AI Really Is?"
+    },
+    "description": {
+      "uy": "MMLU، GPQA، SWE-bench، ARC-AGI، Humanity's Last Exam ۋە LMArena قاتارلىق داڭلىق AI ئۆلچەملىرى نېمىنى ئۆلچەيدۇ؟ ئۆلچەم نومۇرلىرى نېمە ئۈچۈن بەزىدە ئالدامچى بولىدۇ ۋە ئۆزىڭىز قانداق سىنايسىز؟",
+      "en": "What MMLU, GPQA, SWE-bench, ARC-AGI, Humanity's Last Exam and LMArena actually measure, why benchmark scores can mislead through contamination and saturation, and how to test AI models yourself."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-22",
+    "image": "/articles/images/ai-benchmarks-evaluation-art.webp",
+    "keywords": [
+      "AI benchmarks",
+      "AI evaluation",
+      "MMLU",
+      "GPQA",
+      "SWE-bench",
+      "ARC-AGI",
+      "Humanity's Last Exam",
+      "LMArena",
+      "Chatbot Arena",
+      "benchmark saturation",
+      "data contamination",
+      "سۈنئىي ئىدراك ئۆلچەملىرى",
+      "AI باھالاش"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-22"
+  },
+  {
     "id": "andrew-ng-deeplearning-ai",
     "title": {
       "uy": "Andrew Ng ۋە DeepLearning.AI — Coursera، Google Brain ۋە ۋاكالەتچىلىك AI: ئۇ سۈنئىي ئىدراكتىن نېمە ئىستەيدۇ؟",
