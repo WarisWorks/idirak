@@ -1,5 +1,104 @@
 [
   {
+    "id": "ai-self-improvement-speed-limit",
+    "title": {
+      "uy": "سۈنئىي ئىدراكنىڭ ئۆزىنى ئۆزى ياخشىلىشى — Anthropic نىڭ «سۈرئەت چېكى» سىنىقى نېمىنى كۆرسەتتى؟",
+      "en": "AI Recursive Self-Improvement — What Did Anthropic's \"Speed Limit\" Pilot Show?"
+    },
+    "description": {
+      "uy": "رېكۇرسىپ ئۆزىنى ئۆزى ياخشىلاش (RSI) دېگەن نېمە؟ Anthropic نىڭ يېڭى مودېلىغا قويغان 14 كۈنلۈك كۈتۈش مەزگىلى قانداق ئۆتتى، METR نىڭ مۇستەقىل باھالىشى نېمىنى تاپتى ۋە بۇ نېمە ئۈچۈن مۇھىم؟",
+      "en": "What recursive self-improvement (RSI) means, how Anthropic's 14-day waiting period for its new model went, what METR's independent assessment found, and why it matters."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-23",
+    "image": "/articles/images/ai-self-improvement-speed-limit-art.webp",
+    "keywords": [
+      "recursive self-improvement",
+      "RSI",
+      "AI self-improvement",
+      "Anthropic",
+      "speed limit",
+      "waiting period",
+      "Model 8",
+      "METR",
+      "AI oversight",
+      "رېكۇرسىپ ئۆزىنى ئۆزى ياخشىلاش",
+      "سۈرئەت چېكى"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "id": "post-quantum-cryptography",
+    "title": {
+      "uy": "كۋانتتىن كېيىنكى شىفىرلاش (PQC) — كۋانت كومپيۇتېرى ۋە سۈنئىي ئىدراك دەۋرىدە سانلىق بىخەتەرلىك قانداق قوغدىلىدۇ؟",
+      "en": "Post-Quantum Cryptography (PQC) — How Is Digital Security Protected in the Age of Quantum Computers and AI?"
+    },
+    "description": {
+      "uy": "كۋانت كومپيۇتېرى RSA ۋە ئېللىپتىك ئەگرى سىزىقلىق شىفىرلاشقا قانداق تەھدىت سالىدۇ؟ ML-KEM، ML-DSA ۋە ئارىلاش ئۇسۇللار نېمە، «ھازىر ساقلاپ، كېيىن يېشىش» خەۋپى نېمە ۋە 2026-يىل دېكابىردا نېمە ئۈچۈن PQC غا ئۆتۈش تېزلەشتى؟",
+      "en": "How quantum computers threaten RSA and elliptic-curve cryptography, what ML-KEM, ML-DSA and hybrid schemes are, the harvest-now-decrypt-later risk, and why the move to PQC sped up in December 2026."
+    },
+    "category": {
+      "uy": "تېخنىكا",
+      "en": "Technology"
+    },
+    "icon": "shield",
+    "date": "2026-12-23",
+    "image": "/articles/images/post-quantum-cryptography-art.webp",
+    "keywords": [
+      "post-quantum cryptography",
+      "PQC",
+      "ML-KEM",
+      "ML-DSA",
+      "SLH-DSA",
+      "NIST",
+      "harvest now decrypt later",
+      "hybrid encryption",
+      "cryptographic agility",
+      "كۋانتتىن كېيىنكى شىفىرلاش",
+      "كۋانت كومپيۇتېرى"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "id": "ai-mathematics-proofs",
+    "title": {
+      "uy": "سۈنئىي ئىدراك ۋە ماتېماتىكا — AI رىمان پەرىزى ۋە مىڭ يىللىق مەسىلىلەرنى قانداق ئىسپاتلىماقتا؟",
+      "en": "AI and Mathematics — How Is AI Proving the Riemann Hypothesis and Millennium Prize Problems?"
+    },
+    "description": {
+      "uy": "Claude ۋە OpenAI نىڭ مودېللىرى رىمان پەرىزى، abc پەرىزى، تۆت ئۆلچەملىك سىلىق Poincaré پەرىزى ۋە Birch–Swinnerton-Dyer پەرىزى ھەققىدە نېمە ئېلان قىلدى؟ Lean تەكشۈرۈشى نېمىنى ئىسپاتلايدۇ ۋە نېمىنى ئىسپاتلىمايدۇ؟",
+      "en": "What Claude and OpenAI's models announced about the Riemann hypothesis, the abc conjecture, the smooth 4D Poincaré conjecture and the Birch–Swinnerton-Dyer conjecture, and what Lean verification does and does not prove."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-23",
+    "image": "/articles/images/ai-mathematics-proofs-art.webp",
+    "keywords": [
+      "AI mathematics",
+      "AI proofs",
+      "Riemann hypothesis",
+      "abc conjecture",
+      "Birch-Swinnerton-Dyer conjecture",
+      "Millennium Prize Problems",
+      "Lean",
+      "formal verification",
+      "OpenAI math",
+      "سۈنئىي ئىدراك ماتېماتىكا",
+      "رىمان پەرىزى"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-23"
+  },
+  {
     "id": "ai-benchmarks-evaluation",
     "title": {
       "uy": "سۈنئىي ئىدراك ئۆلچەملىرى (Benchmarks) — AI نىڭ نەقەدەر ئەقىللىق ئىكەنلىكى قانداق ئۆلچىنىدۇ؟",
