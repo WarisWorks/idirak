@@ -359,6 +359,7 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
             {[
               { id: 37, uy: "ئۇيغۇرچە كىتابلار — كىتابخۇمار", en: "Uyghur books — Kitabhumar" },
               { id: 101, uy: "ئۇيغۇرچە خاتىرە ئەپى — پۈتۈك", en: "Uyghur notes — Pütük" },
+              { id: 15, uy: "ئۇيغۇر ئالىم — رەسىم ۋە تەرجىمىھال", en: "Uyghur Scholar — portraits and biographies" },
             ].map((entry) => {
               const project = projectRegistry.find(({ id }) => id === entry.id);
               return project && (
