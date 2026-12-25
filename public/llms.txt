@@ -332,8 +332,9 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (76)
+## Articles (77)
 
+- [AI Chips Explained — What Is the Difference Between CPU, GPU, TPU and NPU?](https://www.idirak.com/articles/ai-chips-gpu-tpu-npu): Why AI runs on GPUs and TPUs instead of CPUs: how parallel matrix math, Tensor Cores, HBM memory bandwidth, NVIDIA Blackwell/Rubin, Google TPUs, AWS Trainium and on-device NPUs work—and what matters when buying hardware for local AI.
 - [AI Recursive Self-Improvement — What Did Anthropic's "Speed Limit" Pilot Show?](https://www.idirak.com/articles/ai-self-improvement-speed-limit): What recursive self-improvement (RSI) means, how Anthropic's 14-day waiting period for its new model went, what METR's independent assessment found, and why it matters.
 - [Post-Quantum Cryptography (PQC) — How Is Digital Security Protected in the Age of Quantum Computers and AI?](https://www.idirak.com/articles/post-quantum-cryptography): How quantum computers threaten RSA and elliptic-curve cryptography, what ML-KEM, ML-DSA and hybrid schemes are, the harvest-now-decrypt-later risk, and why the move to PQC sped up in December 2026.
 - [AI and Mathematics — How Is AI Proving the Riemann Hypothesis and Millennium Prize Problems?](https://www.idirak.com/articles/ai-mathematics-proofs): What Claude and OpenAI's models announced about the Riemann hypothesis, the abc conjecture, the smooth 4D Poincaré conjecture and the Birch–Swinnerton-Dyer conjecture, and what Lean verification does and does not prove.

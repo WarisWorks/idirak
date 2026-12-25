@@ -1,5 +1,41 @@
 [
   {
+    "id": "ai-chips-gpu-tpu-npu",
+    "title": {
+      "uy": "سۈنئىي ئىدراك ئۆزىكى (AI Chips) — GPU، TPU ۋە NPU نىڭ پەرقى نېمە؟",
+      "en": "AI Chips Explained — What Is the Difference Between CPU, GPU, TPU and NPU?"
+    },
+    "description": {
+      "uy": "نېمە ئۈچۈن سۈنئىي ئىدراك ئادەتتىكى CPU دا ئەمەس، GPU ۋە TPU دا ئىشلەيدۇ؟ Tensor Core، HBM ئىچكى ساقلىغۇچ، CUDA، Google TPU، AWS Trainium ۋە تېلېفون-كومپيۇتېردىكى NPU نىڭ پەرقىنى چۈشەندۈرىمىز.",
+      "en": "Why AI runs on GPUs and TPUs instead of CPUs: how parallel matrix math, Tensor Cores, HBM memory bandwidth, NVIDIA Blackwell/Rubin, Google TPUs, AWS Trainium and on-device NPUs work—and what matters when buying hardware for local AI."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-12-25",
+    "image": "/articles/images/ai-chips-gpu-tpu-npu-art.webp",
+    "keywords": [
+      "AI chips",
+      "GPU",
+      "TPU",
+      "NPU",
+      "CPU vs GPU",
+      "Tensor Core",
+      "HBM3e",
+      "NVIDIA Blackwell",
+      "NVIDIA Rubin",
+      "Google TPU",
+      "AWS Trainium",
+      "Apple Neural Engine",
+      "سۈنئىي ئىدراك ئۆزىكى",
+      "GPU نېمە"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-25"
+  },
+  {
     "id": "ai-self-improvement-speed-limit",
     "title": {
       "uy": "سۈنئىي ئىدراكنىڭ ئۆزىنى ئۆزى ياخشىلىشى — Anthropic نىڭ «سۈرئەت چېكى» سىنىقى نېمىنى كۆرسەتتى؟",
