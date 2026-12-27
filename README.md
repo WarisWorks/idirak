@@ -21,7 +21,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Weekly Newsletter
 
-The Stay Updated form posts to `POST /api/newsletter/subscribe`. The handler creates or restores a [Resend Contact](https://resend.com/docs/api-reference/contacts/create-contact), adds it to the configured segment, and sends new or returning subscribers a bilingual welcome email.
+The Stay Updated form posts to `POST /api/newsletter/subscribe`, which only emails a signed confirmation link (valid for two to three days, at most one email per address per UTC day). The link opens `/api/newsletter/confirm`; pressing **Confirm** there creates or restores a [Resend Contact](https://resend.com/docs/api-reference/contacts/create-contact), adds it to the configured segment, and sends new or returning subscribers a bilingual welcome email. Opening the link alone does nothing, because mail scanners open links too. Links are signed with a key derived from `RESEND_API_KEY`, so replacing that key invalidates unconfirmed links.
 
 Vercel Cron calls `GET /api/newsletter/send-weekly` every Monday at `00:00 UTC` (`09:00` Japan time). The route requires Vercel's `CRON_SECRET` bearer token. Each bilingual edition introduces one project from the canonical project catalogue, including its current description, link, category, and site screenshot. The rotation starts with the first catalogue project on August 31, 2026, covers every project, and then repeats. Broadcast names include the ISO week, and the sender checks recent broadcasts before sending so a retry does not send the same edition twice.
 
@@ -50,6 +50,10 @@ NEWSLETTER_REPLY_TO
 ```
 
 Every broadcast includes Resend's managed unsubscribe URL in both the HTML and plain-text versions.
+
+## Form protection
+
+`/api/feedback` and `/api/newsletter/subscribe` accept 5 valid submissions per visitor and 30 in total every 10 minutes, then answer `429` (`lib/request-limit.mjs`). The count is kept in memory by each server instance, so it slows scripts down but is not a site-wide limit. For a durable limit, add a rate-limit rule for `POST` requests to those two paths in the hosting platform's firewall.
 
 ## Verification
 

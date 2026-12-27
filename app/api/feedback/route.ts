@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { Resend } from "resend";
 import {
   FEEDBACK_CONTACT_MAX,
@@ -6,6 +7,7 @@ import {
   getFeedbackConfig,
   isFeedbackKind,
 } from "@/lib/feedback";
+import { clientAddress, createRequestLimiter } from "@/lib/request-limit.mjs";
 
 export const runtime = "nodejs";
 
@@ -15,16 +17,30 @@ const ALLOWED_PRODUCTION_ORIGINS = new Set([
   "https://www.idirak.com",
 ]);
 
-function jsonResponse(body: { ok: boolean; code?: string }, status = 200) {
+const checkLimit = createRequestLimiter({
+  windowMs: 10 * 60 * 1000,
+  perClient: 5,
+  total: 30,
+});
+
+function jsonResponse(
+  body: { ok: boolean; code?: string },
+  status = 200,
+  retryAfter?: number,
+) {
   return Response.json(body, {
     status,
-    headers: { "Cache-Control": "no-store" },
+    headers: {
+      "Cache-Control": "no-store",
+      ...(retryAfter ? { "Retry-After": String(retryAfter) } : {}),
+    },
   });
 }
 
 function hasAllowedOrigin(request: Request) {
   const origin = request.headers.get("origin");
-  if (!origin) return true;
+  // Browsers always send Origin with a form's POST; simple scripts do not.
+  if (!origin) return false;
 
   try {
     return (
@@ -89,6 +105,11 @@ export async function POST(request: Request) {
     return jsonResponse({ ok: false, code: "invalid_email" }, 400);
   }
 
+  const retryAfter = checkLimit(clientAddress(request));
+  if (retryAfter) {
+    return jsonResponse({ ok: false, code: "rate_limited" }, 429, retryAfter);
+  }
+
   const config = getFeedbackConfig();
   if (!config) {
     console.error(
@@ -100,20 +121,27 @@ export async function POST(request: Request) {
   try {
     const resend = new Resend(config.apiKey);
     const label = FEEDBACK_KIND_LABELS[kind].en;
-    const sent = await resend.emails.send({
-      from: config.from,
-      to: config.to,
-      subject: `Idirak feedback: ${label}`,
-      text: [
-        `Kind: ${label}`,
-        `Site language: ${language === "uy" ? "Uyghur" : "English"}`,
-        `Page: ${page || "(not given)"}`,
-        `Reply to: ${contact || "(not given)"}`,
-        "",
-        message,
-      ].join("\n"),
-      ...(contact ? { replyTo: contact } : {}),
-    });
+    const text = [
+      `Kind: ${label}`,
+      `Site language: ${language === "uy" ? "Uyghur" : "English"}`,
+      `Page: ${page || "(not given)"}`,
+      `Reply to: ${contact || "(not given)"}`,
+      "",
+      message,
+    ].join("\n");
+    const sent = await resend.emails.send(
+      {
+        from: config.from,
+        to: config.to,
+        subject: `Idirak feedback: ${label}`,
+        text,
+        ...(contact ? { replyTo: contact } : {}),
+      },
+      // Resend delivers an identical message only once a day.
+      {
+        idempotencyKey: `feedback/${createHash("sha256").update(text).digest("hex")}`,
+      },
+    );
 
     if (sent.error) {
       throw new Error(`${sent.error.name}: ${sent.error.message}`);

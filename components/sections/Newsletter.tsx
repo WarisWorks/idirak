@@ -12,8 +12,9 @@ const newsletterCopy = {
     placeholder: "ئېلېكترونلۇق خەت ئادرېسىڭىز",
     button: "مۇشتەرى بولۇش",
     loading: "قوشۇلۇۋاتىدۇ",
-    success: "مۇشتەرى بولدىڭىز. تۇنجى ھەپتىلىك خەۋەر دۈشەنبە كۈنى كېلىدۇ.",
+    success: "خەت ساندۇقىڭىزنى تەكشۈرۈپ، مۇشتەرىلىكنى جەزملەڭ.",
     error: "ھازىر مۇشتەرى قىلغىلى بولمىدى. سەل تۇرۇپ قايتا سىناڭ.",
+    limited: "بەك كۆپ سىنىدىڭىز. ئون مىنۇتتىن كېيىن قايتا سىناڭ.",
     invalid: "توغرا ئېلېكترونلۇق خەت ئادرېسى كىرگۈزۈڭ.",
     cadence: "ھەر دۈشەنبە كۈنى بىر ئىدراك تۈرى",
     privacy: "خالىغان ۋاقىتتا مۇشتەرىلىكتىن چىقالايسىز.",
@@ -25,8 +26,9 @@ const newsletterCopy = {
     placeholder: "Your email address",
     button: "Subscribe",
     loading: "Subscribing",
-    success: "You're subscribed. Your first weekly update arrives on Monday.",
+    success: "Check your inbox and confirm your subscription.",
     error: "We couldn't subscribe you right now. Please try again shortly.",
+    limited: "Too many attempts. Please try again in ten minutes.",
     invalid: "Enter a valid email address.",
     cadence: "One Idirak project every Monday",
     privacy: "Unsubscribe anytime.",
@@ -41,7 +43,7 @@ export default function Newsletter({ projectCount }: { projectCount: number }) {
   );
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
-    "idle" | "success" | "error" | "invalid"
+    "idle" | "success" | "error" | "invalid" | "limited"
   >("idle");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -73,6 +75,8 @@ export default function Newsletter({ projectCount }: { projectCount: number }) {
         setEmail("");
       } else if (result?.code === "invalid_email") {
         setStatus("invalid");
+      } else if (result?.code === "rate_limited") {
+        setStatus("limited");
       } else {
         setStatus("error");
       }
@@ -83,7 +87,10 @@ export default function Newsletter({ projectCount }: { projectCount: number }) {
     }
   };
 
-  const errorMessage = status === "invalid" ? copy.invalid : copy.error;
+  const errorMessage =
+    status === "error" || status === "invalid" || status === "limited"
+      ? copy[status]
+      : null;
 
   return (
     <section
@@ -134,7 +141,7 @@ export default function Newsletter({ projectCount }: { projectCount: number }) {
               inputMode="email"
               aria-invalid={status === "invalid"}
               aria-describedby={
-                status === "error" || status === "invalid"
+                errorMessage
                   ? "newsletter-details newsletter-error"
                   : "newsletter-details"
               }
@@ -166,7 +173,7 @@ export default function Newsletter({ projectCount }: { projectCount: number }) {
           </form>
         )}
 
-        {(status === "error" || status === "invalid") && (
+        {errorMessage && (
           <p
             id="newsletter-error"
             aria-live="polite"

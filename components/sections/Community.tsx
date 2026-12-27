@@ -37,6 +37,7 @@ const copy = {
     success: "رەھمەت! ئۇچۇرىڭىزنى تاپشۇرۇۋالدۇق.",
     again: "يەنە بىر ئۇچۇر يوللاش",
     error: "ھازىر يوللىغىلى بولمىدى. سەل تۇرۇپ قايتا سىناڭ.",
+    limited: "بەك كۆپ يوللىدىڭىز. ئون مىنۇتتىن كېيىن قايتا سىناڭ.",
     invalidMessage: "ئۇچۇرىڭىزنى يېزىڭ.",
     invalidEmail: "توغرا ئېلېكترونلۇق خەت ئادرېسى كىرگۈزۈڭ.",
   },
@@ -55,6 +56,7 @@ const copy = {
     success: "Thank you! We received your message.",
     again: "Send another message",
     error: "We couldn't send that right now. Please try again shortly.",
+    limited: "Too many messages. Please try again in ten minutes.",
     invalidMessage: "Please write your message.",
     invalidEmail: "Enter a valid email address.",
   },
@@ -66,7 +68,7 @@ const channels: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "YouTube", href: SOCIAL_PROFILES.youtube, icon: Youtube },
 ];
 
-type Status = "idle" | "success" | "error" | "invalidMessage" | "invalidEmail";
+type Status = "idle" | "success" | "error" | "limited" | "invalidMessage" | "invalidEmail";
 
 const fieldClass =
   "w-full min-w-0 rounded-lg border border-n-6 bg-n-7 px-4 py-3 text-n-1 placeholder:text-n-4 transition-colors focus:border-color-1 focus:outline-none disabled:opacity-60";
@@ -121,6 +123,8 @@ export default function Community() {
         setStatus("invalidEmail");
       } else if (result?.code === "invalid_message") {
         setStatus("invalidMessage");
+      } else if (result?.code === "rate_limited") {
+        setStatus("limited");
       } else {
         setStatus("error");
       }
@@ -132,7 +136,10 @@ export default function Community() {
   };
 
   const problem =
-    status === "error" || status === "invalidMessage" || status === "invalidEmail"
+    status === "error" ||
+    status === "limited" ||
+    status === "invalidMessage" ||
+    status === "invalidEmail"
       ? text[status]
       : null;
 
