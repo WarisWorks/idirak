@@ -332,8 +332,9 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (77)
+## Articles (78)
 
+- [Model Quantization — How Are Large AI Models Shrunk to Run on Your Own Computer?](https://www.idirak.com/articles/model-quantization): What quantization is, how Q4_K_M, Q8_0 and other GGUF versions differ, how GPTQ, AWQ and QLoRA work, how much quality is lost, and which version to choose for your own computer.
 - [AI Chips Explained — What Is the Difference Between CPU, GPU, TPU and NPU?](https://www.idirak.com/articles/ai-chips-gpu-tpu-npu): Why AI runs on GPUs and TPUs instead of CPUs: how parallel matrix math, Tensor Cores, HBM memory bandwidth, NVIDIA Blackwell/Rubin, Google TPUs, AWS Trainium and on-device NPUs work—and what matters when buying hardware for local AI.
 - [AI Recursive Self-Improvement — What Did Anthropic's "Speed Limit" Pilot Show?](https://www.idirak.com/articles/ai-self-improvement-speed-limit): What recursive self-improvement (RSI) means, how Anthropic's 14-day waiting period for its new model went, what METR's independent assessment found, and why it matters.
 - [Post-Quantum Cryptography (PQC) — How Is Digital Security Protected in the Age of Quantum Computers and AI?](https://www.idirak.com/articles/post-quantum-cryptography): How quantum computers threaten RSA and elliptic-curve cryptography, what ML-KEM, ML-DSA and hybrid schemes are, the harvest-now-decrypt-later risk, and why the move to PQC sped up in December 2026.

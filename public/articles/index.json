@@ -1,5 +1,42 @@
 [
   {
+    "id": "model-quantization",
+    "title": {
+      "uy": "مودېلنى مىقدارلاشتۇرۇش (Quantization) — چوڭ AI مودېلىنى قانداق كىچىكلىتىپ ئۆز كومپيۇتېرىڭىزدا ئىجرا قىلىسىز؟",
+      "en": "Model Quantization — How Are Large AI Models Shrunk to Run on Your Own Computer?"
+    },
+    "description": {
+      "uy": "مىقدارلاشتۇرۇش نېمە؟ Q4_K_M، Q8_0 ۋە GGUF نۇسخىلىرىنىڭ پەرقى، GPTQ، AWQ ۋە QLoRA ئۇسۇللىرى، سۈپەت قانچىلىك يوقىلىدۇ ۋە ئۆز كومپيۇتېرىڭىز ئۈچۈن قايسى نۇسخىنى تاللاش كېرەك؟",
+      "en": "What quantization is, how Q4_K_M, Q8_0 and other GGUF versions differ, how GPTQ, AWQ and QLoRA work, how much quality is lost, and which version to choose for your own computer."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2026-12-28",
+    "image": "/articles/images/model-quantization-art.webp",
+    "keywords": [
+      "quantization",
+      "model quantization",
+      "GGUF",
+      "Q4_K_M",
+      "Q8_0",
+      "GPTQ",
+      "AWQ",
+      "QLoRA",
+      "bitsandbytes",
+      "llama.cpp",
+      "Ollama",
+      "local LLM",
+      "مىقدارلاشتۇرۇش",
+      "مودېلنى كىچىكلىتىش",
+      "يەرلىك AI مودېلى"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-28"
+  },
+  {
     "id": "ai-chips-gpu-tpu-npu",
     "title": {
       "uy": "سۈنئىي ئىدراك ئۆزىكى (AI Chips) — GPU، TPU ۋە NPU نىڭ پەرقى نېمە؟",
