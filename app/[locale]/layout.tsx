@@ -146,7 +146,7 @@ export default async function RootLayout({
         {/* The Uyghur face (app/globals.css): most pages open on Uyghur text. */}
         <link
           rel="preload"
-          href="/fonts/alkatip-basma.woff2"
+          href="/fonts/noto-naskh-arabic-uyghur-400.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

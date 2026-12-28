@@ -33,13 +33,13 @@ export const OG_BACKGROUND_IMAGE =
  * so a build needs no network.
  */
 export const uyghurFont = fs.readFileSync(
-  path.join(process.cwd(), "public/fonts/alkatip-basma.ttf"),
+  path.join(process.cwd(), "public/fonts/noto-naskh-arabic-card-400.ttf"),
 );
 
 /** The font list every card hands to ImageResponse. */
 export const ogFonts = [
   {
-    name: "Alkatip",
+    name: "Uyghur",
     data: uyghurFont as unknown as ArrayBuffer,
     weight: 400 as const,
     style: "normal" as const,

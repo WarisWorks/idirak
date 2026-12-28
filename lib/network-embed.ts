@@ -122,10 +122,10 @@ export function mountNetworkBar(
   const theme = data.theme === "light" || data.theme === "dark" ? data.theme : "auto";
   const tool = find(entries, location.hostname, data.tool ? Number(data.tool) : null);
   const others = related(entries, tool, relatedCount);
-  const font = "Idirak ALKATIP Basma";
+  const font = "Idirak Noto Naskh Arabic";
 
   const css =
-    `@font-face{font-family:'${font}';src:url('${origin}/fonts/alkatip-basma.woff2') format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;}` +
+    `@font-face{font-family:'${font}';src:url('${origin}/fonts/noto-naskh-arabic-uyghur-400.woff2') format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;}` +
     ".idk-net{--idk-bg:#f7f8fb;--idk-fg:#3b4252;--idk-muted:#6b7280;--idk-link:#3b5bdb;--idk-line:#e3e6ee;" +
     "display:block;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;border-top:1px solid var(--idk-line);" +
     `background:var(--idk-bg);color:var(--idk-fg);font:13px/1.9 '${font}',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;}` +

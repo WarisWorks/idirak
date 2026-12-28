@@ -39,7 +39,7 @@ export const CARD_DESIGN_SOURCES = [
   "app/[locale]/tools/category/[slug]/opengraph-image.tsx",
   "lib/og-theme.ts",
   "lib/og-text.ts",
-  "public/fonts/alkatip-basma.ttf",
+  "public/fonts/noto-naskh-arabic-card-400.ttf",
 ];
 
 export const DESIGN_VERSION_SOURCE = "lib/og-card-version.ts";

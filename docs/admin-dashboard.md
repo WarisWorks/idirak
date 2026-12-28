@@ -20,7 +20,7 @@ can be used side by side.
 | Publishing writes | `content/news/<date>-<slug>.md` | `public/articles/index.json`, `content/articles/<id>.json`, `public/articles/images/<id>-art.webp`, `public/llms.txt` |
 | Drafts | `content/drafts/news/` | `content/drafts/articles/` |
 
-- **Uyghur editing:** Uyghur fields are right-to-left and use ALKATIP Basma;
+- **Uyghur editing:** Uyghur fields are right-to-left and use Noto Naskh Arabic;
   English words inside them keep their order. English fields and slugs are
   left-to-right. There is a preview for both bodies.
 - **URLs never change:** a published post's date and slug and a published

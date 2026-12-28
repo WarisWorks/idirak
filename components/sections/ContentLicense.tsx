@@ -157,7 +157,7 @@ function Panel({ language }: { language: Language }) {
   const t = copy[language];
   const isUy = language === "uy";
   const dir = isUy ? "rtl" : "ltr";
-  // ALKATIP-style Uyghur script needs the extra line-height; English keeps the
+  // Naskh-style Uyghur script needs the extra line-height; English keeps the
   // page's default stack so it does not inherit the loose leading.
   const script = isUy ? "font-uyghur leading-loose" : "";
 

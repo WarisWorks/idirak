@@ -35,7 +35,7 @@ for (const [path, language, locale] of [["/en", "en", "en"], ["/ug", "uy", "ug"]
   const faces = sheets.flatMap(sheet => [...sheet.css.matchAll(/@font-face\s*\{([^}]+)\}/g)]
     .map(match => ({ ...properties(match[1]), stylesheet: sheet.url })));
   const preloads = links.filter(link => link.rel === "preload" && link.as === "font").map(link => new URL(link.href, base).href);
-  assert.ok(preloads.includes(new URL("/fonts/alkatip-basma.woff2", base).href), `${path}: Uyghur preload retained`);
+  assert.ok(preloads.includes(new URL("/fonts/noto-naskh-arabic-uyghur-400.woff2", base).href), `${path}: Uyghur preload retained`);
 
   for (const [index, variable, preload] of [[0, "--font-code", true], [1, "--font-grotesk", false]]) {
     const entry = provenance.fonts[index];

@@ -31,12 +31,12 @@ import AnnouncementBar from "@/components/ui/AnnouncementBar";
 const copy = {
   uy: {
     eyebrow: "ئۇيغۇر تىلى ئۈچۈن ياسالغان AI ئېكولوگىيە سىستېمىسى",
-    titleA: "تىل، مەدەنىيەت ۋە بىلىم ئۈچۈن",
-    titleB: "ئۇيغۇرچە سۈنئىي ئىدراك.",
+    titleA: "ئۇيغۇرچە ئۆگىنىڭ، ئوقۇڭ ۋە يېزىڭ.",
+    titleB: "ھەر بىر ئائىلە ئۈچۈن ھەقسىز.",
     description:
-      "Idirak بولسا تەرجىمە، ئاۋاز تونۇش، OCR، مائارىپ، ئىجادىيەت ۋە كۈندىلىك ئىشلەپچىقىرىشنى بىرلەشتۈرگەن ئۇيغۇرچە AI ئېكولوگىيە سىستېمىسى.",
-    primary: "قورال تېپىش",
-    secondary: "زامان AI نى سىناش",
+      "دەرسلەر، ئېلىپبە مەشىقى، كىتابلار، ئىملا تەكشۈرۈش ۋە لۇغەت — بالىلار، ئاتا-ئانىلار ۋە تىل ئۆگەنگۈچىلەر ئۈچۈن، قەيەردە ياشىشىڭىزدىن قەتئىينەزەر.",
+    primary: "ئۆگىنىشنى باشلاش",
+    secondary: "قورال تېپىش",
     explore: "بارلىق قوراللارنى كۆرۈش",
     tools: "قورال ۋە مۇلازىمەت",
     languages: "ئۇيغۇرچە ئالدىن",
@@ -51,12 +51,12 @@ const copy = {
   },
   en: {
     eyebrow: "The AI ecosystem built for the Uyghur language",
-    titleA: "Intelligence for language,",
-    titleB: "culture, and knowledge.",
+    titleA: "Learn, read and write Uyghur.",
+    titleB: "Free, for every family.",
     description:
-      "Idirak brings translation, speech, OCR, education, creativity, and everyday productivity into one connected Uyghur-first AI ecosystem.",
-    primary: "Find a tool",
-    secondary: "Try Zaman AI",
+      "Lessons, alphabet practice, books, a spell checker and a dictionary, for children, parents and anyone learning the language, wherever you live.",
+    primary: "Start learning",
+    secondary: "Find a tool",
     explore: "Browse all tools",
     tools: "tools and services",
     languages: "Uyghur-first",
@@ -172,21 +172,18 @@ export default function Hero() {
 
             <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
               <Link
-                href="#products"
+                href="#learn"
                 className="v2-primary-button h-12 grow px-6 sm:grow-0"
               >
-                <Search aria-hidden="true" className="h-4 w-4" />
                 {content.primary}
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
+                <ArrowDown aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
-                href={projectUrl("zaman")}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#products"
                 className="v2-secondary-button h-12 grow px-6 sm:grow-0"
               >
+                <Search aria-hidden="true" className="h-4 w-4" />
                 {content.secondary}
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
               </Link>
             </div>
 

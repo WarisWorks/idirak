@@ -4,26 +4,33 @@
 @tailwind utilities;
 
 /*
-  ALKATIP Basma, the Uyghur typeface used across Idirak's projects, served from
-  this site. It replaces UKIJ Ekran from a third-party font host, whose CSS
+  Noto Naskh Arabic, the Uyghur typeface, served from this site under the SIL
+  Open Font License (public/fonts/OFL-noto-naskh-arabic.txt). It replaces UKIJ Ekran from a third-party font host, whose CSS
   @import blocked first paint until that host answered. `swap` shows text in
   the fallback font at once; the unicode-range keeps the face to Arabic script,
   so English stays in the system font and pages without Uyghur never fetch it.
   The articles stylesheet and the share-card renderer use the same files.
 */
 @font-face {
-  font-family: "ALKATIP Basma";
-  src:
-    url("/fonts/alkatip-basma.woff2") format("woff2"),
-    url("/fonts/alkatip-basma.ttf") format("truetype");
+  font-family: "Noto Naskh Arabic";
+  src: url("/fonts/noto-naskh-arabic-uyghur-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
 }
 
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("/fonts/noto-naskh-arabic-uyghur-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 :root {
-  --font-uyghur: "ALKATIP Basma", ui-sans-serif, system-ui, sans-serif;
+  --font-uyghur: "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
   /* --font-code and --font-grotesk come from next/font in app/layout.tsx. */
   color-scheme: dark;
 }
@@ -1128,12 +1135,12 @@ main > div[id] {
 /*
   The homepage runs to some 45,000px on a phone, and laying all of it out
   before the first paint was most of its main-thread time. Sections after the
-  hero and the tool directory skip style, layout and paint until they near the
+  hero, learning path and tool directory skip style, layout and paint until they near the
   viewport; `auto` keeps each one's last real height, so the scrollbar and
   anchor jumps stay steady once a section has rendered. They stay in the
   accessibility tree and in find-in-page.
 */
-.v2-home-main > :nth-child(n + 3) {
+.v2-home-main > :nth-child(n + 4) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
@@ -2043,7 +2050,7 @@ blockquote,
   display: inline-flex !important;
 }
 
-/* Uyghur text shown in Latin or Cyrillic (components/script): ALKATIP only
+/* Uyghur text shown in Latin or Cyrillic (components/script): Noto Naskh Arabic only
    covers Arabic script, so without this `font-uyghur` would fall back to the
    browser's default serif for those letters. */
 [lang="ug-Latn"] .font-uyghur,

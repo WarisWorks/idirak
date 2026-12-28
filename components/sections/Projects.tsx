@@ -33,7 +33,7 @@ import {
   TOOLS_INDEX_PATH,
 } from "@/lib/categories";
 import { useLanguage } from "@/lib/i18n/context";
-import { featuredDirectoryOrder } from "@/lib/directory-order";
+import { featuredDirectoryOrder, HOME_TOOL_COUNT } from "@/lib/directory-order";
 import { searchTools } from "@/lib/tool-search";
 import ProjectGrid from "@/components/sections/ProjectGrid";
 
@@ -90,9 +90,9 @@ function readServerPageSize() {
 const copy = {
   uy: {
     eyebrow: "مەھسۇلات مۇندەرىجىسى",
-    title: "بارلىق ئىدراك قوراللىرى بىر جايدا",
+    title: "ئالدى بىلەن مۇشۇ ئالتە قورالنى سىناڭ",
     description:
-      "AI، تىل، مائارىپ، لايىھە، ئويۇن ۋە كۈندىلىك ئىشلار ئۈچۈن ياسالغان بارلىق مۇلازىمەتلەرنى ئىزدەڭ ۋە سۈزۈڭ.",
+      "ئۇيغۇرچە ئۆگىنىش، ئوقۇش ۋە يېزىش ئۈچۈن. باشقا قوراللارنى ئىزدەڭ ياكى تۈر بويىچە تاللاڭ.",
     search: "قورال، ئىقتىدار ياكى تۈر ئىزدەڭ...",
     all: "ھەممىسى",
     results: "نەتىجە",
@@ -102,7 +102,7 @@ const copy = {
     clear: "سۈزگۈچنى تازىلاش",
     shortcut: "تېز ئىزدەش",
     categoryPage: "بۇ تۈرنىڭ تولۇق بېتىنى كۆرۈش",
-    allTools: "ھەممىسىنى بىر بەتتە كۆرۈش",
+    allTools: (count: number) => `بارلىق ${count} قورالنى كۆرۈش`,
     previous: "ئالدىنقى",
     next: "كېيىنكى",
     pages: "قورال بەتلىرى",
@@ -110,9 +110,9 @@ const copy = {
   },
   en: {
     eyebrow: "Product directory",
-    title: "Every Idirak tool, in one place",
+    title: "Six tools to start with",
     description:
-      "Search and filter the complete ecosystem of AI, language, education, design, games, and everyday productivity services.",
+      "For learning, reading and writing Uyghur. Search or pick a category to find the rest.",
     search: "Search tools, capabilities, or categories...",
     all: "All",
     results: "results",
@@ -122,7 +122,7 @@ const copy = {
     clear: "Clear filters",
     shortcut: "Quick search",
     categoryPage: "View this category page",
-    allTools: "See all on one page",
+    allTools: (count: number) => `See all ${count} tools`,
     previous: "Previous",
     next: "Next",
     pages: "Tool pages",
@@ -238,14 +238,15 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
     return searchTools(scope, query);
   }, [activeCategory, query]);
 
-  const pageCount = getPageCount(filteredTools.length, pageSize);
+  // Until someone searches or picks a category, only the first six show.
+  const browsing = query.trim() !== "" || activeCategory !== ALL_CATEGORIES;
+  const pageCount = !browsing ? 1 : getPageCount(filteredTools.length, pageSize);
   // The page size follows the viewport, so a page seeded from the URL — or one
   // held across a rotation — can fall past the end of the list.
   const currentPage = clampPage(page, pageCount);
-  const visibleTools = filteredTools.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize,
-  );
+  const visibleTools = browsing
+    ? filteredTools.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    : filteredTools.slice(0, HOME_TOOL_COUNT);
   const pageItems = useMemo(
     () => buildPageItems(currentPage, pageCount),
     [currentPage, pageCount],
@@ -348,70 +349,76 @@ function ProjectDirectory({ searchParams }: { searchParams: ParamReader }) {
           ))}
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-          <p className="text-sm text-n-3 rtl:text-base">
-            <strong className="font-semibold text-n-2">
-              {filteredTools.length}
-            </strong>{" "}
-            {content.results}
-          </p>
-          <div className="flex flex-wrap items-center gap-x-4">
-            {[
-              { id: 37, uy: "ئۇيغۇرچە كىتابلار — كىتابخۇمار", en: "Uyghur books — Kitabhumar" },
-              { id: 101, uy: "ئۇيغۇرچە خاتىرە ئەپى — پۈتۈك", en: "Uyghur notes — Pütük" },
-              { id: 15, uy: "ئۇيغۇر ئالىم — رەسىم ۋە تەرجىمىھال", en: "Uyghur Scholar — portraits and biographies" },
-            ].map((entry) => {
-              const project = projectRegistry.find(({ id }) => id === entry.id);
-              return project && (
-                <a
-                  key={entry.id}
-                  href={project.canonicalUrl}
-                  lang={language === "uy" ? "ug" : "en"}
-                  dir={dir}
-                  className="flex min-h-11 items-center gap-1 text-sm font-medium text-color-1 hover:underline rtl:text-base rtl:font-['ALKATIP_Basma']"
+        {browsing && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <p className="text-sm text-n-3 rtl:text-base">
+              <strong className="font-semibold text-n-2">
+                {filteredTools.length}
+              </strong>{" "}
+              {content.results}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-4">
+              {activeCategoryPath && (
+                <Link
+                  href={activeCategoryPath}
+                  className="flex min-h-11 items-center gap-1 text-sm font-medium text-color-1 hover:underline rtl:text-base"
                 >
-                  {entry[language]}
+                  {content.categoryPage}
                   <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                </a>
-              );
-            })}
-            <Link
-              href={TOOLS_INDEX_PATH}
-              className="flex min-h-11 items-center gap-1 text-sm font-medium text-color-1 hover:underline rtl:text-base"
-            >
-              {content.allTools}
-              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-            </Link>
-            {activeCategoryPath && (
-              <Link
-                href={activeCategoryPath}
-                className="flex min-h-11 items-center gap-1 text-sm font-medium text-color-1 hover:underline rtl:text-base"
-              >
-                {content.categoryPage}
-                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </Link>
-            )}
-            {(query || activeCategory !== ALL_CATEGORIES) && (
-              <button
-                type="button"
-                onClick={clear}
-                className="min-h-11 text-sm font-medium text-color-1 hover:underline rtl:text-base"
-              >
-                {content.clear}
-              </button>
-            )}
+                </Link>
+              )}
+              {(query || activeCategory !== ALL_CATEGORIES) && (
+                <button
+                  type="button"
+                  onClick={clear}
+                  className="min-h-11 text-sm font-medium text-color-1 hover:underline rtl:text-base"
+                >
+                  {content.clear}
+                </button>
+              )}
+            </div>
           </div>
-        </div>
+        )}
 
         <div
           id="tool-directory-results"
           ref={resultsRef}
           tabIndex={-1}
           className="mt-6 scroll-mt-28 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-color-1"
-          aria-label={`${content.results}: ${filteredTools.length}, ${content.page} ${currentPage} / ${pageCount}`}
+          aria-label={`${content.results}: ${browsing ? filteredTools.length : visibleTools.length}, ${content.page} ${currentPage} / ${pageCount}`}
         >
           <ProjectGrid projects={visibleTools} mobileLimit={MOBILE_PAGE_SIZE} withFrame />
         </div>
+
+        {!browsing && (
+          <div className="mt-8 flex flex-col items-center gap-4">
+            <Link href={TOOLS_INDEX_PATH} className="v2-primary-button h-12 px-8">
+              {content.allTools(projectRegistry.length)}
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
+            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-x-5">
+              {[
+                { id: 37, uy: "ئۇيغۇرچە كىتابلار — كىتابخۇمار", en: "Uyghur books — Kitabhumar" },
+                { id: 101, uy: "ئۇيغۇرچە خاتىرە ئەپى — پۈتۈك", en: "Uyghur notes — Pütük" },
+                { id: 15, uy: "ئۇيغۇر ئالىم — رەسىم ۋە تەرجىمىھال", en: "Uyghur Scholar — portraits and biographies" },
+              ].map((entry) => {
+                const project = projectRegistry.find(({ id }) => id === entry.id);
+                return project && (
+                  <a
+                    key={entry.id}
+                    href={project.canonicalUrl}
+                    lang={language === "uy" ? "ug" : "en"}
+                    dir={dir}
+                    className="flex min-h-11 items-center gap-1 text-sm font-medium text-color-1 hover:underline rtl:text-base"
+                  >
+                    {entry[language]}
+                    <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {pageCount > 1 && (
           <nav

@@ -1,19 +1,26 @@
 /* Admin dashboard only (app/admin/layout.tsx). It does not import the site's
    globals.css, so public pages keep their CSS bundle exactly as before. The
-   Uyghur face is the same ALKATIP Basma file the site serves. */
+   Uyghur face is the same Noto Naskh Arabic file the site serves. */
 @font-face {
-  font-family: "ALKATIP Basma";
-  src:
-    url("/fonts/alkatip-basma.woff2") format("woff2"),
-    url("/fonts/alkatip-basma.ttf") format("truetype");
+  font-family: "Noto Naskh Arabic";
+  src: url("/fonts/noto-naskh-arabic-uyghur-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
 }
 
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("/fonts/noto-naskh-arabic-uyghur-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 :root {
-  --font-uyghur: "ALKATIP Basma", ui-sans-serif, system-ui, sans-serif;
+  --font-uyghur: "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
   color-scheme: dark;
 }
 
@@ -25,7 +32,7 @@
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Uyghur fields: right-to-left, ALKATIP Basma for Arabic script. Latin words
+/* Uyghur fields: right-to-left, Noto Naskh Arabic for Arabic script. Latin words
    inside fall back to the system font through the face's unicode-range, and
    the bidi algorithm keeps mixed Uyghur/English runs in reading order. */
 .admin-uy {

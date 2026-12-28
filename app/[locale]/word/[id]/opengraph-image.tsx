@@ -85,7 +85,7 @@ export default async function WordOpengraphImage({ params }: Props) {
           <div
             style={{
               display: "flex",
-              fontFamily: "Alkatip",
+              fontFamily: "Uyghur",
               fontSize: 30,
               color: ACCENT,
               background: SURFACE,
@@ -102,7 +102,7 @@ export default async function WordOpengraphImage({ params }: Props) {
           {termLines.map((line, index) => (
             <div
               key={index}
-              style={{ display: "flex", fontFamily: "Alkatip", fontSize: termSize, lineHeight: 1.35, color: INK, whiteSpace: "nowrap" }}
+              style={{ display: "flex", fontFamily: "Uyghur", fontSize: termSize, lineHeight: 1.35, color: INK, whiteSpace: "nowrap" }}
             >
               {visualUyghurLine(line)}
             </div>
@@ -112,7 +112,7 @@ export default async function WordOpengraphImage({ params }: Props) {
             {definition.map((line, index) => (
               <div
                 key={index}
-                style={{ display: "flex", fontFamily: "Alkatip", fontSize: 32, lineHeight: 1.6, color: MUTED, whiteSpace: "nowrap" }}
+                style={{ display: "flex", fontFamily: "Uyghur", fontSize: 32, lineHeight: 1.6, color: MUTED, whiteSpace: "nowrap" }}
               >
                 {visualUyghurLine(line)}
               </div>
@@ -130,7 +130,7 @@ export default async function WordOpengraphImage({ params }: Props) {
           }}
         >
           <div style={{ display: "flex", fontSize: 26, color: MUTED }}>idirak.com/word</div>
-          <div style={{ display: "flex", fontFamily: "Alkatip", fontSize: 26, color: MUTED }}>
+          <div style={{ display: "flex", fontFamily: "Uyghur", fontSize: 26, color: MUTED }}>
             {visualUyghurLine(word.topic)}
           </div>
         </div>

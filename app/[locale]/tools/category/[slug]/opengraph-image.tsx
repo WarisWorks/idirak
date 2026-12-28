@@ -111,7 +111,7 @@ export default async function CategoryOpengraphImage({ params }: Props) {
           <div
             style={{
               display: "flex",
-              fontFamily: "Alkatip",
+              fontFamily: "Uyghur",
               fontSize: uyghurNameFontSize(category.label.uy),
               lineHeight: 1.3,
               color: INK,
