@@ -1,7 +1,7 @@
 .page {
   position: relative;
   isolation: isolate;
-  /* Noto Naskh Arabic for Uyghur, the system sans for Latin (app/globals.css). */
+  /* UKIJ Tuz Tom for Uyghur, the system sans for Latin (app/globals.css). */
   font-family: var(--font-uyghur);
   --page-bg: rgb(var(--n-8));
   --page-border: rgb(var(--n-1) / 0.09);

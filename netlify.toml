@@ -24,7 +24,7 @@
     Access-Control-Allow-Origin = "*"
 
 [[headers]]
-  for = "/fonts/noto-naskh-arabic-uyghur-400.woff2"
+  for = "/fonts/ukij-tuz-tom.woff2"
   [headers.values]
     Access-Control-Allow-Origin = "*"
 

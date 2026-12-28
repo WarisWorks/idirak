@@ -16,7 +16,7 @@ import {
 } from "@/lib/og-theme";
 
 /**
- * Share card for one news post: the Uyghur headline in Noto Naskh Arabic, the
+ * Share card for one news post: the Uyghur headline in UKIJ Tuz Tom, the
  * category and date, and the Idirak mark. Next serves it as the post's
  * og:image and twitter:image.
  *

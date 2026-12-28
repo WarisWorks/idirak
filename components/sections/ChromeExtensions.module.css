@@ -270,7 +270,7 @@
   background: rgb(var(--n-8) / 0.66);
   padding: 0.35rem 0.5rem;
   color: rgb(var(--n-4));
-  font-family: "Noto Naskh Arabic", var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.5rem;
   letter-spacing: 0.02em;
   text-overflow: ellipsis;
@@ -286,7 +286,7 @@
 
 .extensionNumber {
   color: rgb(var(--extension-rgb) / 0.9);
-  font-family: "Noto Naskh Arabic", var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.5rem;
   letter-spacing: 0.12em;
   white-space: nowrap;
@@ -431,7 +431,7 @@
 
 .storeLabel {
   color: rgb(var(--n-4));
-  font-family: "Noto Naskh Arabic", var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   letter-spacing: 0.04em;
 }
 

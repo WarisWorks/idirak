@@ -239,7 +239,7 @@ export default function AetherNewTabPrivacy() {
 
         .font-ug,
         .font-ug * {
-          font-family: "Noto Naskh Arabic", serif !important;
+          font-family: "UKIJ Tuz Tom", serif !important;
         }
 
         .font-jp {

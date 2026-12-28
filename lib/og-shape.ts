@@ -7,7 +7,7 @@
  * lib/og-text.ts's word reversal cannot fix that.
  *
  * Here each letter is replaced by its contextual presentation form
- * (isolated / final / initial / medial, which Noto Naskh Arabic maps), and every
+ * (isolated / final / initial / medial, which UKIJ Tuz Tom maps), and every
  * run is put into visual left-to-right order: the words of a line reversed,
  * the letters of each Arabic run reversed, Latin and digit runs left as they
  * are. Satori then only has to draw the glyphs left to right.

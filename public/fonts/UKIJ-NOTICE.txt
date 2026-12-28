@@ -1,0 +1,10 @@
+UKIJ Tuz Tom, Version 2.00, February 9, 2004
+Designers: Alim Ahat, Adiljan Abliz (Uchqur)
+Uyghur Computer Science Association (UKIJ), http://www.ukij.org
+
+Notice inside the font file:
+"Uyghur Computer Science Association. Free distributed and all rights reserved. http://www.ukij.org"
+
+ukij-tuz-tom.ttf is the original file, unmodified. ukij-tuz-tom.woff2 is the
+same complete font, compressed for the web. The MIT License of this repository
+does not cover these files.

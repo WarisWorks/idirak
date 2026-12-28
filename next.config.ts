@@ -337,7 +337,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/fonts/noto-naskh-arabic-uyghur-400.woff2",
+        source: "/fonts/ukij-tuz-tom.woff2",
         headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
       },
       {

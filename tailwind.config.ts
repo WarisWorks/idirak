@@ -48,9 +48,9 @@ const config: Config = {
         uyghur: ["var(--font-uyghur)"],
         // The Uyghur face first: it only covers Arabic script (unicode-range), and
         // without it Uyghur labels in these fonts fall back to the device's font.
-        code: ['"Noto Naskh Arabic"', "var(--font-code)"],
-        grotesk: ['"Noto Naskh Arabic"', "var(--font-grotesk)"],
-        mono: ['"Noto Naskh Arabic"', ...fontFamily.mono],
+        code: ['"UKIJ Tuz Tom"', "var(--font-code)"],
+        grotesk: ['"UKIJ Tuz Tom"', "var(--font-grotesk)"],
+        mono: ['"UKIJ Tuz Tom"', ...fontFamily.mono],
       },
       letterSpacing: {
         tagline: ".15em",
