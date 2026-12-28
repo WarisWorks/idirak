@@ -140,7 +140,7 @@
   background: rgb(var(--n-8) / 0.82);
   padding: 0.32em 0.7em;
   color: rgb(var(--n-2));
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 1em;
   letter-spacing: 0.02em;
   backdrop-filter: blur(6px);
@@ -207,7 +207,7 @@
 .coreLabel {
   margin-top: 0.25rem;
   color: rgb(var(--n-3));
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.58rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;

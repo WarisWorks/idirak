@@ -31,7 +31,7 @@ import { createHash } from "node:crypto";
  * rewording it moves the URL without dragging the whole project registry into
  * this value.
  */
-export const OG_CARD_DESIGN_VERSION = "4edc7213f2c4598b";
+export const OG_CARD_DESIGN_VERSION = "dfe1f944913b52e9";
 
 /**
  * A stable, short version for one card, covering both what it says and the

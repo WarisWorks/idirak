@@ -199,15 +199,15 @@ export default function LocalizedHomePage({
         <Header />
 
         <main className="v2-home-main">
-          {/* Tools first, then what is new, then the family learning path,
-              the flagship projects, games and extensions, and last the ways
+          {/* The family learning path first, then six tools to start with,
+              what is new, the flagship projects, games and extensions, and last the ways
               to talk back and keep in touch. The longer explanatory sections
               live on /platform. */}
           <Hero />
+          <LearningPath />
           <Projects />
           <LatestNews posts={latestNews} />
           <WordOfTheDay words={glossaryWords} buildDay={tokyoDay()} />
-          <LearningPath />
           <Pricing />
           <Games />
           <ChromeExtensions />

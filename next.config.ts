@@ -337,7 +337,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/fonts/alkatip-basma.woff2",
+        source: "/fonts/ukij-tuz-tom.woff2",
         headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
       },
       {

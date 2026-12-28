@@ -116,7 +116,7 @@ export default async function OpengraphImage({ params }: Props) {
           <div
             style={{
               display: "flex",
-              fontFamily: "Alkatip",
+              fontFamily: "Uyghur",
               fontSize: uyghurNameFontSize(tool.name.uy),
               lineHeight: 1.3,
               color: INK,

@@ -14,7 +14,7 @@
   "use strict";
   var script = document.currentScript;
   var origin = script && script.src ? new URL(script.src).origin : "https://www.idirak.com";
-  var FONT = "Idirak ALKATIP Basma";
+  var FONT = "Idirak UKIJ Tuz Tom";
 
   var LABELS = {
     ug: { tag: "بۈگۈنكى ئاتالغۇ", more: "ئىدراك لۇغىتىدە كۆرۈش", error: "ئاتالغۇنى يۈكلىگىلى بولمىدى." },
@@ -27,7 +27,7 @@
     style.setAttribute("data-idirak-font", "");
     style.textContent =
       "@font-face{font-family:'" + FONT + "';src:url('" + origin +
-      "/fonts/alkatip-basma.woff2') format('woff2');font-display:swap;" +
+      "/fonts/ukij-tuz-tom.woff2') format('woff2');font-weight:100 900;font-display:swap;" +
       "unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;}";
     document.head.appendChild(style);
   }

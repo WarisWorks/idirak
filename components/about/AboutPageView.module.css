@@ -89,7 +89,7 @@
   border-bottom: 1px solid rgb(var(--n-1) / 0.09);
   padding: 0.3rem 0.25rem 0.9rem;
   color: rgb(var(--n-3));
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.66rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -271,7 +271,7 @@
   top: 1.3rem;
   inset-inline-end: 1.4rem;
   color: rgb(var(--n-4));
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.68rem;
 }
 
@@ -316,7 +316,7 @@
   align-items: center;
   gap: 0.75rem;
   color: rgb(var(--n-4));
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.66rem;
 }
 
@@ -428,7 +428,7 @@
 .principleNumber {
   padding-top: 0.85rem;
   color: rgb(var(--n-4));
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.64rem;
 }
 

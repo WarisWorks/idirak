@@ -4,32 +4,39 @@
 @tailwind utilities;
 
 /*
-  ALKATIP Basma, the Uyghur typeface used across Idirak's projects, served from
-  this site. It replaces UKIJ Ekran from a third-party font host, whose CSS
+  UKIJ Tuz Tom, the Uyghur typeface, served from this site (see
+  public/fonts/UKIJ-NOTICE.txt). It replaces UKIJ Ekran from a third-party font host, whose CSS
   @import blocked first paint until that host answered. `swap` shows text in
   the fallback font at once; the unicode-range keeps the face to Arabic script,
   so English stays in the system font and pages without Uyghur never fetch it.
   The articles stylesheet and the share-card renderer use the same files.
 */
 @font-face {
-  font-family: "ALKATIP Basma";
-  src:
-    url("/fonts/alkatip-basma.woff2") format("woff2"),
-    url("/fonts/alkatip-basma.ttf") format("truetype");
-  font-weight: 400;
+  font-family: "UKIJ Tuz Tom";
+  src: url("/fonts/ukij-tuz-tom.woff2") format("woff2");
+  /* One weight, already bold: the range stops browsers from thickening it. */
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  /* The file's own line metrics leave out the deepest letter tails. */
+  descent-override: 49%;
   unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
 }
 
 :root {
-  --font-uyghur: "ALKATIP Basma", ui-sans-serif, system-ui, sans-serif;
+  --font-uyghur: "UKIJ Tuz Tom", ui-sans-serif, system-ui, sans-serif;
   /* --font-code and --font-grotesk come from next/font in app/layout.tsx. */
   color-scheme: dark;
 }
 
 * {
   scroll-behavior: smooth;
+}
+
+/* UKIJ Tuz Tom's letters end close to the next word (سىز كىم), and the space
+   itself comes from the system font, so Uyghur pages get slightly wider gaps. */
+html[lang="ug"] body {
+  word-spacing: 0.1em;
 }
 
 @layer base {
@@ -823,7 +830,7 @@ main > div[id] {
   border-radius: 0.35rem;
   background: rgb(var(--n-8) / 0.7);
   padding: 0.15rem 0.35rem;
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.625rem;
   line-height: 1;
 }
@@ -1119,7 +1126,7 @@ main > div[id] {
 
 .v2-kicker {
   color: rgb(var(--n-4));
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1128,12 +1135,12 @@ main > div[id] {
 /*
   The homepage runs to some 45,000px on a phone, and laying all of it out
   before the first paint was most of its main-thread time. Sections after the
-  hero and the tool directory skip style, layout and paint until they near the
+  hero, learning path and tool directory skip style, layout and paint until they near the
   viewport; `auto` keeps each one's last real height, so the scrollbar and
   anchor jumps stay steady once a section has rendered. They stay in the
   accessibility tree and in find-in-page.
 */
-.v2-home-main > :nth-child(n + 3) {
+.v2-home-main > :nth-child(n + 4) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
@@ -1325,7 +1332,7 @@ html:not(.dark) .v2-hero-title .v2-gradient-text {
   background: rgb(var(--n-8) / 0.86);
   padding: 0.55rem 0.75rem;
   color: rgb(var(--n-2));
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.67rem;
   box-shadow: 0 18px 50px rgb(0 0 0 / 0.12);
   backdrop-filter: blur(18px);
@@ -2043,7 +2050,7 @@ blockquote,
   display: inline-flex !important;
 }
 
-/* Uyghur text shown in Latin or Cyrillic (components/script): ALKATIP only
+/* Uyghur text shown in Latin or Cyrillic (components/script): UKIJ Tuz Tom only
    covers Arabic script, so without this `font-uyghur` would fall back to the
    browser's default serif for those letters. */
 [lang="ug-Latn"] .font-uyghur,
@@ -2622,7 +2629,7 @@ html.dark .v2-testimonial-glow {
 }
 .v2-testimonial-monogram {
   color: var(--card-accent);
-  font-family: var(--font-grotesk);
+  font-family: "UKIJ Tuz Tom", var(--font-grotesk);
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1;
@@ -2721,7 +2728,7 @@ html:not(.dark) .v2-testimonial-dot:not(.v2-testimonial-dot-active)::before {
 }
 
 .v2-path-number {
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   letter-spacing: 0.08em;
 }
 
@@ -2744,7 +2751,7 @@ html.dark .v2-path-stage {
 
 .v2-path-more {
   color: rgb(var(--n-3));
-  font-family: var(--font-code);
+  font-family: "UKIJ Tuz Tom", var(--font-code);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;

@@ -16,7 +16,7 @@ import {
 } from "@/lib/og-theme";
 
 /**
- * Share card for one news post: the Uyghur headline in ALKATIP Basma, the
+ * Share card for one news post: the Uyghur headline in UKIJ Tuz Tom, the
  * category and date, and the Idirak mark. Next serves it as the post's
  * og:image and twitter:image.
  *
@@ -132,7 +132,7 @@ export default async function NewsOpengraphImage({ params }: Props) {
               padding: "8px 26px",
             }}
           >
-            <span style={{ fontFamily: "Alkatip" }}>{visualUyghurLine(category.uy)}</span>
+            <span style={{ fontFamily: "Uyghur" }}>{visualUyghurLine(category.uy)}</span>
             <span style={{ color: MUTED, fontSize: 22 }}>{category.en}</span>
           </div>
         </div>
@@ -143,7 +143,7 @@ export default async function NewsOpengraphImage({ params }: Props) {
               key={index}
               style={{
                 display: "flex",
-                fontFamily: "Alkatip",
+                fontFamily: "Uyghur",
                 fontSize,
                 lineHeight: 1.45,
                 color: INK,
@@ -165,7 +165,7 @@ export default async function NewsOpengraphImage({ params }: Props) {
           }}
         >
           <div style={{ display: "flex", fontSize: 26, color: MUTED }}>idirak.com/news</div>
-          <div style={{ display: "flex", fontFamily: "Alkatip", fontSize: 28, color: MUTED }}>
+          <div style={{ display: "flex", fontFamily: "Uyghur", fontSize: 28, color: MUTED }}>
             {visualUyghurLine(formatUyghurDate(post.date))}
           </div>
         </div>

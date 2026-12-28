@@ -1,19 +1,20 @@
 /* Admin dashboard only (app/admin/layout.tsx). It does not import the site's
    globals.css, so public pages keep their CSS bundle exactly as before. The
-   Uyghur face is the same ALKATIP Basma file the site serves. */
+   Uyghur face is the same UKIJ Tuz Tom file the site serves. */
 @font-face {
-  font-family: "ALKATIP Basma";
-  src:
-    url("/fonts/alkatip-basma.woff2") format("woff2"),
-    url("/fonts/alkatip-basma.ttf") format("truetype");
-  font-weight: 400;
+  font-family: "UKIJ Tuz Tom";
+  src: url("/fonts/ukij-tuz-tom.woff2") format("woff2");
+  /* One weight, already bold: the range stops browsers from thickening it. */
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  /* The file's own line metrics leave out the deepest letter tails. */
+  descent-override: 49%;
   unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
 }
 
 :root {
-  --font-uyghur: "ALKATIP Basma", ui-sans-serif, system-ui, sans-serif;
+  --font-uyghur: "UKIJ Tuz Tom", ui-sans-serif, system-ui, sans-serif;
   color-scheme: dark;
 }
 
@@ -25,7 +26,7 @@
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Uyghur fields: right-to-left, ALKATIP Basma for Arabic script. Latin words
+/* Uyghur fields: right-to-left, UKIJ Tuz Tom for Arabic script. Latin words
    inside fall back to the system font through the face's unicode-range, and
    the bidi algorithm keeps mixed Uyghur/English runs in reading order. */
 .admin-uy {
@@ -140,7 +141,7 @@
   background: rgb(0 0 0 / 0.4);
   padding: 0.75rem;
   border-radius: 0.5rem;
-  font-family: var(--font-code, ui-monospace), monospace;
+  font-family: "UKIJ Tuz Tom", var(--font-code, ui-monospace), monospace;
   font-size: 0.85rem;
   line-height: 1.5;
 }

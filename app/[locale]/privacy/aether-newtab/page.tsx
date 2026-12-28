@@ -233,21 +233,13 @@ export default function AetherNewTabPrivacy() {
         @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap");
         @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap");
 
-        @font-face {
-          font-family: "ALKATIP Kitab";
-          src: url("https://db.onlinewebfonts.com/t/b326fc25b888194d2bf7dd5a998858cc.woff2")
-              format("woff2"),
-            url("https://db.onlinewebfonts.com/t/b326fc25b888194d2bf7dd5a998858cc.woff")
-              format("woff");
-        }
-
         body {
           font-family: "Outfit", sans-serif;
         }
 
         .font-ug,
         .font-ug * {
-          font-family: "ALKATIP Kitab", serif !important;
+          font-family: "UKIJ Tuz Tom", serif !important;
         }
 
         .font-jp {
