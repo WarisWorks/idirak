@@ -317,7 +317,7 @@
 
 .gameNumber {
   color: rgb(var(--game-rgb) / 0.9);
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.55rem;
   letter-spacing: 0.12em;
   white-space: nowrap;
@@ -394,7 +394,7 @@
   border: 0;
   background: transparent;
   color: rgb(var(--n-4));
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.5rem;
   letter-spacing: 0.04em;
 }
@@ -449,7 +449,7 @@
   border-radius: 0.55rem;
   padding: 0.35rem 0.48rem;
   color: rgb(var(--n-4));
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.5rem;
   letter-spacing: 0.08em;
 }

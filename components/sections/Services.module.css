@@ -171,7 +171,7 @@
   margin-top: 0.15rem;
   overflow: hidden;
   color: rgb(var(--n-4));
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.57rem;
   letter-spacing: 0.08em;
   text-overflow: ellipsis;
@@ -352,7 +352,7 @@
 
 .visionHud small {
   color: rgb(var(--n-4));
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.52rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -369,7 +369,7 @@
 
 .visionHud bdi {
   color: rgb(var(--accent-emerald));
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.65rem;
 }
 
@@ -479,7 +479,7 @@
 
 .capabilityIndex {
   color: rgb(var(--n-4));
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.58rem;
   letter-spacing: 0.08em;
 }
@@ -627,7 +627,7 @@
   background: rgb(var(--n-8) / 0.72);
   padding: 0.3rem 0.65rem;
   color: rgb(var(--n-2));
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.6rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -665,7 +665,7 @@
 
 .liveBadge {
   padding: 0.4rem 0.6rem;
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.55rem;
   letter-spacing: 0.08em;
   backdrop-filter: blur(16px);
@@ -695,7 +695,7 @@
 .cardNumber {
   display: block;
   color: rgb(var(--accent-blue));
-  font-family: var(--font-code);
+  font-family: "Noto Naskh Arabic", var(--font-code);
   font-size: 0.6rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;

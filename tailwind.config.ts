@@ -46,8 +46,11 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-uyghur)", ...fontFamily.sans],
         uyghur: ["var(--font-uyghur)"],
-        code: "var(--font-code)",
-        grotesk: "var(--font-grotesk)",
+        // The Uyghur face first: it only covers Arabic script (unicode-range), and
+        // without it Uyghur labels in these fonts fall back to the device's font.
+        code: ['"Noto Naskh Arabic"', "var(--font-code)"],
+        grotesk: ['"Noto Naskh Arabic"', "var(--font-grotesk)"],
+        mono: ['"Noto Naskh Arabic"', ...fontFamily.mono],
       },
       letterSpacing: {
         tagline: ".15em",
