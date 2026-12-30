@@ -2,6 +2,9 @@ import { Resend } from "resend";
 import { getNewsletterConfig } from "@/lib/newsletter/config";
 import { FormInputError, confirmationIdempotencyKey, formEvent, issueConfirmation, readFormJSON, validEmail } from "@/lib/public-form-security.mjs";
 
+import { verifyTurnstile } from "@/lib/turnstile.mjs";
+import { confirmationOrigin, permittedNewsletterRecipient } from "@/lib/newsletter/confirmation-origin.mjs";
+
 export const runtime = "nodejs";
 function reply(ok: boolean, code?: string, status = 200) {
   formEvent("newsletter_request", code ?? "accepted", status);
@@ -11,7 +14,7 @@ function reply(ok: boolean, code?: string, status = 200) {
 export async function POST(request: Request) {
   let payload: Record<string, unknown>;
   try {
-    payload = await readFormJSON(request, 2048);
+    payload = await readFormJSON(request, 4096);
   } catch (error) {
     if (error instanceof FormInputError) return reply(false, error.code, error.status);
     return reply(false, "invalid_request", 400);
@@ -23,6 +26,9 @@ export async function POST(request: Request) {
   if (payload.company !== undefined && typeof payload.company !== "string") return reply(false, "invalid_request", 400);
   const email = typeof payload.email === "string" ? payload.email.toLowerCase() : "";
   if (!validEmail(email)) return reply(false, "invalid_email", 400);
+  const origin = confirmationOrigin();
+  if (!origin || !permittedNewsletterRecipient(email)) return reply(false, "temporarily_unavailable", 503);
+  if (!(await verifyTurnstile(payload.turnstileToken, "newsletter"))) return reply(false, "verification_failed", 403);
   const secret = process.env.NEWSLETTER_CONFIRM_SECRET?.trim();
   if (!secret || secret.length < 32) return reply(false, "temporarily_unavailable", 503);
 
@@ -30,7 +36,7 @@ export async function POST(request: Request) {
     const config = getNewsletterConfig();
     const resend = new Resend(config.apiKey);
     const token = issueConfirmation(email, secret);
-    const url = new URL("https://www.idirak.com/api/newsletter/confirm");
+    const url = new URL("/api/newsletter/confirm", origin);
     url.searchParams.set("token", token);
     const sent = await resend.emails.send({
       from: config.from, to: email,

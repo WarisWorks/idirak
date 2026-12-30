@@ -46,9 +46,21 @@ process.env.NEWSLETTER_FROM = "Idirak <news@example.com>";
 process.env.FEEDBACK_TO = "feedback@example.com";
 process.env.RESEND_NEWSLETTER_SEGMENT_ID = "segment";
 process.env.NEWSLETTER_CONFIRM_SECRET = "mock-only-secret-at-least-32-characters";
+process.env.TURNSTILE_SECRET = "mock-cf-secret";
+process.env.TURNSTILE_HOSTNAMES = "www.idirak.com";
+const usedTokens = new Set();
+const originalFetch = globalThis.fetch;
+globalThis.fetch = async (url, options) => {
+  assert.equal(url, "https://challenges.cloudflare.com/turnstile/v0/siteverify");
+  const token = options.body.get("response");
+  const action = token?.startsWith("feedback-") ? "feedback" : token?.startsWith("newsletter-") ? "newsletter" : "";
+  if (!action || usedTokens.has(token)) return Response.json({success:false});
+  usedTokens.add(token);
+  return Response.json({success:true, hostname:"www.idirak.com", action});
+};
 const origin = "https://www.idirak.com";
 const post = (path, body, type = "application/json") => new Request(origin+path,{method:"POST",headers:{origin,"content-type":type},body:typeof body==="string"?body:JSON.stringify(body)});
-const feedbackBody = {kind:"other", message:"hello' OR 1=1-- <script>alert(1)</script>", language:"uy", page:"/ug", contact:"a@b.com", company:""};
+const feedbackBody = {kind:"other", message:"hello' OR 1=1-- <script>alert(1)</script>", language:"uy", page:"/ug", contact:"a@b.com", company:"", turnstileToken:"feedback-first"};
 
 test("feedback accepts text but not HTML rendering, honeypots or invalid replies",async()=>{
   mock.sends.length=0;
@@ -65,7 +77,7 @@ test("feedback accepts text but not HTML rendering, honeypots or invalid replies
 
 test("signup sends confirmation only; GET is read-only; valid POST activates contact",async()=>{
   mock.sends.length=0; mock.writes.length=0; mock.contacts.clear();
-  assert.equal((await signup.POST(post("/api/newsletter/subscribe",{email:"x@example.com",company:""}))).status,200);
+  assert.equal((await signup.POST(post("/api/newsletter/subscribe",{email:"x@example.com",company:"",turnstileToken:"newsletter-first"}))).status,200);
   assert.equal(mock.sends.length,1);
   assert.equal(mock.writes.length,0);
   const link = mock.sends[0].payload.text.match(/https:\/\/www\.idirak\.com\/api\/newsletter\/confirm\?token=[A-Za-z0-9_.-]+/)[0];
@@ -85,12 +97,20 @@ test("signup sends confirmation only; GET is read-only; valid POST activates con
 test("unconfigured or failed email provider returns 503 without exposing provider data",async()=>{
   const secret=process.env.NEWSLETTER_CONFIRM_SECRET;
   delete process.env.NEWSLETTER_CONFIRM_SECRET;
-  const response=await signup.POST(post("/api/newsletter/subscribe",{email:"x@example.com"}));
+  const response=await signup.POST(post("/api/newsletter/subscribe",{email:"x@example.com",turnstileToken:"newsletter-missing-config"}));
   assert.equal(response.status,503);
   assert.deepEqual(await response.json(),{ok:false,code:"temporarily_unavailable"});
   process.env.NEWSLETTER_CONFIRM_SECRET=secret;
   mock.failSend=true;
-  assert.equal((await feedback.POST(post("/api/feedback",feedbackBody))).status,503);
+  assert.equal((await feedback.POST(post("/api/feedback",{...feedbackBody,turnstileToken:"feedback-failure"}))).status,503);
   mock.failSend=false;
 });
-test.after(()=>hooks.deregister());
+test("missing, wrong-action and replayed Turnstile tokens cause rejection before provider operations",async()=>{
+  const prior=mock.sends.length;
+  assert.equal((await feedback.POST(post("/api/feedback",{...feedbackBody,turnstileToken:""}))).status,403);
+  assert.equal((await feedback.POST(post("/api/feedback",{...feedbackBody,turnstileToken:"newsletter-wrong-surface"}))).status,403);
+  assert.equal((await feedback.POST(post("/api/feedback",feedbackBody))).status,403);
+  assert.equal((await signup.POST(post("/api/newsletter/subscribe",{email:"x@example.com",turnstileToken:"newsletter-first"}))).status,403);
+  assert.equal(mock.sends.length,prior);
+});
+test.after(()=>{ globalThis.fetch=originalFetch; hooks.deregister(); });

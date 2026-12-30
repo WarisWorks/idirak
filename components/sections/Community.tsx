@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PublicFormTurnstile from "@/components/ui/PublicFormTurnstile";
 import { usePathname } from "next/navigation";
 import {
   CheckCircle,
@@ -84,9 +85,12 @@ export default function Community() {
   const [contact, setContact] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [isSending, setIsSending] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [verificationReset, setVerificationReset] = useState(0);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!turnstileToken || isSending) return;
     const company = String(new FormData(event.currentTarget).get("company") || "");
 
     if (message.trim().length < 3) {
@@ -106,6 +110,7 @@ export default function Community() {
           message,
           contact: contact.trim(),
           company,
+          turnstileToken,
           language,
           page: pathname,
         }),
@@ -128,6 +133,8 @@ export default function Community() {
       setStatus("error");
     } finally {
       setIsSending(false);
+      setTurnstileToken("");
+      setVerificationReset(n => n + 1);
     }
   };
 
@@ -278,9 +285,10 @@ export default function Community() {
                 </p>
               )}
 
+              <PublicFormTurnstile action="feedback" onToken={setTurnstileToken} resetKey={verificationReset} language={language} />
               <button
                 type="submit"
-                disabled={isSending}
+                disabled={isSending || !turnstileToken}
                 className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-color-1 px-6 py-3 font-medium text-white transition-colors hover:bg-color-1/80 disabled:cursor-not-allowed disabled:opacity-60 sm:justify-self-start"
               >
                 {isSending ? (

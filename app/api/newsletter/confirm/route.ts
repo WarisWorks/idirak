@@ -3,6 +3,8 @@ import { getNewsletterConfig } from "@/lib/newsletter/config";
 import { subscribeContact, sendWelcomeEmail } from "@/lib/newsletter/subscription";
 import { FormInputError, formEvent, limitedText, verifyConfirmation } from "@/lib/public-form-security.mjs";
 
+import { permittedNewsletterRecipient } from "@/lib/newsletter/confirmation-origin.mjs";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -42,7 +44,7 @@ export async function POST(request: Request) {
     return html("Invalid request.", status);
   }
   const email = verifyConfirmation(token, process.env.NEWSLETTER_CONFIRM_SECRET?.trim() || "");
-  if (!email) {
+  if (!email || !permittedNewsletterRecipient(email)) {
     formEvent("newsletter_confirm", "invalid_token", 400);
     return invalid();
   }

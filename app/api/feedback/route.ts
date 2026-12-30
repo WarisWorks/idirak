@@ -3,6 +3,8 @@ import { FEEDBACK_CONTACT_MAX, FEEDBACK_KIND_LABELS, FEEDBACK_MESSAGE_MAX, isFee
 import { getFeedbackConfig } from "@/lib/feedback-config";
 import { FormInputError, formEvent, readFormJSON, validEmail } from "@/lib/public-form-security.mjs";
 
+import { verifyTurnstile } from "@/lib/turnstile.mjs";
+
 export const runtime = "nodejs";
 
 function reply(ok: boolean, code?: string, status = 200) {
@@ -37,6 +39,8 @@ export async function POST(request: Request) {
   }
   if (message.length < 3 || message.length > FEEDBACK_MESSAGE_MAX || /\x00/.test(message)) return reply(false, "invalid_message", 400);
   if (contact && (contact.length > FEEDBACK_CONTACT_MAX || !validEmail(contact))) return reply(false, "invalid_email", 400);
+
+  if (!(await verifyTurnstile(payload.turnstileToken, "feedback"))) return reply(false, "verification_failed", 403);
 
   const config = getFeedbackConfig();
   if (!config) return reply(false, "temporarily_unavailable", 503);
