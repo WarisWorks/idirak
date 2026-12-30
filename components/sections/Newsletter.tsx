@@ -12,7 +12,7 @@ const newsletterCopy = {
     placeholder: "ئېلېكترونلۇق خەت ئادرېسىڭىز",
     button: "مۇشتەرى بولۇش",
     loading: "قوشۇلۇۋاتىدۇ",
-    success: "مۇشتەرى بولدىڭىز. تۇنجى ھەپتىلىك خەۋەر دۈشەنبە كۈنى كېلىدۇ.",
+    success: "ئېلېكترونلۇق خېتىڭىزنى تەكشۈرۈپ، مۇشتەرىلىكنى جەزملەشتۈرۈڭ.",
     error: "ھازىر مۇشتەرى قىلغىلى بولمىدى. سەل تۇرۇپ قايتا سىناڭ.",
     invalid: "توغرا ئېلېكترونلۇق خەت ئادرېسى كىرگۈزۈڭ.",
     cadence: "ھەر دۈشەنبە كۈنى بىر ئىدراك تۈرى",
@@ -25,7 +25,7 @@ const newsletterCopy = {
     placeholder: "Your email address",
     button: "Subscribe",
     loading: "Subscribing",
-    success: "You're subscribed. Your first weekly update arrives on Monday.",
+    success: "Check your inbox and confirm your subscription.",
     error: "We couldn't subscribe you right now. Please try again shortly.",
     invalid: "Enter a valid email address.",
     cadence: "One Idirak project every Monday",
@@ -62,7 +62,7 @@ export default function Newsletter({ projectCount }: { projectCount: number }) {
       const response = await fetch("/api/newsletter/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, company }),
+        body: JSON.stringify({ email: email.trim(), company }),
       });
       const result = (await response.json().catch(() => null)) as {
         code?: string;
@@ -123,6 +123,7 @@ export default function Newsletter({ projectCount }: { projectCount: number }) {
             <input
               id="newsletter-email"
               type="email"
+              maxLength={254}
               name="email"
               value={email}
               onChange={(e) => {

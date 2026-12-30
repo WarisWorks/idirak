@@ -104,7 +104,7 @@ export default function Community() {
         body: JSON.stringify({
           kind,
           message,
-          contact,
+          contact: contact.trim(),
           company,
           language,
           page: pathname,
