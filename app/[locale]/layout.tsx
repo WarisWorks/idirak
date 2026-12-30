@@ -1,3 +1,4 @@
+import { LaunchScreen, StartupImages } from "./LaunchScreen";
 import type { Metadata } from "next";
 import { PrefetchProvider } from "@/components/ui/SiteLink";
 import { LanguageProvider, Language } from "@/lib/i18n/context";
@@ -103,7 +104,7 @@ export const metadata: Metadata = {
     icon: [
       { url: "/assets/brainwave-symbol.svg", type: "image/svg+xml" },
     ],
-    apple: "/assets/brainwave-symbol.svg",
+    apple: "/app-icons/apple-touch-icon.png",
   },
 };
 
@@ -142,6 +143,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <StartupImages />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* The Uyghur face (app/globals.css): most pages open on Uyghur text. */}
         <link
@@ -155,9 +157,9 @@ export default async function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png" />
       </head>
       <body className="min-h-screen bg-n-8 font-sans text-n-1 antialiased">
+        <LaunchScreen />
         <SpriteDefs />
         <PrefetchProvider>
           <LanguageProvider initialLanguage={pageLanguage}>

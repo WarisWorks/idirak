@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-150 -150 300 300" fill="none">
+  <defs>
+    <linearGradient id="r" x1="0" y1=".15" x2="1" y2=".75">
+      <stop stop-color="#e4fff9"/><stop offset=".22" stop-color="#49defd"/>
+      <stop offset=".58" stop-color="#6779ff"/><stop offset=".87" stop-color="#c888ff"/>
+      <stop offset="1" stop-color="#ffebff"/>
+    </linearGradient>
+    <g id="loop" stroke="url(#r)" stroke-width=".68">
+      <ellipse rx="121" ry="76" transform="rotate(-29)"/>
+      <ellipse rx="123" ry="77" transform="rotate(-26)"/>
+      <ellipse rx="126" ry="78" transform="rotate(-23)"/>
+      <ellipse rx="129" ry="80" transform="rotate(-20)"/>
+      <ellipse rx="130" ry="83" transform="rotate(-17)"/>
+      <ellipse rx="131" ry="86" transform="rotate(-14)"/>
+      <ellipse rx="130" ry="90" transform="rotate(-11)"/>
+      <ellipse rx="128" ry="94" transform="rotate(-8)"/>
+      <ellipse rx="124" ry="98" transform="rotate(-5)"/>
+      <ellipse rx="119" ry="101" transform="rotate(-2)"/>
+      <ellipse rx="114" ry="103" transform="rotate(1)"/>
+      <ellipse rx="109" ry="104" transform="rotate(4)"/>
+    </g>
+  </defs>
+  <use xlink:href="#loop" opacity=".92"/>
+  <use xlink:href="#loop" opacity=".54" transform="rotate(68)"/>
+  <use xlink:href="#loop" opacity=".52" transform="rotate(121)"/>
+  <circle r="140" stroke="#88a9fd" stroke-width=".7" stroke-dasharray="1 9" opacity=".68"/>
+  <circle r="134" stroke="url(#r)" stroke-width=".48" opacity=".5"/>
+  <g fill="#c5fcff">
+    <circle cx="134" r="2.8"/><circle cx="-134" r="1.7"/><circle cy="-134" r="1.1"/>
+    <circle transform="rotate(-66)" cx="134" r="2"/><circle transform="rotate(137)" cx="134" r="2.2"/>
+  </g>
+  <g fill="#fff" transform="rotate(70) translate(134)">
+    <path d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11"/>
+  </g>
+</svg>
