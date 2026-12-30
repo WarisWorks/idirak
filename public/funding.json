@@ -22,17 +22,6 @@
       "tags": ["uyghur", "language-preservation", "digital-library", "education", "cultural-heritage", "low-resource-languages", "open-data"]
     },
     {
-      "guid": "uyghur-ocr",
-      "name": "Uyghur OCR",
-      "description": "Open-source OCR for printed Uyghur in Arabic script. It turns scanned books and PDFs into searchable Unicode text in the browser. The code, word list and benchmark are open; an open dataset of real scanned pages and a better Uyghur model are the next goals.",
-      "webpageUrl": { "url": "https://ocr.idirak.com", "wellKnown": "https://ocr.idirak.com/.well-known/funding-manifest-urls" },
-      "repositoryUrl": {
-        "url": "https://github.com/WarisWorks/uyghur-ocr", "wellKnown": "https://github.com/WarisWorks/uyghur-ocr/blob/main/.well-known/funding-manifest-urls"
-      },
-      "licenses": ["spdx:MIT"],
-      "tags": ["ocr", "uyghur", "arabic-script", "machine-learning", "nlp", "low-resource-languages", "dataset"]
-    },
-    {
       "guid": "uyghur-text",
       "name": "Uyghur Text",
       "description": "A dependency-free JavaScript SDK and browser-local workbench for Uyghur Unicode text engineering. It inspects, segments, validates and normalizes Uyghur text, detects scripts, shows invisible joining and bidi controls, and generates reusable right-to-left test fixtures for developers.",
