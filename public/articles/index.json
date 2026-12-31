@@ -1,5 +1,40 @@
 [
   {
+    "id": "reinforcement-learning",
+    "title": {
+      "uy": "كۈچەيتىلگەن ئۆگىنىش (Reinforcement Learning) — AI سىناش ۋە مۇكاپات ئارقىلىق قانداق ئۆگىنىدۇ؟",
+      "en": "Reinforcement Learning — How Does AI Learn Through Trial, Error and Rewards?"
+    },
+    "description": {
+      "uy": "كۈچەيتىلگەن ئۆگىنىش نېمە؟ AlphaZero، RLHF ۋە GRPO مىسالىدا AI نىڭ مۇكاپات ئارقىلىق قانداق ئۆگىنىدىغانلىقىنى چۈشىنىڭ.",
+      "en": "The basic concepts of reinforcement learning, how AlphaZero learned by playing against itself, how RLHF and GRPO train language models, and what happens when rewards are poorly designed."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "brain",
+    "date": "2026-12-31",
+    "image": "/articles/images/reinforcement-learning-art.webp",
+    "keywords": [
+      "reinforcement learning",
+      "RL",
+      "deep reinforcement learning",
+      "RLHF",
+      "GRPO",
+      "PPO",
+      "Q-learning",
+      "AlphaZero",
+      "reward",
+      "كۈچەيتىلگەن ئۆگىنىش",
+      "چوڭقۇر كۈچەيتىلگەن ئۆگىنىش",
+      "مۇكاپات",
+      "ماشىنا ئۆگىنىش"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2026-12-31"
+  },
+  {
     "id": "model-quantization",
     "title": {
       "uy": "مودېلنى مىقدارلاشتۇرۇش (Quantization) — چوڭ AI مودېلىنى قانداق كىچىكلىتىپ ئۆز كومپيۇتېرىڭىزدا ئىجرا قىلىسىز؟",
