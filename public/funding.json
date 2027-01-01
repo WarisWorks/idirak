@@ -21,6 +21,7 @@
       "licenses": ["spdx:MIT"],
       "tags": ["uyghur", "language-preservation", "digital-library", "education", "cultural-heritage", "low-resource-languages", "open-data"]
     },
+    {"guid": "uyghur-ocr", "name": "UyghurAI OCR", "description": "An OCR application that extracts editable text from images and PDFs, with particular support for Uyghur Arabic script and other right-to-left languages.", "webpageUrl": {"url": "https://aiocr.idirak.com", "wellKnown": "https://aiocr.idirak.com/.well-known/funding-manifest-urls"}, "repositoryUrl": {"url": "https://github.com/WarisWorks/ocr", "wellKnown": "https://github.com/WarisWorks/ocr/blob/main/.well-known/funding-manifest-urls"}, "licenses": ["spdx:MIT"], "tags": ["ocr", "uyghur", "arabic-script", "low-resource-languages"]},
     {
       "guid": "uyghur-text",
       "name": "Uyghur Text",
