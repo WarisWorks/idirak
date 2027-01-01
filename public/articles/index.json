@@ -1,5 +1,41 @@
 [
   {
+    "id": "tokenization",
+    "title": {
+      "uy": "بەلگىگە ئايرىش (Tokenization) — AI تېكىستنى قانداق پارچىلايدۇ، ئۇيغۇرچە نېمىشقا كۆپرەك token غا بۆلۈنىدۇ؟",
+      "en": "Tokenization — How Does AI Split Text into Tokens, and Why Does Uyghur Use More of Them?"
+    },
+    "description": {
+      "uy": "Token ۋە tokenizer نېمە؟ BPE، SentencePiece ۋە ئۇيغۇرچە تېكىستنىڭ نېمىشقا كۆپرەك token غا بۆلۈنىدىغانلىقىنى سىناق سانلىرى بىلەن چۈشىنىڭ.",
+      "en": "What tokens and tokenizers are, how the BPE algorithm builds a vocabulary, what SentencePiece changed, and our own tiktoken measurements showing why Uyghur text needs 3 to 7 times more tokens than English."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "code",
+    "date": "2027-01-01",
+    "image": "/articles/images/tokenization-art.webp",
+    "keywords": [
+      "tokenization",
+      "token",
+      "tokenizer",
+      "BPE",
+      "Byte-Pair Encoding",
+      "SentencePiece",
+      "WordPiece",
+      "tiktoken",
+      "o200k_base",
+      "cl100k_base",
+      "بەلگىگە ئايرىش",
+      "ئۇيغۇرچە token",
+      "سۆز بۆلىكى",
+      "تىل مودېلى"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2027-01-01"
+  },
+  {
     "id": "reinforcement-learning",
     "title": {
       "uy": "كۈچەيتىلگەن ئۆگىنىش (Reinforcement Learning) — AI سىناش ۋە مۇكاپات ئارقىلىق قانداق ئۆگىنىدۇ؟",

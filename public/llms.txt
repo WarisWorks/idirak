@@ -332,8 +332,9 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (79)
+## Articles (80)
 
+- [Tokenization — How Does AI Split Text into Tokens, and Why Does Uyghur Use More of Them?](https://www.idirak.com/articles/tokenization): What tokens and tokenizers are, how the BPE algorithm builds a vocabulary, what SentencePiece changed, and our own tiktoken measurements showing why Uyghur text needs 3 to 7 times more tokens than English.
 - [Reinforcement Learning — How Does AI Learn Through Trial, Error and Rewards?](https://www.idirak.com/articles/reinforcement-learning): The basic concepts of reinforcement learning, how AlphaZero learned by playing against itself, how RLHF and GRPO train language models, and what happens when rewards are poorly designed.
 - [Model Quantization — How Are Large AI Models Shrunk to Run on Your Own Computer?](https://www.idirak.com/articles/model-quantization): What quantization is, how Q4_K_M, Q8_0 and other GGUF versions differ, how GPTQ, AWQ and QLoRA work, how much quality is lost, and which version to choose for your own computer.
 - [AI Chips Explained — What Is the Difference Between CPU, GPU, TPU and NPU?](https://www.idirak.com/articles/ai-chips-gpu-tpu-npu): Why AI runs on GPUs and TPUs instead of CPUs: how parallel matrix math, Tensor Cores, HBM memory bandwidth, NVIDIA Blackwell/Rubin, Google TPUs, AWS Trainium and on-device NPUs work—and what matters when buying hardware for local AI.
