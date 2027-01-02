@@ -332,8 +332,10 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (83)
+## Articles (85)
 
+- [Bolt vs Lovable Compared — Building Websites and Apps with AI (2027 Guide)](https://www.idirak.com/articles/bolt-vs-lovable-ai-website-builders): A practical 2027 comparison of Bolt (bolt.new) and Lovable (lovable.dev): Bolt Cloud vs Lovable Cloud (Supabase), GitHub sync, custom domains, January 2027 pricing, a step-by-step Uyghur site example, and security/cost limits.
+- [AI Website & App Builders Beyond Bolt and Lovable — v0, Replit, Base44, Same and Grok Build (2027)](https://www.idirak.com/articles/ai-app-builders-v0-replit-base44): A verified January 2027 guide to AI website and app builders beyond Bolt and Lovable: v0 by Vercel, Replit Agent, Base44, Same, and Grok Build — features, official pricing, comparison table, and how to choose.
 - [AI Video Platforms Compared — Higgsfield, Runway and Luma Dream Machine (2027 Guide)](https://www.idirak.com/articles/ai-video-platforms-higgsfield-runway-luma): A practical 2027 guide comparing Higgsfield, Runway (Gen-4.5, Gen-4 Turbo, Aleph) and Luma Dream Machine (Ray3.2, Uni-1.1): models, pricing as of January 2027, how to pick a platform, prompt examples, and ethical limits.
 - [Prompt Injection & AI Agent Security — How Hidden Instructions Hijack Agents and How to Defend Them](https://www.idirak.com/articles/prompt-injection-agent-security): What direct and indirect prompt injection (OWASP LLM01) are, why Simon Willison's Lethal Trifecta puts tool-using AI agents at risk, why system prompts alone cannot stop attacks, and practical defenses.
 - [Mixture of Experts (MoE) — How Modern AI Models Reach Massive Scale Without Running Slowly](https://www.idirak.com/articles/mixture-of-experts-moe): How Mixture of Experts (MoE) lets modern LLMs like Mixtral 8x7B, DeepSeek-V3 and Qwen3 scale total parameters while activating only a fraction per token, plus VRAM vs. speed tradeoffs for local hardware.

@@ -1,5 +1,72 @@
 [
   {
+    "id": "bolt-vs-lovable-ai-website-builders",
+    "title": {
+      "uy": "Bolt بىلەن Lovable سېلىشتۇرمىسى — سۆز بىلەن تور بېكەت ۋە ئەپ ياساش",
+      "en": "Bolt vs Lovable Compared — Building Websites and Apps with AI (2027 Guide)"
+    },
+    "description": {
+      "uy": "Bolt (bolt.new) بىلەن Lovable (lovable.dev) نىڭ پەرقى نېمە؟ Bolt Cloud ۋە Lovable Cloud (Supabase)، GitHub ماسلىشىشى، 2027-يىلى يانۋار باھالىرى، ئۇيغۇرچە تور بېكەت ياساش مىسالى ۋە دىققەت قىلىدىغان چەكلىمىلەر.",
+      "en": "A practical 2027 comparison of Bolt (bolt.new) and Lovable (lovable.dev): Bolt Cloud vs Lovable Cloud (Supabase), GitHub sync, custom domains, January 2027 pricing, a step-by-step Uyghur site example, and security/cost limits."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "code",
+    "date": "2027-01-02",
+    "image": "/articles/images/bolt-vs-lovable-ai-website-builders-art.webp",
+    "keywords": [
+      "Bolt",
+      "bolt.new",
+      "StackBlitz",
+      "Lovable",
+      "lovable.dev",
+      "Lovable Cloud",
+      "Supabase",
+      "AI website builder",
+      "AI app builder",
+      "تور بېكەت ياساش",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "ai-app-builders-v0-replit-base44",
+    "title": {
+      "uy": "AI تور بېكەت ياساش سۇپىلىرى — v0، Replit، Base44، Same ۋە Grok Build",
+      "en": "AI Website & App Builders Beyond Bolt and Lovable — v0, Replit, Base44, Same and Grok Build (2027)"
+    },
+    "description": {
+      "uy": "Bolt ۋە Lovable دىن باشقا قايسى سۈنئىي ئىدراك تور بېكەت ياساش سۇپىلىرى بار؟ v0، Replit Agent، Base44، Same ۋە Grok Build نىڭ 2027-يىلى يانۋاردىكى باھاسى ۋە سېلىشتۇرمىسىنى ئوقۇڭ.",
+      "en": "A verified January 2027 guide to AI website and app builders beyond Bolt and Lovable: v0 by Vercel, Replit Agent, Base44, Same, and Grok Build — features, official pricing, comparison table, and how to choose."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "globe",
+    "date": "2027-01-02",
+    "image": "/articles/images/ai-app-builders-v0-replit-base44-art.webp",
+    "keywords": [
+      "v0",
+      "Vercel",
+      "Replit Agent",
+      "Base44",
+      "Same",
+      "same.new",
+      "Grok Build",
+      "AI website builder",
+      "AI app builder",
+      "vibe coding",
+      "تور بېكەت ياساش",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2027-01-02"
+  },
+  {
     "id": "ai-video-platforms-higgsfield-runway-luma",
     "title": {
       "uy": "AI سىن ياساش سۇپىلىرى — Higgsfield، Runway ۋە Luma Dream Machine سېلىشتۇرمىسى",
