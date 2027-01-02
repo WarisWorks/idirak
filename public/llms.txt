@@ -332,8 +332,11 @@
 - Japanese — Partial support
 - Turkish, Chinese, Arabic, Russian — Translation support
 
-## Articles (80)
+## Articles (83)
 
+- [AI Video Platforms Compared — Higgsfield, Runway and Luma Dream Machine (2027 Guide)](https://www.idirak.com/articles/ai-video-platforms-higgsfield-runway-luma): A practical 2027 guide comparing Higgsfield, Runway (Gen-4.5, Gen-4 Turbo, Aleph) and Luma Dream Machine (Ray3.2, Uni-1.1): models, pricing as of January 2027, how to pick a platform, prompt examples, and ethical limits.
+- [Prompt Injection & AI Agent Security — How Hidden Instructions Hijack Agents and How to Defend Them](https://www.idirak.com/articles/prompt-injection-agent-security): What direct and indirect prompt injection (OWASP LLM01) are, why Simon Willison's Lethal Trifecta puts tool-using AI agents at risk, why system prompts alone cannot stop attacks, and practical defenses.
+- [Mixture of Experts (MoE) — How Modern AI Models Reach Massive Scale Without Running Slowly](https://www.idirak.com/articles/mixture-of-experts-moe): How Mixture of Experts (MoE) lets modern LLMs like Mixtral 8x7B, DeepSeek-V3 and Qwen3 scale total parameters while activating only a fraction per token, plus VRAM vs. speed tradeoffs for local hardware.
 - [Tokenization — How Does AI Split Text into Tokens, and Why Does Uyghur Use More of Them?](https://www.idirak.com/articles/tokenization): What tokens and tokenizers are, how the BPE algorithm builds a vocabulary, what SentencePiece changed, and our own tiktoken measurements showing why Uyghur text needs 3 to 7 times more tokens than English.
 - [Reinforcement Learning — How Does AI Learn Through Trial, Error and Rewards?](https://www.idirak.com/articles/reinforcement-learning): The basic concepts of reinforcement learning, how AlphaZero learned by playing against itself, how RLHF and GRPO train language models, and what happens when rewards are poorly designed.
 - [Model Quantization — How Are Large AI Models Shrunk to Run on Your Own Computer?](https://www.idirak.com/articles/model-quantization): What quantization is, how Q4_K_M, Q8_0 and other GGUF versions differ, how GPTQ, AWQ and QLoRA work, how much quality is lost, and which version to choose for your own computer.

@@ -1,5 +1,102 @@
 [
   {
+    "id": "ai-video-platforms-higgsfield-runway-luma",
+    "title": {
+      "uy": "AI سىن ياساش سۇپىلىرى — Higgsfield، Runway ۋە Luma Dream Machine سېلىشتۇرمىسى",
+      "en": "AI Video Platforms Compared — Higgsfield, Runway and Luma Dream Machine (2027 Guide)"
+    },
+    "description": {
+      "uy": "Higgsfield، Runway (Gen-4.5، Aleph) ۋە Luma Dream Machine (Ray3.2) نىڭ پەرقى نېمە؟ مودېللار، باھاسى (2027-يىلى يانۋارغىچە)، ياخشى سىن تەلىپى يېزىش ۋە ئەخلاقىي چەكلىمىلەرنى بىلىۋېلىڭ.",
+      "en": "A practical 2027 guide comparing Higgsfield, Runway (Gen-4.5, Gen-4 Turbo, Aleph) and Luma Dream Machine (Ray3.2, Uni-1.1): models, pricing as of January 2027, how to pick a platform, prompt examples, and ethical limits."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "zap",
+    "date": "2027-01-02",
+    "image": "/articles/images/ai-video-platforms-higgsfield-runway-luma-art.webp",
+    "keywords": [
+      "Higgsfield",
+      "Runway",
+      "Gen-4.5",
+      "Aleph",
+      "Luma Dream Machine",
+      "Ray3.2",
+      "AI video generation",
+      "text to video",
+      "image to video",
+      "AI سىن",
+      "سۈنئىي ئىدراك سىن",
+      "سىن ياساش سۇپىسى"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "prompt-injection-agent-security",
+    "title": {
+      "uy": "تەلەپ سىڭدۈرۈش (Prompt Injection) — يوشۇرۇن بۇيرۇقلار AI ۋاكالەتچىسىنى قانداق ئالدايدۇ؟",
+      "en": "Prompt Injection & AI Agent Security — How Hidden Instructions Hijack Agents and How to Defend Them"
+    },
+    "description": {
+      "uy": "بىۋاسىتە ۋە ۋاسىتىلىك تەلەپ سىڭدۈرۈش (OWASP LLM01) نېمە؟ AI ۋاكالەتچىلىرىدىكى «خەتەرلىك ئۈچلۈك» ۋە ئەمەلىي قوغدىنىش ئۇسۇللىرىنى ئاددىي ئۇيغۇرچە چۈشىنىڭ.",
+      "en": "What direct and indirect prompt injection (OWASP LLM01) are, why Simon Willison's Lethal Trifecta puts tool-using AI agents at risk, why system prompts alone cannot stop attacks, and practical defenses."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "shield",
+    "date": "2027-01-02",
+    "image": "/articles/images/prompt-injection-agent-security-art.webp",
+    "keywords": [
+      "prompt injection",
+      "indirect prompt injection",
+      "AI agent security",
+      "OWASP LLM01",
+      "Lethal Trifecta",
+      "instruction hierarchy",
+      "تەلەپ سىڭدۈرۈش",
+      "AI بىخەتەرلىكى",
+      "سۈنئىي ئىدراك ۋاكالەتچىسى"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "mixture-of-experts-moe",
+    "title": {
+      "uy": "مۇتەخەسسىسلەر ئارىلاشمىسى (MoE) — تىرىليون پارامېتىرلىق AI قانداق قىلىپ تېز ئىشلەيدۇ؟",
+      "en": "Mixture of Experts (MoE) — How Modern AI Models Reach Massive Scale Without Running Slowly"
+    },
+    "description": {
+      "uy": "زىچ مودېل بىلەن MoE نىڭ پەرقى نېمە؟ Router، ئومۇمىي ۋە ئاكتىپ پارامېتىر، Mixtral، DeepSeek-V3 ۋە Qwen3 مىساللىرى ئارقىلىق MoE قۇرۇلمىسىنى چۈشىنىڭ.",
+      "en": "How Mixture of Experts (MoE) lets modern LLMs like Mixtral 8x7B, DeepSeek-V3 and Qwen3 scale total parameters while activating only a fraction per token, plus VRAM vs. speed tradeoffs for local hardware."
+    },
+    "category": {
+      "uy": "سۈنئىي ئىدراك",
+      "en": "AI"
+    },
+    "icon": "cpu",
+    "date": "2027-01-02",
+    "image": "/articles/images/mixture-of-experts-moe-art.webp",
+    "keywords": [
+      "Mixture of Experts",
+      "MoE",
+      "sparse MoE",
+      "active parameters",
+      "DeepSeek-V3",
+      "Mixtral",
+      "Qwen3",
+      "مۇتەخەسسىسلەر ئارىلاشمىسى",
+      "ئاكتىپ پارامېتىر",
+      "سۈنئىي ئىدراك"
+    ],
+    "showEnglishTitle": true,
+    "updatedAt": "2027-01-02"
+  },
+  {
     "id": "tokenization",
     "title": {
       "uy": "بەلگىگە ئايرىش (Tokenization) — AI تېكىستنى قانداق پارچىلايدۇ، ئۇيغۇرچە نېمىشقا كۆپرەك token غا بۆلۈنىدۇ؟",
